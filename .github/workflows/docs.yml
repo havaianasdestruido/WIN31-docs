@@ -18,9 +18,9 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    # NOTE: no job-level `environment:` here — a github-pages environment
+    # with main-only protection rules would reject pull_request runs.
+    # The deploy steps below are gated to pushes to main instead.
     steps:
       - name: Checkout
         uses: actions/checkout@v4
