@@ -1,0 +1,80 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR decnet
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+# international mode
+LANGFILE = dnetstr.asm
+LANGBIN = dnetstr.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vxd\decnet
+!ENDIF
+
+DEVICE	    = decnet
+VERSION     = 3.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+# international mode
+$(INTL_BIN)\decnet.386: iclean $(LANGBIN) decnet.def version $(OBJS)
+	$(LINK) @<<
+decnet.obj+dnetbuff.obj+dnetdebu.obj+dnetstr.obj
+$(INTL_BIN)\decnet.386 $(LFLAGS)
+decnet.map
+
+decnet.def
+<<
+	$(TOOLS)\addhdr $(INTL_BIN)\decnet.386
+	if exist $(LANGFILE) erase $(LANGFILE)
+
+iclean:
+	if exist $(LANGFILE) erase $(LANGFILE)
+	if exist $(LANGBIN) erase $(LANGBIN)
+
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+decnet.obj decnet.lst: decnet.asm errno.inc decnet.inc dn.inc \
+	 ..\..\include/shell.inc ..\..\include/shellfsc.inc \
+	 ..\..\include/vdmad.inc ..\..\include/sysinfo.inc \
+	 ..\..\include/v86mmgr.inc ..\..\include/dosmgr.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+dnetbuff.obj dnetbuff.lst: dnetbuff.asm decnet.inc dn.inc \
+	 ..\..\include/shell.inc ..\..\include/shellfsc.inc \
+	 ..\..\include/v86mmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+dnetdebu.obj dnetdebu.lst: dnetdebu.asm decnet.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc dn.inc
+
+dnetstr.obj dnetstr.lst: dnetstr.asm ..\..\include/vmm.inc
+
+OBJS =  decnet.obj dnetbuff.obj dnetdebu.obj dnetstr.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\decnet.386: decnet.def version   $(OBJS)
+        $(LINK) @<<
+decnet.obj+dnetbuff.obj+dnetdebu.obj+dnetstr.obj
+$(ROOT)\decnet.386 $(LFLAGS)
+decnet.map
+
+decnet.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\decnet.386

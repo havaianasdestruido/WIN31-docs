@@ -1,0 +1,177 @@
+#
+#   constructs MPU-401 device driver as a small model DLL
+#
+
+NAME    = mpu401
+MODNAME = msmpu401
+EXT     = drv
+OBJ     = libinit.obj drvproc.obj initc.obj mpu401.obj inita.obj config.obj midia.obj midiin.obj midiout.obj midifix.obj
+LIBS    = libw mmsystem
+
+!if "$(DEBUG)" == "NO"
+CLOPT   =
+MASMOPT =
+LINKOPT =
+DEF     =
+!else
+CLOPT   = -Zid -DDEBUG
+MASMOPT = -Zi -DDEBUG
+LINKOPT = /CO/LI
+DEF     = -DDEBUG
+!endif
+
+CC      = cl -c -nologo -ASnw -G2s -Zp -W3 -Fc -Oxws $(CLOPT)
+ASM     = masm -Mx -t -D?QUIET $(MASMOPT)
+LINK    = link /NOPACK/NOD/NOE/MAP/ALIGN:16 $(LINKOPT)
+
+.c.obj:
+        $(CC) $*.c
+
+.asm.obj:
+        $(ASM) $*;
+
+!IFNDEF LANG
+goal:  ..\bin\$(NAME).sym ..\bin\$(NAME).$(EXT)
+!ELSE
+goal:  $(NAME).$(LANG)
+!ENDIF
+    @echo ***** finished making $(NAME) *****
+
+############## clean ##############
+
+clean:
+    -@del $(NAME).$(EXT)
+    -@del $(NAME).res
+    -@del *.sym
+    -@del *.map
+    -@del *.obj
+    -@del *.rc
+    -@del *.rcv
+    -@del *.err
+    -@del *.cod
+
+###################################
+
+$(NAME).$(EXT) $(MODNAME).map: $(OBJ) $(NAME).def $(NAME).res
+    @$(LINK) @<<
+$(OBJ),
+$(NAME).$(EXT),
+$(MODNAME).map,
+$(LIBS),
+$(NAME).def
+<<
+    @rc -t -30 $*.res $*.$(EXT)
+!if "$(DEBUG)" != "NO"
+    @cvpack -p $(NAME).$(EXT)
+!endif
+
+..\bin\$(NAME).$(EXT):    $$(@F)
+    @copy $(@F) $@
+
+..\bin\$(NAME).sym:    $$(@R).$(EXT) $$(@F)
+    @copy $(@F) $@
+
+$(NAME).sym:    $(MODNAME).map
+        -mapsym /n $(MODNAME).map
+        copy $(MODNAME).sym $(NAME).sym
+        del $(MODNAME).sym
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR    =.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\$(NAME)
+EXE_DIR    =$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc:    $(RES_DIR)\$(NAME).rc
+    @copy $(RES_DIR)\$(NAME).rc
+
+$(NAME).rcv:    $(RES_DIR)\$$(@F) ..\rinc\mmsysver.h
+    @copy $(RES_DIR)\$@
+    @touch $@
+
+$(NAME).res:    $(NAME).rc $(NAME).h $(NAME).rcv
+    @rc $(RDEBUG) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+    @copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+    -@del *.rc
+    -@del *.res
+
+$(NAME).$(LANG):    iclean $(NAME).res
+    @copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+    @rc $(RDEBUG) -t $(NAME).res $(NAME).$(LANG)
+
+########### segmentation ##########
+#
+#   _TEXT is the init/exit time segment
+#   _FIX  is the interrupt time fixed segment
+#   MIDI  is the non-resident MIDI support
+
+SEG  = $(CC) -NT TSEG $*.c
+SEGA = $(ASM) -DSEGNAME=TSEG $*;
+
+mpu401.obj  : ; $(SEGA:TSEG=_FIX)
+drvproc.obj : ; @$(SEG:TSEG=_FIX)
+midifix.obj : ; @$(SEG:TSEG=_FIX)
+libinit.obj : ; $(SEGA:TSEG=_TEXT)
+inita.obj   : ; $(SEGA:TSEG=_TEXT)
+config.obj  : ; @$(SEG:TSEG=_TEXT)
+initc.obj   : ; @$(SEG:TSEG=_TEXT)
+midia.obj   : ; $(SEGA:TSEG=MIDI)
+midiout.obj : ; @$(SEG:TSEG=MIDI)
+midiin.obj  : ; @$(SEG:TSEG=MIDI)
+
+############# autodoc #############
+
+docs:
+        extract -o $(NAME).ex *.asm *.c
+        docfmt -x EXTERNAL -rd -o $(NAME).doc $(NAME).ex
+        del $(NAME).ex
+        del doc*.xxx
+
+idocs:
+        extract -o $(NAME).ex *.asm *.c
+        docfmt -x INTERNAL -x EXTERNAL -rd -o $(NAME).doc $(NAME).ex
+        del $(NAME).ex
+        del doc*.xxx
+
+############# depend ##############
+
+depend:
+        mv makefile makefile.old
+        sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+        del makefile.old
+        echo # START Dependencies >> makefile
+        includes -l *.c *.asm >> makefile
+        echo # END Dependencies >> makefile
+
+# START Dependencies 
+config.obj: config.c mpu401.h
+
+drvproc.obj: drvproc.c mpu401.h
+
+initc.obj: initc.c mpu401.h
+
+inita.obj: inita.asm mpu401.inc
+
+midifix.obj: midifix.c mpu401.h
+
+midia.obj: midia.asm mpu401.inc
+
+libinit.obj: libinit.asm
+
+midiin.obj: midiin.c mpu401.h
+
+midiout.obj: midiout.c mpu401.h
+
+mpu401.obj: mpu401.asm mpu401.inc
+
+# END Dependencies 

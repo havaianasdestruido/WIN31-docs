@@ -1,0 +1,184 @@
+# International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\win386\w386cpl
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+ROOT    = ..
+
+ID      = $(ROOT)\include
+LIBID   = $(ROOT)\lib
+TOOLS   = $(ROOT)\tools
+
+#******************************************************************************
+#       R U L E S   and   M A C R O S
+#******************************************************************************
+.SUFFIXES:
+.SUFFIXES:      .c .asm .obj .lst .def .lnk .lrf .exe .com .grb .res .rc .rcv
+
+DOSDEF  = -D_MT
+WINDEF  = -DWINAPP -D_MT
+
+CINC    = -X -I.\ -I$(ID)
+MAINC   = -I.\ -I$(ID)
+
+!ifdef DEBUG
+COPT = -Od -Zi -DDEBUG
+!else
+COPT = -Olta
+!endif
+
+BSWCC   = $(TOOLS)\cl -c -nologo -W4 -Alfw -Gs -G2 -Zdp $(COPT) $(CINC) $(WINDEF)
+DOSCC   = $(TOOLS)\cl -c -nologo -W4 -Alfw -Gs -G2 -Zdp $(COPT) -NT _TEXT $(CINC) $(DOSDEF)
+WCCSC   = $(BSWCC) -NT _SCODE
+WCCTX   = $(BSWCC) -NT _TEXT
+
+LINK    = $(TOOLS)\link /NOE/NOD/MAP/AL:16
+DOSLINK = $(TOOLS)\link /NOE/NOD/MAP
+
+ASM     = $(TOOLS)\masm -Mx -Zi -T $(WINDEF) $(MAINC)
+DOSASM  = $(TOOLS)\masm -Mx -Zi -T $(DOSDEF) $(MAINC)
+
+!ifdef DEBUG
+LINK    = $(LINK)/CODEVIEW
+DOSLINK = $(DOSLINK)/CODEVIEW
+!endif
+
+WINLIBS = $(LIBID)\ldllcew $(LIBID)\libw
+DOSLIBS = $(LIBID)\llibce
+
+OBJS = libinit.obj cpl.obj cpwin386.obj cparrow.obj utiltext.obj \
+       spart.obj spoemc.obj spwin.obj sp.obj spoem.obj partchk.obj
+
+DOSOBJS = dspart.obj dspwin.obj dspoemc.obj swapdos.obj dsp.obj \
+	dspoem.obj dpartchk.obj
+
+SPCCH = winenv.h spartrc.h spart.h spoem.h $(ID)\windows.h
+W3CCH = cpwin386.h cparrow.h $(ID)\cpl.h $(ID)\windows.h
+
+AINC = $(ID)\cmacros.inc $(ID)\windows.inc
+
+#       Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+#       Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#       Definitions for .EXE modification
+SETEXE = $(TOOLS)\exehdr
+
+#       Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#INTL mods
+!IFNDEF LANG
+target:  cpwin386.cpl
+!ELSE
+target:  cpwin386.$(LANG)
+!ENDIF
+
+iclean:
+    del *.rc
+    del *.res
+
+cpwin386.$(LANG): iclean cpwin386.res
+    copy $(EXE_DIR)\cpwin386.cpl cpwin386.$(LANG)
+    $(RCOMP) -31 cpwin386.res cpwin386.$(LANG)
+
+cpwin386.cpl cpwin386.map: swapdos.exe $(OBJS) cpwin386.res cpwin386.def
+	$(LINK) @<<
+	$(OBJS),
+	cpwin386.cpl,
+	cpwin386,
+	$(WINLIBS),
+	cpwin386.def
+<<
+	$(RCOMP) -31 cpwin386.res cpwin386.cpl
+	$(MKSYM) cpwin386.map
+
+swapdos.exe: $(DOSOBJS)
+	$(DOSLINK) @<<
+	$(DOSOBJS),
+	swapdos,
+	swapdos,
+	$(DOSLIBS),
+
+<<
+	$(SETEXE) /NOLOGO /MAX:2 /MIN:2 swapdos.exe
+	$(MKSYM) swapdos.map
+	del cpw3dos.sym
+	ren swapdos.sym cpw3dos.sym
+
+#INTL mods
+!IFNDEF LANG
+cpwin386.rc: $(RES_DIR)\cpwin386.rc
+    copy $(RES_DIR)\cpwin386.rc
+
+cpwin386.rcv: $(RES_DIR)\cpwin386.rcv
+    copy $(RES_DIR)\cpwin386.rcv
+
+cpwin386.res: cpwin386.rc cpwin386.ico smhard.bmp smnet.bmp cpwin386.h \
+	      cpwin386.rcv spartrc.h cpw386.h $(ID)\windows.h
+	$(RCOMP) -r -z cpwin386.rc
+!ELSE
+cpwin386.res: $(RES_DIR)\cpwin386.res
+    copy $(RES_DIR)\cpwin386.res
+!ENDIF
+
+
+libinit.obj     : libinit.asm $(AINC)
+	$(ASM) libinit.asm;
+
+sp.obj          : sp.asm $(AINC) spart.inc dpb.inc dirent.inc
+	$(ASM) sp.asm;
+
+spoem.obj       : spoem.asm $(AINC) spart.inc spoem.inc
+	$(ASM) spoem.asm;
+
+partchk.obj     : partchk.asm $(AINC)
+	$(ASM) partchk.asm;
+
+cpl.obj         : cpl.c $(W3CCH) cpw386.h
+	$(WCCTX) cpl.c
+
+cpwin386.obj    : cpwin386.c $(W3CCH) spartrc.h cpw386.h
+	$(WCCTX) cpwin386.c
+
+cparrow.obj     : cparrow.c $(W3CCH)
+	$(WCCTX) cparrow.c
+
+utiltext.obj    : utiltext.c $(W3CCH)
+	$(WCCTX) utiltext.c
+
+spart.obj       : spart.c $(SPCCH) $(ID)\memory.h
+	$(WCCSC) spart.c
+
+spoemc.obj      : spoemc.c $(SPCCH)
+	$(WCCSC) spoemc.c
+
+spwin.obj      : spwin.c $(SPCCH) cpw386.h spstup.h $(ID)\winnet.h $(ID)\memory.h
+	$(WCCSC) spwin.c
+
+swapdos.obj    : swapdos.asm $(AINC)
+	$(DOSASM) swapdos.asm;
+
+dsp.obj         : sp.asm $(AINC) spart.inc dpb.inc dirent.inc
+	$(DOSASM) sp.asm,dsp.obj;
+
+dspoem.obj      : spoem.asm $(AINC) spart.inc spoem.inc
+	$(DOSASM) spoem.asm,dspoem.obj;
+
+dpartchk.obj    : partchk.asm $(AINC)
+	$(DOSASM) partchk.asm,dpartchk.obj;
+
+dspart.obj      : spart.c $(SPCCH) $(ID)\memory.h
+	$(DOSCC) -Fodspart.obj spart.c
+
+dspoemc.obj     : spoemc.c $(SPCCH)
+	$(DOSCC) -Fodspoemc.obj spoemc.c
+
+dspwin.obj    : spwin.c $(SPCCH) spstup.h $(ID)\memory.h
+	$(DOSCC) -Fodspwin.obj spwin.c

@@ -1,0 +1,8 @@
+entry+mousevar+isr+mouse+function+
+hpbios+newfunc+local+setmasks+
+cursor+egaint10+sprite2+
+video7+init+parse+mouseini+
+writeini+hpinit+isr2+mousestr;
+
+
+

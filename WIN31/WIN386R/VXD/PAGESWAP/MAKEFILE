@@ -1,0 +1,42 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR PageSwap
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = PageSwap
+VERSION     = 1.1
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+pageswap.obj pageswap.lst: pageswap.asm ..\..\include/pageswap.inc \
+	 ..\..\include/opttest.inc ..\..\include/pagefile.inc \
+	 ..\..\include/shell.inc ..\..\include/shellfsc.inc \
+	 ..\..\include/v86mmgr.inc ..\..\include/dosmgr.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+pstext.obj pstext.lst: pstext.asm ..\..\include/vmm.inc
+
+OBJS =  pageswap.obj pstext.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\PageSwap.386: PageSwap.def version   $(OBJS)
+        $(LINK) @<<
+pageswap.obj+pstext.obj
+$(ROOT)\PageSwap.386 $(LFLAGS)
+PageSwap.map
+
+PageSwap.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\PageSwap.386

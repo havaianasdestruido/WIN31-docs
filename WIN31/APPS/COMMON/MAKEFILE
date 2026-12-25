@@ -1,0 +1,69 @@
+#
+#  Standard command line definitions
+#
+as=masm
+!ifdef CVW
+cp=cl -c -AS -G2sw -Od -Zpe -PLM -NT -Zi
+!else
+cp=cl -c -AS -G2sw -Oas -Zpe -PLM -NT 
+!endif
+
+#
+#  Standard inference rules
+#
+.c.obj:
+    $(cp) _TEXT $*.c
+
+.asm.obj:
+    $(as) $*.asm;
+
+target:  printset.lib dlgopen.obj  dlgsave.obj    print.obj dateout.obj \
+	 dateoutl.obj  datein.obj dateinit.obj datelini.obj dateasm.obj resizwin.obj
+
+ll.obj : ll.c ll.h
+
+printset.obj : printset.c
+
+qvcopy.obj : qvcopy.asm
+
+printset.lib: printset.obj ll.obj qvcopy.obj
+        del $(NAME).lib
+	lib printset.lib printset.obj +ll.obj +qvcopy.obj;
+
+dlgopen.obj: dlgopen.c
+    cl -c -Asnw -PLM -G2sw -Oas -Zpe -NT _dlgopen dlgopen.c
+
+dlgsave.obj: dlgsave.c
+    cl -c -Asnw -PLM -G2sw -Oas -Zpe -NT _dlgsave dlgsave.c
+
+print.obj: print.c
+    cl -c -Asnw -PLM -G2sw -Oas -Zpe -NT _print print.c
+
+#
+#  The C File List
+#
+
+dateout.obj:  dateout.c
+    $(cp) _DATEOUT dateout.c
+
+dateoutl.obj:  dateoutl.c
+    $(cp) _DATEOUTL dateoutl.c
+
+datein.obj:  datein.c
+    $(cp) _DATEIN datein.c
+
+dateinit.obj:   dateinit.c
+    $(cp) _DATEINIT dateinit.c
+
+datelini.obj:   datelini.c
+    $(cp) _DATEINIT datelini.c
+
+resizwin.obj:	resizwin.c
+    $(cp) _RESIZWIN resizwin.c
+
+#
+#  The Assembler File List
+#
+
+dateasm.obj: dateasm.asm
+    masm dateasm.asm,dateasm.obj;

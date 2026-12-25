@@ -1,0 +1,43 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR INT13.386
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = INT13
+VERSION     = 3.10
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+i13debug.obj i13debug.lst: i13debug.asm ..\..\include/blockdev.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+i13trans.obj i13trans.lst: i13trans.asm ..\..\include/vmm.inc
+
+int13.obj int13.lst: int13.asm ..\..\include/int13.inc \
+	 ..\..\include/blockdev.inc ..\..\include/opttest.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+OBJS =  i13debug.obj i13trans.obj int13.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\INT13.386: INT13.def version   $(OBJS)
+        $(LINK) @<<
+i13debug.obj+i13trans.obj+int13.obj
+$(ROOT)\INT13.386 $(LFLAGS)
+INT13.map
+
+INT13.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\INT13.386

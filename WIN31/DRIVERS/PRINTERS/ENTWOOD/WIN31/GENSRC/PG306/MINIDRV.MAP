@@ -1,0 +1,288 @@
+
+ PG306
+
+ Start     Length     Name                   Class
+ 0001:0000 00D9DH     _TEXT                  CODE
+ 0002:0000 00646H     _DUMP                  CODE
+ 0003:0000 00033H     _INIT                  CODE
+ 0004:0000 00010H     NULL                   BEGDATA
+ 0004:0010 00076H     _DATA                  DATA
+ 0004:0086 00000H     CDATA                  DATA
+ 0004:0086 00000H     XIFB                   DATA
+ 0004:0086 00000H     XIF                    DATA
+ 0004:0086 00000H     XIFE                   DATA
+ 0004:0086 00000H     XIB                    DATA
+ 0004:0086 00000H     XI                     DATA
+ 0004:0086 00000H     XIE                    DATA
+ 0004:0086 00000H     XPB                    DATA
+ 0004:0086 00000H     XP                     DATA
+ 0004:0086 00000H     XPE                    DATA
+ 0004:0086 00000H     XCB                    DATA
+ 0004:0086 00000H     XC                     DATA
+ 0004:0086 00000H     XCE                    DATA
+ 0004:0086 00000H     XCFB                   DATA
+ 0004:0086 00000H     XCF                    DATA
+ 0004:0086 00000H     XCFE                   DATA
+ 0004:0086 0000CH     DBDATA                 DATA
+ 0004:0092 00000H     CONST                  CONST
+ 0004:0092 00019H     HDR                    MSG
+ 0004:00AB 00082H     MSG                    MSG
+ 0004:012D 00002H     PAD                    MSG
+ 0004:012F 00001H     EPAD                   MSG
+ 0004:0130 00000H     _BSS                   BSS
+ 0004:0130 00000H     XOB                    BSS
+ 0004:0130 00000H     XO                     BSS
+ 0004:0130 00000H     XOE                    BSS
+
+ Origin   Group
+ 0004:0   DGROUP
+
+ Address   Export                  Alias
+
+ 0001:015A Bitblt                  Bitblt
+ 0001:02BF ColorInfo               ColorInfo
+ 0001:012B Control                 Control
+ 0001:0541 DeviceBitmap            DeviceBitmap
+ 0001:042A DeviceCapabilities      DeviceCapabilities
+ 0001:02EB DeviceMode              DeviceMode
+ 0001:00E1 DIBtoDevice             DIBtoDevice
+ 0001:0489 Disable                 Disable
+ 0001:095C DownloadFont            DownloadFont
+ 0002:033E Dump                    Dump
+ 0001:037E Enable                  Enable
+ 0001:034C EnumDFonts              EnumDFonts
+ 0001:0290 EnumObj                 EnumObj
+ 0001:03C0 ExtDeviceMode           ExtDeviceMode
+ 0001:04A9 ExtTextOut              ExtTextOut
+ 0001:0558 FastBorder              FastBorder
+ 0001:04FF GetCharWidth            GetCharWidth
+ 0001:0A9E InitPage                InitPage
+ 0001:01D6 Output                  Output
+ 0001:01A4 Pixel                   Pixel
+ 0001:0317 RealizeObject           RealizeObject
+ 0001:0261 ScanLR                  ScanLR
+ 0001:06CE SelectFont              SelectFont
+ 0001:0835 SelectTextColor         SelectTextColor
+ 0001:056F SetAttribute            SetAttribute
+ 0001:021A StrBlt                  StrBlt
+ 0001:007C StretchDIB              StretchDIB
+
+  Address         Publics by Name
+
+ 0002:0290       BAND_OUT
+ 0001:015A       Bitblt
+ 0004:004E       BITS
+ 0002:0000       BLOCK_OUT
+ 0001:02BF       ColorInfo
+ 0001:012B       Control
+ 0001:0055       COPY
+ 0001:0541       DeviceBitmap
+ 0001:042A       DeviceCapabilities
+ 0001:02EB       DeviceMode
+ 0001:00E1       DIBtoDevice
+ 0001:0489       Disable
+ 0001:095C       DownloadFont
+ 0002:033E       Dump
+ 0001:037E       Enable
+ 0001:0D00       ENDPAGE1
+ 0000:0000  Imp  ENDSPOOLPAGE         (GDI.247)
+ 0001:034C       EnumDFonts
+ 0001:0290       EnumObj
+ 0001:03C0       ExtDeviceMode
+ 0001:04A9       ExtTextOut
+ 0001:0558       FastBorder
+ 0000:0000  Imp  GdBitBlt             (GENDRV.1)
+ 0000:0000  Imp  GdColorInfo          (GENDRV.2)
+ 0000:0000  Imp  GdControl            (GENDRV.3)
+ 0000:0000  Imp  GdDeviceCapabilities (GENDRV.91)
+ 0000:0000  Imp  GDDeviceMode         (GENDRV.13)
+ 0000:0000  Imp  GdDIBtoDevice        (GENDRV.21)
+ 0000:0000  Imp  GdDisable            (GENDRV.4)
+ 0000:0000  Imp  GdEnable             (GENDRV.5)
+ 0000:0000  Imp  GdEnumDFonts         (GENDRV.6)
+ 0000:0000  Imp  GdEnumObj            (GENDRV.7)
+ 0000:0000  Imp  GdExtDeviceMode      (GENDRV.90)
+ 0000:0000  Imp  GDExtTextOut         (GENDRV.14)
+ 0000:0000  Imp  GdGetCharWidth       (GENDRV.15)
+ 0000:0000  Imp  GdOutput             (GENDRV.8)
+ 0000:0000  Imp  GdPixel              (GENDRV.9)
+ 0000:0000  Imp  GdRealizeObject      (GENDRV.10)
+ 0000:0000  Imp  GdScanLR             (GENDRV.12)
+ 0000:0000  Imp  GdStrBlt             (GENDRV.11)
+ 0000:0000  Imp  GdStretchDIB         (GENDRV.28)
+ 0001:04FF       GetCharWidth
+ 0000:0000  Imp  GETPROCADDRESS       (KERNEL.50)
+ 0000:0000  Imp  GETPROFILESTRING     (KERNEL.58)
+ 0000:0000  Imp  GLOBALALLOC          (KERNEL.15)
+ 0000:0000  Imp  GLOBALFREE           (KERNEL.17)
+ 0000:0000  Imp  GLOBALLOCK           (KERNEL.18)
+ 0000:0000  Imp  GLOBALUNLOCK         (KERNEL.19)
+ 0003:0000       HEAPINIT
+ 0001:0586       HEXABOX
+ 0004:0010       HLIBINST
+ 0001:0C27       INITDOC1
+ 0001:0A9E       InitPage
+ 0000:0000  Imp  itoa                 (GENDRV.210)
+ 0000:0000  Imp  LOADLIBRARY          (KERNEL.95)
+ 0000:0000  Imp  LOCALINIT            (KERNEL.4)
+ 0000:0000  Imp  LSTRCPY              (KERNEL.88)
+ 0000:0000  Imp  MESSAGEBOX           (USER.1)
+ 0000:0000  Imp  myWrite              (GENDRV.201)
+ 0001:0604       MYWRITE100THS
+ 0000:0000  Imp  myWriteSpool         (GENDRV.207)
+ 0001:0010       OFFSETCLIPRECT
+ 0000:0000  Imp  OPENFILE             (KERNEL.74)
+ 0001:01D6       Output
+ 0000:0000  Imp  OUTPUTDEBUGSTRING    (KERNEL.115)
+ 0000:0008  Abs  pAtomTable
+ 0001:01A4       Pixel
+ 0000:0006  Abs  pLocalHeap
+ 0000:000E  Abs  pStackBot
+ 0000:000C  Abs  pStackMin
+ 0000:000A  Abs  pStackTop
+ 0001:0317       RealizeObject
+ 0004:0004       rsrvptrs
+ 0000:0000  Imp  Scale                (GENDRV.214)
+ 0001:0886       SCALEWIDTHS
+ 0001:0261       ScanLR
+ 0001:06CE       SelectFont
+ 0001:0835       SelectTextColor
+ 0001:056F       SetAttribute
+ 0000:0000  Imp  STARTSPOOLPAGE       (GDI.246)
+ 0004:0080       STKHQQ
+ 0001:021A       StrBlt
+ 0001:007C       StretchDIB
+ 0002:04C4       TRANS8XN
+ 0000:0000  Imp  UNLOCKSEGMENT        (KERNEL.24)
+ 0000:0000  Imp  XMoveto              (GENDRV.202)
+ 0000:0000  Imp  XYMoveto             (GENDRV.204)
+ 0000:0000  Imp  YMoveto              (GENDRV.203)
+ 0004:0130       _edata
+ 0004:0130       _end
+ 0000:0000  Imp  _LCLOSE              (KERNEL.81)
+ 0000:0000  Imp  _LREAD               (KERNEL.82)
+ 0000:0000  Imp  _SendCommand         (GENDRV.212)
+ 0000:9876  Abs  __acrtmsg
+ 0000:9876  Abs  __acrtused
+ 0000:9876  Abs  __acrtused2
+ 0000:D6D6  Abs  __aDBdoswp
+ 0004:0082       __adbgmsg
+ 0004:008A       __aDBrterr
+ 0004:009A       __caption
+ 0000:9876  Abs  __fptaskdata
+ 0001:0D32       __NMSG_TEXT
+ 0001:0D69       __NMSG_WRITE
+ 0004:008C       ___aDBexit
+ 0004:0088       ___aDBswpchk
+ 0004:0086       ___aDBswpflg
+
+  Address         Publics by Value
+
+ 0000:0000  Imp  GLOBALUNLOCK         (KERNEL.19)
+ 0000:0000  Imp  GETPROFILESTRING     (KERNEL.58)
+ 0000:0000  Imp  LSTRCPY              (KERNEL.88)
+ 0000:0000  Imp  _LCLOSE              (KERNEL.81)
+ 0000:0000  Imp  GdEnable             (GENDRV.5)
+ 0000:0000  Imp  OUTPUTDEBUGSTRING    (KERNEL.115)
+ 0000:0000  Imp  GdStrBlt             (GENDRV.11)
+ 0000:0000  Imp  GdGetCharWidth       (GENDRV.15)
+ 0000:0000  Imp  GLOBALLOCK           (KERNEL.18)
+ 0000:0000  Imp  GdDeviceCapabilities (GENDRV.91)
+ 0000:0000  Imp  GDDeviceMode         (GENDRV.13)
+ 0000:0000  Imp  GdOutput             (GENDRV.8)
+ 0000:0000  Imp  GdDisable            (GENDRV.4)
+ 0000:0000  Imp  itoa                 (GENDRV.210)
+ 0000:0000  Imp  GdStretchDIB         (GENDRV.28)
+ 0000:0000  Imp  _LREAD               (KERNEL.82)
+ 0000:0000  Imp  GLOBALALLOC          (KERNEL.15)
+ 0000:0000  Imp  GDExtTextOut         (GENDRV.14)
+ 0000:0000  Imp  UNLOCKSEGMENT        (KERNEL.24)
+ 0000:0000  Imp  GdBitBlt             (GENDRV.1)
+ 0000:0000  Imp  ENDSPOOLPAGE         (GDI.247)
+ 0000:0000  Imp  GdDIBtoDevice        (GENDRV.21)
+ 0000:0000  Imp  MESSAGEBOX           (USER.1)
+ 0000:0000  Imp  XMoveto              (GENDRV.202)
+ 0000:0000  Imp  _SendCommand         (GENDRV.212)
+ 0000:0000  Imp  GdExtDeviceMode      (GENDRV.90)
+ 0000:0000  Imp  GdControl            (GENDRV.3)
+ 0000:0000  Imp  GdPixel              (GENDRV.9)
+ 0000:0000  Imp  GLOBALFREE           (KERNEL.17)
+ 0000:0000  Imp  GdEnumDFonts         (GENDRV.6)
+ 0000:0000  Imp  XYMoveto             (GENDRV.204)
+ 0000:0000  Imp  GdEnumObj            (GENDRV.7)
+ 0000:0000  Imp  OPENFILE             (KERNEL.74)
+ 0000:0000  Imp  GETPROCADDRESS       (KERNEL.50)
+ 0000:0000  Imp  LOCALINIT            (KERNEL.4)
+ 0000:0000  Imp  myWrite              (GENDRV.201)
+ 0000:0000  Imp  YMoveto              (GENDRV.203)
+ 0000:0000  Imp  GdScanLR             (GENDRV.12)
+ 0000:0000  Imp  LOADLIBRARY          (KERNEL.95)
+ 0000:0000  Imp  myWriteSpool         (GENDRV.207)
+ 0000:0000  Imp  GdRealizeObject      (GENDRV.10)
+ 0000:0000  Imp  Scale                (GENDRV.214)
+ 0000:0000  Imp  GdColorInfo          (GENDRV.2)
+ 0000:0000  Imp  STARTSPOOLPAGE       (GDI.246)
+ 0000:0006  Abs  pLocalHeap
+ 0000:0008  Abs  pAtomTable
+ 0000:000A  Abs  pStackTop
+ 0000:000C  Abs  pStackMin
+ 0000:000E  Abs  pStackBot
+ 0000:9876  Abs  __fptaskdata
+ 0000:9876  Abs  __acrtused2
+ 0000:9876  Abs  __acrtmsg
+ 0000:9876  Abs  __acrtused
+ 0000:D6D6  Abs  __aDBdoswp
+ 0001:0010       OFFSETCLIPRECT
+ 0001:0055       COPY
+ 0001:007C       StretchDIB
+ 0001:00E1       DIBtoDevice
+ 0001:012B       Control
+ 0001:015A       Bitblt
+ 0001:01A4       Pixel
+ 0001:01D6       Output
+ 0001:021A       StrBlt
+ 0001:0261       ScanLR
+ 0001:0290       EnumObj
+ 0001:02BF       ColorInfo
+ 0001:02EB       DeviceMode
+ 0001:0317       RealizeObject
+ 0001:034C       EnumDFonts
+ 0001:037E       Enable
+ 0001:03C0       ExtDeviceMode
+ 0001:042A       DeviceCapabilities
+ 0001:0489       Disable
+ 0001:04A9       ExtTextOut
+ 0001:04FF       GetCharWidth
+ 0001:0541       DeviceBitmap
+ 0001:0558       FastBorder
+ 0001:056F       SetAttribute
+ 0001:0586       HEXABOX
+ 0001:0604       MYWRITE100THS
+ 0001:06CE       SelectFont
+ 0001:0835       SelectTextColor
+ 0001:0886       SCALEWIDTHS
+ 0001:095C       DownloadFont
+ 0001:0A9E       InitPage
+ 0001:0C27       INITDOC1
+ 0001:0D00       ENDPAGE1
+ 0001:0D32       __NMSG_TEXT
+ 0001:0D69       __NMSG_WRITE
+ 0002:0000       BLOCK_OUT
+ 0002:0290       BAND_OUT
+ 0002:033E       Dump
+ 0002:04C4       TRANS8XN
+ 0003:0000       HEAPINIT
+ 0004:0004       rsrvptrs
+ 0004:0010       HLIBINST
+ 0004:004E       BITS
+ 0004:0080       STKHQQ
+ 0004:0082       __adbgmsg
+ 0004:0086       ___aDBswpflg
+ 0004:0088       ___aDBswpchk
+ 0004:008A       __aDBrterr
+ 0004:008C       ___aDBexit
+ 0004:009A       __caption
+ 0004:0130       _end
+ 0004:0130       _edata
+
+Program entry point at 0003:0000

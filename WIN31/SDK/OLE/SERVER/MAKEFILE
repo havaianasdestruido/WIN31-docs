@@ -1,0 +1,67 @@
+#
+# Make file for srvr library 
+#
+
+# Flags set assuming small model
+
+LIBS= sdllcew libw shell
+LIBENTRY_OBJ=libentry.obj
+
+!ifdef DEBUG
+BLD=debug
+CFLAGS=-c -ASw -Gsw -Od -Zpe -Zi -W3 -I..\client -DDEBUG -DFIREWALLS -DSERVERONLY
+LFLAGS=/NOD /NOE /CO /M 
+AFLAGS= -D?WIN=1 -ZI -W2
+!else
+BLD=retail
+CFLAGS=-c -ASw -Gsw -Zpe -W3 -Ox -I..\client -DSERVERONLY
+LFLAGS=/NOD /NOE /M 
+AFLAGS= -D?WIN=1 -W2
+!endif
+
+SRVR_OBJ= $(BLD)\srvrmain.obj $(BLD)\srvr.obj $(BLD)\doc.obj $(BLD)\item.obj \
+          $(BLD)\utils.obj $(BLD)\block.obj $(BLD)\olesvr.obj  \
+          $(BLD)\give2gdi.obj 
+
+
+ALL: $(BLD)\olesvr.dll  $(BLD)\olesvr.lib
+
+srvr.res: srvr.rc olesvr.rcv
+    rc -r srvr.rc $@
+
+$(BLD)\olesvr.lib: olesvr.def
+     mkpublic olesvr.def stripped.def
+     implib $@ stripped.def
+     del stripped.def
+
+$(BLD)\olesvr.obj: olesvr.asm
+    masm -D?PLM=0 $(AFLAGS) olesvr.asm, $@;
+
+$(BLD)\give2gdi.obj: give2gdi.asm
+    masm -D?PLM=1 $(AFLAGS) give2gdi.asm, $@;
+
+{}.c{$(BLD)}.obj:
+    cl $(CFLAGS) -Fo$@ $<
+
+$(BLD)\olesvr.dll: $(SRVR_OBJ) srvr.res olesvr.def
+    link $(LFLAGS) @<<
+$(SRVR_OBJ) $(LIBENTRY_OBJ)
+$(BLD)\olesvr.dll
+$(BLD)\olesvr.map
+$(LIBS)
+olesvr.def;
+<<
+    -@ cd $(BLD)
+    rc -30 ..\srvr.res olesvr.dll
+    mapsym olesvr
+    convdll olesvr.dll
+    -@ cd..
+
+HEADERS = srvr.h ..\client\ole.h ..\client\cmacs.h
+srvrmain.c: $(HEADERS)
+srvr.c:     $(HEADERS)
+doc.c.c:    $(HEADERS)
+item.c:     $(HEADERS)
+utils.c:    $(HEADERS)
+block.c:    $(HEADERS)
+#olesvr.rcv: ver.h

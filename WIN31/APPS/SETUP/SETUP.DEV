@@ -1,0 +1,704 @@
+[setup]
+    help   = setup.hlp
+
+;   place any programs here that should be run at the end of setup.
+;   these apps will be run in order of their appearance here
+[run]
+
+[dialog]
+    caption  = "Windows Setup"
+    exit     = "Exit Windows Setup"
+    title    = "Installing Windows 3.1"
+    options  = "In addition to installing Windows 3.1, you can:"
+
+[data]
+    netadmin     = 15000000 ; 15 Meg
+    upd2x386full = 1000000  ; 1 Meg
+    upd2x386net  = 1000     ; 1 kb
+    upd3x386full = 700000   ; 700 kb
+    upd3x386net  = 1000     ; 1 kb
+    upd2x286full = 1000000  ; 1 Meg
+    upd2x286net  = 1000     ; 1 kb
+    upd3x286full = 500000   ; 500 kb
+    upd3x286net  = 1000     ; 1 kb
+    new386full   = 7000000  ; 7 mb
+    new286full   = 5500000  ; 5.5 mb
+    new386net    = 5000     ; 5 kb
+    new286net    = 5000     ; 5 kb
+
+    startup    = WIN.COM
+    defdir     = C:\WINDOWS
+    shortname  = Windows
+    welcome    = "Microsoft Windows Version 3.10"
+    deflang    = usa
+    defxlat    = 437
+    defkeydll  = usadll
+    readme     = "notepad /.setup readme.txt"
+    register   = "regedit /s setup.reg"
+    NetSetup   = FALSE
+    MouseDrv   = TRUE
+
+; This is data needed by the DOS half of setup so that it can copy the
+; proper kernel and start windows up for the completion of setup.
+;
+[winexec]
+    execreal = "kernel.exe"
+    execstd  = "dosx.exe d"    ; d needs to stay because dosx is silly !!!
+    execcmd  = "/q:"
+    KrnlReal = 1:kernel.exe
+    Krnl386  = 4:krnl386.exe
+    Krnl286  = 4:krnl286.exe
+    dosx     = 4:dosx.exe
+
+; Names of the disks Setup can prompt for.
+[disks]
+    1 =. ,"Microsoft Windows 3.1 Disk #1",disk1
+    2 =. ,"Microsoft Windows 3.1 Disk #2",disk2
+    3 =. ,"Microsoft Windows 3.1 Disk #3",disk3
+    4 =. ,"Microsoft Windows 3.1 Disk #4",disk4
+    5 =. ,"Microsoft Windows 3.1 Disk #5",disk5
+    6 =. ,"Microsoft Windows 3.1 Disk #6",disk6
+
+[user]
+    2:setup.ini
+
+[windows]
+    1:setup.hlp
+    1:win.src         ,Net
+    1:system.src      ,Net
+    1:winhelp.exe
+    1:winhelp.hlp
+
+[windows.system]
+    1:gdi.exe
+    1:user.exe
+    1:win.cnf
+    1:lzexpand.dll
+
+[shell]
+    progman.exe, "Windows Program Manager"
+
+[display]
+;profile = driver,         Description of driver,                          resolution,    286 grabber,    logo code,       VDD,            386grabber,   ega.sys,   logo data,    optional work section
+;
+8514     = 2:8514.drv,     "8514/a",                                       "100,120,120", 1:vgacolor.2gr, 1:vgalogo.lgo,   2:vdd8514.386,  2:vgadib.3gr,,           1:vgalogo.rle
+cga      = 2:cga.drv,      "CGA",                                          "200,96,48",   2:cga.2gr,      2:cgalogo.lgo,   2:vddcga.386,   2:cga.3gr,,              2:cgalogo.rle
+cpqavga  = 1:cpqavga.drv,  "COMPAQ Advanced VGA, 640x480x256",             "100,96,96",   1:cpqavga.2gr,  1:vgalogo.lgo,   1:vddavga.386,  1:cpqavga.gr3,,          1:vgalogo.rle
+plasma   = 2:plasma.drv,   "Compaq Portable Plasma",                       "100,96,96",   2:cga.2gr,      2:cgalogo.lgo,   2:vddcga.386,   2:plasma.3gr,,           2:cgalogo.rle
+egahires = 2:ega.drv,      "EGA",                                          "133,96,72",   2:egacolor.2gr, 2:egalogo.lgo,   x:*vddega,      2:ega.3gr,    2:ega.SYS, 2:egalogo.rle
+egahibw  = 2:egahibw.drv,  "EGA black and white (286 only)",               "133,96,72",   2:egacolor.2gr, 2:cgalogo.lgo,,,                               2:ega.SYS, 2:cgalogo.rle
+egamono  = 2:egamono.drv,  "EGA Monochrome (286 only)",                    "133,96,72",   2:egamono.2gr,  2:egamono.lgo,,,                               2:ega.SYS, 2:egamono.rle
+hercules = 2:hercules.drv, "Hercules Monochrome",                          "133,96,72",   2:hercules.2gr, 2:herclogo.lgo,  2:vddherc.386,  2:herc.3gr,,             2:herclogo.rle
+mcga     = 1:vgamono.drv,  "IBM MCGA (286 only)",                          "100,96,96",   1:vgacolor.2gr, 2:cgalogo.lgo,,,,                                         2:cgalogo.rle
+olibw    = 2:olibw.drv,    "Olivetti/AT&T Monochrome or PVC Display",      "120,96,80",   2:oligrab.2gr,  2:cgalogo.lgo,   2:vddcga.386,   2:plasma.3gr,,           2:cgalogo.rle
+sv400a   = 2:sv400a.drv,   "Olivetti OEC Color Display or AT&T VDC750",    "120,96,80",   2:sv400a.2gr,   2:egalogo.lgo,,,,                                         2:egalogo.rle
+ct441    = 1:vga.drv,      "QuadVGA, ATI VIP VGA, 82C441 VGAs",            "100,96,96",   1:vgacolor.2gr, 1:vgalogo.lgo,   1:vddct441.386, 1:vga30.3gr,,            1:vgalogo.rle
+tiga1    = 1:tiga.drv,     "TIGA (Small fonts) ",  			   "100,96,96",   1:vgacolor.2gr, 1:vgalogo.lgo,   1:vddtiga.386,  1:tiga.3gr,,		    1:vgalogo.rle, tiga1
+tiga2    = 1:tiga.drv,     "TIGA (Large fonts)",   			   "100,120,120", 1:vgacolor.2gr, 1:vgalogo.lgo,   1:vddtiga.386,  1:tiga.3gr,,	    	    1:vgalogo.rle, tiga2
+vga      = 1:vga.drv,      "VGA",                                          "100,96,96",   1:vgacolor.2gr, 1:vgalogo.lgo,   x:*vddvga,      1:vga.3gr,,              1:vgalogo.rle
+vgamono  = 1:vgamono.drv,  "VGA with Monochrome display",                  "100,96,96",   1:vgamono.2gr,  2:egamono.lgo,   x:*vddvga,      2:vgadib.3gr,,           2:egamono.rle
+v7b      = 1:v7vga.drv,    "Video Seven (640x480, 256 colors)",            "100,96,96",   1:vgacolor.2gr, 1:vgalogo.lgo,   1:v7vdd.386,    1:v7vga.3gr,,            1:vgalogo.rle, v7b
+v7c      = 1:v7vga.drv,    "Video Seven (720x512, 256 colors)",            "100,96,96",   1:vgacolor.2gr, 1:vgalogo.lgo,   1:v7vdd.386,    1:v7vga.3gr,,            1:vgalogo.rle, v7c
+v7d      = 1:v7vga.drv,    "Video Seven (800x600, 256 colors)",            "100,96,96",   1:vgacolor.2gr, 1:vgalogo.lgo,   1:v7vdd.386,    1:v7vga.3gr,,            1:vgalogo.rle, v7d
+v7e      = 1:v7vga.drv,    "Video Seven (1024x768, 256 colors)",           "100,96,96",   1:vgacolor.2gr, 1:vgalogo.lgo,   1:v7vdd.386,    1:v7vga.3gr,,            1:vgalogo.rle, v7e
+
+;
+; Optional sections listed in field 9 of the display secton are intrpreted as follows:
+;
+; File, Destination, .ini file, Section, LHS, RHS
+;
+; Where:    x:File      = Optional file to be copied, may be left null.
+;           Destination = 0: for windows root or 0:system for system subdir.
+;           .ini file   = Optional Any .ini file to be modified or created.
+;           Section     = Section of .ini file to be modified.
+;           OldLine     = Optional old line to be removed from the ini file.
+;           NewLine     = New text line to be written with the .ini file.
+;
+;[v7vga]
+;x:v7vga.vxd, 0:system, system.ini, 386enh, "v7device=", "display=v7vdd.386"
+
+[tiga1]
+1:tigawin.rlm,0:system,system.ini,"tiga.drv","tigafont=","tigafont=1"
+
+[tiga2]
+1:tigawin.rlm,0:system,system.ini,"tiga.drv","tigafont=","tigafont=0"
+
+[v7b]
+,,system.ini,kernel,"display.drv=","display.drv=640x480"
+
+[v7c]
+,,system.ini,kernel,"display.drv=","display.drv=720x512"
+
+[v7d]
+,,system.ini,kernel,"display.drv=","display.drv=800x600"
+
+[v7e]
+,,system.ini,kernel,"display.drv=","display.drv=1024x768"
+
+; copy these fonts depending on the 386 grabber being used
+[VGA.3gr]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[V7VGA.3gr]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[EGA.3gr]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[vgadib.3gr]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[PLASMA.3gr]
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[CGA.3gr]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+
+[HERC.3gr]
+4:HERCWOA.FON,4:HERC850.FON
+
+[TIGA.3GR]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[keyboard.drivers]
+kbd      = 1:keyboard.drv
+kbdhp    = 2:kbdhp.drv
+
+[keyboard.types]
+t3s0alat  = "All AT type keyboards (84 - 86 keys)"             ,nodll
+t1s2at&t  = "AT&T '301' keyboard"                              ,nodll
+t1s4at&t  = "AT&T '302' keyboard"                              ,nodll
+t4s0enha  = "Enhanced 101 or 102 key US and Non US keyboards"  ,nodll
+t3s0hp1   = "Hewlett-Packard Vectra keyboard (DIN)"            ,nodll
+t4s40oliv = "Olivetti 101/102 A keyboard"                      ,nodll
+t1s0oliv  = "Olivetti 83 key keyboard"                         ,nodll
+t3s10oliv = "Olivetti 86 Key keyboard"                         ,nodll
+t2s1oliv  = "Olivetti M24 102 key keyboard"                    ,usadll
+t1s42oliv = "PC-XT 83 key keyboard"                            ,nodll
+t1s0pcxt  = "PC/XT - Type keyboard (84 keys)"                  ,nodll
+
+[keyboard.tables]
+beldll = 2:kbdbe.dll , "Belgian"
+bridll = 2:kbduk.dll , "British"
+cafdll = 2:kbdfc.dll , "Canadian Multilingual"
+dandll = 2:kbdda.dll , "Danish"
+dutdll = 2:kbdne.dll , "Dutch"
+findll = 2:kbdfi.dll , "Finnish"
+fredll = 2:kbdfr.dll , "French"
+candll = 2:kbdca.dll , "French Canadian"
+gerdll = 2:kbdgr.dll , "German"
+icedll = 2:kbdic.dll , "Icelandic"
+itadll = 2:kbdit.dll , "Italian"
+latdll = 2:kbdla.dll , "Latin American"
+nordll = 2:kbdno.dll , "Norwegian"
+pordll = 2:kbdpo.dll , "Portuguese"
+spadll = 2:kbdsp.dll , "Spanish"
+swedll = 2:kbdsw.dll , "Swedish"
+swfdll = 2:kbdsf.dll , "Swiss French"
+swgdll = 2:kbdsg.dll , "Swiss German"
+nodll  =             , "US"
+usadll = 2:kbdus.dll , "US"
+usddll = 2:kbddv.dll , "US-Dvorak"
+usxdll = 2:kbdusx.dll, "US-International"
+
+[codepages]
+;       Xlat Table    OEM Font     description.
+863 = 2:xlat863.bin, 2:vga863.fon, "French Canadian (863)"
+861 = 2:xlat861.bin, 2:vga861.fon, "Icelandic (861)"
+865 = 2:xlat865.bin, 2:vga865.fon, "Norway & Denmark (865)"
+850 = 2:xlat850.bin, 2:vga850.fon, "International (850)"
+860 = 2:xlat860.bin, 2:vga860.fon, "Portuguese (860)"
+437 =              ,             , "Standard (437)"
+
+[pointing.device]
+;
+; Note: the VMD field may contain multiple VXD's in the form "x:*vmd,2:1vmd.386"
+;       please note however that if multiple VXD's are specified in the VMD field
+;       they must be surrounded by double quotations (").
+;
+;profile =  mouse driver,   Mouse description,                 VMD,     Optional work section
+;
+hpmouse  = 2:hpmouse.drv, "HP Mouse (HP-HIL)",                 x:*vmd
+lmouse   = 2:lmouse.drv,  "Logitech",                          2:lvmd.386
+ps2mouse = 1:mouse.drv,   "Microsoft or IBM PS/2",             x:*vmd
+msmouse2 = 2:mscmouse.drv,"Mouse Systems",                     2:mscvmd.386
+msmouse1 = 2:msc3bc2.drv, "Mouse Systems 3 button serial mouse on COM2",2:mscvmd.386
+nomouse  = 1:nomouse.drv, "No mouse or other pointing device", x:*vmd
+kbdmouse = 2:kbdmouse.drv,"Olivetti/AT&T Keyboard Mouse",      x:*vmd
+
+
+[dos.mouse.drivers]
+mouse.sys   = 4:mouse.SYS,     "MS Dos Mouse driver .SYS ver 7.XX"
+mouse.com   = 4:mouse.com,     "MS Dos Mouse driver .COM ver 7.XX"
+mousehp.sys = 4:mousehp.SYS,   "HP Dos Mouse driver .SYS ver 7.XX"
+mousehp.com = 4:mousehp.com,   "HP Dos Mouse driver .COM ver 7.XX"
+
+[network]
+;Prof       Driver,        Description,                                          HelpFile,OptFile,WininiSectName,SysiniSectName,VDD,VDD,n...
+3comopen  = 1:msnet.drv   ,"3Com 3+Open LAN Manager (XNS only)",                             ,,,3Com_net,x:*vnetbios,x:*dosnet,2:lanman10.386
+3comshare = 1:msnet.drv   ,"3Com 3+Share",                                       ,,,3Com_net,x:*vnetbios,x:*dosnet
+banyan    = 1:msnet.drv   ,"Banyan VINES 4.0",                                   ,,,Banyan_net,x:*vnetbios,x:*dosnet,2:baninst.386
+lanman1x  = 1:msnet.drv   ,"LAN Manager 1.x (or 100% compatible)",               ,,,,x:*vnetbios,x:*dosnet,2:lanman10.386
+lanman2b  = 1:msnet.drv   ,"LAN Manager 2.x Basic (or 100% compatible)",         ,,,,x:*vnetbios,x:*dosnet
+lanman    = 2:lanman.drv  ,"LAN Manager 2.0 Enhanced (or 100% compatible)",      2:lanman.hlp,,,,x:*vnetbios,x:*dosnet
+lanman21  = 2:lanman21.drv,"LAN Manager 2.1 Enhanced (or 100% compatible)",      2:lm21_w31.hlp,,,,x:*vnetbios,x:*dosnet
+msnet     = 1:msnet.drv   ,"Microsoft Network (or 100% compatible)",             ,,,,x:*vnetbios,x:*dosnet
+nonet     =               ,"No Network Installed",                               ,,,,x:*vnetbios,x:*dosnet
+novell    = 2:netware.drv ,"Novell Netware 2.10 +, or Novell Netware 386" ,2:netware.hlp,2:nwpopup.exe,Novell_net,,x:*vnetbios,2:vnetware.386,2:vipx.386
+ibmpclp   = 1:msnet.drv   ,"IBM PC LAN Program",                                           ,,,pclp,x:*vnetbios,x:*dosnet
+
+[pclp]
+386enh,InDOSPolling,TRUE
+
+[Novell_net]
+Windows,load,nwpopup.exe
+
+[Banyan_net]
+386enh,TimerCriticalSection,5000
+
+[3Com_net]
+386enh,TimerCriticalSection,10000
+386enh,UniqueDOSPSP,TRUE
+386enh,PSPIncrement,5
+
+[sysfonts]
+2:egasys.fon,"EGA (640x350) resolution System Font", "133,96,72"
+2:cgasys.fon,"CGA (640x200) resolution System Font", "200,96,48"
+1:vgasys.fon,"VGA (640x480) resolution System Font", "100,96,96"
+2:8514sys.fon,"8514/a (1024x768) resolution System Font", "100,120,120"
+2:egasys.fon,"AT&T (640x400) resolution System Font", "120,96,80"
+
+[fixedfonts]
+2:egafix.fon,"EGA (640x350) resolution Fixed System Font", "133,96,72"
+2:cgafix.fon,"CGA (640x200) resolution Fixed System Font", "200,96,48"
+1:vgafix.fon,"VGA (640x480) resolution Fixed System Font", "100,96,96"
+2:8514fix.fon,"8514/a (1024x768) resolution Fixed System Font",  "100,120,120"
+2:egafix.fon,"AT&T (640x400) resolution Fixed System Font", "120,96,80"
+
+[oemfonts]
+2:egaoem.fon,"EGA (640x350) resolution Terminal Font (USA/Europe)", "133,96,72",1
+2:cgaoem.fon,"CGA (640x200) resolution Terminal Font (USA/Europe)", "200,96,48",1
+1:vgaoem.fon,"VGA (640x480) resolution Terminal Font (USA/Europe)", "100,96,96",1
+2:8514oem.fon,"8514/a (1024x768) resolution Terminal Font (USA/Europe)", "100,120,120",1
+2:egaoem.fon,"AT&T (640x400) resolution Terminal Font (USA/Europe)","120,96,80",1
+
+;   The win.copy section is a list of files or sections to copy to the WINDOWS
+;   directoy.
+;
+;   FORMAT      from,to
+;
+;   IE
+;       1:foo.txt,  0:        copy foo.txt from disk 1 to the windows directory
+;       #386,       0:system  copy all files in the 386 SECTION to the
+;
+;
+[win.copy]
+; copy this section for setup on 286 machines
+   #net,        0:
+   #win.other,  0:system
+   #win.shell,  0:
+   #win.apps,   0:
+   #win.syms,   0:
+
+[win.copy.net]
+; copy this section for network setup
+   #net,        0:
+
+[win.copy.win386]
+; copy this section for setup on 386 machines
+   #net,        0:
+   #win.other,  0:system
+   #win.shell,  0:
+   #win.apps,   0:
+   #win.syms,   0:
+   #pwin386,    0:system
+
+[copy.himem]
+   4:HIMEM.SYS, "Himem Driver"
+
+[net]
+   2:CONTROL.INI,    "Windows User Files"
+   2:SMARTDRV.SYS
+   2:RAMDRIVE.SYS
+   2:emm386.exe
+   2:WINVER
+
+[win.other]
+   2:WINOLDAP.MOD,   "Windows Drivers"
+   2:WIN87EM.dll
+   2:t2.dll
+   2:sysedit.exe
+   2:commdlg.dll
+   2:ddeml.dll
+   2:olecli.dll
+   2:olesvr.dll
+   2:dosswap.exe
+   2:winswap.exe
+   2:setup.reg
+   2:SHELL.DLL
+   2:control.inf
+   2:apps.inf
+   2:toolhelp.dll
+   2:_default.pif
+   2:ver.dll
+
+[win.shell]
+   3:PROGMAN.EXE,    "Windows Program Manager"
+   3:TASKMAN.EXE,    "Windows Task Manager"
+   3:WINFILE.EXE,    "Windows File Manager"
+   2:CLIPBRD.EXE,    "Windows Clipboard Viewer"
+   2:CLIPBRD.HLP,    "Windows Clipboard Viewer help"
+   3:CONTROL.EXE,    "Windows Control Panel"
+   3:PIFEDIT.EXE,    "Windows PIF Editor"
+   3:REGEDIT.EXE,    "Windows Registration database"
+   3:PRINTMAN.EXE,   "Windows Print Manager"
+   2:MSD.EXE,        "Microsoft Diagnostics"
+   2:msd.ini
+   3:DOSPRMPT.PIF
+
+[win.apps]
+   3:CALC.EXE,       "Windows Calculator"
+   3:CALENDAR.EXE,   "Windows Calendar"
+   3:CARDFILE.EXE,   "Windows Cardfile"
+   3:CLOCK.EXE,      "Windows Clock"
+   3:DIGITAL.FON,    "Windows Clock"
+   3:NOTEPAD.EXE,    "Windows Notepad"
+   3:PBRUSH.EXE,     "Windows Paintbrush"
+   3:PBRUSH.DLL,     "Windows Paintbrush"
+   3:RECORDER.EXE,   "Windows Macro Recorder"
+   3:RECORDER.DLL,   "Windows Macro Recorder"
+   3:REVERSI.EXE,    "Windows Reversi"
+   4:SOL.EXE,        "Windows Solitaire"
+   3:TERMINAL.EXE,   "Windows Terminal"
+   3:WRITE.EXE,      "Windows Write"
+   3:MSDOS.EXE,      "MS-DOS Executive"
+   3:PACKAGER.EXE,
+
+[win.syms]
+   1:dosx.sym,         "Selected symbol files"
+   1:gdif.sym
+   1:kernelf.sym
+   1:krnl286f.sym
+   1:krnl386f.sym
+   1:userf.sym
+   1:win386.sym
+
+[pwin386]
+   4:WINOA386.MOD,     "386 Enhanced Mode files"
+   4:WIN386.PS2
+   4:WIN386.EXE
+   4:SWAPFILE.EXE
+
+;
+; Copy this section in win half if were doing a pmode setup on a 386 machine.
+;
+[pmode.386]
+   1:kernel.exe,       "386 Enhanced Mode files"
+   4:krnl286.exe
+
+;
+; Copy this section if were doing a rmode setup on a 386 machine.
+;
+[rmode.386]
+   4:dosx.exe,         "386 Enhanced Mode files"
+   4:krnl386.exe
+   4:krnl286.exe
+
+;
+; Copy these files if were doing a real mode setup on a 286 machine.
+;
+[rmode.286]
+   4:krnl286.exe,      "Standard Mode files"
+   4:dosx.exe
+
+[fonts]
+   5:SSERIFA.FON, "MS Sans Serif 8,10,12,14,18,24 (CGA res)", "200,96,48"
+   4:SSERIFB.FON, "MS Sans Serif 8,10,12,14,18,24 (EGA res)", "133,96,72"
+   4:SSERIFC.FON, "MS Sans Serif 8,10,12,14,18,24 (60 dpi)", "83,60,72"
+   4:SSERIFD.FON, "MS Sans Serif 8,10,12,14,18,24 (120 dpi)", "167,120,72"
+   4:SSERIFE.FON, "MS Sans Serif 8,10,12,14,18,24 (VGA res)", "100,96,96"
+   4:SSERIFF.FON, "MS Sans Serif 8,10,12,14,18,24 (8514/a res)", "100,120,120"
+
+   5:COURA.FON, "Courier 10,12,15 (CGA res)", "200,96,48"
+   4:COURB.FON, "Courier 10,12,15 (EGA res)", "133,96,72"
+   4:COURC.FON, "Courier 10,12,15 (60 dpi)", "83,60,72"
+   4:COURD.FON, "Courier 10,12,15 (120 dpi)", "167,120,72"
+   4:COURE.FON, "Courier 10,12,15 (VGA res)", "100,96,96"
+   4:COURF.FON, "Courier 10,12,15 (8514/a res)", "100,120,120"
+
+   5:SERIFA.FON, "MS Serif 8,10,12,14,18,24 (CGA res)", "200,96,48"
+   4:SERIFB.FON, "MS Serif 8,10,12,14,18,24 (EGA res)", "133,96,72"
+   4:SERIFC.FON, "MS Serif 8,10,12,14,18,24 (60 dpi)", "83,60,72"
+   4:SERIFD.FON, "MS Serif 8,10,12,14,18,24 (120 dpi)", "167,120,72"
+   4:SERIFE.FON, "MS Serif 8,10,12,14,18,24 (VGA res)", "100,96,96"
+   4:SERIFF.FON, "MS Serif 8,10,12,14,18,24 (8514/a res)", "100,120,120"
+
+   5:SYMBOLA.FON, "Symbol 8,10,12,14,18,24 (CGA res)", "200,96,48"
+   4:SYMBOLB.FON, "Symbol 8,10,12,14,18,24 (EGA res)", "133,96,72"
+   4:SYMBOLE.FON, "Symbol 8,10,12,14,18,24 (VGA res)", "100,96,96"
+   4:SYMBOLF.FON, "Symbol 8,10,12,14,18,24 (8514/a res)", "100,120,120"
+
+   4:SMALLB.FON, "Small (EGA res)", "133,96,72"
+   4:SMALLE.FON, "Small (VGA res)", "100,96,96"
+   4:SMALLF.FON, "Small (8514/a res)", "100,120,120"
+
+   4:ROMAN.FON, "Roman (All res)",   "CONTINUOUSSCALING"
+   4:SCRIPT.FON, "Script (All res)", "CONTINUOUSSCALING"
+   4:MODERN.FON, "Modern (All res)", "CONTINUOUSSCALING"
+
+[ttfonts]
+;
+;Font Header file, Description string,       Font file,     FontFamily/Flags
+;
+; Flags:  0000 = Normal weighted font.
+;         0100 = Bolded font.
+;         1000 = Italic font.
+;
+; NOTE: The first letter of each word in the font desctiption string needs
+;       to be capitalized.
+;
+5:arial.fon,  "Arial (Scalable)",                      5:arial.ttf,  "" 
+5:arialb.fon, "Arial Bold (Scalable)",                 5:arialb.ttf, "Arial0100"
+5:arialbi.fon,"Arial Bold Italic (Scalable)",          5:arialbi.ttf,"Arial1100"
+5:ariali.fon, "Arial Italic (Scalable)",               5:ariali.ttf, "Arial1000"
+5:cour.fon,   "Courier (Scalable)",                    5:cour.ttf,   ""
+5:courbd.fon, "Courier Bold (Scalable)",               5:courbd.ttf, "Courier0100"
+5:courbi.fon, "Courier Bold Italic (Scalable)",        5:courbi.ttf, "Courier1100"
+5:couri.fon,  "Courier Italic (Scalable)",             5:couri.ttf,  "Courier1000"
+5:times.fon,  "Times New Roman (Scalable)",            5:times.ttf,  ""
+5:timesb.fon, "Times New Roman Bold (Scalable)",       5:timesb.ttf, "Times New Roman0100"
+5:timesbi.fon,"Times New Roman Bold Italic (Scalable)",5:timesbi.ttf,"Times New Roman1100"
+5:timesi.fon, "Times New Roman Italic (Scalable)",     5:timesi.ttf, "Times New Roman1000"
+5:symbol.fon, "Symbol (Scalable)",                     5:symbol.ttf, ""
+
+[new.groups]
+StartUp
+
+[progman.groups]
+Main,1
+Accessories
+Games
+StartUp
+
+[Main]
+"File Manager",   WINFILE.EXE
+"Control Panel",  CONTROL.EXE
+"Print Manager",  printman.exe
+"Clipboard Viewer",      CLIPBRD.EXE
+"DOS Prompt",     DOSPRMPT.PIF, PROGMAN.EXE, 1
+"Windows Setup",  SETUP.EXE
+"PIF Editor",     PIFEDIT.EXE
+"Read Me",        "NOTEPAD.EXE README.TXT"
+
+[Accessories]
+"Write",          WRITE.EXE
+"Paintbrush",     PBRUSH.EXE
+"Terminal",       TERMINAL.EXE
+"Notepad",        NOTEPAD.EXE
+"Recorder",       RECORDER.EXE
+"Cardfile",       CARDFILE.EXE
+"Calendar",       CALENDAR.EXE
+"Calculator",     CALC.EXE
+"Clock",          CLOCK.EXE
+"Packager",	  PACKAGER.EXE
+
+[Games]
+"Solitaire",      SOL.EXE
+"Reversi",        REVERSI.EXE
+
+[StartUp]
+
+; If any of these drivers are found in the config.sys file, Setup removes them.
+[compatibility]
+   vdisk.sys
+   cache.sys
+   icache.sys
+   hpemm386.sys
+   hpemm486.sys
+   ramtype.sys
+   pcsx2ems.sys
+   xma2ems.sys
+
+; Lim 4.0 drivers that we know about and will replace if found.
+[lim]
+   cemm.sys
+   iemm.sys
+   ilim386.sys
+   386max.sys
+   qemm.sys
+   emm386.sys
+   pcsxmaem.sys
+   xmaem.sys
+
+; Disk Caching driver that we know about and will replace if found.
+[diskcache]
+   smartdrv.sys
+   cache.sys
+   ibmcache.sys
+   icache.sys
+
+; Virtual or Ram disk emulation drivers that we know about and will replace
+; if found.
+[ramdrive]
+   ramdrive.sys
+   vdisk.sys
+
+[ini.upd.31]
+;
+; .ini file,  section,  old line to be replaced,  new line.
+;
+; If the "old line to be replaced" field is empty, setup will assume that
+; the new line is to be added.
+;
+  system.ini, 386Enh,          "keyboard=bpvkd.386",  "keyboard=*vkd"
+  system.ini, 386Enh,          "device=vpicda.386",   "device=*vpicd"
+  system.ini, 386Enh,          "device=*vhd"      ,   "device=*blockdev"
+  system.ini, 386Enh,                             ,   "device=*pagefile"
+  win.ini   , FontSubstitutes,			  ,   "Helv=MS Sans Serif"
+  win.ini   , FontSubstitutes,			  ,   "Tms Rmn=MS Serif"
+  win.ini   , FontSubstitutes,			  ,   "Courier=Courier New"
+  win.ini   , FontSubstitutes,			  ,   "Times=Times New Roman"
+  win.ini   , FontSubstitutes,			  ,   "Helvetica=Arial"
+;
+; The following lines will cause the DOS half of setup to effectivly
+; rename the [Fonts] section in win.ini to [OldFonts]. We do this in
+; a somewhat round-about fashion by adding the [OldFonts] string to the
+; [Fonts] section and then deleting the [Fonts] section string. Later,
+; in the windows half of setup, we will rename [OldFonts] back to [Fonts].
+;
+  win.ini   , Fonts,                              ,   "[OldFonts]"
+  win.ini   , Fonts,           "[Fonts]"          ,
+
+[wininiupdate]
+   extensions,pcx,"pbrush.exe ^.pcx"
+   extensions,bmp,"pbrush.exe ^.bmp"
+   extensions,rec,"recorder.exe ^.rec"
+   ports,FILE:,""
+   ports,LPT1.OS2:,""
+   ports,LPT2.OS2:,""
+   ports,COM3:,"9600,n,8,1"
+   ports,COM4:,"9600,n,8,1"
+   windows,device,""
+   windows,documents,"txt"
+   windows,programs,"pif exe com bat"
+
+[blowaway]
+   this line needed
+
+[system]
+; The various SYSTEM.DRV, SOUND.DRV, COMM.DRV
+;
+; These   are the   drivers   which may vary from system to system,
+; but are selected only   by the [machine] menu -- they do not have
+; special menus   for their selection.
+system   =    1:system.drv
+sound    =    1:sound.drv
+comm     =    1:comm.drv
+hpsystem =    2:hpsystem.drv
+
+[machine]
+; This section defines default machine selections.  The   system
+; description from each   entry will appear in the initial machine
+; selection menu of Setup.
+; 
+; An * means that setup will use the device specified here and override 
+; the detected device, this applies to keyboards, mice, and displays.
+;
+; Each entry contains a   descriptive line for the system-selection menu,
+; followed by the filenames of the drivers in fixed order.
+;
+; PLEASE READ THIS. Do not change Machine order
+;
+;      Field      1         2           3        4         5          6         7          8         9             10     11
+; prof_str      = Desc Str, System drv, kbd drv, kbd type, mouse drv, disp drv, sound drv, comm drv, himem switch, ebios, cookies
+;
+ibm_compatible  = "MS-DOS or PC-DOS System",system,kbd,t4s0enha,nomouse,egahires,sound,comm,,ebios,
+ast_386_486     = "All 80386 and 80486 based AST machines",system,kbd,t4s0enha,nomouse,egahires,sound,comm,,ebios,ast_cookz
+at_and_t        = "AT&T PC",system,kbd,t4s0enha,nomouse,*olibw,sound,comm,,ebios,
+everex_386_25   = "Everex Step 386/25 (or Compatible)",system,kbd,t4s0enha,nomouse,egahires,sound,comm,,ebios,everex_cookz
+hewlett_packard = "All Hewlett-Packard machines",hpsystem,kbdhp,t4s0enha,hpmouse,egahires,sound,comm,,hpebios,
+ibm_ps2_70p     = "IBM PS/2 Model 70P",system,kbd,t4s0enha,nomouse,*vga,sound,comm,,ebios,
+ibm_ps2_l40sx   = "IBM PS/2 Model L40sx",system,kbd,*t4s0enha,nomouse,vga,sound,comm,,ebios,ibml40_cookz
+ncr_386sx       = "NCR PC386SX",system,kbd,t4s0enha,nomouse,egahires,sound,comm,,ebios,ncr386sx_cookz
+nec_pm_sx+      = "NEC PowerMate SX Plus",system,kbd,t4s0enha,nomouse,egahires,sound,comm,,ebios,nec_pm_cookz
+nec_prospeed    = "NEC ProSpeed 386",system,kbd,t4s0enha,nomouse,*egahires,sound,comm,,ebios,
+toshiba_1200xe  = "Toshiba 1200XE",system,kbd,t4s0enha,nomouse,egahires,sound,comm,"TOSHIBA",ebios,
+toshiba_1600    = "Toshiba 1600",system,kbd,t4s0enha,nomouse,egahires,sound,comm,"TOSHIBA",ebios,
+toshiba_5200    = "Toshiba 5200",system,kbd,t4s0enha,nomouse,egahires,sound,comm,,ebios,t5200_cookz
+zenith_386      = "All 80386 based Zenith machines",system,kbd,t4s0enha,nomouse,egahires,sound,comm,,ebios,zen386_cookz
+
+;
+; Cookies as specified in machine section
+;
+; ini file, section, cookie, needed file
+;
+[ast_cookz]
+system.ini,386enh,"emmexclude=E000-EFFF",
+
+[everex_cookz]
+system.ini,386enh,"8042ReadCmd=A2,1,F",
+system.ini,386enh,"8042ReadCmd=A3,1,F",
+system.ini,386enh,"8042WriteCmd=B3,8,F",
+
+[ibml40_cookz]
+system.ini,386enh,"emmexclude=E000-EFFF",
+system.ini,386enh,"DMAbuffersize=64"
+
+
+[ncr386sx_cookz]
+system.ini,386enh,"emmexclude=E000-EFFF",
+system.ini,386enh,"emmexclude=C600-C7FF",
+
+[nec_pm_cookz]
+system.ini,386enh,"VirtualHDirq=NO",
+
+[t5200_cookz]
+system.ini,386enh,"emmexclude=C000-C7FF",
+
+[zen386_cookz]
+system.ini,386enh,"emmexclude=E000-EFFF",
+
+[special_adapter]
+eitherlink  = DMAbuffersize,32  ; Needed if EitherLink MC is detected.
+
+[ebios]
+ebios       = x:*ebios               ; Required for most 386 machines.
+hpebios     = 2:hpebios.386,x:*ebios ; Required for HP 386 machines.
+
+;
+; Language DLL must be installed for non US installation.
+;
+; profile = language DLL, DLL description, gunters secret code
+;
+[language]
+dan = 2:langsca.dll , "Danish"                  ,1030
+dut = 2:langdut.dll , "Dutch"                   ,1043
+usa =		    , "English (American)"      ,1033
+eng = 2:langeng.dll , "English (International)" ,2057
+fin = 2:langsca.dll , "Finnish"                 ,1035
+frn = 2:langfrn.dll , "French"                  ,1036
+fcf = 2:langeng.dll , "French Canadian"         ,3084
+ger = 2:langger.dll , "German"                  ,1031
+ice = 2:langsca.dll , "Icelandic"               ,1039
+itn = 2:langeng.dll , "Italian"                 ,1040
+nor = 2:langsca.dll , "Norwegian"               ,1044
+por = 2:langeng.dll , "Portuguese"              ,2070
+spa = 2:langspa.dll , "Spanish"                 ,1034
+swe = 2:langsca.dll , "Swedish"                 ,1053

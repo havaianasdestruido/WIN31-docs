@@ -1,0 +1,7 @@
+all:
+        cd src
+        $(MAKE) -f pclsrc
+        cd ..\rc
+        $(MAKE) -f pclrc
+        cd ..
+        $(MAKE) -f hppcl5a

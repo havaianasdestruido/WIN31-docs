@@ -1,0 +1,305 @@
+#include "..\\resource.h"
+#include "..\\nocrap.h"
+#undef NOCTLMGR
+#undef NOWINSTYLES
+#include "windows.h"
+#include "..\\tables.h"
+
+#define MYOPTFONT17 317
+#define MYOPTFONT18 318
+#define MYOPTFONT19 319
+#define MYOPTFONT20 320
+#define MYOPTFONT21 321
+#define MYOPTFONT22 322
+#define MYOPTFONT23 323
+#define MYOPTFONT24 324
+#define MYOPTFONT25 325
+#define MYOPTFONT26 326
+#define MYOPTFONT27 327
+
+/* resident         */
+1   MYFONT   f850085.efm
+2   MYFONT   f850011.efm
+3   MYFONT   f850254.efm
+4   MYFONT   f850159.efm
+
+/* Universal        */
+1   MYOPTFONT1  f86.efm
+2   MYOPTFONT1  f112.efm
+3   MYOPTFONT1  f18.efm
+4   MYOPTFONT1  f25.efm
+5   MYOPTFONT1  f87.efm
+6   MYOPTFONT1  f109.efm
+7   MYOPTFONT1  "5687-10.efm"
+8   MYOPTFONT1  "5707-10.efm"
+9   MYOPTFONT1  "5815-10.efm"
+10  MYOPTFONT1  "34103-10.efm"
+11  MYOPTFONT1  "34123-10.efm"
+12  MYOPTFONT1  "34231-10.efm"
+
+/* Italic           */
+1   MYOPTFONT2  f850018.efm
+2   MYOPTFONT2  f850092.efm
+3   MYOPTFONT2  f850223.efm
+4   MYOPTFONT2  f850155.efm
+
+/* Prestige         */
+1   MYOPTFONT3  f850012.efm
+2   MYOPTFONT3  f850086.efm
+3   MYOPTFONT3  f850256.efm
+4   MYOPTFONT3  f850164.efm
+
+/* Letter Gothic    */
+1   MYOPTFONT4  f36.efm
+2   MYOPTFONT4  f87.efm
+3   MYOPTFONT4  f110.efm
+4   MYOPTFONT4  f109.efm
+
+/* Delegate         */
+1   MYOPTFONT5  f2.efm
+2   MYOPTFONT5  f95.efm
+3   MYOPTFONT5  f158.efm
+4   MYOPTFONT5  f160.efm
+5   MYOPTFONT5  f162.efm
+
+/* Script           */
+1   MYOPTFONT6  f84.efm
+2   MYOPTFONT6  f96.efm
+3   MYOPTFONT6  f157.efm
+
+/* Orator           */
+1   MYOPTFONT7  f435.efm
+2   MYOPTFONT7  f434.efm
+3   MYOPTFONT7  f5.efm
+
+/* Compressed       */
+1   MYOPTFONT8  f221.efm
+2   MYOPTFONT8  f222.efm
+3   MYOPTFONT8  f255.efm
+4   MYOPTFONT8  f281.efm
+5   MYOPTFONT8  f285.efm
+6   MYOPTFONT8  f91.efm
+
+/* Testimonial      */
+1   MYOPTFONT9  "5943-18.efm"
+2   MYOPTFONT9  "5943-14.efm"
+3   MYOPTFONT9  "5943-12.efm"
+
+/* Engravers' Old English */
+1   MYOPTFONT10  "37431-18.efm"
+2   MYOPTFONT10  "37431-14.efm"
+3   MYOPTFONT10  "37431-12.efm"
+
+/* Times Roman      */
+1   MYOPTFONT11  "f5707-18.efm"
+2   MYOPTFONT11  "f5707-14.efm"
+3   MYOPTFONT11  "f5687-12.efm"
+
+/* Times Roman      */
+1   MYOPTFONT12  "f5707-10.efm"
+2   MYOPTFONT12  "f5815-10.efm"
+3   MYOPTFONT12  "f5687-10.efm"
+4   MYOPTFONT12  "f5835-10.efm"
+5   MYOPTFONT12  "f5687-8.efm"
+6   MYOPTFONT12  "f5687-6.efm"
+
+/* Helvetica        */
+1   MYOPTFONT13  "34123-18.efm"
+2   MYOPTFONT13  "34123-14.efm"
+3   MYOPTFONT13  "34103-12.efm"
+
+/* Helvetica        */
+1   MYOPTFONT14  "34103-10.efm"
+2   MYOPTFONT14  "34123-10.efm"
+3   MYOPTFONT14  "34231-10.efm"
+4   MYOPTFONT14  "34251-10.efm"
+5   MYOPTFONT14  "34103-8.efm"
+6   MYOPTFONT14  "34103-6.efm"
+
+/* Cursive          */
+1   MYOPTFONT15  "41803-18.efm"
+2   MYOPTFONT15  "41803-14.efm"
+3   MYOPTFONT15  "41783-12.efm"
+
+/* Palatino         */
+1   MYOPTFONT16  "6219-18.efm"
+2   MYOPTFONT16  "6219-14.efm"
+3   MYOPTFONT16  "6199-12.efm"
+
+/* Palatino         */
+1   MYOPTFONT17 "6199-10.efm"
+2   MYOPTFONT17 "6219-10.efm"
+3   MYOPTFONT17 "6327-10.efm"
+4   MYOPTFONT17 "6347-10.efm"
+5   MYOPTFONT17 "6199-8.efm"
+6   MYOPTFONT17 "6199-6.efm"
+
+/* Optima           */
+1   MYOPTFONT18 "33355-18.efm"
+2   MYOPTFONT18 "33355-14.efm"
+3   MYOPTFONT18 "33335-12.efm"
+
+/* Optima           */
+1   MYOPTFONT19  "33335-10.efm"
+2   MYOPTFONT19  "33355-10.efm"
+3   MYOPTFONT19  "33463-10.efm"
+4   MYOPTFONT19  "33483-10.efm"
+5   MYOPTFONT19  "33335-8.efm"
+6   MYOPTFONT19  "33335-6.efm"
+
+/* Century School Book */
+1   MYOPTFONT20 "16971-18.efm"
+2   MYOPTFONT20 "16971-14.efm"
+3   MYOPTFONT20 "16951-12.efm"
+
+/* Century School Book */
+1   MYOPTFONT21 "16951-10.efm"
+2   MYOPTFONT21 "16971-10.efm"
+3   MYOPTFONT21 "17079-10.efm"
+4   MYOPTFONT21 "17099-10.efm"
+5   MYOPTFONT21 "16951-8.efm"
+6   MYOPTFONT21 "16951-6.efm"
+
+/* Goudy Old Style */
+1   MYOPTFONT22 "4939-18.efm"
+2   MYOPTFONT22 "4939-14.efm"
+3   MYOPTFONT22 "4919-12.efm"
+
+/* Goudy Old Style */
+1   MYOPTFONT23 "4919-10.efm"
+2   MYOPTFONT23 "4939-10.efm"
+3   MYOPTFONT23 "5047-10.efm"
+4   MYOPTFONT23 "5067-10.efm"
+5   MYOPTFONT23 "4919-8.efm"
+6   MYOPTFONT23 "4919-6.efm"
+
+/* Baskerville      */
+1   MYOPTFONT24 "8523-18.efm"
+2   MYOPTFONT24 "8523-14.efm"
+3   MYOPTFONT24 "8503-12.efm"
+
+/* Baskerville      */
+1   MYOPTFONT25 "8503-10.efm"
+2   MYOPTFONT25 "8523-10.efm"
+3   MYOPTFONT25 "8631-10.efm"
+4   MYOPTFONT25 "8651-10.efm"
+5   MYOPTFONT25 "8503-8.efm"
+6   MYOPTFONT25 "8503-6.efm"
+
+/* Futura           */
+1   MYOPTFONT26 "33601-18.efm"
+2   MYOPTFONT26 "33601-14.efm"
+3   MYOPTFONT26 "33591-12.efm"
+
+/* Futura           */
+1   MYOPTFONT27 "33591-10.efm"
+2   MYOPTFONT27 "33601-10.efm"
+3   MYOPTFONT27 "33719-10.efm"
+4   MYOPTFONT27 "33729-10.efm"
+5   MYOPTFONT27 "33591-8.efm"
+6   MYOPTFONT27 "33591-6.efm"
+
+1   PRINTER0  trans.dat
+2   PRINTER0  command.dat
+3   PRINTER0  tables.dat
+
+
+
+STRINGTABLE
+BEGIN
+
+	MODULENAME "IBM4019"
+	APPNAME    "IBM4019"
+	VERSION    " v3.06"
+	DLG_TEMP   "dtMODE"
+	FONTLIB_ID "sf4019.exe"        /* font installer file name */
+	FONT_PROC1 "SoftFontInstall"    /* font installer proc name */
+	ST_RASTER_FONTS "Tru&eType fonts as Graphics"
+
+	FIRST_FAMILY+0 "Universal"
+	FIRST_FAMILY+1 "Italic"
+	FIRST_FAMILY+2 "Prestige"
+	FIRST_FAMILY+3 "Letter Gothic"
+	FIRST_FAMILY+4 "Delegate"
+	FIRST_FAMILY+5 "Script"
+	FIRST_FAMILY+6 "Orator"
+	FIRST_FAMILY+7 "Compressed"
+	FIRST_FAMILY+8 "Testimonial         12, 14, 18"
+	FIRST_FAMILY+9 "Engravers' Old Eng  12, 14, 18"
+	FIRST_FAMILY+10 "Times Roman         12, 14, 18"
+	FIRST_FAMILY+11 "Times Roman          6,  8, 10"
+	FIRST_FAMILY+12 "Helvetica           12, 14, 18"
+	FIRST_FAMILY+13 "Helvetica            6,  8, 10"
+	FIRST_FAMILY+14 "Cursive             12, 14, 18"
+	FIRST_FAMILY+15 "Palatino            12, 14, 18"
+	FIRST_FAMILY+16 "Palatino             6,  8, 10"
+	FIRST_FAMILY+17 "Optima              12, 14, 18"
+	FIRST_FAMILY+18 "Optima               6,  8, 10"
+	FIRST_FAMILY+19 "Century School Book 12, 14, 18"
+	FIRST_FAMILY+20 "Century School Book  6,  8, 10"
+	FIRST_FAMILY+21 "Goudy Old Style     12, 14, 18"
+	FIRST_FAMILY+22 "Goudy Old Style      6,  8, 10"
+	FIRST_FAMILY+23 "Baskerville         12, 14, 18"
+	FIRST_FAMILY+24 "Baskerville          6,  8, 10"
+	FIRST_FAMILY+25 "Futura              12, 14, 18"
+	FIRST_FAMILY+26 "Futura               6,  8, 10"
+
+	NUM_CARTS  "5"
+
+	0x8000 "Envelope  7 3/4"
+	0x8001 "Envelope  9"
+	0x8002 "Envelope  10"
+	0x8003 "Envelope  DL"
+	0x8004 "Envelope  C5"
+	0x8005 "Envelope  B5"
+
+END
+
+#define TABGRP  WS_TABSTOP | WS_GROUP
+
+dtMODE DIALOG 0, 0,  245, 165
+/*  page printer */
+	STYLE   WS_POPUP | WS_DLGFRAME
+	CAPTION "  "
+BEGIN
+	DEFPUSHBUTTON  "",   IDOK,         203,  8, 32, 14, TABGRP
+	PUSHBUTTON   "", IDCANCEL,     203, 23, 32, 14, TABGRP
+	CTEXT        "", GVERSION,    201, 39, 36, 14
+
+	LTEXT        "", GRAPH_RES_LABEL, 10,  4, 110, 8
+	LISTBOX      GRAPH_RES,       10, 15, 110, 24, LBS_STANDARD | TABGRP
+
+	LTEXT        "", COPIES_LABEL,  130, 17, 32, 10
+	EDITTEXT                         COPIES,165, 15, 20, 12, TABGRP
+
+	LTEXT        "", PAPER_SOURCE_LABEL,  10, 49, 100, 8
+	LISTBOX      PAPER_SOURCE,         10, 60, 100, 32, LBS_STANDARD | TABGRP
+
+	LTEXT        "",FONTS_LABEL, 120, 49, 115, 8
+	LISTBOX      FONT_FAMILY, 120, 60,115, 32, LBS_STANDARD | TABGRP | LBS_MULTIPLESEL
+
+	LTEXT        "",PRINTER_LABEL, 120, 49, 115, 8
+	LISTBOX      PRINTER,      120, 60,115, 32, LBS_STANDARD | TABGRP
+
+	GROUPBOX,    "", ORIENTATION_LABEL,  10, 105, 60, 37, WS_GROUP
+	RADIOBUTTON  "", PORTRAIT,        15, 118, 50, 10, WS_GROUP
+	RADIOBUTTON  "",  LANDSCAPE,     15, 129, 50, 10
+
+	LTEXT        "", PAPER_WIDTH_LABEL,  80,100, 95, 8
+	LISTBOX      PAPER_WIDTH,   80, 110, 95, 32, LBS_STANDARD | TABGRP
+
+	PUSHBUTTON   "",   ID_FONTS,      203, 110, 32, 14, TABGRP
+
+	CHECKBOX     "",RASTER_FONTS, 10, 143, 215, 10, TABGRP
+	LTEXT        "",INFO1, 10, 155, 225, 8
+/*    LTEXT        "",INFO2, 10, 155, 225, 8*/
+
+END
+
+ABOUTBOX DIALOG 20, 20, 180, 100
+STYLE WS_POPUP | WS_DLGFRAME
+BEGIN
+    DEFPUSHBUTTON "OK"                         IDOK,140, 60,  30,14, WS_GROUP
+END
+
+#include "minidrv.rcv"

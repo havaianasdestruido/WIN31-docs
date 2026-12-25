@@ -1,0 +1,6 @@
+### 8514 preview font...
+smallf.fon:  smallf.lnk smallf.def helvf3.fnt helvf4.fnt helvf5.fnt \
+             helvf6.fnt helvf7.fnt smallf.rc smallf.rcv
+        ..\..\link4 @smallf.lnk
+        rc -30 -k smallf.rc smallf.fon
+        del smallf.res

@@ -1,0 +1,6 @@
+minidriv modname
+hpdskjet.exe/ALIGN:16
+hpdskjet.map/map
+slibcew libw /NOD
+hpdskjet.def
+

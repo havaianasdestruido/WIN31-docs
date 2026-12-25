@@ -1,0 +1,56 @@
+#international mods
+#note INTL_SRC, and LANG are external macros set by international
+
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!IFDEF DBCS
+RES_DIR=.\messages\$(DBCS)
+DBCS_IMELIB=winnls.lib
+!ENDIF
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\shell\taskman
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+#international mods
+!IFNDEF LANG
+target: taskman.exe
+!ELSE
+target: taskman.itl
+!ENDIF
+
+#international mods
+!IFNDEF LANG
+taskman.rc: $(RES_DIR)\taskman.rc
+    copy $(RES_DIR)\taskman.rc
+
+taskman.rcv: $(RES_DIR)\taskman.rcv
+    copy $(RES_DIR)\taskman.rcv
+
+taskman.res:  taskman.rc taskman.rcv
+    rc -r taskman.rc
+!ELSE
+taskman.res:
+    copy $(RES_DIR)\taskman.res
+!ENDIF
+
+tmnocrt.obj:	tmnocrt.asm
+    masm -W2 tmnocrt.asm;
+
+taskman.obj:	taskman.c taskman.h
+    cl -c -Gsw -G2 -Oase -W3 -Zp taskman.c
+
+taskman.exe:	taskman.obj taskman.res taskman.def
+    link taskman,,,snocrt libw slibcew $(DBCS_IMELIB),taskman.def/align:16/map/noe/NOD
+    rc -31 taskman.res
+    mapsym taskman.map taskman.sym
+
+#international mods
+iclean:
+    del *.rc
+    del *.res
+    del *.rcv
+
+taskman.itl: iclean taskman.res
+    copy $(EXE_DIR)\taskman.exe taskman.$(LANG)
+    rc -31 taskman.res taskman.$(LANG)

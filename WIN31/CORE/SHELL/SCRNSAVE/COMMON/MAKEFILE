@@ -1,0 +1,56 @@
+!ifndef DEBUG
+CLOPT  =-Ox
+MASMOPT=
+LINKOPT=
+RCOPT  =
+!else
+CLOPT  =-Ox -Zi -DDEBUG
+MASMOPT=-Zipd
+LINKOPT=/CO/LI/NOPACK
+RCOPT  =-DDEBUG
+!endif
+CC  = cl -c -W3 -AS -G2sw -nologo -Zp -I..\common $(CLOPT)
+ASM = masm -Mx -t -D?QUIET $(MASMOPT)
+LINK= link /NOD/NOE/MAP $(LINKOPT)
+
+RC  = rc $(RCOPT)
+
+OBJ  = skeleton.obj cparrow.obj password.obj
+LIBS = libw slibcew
+
+.c.obj:
+    $(CC) $*.c
+
+.asm.obj:
+    $(ASM) $*;
+
+goal: scrnsave.lib
+
+scrnsave.dlg:
+    copy messages\usa\scrnsave.dlg
+
+password.obj:  password.c scrnsave.dlg scrnsave.h
+    $(CC) $*.c
+
+skeleton.obj:  skeleton.c cparrow.h scrnsave.h comstrin.h
+    $(CC) $*.c
+
+scrnsave.lib: $(OBJ) makefile
+    -del scrnsave.lib
+        lib scrnsave.lib + skeleton.obj + cparrow.obj + password.obj;
+
+clean:
+    del scrnsave.lib
+    del *.obj
+
+depend:
+    mv makefile makefile.old
+    sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+    del makefile.old
+    echo # START Dependencies >> makefile
+    includes -l *.c *.asm >> makefile
+    echo # END Dependencies >> makefile
+
+# START Dependencies  
+cparrow.obj:  cparrow.c cparrow.h
+# END Dependencies  

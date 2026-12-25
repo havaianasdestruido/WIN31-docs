@@ -1,0 +1,43 @@
+Documentation for common routines in dlgsave.*
+
+1.  DlgInitSaveAs
+    VOID    PASCAL far DlgInitSaveAs(hDlg, idEdit, idPath, pof)
+    HWND    hDlg;
+    int     idEdit;
+    int     idPath;
+    OFSTRUCT *pof;
+
+        This routine initializes a "standard" save as dialog box.
+        Saveas box must include edit field which gets filename,
+        static field which shows current directory and ok/cancel buttons.
+        This routine puts the current directory string in the static (path)
+        field and initializes the edit field with the proposed filename to
+        save.  There are three cases:
+            a)  No file has ever been opened.  Edit field is left empty,
+            and ok button is disabled.
+            b)  A file has been opened in the current directory,  The edit
+            field is initialized with the filename (not including pathname.)
+            c)  A file has been opened in another directory.  The edit
+            field is initialized with the fully qualified pathname/filename.
+
+
+        Input
+            hDlg is window handle to dialog box
+            idEdit is id of edit field.
+            idPath is id of static (path) field.
+            pof is pointer to reopen buffer used by open file.  This buffer
+                must have been initialized by openfile.
+
+        ALSO, IT IS ASSUMED that saveas dialog box has an "Ok" button
+        with id = IDOK. */
+
+
+2.  PFileInPath
+    char * PASCAL far PFileInPath(sz)
+    char *sz;
+
+    Given filename which may or may not include a path, return pointer to
+    filename (not including path part.) */
+
+    Input
+        sz is pointer to zero terminated string containing path/file.

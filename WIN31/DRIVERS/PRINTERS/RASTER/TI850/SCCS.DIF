@@ -1,0 +1,281 @@
+
+Changes made by LINSH at17:40:18 19 Sep 1985
+----------ti850.rc
+1      MYFONT    Pica10.fnt
+2      MYFONT    Pica5.fnt
+
+
+----------h:\windows\oem\raster\ti850\ti850.rc
+1      MYFONT    Pica17.fnt
+2      MYFONT    Pica10.fnt
+3      MYFONT    Pica8.fnt
+4      MYFONT    Pica5.fnt
+
+
+-----------------------------------------------
+
+----------ti850.rc
+    DEFPUSHBUTTON "Ok",       IDOK,       10, 32, 32, 14, TABGRP
+    PUSHBUTTON    "Cancel",   IDCANCEL,   45, 32, 32, 14, TABGRP
+END
+
+----------h:\windows\oem\raster\ti850\ti850.rc
+    DEFPUSHBUTTON "OK",       IDOK,       10, 32, 32, 14, TABGRP
+    PUSHBUTTON    "Cancel",   IDCANCEL,   45, 32, 32, 14, TABGRP
+END
+
+Changes made by PAULK at11:56:48 26 Dec 19852c2
+<     rc -r ti850.rc	   .
+---
+>     rc -r ti850.rc         .
+7,8c7,8
+< reset.obj:	..\reset.c
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT ..\reset.c
+---
+> reset.obj:      ..\reset.c
+>     cc -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT ..\reset.c
+10,11c10,11
+< physical.obj:	  physical.c
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT physical.c
+---
+> physical.obj:     ..\epson\physical.c
+>     cc -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT ..\epson\physical.c
+14c14
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT ..\stubs.c
+---
+>     cc -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT ..\stubs.c
+16,17c16,17
+< devmode.obj:	..\epson\devmode.c
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\lib -NT _TEXT -I..\epson ..\epson\devmode.c
+---
+> devmode.obj:    ..\epson\devmode.c
+>     cc -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\lib -NT _TEXT -I..\epson ..\epson\devmode.c
+19,20c19,20
+< control.obj:	control.c
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT control.c
+---
+> control.obj:    ..\epson\control.c
+>     cc -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT ..\epson\control.c
+23c23
+<     cc -u -d -c -Alnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _CHAR ..\realize.c
+---
+>     cc -d -c -Alnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _CHAR ..\realize.c
+25,26c25,26
+< chphys.obj:	..\epson\chphys.c
+<     cc -u -d -c -Alnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _CHAR ..\epson\chphys.c
+---
+> chphys.obj:     ..\epson\chphys.c
+>     cc -d -c -Alnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _CHAR ..\epson\chphys.c
+29,30c29,30
+< 		physical.obj stubs.obj control.obj reset.obj realize.obj \
+< 		chphys.obj
+---
+>                 physical.obj stubs.obj control.obj reset.obj realize.obj \
+>                 chphys.obj
+
+Changes made by PAULK at11:56:48 26 Dec 1985
+Changes made by PAULK at11:56:48 26 Dec 1985
+Changes made by PAULK at11:56:48 26 Dec 1985
+Changes made by PAULK at11:56:48 26 Dec 1985
+Changes made by LINSH at14:36:18 28 Dec 19852c2
+<     rc -r ti850.rc         .
+---
+>     rc -r ti850.rc	   .
+7c7
+< reset.obj:      ..\reset.c
+---
+> reset.obj:	..\reset.c
+10,11c10,11
+< physical.obj:   ..\epson\physical.c
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT ..\epson\physical.c
+---
+> physical.obj:	  physical.c
+>     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT physical.c
+16c16
+< devmode.obj:    ..\epson\devmode.c
+---
+> devmode.obj:	..\epson\devmode.c
+19,20c19,20
+< control.obj:    ..\epson\control.c
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT ..\epson\control.c
+---
+> control.obj:	control.c
+>     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT control.c
+25c25
+< chphys.obj:     ..\epson\chphys.c
+---
+> chphys.obj:	..\epson\chphys.c
+28,33c28,30
+< data.obj: control.dat trans.dat  ..\epson\data.c
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I\windows\oem -I..\epson -NT _CHAR ..\epson\data.c
+< 
+< ti850.drv:  ti850.lnk ti850.def epson.obj devmode.obj \
+<                 physical.obj stubs.obj control.obj reset.obj realize.obj \
+<                 chphys.obj data.obj
+---
+> ti850.drv:  ti850.res ti850.lnk ti850.def epson.obj devmode.obj \
+> 		physical.obj stubs.obj control.obj reset.obj realize.obj \
+> 		chphys.obj
+36,37d32
+< 
+< ti850.drv:   ti850.exe ti850.res
+40,41c35
+< 
+< 
+---
+>     command /c del ti850.exe
+
+Changes made by LINSH at14:36:18 28 Dec 19858c8
+< dtMODE DIALOG 48, 48, 170, 68
+---
+> dtMODE DIALOG 20, 20,  140,  50
+11,15c11,14
+< Begin
+<     GROUPBOX        "Paper Format" , -1,     8, 10, 70, 44, WS_GROUP
+<     RADIOBUTTON     "Letter",   LETTER,     13, 21, 64, 10, WS_GROUP
+<     RADIOBUTTON     "DIN A4",   DINA4,      13, 31, 64, 10
+<     RADIOBUTTON     "Fanfold",  FANFOLD,    13, 41, 64, 10
+---
+> BEGIN
+>     GROUPBOX,    "Orientation", -1,       8,  5, 70, 37, WS_GROUP
+>     RADIOBUTTON  "Portrait", PORTRAIT,   13, 18, 58, 10, WS_GROUP
+>     RADIOBUTTON  "Landscape",LANDSCAPE,  13, 28, 58, 10
+17,23c16,18
+<     GROUPBOX        "Orientation", -1,      90,  3, 72, 34, WS_GROUP
+<     RADIOBUTTON     "Portrait", PORTRAIT,   95, 14, 58, 10, WS_GROUP
+<     RADIOBUTTON     "Landscape",LANDSCAPE,  95, 24, 58, 10
+< 
+<     DEFPUSHBUTTON   "Ok",       IDOK,       90,  46, 32, 14, TABGRP
+<     PUSHBUTTON      "Cancel",   IDCANCEL,  130,  46, 32, 14, TABGRP
+< End
+---
+>     DEFPUSHBUTTON"OK",       IDOK,       90, 10, 32, 14, TABGRP
+>     PUSHBUTTON   "Cancel",   IDCANCEL,   90, 30, 32, 14, TABGRP
+> END
+
+Changes made by LINSH at14:36:18 28 Dec 198573c73
+< near PASCAL char_out(LPDEVICE, unsigned char, short, short);
+---
+> near PASCAL char_out(LPDEVICE, char, short, short);
+77,82d76
+< 
+< extern short pcsbtab[];
+< extern PAPERFORMAT PaperFormat[];
+< extern BYTE Trans[];
+< extern BYTE Trans_width[];
+< extern ESCAPECODE escapecode;
+
+Changes made by LINSH at14:36:18 28 Dec 19850a1,14
+> short pcdtab[] = {
+> 0x30, 0x200, 0x32, 0x0, 0x32, 0x200, 0xff00, 0x34,
+> 0x0, 0x34, 0x200, 0x5500, 0x36, 0x0, 0x36, 0x0,
+> 0x0, 0x36, 0x0, 0x36, 0x0, 0x36, 0x0, 0x36,
+> 0x0, 0x36, 0x0, 0x36, 0x0, 0x36, 0x0, 0x36,
+> 0x0, 0x36, 0x0,
+> 0x36, 0x200, 0x38, 0x200, 0x3a, 0x4, 0x3a, 0x0,
+> 0x3a, 0x2, 0x0, 0x3a, 0x0, 0x3a, 0x2, 0x0,
+> 0x3a, 0x0, 0x3a, 0x2, 0x0, 0x3a, 0x0, 0x3a,
+> 0x2, 0x0, 0x3a, 0x0, 0x3a, 0x2, 0x0, 0x3a,
+> 0x0, };
+> 
+> #define PCSDMAX 78;
+> 
+8,76c22,29
+< /* array of constants for different paper formats */
+< /* in the order letter, fanfold, dina4, letter(landscape), fanfold(land), dina4(land) */
+< PAPERFORMAT PaperFormat[] = {
+< /* code, X size,         Y size,         X offset,      Y offset,       Form Length,    Physical Y offset*/
+< {LETTER, HPAGESIZE,      VPAGESIZE,      HOFFSET,       VOFFSET,        VPAGESIZE,      VOFFSET - RIBBON_OFFSET,        },
+< {DINA4,  DINA4_HPAGESIZE,DINA4_VPAGESIZE,DINA4_HOFFSET, DINA4_VOFFSET,  DINA4_VPAGESIZE,DINA4_VOFFSET - RIBBON_OFFSET,  },
+< {FANFOLD,FANF_HPAGESIZE, FANF_VPAGESIZE, FANF_HOFFSET,  FANF_VOFFSET,   FANF_VPAGESIZE, FANF_VOFFSET - RIBBON_OFFSET,   },
+< {LETTER, VPAGESIZE,      HPAGESIZE,      VOFFSET,       HOFFSET,        VPAGESIZE,      VOFFSET - RIBBON_OFFSET,        },
+< {DINA4,  DINA4_VPAGESIZE,DINA4_HPAGESIZE,DINA4_VOFFSET, DINA4_HOFFSET,  DINA4_VPAGESIZE,DINA4_VOFFSET - RIBBON_OFFSET,  },
+< {FANFOLD,FANF_VPAGESIZE, FANF_HPAGESIZE, FANF_VOFFSET,  FANF_HOFFSET,   FANF_VPAGESIZE, FANF_VOFFSET - RIBBON_OFFSET,   },
+< };
+< 
+< GRAPHRESET    reset = { '\033', 'L', 0};
+< 
+< /* escape sequence to move by cnt pixels vertically */
+< #define LINESP_CHAR     '3'
+< #define DELY_LENGTH     4
+< 
+< DELY dely = { '\033', LINESP_CHAR, '\0', '\012', DELY_LENGTH, 3};
+< 
+< ESCAPECODE escapecode =
+<         {
+<             {   "\0334",    2   },  /* italic_on;   */
+<             {   "\0335",    2   },  /* italic_off;  */
+<             {   "\033G",    2   },  /* bold_on      */
+<             {   "\033H",    2   },  /* bold_off     */
+<             {   "\033i",    2   },  /* underl_on;   */
+<             {   "\033j",    2   },  /* underl_off;  */
+<             {   "\015",     1   },  /* cr;          */
+<             {   "\033P",    2   },  /* compress_on; */
+<             {   "\033Q\033y",4  },  /* pica_on;     */
+<             {   "",         0   },  /* elite_on;    */
+<         };
+< 
+< DEVICEHDR land_device =
+<         {
+<                 DEV_LAND,
+<                 {
+<                 0,
+<                 PG_DOWN/MAXBAND,
+<                 PG_ACROSS,
+<                 PG_DOWN/MAXBAND/8,
+<                 1,
+<                 1,
+<                 0,
+<                 PG_DOWN/MAXBAND/8*PG_ACROSS,
+<                 0,0,0,0,0,0
+<                 },
+<                 &PaperFormat[MAXPAPERFORMAT],
+<                 0,0,0,0,0,0,0,0,0,0
+<         };
+< 
+< DEVICEHDR port_device =
+<         {
+<                 DEV_PORT,
+<                 {
+<                 0,
+<                 PG_ACROSS,
+<                 PG_DOWN/MAXBAND,
+<                 PG_ACROSS/8,
+<                 1,
+<                 1,
+<                 0,
+<                 PG_DOWN/MAXBAND/8*PG_ACROSS,
+<                 0,0,0,0,0,0
+<                 },
+<                 PaperFormat,
+<                 0,0,0,0,0,0,0,0,0,0
+<         };
+---
+> short ctttab[] = {
+> 0xaf80, 0x2c43, 0x2275, 0x2765, 0x5e61, 0x2261, 0x6061, 0x61,
+> 0x2c63, 0x5e65, 0x2265, 0x6065, 0x2269, 0x5e69, 0x6069, 0x2241,
+> 0x41, 0x2745, 0x61, 0x41, 0x5e6f, 0x226f, 0x606f, 0x5e75,
+> 0x6075, 0x2279, 0x224f, 0x2255, 0x2f63, 0x23, 0x3d59, 0x50,
+> 0x66, 0x2761, 0x2769, 0x276f, 0x2775, 0x7e6e, 0x7e4e, 0x5f61,
+> 0x5f6f, 0xa8, 0xa9, 0xaa, 0xab, 0xac, 0xad, 0x3d3c,
+> 0x3d3e, };
+
+Changes made by LINSH at14:36:18 28 Dec 1985
+Changes made by LINSH at14:36:18 28 Dec 19851c1
+< epson control reset physical devmode stubs realize chphys data
+---
+> epson control reset physical devmode stubs realize chphys
+
+Changes made by LINSH at14:36:18 28 Dec 19851,5c1
+< ÿÿ  L   €  H x        ,  	 0   ÿ   A   G                       TI850 Pica ÿÿ  U   €  H x        ,  	 0   ÿ   A   G                     TI850 Pica Expanded ÿ DTMODE 0ðù     À€	0 0 ª D   : Output Mode  
+<  F , ÿÿ P€Paper Format    @ 
+<    P€Letter    @ 
+<     P€DIN A4   ) @ 
+<     P€Fanfold  Z  H " ÿÿ P€Orientation  _  : 
+---
+> ÿÿ  L   €  H x        ,  	 0   ~   A   G                       TI850 Pica ÿÿ  U   €  H x        ,  	 0   ~   A   G                     TI850 Pica Expanded ÿ DTMODE 0ð–     À€  Œ 2   : Output Mode   F % ÿÿ P€Orientation    : 
+7c3,4
+<   P€Portrait  _  : 
+---
+>   P€Portrait    : 
+>     P€Landscape  Z 

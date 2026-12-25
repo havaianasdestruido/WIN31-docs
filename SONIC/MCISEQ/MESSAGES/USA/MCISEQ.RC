@@ -1,0 +1,10 @@
+#include <windows.h>
+#include <mmsysver.h>
+#include "mciseq.h"
+#include "mciseq.rcv"
+#include "mciseq.dlg"
+
+STRINGTABLE
+BEGIN
+   MSEQ_PRODUCTNAME,	   "MIDI Sequencer"
+END

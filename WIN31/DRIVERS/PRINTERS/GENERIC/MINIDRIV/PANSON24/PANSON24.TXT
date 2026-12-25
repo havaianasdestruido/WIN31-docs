@@ -1,0 +1,51 @@
+Installation instructions for Beta Panasonic printer drivers 10-Sep-1991
+
+
+This disk contains the following files
+
+UNIDRV.DLL
+DMCOLOR.DLL
+PANSON24.DRV
+PANSON24.INF
+
+To install the drivers for Windows 3.0 you will need to modify your
+setup.inf file to include the lines listed in the panson24.inf file.
+
+To make these changes do the following.
+
+1.  Run NOTEPAD from within Windows.
+2.  Open the setup.inf file in the \windows\system directory.
+3.  Search to near the bottom of the file for the section titled [io.device]
+
+4.  Insert the 3 lines for the panasonic printers from the
+    panson24.inf file as follows.
+
+
+[io.device]
+; (printers, plotters, etc.)
+; The filename is followed by
+;
+; -- the descriptive string which will appear in Control Panel and
+;    which will	appear in WIN.INI
+; -- 1 or 2 strings indicating the scaling for this device
+;
+; There	may be more than one line for a	driver,	corresponding to different
+; printers.
+
+5:PANSON24.DRV,"Beta Panasonic KX-P1123" ,"167,120,72","60,72,120"
+5:PANSON24.DRV,"Beta Panasonic KX-P1124" ,"167,120,72","60,72,120"
+5:PANSON24.DRV,"Beta Panasonic KX-P1624" ,"167,120,72","60,72,120"
+
+5:TTY.DRV,"Generic / Text Only","DEVICESPECIFIC"
+5:PSCRIPT.DRV,"Agfa 9000 Series PS [PostScript Printer]","DEVICESPECIFIC"
+5:PSCRIPT.DRV,"Agfa Compugraphic 400PS [PostScript Printer]","DEVICESPECIFIC"
+5:HPPCL.DRV,"Agfa Compugraphic Genics [PCL / HP LaserJet]","DEVICESPECIFIC"
+
+
+5.  Exit NOTEPAD and save the changes to the setup.inf file.
+
+6.  Copy the UNIDRV.DLL and DMCOLOR.DLL files from the panasonic
+    drivers disk to your \windows\system directory.
+
+7.  Run the Control Panel and install the new driver the same way you
+    installed other printer drivers.

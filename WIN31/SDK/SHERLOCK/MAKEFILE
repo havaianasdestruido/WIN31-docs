@@ -1,0 +1,37 @@
+#
+# retail flags
+CL = cl -c -AS -G2sw -Os -D__MSC__ -W3 -Zpe 
+MASM = masm
+#
+# debug flags
+#
+!ifdef DEBUG
+CL = $(CL) -Zdi 
+MASM = $(MASM) /ZI
+!endif
+
+OBJ = sherlock.obj disasm.obj getsym.obj watson.obj error.obj
+
+target:  drwatson.exe
+
+sherlock.obj: sherlock.c disasm.h
+	$(CL) sherlock.c
+
+disasm.obj : disasm.c disasm.h
+	$(CL) disasm.c
+
+getsym.obj : getsym.c
+	$(CL) getsym.c
+
+watson.obj : watson.asm
+	$(MASM) watson.asm,,watson.lst;
+	
+sherlock.res: sherlock.rc drwatson.rcv
+	rc -r sherlock.rc
+
+drwatson.exe: $(OBJ) sherlock.res sherlock.lnk sherlock.def
+	link @sherlock.lnk
+	mapsym drwatson
+	rc -30 sherlock.res drwatson.exe
+
+# note that TOOLHELP.LIB must exist somewhere on your lib path

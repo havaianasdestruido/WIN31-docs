@@ -1,0 +1,32 @@
+/*** Time/Date strings */
+
+    /* Month names */
+    IDS_MONTHS+0, "January"
+    IDS_MONTHS+1, "February"
+    IDS_MONTHS+2, "March"
+    IDS_MONTHS+3, "April"
+    IDS_MONTHS+4, "May"
+    IDS_MONTHS+5, "June"
+    IDS_MONTHS+6, "July"
+    IDS_MONTHS+7, "August"
+    IDS_MONTHS+8, "September"
+    IDS_MONTHS+9, "October"
+    IDS_MONTHS+10,"November"
+    IDS_MONTHS+11,"December"
+
+    /* long date form separator strings */
+    IDS_SEPSTRINGS+0,  ""
+    IDS_SEPSTRINGS+1,  ", "
+    IDS_SEPSTRINGS+2,  " "
+    IDS_SEPSTRINGS+3,  ", "
+    IDS_SEPSTRINGS+4,  ""
+
+    /* Days of the week */
+    IDS_DAYSOFWEEK+0, "Sunday"
+    IDS_DAYSOFWEEK+1, "Monday"
+    IDS_DAYSOFWEEK+2, "Tuesday"
+    IDS_DAYSOFWEEK+3, "Wednesday"
+    IDS_DAYSOFWEEK+4, "Thursday"
+    IDS_DAYSOFWEEK+5, "Friday"
+    IDS_DAYSOFWEEK+6, "Saturday"
+/*** End of Time/Date strings */

@@ -1,0 +1,17 @@
+/********************************************************************/
+/*        TOSHIBA.RCV                                                 */
+/*        Version control data generated from layouts.dat           */
+/********************************************************************/
+#include <version.h>
+
+
+#define VER_FILETYPE			VFT_DRV
+#define VER_FILESUBTYPE			VFT2_DRV_PRINTER
+#define VER_FILEDESCRIPTION_STR		"Toshiba p351/1351"
+#define VER_INTERNALNAME_STR		"TOSHIBA"
+#define VER_LEGALCOPYRIGHT_YEARS	"1991-1992"
+#define VER_ORIGINALFILENAME_STR	"TOSHIBA.DRV"
+
+
+
+#include <common.ver>

@@ -1,0 +1,83 @@
+# International mods
+#NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\drivers\network\msnet
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+# International mods
+!IFNDEF LANG
+device:	msnet.drv
+!ELSE
+device: msnet.$(LANG)
+!ENDIF
+
+libinit.obj:	libinit.asm
+	masm libinit;
+
+msnetdev.obj: msnetdev.asm
+	masm msnetdev;
+
+wnetcap.obj:   wnetcap.asm wnet.inc
+	masm wnetcap;
+
+wnetuser.obj:	wnetuser.asm
+	masm wnetuser;
+
+wnetcons.obj:	wnetcons.asm
+	masm wnetcons;
+
+wnetprnt.obj:	wnetprnt.asm
+	masm wnetprnt;
+
+msnet.obj:	msnet.asm
+	masm msnet;
+
+netiface.obj:	   netiface.asm
+	masm netiface;
+
+utils.obj:	utils.asm
+	masm utils;
+
+wnetpoll.obj:	wnetpoll.asm
+	masm wnetpoll;
+
+wnetlock.obj: wnetlock.asm
+	masm wnetlock;
+
+wnetprnq.obj: wnetprnq.asm
+	masm wnetprnq;
+
+stubs.obj:  stubs.asm
+	masm stubs;
+
+# International mods
+!IFNDEF LANG
+msnet.rc: $(RES_DIR)\msnet.rc
+    copy $(RES_DIR)\msnet.rc
+
+msnet.res: msnet.rc
+    rc -r msnet.rc
+!ELSE
+msnet.res:
+    copy $(RES_DIR)\msnet.res
+!ENDIF
+
+msnet.drv:	libinit.obj msnetdev.obj wnetcap.obj stubs.obj          \
+		wnetuser.obj wnetcons.obj wnetprnt.obj                  \
+		msnet.obj netiface.obj utils.obj wnetpoll.obj           \
+		wnetlock.obj wnetprnq.obj msnet.res msnet.def msnet.lnk
+	link /NOD @msnet.lnk
+	rc msnet.res msnet.drv
+	mapsym msnet
+
+# International mods
+iclean:
+    del *.res
+    del *.rc
+
+msnet.$(LANG): iclean msnet.res
+    copy $(EXE_DIR)\msnet.drv msnet.$(LANG)
+    rc msnet.res msnet.$(LANG)

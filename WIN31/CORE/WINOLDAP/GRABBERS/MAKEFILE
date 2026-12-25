@@ -1,0 +1,47 @@
+grabbers:  cga hercules egamono egacolor sv400a vgamono vgacolor \
+           oligrab
+
+cga:
+	cd cgaherc\cga
+	$(MAKE)
+        cd ..\..
+
+hercules:
+	cd cgaherc\hercules
+	$(MAKE)
+        cd ..\..
+
+egamono:
+	cd ega\egamono
+	$(MAKE)
+        cd ..\..
+
+egacolor:
+	cd ega\egacolor
+	$(MAKE)
+        cd ..\..
+
+sv400a:
+        cd ega\sv400a
+        $(MAKE)
+        cd ..\..
+
+vgamono:
+	cd vga\vgamono
+	$(MAKE)
+        cd ..\..
+
+vgacolor:
+	cd vga\vgacolor
+	$(MAKE)
+        cd ..\..
+
+oligrab:
+        cd olivetti\oligrab
+        $(MAKE)
+        cd ..\..
+
+cpqavga:
+        cd cpqavga\vga\vgacolor
+        make vgacolor
+        cd ..\..\..

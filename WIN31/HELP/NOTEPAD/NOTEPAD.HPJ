@@ -1,0 +1,20 @@
+[options]
+CONTENTS=hlpidx_idx_np
+TITLE=Notepad Help
+compress=TRUE
+
+[files]
+notepad.rtf
+
+[map]
+k_key_np        0x001E
+c_cmd_np        0x0020
+ht_how_np       0x0021
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

@@ -1,0 +1,15 @@
+#include <mindrvrc.h>
+#include "ti850.rcv"
+
+1      RC_TABLES   PRELOAD MOVEABLE         TI850.GPC
+
+1      RC_FONT     LOADONCALL DISCARDABLE  PICA10.PFM
+2      RC_FONT     LOADONCALL DISCARDABLE  PICAEXP.PFM
+
+
+STRINGTABLE
+
+BEGIN
+       257                "%d x %d"
+       1                  "TI 850/855"
+END

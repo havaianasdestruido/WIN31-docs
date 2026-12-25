@@ -1,0 +1,21 @@
+/********************************************************************/
+/*        WINFILE.RCV                                                 */
+/*        Version control data generated from layouts.dat           */
+/********************************************************************/
+#include <version.h>
+
+
+#define VER_FILETYPE			VFT_APP
+#define VER_FILESUBTYPE			VFT_UNKNOWN
+#ifdef WINBALL
+#define VER_FILEDESCRIPTION_STR		"Windows Sparta Print Manager application file"
+#else
+#define VER_FILEDESCRIPTION_STR		"Windows Print Manager application file"
+#endif
+#define VER_INTERNALNAME_STR		"PRINTMAN"
+#define VER_LEGALCOPYRIGHT_YEARS	"1991-1992"
+#define VER_ORIGINALFILENAME_STR	"PRINTMAN.EXE"
+
+
+
+#include <common.ver>

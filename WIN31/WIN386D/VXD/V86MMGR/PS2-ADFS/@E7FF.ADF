@@ -1,0 +1,23 @@
+AdapterId 0E7FFh
+
+AdapterName  "The IBM 3270 Connection Version A"
+
+NumBytes 1
+
+NamedItem
+
+       Prompt "Resources Used"
+
+       Choice  "Only Choice"
+
+         pos[0] = xxxxxxxxb
+         io 02D0h - 02DFh
+         int 2
+         mem 0CE000h- 0CFFFFh
+
+   Help
+
+      "These resources are fixed and must be available for this
+      adapter.  If they are in conflict, change resources on other
+      adapters to resolve the conflict."
+

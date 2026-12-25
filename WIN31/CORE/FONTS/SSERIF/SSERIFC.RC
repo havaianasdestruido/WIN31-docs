@@ -1,0 +1,10 @@
+/* Version Stamping */
+#include "sserifc.rcv"
+
+15 FONT helvc08.fnt
+16 FONT helvc10.fnt
+17 FONT helvc12.fnt
+
+54 FONT helvc14.fnt
+55 FONT helvc18.fnt
+56 FONT helvc24.fnt

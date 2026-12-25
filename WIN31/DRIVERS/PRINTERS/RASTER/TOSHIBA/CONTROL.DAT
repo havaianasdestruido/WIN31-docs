@@ -1,0 +1,104 @@
+short pcsbtab[] = {
+0x2a1b, 0x1b31, 0x3145, 0x1b30, 0x322a,
+0x2a1b, 0x1b32, 0x302a, 0x2a1b, 0x1b32, 0x3145, 0x1b32, 0x322a,
+0x1b31, 0x322a, 0x211b, 0x221b, 0x2a1b, 0x1b32, 0x3145, 0x1b30,
+0x1b32, 0x312a, 0x451b, 0x3031, 0x211b, 0x221b, 0x2a1b, 0x1b32,
+0x3145, 0x0032, 0x2a1b, 0x1b31, 0x312a, 0x2a1b, 0x1b31, 0x1b21,
+0xb1f, 0x221b, 0x2a1b, 0x1b31, 0x312a, 0x211b, 0x221b, 0x2a1b,
+0x1b31, 0x491a, 0x461b, 0x1e1b, 0x1f1b, 0x491b, 0x4a1b, 0x491b,
+0x4a1b, 0x441b, 0x551b, 0x551b, 0x441b, 0x2a1b, 0x1b33, 0x3045,
+0x1b36, 0x332a, 0x211b, 0x221b, 0x2a1b, 0x0032, 0x2a1b, 0x0032, };
+
+#include "paper.h"
+
+DEVICECAPS DC_Table[] =
+    {
+	{"Toshiba P351",  ITALIC | BOLD | PROPORTIONAL | BIDIRABLE},
+	{"Toshiba P1351", INTERLACE | BIDIRABLE}
+    };
+
+ESCAPECODE escapecode =
+    {
+	{"\033\022",	2},  /* italic_on;   */
+	{"\033\024",	2},  /* italic_off;  */
+	{"\033K4",	3},  /* bold_on      */
+	{"\033M",	2},  /* bold_off     */
+	{"\033I",	2},  /* underl_on;   */
+	{"\033J",	2},  /* underl_off;  */
+	{"\015",	1},  /* cr;	     */
+	{"\033*0\033[", 5},  /* compress_on; */
+	{"\033]\033*2\033E12", 9},  /* pica_on;     */
+	{"\033]\033*1\033E10", 9},  /* elite_on;    */
+    };
+
+DEVICEHDR land_device =
+        {
+                DEV_LAND,
+                {
+                0,
+                PG_DOWN/MAXBAND,
+                PG_ACROSS,
+                PG_DOWN/MAXBAND/8,
+                1,
+                1,
+                0,
+                PG_DOWN/MAXBAND/8*PG_ACROSS,
+                0,0,0,0,0,0
+                },
+                &PaperFormat[MAXPAPERFORMAT],
+                0,0,0,0,0,0,0,0,0,0
+        };
+
+DEVICEHDR port_device =
+        {
+                DEV_PORT,
+                {
+                0,
+                PG_ACROSS,
+                PG_DOWN/MAXBAND,
+                PG_ACROSS/8,
+                1,
+                1,
+                0,
+                PG_DOWN/MAXBAND/8*PG_ACROSS,
+                0,0,0,0,0,0
+                },
+                PaperFormat,
+                0,0,0,0,0,0,0,0,0,0
+        };
+
+DEVICEHDR wide_land_device =
+        {
+                DEV_LAND,
+                {
+                0,
+                PG_DOWN/MAXBAND,
+                (WIDE_PG_ACROSS),
+                PG_DOWN/MAXBAND/8,
+                1,
+                1,
+                0,
+                PG_DOWN/MAXBAND/8*WIDE_PG_ACROSS,
+                0,0,0,0,0,0
+                },
+                &PaperFormat[MAXPAPERFORMAT],
+                0,0,0,0,0,0,0,0,0,0
+        };
+
+DEVICEHDR wide_port_device =
+        {
+                DEV_PORT,
+                {
+                0,
+                WIDE_PG_ACROSS,
+                PG_DOWN/MAXBAND,
+                WIDE_PG_ACROSS/8,
+                1,
+                1,
+                0,
+                PG_DOWN/MAXBAND/8*WIDE_PG_ACROSS,
+                0,0,0,0,0,0
+                },
+                PaperFormat,
+                0,0,0,0,0,0,0,0,0,0
+        };

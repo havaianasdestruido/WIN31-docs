@@ -1,0 +1,319 @@
+/* (c) Copyright 1987 MICROGRAFX, Inc., All Rights Reserved.  This material is
+   confidential and a trade secret.  Permission to use this work for any purpose
+   must be obtained in writing from MICROGRAFX, 1820 N. Greenville Ave.,
+   Richardson, Tx.  75081. */
+
+#include <windows.h>
+#include "dialog.h"
+#include "print.h"
+
+/* ******************************* Constants ******************************** */
+/* ***************************** Accelerators ******************************* */
+/* ******************************** Cursors ********************************* */
+/* ********************************* Icons ********************************** */
+/* ********************************* Menus ********************************** */
+
+MAINMENU MENU
+BEGIN
+    POPUP "&Device"
+    BEGIN
+        MENUITEM "ColorPro",COLORPRO
+        MENUITEM "ColorPro with GEC",COLORPROGEC
+        MENUITEM "7470A",HP7470A
+        MENUITEM "7475A",HP7475A
+        MENUITEM "7550A",HP7550A
+        MENUITEM "7580A",HP7580A
+        MENUITEM "7585A",HP7585A
+        MENUITEM "7580B",HP7580B
+        MENUITEM "7585B",HP7585B
+        MENUITEM "7586B",HP7586B
+        MENUITEM "DraftPro",DRAFTPRO
+        MENUITEM "DraftPro DXL",DMU
+        MENUITEM "DraftPro EXL",EMU
+        MENUITEM "DraftMaster I",DRAFTMASTER1
+        MENUITEM "DraftMaster II",DRAFTMASTER2
+    END
+    POPUP "S&ize"
+    BEGIN
+        MENUITEM "&A (8.5 x 11 in.)",SIZE_A
+        MENUITEM "&B (11 x 17 in.)",SIZE_B
+        MENUITEM "&C (17 x 22 in.)",SIZE_C
+        MENUITEM "&D (22 x 34 in.)",SIZE_D
+        MENUITEM "&E (34 x 44 in.)",SIZE_E
+        MENUITEM SEPARATOR
+        MENUITEM "A&4 (210 x 297 mm)",SIZE_A4
+        MENUITEM "A&3 (297 x 420 mm)",SIZE_A3
+        MENUITEM "A&2 (420 x 594 mm)",SIZE_A2
+        MENUITEM "A&1 (594 x 841 mm)",SIZE_A1
+        MENUITEM "A&0 (841 x 1189 mm)",SIZE_A0
+        MENUITEM SEPARATOR
+        MENUITEM "24 in. Roll",ROLL_24
+        MENUITEM "36 in. Roll",ROLL_36
+    END
+    POPUP "Caro&usel"
+    BEGIN
+        MENUITEM "Current",0,INACTIVE
+        MENUITEM "   1",SEL_CAROUSEL1
+        MENUITEM "   2",SEL_CAROUSEL2
+        MENUITEM "   3",SEL_CAROUSEL3
+        MENUITEM "   4",SEL_CAROUSEL4
+        MENUITEM "   5",SEL_CAROUSEL5
+        MENUITEM "   6",SEL_CAROUSEL6
+        MENUITEM "Active",0,INACTIVE,MENUBARBREAK
+        MENUITEM "   1",ACTIVE_CAROUSEL1
+        MENUITEM "   2",ACTIVE_CAROUSEL2
+        MENUITEM "   3",ACTIVE_CAROUSEL3
+        MENUITEM "   4",ACTIVE_CAROUSEL4
+        MENUITEM "   5",ACTIVE_CAROUSEL5
+        MENUITEM "   6",ACTIVE_CAROUSEL6
+    END
+    POPUP "Pe&nColor", GRAYED
+    BEGIN
+        MENUITEM "&Black",BLACK
+        MENUITEM "&Red",RED
+        MENUITEM "&Green",GREEN
+        MENUITEM "&Yellow",YELLOW
+        MENUITEM "B&lue",BLUE
+        MENUITEM "Red-viole&t",RED_VIOLET
+        MENUITEM "&Aqua",AQUA
+        MENUITEM "&Orange",ORANGE
+        MENUITEM "&Violet",VIOLET
+        MENUITEM "Bro&wn",BROWN
+        MENUITEM SEPARATOR
+        MENUITEM "&None",NO_COLOR
+        MENUITEM SEPARATOR
+    END
+    POPUP "&Type", GRAYED
+    BEGIN
+        MENUITEM "P.3",P3
+        MENUITEM "P.7",P7
+        MENUITEM SEPARATOR
+        MENUITEM "T.3",T3
+        MENUITEM "T.6",T6
+        MENUITEM "V.25",V25,MENUBARBREAK
+        MENUITEM "V.35",V35
+        MENUITEM "V.50",V50
+        MENUITEM "V.70",V70
+        MENUITEM SEPARATOR
+        MENUITEM "R.3",R3
+        MENUITEM "0.18",D018,MENUBARBREAK
+        MENUITEM "0.25",D025
+        MENUITEM "0.35",D035
+        MENUITEM "0.50",D050
+        MENUITEM "0.70",D070
+        MENUITEM "1.00",D100
+    END
+    POPUP "&Options", GRAYED
+    BEGIN
+        MENUITEM "Pen &Speed...",SPEED
+        MENUITEM "    &Force...",FORCE
+        MENUITEM "    &Acceleration...",ACCELERATION
+        MENUITEM "    &Priority...",USAGE
+    END
+END
+
+/* ***************************** Dialog Boxes ******************************* */
+
+SetupDlg DIALOG 5, 8, 208, 121
+    CAPTION "ColorPro"
+    STYLE WS_BORDER | WS_CAPTION | WS_SYSMENU | WS_POPUP | WS_VISIBLE
+    MENU MAINMENU
+BEGIN
+    DEFPUSHBUTTON "Ok" IDOK,106,93,29,14, WS_GROUP | WS_TABSTOP
+    PUSHBUTTON    "&Reset" RESET,137,93,29,14
+    PUSHBUTTON    "Cancel" IDCANCEL,168,93,29,14
+    GROUPBOX      "Page" 0,4,1,91,112
+    GROUPBOX      "Paper Feed" 0,21,9,58,45
+    RADIOBUTTON   "&Manual" MANUAL,25,19,36,12, WS_GROUP | WS_TABSTOP
+    RADIOBUTTON   "&Automatic" AUTOMATIC,25,30,48,12
+    CHECKBOX      "Pr&eloaded" PRELOADED,28,41,48,12, WS_GROUP | WS_TABSTOP
+    GROUPBOX      "Orientation" 0,21,55,58,33, WS_GROUP
+    RADIOBUTTON   "&Portrait" PORTRAIT,26,64,44,12, WS_GROUP | WS_TABSTOP
+    RADIOBUTTON   "&Landscape" LANDSCAPE,26,75,48,12
+    CONTROL       "" ROLL_FRAME, "static", SS_BLACKFRAME | WS_CHILD,50,90,18,20
+    CONTROL       "" ROLL_LENGTH, "edit", ES_LEFT | WS_CHILD, 53,95,13,12
+    CONTROL       "" ROLL_SCROLL,"scrollbar",SBS_VERT | WS_CHILD | WS_GROUP |
+                    WS_TABSTOP,67,90,8,20
+    LTEXT         "in.)" ROLL_TEXT1,77,95,16,8
+    LTEXT         "" ROLL_TEXT2,7,95,43,8
+    CTEXT         "" MEDIA_SIZE,5,95,89,8
+    GROUPBOX      "Carousel" CAROUSEL,99,1,105,90
+    LTEXT         "Pen" 0,105,13,13,8
+    LTEXT         "Color" 0,121,13,22,8
+    LTEXT         "Type" 0,172,13,16,8
+    LISTBOX       PEN_LIST,104,22,95,69, WS_GROUP | LBS_MULTIPLESEL |
+                    LBS_NOTIFY | WS_TABSTOP | LBS_USETABSTOPS
+    CHECKBOX      "&Save" SAVE,176,107,26,12, WS_GROUP | WS_TABSTOP
+    CHECKBOX      "Dra&ft" DRAFT,140,107,30,12, WS_GROUP | WS_TABSTOP
+    LTEXT         "V2.2" 0,99,109,20,8
+END
+
+PenOptions DIALOG 37, 43, 144, 100
+STYLE WS_DLGFRAME | WS_POPUP | WS_VISIBLE
+BEGIN
+    CTEXT         "Pen Acceleration" PEN_OPTION, 5, 2, 135, 8
+    LTEXT         "Pen" 0, 5, 13, 12, 8
+    LTEXT         "Color" 0, 22, 13, 20, 8
+    RTEXT         "" UNITS1, 66, 13, 20, 8
+    LTEXT         "" PEN1, 9, 25, 60, 8
+    LTEXT         "" PEN2, 9, 34, 60, 8
+    LTEXT         "" PEN3, 9, 43, 60, 8
+    LTEXT         "" PEN4, 9, 52, 60, 8
+    LTEXT         "" PEN5, 9, 61, 60, 8
+    LTEXT         "" PEN6, 9, 70, 60, 8
+    LTEXT         "" PEN7, 9, 79, 60, 8
+    LTEXT         "" PEN8, 9, 88, 60, 8
+    LTEXT         "" PEN1OPT, 72,25,8,8
+    LTEXT         "" PEN2OPT, 72,34,8,8
+    LTEXT         "" PEN3OPT, 72,43,8,8
+    LTEXT         "" PEN4OPT, 72,52,8,8
+    LTEXT         "" PEN5OPT, 72,61,8,8
+    LTEXT         "" PEN6OPT, 72,70,8,8
+    LTEXT         "" PEN7OPT, 72,79,8,8
+    LTEXT         "" PEN8OPT, 72,88,8,8
+    CONTROL       "" 0, "static", SS_BLACKFRAME | WS_CHILD, 5, 22, 83, 76
+    PUSHBUTTON    "Cancel" IDCANCEL, 92, 85, 30, 14
+    PUSHBUTTON    "&Reset" RESET, 92, 70, 30, 14
+    DEFPUSHBUTTON "OK" IDOK, 92, 54, 30, 14
+    CONTROL       "" 0, "static", SS_BLACKFRAME | WS_CHILD, 92, 24, 19, 20
+    LTEXT         "" PEN_VARIABLE, 95, 31, 12, 7
+    CONTROL       "" OPT_SCROLL, "scrollbar", SBS_VERT | WS_CHILD | WS_GROUP |
+                    WS_TABSTOP, 110,24,9,20
+    LTEXT         "" UNITS2, 121, 31, 21, 8
+END
+
+PenPriority DIALOG 12, 9, 210, 104
+STYLE WS_DLGFRAME | WS_POPUP | WS_VISIBLE
+BEGIN
+    CTEXT         "Pen Priority" 0, 5, 2, 126, 8
+    LTEXT         "Pen" 0, 5, 13, 12, 8
+    LTEXT         "Color" 0, 22, 13, 20, 8
+    LTEXT         "Type" 0, 72, 13, 20, 8
+    LTEXT         "Priority" 0, 95, 13, 32, 8
+    LTEXT         "" PEN1, 9, 25, 83, 8
+    LTEXT         "" PEN2, 9, 34, 83, 8
+    LTEXT         "" PEN3, 9, 43, 83, 8
+    LTEXT         "" PEN4, 9, 52, 83, 8
+    LTEXT         "" PEN5, 9, 61, 83, 8
+    LTEXT         "" PEN6, 9, 70, 83, 8
+    LTEXT         "" PEN7, 9, 79, 83, 8
+    LTEXT         "" PEN8, 9, 88, 83, 8
+    LTEXT         "Lines/Text" PRIORITY1, 95, 25, 40, 8
+    LTEXT         "" PRIORITY2, 95, 34, 40, 8
+    LTEXT         "" PRIORITY3, 95, 43, 40, 8
+    LTEXT         "" PRIORITY4, 95, 52, 40, 8
+    LTEXT         "" PRIORITY5, 95, 61, 40, 8
+    LTEXT         "" PRIORITY6, 95, 70, 40, 8
+    LTEXT         "" PRIORITY7, 95, 79, 40, 8
+    LTEXT         "" PRIORITY8, 95, 88, 40, 8
+    CONTROL       "" 0, "static", SS_BLACKFRAME | WS_CHILD, 5, 22, 133, 76
+    PUSHBUTTON    "Cancel" IDCANCEL, 144, 89, 30, 14
+    PUSHBUTTON    "&Reset" RESET, 144, 75, 30, 14
+    DEFPUSHBUTTON "OK" IDOK, 144, 60, 30, 14
+    GROUPBOX      "Priority" 0, 146, 6, 58, 51
+    RADIOBUTTON   "&Lines/Text" LINESTEXT, 150, 18, 50, 12
+    RADIOBUTTON   "&Fill" FILL, 150, 30, 28, 12
+    RADIOBUTTON   "&None" NONE, 150, 42, 28, 12
+END
+
+About DIALOG LOADONCALL MOVEABLE DISCARDABLE 12, 10, 256, 142
+STYLE WS_DLGFRAME | WS_POPUP | WS_VISIBLE
+BEGIN
+    CONTROL "This driver supports the following Hewlett-Packard" 0, "static", SS_CENTER | WS_CHILD, 2, 2, 252, 8
+    CONTROL "plotters:  ColorPro (7440A), ColorPro with the Graphics" 0, "static", SS_CENTER | WS_CHILD, 2, 10, 252, 8
+    CONTROL "Enhancement Cartridge (7440A + 17440A), 7470A, 7475A, 7550A," 0, "static", SS_CENTER | WS_CHILD, 2, 19, 252, 8
+    CONTROL "7580A, 7585A, 7580B, 7585B, 7586B, DraftPro (7570A)/DXL/EXL," 0, "static", SS_CENTER | WS_CHILD, 2, 28, 252, 8
+    CONTROL "DraftMaster I (7595A), DraftMaster II (7596A)." 0, "static", SS_CENTER | WS_CHILD, 2, 36, 252, 8
+    CONTROL "Note to 7580B and 7585B users:  If your serial number" 0, "static", SS_CENTER | WS_CHILD, 2, 53, 252, 8
+    CONTROL "prefix is less than 2402, please use the equivalent" 0, "static", SS_CENTER | WS_CHILD, 2, 61, 252, 8
+    CONTROL "7580A or 7585A driver." 0, "static", SS_CENTER | WS_CHILD, 2, 70, 252, 8
+    CONTROL "Copyright (c) Hewlett-Packard Co. 1987-1990." 0, "static", SS_CENTER | WS_CHILD, 2, 88, 252, 8
+    CONTROL "Portions Copyright (c) Micrografx Inc. 1987." 0, "static", SS_CENTER | WS_CHILD, 2, 97, 252, 8
+    CONTROL "OK" IDOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 115, 121, 30, 16
+    CONTROL "All Rights Reserved. Version NVF27MAR90" 0, "static", SS_CENTER | WS_CHILD, 2, 106, 252, 8
+END
+/* ******************************** Strings ********************************* */
+
+STRINGTABLE
+begin
+    ABOUT,        "About..."
+    COLORPRO,     "ColorPro"
+    COLORPROGEC,  "ColorPro with GEC"
+    HP7470A,      "7470A"
+    HP7475A,      "7475A"
+    HP7550A,      "7550A"
+    HP7580A,      "7580A"
+    HP7585A,      "7585A"
+    HP7580B,      "7580B"
+    HP7585B,      "7585B"
+    HP7586B,      "7586B"
+    DRAFTPRO,     "DraftPro"
+    DMU,          "DraftPro DXL"
+    EMU,          "DraftPro EXL"
+    DRAFTMASTER1, "DraftMaster I"
+    DRAFTMASTER2, "DraftMaster II"
+/*
+    YELLOW,       "Yellow             "
+    ORANGE,       "Orange             "
+    RED,          "Red                "
+    GREEN,        "Green              "
+    RED_VIOLET,   "Red-violet         "
+    AQUA,         "Aqua               "
+    BROWN,        "Brown              "
+    VIOLET,       "Violet             "
+    BLUE,         "Blue               "
+    BLACK,        "Black              "
+*/
+    YELLOW,       "Yellow\t"
+    ORANGE,       "Orange\t"
+    RED,          "Red\t"
+    GREEN,        "Green\t"
+    RED_VIOLET,   "Red-violet\t"
+    AQUA,         "Aqua\t"
+    BROWN,        "Brown\t"
+    VIOLET,       "Violet\t"
+    BLUE,         "Blue\t"
+    BLACK,        "Black\t"
+
+    P3,           "P.3"
+    P7,           "P.7"
+    T3,           "T.3"
+    T6,           "T.6"
+    V25,          "V.25"
+    V35,          "V.35"
+    V50,          "V.50"
+    V70,          "V.70"
+    R3,           "R.3"
+    D018,         "0.18"
+    D025,         "0.25"
+    D035,         "0.35"
+    D050,         "0.50"
+    D070,         "0.70"
+    D100,         "1.00"
+    SIZE_A,       "A (8.5 x 11 in.)"
+    SIZE_B,       "B (11 x 17 in.)"
+    SIZE_C,       "C (17 x 22 in.)"
+    SIZE_D,       "D (22 x 34 in.)"
+    SIZE_E,       "E (34 x 44 in.)"
+    SIZE_A4,      "A4 (210 x 297 mm)"
+    SIZE_A3,      "A3 (297 x 420 mm)"
+    SIZE_A2,      "A2 (420 x 594 mm)"
+    SIZE_A1,      "A1 (594 x 841 mm)"
+    SIZE_A0,      "A0 (841 x 1189 mm)"
+    ROLL_24,      "Roll (24 x"
+    ROLL_36,      "Roll (36 x"
+    SPEED,        "Pen Speed"
+    FORCE,        "Pen Force"
+    ACCELERATION, "Pen Acceleration"
+    CM_SECOND,    "cm/s"
+    GRAMS,        "grams"
+    GRAVITY,      "g's"
+    CAROUSEL,     "&Carousel "
+    LINESTEXT,    "Lines/Text"
+    FILL,         "Fill"
+    NONE,         "None"
+    NEWSHEET,     "Please insert new sheet of paper"
+    SHORTEDGE,    " with short edge horizontal"
+    NEWCAROUSEL,  "Please install carousel "
+    HP,           "HP "
+end

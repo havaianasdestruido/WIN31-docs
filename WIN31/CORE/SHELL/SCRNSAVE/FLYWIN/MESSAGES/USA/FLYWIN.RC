@@ -1,0 +1,18 @@
+#include            <windows.h>
+#include            "scrnsave.h"
+#include            "strings.h"
+#include            "flywin.dlg"
+#include            "..\common\scrnsave.dlg"
+
+#include "ssflywin.rcv"
+
+/* This is the icon for the program and must be defined as ID_APP... */
+ID_APP              ICON        flywin.ico
+
+STRINGTABLE PRELOAD
+BEGIN
+    idsAppName          "Screen Saver.Flying Windows"
+    idsName             "Flying Windows"
+END
+
+#include "..\common\strings.rc"

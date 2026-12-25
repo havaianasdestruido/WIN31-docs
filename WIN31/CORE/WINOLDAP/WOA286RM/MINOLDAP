@@ -1,0 +1,103 @@
+#------------------------------------------------------------------------
+#
+# WinOldAp -- make file for WinOldAp
+#
+#-------------------------------------------------------------------------
+
+#
+#       define alias paths
+#
+
+LOC             = ..
+#
+# define alias macros for code generators
+#
+
+AS              = masm
+CC              = cl -Fo$*.obj 
+EXE2BIN         = exe2bin
+LINK            = link
+MAPSYM          = mapsym
+RC              = rc
+
+#
+# define flag macros
+#
+
+AFLAGS          = -DREALMODE -DDEBUG -DMINOLDAP
+CFLAGS          = -c -AS -G2 -Gw -W2 -Oas -Zpd -PLM -I.. -DMINOLDAP
+LFLAGS          = /M /F
+MFLAGS          =
+RFLAGS          = -r -I..
+LIMFLAGS        = -L
+
+DEST = .\minobj
+#
+# define default inference rules
+#
+
+.c.obj:
+		$(CC) $(CFLAGS) $*.c
+
+.asm.obj:
+		$(AS) $(AFLAGS) $*;
+
+.obj.grb:
+		$(LINK) $(LFLAGS) $*;
+		$(EXE2BIN) $* $*.grb
+
+.rc.res:
+		$(RC) $(RFLAGS) ..\$*  $*
+
+#
+# define object-file dependencies
+#
+
+target:  $(DEST)\winoldap.mod
+
+$(DEST)\winnewap.obj:   ..\winnewap.c $(LOC)\woaerr.inc  $(LOC)\woaids.inc
+		$(CC) $(CFLAGS) ..\winnewap.c
+
+$(DEST)\newwlist.obj:   ..\newwlist.c 
+		$(CC) $(CFLAGS) ..\newwlist.c
+
+$(DEST)\newutils.obj:   ..\newutils.asm ..\switch.inc
+		$(AS) $(AFLAGS) ..\newutils.asm,$(DEST)\;
+
+$(DEST)\newpif.obj:     ..\newpif.asm
+		$(AS) $(AFLAGS) ..\newpif.asm,$(DEST)\;
+
+$(DEST)\newfile.obj:    ..\newfile.asm
+		$(AS) $(AFLAGS) ..\newfile.asm,$(DEST)\;
+
+$(DEST)\newpaste.obj:   ..\newpaste.asm
+		$(AS) $(AFLAGS) ..\newpaste.asm,$(DEST)\;
+
+#
+# define resource-file dependencies
+#
+
+..\winoldap.res:  ..\messages\usa\winoldap.rc ..\messages\usa\winoldap.rcv
+		$(RC) $(RFLAGS) ..\messages\usa\winoldap.rc
+
+#
+# link'em together
+#
+
+$(DEST)\winoldap.mod:   $(DEST)\winnewap.obj        \
+		$(DEST)\newwlist.obj        \
+		$(DEST)\newutils.obj                \
+		$(DEST)\newpif.obj          \
+		$(DEST)\newfile.obj         \
+		$(DEST)\newpaste.obj        \
+		..\winoldap.def     \
+		winnewap.lnk        \
+		..\winoldap.res
+		copy ..\winoldap.def
+		cd $(DEST)
+		$(LINK) $(LFLAGS) @..\winnewap.lnk
+		$(MAPSYM) $(MFLAGS) winnewap
+		if exist winoldap.sym del winoldap.sym
+		ren winnewap.sym winoldap.sym
+		cd ..
+		$(RC) $(LIMFLAGS) ..\winoldap.res $(DEST)\winoldap.mod

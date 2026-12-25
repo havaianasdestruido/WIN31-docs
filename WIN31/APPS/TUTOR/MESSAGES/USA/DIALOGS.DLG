@@ -1,0 +1,107 @@
+DLGINCLUDE RCDATA DISCARDABLE
+BEGIN
+    "DIALOGS.H\0"
+END
+
+IDDLG_FAKE_OPEN DIALOG 146, 21, 203, 130
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Open"
+FONT 8, "Helv"
+BEGIN
+    LTEXT           "File &Name:", -1, 5, 5, 66, 8
+    EDITTEXT        ID_FILE_NAME, 5, 18, 67, 12, ES_AUTOHSCROLL
+    LISTBOX         IDLB_FILES, 5, 36, 67, 61, LBS_SORT | 
+                    LBS_DISABLENOSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "List Files of &Type:", -1, 5, 98, 68, 8
+    LTEXT           "&Directories:", -1, 81, 5, 69, 8
+    LTEXT           "c:\\windows", -1, 81, 18, 68, 8
+    PUSHBUTTON      "OK", IDOK, 157, 8, 40, 14
+    PUSHBUTTON      "Cancel", ID_CANCEL_BTN, 157, 26, 40, 14
+    LTEXT           "Dri&ves:", -1, 81, 98, 59, 8
+    CONTROL         "", ID_DIRECTORIES, "TutBmpCtrl", 0x0000, 82, 36, 68, 58
+    CONTROL         "", ID_DRIVES, "TutBmpCtrl", 0x0000, 81, 110, 68, 12
+    PUSHBUTTON      "", IDCANCEL, 157, 46, 40, 14, NOT WS_VISIBLE | NOT 
+                    WS_TABSTOP
+    CONTROL         "", ID_COMBO_BOX, "TutBmpCtrl", 0x0000, 5, 110, 68, 12
+END
+
+IDDLG_MENU DIALOG 39, 32, 287, 211
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_BORDER
+FONT 8, "Helv"
+BEGIN
+    DEFPUSHBUTTON   "Return to the Tutorial", IDCANCEL, 13, 183, 79, 16
+    LTEXT           "To return to your current location in the Tutorial", 
+                    IDMTXT_RETURN, 96, 188, 181, 12
+    PUSHBUTTON      "", ID_EXIT, 13, 84, 12, 11
+    LTEXT           "Exit the Tutorial", IDMTXT_EXIT, 30, 86, 74, 11
+    PUSHBUTTON      "", ID_RESTART, 13, 68, 12, 11
+    LTEXT           "Begin the Tutorial again", IDMTXT_RESTART, 30, 70, 89, 
+                    10
+    LTEXT           "Contents", IDM_CONTENTS, 13, 6, 140, 21
+    CONTROL         "", 210, "Static", SS_BLACKRECT, 13, 32, 263, 1
+    LTEXT           "Click the button for the topic you want to learn about.", 
+                    IDMTXT_EXPLAIN, 13, 37, 189, 14
+    LTEXT           "Windows Basics Lessons", IDMTXT_WINDOW, 130, 54, 145, 
+                    10
+    PUSHBUTTON      "", ID_INSTRUCTIONS, 130, 68, 12, 11
+    LTEXT           "Instructions", IDMTXT_INSTRUCTIONS, 148, 70, 96, 10
+    PUSHBUTTON      "", ID_START, 130, 84, 12, 11
+    LTEXT           "Starting an Application", IDMTXT_START, 148, 86, 104, 
+                    10
+    PUSHBUTTON      "", ID_MOVE, 130, 100, 12, 11
+    LTEXT           "Moving and Sizing Windows", IDMTXT_MOVE, 147, 102, 126, 
+                    11
+    PUSHBUTTON      "", ID_MENUS, 130, 116, 12, 11
+    LTEXT           "Using Menus and Commands", IDMTXT_USING, 148, 118, 127, 
+                    10
+    PUSHBUTTON      "", ID_DIALOG_BOXES, 130, 132, 12, 11
+    LTEXT           "Using Dialog Boxes", IDMTXT_DLG, 148, 134, 127, 11
+    PUSHBUTTON      "", ID_SWITCH, 130, 148, 12, 11
+    LTEXT           "Switching Between Applications", IDMTXT_SWITCH, 148, 
+                    150, 124, 11
+    LTEXT           "Closing Applications", IDMTXT_CLOSE, 148, 166, 104, 10
+    PUSHBUTTON      "", ID_CLOSE, 130, 164, 12, 11
+    LTEXT           "Mouse Lesson", IDMTXT_MOUSE_LESSONS, 13, 118, 91, 13
+    PUSHBUTTON      "", IDD_MOUSE_LESSONS, 13, 132, 12, 11
+    LTEXT           "Begin Mouse Lesson", IDMTXT_BEGIN_MOUSE, 30, 134, 82, 
+                    10
+END
+
+IDDLG_INSTRUCTIONS DIALOG 57, 29, 249, 223
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_BORDER | WS_SYSMENU
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "Instructions", IDTXT_INSTRUCTIONS, 13, 6, 136, 21
+    CONTROL         "", 318, "Static", SS_BLACKRECT, 13, 29, 222, 1
+    LTEXT           "These buttons appear within topics.", 
+                    IDTXT_TITLE_TEXT_BOX, 13, 34, 212, 10
+    LTEXT           "Use", IDTXT_CLICK1, 13, 50, 16, 10
+    PUSHBUTTON      "Continue", IDBTN1, 31, 49, 40, 10, NOT WS_TABSTOP
+    LTEXT           "to move forward through the lesson.", IDTXT_NEXT_SCREEN, 
+                    76, 50, 148, 10
+    LTEXT           "Use", IDTXT_CLICK2, 13, 66, 16, 11
+    PUSHBUTTON      "Demo", IDBTN2, 31, 65, 40, 10, NOT WS_TABSTOP
+    LTEXT           "to see how a task is performed.", IDTXT_DEMO, 77, 66, 
+                    128, 10
+    LTEXT           "These buttons and the ESC key are always available. They are at the bottom of your screen.", 
+                    IDTXT_TITLE_NAV_BAR, 13, 91, 220, 23
+    LTEXT           "Use", IDTXT_CLICK3, 13, 118, 16, 10
+    PUSHBUTTON      ">>", IDBTN3, 31, 116, 40, 10, NOT WS_TABSTOP
+    LTEXT           "to move forward to the next screen.", IDTXT_MOVE_NEXT, 
+                    77, 118, 148, 10
+    LTEXT           "Use", IDTXT_CLICK4, 13, 133, 16, 9
+    PUSHBUTTON      "<<", IDBTN4, 31, 132, 40, 10, NOT WS_TABSTOP
+    LTEXT           "to back up one screen.", IDTXT_MOVE_PREV, 77, 133, 148, 
+                    11
+    LTEXT           "Use", IDTXT_CLICK5, 13, 149, 16, 10
+    PUSHBUTTON      "Contents", IDBTN5, 31, 148, 40, 10, NOT WS_TABSTOP
+    LTEXT           "to move to a different topic in the Tutorial.", 
+                    IDTXT_OPEN_MENU, 77, 149, 165, 10
+    LTEXT           "When you are done reading this screen...", IDTXT_RETURN, 
+                    13, 197, 128, 19
+    DEFPUSHBUTTON   "Return to the Tutorial", IDCANCEL, 155, 196, 79, 17
+    LTEXT           "Press", IDTXT_CLICK6, 13, 167, 22, 8
+    LTEXT           "to exit the Tutorial at any time.", IDTXT_EXIT, 59, 167, 
+                    140, 11
+    CONTROL         "", ID_BMP_KEY, "TutBmpCtrl", 0x0000, 37, 164, 16, 17
+END

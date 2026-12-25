@@ -1,0 +1,47 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR DOSNET
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	= DOSNET
+VERSION = 1.0
+
+LOCALINCS     = -I$(ROOT)\vxd\dosmgr
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+dntrans.obj dntrans.lst: dntrans.asm ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+dosnet.obj dosnet.lst: dosnet.asm ..\..\dosinc/sysvar.asm \
+	 ..\..\dosinc/curdir.asm ..\..\include/dosnet.inc \
+	 ..\..\include/int2fapi.inc ..\..\vxd\dosmgr/finst.inc dnlocal.inc \
+	 ..\..\include/shell.inc ..\..\include/shellfsc.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+
+
+OBJS =  dntrans.obj dosnet.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\DOSNET.386: DOSNET.def version   $(OBJS)
+        $(LINK) @<<
+dntrans.obj+dosnet.obj
+$(ROOT)\DOSNET.386 $(LFLAGS)
+DOSNET.map
+
+DOSNET.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\DOSNET.386

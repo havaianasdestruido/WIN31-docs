@@ -1,0 +1,445 @@
+Const strWHClientClass = "MS_WINTOPIC"
+Global hWndClient as integer
+Const strFirstTopic = "+(^({home}))"
+Const strNextTopic = "+(^({right}))"
+
+' The following constants are used by HStartHelp
+' to determine how help should be started
+Const iStartAPI = 1
+Const iStartExec = 0
+
+Declare Sub NavigateTopic() 
+Declare Sub CheckForDialog()
+Declare Sub ViewTopicRight(l&)
+Declare Sub GetClientWindow()
+Declare Function HStartHelp (iLaunchType as integer) as integer
+Declare Function stGetTopicTitle () as string
+Declare Function FSetHelpDefault () as integer
+
+Sub NavigateTopic ()
+' This sub requires that SeqTopicKeys=1 in win.ini in the winhelp section
+'
+VLog "NavigateTopic"
+
+Dim iTopicCount As Integer
+iTopicCount = 0
+
+'do a ctrl+end then ctrl+home. This has produced bugs before.
+VType "^{end}"
+VType "^{home}"
+
+Dim vscroll_min as long
+Dim vscroll_max as long
+
+
+'VLog strFirstTopic
+'VType strFirstTopic
+Checkfordialog
+
+If GetActiveWindow% = ghAppHwnd Then
+
+    'get the window style to determine if scroll bars exist
+    LongReturn& = GetWindowLong(hWndClient, GWL_STYLE)
+
+    'if vertical scroll bar exists
+    If ((LongReturn& And WS_VSCROLL) <> 0) Then
+	
+	'get the range of the scroll bar
+
+	void% = GetScrollRange (hWndClient, SB_VERT, VARPTR(vscroll_min), VARPTR(vscroll_max))
+
+	'scroll_max > 0 == known scroll range
+	If (vscroll_max > 0) Then
+	    'get the thumb position
+	    current_vpos% = GetScrollPos(hWndClient, SB_VERT)
+	    previous_vpos% = current_vpos%
+	    'while thumb lessthan max
+	    While (current_vpos% < vscroll_max)
+		'scroll right then home flush left
+		ViewTopicRight (LongReturn&)
+		'scroll down one screen
+		VType "{pgdn}"
+		Checkfordialog
+		'get thumb position
+		current_vpos% = GetScrollPos(hWndClient, SB_VERT)
+		If (current_vpos% = previous_vpos%) Then
+		    'ERROR!  We did not scroll
+		    VLog "ERROR: Did not scroll (PgDn) when required"
+		    'Setup to leave the loop
+		    current_vpos% = vscroll_max
+		ElseIf (current_vpos% = vscroll_max) Then
+		    ViewTopicRight (LongReturn&)
+		End If
+	    Wend
+	End If
+    ElseIf ((LongReturn& And WS_HSCROLL) <> 0) Then
+	ViewTopicRight (LongReturn&)
+    End If
+
+'    iTopicCount = iTopicCount + 1
+'    VLog "Next Topic " + strNextTopic
+'    VType strNextTopic
+
+Else
+    VLog "Did NOT Navigate topic. Help was not active window. (dialog maybe)"
+    
+EndIf
+
+'make sure we are at the top again
+VType "^{home}"
+End Sub
+
+
+Sub ViewTopicRight (LongReturn&)
+    'ViewTopicRight - scrolls client window right until the
+    'thumb button is at max.  Calling function must call
+    'winapi GetWindowLong as shown below:
+    'LongReturn& = GetWindowLong(hWndClient, GWL_STYLE)
+    '
+    'The calling function must pass the returned long value
+    '(which is the window style attributes) to ViewTopicRight,
+    'as ViewTopicRight uses LongReturn& to decide if scroll
+    'bars are present.
+
+    'if horizontal bars exist
+    If ((LongReturn& And WS_HSCROLL) <> 0) Then
+	void% = GetScrollRange (hWndClient, SB_HORZ, VARPTR(hscroll_min),VARPTR(hscroll_max))
+	current_hpos% = GetScrollPos(hWndClient, SB_HORZ)
+	previous_hpos% = current_hpos%
+		    
+	'while thumb lessthan hmax
+	While (current_hpos% < hscroll_max)
+	    VType "{right}"
+	    Checkfordialog
+	    current_hpos% = GetScrollPos(hWndClient, SB_HORZ)
+	    If (current_hpos% = previous_hpos%) Then
+		'ERROR!  We did not scroll
+		VLog "ERROR: Did not scroll right when required"
+		'Setup to leave the loop
+		current_hpos% = hscroll_max
+	    Else
+		previous_hpos% = current_hpos%
+	    End If
+
+	Wend
+		    
+	'home to return to flush left
+	VType "{home}"
+	Checkfordialog
+    End If
+End Sub
+
+
+Sub Checkfordialog ()
+    stTitle$ = string$(100,32)
+
+    tmphwnd% = GetActiveWindow()
+
+    If tmphwnd% <> ghApphWnd Then
+	x% = GetWindowText (tmphwnd%, stTitle$, len(stTitle$))
+
+	If (stTitle$ > "") Then
+	    VLog "Dialog up: " + stTitle$
+	End If
+
+	hWndTemp% = GetSysModalWindow
+
+	If (hWndTemp% <> 0) Then
+	    VLog " ASSERT DETECTED! "
+	    VLog " Attempting to ignore..."
+	    VType "%(I)"
+	    tmphwnd% = GetActiveWindow()
+
+	    If (tmphwnd% = hWndTemp%) Then
+		VLog " ASSERT PERSISTS! "
+		VLog " Exiting Automation in panic! "
+		Vtype "%(A)"
+	    End If
+	End If
+    End If
+End Sub
+
+
+
+Sub GetClientWindow ()
+    
+    stClassName$ = string$(100,32)
+
+    bogus% = SetActiveWindow(ghApphWnd)
+ 
+    'get the handle to the client window
+    hWndClient = GetWindow(ghApphWnd, GW_CHILD)
+    If hWndClient = 0 Then
+	VLog "ERROR: Cannot locate WinHelp client area 1"
+	End
+    Else
+	bogus% = GetClassName(hWndClient, stClassName$, len(stClassName$))
+	namesearch = InStr(stClassName$, strWHClientClass)
+	While namesearch = 0
+	    hWndClient = GetWindow(hWndClient, GW_HWNDNEXT)
+	    If hWndClient > 0 Then
+		bogus% = GetClassName(hWndClient, stClassName$, len(stClassName$))
+	    Else
+		VLog "ERROR: Cannon locate WinHelp client area 2"
+		End
+	    End If
+
+	    namesearch = InStr(stClassName$, strWHClientClass)
+	Wend
+    End If
+
+End Sub
+
+
+'*********************************************************************************************
+'                      stGetTopicTitle()
+'=============================================================================================
+' Author:          Dave Ball
+' Description:     This function returns the title of the
+'                  currently active help topic.
+' Parameters:      None.
+' Returns:         Topic title string (the $ footnote)
+' Dependencies:    stGetEditText()
+' Example:         foo$ = stGetTopicTitle()
+'=============================================================================================
+' History:
+'  DSB  15AUG91    Created function
+'  
+'*********************************************************************************************
+
+Function stGetTopicTitle () as string
+  stTitle$ = string$(100,32)
+  stEditClass$ = "EDIT"
+  szText$ = string$(100,32)
+
+  ' print "Now inside GetTopicTitle"
+  ' Send alt-M to bring up bookmarks menu
+  VType "%M"  
+  ' Select define option
+  VType "D"
+  ' print "Sent Alt-M D"
+  
+  ' Get handle to active window
+  tmphwnd% = GetActiveWindow()
+
+  ' If not WinHelp
+  If tmphwnd% <> ghApphWnd Then
+    ' print "We think we have a different window"
+    ' Get the window's caption
+    x = GetWindowText (tmphwnd%, stTitle$, len(stTitle$))
+    
+    ' Make sure it is the bookmark define dialog
+    If (instr(stTitle$,"Bookmark") = 0) Then
+      VLog "Dialog up: " + stTitle$
+      stGetTopicTitle = ""
+      Exit Function
+    Else
+      ' Edit window has focus by default, get its handle
+      hwndEdit% = GetFocus()
+      ' print "We think we have the correct dialog"
+      
+      ' Be sure the window class is EDIT
+      bogus% = GetClassName(hwndEdit%, stEditClass$, Len(stEditClass$))
+      If (bogus% = 0) Then
+	' print "Window does not have class EDIT"
+	' We do not have the correct window, GET OUT!
+	stGetTopicTitle = ""
+	Exit Function
+      End If        
+      
+      ' Send a message to WinHelp to retrieve the edit box text
+      ' which is the topic title by default.
+
+      bogus% = SendMessage(hwndEdit%, WM_GETTEXT, 99, lstrcpy(szText$, szText$))
+    
+      
+      VType "{ESC}"
+      bogus1$ = STStripNull(szText$)
+      stGetTopicTitle = bogus1$
+    End If
+  End If
+End Function
+
+
+'*********************************************************************************************
+'                      FSetHelpDefault()
+'=============================================================================================
+' Author:          Dave Ball
+' Description:     This function moves WinHelp to a 
+'                  known condition (normalized, 
+'                  2/3's screen size, right side of screen)
+' Parameters:      None.
+' Returns:         should return pass/fail flag
+' Dependencies:    PositionWindow, SizeWindow
+'                  various Windows APIs
+' Example:         fubar% = FSetHelpDefault ()
+'=============================================================================================
+' History:
+'  DSB  21AUG91    Created function
+'  
+'*********************************************************************************************
+
+Function FSetHelpDefault() as Integer
+
+  ' Get the window's style attributes
+  lWndStyle& = GetWindowLong(ghAppHwnd, GWL_STYLE)
+
+  ' If maximized, show normalized
+  If ((lWndStyle& And WS_MAXIMIZE) <> 0) Then
+    bogus% = ShowWindow(ghAppHwnd, SW_SHOWNORMAL)
+  End If
+
+  ' Get the current screen resolution width
+  iWidth% = GetSystemMetrics(SM_CXSCREEN)
+  ' Get the current screen resolution height
+  iHeight% = GetSystemMetrics(SM_CYSCREEN)
+  
+  ' The left side of help is one-third from 
+  ' the left side of the screen
+  x1% = iWidth% / 3
+
+  ' The top side of help is two pixels from
+  ' the top of the screen
+  y1% = 2
+
+  ' move it!
+  WSetWndPos GetActiveWindow(), x1%, y1%, 0
+  
+  ' the right side of help is two pixels from
+  ' the right side of the screen
+  x2% = ((iWidth% - 2) - x1%)
+
+  ' the bottom of help is two pixels from the 
+  ' bottom of the screen (plus 2 for the two
+  ' pixel buffer at the top).
+  y2% = iHeight% - 4
+
+  ' resize help to fit
+  WSetWndSiz GetActiveWindow(), x2%, y2%, 0
+
+End Function
+
+
+'*********************************************************************************************
+'                      HStartHelp(iLaunchType)
+'=============================================================================================
+' Author:          Dave Ball
+' Description:     This function starts WinHelp and
+'                  insures a single copy is running.
+' Parameters:      None.
+' Returns:         handle to WinHelp window
+' Dependencies:    various Windows APIs
+'                  HStartApp
+'                  iStartAPI, iStartExec (constants)
+' Example:         VStartHelp
+'=============================================================================================
+' History:
+'  DSB  27AUG91    Began moving function from Thunder
+'  
+'*********************************************************************************************
+
+Function HStartHelp (iLaunchType as integer) as integer
+
+  
+  Dim hWndProgman as integer
+  stNull$ = string$(4,32)
+  stNull$ = chr$(0)
+  stWorkText$ = string$(100,32)
+
+  stWorkText$ = "Microsoft WATT Test Driver" + chr$(0)
+  ghWATThWnd = FindWindow(stWorkText$, stNull$)
+  
+  if (ghWATThWnd=0) then
+    ' We couldn't find the driver!
+    vlog "ERROR! Can't find WATTDrvr in HStartHelp"
+  End If
+
+  stWorkText$ = "Progman" + chr$(0)
+  'Get a handle to progman
+  hWndProgman = FindWindow(stWorkText$, stNull$)
+  x% = SetFocus(hWndProgman)
+    
+  'show progman as an icon
+  x% = ShowWindow(hWndProgman, SW_MINIMIZE)
+    
+  'Grab the handle to WinHelp by using the class name.
+  'We can be fooled by using a caption search, but
+  'not by using the class name.
+  'Check for MS_Windoc
+  stWorkText$ = "MS_WINDOC" + chr$(0)
+  ghApphWnd = FindWindow(stWorkText$, stNull$)
+  If (ghApphWnd = 0) Then
+    'check for MS_Winhelp
+    stWorkText$ = "MS_WINHELP" + chr$(0)
+    ghApphWnd = FindWindow(stWorkText$, stNull$)
+    If (ghApphWnd = 0) Then
+
+      'WinHelp is missing, attempt to start
+      If iStartAPI then
+	stWorkText$ = "Calc.hlp" + chr$(0)
+	ghApphWnd = WinHelp (ghWATThWnd, stWorkText$, HELP_INDEX, 0)
+      Else
+	bogus% = HStartApp("WinHelp")
+      End If
+
+      'begin search cycle again
+      stWorkText$ = "MS_WINDOC" + chr$(0)
+      ghApphWnd = FindWindow(stWorkText$, stNull$)
+      If (ghApphWnd = 0) Then
+	stWorkText$ = "MS_WINHELP" + chr$(0)
+	ghApphWnd = FindWindow(stWorkText$, stNull$)
+	If (ghApphWnd = 0) Then
+	  'WinHelp is missing, cannot start
+	  End
+	End If
+      End If
+    End If
+  End If
+
+  'WinHelp should be visible before we begin.
+  WndStyle& = GetWindowLong(ApphWnd%, GWL_STYLE)
+    
+  'looking for WS_VISIBLE
+  If ((WndStyle& And WS_VISIBLE) <> 0) Then
+    'WinHelp is visible
+    'Don't do anything!
+  Else
+    ' WinHelp is running, but ghosted
+    ' Send message to kill the existing winhelp
+    ' ghWATThWnd is the handle to WATTDrvr
+    If iStartAPI then
+      stWorkText$ = "Calc.hlp" + chr$(0)
+     ' ghApphWnd = WinHelp (ghWATThWnd, stWorkText$, HELP_INDEX, stNull$)
+    Else
+      bogus% = HStartApp("WinHelp")
+    End If
+  End If
+   
+End Function
+
+
+'*********************************************************************************************
+'                      HGetNSR
+'=============================================================================================
+' Author:          Dave Ball
+' Description:     This function finds the WinHelp
+'                  non-scrolling region
+' Parameters:      None.
+' Returns:         Handle to NSR
+' Dependencies:    GetActiveWindow, hFindWindow
+' Example:         hWndNSR% = HGetNSR
+'=============================================================================================
+' History:
+'  DSB  04SEP91    Created function
+'  
+'*********************************************************************************************
+
+
+Declare Function HGetNSR () As Integer
+
+Function HGetNSR() As Integer
+
+  HGetNSR = WFndWndC("", "MS_WINNSR", FW_ACTIVE)
+
+
+End Function

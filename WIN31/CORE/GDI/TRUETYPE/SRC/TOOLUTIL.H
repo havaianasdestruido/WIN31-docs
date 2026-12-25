@@ -1,0 +1,1 @@
+#define   Boolean   int

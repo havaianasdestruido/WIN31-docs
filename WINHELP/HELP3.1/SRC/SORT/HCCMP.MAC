@@ -1,0 +1,37 @@
+;
+;	-	-	-	-	-	-	-	-	-
+;
+;	Compares a string at ES:DI with another one at DS:SI.  Characters
+;	in the strings are first indirected through a table of bytes at SS:BX.
+;
+;	Trashed:	AX, DI, SI, FLAGS.
+;
+;	Must preserve:	BX, DX.
+;
+COMPARE	MACRO
+	LOCAL	cmpTop, cmpOut
+;
+cmpTop:
+	mov	al, BYTE PTR es:[di]	; Get 2nd char in AL.
+	mov	cx, ds
+	mov	ds, dx
+	xlat	[bx]			; AL = BYTE PTR DX:[BX + AL]
+	mov	ds, cx
+	mov	ah, al			; Save in AH.
+	inc	di
+	mov	al, BYTE PTR [si]	; Get 1st char in AL.
+	mov	cx, ds
+	mov	ds, dx
+	xlat	[bx]			; AL = BYTE PTR DX:[BX + AL]
+	mov	ds, cx
+	inc	si
+	cmp	al, ah			; Compare 1st char in AL, 2nd in AH.
+	jne	cmpOut			; If not same, leave.
+	or	al, al			; Check for null byte.
+	jnz	cmpTop			; If end of string, leave.
+cmpOut:
+	sub	al, ah			; Set up flags.
+ENDM
+;
+;	-	-	-	-	-	-	-	-	-
+;

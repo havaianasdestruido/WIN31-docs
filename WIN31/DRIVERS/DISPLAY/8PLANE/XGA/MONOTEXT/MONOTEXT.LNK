@@ -1,0 +1,9 @@
+..\obj\pstrmem.OBJ +
+..\obj\pbldstr.OBJ +
+..\obj\psmartpr.OBJ +
+..\obj\chkstk.OBJ,
+mono.drv,
+mono.map/map/li,
+Swinlibc.lib,
+mono.def
+

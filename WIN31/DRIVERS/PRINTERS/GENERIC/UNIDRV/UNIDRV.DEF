@@ -1,0 +1,74 @@
+LIBRARY UNIDRV
+
+DESCRIPTION 'DDRV -- Universal Printer Driver Library'
+EXETYPE WINDOWS
+
+DATA PRELOAD FIXED SINGLE
+
+SEGMENTS
+    _TEXT	PRELOAD FIXED	      ;; this segment contains global var def's
+    _ENABLE	PRELOAD MOVEABLE DISCARDABLE
+    _DEVMODE	PRELOAD MOVEABLE DISCARDABLE
+    _ADVDMDLG	LOADONCALL MOVEABLE DISCARDABLE
+    _ESCAPE	LOADONCALL MOVEABLE DISCARDABLE
+    _GRAPH	LOADONCALL MOVEABLE DISCARDABLE
+    _REALIZE	LOADONCALL MOVEABLE DISCARDABLE
+    _DEVCAPS	LOADONCALL MOVEABLE DISCARDABLE
+    _DIMAPS	LOADONCALL MOVEABLE DISCARDABLE
+    _DISABLE	LOADONCALL MOVEABLE DISCARDABLE
+    _DMDLG	LOADONCALL MOVEABLE DISCARDABLE
+    _TEXTOUT	LOADONCALL MOVEABLE DISCARDABLE
+    _DUMP	LOADONCALL MOVEABLE DISCARDABLE
+    _SOFTFONT	LOADONCALL MOVEABLE DISCARDABLE
+    _DJFONT	LOADONCALL MOVEABLE DISCARDABLE
+    _INSTALL	LOADONCALL MOVEABLE DISCARDABLE
+
+HEAPSIZE    1024	      ; Must be non-zero to use Local memory manager
+
+EXPORTS
+    GlBitblt		    @1
+    GlColorInfo 	    @2
+    GlControl		    @3
+    GlDisable		    @4
+    GlEnable		    @5
+    GlEnumDFonts	    @6
+    GlEnumObj		    @7
+    GlOutput		    @8
+    GlPixel		    @9
+    GlRealizeObject	    @10
+    GlStrBlt		    @11
+    GlScanLR		    @12
+    GlDeviceMode	    @13
+    GlExtTextOut	    @14
+    GlGetCharWidth	    @15
+;   GlDeviceBitmap	    @16
+;   GlFastBorder	    @17
+;   GlSetAttribute	    @18
+    GlDeviceBitmapBits	    @19
+    GlCreateDIBitmap	    @20
+    GlSetDIBitsToDevice     @21
+    GlStretchDIB	    @28
+    GlExtDeviceMode	    @90
+    GlDeviceCapabilities    @91
+    GlQueryDeviceNames	    @92
+    GlAdvancedSetUpDialog   @93
+    GlDevInstall	    @94
+
+    DevModeDlgProc	    @201
+    PaperSizeDlgProc	    @202
+    AboutDlgProc	    @203
+    UserMarginDlgProc	    @204
+    PrntSelectDlgProc	    @205
+;   FontCartDlgProc	    @206
+    AdvancedSetUpDlgProc    @207
+    PageErrDlgProc	    @208
+
+    MessageFilter	    @250
+
+    WriteSpoolBuf	    @300
+
+    WEP
+
+
+IMPORTS
+    __NEXTSEG			= KERNEL.114

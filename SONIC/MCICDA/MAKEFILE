@@ -1,0 +1,142 @@
+#
+# Copyright (C) Microsoft Corporation 1990.  All Rights reserved.
+#
+# goal		Create executables (default).
+# clean		Remove all files created by any goal.
+# docs		Create internal and external docfmt files.
+# idocs		Create internal docfmt files.
+# ddkdocs	Create ddk docfmt files.
+#
+# DEBUG		=YES	Create debug version and define "DEBUG" (default).
+#		=NO	Create non-debug version.
+
+NAME	=mcicda
+EXT	=drv
+OBJS	=libinit.obj mcicda.obj cddrvr.obj cda.obj io.obj cdconfig.obj
+LIBS	=libw mdllcew mmsystem
+
+MAINSEG	=_TEXT
+
+!if "$(DEBUG)" == "NO"
+DEF	=
+CDEBUG	=-Oxws $(DEF)
+LDEBUG	=
+RDEBUG	=
+ADEBUG	=
+!else
+DEF	=-DDEBUG
+CDEBUG	=-Oxws -Zid $(DEF)
+LDEBUG	=/CO
+RDEBUG	=-v $(DEF)
+ADEBUG	=-Zi $(DEF)
+!ENDIF
+
+!if "$(STRICT)" == "YES"
+TYPES	=-DSTRICT
+!else
+TYPES	=
+!endif
+
+CC	=cl
+C_FLAGS	=-c -nologo -W3 -Zp -G2s -AMnw $(TYPES) $(CDEBUG)
+L_FLAGS	=/NOD/NOE/NOPACK/MAP$(LDEBUG)
+A_FLAGS	=-t -MX -D?MEDIUM -D?QUIET $(ADEBUG)
+
+!IFNDEF LANG
+goal:	..\bin\$(NAME).sym ..\bin\$(NAME).$(EXT)
+!ELSE
+goal:	$(NAME).$(LANG)
+!ENDIF
+	@echo ***** finished making $(NAME) *****
+
+clean:
+	-@del $(NAME).$(EXT)
+	-@del $(NAME).res
+	-@del *.sym
+	-@del *.map
+	-@del *.obj
+	-@del *.rc
+	-@del *.dlg
+	-@del *.rcv
+
+libinit.obj:	$$(@B).asm
+	@echo $(@B).asm
+	@$(AS) $(A_FLAGS) -DSEGNAME=$(MAINSEG) $*,$@;
+
+io.obj:	$$(@B).asm int31.inc
+	@echo $(@B).asm
+	@$(AS) $(A_FLAGS) -DWIN3 -DSEGNAME=$(MAINSEG) $*,$@;
+
+cda.obj:	$$(@B).c $$(@B).h $$(@B)i.h
+	@$(CC) $(C_FLAGS) -NT $(MAINSEG) $*.c
+
+mcicda.obj:	$$(@B).c $(NAME).h cda.h
+	@$(CC) $(C_FLAGS) -NT $(MAINSEG) $*.c
+
+cddrvr.obj:	$$(@B).c $(NAME).h cdconfig.h cda.h
+	@$(CC) $(C_FLAGS) -NT $(MAINSEG) $*.c
+
+cdconfig.obj:	$$(@B).c $$(@B).h $(NAME).h cda.h
+	@$(CC) $(C_FLAGS) -NT $(MAINSEG) $*.c
+
+$(NAME).$(EXT) $(NAME).map:	\
+		$(OBJS) \
+		$(NAME).def \
+		$$(@B).res
+	@link @<<
+$(OBJS),
+$(NAME).$(EXT) $(L_FLAGS),
+$(NAME),
+$(LIBS),
+$(NAME).def
+<<
+	@rc -t $(RDEBUG) $*.res $*.$(EXT)
+!if "$(DEBUG)" != "NO"
+	@cvpack -p $*.$(EXT)
+!endif
+
+..\bin\$(NAME).$(EXT):	$$(@F)
+	@copy $(@F) $@
+
+..\bin\$(NAME).sym:	$$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+$(NAME).sym:	$$(@B).map
+	@mapsym /n $*.map
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR	=.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\$(NAME)
+EXE_DIR	=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc:	$(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).rc
+
+cdconfig.dlg:	$(RES_DIR)\$$(@F) 
+	@copy $(RES_DIR)\$@
+
+$(NAME).rcv:	$(RES_DIR)\$$(@F) ..\rinc\mmsysver.h
+	@copy $(RES_DIR)\$@
+	@touch $@
+
+$(NAME).res:	$(NAME).rc $(NAME).h $(NAME).rcv cdconfig.h cdconfig.dlg
+	@rc $(RDEBUG) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.dlg
+	-@del *.res
+
+$(NAME).$(LANG):	iclean $(NAME).res
+	@copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+	@rc $(RDEBUG) -t $(NAME).res $(NAME).$(LANG)

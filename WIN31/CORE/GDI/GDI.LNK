@@ -1,0 +1,41 @@
+dcman1.obj	arc.obj 	arcdda1.obj	+
+drawtext.obj	sort.obj	gdiinit.obj	+
+dcman2.obj	clipline.obj	objman.obj	+
+outman.obj	xformman.obj	color.obj	+
+clipman.obj	objdel.obj	objsel.obj	+
+lockdc.obj	helper.obj	stretchx.obj	+
+getpobj.obj	gettextf.obj	rg.obj		+
+rgnwalk.obj	patbl.obj	vector.obj	+
+textout.obj	flood.obj	gettexte.obj	+
+gettextm.obj	textatts.obj	meta.obj	+
+metarec.obj	esc.obj 	delfont.obj	+
+getpfont.obj	initfont.obj	faspect.obj	+
+mapfont.obj	enumfont.obj	linedda.obj	+
+muldiv.obj	fastbord.obj	setpixel.obj	+
+stretchb.obj	stretchs.obj	findpfon.obj	+
+textsims.obj	iso.obj 	addfontr.obj	+
+scanline.obj	line2gon.obj	synthfon.obj	+
+environ.obj	lvb.obj 	bloat.obj	+
+stock.obj	gdiinq1.obj	gdiinq2.obj	+
+layer.obj	getstuff.obj	newxform.obj	+
+xlate.obj	palette.obj	wideline.obj	+
+colormat.obj	realpal.obj	metahack.obj	+
+brute.obj	rect.obj	gdisim.obj	+
+trig.obj	enumobje.obj	polygon.obj	+
+polyhelp.obj	rgout.obj	region.obj	+
+mrgrgn.obj	spool.obj	win32.obj	+
+vtutils.obj	spool2.obj	spool3.obj	+
+vtoutput.obj	fontfit.obj	testlc.obj	+
+arcdda2.obj	charwid.obj	rgoutz.obj	+
+metaplay.obj	polyscan.obj	gdisim2.obj	+
+vtout2.obj	dibitm.obj	bigfont.obj	+
+fonteng1.obj	fonteng2.obj	fonteng3.obj	+
+fonteng4.obj	int2f.obj	taskend.obj	+
+dibstrch.obj	prntctl.obj	resetdc.obj	+
+dibrle.obj	dibsims.obj	extextex.obj    +
+scan.obj	t2gpv.obj	fonteng.obj
+gdi.exe/noe/al:16/NOD /FAR
+gdi.map/map/warnfixup
+..\TrueType\t2_win snocrtd kernel mdllcew
+..\gdi.def
+

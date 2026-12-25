@@ -1,0 +1,92 @@
+
+/********************************************************************/
+/* 								    */
+/*  VER.RC							    */
+/*                                                                  */
+/*  This RC fragment shows how to define version information in an  */
+/*  internal RC file                                                */
+/*                                                                  */
+/*  It relies upon both the public VER.H and private VERSION.H      */
+/*  Note that VER.H is included in VERSION.H			    */
+/*                                                                  */
+/********************************************************************/
+
+STRINGTABLE
+BEGIN
+      0x0000, "Unknown Language"
+      0x0401, "Arabic"
+      0x0402, "Bulgarian"
+      0x0403, "Catalan"
+      0x0404, "Traditional Chinese"
+      0x0804, "Simplified Chinese"
+      0x0405, "Czech"
+      0x0406, "Danish"
+      0x0407, "German"
+      0x0807, "Swiss German"
+      0x0408, "Greek"
+      0x0409, "U.S. English"
+      0x0809, "U.K. English"
+      0x040a, "Castilian Spanish"
+      0x080a, "Mexican Spanish"
+      0x040b, "Finnish"
+      0x040c, "French"
+      0x080c, "Belgian French"
+      0x0c0c, "Canadian French"
+      0x100c, "Swiss French"
+      0x040d, "Hebrew"
+      0x040e, "Hungarian"
+      0x040f, "Icelandic"
+      0x0410, "Italian"
+      0x0810, "Swiss Italian"
+      0x0411, "Japanese"
+      0x0412, "Korean"
+      0x0413, "Dutch"
+      0x0813, "Belgian Dutch"
+      0x0414, "Norwegian - Bokmal"
+      0x0814, "Norwegian - Nynorsk"
+      0x0415, "Polish"
+      0x0416, "Brazilian Portuguese"
+      0x0816, "Portuguese"
+      0x0417, "Rhaeto-Romanic"
+      0x0418, "Romanian"
+      0x0419, "Russian"
+      0x041a, "Croato-Serbian (latin)"
+      0x081a, "Serbo-Croatian (cyrillic)"
+      0x041b, "Slovak"
+      0x041c, "Albanian"
+      0x041d, "Swedish"
+      0x041e, "Thai"
+      0x041f, "Turkish"
+      0x0420, "Urdu"
+      0x0421, "Bahasa"
+END
+
+#include <version.h>
+
+/*-----------------------------------------------*/
+/* the following lines are specific to this file */
+/*-----------------------------------------------*/
+
+/* VER_FILETYPE, VER_FILESUBTYPE, VER_FILEDESCRIPTION_STR
+ * and VER_INTERNALNAME_STR must be defined before including COMMON.VER
+ */
+#define VER_FILETYPE                VFT_DLL
+#define VER_FILESUBTYPE             VFT2_UNKNOWN
+#define VER_FILEDESCRIPTION_STR     "Version Checking and File Installation Libraries\0"
+#define VER_INTERNALNAME_STR        "VER\0"
+
+/* If VER_LEGALCOPYRIGHT_STR is defined, then it is used as the legal
+ * copyright, otherwise, the legal copyright string is constucted using
+ * VER_LEGALCOPYRIGHT_YEARS.  This should either be a single year in quotes
+ * (like "1991") or a range of years in quotes (like "1986-1991").
+ */
+#define VER_LEGALCOPYRIGHT_YEARS    "1991"
+
+/* If VER_FILEVERSION is not defined, then VER_PRODUCTVERSION (from VERSION.H)
+ * will be used as the file version.  The same applies to VER_FILEVERSION_STR.
+ * The file COMMON.VER contains a version resource RC description which uses
+ * the macros defined above.  Note that VERSION.H must be included before
+ * COMMON.VER.
+ */
+#include "common.ver"
+

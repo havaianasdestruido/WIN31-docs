@@ -1,0 +1,99 @@
+#-------------------------------------------------------------
+# 
+# MINI-DRIVER Make file template
+#
+# The follwing entries should updated
+#-------------------------------------------------------------
+#
+#-------------------------------------------------------------
+# Enter the DRV file name (without extention) after DRVNAME =
+#-------------------------------------------------------------
+# DRIVER NAME
+DRVNAME = CIT24US
+
+#-------------------------------------------------------------
+# Enter the names of all of the version resource files
+# (with extensions) after RCV =
+#-------------------------------------------------------------
+RCV =   $(DRVNAME).RCV
+
+#-------------------------------------------------------------
+# Enter the names of all of the resident font file names
+# (with extentions) after FONTS =
+#-------------------------------------------------------------
+FONTS = cour02qh.pfm cour05.pfm cour05DH.pfm cour06.pfm \
+cour08.pfm cour10.pfm cour10DH.pfm cour12.pfm cour15.pfm \
+cour17.pfm cour20.pfm courps.pfm roms02qh.pfm roms05.pfm \
+roms05DH.pfm roms06.pfm roms08.pfm roms10DH.pfm roms10.pfm \
+roms12.pfm roms15.pfm roms17.pfm roms20.pfm romsps.pfm \
+helv02qh.pfm helv05.pfm helv05DH.pfm helv06.pfm helv08.pfm \
+helv10.pfm helv10DH.pfm helv12.pfm helv15.pfm helv17.pfm \
+helv20.pfm helvps.pfm time02qh.pfm time05.pfm time05DH.pfm \
+time06.pfm time08.pfm time10.pfm time10DH.pfm time12.pfm \
+time15.pfm time17.pfm time20.pfm timeps.pfm Ocrb02qh.pfm \
+Ocrb05.pfm Ocrb05DH.pfm Ocrb06.pfm Ocrb08.pfm Ocrb10.pfm \
+Ocrb10DH.pfm Ocrb12.pfm Ocrb15.pfm Ocrb17.pfm Ocrb20.pfm \
+Ocrbps.pfm orat02qh.pfm orat05.pfm orat05DH.pfm orat06.pfm \
+orat08.pfm orat10.pfm orat10DH.pfm orat12.pfm orat15.pfm \
+orat17.pfm orat20.pfm oratps.pfm 
+FONTS = luci02qh.pfm luci05.pfm luci05DH.pfm luci06.pfm \
+luci08.pfm luci10.pfm luci10DH.pfm luci12.pfm luci15.pfm \
+luci17.pfm luci20.pfm lucips.pfm scrp02qh.pfm scrp05.pfm \
+scrp05DH.pfm scrp06.pfm scrp08.pfm scrp10.pfm scrp10DH.pfm \
+scrp12.pfm scrp15.pfm scrp17.pfm scrp20.pfm scrpps.pfm \
+seri02qh.pfm seri05.pfm seri05DH.pfm seri06.pfm seri08.pfm \
+seri10.pfm seri10DH.pfm seri12.pfm seri15.pfm seri17.pfm \
+seri20.pfm serips.pfm pres02qh.pfm pres05.pfm pres05DH.pfm \
+pres06.pfm pres08.pfm pres10.pfm pres10DH.pfm pres12.pfm \
+pres15.pfm pres17.pfm pres20.pfm presps.pfm courpspr.pfm \
+timepspr.pfm prsw02qh.pfm prsw05.pfm prsw05DH.pfm \
+prsw06.pfm prsw08.pfm prsw10.pfm prsw10DH.pfm prsw12.pfm \
+prsw15.pfm prsw17.pfm prsw20.pfm prswps.pfm
+FONTS = Ocsw02qh.pfm Ocsw05.pfm Ocsw05DH.pfm Ocsw06.pfm \
+Ocsw08.pfm Ocsw10.pfm Ocsw10DH.pfm Ocsw12.pfm Ocsw15.pfm \
+Ocsw17.pfm Ocsw20.pfm Ocswps.pfm orsw02qh.pfm orsw05.pfm \
+orsw05DH.pfm orsw06.pfm orsw08.pfm orsw10.pfm orsw10DH.pfm \
+orsw12.pfm orsw15.pfm orsw17.pfm orsw20.pfm orswps.pfm \
+lusw02qh.pfm lusw05.pfm lusw05DH.pfm lusw06.pfm lusw08.pfm \
+lusw10.pfm lusw10DH.pfm lusw12.pfm lusw15.pfm lusw17.pfm \
+lusw20.pfm luswps.pfm scsw02qh.pfm scsw05.pfm scsw05DH.pfm \
+scsw06.pfm scsw08.pfm scsw10.pfm scsw10DH.pfm scsw12.pfm \
+scsw15.pfm scsw17.pfm scsw20.pfm scswps.pfm sesw02qh.pfm \
+sesw05.pfm sesw05DH.pfm sesw06.pfm sesw08.pfm sesw10.pfm
+FONTS = sesw10DH.pfm sesw12.pfm sesw15.pfm sesw17.pfm \
+sesw20.pfm seswps.pfm cops124d.pfm tips124d.pfm cour02sw.pfm \
+helv02sw.pfm time02sw.pfm helvpssw.pfm COUR15DH.PFM \
+ROMS15DH.PFM HELV15DH.PFM TIME15DH.PFM OCRB15DH.PFM \
+ORAT15DH.PFM LUCI15DH.PFM SCRP15DH.PFM SERI15DH.PFM \
+PRES15DH.PFM PRSW15DH.PFM OCSW15DH.PFM ORSW15DH.PFM \
+LUSW15DH.PFM SCSW15DH.PFM SESW15DH.PFM SANS15DH.PFM \
+sans02qh.pfm sans05.pfm sans05DH.pfm sans06.pfm sans08.pfm \
+sans10DH.pfm sans10.pfm sans12.pfm sans15.pfm sans17.pfm \
+sans20.pfm sansps.pfm orgs02qh.pfm orgs05.pfm orgs05DH.pfm \
+orgs06.pfm orgs08.pfm orgs10.pfm orgs10DH.pfm orgs12.pfm \
+orgs15.pfm orgs17.pfm orgs20.pfm orgsps.pfm romspsgs.pfm \
+prgsps.pfm
+
+#**********************************************************************
+# Do not edit below this line
+#**********************************************************************
+target: $(DRVNAME).DRV
+
+$(DRVNAME).res:    $(DRVNAME).rc $(DRVNAME).GPC $(FONTS) $(RCV)
+    rc -r -I..\inc $(DRVNAME).RC
+
+$(DRVNAME).obj:     $(DRVNAME).c
+    cl -u -c -Asnw -PLM -Gsw -Oas -Zpe -I. $(DRVNAME).c
+
+minidriv.obj:       ..\minidriv.c
+    cl -u -c -Asnw -PLM -Gsw -Oas -Zpe -I. ..\minidriv.c
+
+$(DRVNAME).exe:    $(DRVNAME).obj $(DRVNAME).def minidriv.obj
+    link @$(DRVNAME).lnk
+    mapsym $(DRVNAME)
+
+$(DRVNAME).drv:     $(DRVNAME).res $(DRVNAME).exe
+    rc -30 -I..\inc -v $(DRVNAME)
+    copy $(DRVNAME).exe $(DRVNAME).drv
+
+

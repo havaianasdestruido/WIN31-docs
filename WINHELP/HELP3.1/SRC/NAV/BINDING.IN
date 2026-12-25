@@ -1,0 +1,64 @@
+Basic test of proc1
+proc1(1, 2, 3, 4)
+Basic test of proc2
+proc2(1, 2, 3, 4):
+Basic test of proc3
+proc3(1, 2, "life")
+Basic test of proc4
+proc4()
+Basic test of proc5
+proc5(`a',"string", "next")
+Not enough parameters
+proc1(1)
+Not enough parameters
+proc3(1)
+Too many parameters
+proc3(1,2,3,4)
+Too many parameters
+proc4(1,2,3,4)
+Multiple calls
+proc4() : proc3(1, 2, "three") : proc5("a", `b', "c") : proc1(11,22,33,44):
+Bad type
+proc3("life","death","and everything")
+Unclosed comment
+proc3(1, 2, "three)
+Escaped quote
+proc3(1, 2, "th\"ree")
+Single quotes
+proc3(1, 2, `three'):
+Escaped single quotes
+proc3(1, 2, `th\'ree'):
+Embeded quotes
+proc3(1, 2, `abc`de'fg'):
+Embeded quotes
+proc3(1, 2, `ab\'c`de\'fg'hij'):
+Missing end quote
+proc3(1, 2, `ab\'c`de\'fg'hij):
+Bad routine name
+1abcde
+Bad routine name
+$abcde
+Bad routine name
+proc1$
+Unknown routine
+Proc1(1,2,3,4);
+Internal variable test1
+proc6(hwndApp, "life in the city")
+Internal variable test2
+proc7(hwndApp)
+Internal variable test3
+proc8("life in the city", hwndApp)
+Internal variable test4
+proc9(hwndApp, 1, 2)
+Internal variable test5
+proc10a(hwndApp, hwndApp, hwndApp, hwndApp)
+Internal variable test6
+proc10b(66)
+Internal variable test7
+proc10c(hwndApp, 77, hwndApp, hwndApp, hwndApp)
+Internal variable test8
+proc10d(hwndApp, hwndApp, hwndApp, 88)
+Macro in a macro test
+proc8("xxxx", proc11())
+We are done
+quit

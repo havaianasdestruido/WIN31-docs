@@ -1,0 +1,119 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VGA
+#
+#==============================================================================
+
+ROOT	= ..\..\..
+
+# international mode
+LANGFILE = vddmsg.asm
+LANGBIN = vddmsg.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vxd\vdd\cpqavdd
+!ENDIF
+
+DEVICE	= VDDAVGA
+DDB_NAME = VDD
+VERSION = 1.0
+
+LOCALFLAGS = -DVGA
+
+SOURCES = .
+
+include ..\..\..\makeflag.mk
+include ..\..\..\win386.mk
+
+# international mode
+
+$(INTL_BIN)\vddavga.386: iclean $(LANGBIN) vddvga.def version $(OBJS)
+	$(LINK) @<<
+vddctl.obj+vddinit.obj+vddmem.obj+vddproc.obj+vddstate.obj+vddtio.obj+
+vdddata.obj+vddint.obj+vddmsg.obj+vddsave.obj+vddsvc.obj+vddvga.obj
+$(INTL_BIN)\vddavga.386 $(LFLAGS)
+vddavga.map
+
+VDDVGA.def
+<<
+	$(TOOLS)\addhdr $(INTL_BIN)\vddavga.386
+       if exist $(LANGFILE) erase $(LANGFILE)
+
+iclean:
+       if exist $(LANGFILE) erase $(LANGFILE)
+       if exist $(LANGBIN) erase $(LANGBIN)
+       
+$(LANGFILE): $(RES_DIR)\$(@F)
+	       copy $(RES_DIR)\$(@F) $@ 
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+vddctl.obj vddctl.lst: .\vddctl.asm ..\..\..\include/debug.inc \
+	 ..\..\..\include/pageswap.inc ega.inc ..\..\..\include/vmdaega.inc \
+	 ..\..\..\include/vdd.inc ..\..\..\include/vmm.inc
+
+vdddata.obj vdddata.lst: .\vdddata.asm ega.inc \
+	 ..\..\..\include/vmdaega.inc ..\..\..\include/vmm.inc
+
+vddinit.obj vddinit.lst: .\vddinit.asm ..\..\..\include/debug.inc \
+	 ..\..\..\include/vdd2.inc ..\..\..\include/vdd.inc ega.inc \
+	 ..\..\..\include/vmdaega.inc ..\..\..\include/vmm.inc
+
+vddint.obj vddint.lst: .\vddint.asm ..\..\..\include/debug.inc ega.inc \
+	 ..\..\..\include/vmdaega.inc ..\..\..\include/vdd.inc \
+	 ..\..\..\include/vmm.inc
+
+vddmem.obj vddmem.lst: .\vddmem.asm ..\..\..\include/debug.inc ega.inc \
+	 ..\..\..\include/vmdaega.inc ..\..\..\include/pageswap.inc \
+	 ..\..\..\include/vdd.inc ..\..\..\include/vmm.inc
+
+vddmsg.obj vddmsg.lst: .\vddmsg.asm ..\..\..\include/vmm.inc
+
+vddproc.obj vddproc.lst: .\vddproc.asm ..\..\..\include/debug.inc \
+	 ..\..\..\include/vddgrb.inc ..\..\..\include/shell.inc \
+	 ..\..\..\include/shellfsc.inc ega.inc ..\..\..\include/vmdaega.inc \
+	 ..\..\..\include/vdd.inc ..\..\..\include/vmm.inc
+
+vddsave.obj vddsave.lst: .\vddsave.asm timer.inc \
+	 ..\..\..\include/debug.inc vga.inc ..\..\..\include/vddgrb.inc \
+	 ..\..\..\include/vdd.inc ..\..\..\include/shell.inc \
+	 ..\..\..\include/shellfsc.inc ega.inc ..\..\..\include/vmdaega.inc \
+	 ..\..\..\include/vmm.inc
+
+vddstate.obj vddstate.lst: .\vddstate.asm ..\..\..\include/debug.inc \
+	 ega.inc ..\..\..\include/vmdaega.inc ..\..\..\include/vdd.inc \
+	 ..\..\..\include/vmm.inc
+
+vddsvc.obj vddsvc.lst: .\vddsvc.asm ..\..\..\include/debug.inc \
+	 ..\..\..\include/shell.inc ..\..\..\include/shellfsc.inc ega.inc \
+	 ..\..\..\include/vmdaega.inc ..\..\..\include/vdd.inc \
+	 ..\..\..\include/vmm.inc
+
+vddtio.obj vddtio.lst: .\vddtio.asm vga.inc ..\..\..\include/debug.inc \
+	 ..\..\..\include/vdd.inc ega.inc ..\..\..\include/vmdaega.inc \
+	 ..\..\..\include/vmm.inc
+
+vddvga.obj vddvga.lst: .\vddvga.asm vga.inc ..\..\..\include/debug.inc \
+	 ega.inc ..\..\..\include/vmdaega.inc ..\..\..\include/vmm.inc
+
+OBJS =  vddctl.obj vddinit.obj vddmem.obj vddproc.obj vddstate.obj vddtio.obj \
+        vdddata.obj vddint.obj vddmsg.obj vddsave.obj vddsvc.obj vddvga.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VDDAVGA.386: VDDAVGA.def version   $(OBJS)
+        $(LINK) @<<
+vddctl.obj+vddinit.obj+vddmem.obj+vddproc.obj+vddstate.obj+vddtio.obj+
+vdddata.obj+vddint.obj+vddmsg.obj+vddsave.obj+vddsvc.obj+vddvga.obj
+$(ROOT)\VDDAVGA.386 $(LFLAGS)
+VDDAVGA.map
+
+VDDAVGA.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VDDAVGA.386

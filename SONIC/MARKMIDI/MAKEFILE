@@ -1,0 +1,16 @@
+goal : markmidi.exe
+
+markmidi.exe : markmidi.c
+    cl /Oas /G2 /c /Zp /AT markmidi.c
+    link /NOD @<<
+        markmidi.obj,
+        markmidi.exe,
+        markmidi,slibcer.lib,,
+<<
+    copy markmidi.exe ..\bin	
+
+clean : 
+    del *.exe
+    del *.obj
+    del *.map
+    del *.sym

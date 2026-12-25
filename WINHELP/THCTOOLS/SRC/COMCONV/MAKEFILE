@@ -1,0 +1,9 @@
+#LOPTS = /CO
+
+comconv.exe:	comconv.obj
+        link comconv$(LOPTS),,,/NOD:slibce slibcep;
+	bind comconv.exe
+        markexe windowcompat comconv.exe
+
+comconv.obj:	comconv.c
+	cl /c /Lp /Ox /Ziep comconv.c

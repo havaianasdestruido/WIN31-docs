@@ -1,0 +1,1797 @@
+.*
+.* The first five topics MUST remain in order and be the first four
+.* topics!
+.*
+.* Line beginning with ".*" contain comments -- they are stripped out
+.* when the database is built.
+.*
+.**************************************************************************
+.head IDH_VERSION
+.qhmaincontext IDH_VERSION
+
+.* DO NOT CHANGE!!! This version number must match the number in the
+.* executable file. This number should only be changed when the number
+.* in the executable (wintutor.exe) changes.
+
+2.1
+.**************************************************************************
+.head IDS_WRONG_DATABASE
+.qhmaincontext IDS_WRONG_DATABASE
+
+Your copy of WINTUTOR.DAT is not compatible with this version of the Windows Tutorial.
+.**************************************************************************
+.head IDS_NO_MOUSE
+.qhmaincontext IDS_NO_MOUSE
+
+The Windows Tutorial requires a mouse, but you do not have a mouse installed.
+.**************************************************************************
+.head IDS_VGA_REQUIRED
+.qhmaincontext IDS_VGA_REQUIRED
+
+A VGA (or better) monitor is required to run the Tutorial.
+.**************************************************************************
+.head IDS_ALREADY_RUNNING
+.qhmaincontext IDS_ALREADY_RUNNING
+
+The Tutorial is already running.
+.**************************************************************************
+.*
+.* Note that the .head tag is ignored by refqh when the -yt switch is
+.* specified.
+.*
+.**************************************************************************
+.head IDH_TUTORIAL_WELCOME
+.qhmaincontext IDH_TUTORIAL_WELCOME
+
+%Welcome to the Microsoft Windows Tutorial.%
+.*
+.**************************************************************************
+.head IDH_TUTORIAL_BEGIN
+.qhmaincontext IDH_TUTORIAL_BEGIN
+
+This Tutorial has two lessons.
+
+.blist
+
+o  If you want to learn how to use the mouse, or if you need to brush
+   up on your mouse skills, type %^M^% to begin the Mouse lesson.
+
+
+o  If you are already a skilled mouse user, type %^W^% to begin
+   the Windows Basics lesson.
+
+.endblist
+
+Or, if you want to run the Tutorial at another time:
+
+.blist
+
+o  Press the %^ESC^% key to exit the Tutorial.
+
+.endblist
+.**************************************************************************
+.head IDH_MOUSE_INTRO1
+.qhmaincontext IDH_MOUSE_INTRO1
+.qhdropcap
+
+This lesson teaches you how to use a mouse with Windows.
+
+.procedure ""
+
+.blist
+
+o  Press the %^ENTER^% key to continue.
+
+.endblist
+.**************************************************************************
+.head IDH_MOUSE_INTRO3
+.qhmaincontext IDH_MOUSE_INTRO3
+.qhdropcap
+You use a  mouse, like a keyboard, to communicate with the computer.
+
+To use the mouse, you hold it in your hand and move it across a flat
+surface. If you are left-handed, it might be more comfortable to move
+the mouse with your left hand.
+
+.procedure ""
+
+.blist
+
+o  Type %^R^% if you will be holding the mouse in your right
+   hand, or type %^L^% if you will be holding the mouse in your left
+   hand.
+
+.endblist
+.**************************************************************************
+.head IDH_POINTER_INTRO1
+.qhmaincontext IDH_POINTER_INTRO1
+.qhdropcap
+
+When you move the mouse across a surface, an arrow-shaped pointer moves
+across the computer screen.
+
+.procedure ""
+
+.blist
+
+o  Press the %^ENTER^% key to continue.
+
+.endblist
+.**************************************************************************
+.head IDH_POINTER_INTRO2
+.qhmaincontext IDH_POINTER_INTRO2
+.qhdropcap
+
+You control the pointer by moving the mouse.
+
+.procedure ""
+
+.blist
+
+o  Press the %^ENTER^% key to continue.
+
+.endblist
+.**************************************************************************
+.head IDH_POINTER_INTRO3
+.qhmaincontext IDH_POINTER_INTRO3
+.qhdropcap
+
+Try moving your mouse now, and watch how it affects the pointer
+on the computer screen.
+
+.procedure ""
+
+.blist
+
+o  Press the %^ENTER^% key to continue.
+
+.endblist
+.**************************************************************************
+.head IDH_POINTER_MOVE
+.qhmaincontext IDH_POINTER_MOVE
+
+.procedure ""
+
+.blist
+
+o  Move the mouse so that the pointer touches the center of each
+   number on your computer screen. Point to each number in order.
+
+.endblist
+
+If necessary, lift the mouse and move it to another spot on your
+desk. The pointer moves only when you move the mouse on a flat
+surface.
+.**************************************************************************
+.head IDH_CLICK_INTRO_LEFT
+.qhmaincontext IDH_CLICK_INTRO_LEFT
+.qhdropcap
+
+You can select an item on the screen by moving the mouse pointer to
+that item and then pressing and releasing the left mouse button.
+This is called clicking.
+
+.procedure ""
+
+.blist
+
+o  To continue, click the left mouse button now.
+
+.endblist
+.**************************************************************************
+.head IDH_CLICK_INTRO_RIGHT
+.qhmaincontext IDH_CLICK_INTRO_RIGHT
+.qhdropcap
+
+You can select an item on the screen by moving the mouse pointer to
+that item and then pressing and releasing the right mouse button.
+This is called clicking.
+
+.procedure ""
+
+.blist
+
+o  To continue, click the right mouse button now.
+
+.endblist
+.**************************************************************************
+.head IDH_CLICK_TRY
+.qhmaincontext IDH_CLICK_TRY
+
+To select an area of the window, first point to the object you
+want to select, and then click the mouse button.
+
+.procedure ""
+
+.blist
+
+o  Try clicking different areas of the window.
+
+.endblist
+.**************************************************************************
+.head IDH_CLICK_TRY_DOUBLE
+.qhmaincontext IDH_CLICK_TRY_DOUBLE
+
+Click the mouse button only once for each item.
+.**************************************************************************
+.head IDH_CLICK_TRY_BUTTONERROR_LEFT
+.qhmaincontext IDH_CLICK_TRY_BUTTONERROR_LEFT
+
+Click the left button on your mouse.
+.**************************************************************************
+.head IDH_CLICK_TRY_BUTTONERROR_RIGHT
+.qhmaincontext IDH_CLICK_TRY_BUTTONERROR_RIGHT
+
+Click the right button on your mouse.
+.**************************************************************************
+.head IDH_CLICK_TRY_CHANGE_LEFT
+.qhmaincontext IDH_CLICK_TRY_CHANGE_LEFT
+
+You have been clicking the right instead of the left mouse button.
+
+Which button would you like to use?
+
+.procedure ""
+
+.blist
+
+o   Type %^L^% for the left mouse button, or type %^R^% for the right mouse button.
+
+.endblist
+.**************************************************************************
+.head IDH_CLICK_TRY_CHANGE_RIGHT
+.qhmaincontext IDH_CLICK_TRY_CHANGE_RIGHT
+
+You have been clicking the left instead of the right mouse button.
+
+Which button would you like to use?
+
+.procedure ""
+
+.blist
+
+o   Type %^L^% for the left mouse button, or type %^R^% for the right mouse button.
+
+.endblist
+.**************************************************************************
+.head IDH_DOUBLE_CLICK_INTRO_LEFT
+.qhmaincontext IDH_DOUBLE_CLICK_INTRO_LEFT
+.qhdropcap
+
+Another way to select an item is to rapidly click twice in a row.
+This is called double-clicking.
+
+.procedure ""
+
+.blist
+
+o  To continue, click the left mouse button now.
+
+.endblist
+.**************************************************************************
+.head IDH_DOUBLE_CLICK_INTRO_RIGHT
+.qhmaincontext IDH_DOUBLE_CLICK_INTRO_RIGHT
+
+Another way to select an item is to rapidly click twice in a row.
+This is called double-clicking.
+
+.procedure ""
+
+.blist
+
+o  To continue, click the right mouse button now.
+
+.endblist
+.**************************************************************************
+.head IDH_DOUBLE_CLICK
+.qhmaincontext IDH_DOUBLE_CLICK
+
+.procedure ""
+
+.blist
+
+o  Double-click each of the items on the screen now.
+
+.endblist
+.**************************************************************************
+.head IDH_DC_ERROR
+.qhmaincontext IDH_DC_ERROR
+
+When you double-click, the clicks must be fast. Try clicking the button
+faster.
+.**************************************************************************
+.head IDH_DC_PRACTICE
+.qhmaincontext IDH_DC_PRACTICE
+
+You need to double-click faster. Would you like to practice double-clicking?
+
+.procedure ""
+
+.blist
+
+o  Type %^Y^% to practice double-clicking, or type %^N^% to return to the
+   Tutorial.
+
+.endblist
+.**************************************************************************
+.head IDH_DRAG_DEMO
+.qhmaincontext IDH_DRAG_DEMO
+You can use your mouse to drag an item from one area of the screen to
+another.
+
+Click the mouse button to continue.
+.**************************************************************************
+.head IDH_DRAG_DOIT
+.qhmaincontext IDH_DRAG_DOIT
+.procedure ""
+
+.blist
+
+o  Drag each item on your screen to its correct location
+   in the window:
+
+.nlist
+
+1  Move the pointer to the item you want to drag.
+
+2  Press and hold down the mouse button.
+
+3  Move the item to the new location.
+
+4  Release the mouse button to drop the item in its new location.
+
+.endnlist
+.endblist
+.**************************************************************************
+.head IDH_DRAG_WINDOW_ERROR
+.qhmaincontext IDH_DRAG_WINDOW_ERROR
+
+You have released the mouse button too soon. Remember to continue to press
+the mouse button until the item is in its new location.
+
+Click anywhere on the screen to return to the Tutorial.
+.**************************************************************************
+.head IDH_END_MOUSE
+.qhmaincontext IDH_END_MOUSE
+You have learned the basic mouse skills you need to use Microsoft Windows.
+
+.procedure ""
+
+.blist
+
+o  Click one of the following buttons:
+
+.endblist
+.**************************************************************************
+.head IDH_QUERY_EXIT_KEY
+.qhmaincontext IDH_QUERY_EXIT_KEY
+
+Are you sure you want to exit the Tutorial?
+
+.procedure ""
+
+.blist
+
+o  Type %^Y^% to exit, or type %^N^% to return to the Tutorial.
+
+.endblist
+.**************************************************************************
+.head IDH_QUERY_LEFT_SWAP
+.qhmaincontext IDH_QUERY_LEFT_SWAP
+
+You have changed the default mouse button to be the left button. Would you like this change to be permanent?
+.**************************************************************************
+.head IDH_QUERY_RIGHT_SWAP
+.qhmaincontext IDH_QUERY_RIGHT_SWAP
+
+You have changed the default mouse button to be the right button. Would you like this change to be permanent?
+.**************************************************************************
+.*
+.*      The following sections contain text for the windows portion
+.*
+.**************************************************************************
+.head IDH_WIN_SECTION_INTRO
+.qhmaincontext IDH_WIN_SECTION_INTRO
+.qhdropcap
+
+The Windows Basics lesson teaches you the skills you need to begin
+using Windows.
+
+.blist
+
+o  Click Instructions to see how to move around in the lesson.
+
+o  Click Continue to begin the lesson.
+
+.endblist
+.**************************************************************************
+.head IDH_PROG_INTRO
+.qhmaincontext IDH_PROG_INTRO
+.qhdropcap
+
+Program Manager starts every time you start Windows. You use
+Program Manager to organize your programs, or applications, into
+groups.
+
+Each icon in the Program Manager window represents a group.
+.**************************************************************************
+.head IDH_OPEN_GROUP
+.qhmaincontext IDH_OPEN_GROUP
+When you open a group, the applications contained in that group
+are displayed in a window.
+
+.procedure ""
+
+.blist
+
+o  Open the Accessories group now by double-clicking the
+   Accessories group icon.
+
+.endblist
+.**************************************************************************
+.head IDH_OPEN_GROUP_NODEMO
+.qhmaincontext IDH_OPEN_GROUP_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Open the Accessories group now by double-clicking the
+   Accessories group icon.
+
+.endblist
+.**************************************************************************
+.head IDH_SHOWME_OPEN_GROUP
+.qhmaincontext IDH_SHOWME_OPEN_GROUP
+
+Now the Accessories group is open.
+.**************************************************************************
+.head IDH_OPEN_SUMMARY
+.qhmaincontext IDH_OPEN_SUMMARY
+
+Now the Accessories group is open.
+
+Group windows contain icons. Each icon represents an application.
+.**************************************************************************
+.head IDH_APP_OPEN
+.qhmaincontext IDH_APP_OPEN
+.qhdropcap
+
+You start an application the same way you open a group--by
+double-clicking its icon.
+
+.procedure ""
+
+.blist
+
+o  Start the Write word processor now by double-clicking the Write icon.
+
+.endblist
+.**************************************************************************
+.head IDH_APP_OPEN_NODEMO
+.qhmaincontext IDH_APP_OPEN_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Start the Write word processor now by double-clicking the Write icon.
+
+.endblist
+.**************************************************************************
+.head IDH_SHOWME_OPEN_ACC
+.qhmaincontext IDH_SHOWME_OPEN_ACC
+
+Write is now running in its own window.
+.**************************************************************************
+.head IDH_APP_OPEN_SUMMARY
+.qhmaincontext IDH_APP_OPEN_SUMMARY
+
+Write is now running in its own window.
+.**************************************************************************
+.head IDH_MAX_INTRO
+.qhmaincontext IDH_MAX_INTRO
+.qhdropcap
+
+When working with an application, you may want to use the full
+computer screen for your workspace. You can do this by maximizing
+the application's window.
+.**************************************************************************
+.head IDH_MAX_BUTTON_INTRO
+.qhmaincontext IDH_MAX_BUTTON_INTRO
+
+The arrow is pointing to the Maximize button in the upper right
+corner of the Write window.
+
+You use the Maximize button to enlarge the window so that it covers the full
+computer screen.
+.**************************************************************************
+.head IDH_MAX_BUTTON
+.qhmaincontext IDH_MAX_BUTTON
+
+.procedure ""
+
+.blist
+
+o  Maximize the Write window now by clicking the Maximize button.
+
+.endblist
+.**************************************************************************
+.head IDH_MAX_BUTTON_NODEMO
+.qhmaincontext IDH_MAX_BUTTON_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Maximize the Write window now by clicking the Maximize button.
+
+.endblist
+.**************************************************************************
+.head IDH_SHOWME_MAX_BUTTON
+.qhmaincontext IDH_SHOWME_MAX_BUTTON
+
+The Write window is now maximized.
+.**************************************************************************
+.head IDH_SHOWME_RESTORE_INTRO
+.qhmaincontext IDH_SHOWME_RESTORE_INTRO
+
+The arrow is pointing to the Restore button, which replaces the
+Maximize button when the window is maximized.
+.**************************************************************************
+.head IDH_SHOWME_RESTORE
+.qhmaincontext IDH_SHOWME_RESTORE
+
+By clicking the Restore button, you can return the window to the size
+it was before it was maximized.
+.**************************************************************************
+.head IDH_SHOWME_RESTORE_SUMMARY
+.qhmaincontext IDH_SHOWME_RESTORE_SUMMARY
+
+The Write window is now restored.
+.**************************************************************************
+.head IDH_MAX_BUTTON_SUMMARY
+.qhmaincontext IDH_MAX_BUTTON_SUMMARY
+
+The Write window is now maximized.
+
+If you have any other applications running, they are behind the
+Write window.
+.**************************************************************************
+.head IDH_RESTORE_INTRO
+.qhmaincontext IDH_RESTORE_INTRO
+
+The arrow is pointing to the Restore button, which replaced the
+Maximize button after the window was maximized.
+.**************************************************************************
+.head IDH_RESTORE
+.qhmaincontext IDH_RESTORE
+
+.procedure ""
+
+.blist
+
+o  Restore the window to its previous size now by clicking the
+   Restore button.
+
+.endblist
+.**************************************************************************
+.head IDH_RESTORE_NODEMO
+.qhmaincontext IDH_RESTORE_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Restore the window to its previous size now by clicking the
+   Restore button.
+
+.endblist
+.**************************************************************************
+.head IDH_RESTORE_SUMMARY
+.qhmaincontext IDH_RESTORE_SUMMARY
+
+The Write window is now restored to its previous size.
+.**************************************************************************
+.head IDH_MIN_INTRO1
+.qhmaincontext IDH_MIN_INTRO1
+.qhdropcap
+
+Maximizing a window enlarges it to cover the full computer screen, and
+minimizing a window reduces it to an icon at the bottom of the screen.
+
+When a window is minimized, the application within it is still running.
+.**************************************************************************
+.head IDH_MIN_INTRO2
+.qhmaincontext IDH_MIN_INTRO2
+
+Next to the Maximize button is the Minimize button.
+.**************************************************************************
+.head IDH_MINIMIZE
+.qhmaincontext IDH_MINIMIZE
+
+.procedure ""
+
+.blist
+
+o  Minimize the Write window now by clicking the Minimize button.
+
+.endblist
+.**************************************************************************
+.head IDH_MINIMIZE_NODEMO
+.qhmaincontext IDH_MINIMIZE_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Minimize the Write window now by clicking the Minimize button.
+
+.endblist
+.**************************************************************************
+.head IDH_SHOWME_MINIMIZE
+.qhmaincontext IDH_SHOWME_MINIMIZE
+
+The Write icon is now at the bottom of your screen, and the Program Manager
+window is uncovered.
+.**************************************************************************
+.head IDH_SHOWME_RESTORE_WRITE
+.qhmaincontext IDH_SHOWME_RESTORE_WRITE
+
+.procedure ""
+
+.blist
+
+o  Restore the Write window to its previous size now by
+   double-clicking the Write icon.
+
+.endblist
+.**************************************************************************
+.head IDH_SHOWME_RESTORE_WRITE_NODEMO
+.qhmaincontext IDH_SHOWME_RESTORE_WRITE_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Restore the Write window to its previous size now by
+   double-clicking the Write icon.
+
+.endblist
+.**************************************************************************
+.head IDH_SHOWME_RESTORED
+.qhmaincontext IDH_SHOWME_RESTORED
+
+The Write window is now restored to its previous size.
+.**************************************************************************
+.head IDH_MIN_WRITE
+.qhmaincontext IDH_MIN_WRITE
+
+The icon at the bottom of the screen is the Write window minimized.
+
+You can also minimize the Program Manager window.
+
+.procedure ""
+
+.blist
+
+o Minimize the Program Manager window now by clicking the
+  Minimize button.
+
+.endblist
+.**************************************************************************
+.head IDH_MIN_WRITE_NODEMO
+.qhmaincontext IDH_MIN_WRITE_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o Minimize the Program Manager window now by clicking the
+  Minimize button.
+
+.endblist
+.**************************************************************************
+.head IDH_MIN_SUMMARY
+.qhmaincontext IDH_MIN_SUMMARY
+
+Now both the Write and Program Manager icons are at the bottom of the
+screen. You can minimize any applications that are running.
+.**************************************************************************
+.head IDH_RESTORE_MINIMIZED
+.qhmaincontext IDH_RESTORE_MINIMIZED
+
+You can restore a minimized application by double-clicking its icon
+at the bottom of the computer screen.
+
+.procedure ""
+
+.blist
+
+o  Restore the Write window now to its previous size by
+   double-clicking the Write icon.
+
+.endblist
+.**************************************************************************
+.head IDH_RESTORE_MINIMIZED_NODEMO
+.qhmaincontext IDH_RESTORE_MINIMIZED_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Restore the Write window now to its previous size by
+   double-clicking the Write icon.
+
+.endblist
+.**************************************************************************
+.head IDH_RESTORE_WRITE_SUMMARY
+.qhmaincontext IDH_RESTORE_WRITE_SUMMARY
+
+Now the Write window is restored to its previous size. Program Manager is
+still running as an icon at the bottom of the screen.
+.**************************************************************************
+.head IDH_MOVE_INTRO
+.qhmaincontext IDH_MOVE_INTRO
+.qhdropcap
+
+In addition to maximizing and minimizing a window, you can also
+move it to another part of the screen.
+.**************************************************************************
+.head IDH_MOVE
+.qhmaincontext IDH_MOVE
+
+You can move a window by placing the pointer on the window's title
+bar and dragging the window to its new location.
+
+.procedure ""
+
+.blist
+
+o Move the Write window now to the outline on your computer screen.
+
+.endblist
+.**************************************************************************
+.head IDH_MOVE_NODEMO
+.qhmaincontext IDH_MOVE_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o Move the Write window now to the outline on your computer screen.
+
+.endblist
+.**************************************************************************
+.head IDH_SHOWME_MOVING
+.qhmaincontext IDH_SHOWME_MOVING
+
+The window has been moved to its previous location.
+.**************************************************************************
+.head IDH_MOVE_AGAIN
+.qhmaincontext IDH_MOVE_AGAIN
+
+.procedure ""
+
+.blist
+
+o  Now move the window to its previous location.
+
+.endblist
+.**************************************************************************
+.head IDH_MOVE_SUMMARY
+.qhmaincontext IDH_MOVE_SUMMARY
+
+The Write window is now in its previous location.
+.**************************************************************************
+.head IDH_SIZING_INTRO
+.qhmaincontext IDH_SIZING_INTRO
+.qhdropcap
+
+You can change the size of any window. You do so by changing its
+width and height.
+.**************************************************************************
+.head IDH_SIZING
+.qhmaincontext IDH_SIZING
+
+You can size a window by moving the pointer slowly over the border
+of the window until the pointer changes to a double-arrow pointer, and then
+dragging that border until the window is the size you want.
+
+.procedure ""
+
+.blist
+
+o  Size the window now to the outline on your computer screen.
+
+.endblist
+.**************************************************************************
+.head IDH_SIZING_NODEMO
+.qhmaincontext IDH_SIZING_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Size the window now by pointing to its border and dragging the
+   border until the window is the size you want.
+
+.endblist
+.**************************************************************************
+.head IDH_SIZING_BACK
+.qhmaincontext IDH_SIZING_BACK
+
+.procedure ""
+
+.blist
+
+o  Now return the window to its previous size.
+
+   Use the target to guide you.
+
+.endblist
+.**************************************************************************
+.head IDH_SHOWME_SIZING
+.qhmaincontext IDH_SHOWME_SIZING
+
+Now the window is a different size.
+.**************************************************************************
+.head IDH_SIZING_SUMMARY
+.qhmaincontext IDH_SIZING_SUMMARY
+
+The Write window is back to its original size.
+
+Any windows you cover when sizing a window are still open; they
+are hidden behind this window.
+
+You may want to size several windows so that you can view the contents
+of more than one window at a time.
+.**************************************************************************
+.head IDH_MENU_INTRO1
+.qhmaincontext IDH_MENU_INTRO1
+.qhdropcap
+
+Most windows have a menu bar across the top of the window. The
+menu bar contains the names of menus.
+
+When you open a menu, it displays a list of commands that you use
+to work with your application.
+.**************************************************************************
+.head IDH_MENU_INTRO2
+.qhmaincontext IDH_MENU_INTRO2
+
+You can open a menu by clicking the menu name.
+.**************************************************************************
+.head IDH_MENU_INTRO3
+.qhmaincontext IDH_MENU_INTRO3
+
+When you open a menu, you see a list of commands. You can choose a command
+by clicking the command name. If you want to close a menu without
+choosing a command, you can click the window's title bar.
+.**************************************************************************
+.head IDH_DIALOG_INTRO
+.qhmaincontext IDH_DIALOG_INTRO
+
+When you choose a command name that isn't followed by three periods, the
+command is immediately carried out. When you choose a command name that is
+followed by three periods, a dialog box appears.
+.**************************************************************************
+.head IDH_OPEN_MENU
+.qhmaincontext IDH_OPEN_MENU
+
+.procedure ""
+
+.nlist
+
+1  Open the File menu now by clicking File in the menu bar.
+
+2  Click the Open command.
+
+.endnlist
+.**************************************************************************
+.head IDH_OPEN_MENU_NODEMO
+.qhmaincontext IDH_OPEN_MENU_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.nlist
+
+1  Open the File menu now by clicking File in the menu bar.
+
+2  Click the Open command.
+
+.endnlist
+.**************************************************************************
+.head IDH_SHOWME_OPEN_MENU
+.qhmaincontext IDH_SHOWME_OPEN_MENU
+
+When you choose the Open command, the Open dialog box appears.
+.**************************************************************************
+.head IDH_DIALOG_INTRO1
+.qhmaincontext IDH_DIALOG_INTRO1
+
+A dialog box appears because you need to provide more information
+before the Open command can be carried out. In this case, you
+must select a file to open.
+.**************************************************************************
+.head IDH_DIALOG_INTRO2
+.qhmaincontext IDH_DIALOG_INTRO2
+
+There are two ways to select a file.
+
+You can type the name of the file in the File Name box.
+.**************************************************************************
+.head IDH_DIALOG_INTRO3
+.qhmaincontext IDH_DIALOG_INTRO3
+
+Or, you can click the name of the file so that it is highlighted.
+The name of the file appears in the File Name box.
+.**************************************************************************
+.head IDH_DIALOG_INTRO4
+.qhmaincontext IDH_DIALOG_INTRO4
+
+Whether you have typed the name of the file or highlighted a
+filename, you must click the OK button to open this file.
+
+If you want to close the dialog box without opening a file, you
+click the Cancel button.
+.**************************************************************************
+.head IDH_DIALOG_TRYIT
+.qhmaincontext IDH_DIALOG_TRYIT
+
+.procedure ""
+
+.nlist
+
+1  Open a file now by selecting the name of the file or typing the name
+   of the file in the File Name box.
+
+2  Click the OK button.
+
+.endnlist
+.**************************************************************************
+.head IDH_DIALOG_TRYIT_NODEMO
+.qhmaincontext IDH_DIALOG_TRYIT_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.nlist
+
+1  Open a file now by selecting the name of the file or typing the name
+   of a file in the File Name box.
+
+2  Click the OK button.
+
+.endnlist
+.**************************************************************************
+.head IDH_SHOWME_DIALOG
+.qhmaincontext IDH_SHOWME_DIALOG
+
+The CHOCOLAT.WRI file is now open in the Write window.
+.**************************************************************************
+.head IDH_DIALOG_SUMMARY
+.qhmaincontext IDH_DIALOG_SUMMARY
+
+You have now learned how to select a file in a dialog box.
+
+There are a variety of other ways to provide information in a dialog box.
+.**************************************************************************
+.head IDH_BUSYBOX_INTRO
+.qhmaincontext IDH_BUSYBOX_INTRO
+.qhdropcap
+
+Use the sample dialog box to build an ice cream sundae.
+
+Experiment with the different sundae selections. As you make
+selections, the calorie count for the sundae increases or
+decreases.
+
+You can learn how to use each part of the dialog box by clicking
+the Hint or Demo button.
+.**************************************************************************
+.head IDH_OPEN_FILE_CHOCOLATE
+.qhmaincontext IDH_OPEN_FILE_CHOCOLATE
+
+%RECIPE FOR CHOCOLATE ICE CREAM%
+
+To make chocolate ice cream, combine:
+
+.list
+    3 egg yolks
+
+    2 cups sugar
+
+    1 cup cream
+
+    1\/2 cup powdered cocoa
+.endlist
+
+Put this mixture into an ice cream maker. Turn the handle
+until the ice cream is firm.
+
+Then serve yourself a big bowl.
+.**************************************************************************
+.head IDH_OPEN_FILE_STRAWBERRY
+.qhmaincontext IDH_OPEN_FILE_STRAWBERRY
+
+%RECIPE FOR STRAWBERRY ICE CREAM%
+
+To make strawberry ice cream, combine:
+
+.list
+    3 egg yolks
+
+    2 cups sugar
+
+    1 cup cream
+
+    2 cups sliced strawberries
+.endlist
+
+Put this mixture into an ice cream maker. Turn the handle
+until the ice cream is firm.
+
+Then serve yourself a big bowl.
+.**************************************************************************
+.head IDH_OPEN_FILE_VANILLA
+.qhmaincontext IDH_OPEN_FILE_VANILLA
+
+%RECIPE FOR VANILLA ICE CREAM%
+
+To make vanilla ice cream, combine:
+
+.list
+    3 egg yolks
+
+    2 cups sugar
+
+    1 cup cream
+
+    2 tsp vanilla extract
+.endlist
+
+Put this mixture into an ice cream maker. Turn the handle
+until the ice cream is firm.
+
+Then serve yourself a big bowl.
+.**************************************************************************
+.head IDH_FOCUS_EXPLAIN
+.qhmaincontext IDH_FOCUS_EXPLAIN
+.qhdropcap
+
+When you work with Windows, you often have more than one
+application running. Applications may be running in windows or
+minimized as icons at the bottom of the computer screen.
+
+Here, Write is running in a window, and the Program Manager window is
+minimized.
+
+.procedure ""
+
+.blist
+
+o  Restore the Program Manager window now.
+
+.endblist
+.**************************************************************************
+.head IDH_FOCUS_EXPLAIN_NODEMO
+.qhmaincontext IDH_FOCUS_EXPLAIN_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Restore the Program Manager window now.
+
+.endblist
+.**************************************************************************
+.head IDH_FOCUS_SHOWME_SUMMARY
+.qhmaincontext IDH_FOCUS_SHOWME_SUMMARY
+
+Remember, the way to restore a minimized application is to double-click the
+application's icon.
+.**************************************************************************
+.head IDH_FOCUS_INTRO
+.qhmaincontext IDH_FOCUS_INTRO
+
+The window you are working in is called the active window. All the other
+windows are inactive.
+
+Now Program Manager is the active window.
+.**************************************************************************
+.head IDH_FOCUS_DOIT
+.qhmaincontext IDH_FOCUS_DOIT
+
+If you want to work with Write, you must first make Write the active window.
+
+.procedure ""
+
+.blist
+
+o  Make Write active now by clicking anywhere in the Write window.
+
+.endblist
+.**************************************************************************
+.head IDH_FOCUS_DOIT_NODEMO
+.qhmaincontext IDH_FOCUS_DOIT_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Make Write active now by clicking anywhere in the Write window.
+
+.endblist
+.**************************************************************************
+.head IDH_FOCUS_WRITE_SHOWME_SUM
+.qhmaincontext IDH_FOCUS_WRITE_SHOWME_SUM
+
+The Write window is active. It is now in front of the Program
+Manager window.
+.**************************************************************************
+.head IDH_FOCUS_SUMMARY
+.qhmaincontext IDH_FOCUS_SUMMARY
+
+The Write window is active. It is now in front of the Program Manager
+window.
+.**************************************************************************
+.head IDH_CLOSE_INTRO
+.qhmaincontext IDH_CLOSE_INTRO
+.qhdropcap
+
+When you finish working with an application, you can close
+it. You close the application by closing its window.
+
+You can double-click the Control-menu box in the upper left
+corner to close the window.
+.**************************************************************************
+.head IDH_CLOSE_DOIT
+.qhmaincontext IDH_CLOSE_DOIT
+.cmt
+The Control-menu box looks like this: [[control menu bitmap]]
+.endcmt
+
+.procedure ""
+
+.blist
+
+o  Close the Write window now by double-clicking the
+   Control-menu box.
+
+.endblist
+.**************************************************************************
+.head IDH_CLOSE_DOIT_NODEMO
+.qhmaincontext IDH_CLOSE_DOIT_NODEMO
+
+Now you try it.
+
+.procedure ""
+
+.blist
+
+o  Close the Write window now by double-clicking the Control-menu box.
+
+.endblist
+.**************************************************************************
+.head IDH_CLOSE_SHOWME_SUM
+.qhmaincontext IDH_CLOSE_SHOWME_SUM
+
+The Write window is now closed.
+.**************************************************************************
+.head IDH_CLOSE_SUMMARY
+.qhmaincontext IDH_CLOSE_SUMMARY
+
+The Write window is now closed. You can close any other window the same
+way--by double-clicking the Control-menu box.
+.**************************************************************************
+.head IDH_TUTORIAL_END
+.qhmaincontext IDH_TUTORIAL_END
+Congratulations
+
+You have finished the Windows Basics lesson and are ready to
+begin working with Windows.
+
+The next time you have a question or need help, you can:
+
+.blist
+
+o  Repeat this Tutorial. It is on the Help menu in Program Manager.
+
+o  Find the answer in the <Microsoft Windows Getting Started> book
+   or the <Microsoft Windows User's Guide>.
+
+o  Use online Help. Every Windows application has a Help menu. It is the
+   last item on the menu bar.
+
+.endblist
+.**************************************************************************
+.head IDH_HAMMER_INTRO
+.qhmaincontext IDH_HAMMER_INTRO
+
+This practice will help you learn how to double-click.
+
+When you double-click correctly, the slider will move up to the bell and hit
+it.
+
+.procedure ""
+
+.blist
+
+o  Practice now by double-clicking the base of the bell.
+
+.endblist
+.**************************************************************************
+.head IDH_HAMMER_FASTER
+.qhmaincontext IDH_HAMMER_FASTER
+
+You need to double-click a little faster. You can either try again or return
+to the Tutorial.
+.**************************************************************************
+.head IDH_HAMMER_WRONG_PLACE
+.qhmaincontext IDH_HAMMER_WRONG_PLACE
+
+You have moved the mouse pointer to the wrong location. Move it to the base
+of the bell, and then try double-clicking again.
+.**************************************************************************
+.head IDH_HAMMER_SUCCESS
+.qhmaincontext IDH_HAMMER_SUCCESS
+
+You have successfully moved the slider up to the bell. You can continue
+to practice double-clicking, or you can return to the Tutorial.
+.**************************************************************************
+.*
+.*
+.*
+.*      The following sections contain hints
+.*
+.*
+.*
+.**************************************************************************
+.head IDH_CANCEL_FILE_SEL_HINT
+.qhmaincontext IDH_CANCEL_FILE_SEL_HINT
+
+To continue the Tutorial, click the OK button.
+.**************************************************************************
+.head IDH_CANCEL_NO_SEL_HINT
+.qhmaincontext IDH_CANCEL_NO_SEL_HINT
+
+To continue the Tutorial, select a file name, and then click the OK button.
+.**************************************************************************
+.head IDH_OKAY_NO_SEL_HINT
+.qhmaincontext IDH_OKAY_NO_SEL_HINT
+
+You must select a file name and then click the OK button.
+.**************************************************************************
+.head IDH_CLICK_FMENU_HINT
+.qhmaincontext IDH_CLICK_FMENU_HINT
+
+Click the File menu, and then click the Open command.
+.**************************************************************************
+.head IDH_CLICK_EXIT_BTN_HINT
+.qhmaincontext IDH_CLICK_EXIT_BTN_HINT
+
+Click one of the buttons to exit or restart the Tutorial.
+.**************************************************************************
+.head IDH_DBL_CLICK_CMENU_HINT
+.qhmaincontext IDH_DBL_CLICK_CMENU_HINT
+
+Double-click the Write Control-menu box.
+.**************************************************************************
+.head IDH_DBL_CLICK_ICON_HINT
+.qhmaincontext IDH_DBL_CLICK_ICON_HINT
+
+Double-click the Program Manager icon.
+.**************************************************************************
+.head IDH_FOCUS_HINT
+.qhmaincontext IDH_FOCUS_HINT
+
+The Write window is behind the Program Manager window. Click inside the
+Write window.
+.**************************************************************************
+.head IDH_SIZING_HINT
+.qhmaincontext IDH_SIZING_HINT
+
+To size the window, point to the window's border and drag the border
+until the window is the same size as the outline.
+.**************************************************************************
+.head IDH_SELECT_FILE_HINT
+.*
+.* This hint is for when the user hasn't selected a filename yet.
+.*
+.qhmaincontext IDH_SELECT_FILE_HINT
+
+Click a file name.
+.**************************************************************************
+.head IDH_CLICK_OK_HINT
+.*
+.* This hint is for when the user has selected a file, but hasn't
+.* clicked OK
+.*
+.qhmaincontext IDH_CLICK_OK_HINT
+
+Click the OK button.
+.**************************************************************************
+.head IDH_HINT_MOVING
+.qhmaincontext IDH_HINT_MOVING
+
+To move the window, point to the window's title bar, press and hold down the mouse button, and drag the title bar to the new location.
+.*
+.**************************************************************************
+.head "Hint: Windows minimize 11"
+.**************************************************************************
+.head IDH_HINT_RESTORE_WRITE
+.qhmaincontext IDH_HINT_RESTORE_WRITE
+
+Double-click the Write icon.
+.**************************************************************************
+.head IDH_HINT_MIN_PROGMAN
+.qhmaincontext IDH_HINT_MIN_PROGMAN
+
+Click the Minimize button in Program Manager.
+.**************************************************************************
+.head IDH_HINT_MINIMIZE
+.qhmaincontext IDH_HINT_MINIMIZE
+
+Click the Minimize button.
+.**************************************************************************
+.head IDH_HINT_RESTORE
+.qhmaincontext IDH_HINT_RESTORE
+
+Click the Restore button.
+.**************************************************************************
+.head IDH_HINT_MAXIMIZE
+.qhmaincontext IDH_HINT_MAXIMIZE
+
+Click the Maximize button.
+.**************************************************************************
+.head IDH_HINT_OPEN_ACC
+.qhmaincontext IDH_HINT_OPEN_ACC
+
+Double-click the Write icon.
+.**************************************************************************
+.head IDH_HINT_OPEN_GROUP
+.qhmaincontext IDH_HINT_OPEN_GROUP
+
+Double-click this icon.
+.**************************************************************************
+.head IDH_HINT_COMBO
+.qhmaincontext IDH_HINT_COMBO
+
+%Hint for Selecting a Flavor%
+
+.procedure ""
+
+.nlist
+
+1  Click the arrow at the right of the box to open the list of choices.
+
+2  Click the up or down arrow on the scroll bar until you see the item
+   you want to select.
+
+3  Click the item.
+
+.endnlist
+
+The list closes, and the item you selected appears in the box.
+.**************************************************************************
+.head IDH_HINT_RADIO
+.qhmaincontext IDH_HINT_RADIO
+%Hint for Selecting a Type of Sundae%
+
+.procedure ""
+
+.blist
+
+o  Click the button next to the item you want to select.
+
+.endblist
+
+The button next to the item fills in.
+
+Notice that you can select only one of these items at a time.
+.**************************************************************************
+.head IDH_HINT_CHECKBOX
+.qhmaincontext IDH_HINT_CHECKBOX
+
+%Hint for Selecting a Topping%
+
+An item is selected if the check box next to it contains an X.
+
+.procedure ""
+
+.blist
+
+o  Click each blank box you want to select.
+
+o  Click a selected box again to clear it.
+
+.endblist
+.**************************************************************************
+.head IDH_HINT_SPINBUTTON
+.qhmaincontext IDH_HINT_SPINBUTTON
+
+%Hint for Selecting an Amount%
+
+.procedure ""
+
+.blist
+
+o  Click the up or down arrow until the number you want appears in the box.
+
+.endblist
+.**************************************************************************
+.head IDS_KEEP_PRACTICING
+.qhmaincontext IDS_KEEP_PRACTICING
+Keep practicing
+.**************************************************************************
+.head IDS_TRY_AGAIN
+.qhmaincontext IDS_TRY_AGAIN
+
+Try again
+.**************************************************************************
+.head IDS_BTN_GO_ON
+.qhmaincontext IDS_BTN_GO_ON
+
+Go on to the Windows Basics lesson
+.**************************************************************************
+.head IDS_BTN_RERUN
+.qhmaincontext IDS_BTN_RERUN
+
+Restart the Tutorial
+.**************************************************************************
+.head IDS_BTN_EXIT
+.qhmaincontext IDS_BTN_EXIT
+
+Exit the Tutorial
+.**************************************************************************
+.*
+.*      The following sections contain various single-line strings
+.*
+.**************************************************************************
+.head IDS_INSTRUCTION_ERROR
+.qhmaincontext IDS_INSTRUCTION_ERROR
+
+The button you clicked is for display only. Click here to return to the Tutorial.
+.**************************************************************************
+.head IDS_INSTRUCTION_TXT_ERROR
+.qhmaincontext IDS_INSTRUCTION_TXT_ERROR
+
+Click here to return to the Tutorial.
+.**************************************************************************
+.head IDS_MENU_ERROR
+.qhmaincontext IDS_MENU_ERROR
+
+Click the square next to a topic, or click the Cancel button.
+.**************************************************************************
+.head IDS_CLICK_CLOSE_BOX
+.qhmaincontext IDS_CLICK_CLOSE_BOX
+
+Click the Control-menu box.
+.**************************************************************************
+.head IDS_CLICK_CAPTION
+.qhmaincontext IDS_CLICK_CAPTION
+
+Click the title bar.
+.**************************************************************************
+.head IDS_CLICK_MINIMIZE
+.qhmaincontext IDS_CLICK_MINIMIZE
+
+Click the Minimize button.
+.**************************************************************************
+.head IDS_CLICK_MAXIMIZE
+.qhmaincontext IDS_CLICK_MAXIMIZE
+
+Click the Maximize button.
+.**************************************************************************
+.head IDS_CLICK_MENUBAR
+.qhmaincontext IDS_CLICK_MENUBAR
+
+Click the menu bar.
+.**************************************************************************
+.head IDS_CLICK_SCROLLBAR
+.qhmaincontext IDS_CLICK_MAIN_GROUP
+
+Click the Main group icon.
+.**************************************************************************
+.head IDS_CLICK_GROUP_ICON
+.qhmaincontext IDS_CLICK_GROUP_ICON
+
+Click the Accessories group icon.
+.**************************************************************************
+.head IDS_DBL_CLICK_CLOSE_BOX
+.qhmaincontext IDS_DBL_CLICK_CLOSE_BOX
+
+Double-click the Control-menu box.
+.**************************************************************************
+.head IDS_DBL_CLICK_CAPTION
+.qhmaincontext IDS_DBL_CLICK_CAPTION
+
+Double-click the title bar.
+.**************************************************************************
+.head IDS_DBL_CLICK_MINIMIZE
+.qhmaincontext IDS_DBL_CLICK_MINIMIZE
+
+Double-click the Minimize button.
+.**************************************************************************
+.head IDS_DBL_CLICK_MAXIMIZE
+.qhmaincontext IDS_DBL_CLICK_MAXIMIZE
+
+Double-click the Maximize button.
+.**************************************************************************
+.head IDS_DBL_CLICK_MENUBAR
+.qhmaincontext IDS_DBL_CLICK_MENUBAR
+
+Double-click the menu bar.
+.**************************************************************************
+.head IDS_DBL_CLICK_MAIN_GROUP
+.qhmaincontext IDS_DBL_CLICK_MAIN_GROUP
+
+Double-click the Main group icon.
+.**************************************************************************
+.head IDS_DBL_CLICK_GROUP_ICON
+.qhmaincontext IDS_DBL_CLICK_GROUP_ICON
+
+Double-click the Accessories group icon.
+.**************************************************************************
+.head IDS_DRAG_CLOSE_BOX
+.qhmaincontext IDS_DRAG_CLOSE_BOX
+
+Drag the Control-menu box to its window location.
+.**************************************************************************
+.head IDS_DRAG_CAPTION
+.qhmaincontext IDS_DRAG_CAPTION
+
+Drag the title bar to its window location.
+.**************************************************************************
+.head IDS_DRAG_MINIMIZE
+.qhmaincontext IDS_DRAG_MINIMIZE
+
+Drag the Minimize button to its window location.
+.**************************************************************************
+.head IDS_DRAG_MAXIMIZE
+.qhmaincontext IDS_DRAG_MAXIMIZE
+
+Drag the Maximize button to its window location.
+.**************************************************************************
+.head IDS_DRAG_MENUBAR
+.qhmaincontext IDS_DRAG_MENUBAR
+
+Drag the menu bar to its window location.
+.**************************************************************************
+.head IDS_DRAG_MAINGROUP
+.qhmaincontext IDS_DRAG_MAIN_GROUP
+
+Drag the Main group icon to its window location.
+.**************************************************************************
+.head IDS_DRAG_GROUP_ICON
+.qhmaincontext IDS_DRAG_GROUP_ICON
+
+Drag the Accessories group icon to its window location.
+.**************************************************************************
+.head IDS_PRESS_ENTER
+.qhmaincontext IDS_PRESS_ENTER
+
+Press the %^ENTER^% key to continue.
+.**************************************************************************
+.head IDS_PRESS_R_OR_L
+.qhmaincontext IDS_PRESS_R_OR_L
+
+.procedure ""
+
+.blist
+
+o  Type %^R^% or %^L^% to continue.
+
+.endblist
+.**************************************************************************
+.head IDS_CLICK_TO_CONTINUE
+.qhmaincontext IDS_CLICK_TO_CONTINUE
+
+Click the mouse button to continue.
+.**************************************************************************
+.head IDS_PRESS_W_OR_M
+.qhmaincontext IDS_PRESS_W_OR_M
+.procedure ""
+
+.blist
+
+o   Type %^M^% to begin the Mouse lesson or %^W^% to begin the Windows
+    Basics lesson.
+
+.endblist
+.**************************************************************************
+.head IDS_MUST_CONNECT
+.qhmaincontext IDS_MUST_CONNECT
+To continue, you must connect all the numbers in order.
+.**************************************************************************
+.head IDS_CLICK_HERE
+.qhmaincontext IDS_CLICK_HERE
+Double-click here.
+.**************************************************************************
+.head IDS_BUTTON_BAR_TEXT
+.qhmaincontext IDS_BUTTON_BAR_TEXT
+
+Press the ESC key to exit the Tutorial.
+.**************************************************************************
+.head IDS_CLICK_CONTINUE
+.qhmaincontext IDS_CLICK_CONTINUE
+Click the Continue button.
+.**************************************************************************
+.head IDS_CLICK_NEXT_TOPIC
+.qhmaincontext IDS_CLICK_NEXT_TOPIC
+When you are finished, click the Next Topic button.
+.**************************************************************************
+.head IDS_RETURN
+.qhmaincontext IDS_RETURN
+Return to the Tutorial
+.**************************************************************************
+.head IDS_ICE_CREAM1
+.qhmaincontext IDS_ICE_CREAM1
+Premium Ice Cream
+.**************************************************************************
+.head IDS_ICE_CREAM2
+.qhmaincontext IDS_ICE_CREAM2
+Low-Fat Ice Cream
+.**************************************************************************
+.head IDS_ICE_CREAM3
+.qhmaincontext IDS_ICE_CREAM3
+Yogurt
+.**************************************************************************
+.head IDS_NUTS
+.qhmaincontext IDS_NUTS
+Nuts
+.**************************************************************************
+.head IDS_SAUCE
+.qhmaincontext IDS_SAUCE
+Chocolate Sauce
+.**************************************************************************
+.head IDS_BTN_REPEAT_DEMO
+.qhmaincontext IDS_BTN_REPEAT_DEMO
+Repeat Demo
+.**************************************************************************
+.head IDS_BTN_NEXT_TOPIC
+.qhmaincontext IDS_BTN_NEXT_TOPIC
+Next Topic
+.**************************************************************************
+.head IDS_TITLE
+.qhmaincontext IDS_TITLE
+Microsoft Windows Tutorial
+.**************************************************************************
+.head IDS_PROGMAN_TITLE
+.qhmaincontext IDS_PROGMAN_TITLE
+Program Manager
+.**************************************************************************
+.head IDS_WRITE_FILE_TYPES
+.qhmaincontext IDS_WRITE_FILE_TYPES
+Write (*.WRI)
+.**************************************************************************
+.head IDS_DRIVE_LETTER
+.qhmaincontext IDS_DRIVE_LETTER
+c:
+.**************************************************************************
+.head IDS_WINDOWS_DIR
+.qhmaincontext IDS_WINDOWS_DIR
+windows
+.**************************************************************************
+.head IDS_SYSTEM_DIR
+.qhmaincontext IDS_SYSTEM_DIR
+system
+.**************************************************************************
+.head IDS_VOL_ID
+.qhmaincontext IDS_VOL_ID
+c: chris
+.**************************************************************************
+.head IDS_STAND_BY
+.qhmaincontext IDS_STAND_BY
+Please stand by . . .
+.**************************************************************************
+.head IDS_SIZE_TO_FLASHING
+.qhmaincontext IDS_SIZE_TO_FLASHING
+
+Size the window to the flashing outline.
+.**************************************************************************
+.head IDS_MISSING_FONT
+.qhmaincontext IDS_MISSING_FONT
+
+The Tutorial displays text in an 8-point font. You do not have this font
+size on your system.
+
+You can run the Tutorial, but some of the text might not align
+properly.
+.**************************************************************************
+.*
+.*              The following sections contain the various bitmaps
+.*
+.**************************************************************************
+.ifndef PRINT
+.qhmaincontext IDH_BMP_DOT1
+.include bmpref\dot1.ref
+.qhmaincontext IDH_BMP_DOT2
+.include bmpref\dot2.ref
+.qhmaincontext IDH_BMP_DOT3
+.include bmpref\dot3.ref
+.qhmaincontext IDH_BMP_DOT4
+.include bmpref\dot4.ref
+.qhmaincontext IDH_BMP_DOT5
+.include bmpref\dot5.ref
+.qhmaincontext IDH_BMP_MOUSE_AND_HAND
+.include bmpref\hand1.ref
+.qhmaincontext IDH_BMP_MOUSE_AND_HAND_CLICKED
+.include bmpref\hand2.ref
+.qhmaincontext IDH_BMP_MOUSE_WITHOUT_HAND
+.include bmpref\nohand.ref
+.qhmaincontext IDH_BMP_HAMMER1
+.include bmpref\hammer1.ref
+.qhmaincontext IDH_BMP_HAMMER2
+.include bmpref\hammer2.ref
+.qhmaincontext IDH_BMP_HAMMER3
+.include bmpref\hammer3.ref
+.qhmaincontext IDH_BMP_HAMMER4
+.include bmpref\hammer4.ref
+.qhmaincontext IDH_BMP_HAMMER5
+.include bmpref\hammer5.ref
+.qhmaincontext IDH_BMP_HAMMER6
+.include bmpref\hammer6.ref
+.qhmaincontext IDH_BMP_HAMMER7
+.include bmpref\hammer7.ref
+.qhmaincontext IDH_BMP_HAMMER8
+.include bmpref\hammer8.ref
+.qhmaincontext IDH_BMP_DIRECTORIES
+.include bmpref\dirs.ref
+.qhmaincontext IDH_BMP_DRIVES
+.include bmpref\drive.ref
+.qhmaincontext IDH_BMP_FILE_MAN
+.include bmpref\fileman.ref
+.qhmaincontext IDH_BMP_FILE_MAN2
+.include bmpref\fileman2.ref
+.qhmaincontext IDH_BMP_BULLET
+.include bmpref\bullet.ref
+.qhmaincontext IDH_BMP_DOIT
+.include bmpref\doit.ref
+.qhmaincontext IDH_BMP_ESC_KEY
+.include bmpref\esc.ref
+.qhmaincontext IDH_BMP_SOLID_PAD
+.include bmpref\sol_pad.ref
+.qhmaincontext IDH_BMP_MONITOR
+.include bmpref\monitor.ref
+.qhmaincontext IDH_BMP_HAND_MOU
+.include bmpref\handmou.ref
+.qhmaincontext IDH_BMP_FINGER
+.include bmpref\finger.ref
+.*
+.* This last topic is used as a check for an invalid topic entry. It is not
+.* actually displayed.
+.*
+.qhmaincontext IDH_LAST_CONTEXT
+The Windows Tutorial team:
+
+Annie, Chris, Debbie, Peggy, Phyllis, Ralph, Steven, Tom
+.endif  PRINT

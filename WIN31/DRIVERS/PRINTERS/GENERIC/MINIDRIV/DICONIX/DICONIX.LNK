@@ -1,0 +1,5 @@
+minidriv DICONIX
+DICONIX.exe/ALIGN:16
+DICONIX.map/map
+slibcew libw /NOD
+DICONIX.def

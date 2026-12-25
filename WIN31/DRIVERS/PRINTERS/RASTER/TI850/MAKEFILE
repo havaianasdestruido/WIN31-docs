@@ -1,0 +1,58 @@
+target:  ti850.drv
+
+.c.fnt:
+	cl -c -Zlep $*.c
+	link ctofnt $*,,,slibce;
+	ctofnt
+	del $*.obj
+	del ctofnt.exe
+
+ctofnt.obj: ..\ctofnt.c
+	cl -c -Zep -DLINT_ARGS ..\ctofnt.c 
+
+pica5.fnt: pica5.c ctofnt.obj
+
+pica10.fnt: pica10.c ctofnt.obj
+
+ti850.res:  ti850.rc pica5.fnt pica10.fnt ..\epson\printer.rc
+    rc -r -e -I..\epson ti850.rc
+
+epson.obj:   ..\epson\epson.asm ..\epson\epson.inc
+    masm -DR120x72 -I..\epson ..\epson\epson.asm;
+
+reset.obj:      ..\reset.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _TEXT ..\reset.c
+
+physical.obj:     ..\epson\physical.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\epson\physical.c
+
+stubs.obj:     ..\stubs.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\stubs.c
+
+devmode.obj:    ..\epson\devmode.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _CHAR ..\epson\devmode.c
+
+control.obj:    ..\epson\control.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\epson\control.c
+
+realize.obj:  ..\realize.c
+    cl -u -nologo -c -Alnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _CHAR ..\realize.c
+
+chphys.obj:   ..\epson\chphys.c
+    cl -u -nologo -c -Alnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR ..\epson\chphys.c
+
+data.obj: ..\epson\data.c trans.dat  control.dat
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR ..\epson\data.c
+
+init.obj: ..\epson\init.asm
+    masm -w2 ..\epson\init.asm;
+
+ti850.exe:  ti850.lnk ti850.def epson.obj devmode.obj \
+                physical.obj stubs.obj control.obj reset.obj realize.obj \
+		chphys.obj data.obj init.obj
+    link @ti850.lnk
+    mapsym ti850
+
+ti850.drv:  ti850.res ti850.exe
+    command /c copy ti850.exe ti850.drv
+    rc -e ti850.res ti850.drv

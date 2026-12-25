@@ -1,0 +1,34 @@
+LIBRARY
+
+DESCRIPTION 'True type rasterizer'
+
+HEAPSIZE  1024
+STACKSIZE 4096
+
+DATA	SINGLE SHARED IOPL
+
+SEGMENTS
+  _TEXT32	       CLASS 'CODE'  SHARED IOPL
+  RING2CODE	       CLASS 'CODE'  SHARED IOPL
+  RING3CODE	       CLASS 'CODE'  SHARED NOIOPL
+
+
+EXPORTS
+  FONT_DRIVER_DISPATCH_TABLE = _fdheader
+
+; Only used to specify the number of params to pass
+
+FdLoadFontFile       @100    4
+FdUnloadFontFile     @101    2
+FdQueryFaces         @102    12
+FdQueryMetrics       @110    10
+FdOpenFontContext    @103    4
+FdSetFontContext     @104    4
+FdCloseFontContext   @105    2
+FdQueryFaceAttr      @106    12
+FdQueryCharAttr      @107    6
+FdClaimFontFile      @108    2
+FdConvertFontFile    @109    6
+
+IMPORTS
+	DOSR2STACKREALLOC=DOSCALLS.160

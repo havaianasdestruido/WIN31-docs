@@ -1,0 +1,7 @@
+drawmode hidither chkstk robject enum colorinf pixel +
+bitblt rlstrblt rlbldstr realpro output scanlr color.obj +
+pmstrblt pmbldstr pmpro reset ..\wep
+dmcolor.exe/ALIGN:16
+dmcolor.map/map
+slibcew libw /NOD
+dmcolor.def

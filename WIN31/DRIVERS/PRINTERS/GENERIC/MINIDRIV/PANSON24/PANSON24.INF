@@ -1,0 +1,8 @@
+[io.device]
+
+5:PANSON24.DRV,"Panasonic KX-P1123" ,"167,120,72","60,72,120"
+5:PANSON24.DRV,"Panasonic KX-P1124" ,"167,120,72","60,72,120"
+5:PANSON24.DRV,"Panasonic KX-P1624" ,"167,120,72","60,72,120"
+
+[io.dependent]
+  panson24.drv= 6:unidrv.dll, 6:dmcolor.dll

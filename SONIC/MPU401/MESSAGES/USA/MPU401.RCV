@@ -1,0 +1,9 @@
+#include <ver.h>
+#include <mmsysver.h>
+
+#define MMVERSIONNAME               "mpu401.drv\0"
+#define MMVERSIONDESCRIPTION        "MIDI driver for MPU-401 compatibles\0"
+#define MMVERSIONTYPE               VFT_DRV
+#define MMVERSIONSUBTYPE            VFT2_DRV_INSTALLABLE
+
+#include <mmsysver.ver>

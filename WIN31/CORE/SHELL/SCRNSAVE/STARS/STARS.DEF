@@ -1,0 +1,21 @@
+NAME    SSSTARS
+
+DESCRIPTION 'SCRNSAVE : Starfield Simulation'
+
+STUB    'WINSTUB.EXE'
+EXETYPE WINDOWS
+
+CODE    PRELOAD MOVEABLE
+DATA    PRELOAD MOVEABLE MULTIPLE
+
+HEAPSIZE  1024
+STACKSIZE 4096
+
+EXPORTS
+        ScreenSaverProc                 @1
+        ScreenSaverConfigureDialog      @2
+        ArrowControlProc                @3
+        DlgChangePassword               @4
+        DlgGetPassword                  @5
+        DlgInvalidPassword              @6
+        HelpMessageFilterHookFunction   @7

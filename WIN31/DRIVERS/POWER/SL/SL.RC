@@ -1,0 +1,31 @@
+/*
+ * SL.RC
+ *
+ * (C) Copyright Intel Corporation	1991
+ */
+
+#include <windows.h>
+#include "sl.h"
+#include "sldlg.h"
+#include "sl.rcv"
+
+SLPLUGICON	ICON	slplug.ico
+SLLOGOICON	ICON	sllogo.ico
+SLBMP		BITMAP	sllogo.bmp
+SLMASK		BITMAP	slmask.bmp
+ARROWBMP	BITMAP	arrow.bmp
+
+STRINGTABLE 
+{
+	IDS_AUTO,		"Auto"
+	IDS_100PERCENT,		"100%"
+	IDS_50PERCENT,		"50%"
+	IDS_25PERCENT,		"25%"
+	IDS_12PERCENT,		"10%"
+	IDS_INITERROR,		"Unable to read resume date/time."
+	IDS_SAVEERROR,		"Unable to set resume date/time"
+	IDS_INVALIDDATE,	"Resume date cannot be less than current date."
+	IDS_INVALIDTIME,	"Resume time cannot be less than current time."
+}
+
+rcinclude	sl.dlg

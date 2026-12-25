@@ -1,0 +1,9 @@
+#include <ver.h>
+#include <mmsysver.h>
+
+#define MMVERSIONNAME               "mmsound.drv\0"
+#define MMVERSIONDESCRIPTION        "Multimedia sound driver\0"
+#define MMVERSIONTYPE               VFT_DRV
+#define MMVERSIONSUBTYPE            VFT2_DRV_SOUND
+
+#include <mmsysver.ver>

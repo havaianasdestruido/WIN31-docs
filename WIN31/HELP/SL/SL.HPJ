@@ -1,0 +1,19 @@
+[options]
+CONTENTS=IDH_CONTENTS_SL
+TITLE=SL Enhanced Options Help
+compress=TRUE
+
+[files]
+sl.rtf
+
+[map]
+IDH_DLG_SLPOWER 1
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+..\bmp\moreinfo.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

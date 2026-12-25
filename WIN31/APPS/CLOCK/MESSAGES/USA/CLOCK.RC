@@ -1,0 +1,62 @@
+#include "windows.h"
+#include "clock.h"
+
+/* Version Stamping */
+#include "clock.rcv"
+
+#include "font.dlg"
+
+cckk    ICON PRELOAD DISCARDABLE clock.ico
+clock   DATA IMPURE  clockdat.bin    /* Make this non-discardable */
+
+STRINGTABLE PRELOAD DISCARDABLE
+BEGIN
+;Attention localizers!  Only the following lines need to be
+;localized!
+
+    IDS_APPNAME,    "Clock"
+; Note: We can not split the following line into two because it is used in a 
+; hardsysmodal dialogbox.
+    IDS_TOOMANY,    "Not enough timing resources for Clock. Close other applications and try again."
+    IDS_FONTFILE,   "arial"   /* File containing default font. */
+    IDS_TOPMOST,    "Always on &Top"
+
+;DO NOT LOCALIZE THESE!
+; Below: Names of the keys in the file "win.ini" that
+;	 contain the international time and date settings
+
+    IDS_DATA,       "data"
+    IDS_INTL,	    "intl"
+    IDS_ITIME,	    "iTime"
+    IDS_S1159,	    "s1159"
+    IDS_S2359,	    "s2359"
+    IDS_STIME,	    "sTime"
+    IDS_TIMESEP	    ":"
+    IDS_CLKFORMAT,  "iFormat"
+    IDS_FONTCHOICE  "sFont"
+    IDS_INIFILE,    "clock.ini"
+    IDS_SDATEFMT    "sShortDate"
+    IDS_DFLTDATEFMT "MM/dd/yy"
+
+    IDS_USNAME,     "Clock"
+
+;End of non-localized strings.
+END
+
+Clock MENU PRELOAD DISCARDABLE
+    BEGIN
+	POPUP	 "&Settings"
+	    BEGIN
+		MENUITEM "&Analog",	    IDM_ANALOG
+		MENUITEM "&Digital",	    IDM_DIGITAL
+		MENUITEM SEPARATOR
+		MENUITEM "Set &Font...",    IDM_SETFONT
+		MENUITEM SEPARATOR
+		MENUITEM "&No Title",	    IDM_NOTITLE
+		MENUITEM SEPARATOR
+		MENUITEM "&Seconds"	    IDM_SECONDS
+		MENUITEM "Da&te"	    IDM_DATE
+		MENUITEM SEPARATOR
+		MENUITEM "A&bout Clock...", IDM_ABOUT
+	    END
+    END

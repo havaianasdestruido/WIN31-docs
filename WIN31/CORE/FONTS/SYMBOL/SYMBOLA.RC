@@ -1,0 +1,9 @@
+/* Version Stamping */
+#include "symbola.rcv"
+
+1 FONT SYMA08.FNT
+2 FONT SYMA10.FNT
+3 FONT SYMA12.FNT
+4 FONT SYMA14.FNT
+5 FONT SYMA18.FNT
+6 FONT SYMA24.FNT

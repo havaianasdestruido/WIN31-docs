@@ -1,0 +1,5 @@
+minidriv CIT24US
+CIT24US.exe/ALIGN:16
+CIT24US.map/map
+slibcew libw /NOD
+CIT24US.def

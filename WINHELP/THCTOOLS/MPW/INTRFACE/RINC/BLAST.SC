@@ -1,0 +1,5 @@
+copy -l -t "TEXT" -c "MPS " cmdo.r ":::mpw:interfaces:rincludes:cmdo.r"
+copy -l -t "TEXT" -c "MPS " mpwtypes.r ":::mpw:interfaces:rincludes:mpwtypes.r"
+copy -l -t "TEXT" -c "MPS " pict.r ":::mpw:interfaces:rincludes:pict.r"
+copy -l -t "TEXT" -c "MPS " systypes.r ":::mpw:interfaces:rincludes:systypes.r"
+copy -l -t "TEXT" -c "MPS " types.r ":::mpw:interfaces:rincludes:types.r"

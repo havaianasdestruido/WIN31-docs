@@ -1,0 +1,36 @@
+Not much to say about this driver.  Currently am only attempting to
+replicate functionality of existing win 3.0 driver.
+
+The x24 & xl24 are narrow/wide carriage versions of same firmware.
+The x24e & xl24e are narrow/wide carriage versions of the same firmware.
+
+The only differences (other than in printing speed) between the 2
+appears to be as follows:
+
+x24e/xl24e has "paper park" to allow easier use of cut sheets w/ tractor
+feed installed.
+
+x24e/xl24e have alternate character sets/code pages that can be used.
+
+All models have an optional sheet feeder & font set module for download fonts.
+(neither currently available nor supported in 3.1 driver).
+
+I accidently found that a Prestige 5 cpi font is possible, others may be
+also (not supported due to attempt to only preserve 3.0 levels of
+functionality).
+
+4/18/91 - ericbi
+----------------
+Draft & NLQ text qualities removed.  This was done since they did
+not work at all anyway.  The 3.0 driver supported these & sent
+different font select commands depending upon which TQ was choosen.
+Our architecture does not support this functionality.
+
+9/17/91 - percyt
+----------------
+There are no italic device fonts for this series (unusual).  Although
+there is a strikethrough command (<esc>_1 is on, <esc>_0 is off),
+strikethrough acts just the underline, except that it draws in the
+margins, as well as under the text.  The old driver simply went into
+graphics mode to simulate strikethrough.
+

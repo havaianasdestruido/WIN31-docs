@@ -1,0 +1,10 @@
+#include "windows.h"
+#include "spartrc.h"
+
+#define VERSION  "WinSpart Version 3.00.010"
+
+swapfile ICON swapfile.ico
+spart ICON spart.ico
+
+#include "spart.dlg"
+

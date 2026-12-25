@@ -1,0 +1,6 @@
+mouse ser8250 detect +
+int33h
+mouse.drv
+mouse/map/al:16
+kernel /NOD
+mouse2.def

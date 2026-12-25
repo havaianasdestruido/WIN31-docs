@@ -1,0 +1,14 @@
+!ifdef OS2
+RCFLAGS=-dOS2
+CFLAGS=-c -u -Gws -Zpe -Ox -G2 -DOS2
+!else
+RCFLAGS=
+CFLAGS=-c -u -Gws -Zpe -Os
+!endif
+
+target:  digital.fon
+
+digital.fon : digital.def ..\fonts.obj digital.fnt digital.lnk
+    ..\link4 @digital.lnk
+    rc $(RCFLAGS) -k digital.rc digital.fon
+    del digital.res

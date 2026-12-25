@@ -1,0 +1,158 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for FileSystem Manager
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#                    Modified for new makefile setup 01-Mar-1990 Leon
+# 25-Jan-1991 DavidFe   Added Mac build targets
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: fcmanage.def
+!endif
+
+# FCMANAGEOBJ_WIN - object files making up the windows full context manager
+#
+FCMANAGEOBJ_WIN = \
+ $(WINLIBDIR)\fcmanage.obj \
+ $(WINLIBDIR)\fcsuppor.obj \
+ $(WINLIBDIR)\address.obj
+
+FCMANAGEOBJ_OS2 = $(FCMANAGEOBJ_WIN:win=os2)
+
+FCMANAGEOBJ_MAC = $(FCMANAGEOBJ_WIN:win=mac)
+
+!IFDEF PROJECT
+# targets
+#
+fcmanage.def:	fcmanage
+
+!IF !$(MAC)
+# win and os2 setup
+fcmanage: fcmanage.win fcmanage.os2
+!ELSE
+# mac setup
+fcmanage: fcmanage.mac
+!ENDIF
+
+fcmanage.win:	environ $(WINLIBDIR)\fcmanage.lib
+fcmanage.os2:	environ $(OS2LIBDIR)\fcmanage.lib
+fcmanage.mac:   environ $(MACLIBDIR)\fcmanage.lib
+
+$(WINLIBDIR)\fcmanage.lib:  $(FCMANAGEOBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(OS2LIBDIR)\fcmanage.lib:  $(FCMANAGEOBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\fcmanage.lib:: $(FCMANAGEOBJ_MAC)
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(FCMANAGEmac) >> $(HELPDIR)\makefile.lst
+
+$(MACLIBDIR)\fcmanage.lib:: $(FCMANAGE)\fcpriv.h $(FCMANAGE)\adrspriv.h
+        ! echo $? >> $(HELPDIR)\copy.lst
+
+# object file dependencies & non-standard build commands
+#
+$(WINLIBDIR)\fcmanage.obj:  $(FCMANAGE)\fcpriv.h
+$(WINLIBDIR)\fcsuppor.obj:  $(FCMANAGE)\fcpriv.h h_mem.win h_fcm.win
+$(WINLIBDIR)\address.obj:  $(FCMANAGE)\fcpriv.h $(FCMANAGE)\adrspriv.h \
+                           $(INCDIR)\version.h h_de
+
+$(OS2LIBDIR)\fcmanage.obj:  $(FCMANAGE)\fcpriv.h
+$(OS2LIBDIR)\fcsuppor.obj:  $(FCMANAGE)\fcpriv.h h_mem.os2 h_fcm
+$(OS2LIBDIR)\address.obj:  $(FCMANAGE)\fcpriv.h $(FCMANAGE)\adrspriv.h \
+                           $(INCDIR)\version.h
+
+$(MACLIBDIR)\fcmanage.obj:  $(FCMANAGE)\fcpriv.h
+$(MACLIBDIR)\fcsuppor.obj:  $(FCMANAGE)\fcpriv.h h_mem.mac h_fcm
+$(MACLIBDIR)\address.obj:  $(FCMANAGE)\fcpriv.h $(FCMANAGE)\adrspriv.h \
+                           $(INCDIR)\version.h
+
+!ENDIF
+
+# inference rules
+#
+{$(FCMANAGE)}.c{$(WINLIBDIR)}.obj:
+	cd $(FCMANAGE)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(FCMANAGE)}.c{$(OS2LIBDIR)}.obj:
+	cd $(FCMANAGE)
+  $(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+{$(FCMANAGE)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(FCMANAGEmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+!IFDEF CLEAN
+# cleaning target
+#
+fcmanage.def:	fcmanage.cln
+
+fcmanage.cln:
+    -$(COMSPEC) /c <<fcmclean.$(BAT)
+del $(FCMANAGEOBJ_WIN: =^
+del )
+del $(FCMANAGEOBJ_OS2: =^
+del )
+del $(WINLIBDIR)\fcmanage.lib
+del $(OS2LIBDIR)\fcmanage.lib
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+fcmanage.def:	fcmanage.tls
+
+fcmanage.tls:
+	@echo fcmanage: no fcmanage tools
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+fcmanage.def:	fcmanage.tst
+
+fcmanage.tst:
+	@echo fcmanage: no fcmanage tests
+
+!ENDIF

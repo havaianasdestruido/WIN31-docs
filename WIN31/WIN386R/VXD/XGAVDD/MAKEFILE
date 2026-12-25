@@ -1,0 +1,15 @@
+INCLUDE=$(MAKEDIR)\include
+LIB=$(MAKEDIR)\lib
+# international mode
+!IFNDEF LANG
+all:
+        xmsmake -f xgavdd.mak
+        copy lib\xgavdd.386 ..\..\vddxga.386
+        copy lib\xgavdd.sym ..\..\vddxga.sym
+!ELSE        
+all:
+       xmsmake -f xgavdd.mak
+       copy lib\xgavdd.386 ..\..\intl\vddxga.386
+       del lib\xgavdd.386
+
+!ENDIF

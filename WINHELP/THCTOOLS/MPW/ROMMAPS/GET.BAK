@@ -1,0 +1,5 @@
+sc copy -l ":::mpw:rom maps:MacIIciROM.map" MacIIci.map
+sc copy -l ":::mpw:rom maps:MacIIROM.map" MacII.map
+sc copy -l ":::mpw:rom maps:MacPlusROM.map" MacPlus.map
+sc copy -l ":::mpw:rom maps:MacPortableROM.map" MacPort.map
+sc copy -l ":::mpw:rom maps:MacSEROM.map" MacSE.map

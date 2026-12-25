@@ -1,0 +1,9 @@
+spstart.obj jcb.obj spoolaux.obj +
+spport.obj spinit.obj spoolusr.obj +
+spwproc.obj spnet.obj spooler.obj +
+spooladm.obj spqp.obj spblock.obj
+printman.exe/ALIGN:16
+printman.map/map
+libw slibcew ..\library\shell /noe/NOD
+spjumbo.def
+

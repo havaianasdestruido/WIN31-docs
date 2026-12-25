@@ -1,0 +1,138 @@
+/*----------------------------------------------------------------------*/
+/* MS-Windows Driver     Copyright (c) 1989,1991 Texas Instruments, Inc */
+/*----------------------------------------------------------------------*/
+/* File: TIGA.RC - Resource file for TIGA display driver.               */
+/*                                                                      */
+/*----------------------------------------------------------------------*/
+
+#define  OEMRESOURCE
+#include "windows.h"
+#include "tigares.h"
+
+OCR_NORMAL	    cursor	PRELOAD FIXED normal.cur
+OCR_WAIT	    cursor	PRELOAD FIXED wait.cur
+OCR_SIZENWSE	cursor	PRELOAD 	sizenwse.cur
+OCR_SIZENESW	cursor	PRELOAD 	sizenesw.cur
+OCR_SIZEWE	    cursor	PRELOAD 	sizewe.cur
+OCR_SIZENS	    cursor	PRELOAD 	sizens.cur
+OCR_IBEAM	    cursor			    ibeam.cur
+OCR_CROSS	    cursor			    cross.cur
+OCR_UP		    cursor			    up.cur
+OCR_SIZE	    cursor			    size.cur
+OCR_ICON	    cursor			    icon.cur
+
+OIC_SAMPLE	    icon			    sample.ico
+OIC_HAND	    icon			    hand.ico
+OIC_QUES	    icon			    ques.ico
+OIC_BANG	    icon			    bang.ico
+OIC_NOTE	    icon			    note.ico
+
+OBM_OLD_RESTORE     bitmap			orest.bmp
+OBM_OLD_REDUCE	    bitmap			ored.bmp
+OBM_OLD_ZOOM	    bitmap			ozoom.bmp
+OBM_OLD_RGARROW     bitmap			oright.bmp
+OBM_OLD_LFARROW     bitmap			oleft.bmp
+OBM_OLD_UPARROW     bitmap			oup.bmp
+OBM_OLD_DNARROW     bitmap			odown.bmp
+OBM_OLD_CLOSE	    bitmap			oclose.bmp
+LOBM_OLD_RESTORE     bitmap			lorest.bmp
+LOBM_OLD_REDUCE	    bitmap			lored.bmp
+LOBM_OLD_ZOOM	    bitmap			lozoom.bmp
+LOBM_OLD_RGARROW     bitmap			loright.bmp
+LOBM_OLD_LFARROW     bitmap			loleft.bmp
+LOBM_OLD_UPARROW     bitmap			loup.bmp
+LOBM_OLD_DNARROW     bitmap			lodown.bmp
+LOBM_OLD_CLOSE	    bitmap			loclose.bmp
+MOBM_OLD_RESTORE     bitmap			morest.bmp
+MOBM_OLD_REDUCE	    bitmap			mored.bmp
+MOBM_OLD_ZOOM	    bitmap			mozoom.bmp
+MOBM_OLD_RGARROW     bitmap			moright.bmp
+MOBM_OLD_LFARROW     bitmap			moleft.bmp
+MOBM_OLD_UPARROW     bitmap			moup.bmp
+MOBM_OLD_DNARROW     bitmap			modown.bmp
+MOBM_OLD_CLOSE	    bitmap			moclose.bmp
+
+OBM_RESTORE	    bitmap	PRELOAD 	restore.bmp
+OBM_RESTORED    bitmap  PRELOAD     restored.bmp
+OBM_REDUCE	    bitmap	PRELOAD 	min.bmp
+OBM_REDUCED	    bitmap	PRELOAD 	mind.bmp
+OBM_ZOOM	    bitmap	PRELOAD 	max.bmp
+OBM_ZOOMD	    bitmap	PRELOAD 	maxd.bmp
+OBM_RGARROW	    bitmap	PRELOAD 	right.bmp
+OBM_RGARROWD    bitmap	PRELOAD 	rightd.bmp
+OBM_LFARROW	    bitmap	PRELOAD 	left.bmp
+OBM_LFARROWD    bitmap	PRELOAD 	leftd.bmp
+OBM_UPARROW	    bitmap	PRELOAD 	up.bmp
+OBM_UPARROWD	bitmap	PRELOAD 	upd.bmp
+OBM_DNARROW	    bitmap	PRELOAD 	down.bmp
+OBM_DNARROWD	bitmap	PRELOAD 	downd.bmp
+OBM_CLOSE	    bitmap	PRELOAD 	sysmenu.bmp
+OBM_CHECK	    bitmap			    ocheck.bmp
+OBM_BTSIZE	    bitmap			    obtsize.bmp
+OBM_SIZE	    bitmap			    osize.bmp
+OBM_CHECKBOXES	bitmap			    obutton.bmp
+OBM_BTNCORNERS	bitmap			    obtncorn.bmp
+OBM_COMBO	    bitmap			    combo.bmp
+OBM_MNARROW	    bitmap			    mnarrow.bmp
+LOBM_RESTORE	bitmap	PRELOAD 	lrestore.bmp
+LOBM_RESTORED	bitmap	PRELOAD 	lrestred.bmp
+LOBM_REDUCE	    bitmap	PRELOAD 	lmin.bmp
+LOBM_REDUCED	bitmap	PRELOAD 	lmind.bmp
+LOBM_ZOOM	    bitmap	PRELOAD 	lmax.bmp
+LOBM_ZOOMD	    bitmap	PRELOAD 	lmaxd.bmp
+LOBM_RGARROW	bitmap	PRELOAD 	lright.bmp
+LOBM_RGARROWD	bitmap	PRELOAD 	lrightd.bmp
+LOBM_LFARROW	bitmap	PRELOAD 	lleft.bmp
+LOBM_LFARROWD	bitmap	PRELOAD 	lleftd.bmp
+LOBM_UPARROW	bitmap	PRELOAD 	lup.bmp
+LOBM_UPARROWD	bitmap	PRELOAD 	lupd.bmp
+LOBM_DNARROW	bitmap	PRELOAD 	ldown.bmp
+LOBM_DNARROWD	bitmap	PRELOAD 	ldownd.bmp
+LOBM_CLOSE	    bitmap	PRELOAD 	lsysmenu.bmp
+LOBM_CHECK	    bitmap	PRELOAD 	locheck.bmp
+LOBM_BTSIZE	    bitmap	PRELOAD 	lobtsize.bmp
+LOBM_SIZE	    bitmap	PRELOAD 	losize.bmp
+LOBM_CHECKBOXES	bitmap	PRELOAD 	lobutton.bmp
+LOBM_BTNCORNERS	bitmap	PRELOAD 	lobtncrn.bmp
+LOBM_COMBO	    bitmap	PRELOAD 	lcombo.bmp
+LOBM_MNARROW	bitmap	PRELOAD 	lmnarrow.bmp
+MOBM_RESTORE	bitmap	PRELOAD 	mrestore.bmp
+MOBM_RESTORED	bitmap	PRELOAD 	mrestred.bmp
+MOBM_REDUCE	    bitmap	PRELOAD 	mmin.bmp
+MOBM_REDUCED	bitmap	PRELOAD 	mmind.bmp
+MOBM_ZOOM	    bitmap	PRELOAD 	mmax.bmp
+MOBM_ZOOMD	    bitmap	PRELOAD 	mmaxd.bmp
+MOBM_RGARROW	bitmap	PRELOAD 	mright.bmp
+MOBM_RGARROWD	bitmap	PRELOAD 	mrightd.bmp
+MOBM_LFARROW	bitmap	PRELOAD 	mleft.bmp
+MOBM_LFARROWD	bitmap	PRELOAD 	mleftd.bmp
+MOBM_UPARROW	bitmap	PRELOAD 	mup.bmp
+MOBM_UPARROWD	bitmap	PRELOAD 	mupd.bmp
+MOBM_DNARROW	bitmap	PRELOAD 	mdown.bmp
+MOBM_DNARROWD	bitmap	PRELOAD 	mdownd.bmp
+MOBM_CLOSE	    bitmap	PRELOAD 	msysmenu.bmp
+MOBM_CHECK	    bitmap			mocheck.bmp
+MOBM_BTSIZE	    bitmap			mobtsize.bmp
+MOBM_SIZE	    bitmap			mosize.bmp
+MOBM_CHECKBOXES	bitmap			mobutton.bmp
+MOBM_BTNCORNERS	bitmap			mobtncrn.bmp
+MOBM_COMBO	    bitmap			mcombo.bmp
+MOBM_MNARROW	bitmap			mmnarrow.bmp
+
+1  	    oembin	PRELOAD     config.bin
+2       oembin	            colortab.bin
+3       oembin	PRELOAD 	fonts.bin
+
+11	    oembin	PRELOAD 	lconfig.bin
+12	    oembin			    lclrtab.bin
+
+21   	oembin	PRELOAD 	mconfig.bin
+22	    oembin	    	    mclrtab.bin
+
+31      oembin	PRELOAD	    configl2.bin
+41      oembin  PRELOAD     configh1.bin
+
+fonts	oembin  PRELOAD 	fonts.bin
+
+rcinclude tiga.rcv
+

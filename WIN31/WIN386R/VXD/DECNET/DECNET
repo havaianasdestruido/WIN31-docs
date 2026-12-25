@@ -1,0 +1,29 @@
+# make file for building decnet virtual device for Windows/386
+
+# comment this definition out with a "#", if building a non-debugging version
+Debug=-DDEBUG
+
+.asm.obj:
+        masm5 -l -n -x -p -w2 -Mx $(Debug) -I..\include $*;
+
+dnetbuff.obj : dnetbuff.asm ..\include\shell.inc \
+	 ..\include\shellfsc.inc ..\include\v86mmgr.inc dn.inc decnet.inc \
+	 ..\include\debug.inc ..\include\vmm.inc
+
+dnetdebu.obj : dnetdebu.asm ..\include\debug.inc \
+	 ..\include\vmm.inc
+
+dnetstr.obj : dnetstr.asm ..\include\vmm.inc
+
+decnet.obj : decnet.asm ..\include\shell.inc \
+	 ..\include\shellfsc.inc ..\include\vdmad.inc ..\include\sysinfo.inc \
+	 ..\include\v86mmgr.inc ..\include\int2fapi.inc \
+	 ..\include\dosmgr.inc ..\include\debug.inc ..\include\vmm.inc
+
+
+OBJS =  dnetbuff.obj dnetdebu.obj dnetstr.obj decnet.obj 
+
+decnet.386: decnet.def $(OBJS)
+        link386 @decnet.lnk
+        addhdr decnet.386
+        mapsym32 decnet

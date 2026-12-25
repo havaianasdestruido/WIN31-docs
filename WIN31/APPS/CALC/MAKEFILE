@@ -1,0 +1,107 @@
+# International mods
+# NOTE: INTL_SRC, LANG and INTL_EXE are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\calc
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+
+!ifdef OS2
+CFLAGS=cl -c -FPc -G2sw -W3 -AM -Oalps -Zp -DOS2
+RCFLAGS=-dOS2
+!else
+!ifdef CVW
+CFLAGS=cl -c -FPc -G2sw -W3 -AM -Od -Zip
+LFLAGS=/CO
+!else
+CFLAGS=cl -c -FPc -G2sw -W3 -AM -Oalps -Zp
+LFLAGS=
+!endif
+RCFLAGS=
+!endif
+
+cmain=-NT SCICALC_MAIN
+cfunc=-NT SCICALC_FUNC
+cmenu=-NT SCICALC_MENU
+
+# International mods
+!IFNDEF LANG
+target:  calc.exe
+!ELSE
+target: calc.$(LANG)
+!ENDIF
+
+scimain.obj : scimain.c scicalc.h
+    $(CFLAGS) $(cmain) scimain.c
+
+scicomm.obj : scicomm.c scicalc.h
+    $(CFLAGS) $(cmain) scicomm.c
+
+scidisp.obj : scidisp.c scicalc.h
+    $(CFLAGS) $(cfunc) scidisp.c
+
+scidraw.obj : scidraw.c scicalc.h
+    $(CFLAGS) $(cmain) scidraw.c
+
+sciexp.obj : sciexp.c scicalc.h
+    $(CFLAGS) $(cmain) sciexp.c
+
+scifunc.obj : scifunc.c scicalc.h
+    $(CFLAGS) $(cfunc) scifunc.c
+
+scikeys.obj : scikeys.c scicalc.h
+    $(CFLAGS) $(cmain) scikeys.c
+
+scimenu.obj : scimenu.c scicalc.h
+    $(CFLAGS) $(cmenu) scimenu.c
+
+scioper.obj : scioper.c scicalc.h
+    $(CFLAGS) $(cmain) scioper.c
+
+sciproc.obj : sciproc.c scicalc.h
+    $(CFLAGS) $(cmain) sciproc.c
+
+sciset.obj : sciset.c scicalc.h
+    $(CFLAGS) $(cmain) sciset.c
+
+scistat.obj : scistat.c scicalc.h
+    $(CFLAGS) $(cmenu) scistat.c
+
+# International mods
+!IFNDEF LANG
+calc.rc: $(RES_DIR)\calc.rc
+    copy $(RES_DIR)\calc.rc
+
+calc.dlg: $(RES_DIR)\calc.dlg
+    copy $(RES_DIR)\calc.dlg
+
+calc.rcv: $(RES_DIR)\calc.rcv
+    copy $(RES_DIR)\calc.rcv
+
+calc.res : calc.ico calc.rc calc.rcv scicalc.h calc.dlg
+    rc $(RCFLAGS) -r calc.rc
+!ELSE
+calc.res:
+    copy $(RES_DIR)\calc.res
+!ENDIF
+
+calc.exe : scicalc.h makefile scicalc.def calc.res \
+              scimain.obj sciproc.obj scistat.obj \
+              scidraw.obj scicomm.obj scidraw.obj \
+              scikeys.obj scimenu.obj scidisp.obj scifunc.obj  \
+              sciexp.obj scioper.obj sciset.obj
+    link $(LFLAGS) @scicalc.lnk
+    rc  calc.res
+    mapsym calc
+
+#International mods
+iclean:
+    del *.res
+    del *.rc
+    del *.dlg
+
+calc.$(LANG): iclean calc.res
+    copy $(EXE_DIR)\calc.exe calc.$(LANG)
+    rc calc.res calc.$(LANG)

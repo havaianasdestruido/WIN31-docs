@@ -1,0 +1,33 @@
+LIBRARY     SOUND
+
+DESCRIPTION 'Multimedia Sound device driver '
+
+EXETYPE     WINDOWS
+
+PROTMODE
+
+CODE        FIXED
+DATA        FIXED PRELOAD SINGLE  
+
+HEAPSIZE    0
+
+EXPORTS     
+        WEP
+
+        OpenSound	    @1
+        CloseSound          @2
+        SetVoiceQueueSize   @3
+        SetVoiceNote        @4
+        SetVoiceAccent	    @5
+        SetVoiceEnvelope    @6          NODATA
+        SetSoundNoise	    @7          NODATA
+        SetVoiceSound       @8
+        StartSound          @9
+        StopSound           @10
+        WaitSoundSTATE      @11
+        SyncAllVoices       @12         NODATA
+        CountVoiceNotes     @13
+        GetThresholdEvent   @14
+        GetThresholdStatus  @15
+        SetVoiceThreshold   @16
+        DoBeep              @17         

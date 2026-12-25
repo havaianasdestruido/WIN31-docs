@@ -1,0 +1,46 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR BIOSHOOK
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	 = BIOSHOOK
+DDB_NAME = BIOSHOOK
+VERSION  = 1.00
+STUB	  = STUB\BHDOSDEV.EXE
+
+total:	stub\bhdosdev.exe all
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+stub\bhdosdev.obj: stub\bhdosdev.asm $(ROOT)\include\int2fapi.inc bhref.inc
+	$(ASM) $(AFLAGS) -I. -I$(ROOT)\include stub\bhdosdev stub\bhdosdev;
+
+stub\bhdosdev.exe: stub\bhdosdev.obj
+	$(ROOT)\tools\link5 stub\bhdosdev,stub\bhdosdev;
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+bioshook.obj bioshook.lst: bioshook.asm ..\..\include/opttest.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+OBJS =  bioshook.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\BIOSHOOK.386: BIOSHOOK.def version  STUB\BHDOSDEV.EXE $(OBJS)
+        $(LINK) @<<
+bioshook.obj
+$(ROOT)\BIOSHOOK.386 $(LFLAGS)
+BIOSHOOK.map
+
+BIOSHOOK.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\BIOSHOOK.386

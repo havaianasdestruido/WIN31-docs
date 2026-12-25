@@ -1,0 +1,21 @@
+# Open Path
+# a new open that searches the {Path} path for the file
+
+unalias open
+# first just try to open it normally
+
+if `exists -f "{1}"`
+  open "{1}"
+  alias Open OpenPath
+  exit
+end
+
+for name in `echo {Path} | translate "," "¶n"`
+  if `exists -f "{name}{1}"`
+    open "{name}{1}"
+    alias Open OpenPath
+    exit
+  end
+end
+
+alias Open OpenPath

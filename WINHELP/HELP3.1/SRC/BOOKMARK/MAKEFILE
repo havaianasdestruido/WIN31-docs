@@ -1,0 +1,109 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989-1990.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for FileSystem Manager
+#
+#############################################################################
+#
+#  Revision History: Created 04/19/89 by Maha
+#		     26-Feb-1990 modifed for new makefile setup
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: bookmark.def
+!endif
+
+!IFDEF PROJECT
+# targets
+#
+bookmark.def:	bookmark
+
+!IFNDEF $(MAC)
+bookmark: bookmark.win
+!ELSE
+bookmark: bookmark.mac
+!ENDIF
+
+bookmark.win:   environ $(WINLIBDIR)\bookmark.lib
+
+bookmark.mac:   environ $(MACLIBDIR)\bookmark.lib
+
+$(WINLIBDIR)\bookmark.lib:      $(WINLIBDIR)\bookmark.obj
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\bookmark.lib: $(MACLIBDIR)\bookmark.obj
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(BOOKMARKmac) >> $(HELPDIR)\makefile.lst
+
+# object file dependencies & non-standard build commands
+#
+$(WINLIBDIR)\bookmark.obj:  h_bmk.win h_assert.win h_msclyr.win h_nav.win
+
+# inference rules
+#
+{$(BOOKMARK)}.c{$(WINLIBDIR)}.obj:
+	cd $(BOOKMARK)
+	$(CC) -u $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(BOOKMARK)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(BOOKMARKmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+!ENDIF
+
+!IFDEF CLEAN
+# cleaning target
+#
+bookmark.def:	bookmark.cln
+
+bookmark.cln:
+    -del $(WINLIBDIR)\bookmark.lib
+    -del $(WINLIBDIR)\bookmark.obj
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS & Test programs
+#
+bookmark.def:	bookmark.tls
+
+bookmark.tls:
+	@echo bookmark: no bookmark tools
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+bookmark.def:	bookmark.tst
+
+bookmark.tst:
+	@echo bookmark: currently no bookmark tests
+!ENDIF

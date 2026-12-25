@@ -1,0 +1,236 @@
+#------------------------------------------------------------------------
+#
+# winoldap -- make file for swapper when windows is around
+#
+#-------------------------------------------------------------------------
+# International mods
+# NOTE: INTL_SRC and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\winoldap\swapper
+!ENDIF
+
+#
+# define alias macros for code generators
+#
+
+AS		= masm
+CC		= cl
+EXE2BIN         = reloc
+LINK		= link
+MAPSYM		= mapsym
+
+#
+# define flag macros
+#
+
+!IFNDEF ROM
+AFLAGS		= -I.
+!ELSE
+AFLAGS		= -DROM -I.
+!ENDIF
+CFLAGS		= -c -AS -Gw -W2 -Oas -Zpd -PLM
+LFLAGS		=
+LFLAGS4 	= /F
+MFLAGS		=
+RFLAGS		= -r -I..
+LIMFLAGS	= -L
+
+#
+# define default inference rules
+#
+
+.c.obj:
+		$(CC) $(CFLAGS) $*.c
+
+.asm.obj:
+		$(AS) $(AFLAGS) $*;
+
+.obj.grb:
+		$(LINK) $(LFLAGS) $*;
+		$(EXE2BIN) $* $*.grb
+
+.rc.res:
+		$(RC) $(RFLAGS) $*
+
+!IFNDEF ROM
+!IFNDEF LANG
+target:  wswap.exe
+!ELSE
+target:  wswap.$(LANG)
+!ENDIF
+!ELSE
+target:  rswap.exe
+!ENDIF
+
+# International mods
+woamsg1.inc: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+woamsg2.inc: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+woahelp.inc: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+#
+# define object-file dependencies
+#
+
+woamgr.obj:     .\woamgr.asm  .\woaerr.inc .\woakeys.inc .\woagrab.inc \
+                .\woasegs.inc .\woaswch.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woainit.obj:	.\woainit.asm .\woaswch.inc .\woasegs.inc .\woaerr.inc \
+                .\woakeys.inc .\grabber.inc .\woakeys.inc .\woaswapi.inc \
+		.\woanetb.inc woahelp.inc
+		$(AS) $(AFLAGS) .\$*;
+
+woafile.obj:	.\woafile.asm  .\woasegs.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+!IFNDEF ROM
+woarlm.obj:	.\woarlm.asm  .\woakeys.inc .\woasegs.inc .\woaerr.inc \
+		.\woaswch.inc  woamsg2.inc .\woaswapi.inc
+		$(AS) $(AFLAGS) .\$*;
+!ELSE
+romrlm.obj:	.\woarlm.asm  .\woakeys.inc .\woasegs.inc .\woaerr.inc \
+		.\woaswch.inc  woamsg2.inc .\woaswapi.inc
+		$(AS) $(AFLAGS) .\woarlm,romrlm.obj;
+!ENDIF
+
+woaswapi.obj:	.\woaswapi.asm  .\woasegs.inc .\woaswapi.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woagrb.obj:	.\woagrb.asm .\woaerr.inc  .\woasegs.inc .\woagrab.inc \
+                .\grabber.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woainstd.obj:	.\woainstd.asm .\woasegs.inc  .\woaswapi.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woados.obj:	.\woados.asm .\woasegs.inc .\woakeys.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woaerr.obj:	.\woaerr.asm .\woaerr.inc  .\woasegs.inc woamsg1.inc
+		$(AS) $(AFLAGS) .\$*;
+
+woaswch.obj:	.\woaswch.asm .\woaerr.inc .\woakeys.inc .\woaswch.inc \
+		.\woasegs.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woamouse.obj:	.\woamouse.asm  .\woasegs.inc .\woahpeqs.inc .\woahp.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woahp.obj:	.\woahp.asm .\woahp.inc .\woahpeqs.inc	.\woasegs.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woaxms.obj:	.\woaxms.asm  .\woasegs.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woatsr.obj:	.\woatsr.asm	.\woasegs.inc  woamsg2.inc
+		$(AS) $(AFLAGS) .\$*;
+
+woautils.obj:	.\woautils.asm	.\woaswch.inc .\woasegs.inc .\woaerr.inc \
+                .\woaarena.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woapmrm.obj:	.\woapmrm.asm .\woasegs.inc .\woaerr.inc .\woaarena.inc .\woaswch.inc
+		$(AS) $(AFLAGS) .\$*;
+
+woanetbs.obj:	.\woanetbs.asm .\woasegs.inc .\woaswapi.inc .\woanetb.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+woastk.obj:	.\woastk.asm  .\woasegs.inc 
+		$(AS) $(AFLAGS) .\$*;
+
+#
+# compile the file for the default text grabber
+#
+
+textgrb.obj:	.\textgrb.asm
+		$(AS) .\$*;
+
+#
+# link'em together
+#
+
+wswap.exe:    	woamgr.obj          \
+		woainit.obj         \
+		woafile.obj	    \
+		woarlm.obj	    \
+		woaswapi.obj	    \
+		woagrb.obj	    \
+	        woainstd.obj	    \
+		woados.obj	    \
+		woaerr.obj	    \
+		woaswch.obj	    \
+		woamouse.obj	    \
+		woahp.obj	    \
+		woaxms.obj	    \
+	        woatsr.obj	    \
+		woautils.obj	    \
+		woapmrm.obj	    \
+		woanetbs.obj	    \
+		woastk.obj	    \
+		winoldap.lnk	    
+		$(LINK) $(LFLAGS) @winoldap.lnk
+                $(MAPSYM) $(MFLAGS) wswap
+
+iclean:
+    del woamsg1.inc
+    del woamsg2.inc
+    del woahelp.inc
+    del woainit.obj
+    del woarlm.obj
+    del woaerr.obj
+    del woatsr.obj
+
+wswap.$(LANG): iclean wswap.exe
+    copy wswap.exe wswap.$(LANG)
+    del wswap.exe
+    del woamsg1.inc
+    del woamsg2.inc
+    del woahelp.inc
+
+
+!IFDEF ROM
+rswap.exe:	woamgr.obj	    \
+		woainit.obj         \
+		woafile.obj	    \
+		romrlm.obj	    \
+		woaswapi.obj	    \
+		woagrb.obj	    \
+	        woainstd.obj	    \
+		woados.obj	    \
+		woaerr.obj	    \
+		woaswch.obj	    \
+		woamouse.obj	    \
+		woahp.obj	    \
+		woaxms.obj	    \
+	        woatsr.obj	    \
+		woautils.obj	    \
+		woapmrm.obj	    \
+		woanetbs.obj	    \
+		woastk.obj
+		$(LINK) $(LFLAGS) @<<
+woamgr.obj + woafile.obj + romrlm.obj + woanetbs.obj + woaswapi.obj +
+woagrb.obj + woainstd.obj + woados.obj + woaerr.obj + woaswch.obj   +
+woamouse.obj + woahp.obj + woatsr.obj + woautils.obj + woapmrm.obj  +
+woaxms.obj + woainit.obj + woastk.obj
+$(@F),romswap.map/map;
+<<NOKEEP
+		$(MAPSYM) $(MFLAGS) romswap
+!ENDIF
+
+#
+# build the default text grabber
+#
+
+textgrb.grb:	textgrb.obj
+		link textgrb;
+		exe2bin textgrb
+		copy textgrb.bin textgrb.grb
+		del textgrb.exe
+		del textgrb.bin

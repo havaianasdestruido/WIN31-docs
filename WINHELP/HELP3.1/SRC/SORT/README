@@ -1,0 +1,20 @@
+Current Owner:  JohnSc
+		(who also owns all other files in this directory)
+
+This directory contains copies of BruceMo's sorting package, which
+is checked in to \\looney\tunes (chicago).
+
+We do not "own" this package:  this source is here as insurance.
+
+Our build process takes SORT.LIB as an external binary file.
+The megasort makefile creates megasort.lib out of sort.lib
+and megastub.obj.
+
+To create new SORT.LIBs:
+Change directories to the sort directory (this one.)
+"nmake clean"
+"nmake HC=1 DEBUG=1 sort.lib"
+Copy sort.lib to the os2lib directory.  Check it in.
+"nmake clean"
+"nmake HC=1 sort.lib"
+Copy sort.lib to the nos2lib directory.  Check it in.

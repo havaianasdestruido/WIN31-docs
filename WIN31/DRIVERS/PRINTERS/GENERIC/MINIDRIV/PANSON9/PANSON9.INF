@@ -1,0 +1,7 @@
+7:PANSON9.DRV,7:unidrv.dll,"Panasonic KX-P1180","167,120,72","60,72,120"
+7:PANSON9.DRV,7:unidrv.dll,"Panasonic KX-P1695","167,120,72","60,72,120"
+
+
+[io.dependent]
+  panson9.drv  = 7:dmcolor.dll,  7:unidrv.hlp
+ 

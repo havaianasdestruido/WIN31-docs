@@ -1,0 +1,693 @@
+MIGDRIVE=D:
+!IFNDEF PROJDRIVE
+PROJDRIVE=D:
+!ENDIF
+
+drivers:        DISPLAY KEYBOARD NETWORK PRINTERS MOUSE COMM 3RDPARTY DOS POWER
+
+############################################# DISPLAY
+
+display:
+        cd display
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout hercules.drv hercules.sym
+        -bldout olibw.drv olibw.sym plasma.drv plasma.sym
+        -bldout egahibw.drv egahibw.sym egamono.drv egamono.sym
+        -bldout vgamono.drv vgamono.sym ega.drv ega.sym
+        -bldout vga.drv vga.sym supervga.drv supervga.sym tigawin.rlm 
+        -bldout 8514.drv 8514.sym v7vga.drv v7vga.sym xga.drv xga.sym tiga.drv tiga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\hercules\hercules.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\hercules\hercules.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\olibw\olibw.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\olibw\olibw.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\plasma\plasma.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\plasma\plasma.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\egahibw\egahibw.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\egahibw\egahibw.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\egamono\egamono.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\egamono\egamono.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\vgamono\vgamono.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\vgamono\vgamono.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\ega\debug\ega.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\ega\debug\ega.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\vga\debug\vga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\vga\debug\vga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\svga\debug\supervga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\svga\debug\supervga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\8514\source\obj\8514.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\8514\source\obj\8514.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\v7vga\mak\v731vga.drv v7vga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\v7vga\mak\v731vga.sym v7vga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\xga\driver31\xga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\xga\driver31\display.sym  xga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\tiga\tiga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\tiga\tiga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\tiga\gsp\tigawin.rlm
+        cd $(MIGDRIVE)\win31\dev\windows\retail
+        -bldout ega.drv ega.sym vga.drv vga.sym supervga.drv supervga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\ega\ega.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\ega\ega.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\vga\vga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\vga\vga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\svga\supervga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\svga\supervga.sym
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout hercules.drv olibw.drv plasma.drv
+        -bldout egahibw.drv egamono.drv vgamono.drv
+        -bldout ega.drv vga.drv supervga.drv tiga.drv tigawin.rlm
+        -bldout 8514.drv v7vga.drv xga.drv 
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\hercules\hercules.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\olibw\olibw.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\plasma\plasma.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\egahibw\egahibw.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\egamono\egamono.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\vgamono\vgamono.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\ega\ega.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\vga\vga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\svga\supervga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\8514\source\obj\8514.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\v7vga\mak\v731vga.drv v7vga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\xga\driver31\xga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\tiga\tiga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\tiga\gsp\tigawin.rlm
+        cd $(MIGDRIVE)\win31\build\debug
+        -bldout ega.drv vga.drv supervga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\ega\debug\ega.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\vga\debug\vga.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\svga\debug\supervga.drv
+        cd $(MIGDRIVE)\win31\build\symbols\nodebug
+        -bldout hercules.sym olibw.sym plasma.sym
+        -bldout egahibw.sym egamono.sym vgamono.sym
+        -bldout ega.sym vga.sym supervga.sym tiga.sym
+        -bldout 8514.sym v7vga.sym xga.sym 
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\hercules\hercules.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\olibw\olibw.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\cgaherc\plasma\plasma.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\egahibw\egahibw.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\egamono\egamono.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\1plane\bw\ega\vgamono\vgamono.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\ega\ega.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\vga\vga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\svga\supervga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\8514\source\obj\8514.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\v7vga\mak\v731vga.sym v7vga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\xga\driver31\display.sym  xga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\8plane\tiga\tiga.sym
+        cd $(MIGDRIVE)\win31\build\symbols\debug
+        -bldout ega.sym vga.sym supervga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\ega\debug\ega.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\vga\debug\vga.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\display\4plane\svga\debug\supervga.sym
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\drivers
+!endif
+
+############################################# KEYBOARD
+
+keyboard:
+        cd keyboard
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout keyboard.drv keyboard.sym
+        -bldout kbdhp.drv    kbdhp.sym
+        -bldout kbdbe.dll kbdca.dll kbdfc.dll kbdda.dll kbdic.dll kbdfr.dll
+        -bldout kbdsw.dll kbdfi.dll kbdgr.dll kbdit.dll kbdla.dll kbdne.dll
+        -bldout kbdno.dll kbdpo.dll kbdsf.dll kbdsg.dll kbdsp.dll kbdus.dll
+        -bldout kbddv.dll kbduk.dll kbdusx.dll
+        -bldout xlat850.bin xlat860.bin xlat861.bin xlat863.bin xlat865.bin
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\kbd.drv        keyboard.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\kbd.sym        keyboard.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\kbdhp.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\kbdhp.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdbe.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdca.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdfc.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdda.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdic.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdfr.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdsw.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdfi.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdgr.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdit.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdla.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdne.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdno.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdpo.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdsf.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdsg.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdsp.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdus.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbddv.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbduk.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdusx.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\xlat850.bin
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\xlat860.bin
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\xlat861.bin
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\xlat863.bin
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\xlat865.bin
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout keyboard.drv kbdhp.drv
+        -bldout kbdbe.dll kbdca.dll kbdfc.dll kbdda.dll kbdic.dll kbdfr.dll
+        -bldout kbdsw.dll kbdfi.dll kbdgr.dll kbdit.dll kbdla.dll kbdne.dll
+        -bldout kbdno.dll kbdpo.dll kbdsf.dll kbdsg.dll kbdsp.dll kbdus.dll
+        -bldout kbddv.dll kbduk.dll kbdusx.dll
+        -bldout xlat850.bin xlat860.bin xlat861.bin xlat863.bin xlat865.bin
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\kbd.drv                keyboard.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\kbdhp.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdbe.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdca.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdfc.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdda.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdic.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdfr.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdsw.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdfi.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdgr.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdit.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdla.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdne.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdno.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdpo.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdsf.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdsg.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdsp.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdus.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbddv.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbduk.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\kbdusx.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\xlat850.bin
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\xlat860.bin
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\xlat861.bin
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\xlat863.bin
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\tables\xlat865.bin
+        cd $(MIGDRIVE)\win31\build\symbols\nodebug
+        -bldout keyboard.sym kbdhp.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\kbd.sym                keyboard.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\keyboard\kbdhp.sym
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\drivers
+!endif
+
+############################################# NETWORK
+
+network:
+        cd network
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout msnet.drv msnet.sym pcsa.drv pcsa.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\network\msnet\msnet.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\network\msnet\msnet.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\network\dec\pcsa\pcsa.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\network\dec\pcsa\pcsa.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\msnet.drv symbols\nodebug\msnet.sym nodebug\pcsa.drv symbols\nodebug\pcsa.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\network\msnet\msnet.drv         nodebug
+            -bldcopy $(PROJDRIVE)\win31\drivers\network\msnet\msnet.sym         symbols\nodebug
+            -bldcopy $(PROJDRIVE)\win31\drivers\network\dec\pcsa\pcsa.drv       nodebug
+            -bldcopy $(PROJDRIVE)\win31\drivers\network\dec\pcsa\pcsa.sym       symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\drivers
+!endif        
+
+############################################# PRINTERS
+
+printers:
+        cd printers
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout pscript.drv pscript.sym testps.txt finstall.dll finstall.sym
+        -bldout hppcl5a.drv hppcl5a.sym ibmcolor.drv ibmcolor.sym
+        -bldout tty.drv tty.sym
+        -bldout unidrv.dll unidrv.sym dmcolor.dll dmcolor.sym
+        -bldout paintjet.drv paintjet.sym canon10e.drv canon10e.sym
+        -bldout epson9.drv epson9.sym hppcl.drv hppcl.sym
+        -bldout hpdskjet.drv hpdskjet.sym epson24.drv epson24.sym
+        -bldout proprint.drv proprint.sym proprn24.drv proprn24.sym
+        -bldout oki9ibm.drv oki9ibm.sym canon130.drv canon130.sym
+        -bldout nec24pin.drv nec24pin.sym
+        -bldout fuji9.drv fuji9.sym fuji24.drv fuji24.sym
+        -bldout thinkjet.drv thinkjet.sym citoh.drv citoh.sym 
+        -bldout ti850.drv ti850.sym ibm5204.drv ibm5204.sym escp2.drv escp2.sym
+        -bldout qwiii.drv qwiii.sym diconix.sym diconix.drv canon330.drv canon330.sym 
+        -bldout cit24us.drv cit24us.sym cit9us.drv cit9us.sym oki9.drv oki9.sym
+        -bldout oki24.drv oki24.sym execjet.drv execjet.sym toshiba.drv toshiba.sym
+        -bldout panson9.drv panson9.sym panson24.drv panson24.sym ps1.drv ps1.sym
+        -bldout epl75523.wpd n890_470.wpd n2990523.wpd hp_3p522.wpd
+        -bldout ncm40519.wpd ncm80519.wpd 40291730.wpd
+        -bldout n890x505.wpd n2090522.wpd n2290520.wpd
+        -bldout hpiid522.wpd hpiii522.wpd hpiip522.wpd
+        -bldout ibm17521.wpd ibm39521.wpd ol840518.wpd
+        -bldout q2200510.wpd q820_517.wpd tim17521.wpd
+        -bldout tim35521.wpd u9415470.wpd hp_3d522.wpd
+        -bldout hpeli523.wpd mt_ti101.wpd 40293930.wpd
+        -bldout p4455514.wpd seiko_04.wpd seiko_14.wpd
+        -bldout hermes_1.wpd hermes_2.wpd oliveti1.wpd o5241503.wpd
+        -bldout oliveti2.wpd triumph1.wpd triumph2.wpd o5242503.wpd
+        -bldout phiipx.wpd   tkphzr21.wpd tkphzr31.wpd dec1150.wpd
+        -bldout dec2150.wpd  dec2250.wpd  dec3250.wpd  deccolor.wpd
+        -bldout declps20.wpd l200230&.wpd l330_52&.wpd l530_52&.wpd
+        -bldout l630_52&.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\pstt\pscript.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\pstt\pscript.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\pstt\testps.txt
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\finstall\finstall.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\finstall\finstall.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\hppcl5a\hppcl5a.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\hppcl5a\hppcl5a.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\raster\color\ibmcolor\ibmcolor.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\raster\color\ibmcolor\ibmcolor.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\tty\tty.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\tty\tty.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\unidrv\unidrv.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\unidrv\unidrv.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\unidrv\color\dmcolor.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\unidrv\color\dmcolor.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\paintjet\paintjet.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\paintjet\paintjet.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\hppcl\hppcl.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\hppcl\hppcl.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon10e\canon10e.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon10e\canon10e.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\epson9\epson9.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\epson9\epson9.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\hpdskjet\hpdskjet.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\hpdskjet\hpdskjet.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\epson24\epson24.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\epson24\epson24.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\proprint\proprint.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\proprint\proprint.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\proprn24\proprn24.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\proprn24\proprn24.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki9ibm\oki9ibm.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki9ibm\oki9ibm.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon130\canon130.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon130\canon130.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon330\canon330.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon330\canon330.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\nec24pin\nec24pin.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\nec24pin\nec24pin.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\fuji24\fuji24.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\fuji24\fuji24.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\fuji9\fuji9.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\fuji9\fuji9.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\thinkjet\thinkjet.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\thinkjet\thinkjet.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\citoh\citoh.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\citoh\citoh.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ti850\ti850.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ti850\ti850.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ibm5204\ibm5204.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ibm5204\ibm5204.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\qwiii\qwiii.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\qwiii\qwiii.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\diconix\diconix.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\diconix\diconix.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\cit24us\cit24us.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\cit24us\cit24us.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\cit9us\cit9us.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\cit9us\cit9us.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki9\oki9.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki9\oki9.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki24\oki24.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki24\oki24.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\execjet\execjet.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\execjet\execjet.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\toshiba\toshiba.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\toshiba\toshiba.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\panson9\panson9.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\panson9\panson9.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\panson24\panson24.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\panson24\panson24.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ps1\ps1.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ps1\ps1.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\escp2\escp2.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\escp2\escp2.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\epl75523.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\n890_470.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\n890x505.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\n2090522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\n2290520.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hpiid522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hpiii522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hpiip522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\ibm17521.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\ibm39521.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\ol840518.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\q2200510.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\q820_517.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\tim17521.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\tim35521.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\u9415470.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hp_3d522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hpeli523.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\mt_ti101.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\p4455514.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\ncm40519.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\ncm80519.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\n2990523.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\seiko_04.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\seiko_14.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\40291730.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\40293930.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hp_3p522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hermes_1.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hermes_2.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\oliveti1.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\oliveti2.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\triumph1.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\triumph2.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\o5241503.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\o5242503.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\phiipx.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\tkphzr21.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\tkphzr31.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\dec1150.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\dec2150.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\dec2250.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\dec3250.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\deccolor.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\declps20.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\l200230&.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\l330_52&.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\l530_52&.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\l630_52&.wpd
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout pscript.drv pscript.sym testps.txt finstall.dll ibmcolor.drv 
+        -bldout hppcl5a.drv tty.drv 
+        -bldout unidrv.dll  dmcolor.dll paintjet.drv canon10e.drv 
+        -bldout epson9.drv hppcl.drv hpdskjet.drv oki9ibm.drv
+        -bldout epson24.drv proprint.drv proprn24.drv ibm5204.drv qwiii.drv escp2.drv
+        -bldout canon130.drv canon330.drv nec24pin.drv diconix.drv cit9us.drv cit24us.drv
+        -bldout fuji9.drv fuji24.drv thinkjet.drv citoh.drv ti850.drv oki9.drv
+        -bldout oki24.drv execjet.drv toshiba.drv panson9.drv panson24.drv ps1.drv
+        -bldout epl75523.wpd n890_470.wpd n2990523.wpd hp_3p522.wpd
+        -bldout ncm40519.wpd ncm80519.wpd 40291730.wpd
+        -bldout n890x505.wpd n2090522.wpd n2290520.wpd
+        -bldout hpiid522.wpd hpiii522.wpd hpiip522.wpd
+        -bldout ibm17521.wpd ibm39521.wpd ol840518.wpd
+        -bldout q2200510.wpd q820_517.wpd tim17521.wpd
+        -bldout tim35521.wpd u9415470.wpd hp_3d522.wpd
+        -bldout hpeli523.wpd mt_ti101.wpd 40293930.wpd
+        -bldout p4455514.wpd seiko_04.wpd seiko_14.wpd
+        -bldout hermes_1.wpd hermes_2.wpd oliveti1.wpd o5241503.wpd
+        -bldout oliveti2.wpd triumph1.wpd triumph2.wpd o5242503.wpd
+        -bldout phiipx.wpd   tkphzr21.wpd tkphzr31.wpd dec1150.wpd
+        -bldout dec2150.wpd  dec2250.wpd  dec3250.wpd  deccolor.wpd
+        -bldout declps20.wpd l200230&.wpd l330_52&.wpd l530_52&.wpd
+        -bldout l630_52&.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\pstt\pscript.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\pstt\testps.txt
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\finstall\finstall.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\hppcl5a\hppcl5a.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\raster\color\ibmcolor\ibmcolor.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\tty\tty.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\unidrv\unidrv.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\unidrv\color\dmcolor.dll
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\paintjet\paintjet.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\hppcl\hppcl.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon10e\canon10e.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\epson9\epson9.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\hpdskjet\hpdskjet.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\epson24\epson24.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\proprint\proprint.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\proprn24\proprn24.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki9ibm\oki9ibm.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon130\canon130.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon330\canon330.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\nec24pin\nec24pin.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\fuji24\fuji24.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\fuji9\fuji9.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\thinkjet\thinkjet.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\citoh\citoh.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ti850\ti850.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ibm5204\ibm5204.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\qwiii\qwiii.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\diconix\diconix.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\cit24us\cit24us.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\cit9us\cit9us.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki9\oki9.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki24\oki24.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\execjet\execjet.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\toshiba\toshiba.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\panson9\panson9.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\panson24\panson24.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ps1\ps1.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\escp2\escp2.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\epl75523.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\n890_470.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\n890x505.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\n2090522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\n2290520.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\n2990523.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hpiid522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hpiii522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hpiip522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\ibm17521.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\ibm39521.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\ol840518.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\q2200510.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\q820_517.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\tim17521.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\tim35521.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\u9415470.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hp_3d522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hpeli523.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\mt_ti101.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\p4455514.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\ncm40519.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\ncm80519.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\seiko_04.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\seiko_14.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\40291730.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\40293930.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hp_3p522.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hermes_1.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\hermes_2.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\oliveti1.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\oliveti2.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\triumph1.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\triumph2.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\o5241503.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\o5242503.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\phiipx.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\tkphzr21.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\tkphzr31.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\dec1150.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\dec2150.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\dec2250.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\dec3250.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\deccolor.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\declps20.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\l200230&.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\l330_52&.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\l530_52&.wpd
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\ppdfiles\l630_52&.wpd
+        cd $(MIGDRIVE)\win31\build\symbols\nodebug
+        -bldout pscript.sym ibmcolor.sym finstall.sym hppcl5a.sym
+        -bldout unidrv.sym dmcolor.sym paintjet.sym canon10e.sym
+        -bldout epson9.sym hppcl.sym hpdskjet.sym epson24.sym
+        -bldout proprint.sym proprn24.sym oki9ibm.sym canon130.sym canon330.sym
+        -bldout tty.sym nec24pin.sym fuji9.sym fuji24.sym diconix.sym cit9us.sym
+        -bldout thinkjet.sym citoh.sym ti850.sym ibm5204.sym qwiii.sym cit24us.sym
+        -bldout oki9.sym oki24.sym execjet.sym toshiba.sym panson9.sym panson24.sym
+        -bldout ps1.sym escp2.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\pstt\pscript.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\finstall\finstall.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\hppcl5a\hppcl5a.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\raster\color\ibmcolor\ibmcolor.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\tty\tty.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\unidrv\unidrv.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\unidrv\color\dmcolor.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\paintjet\paintjet.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\hppcl\hppcl.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon10e\canon10e.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\epson9\epson9.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\hpdskjet\hpdskjet.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\epson24\epson24.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\proprint\proprint.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\proprn24\proprn24.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki9ibm\oki9ibm.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon130\canon130.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\canon330\canon330.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\nec24pin\nec24pin.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\fuji24\fuji24.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\fuji9\fuji9.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\thinkjet\thinkjet.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\citoh\citoh.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ti850\ti850.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ibm5204\ibm5204.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\qwiii\qwiii.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\diconix\diconix.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\cit24us\cit24us.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\cit9us\cit9us.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki9\oki9.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\oki24\oki24.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\execjet\execjet.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\toshiba\toshiba.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\panson9\panson9.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\panson24\panson24.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\ps1\ps1.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\printers\generic\minidriv\escp2\escp2.sym
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\drivers
+!endif
+
+
+############################################# MICE
+
+mouse:
+        cd mouse
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout nomouse.drv mouse.drv hpmouse.drv kbdmouse.drv
+        -bldout nomouse.sym mouse.sym hpmouse.sym kbdmouse.sym
+        -bldout msc3bc2.drv mscmouse.drv lmouse.drv lmouse.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\nomouse\nomouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\nomouse\nomouse.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\attmouse\kbdmouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\attmouse\kbdmouse.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\801\mouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\801\mouse.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\hpmouse\hpmouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\hpmouse\hpmouse.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\msmouse\msc3bc2.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\msmouse\mscmouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\lmouse\lmouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\lmouse\lmouse.sym
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout nomouse.drv mouse.drv hpmouse.drv kbdmouse.drv
+        -bldout msc3bc2.drv mscmouse.drv lmouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\nomouse\nomouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\801\mouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\hpmouse\hpmouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\attmouse\kbdmouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\msmouse\msc3bc2.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\msmouse\mscmouse.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\lmouse\lmouse.drv
+        cd $(MIGDRIVE)\win31\build\symbols\nodebug
+        -bldout nomouse.sym mouse.sym hpmouse.sym kbdmouse.sym lmouse.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\nomouse\nomouse.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\801\mouse.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\hpmouse\hpmouse.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\attmouse\kbdmouse.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\mouse\lmouse\lmouse.sym
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\drivers
+!endif
+
+############################################# COMM
+
+comm:
+        cd comm
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout comm.drv comm.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\comm\comm.drv
+            -bldcopy $(PROJDRIVE)\win31\drivers\comm\comm.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\comm.drv symbols\nodebug\comm.sym
+            -bldcopy $(PROJDRIVE)\win31\drivers\comm\comm.drv                   nodebug
+            -bldcopy $(PROJDRIVE)\win31\drivers\comm\comm.sym                   symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\drivers
+!endif
+
+############################################# EXTERNAL
+
+3rdparty:
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout can_adf.exe dm309.drv
+        -bldout gendrv.dll ibm4019.drv lbpii.drv lbpiii.drv
+        -bldout pg306.drv sf4019.exe sfinst.exe 
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\can_adf.exe
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\dm309.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\gendrv.dll
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\ibm4019.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\lbpii.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\lbpiii.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\pg306.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\sf4019.exe
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\sfinst.exe
+        -bldout hpplot.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\plotters\hpplot\hpplot.drv
+        -bldout lmouse.com
+        -bldcopy $(PROJDRIVE)\win31\drivers\mouse\lmouse\oem\lmouse.com
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout can_adf.exe dm309.drv
+        -bldout gendrv.dll ibm4019.drv lbpii.drv lbpiii.drv
+        -bldout pg306.drv sf4019.exe sfinst.exe
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\can_adf.exe
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\dm309.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\gendrv.dll
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\ibm4019.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\lbpii.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\lbpiii.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\pg306.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\sf4019.exe
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\entwood\win31\sfinst.exe
+        -bldout hpplot.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\printers\plotters\hpplot\hpplot.drv
+        -bldout lmouse.com
+        -bldcopy $(PROJDRIVE)\win31\drivers\mouse\lmouse\oem\lmouse.com
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\drivers
+!endif
+
+############################################# DOS
+
+DOS:
+        cd dos
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout smartdrv.exe 
+        -bldcopy $(PROJDRIVE)\win31\drivers\dos\bambi\smartdrv.exe
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout smartdrv.exe 
+        -bldcopy $(PROJDRIVE)\win31\drivers\dos\bambi\smartdrv.exe
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\drivers
+!endif
+
+############################################# power
+
+power:
+        cd power
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout power.drv sl.dll
+        -bldcopy $(PROJDRIVE)\win31\drivers\power\apm\power.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\power\sl\sl.dll
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout power.drv sl.dll
+        -bldcopy $(PROJDRIVE)\win31\drivers\power\apm\power.drv
+        -bldcopy $(PROJDRIVE)\win31\drivers\power\sl\sl.dll
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\drivers
+!endif

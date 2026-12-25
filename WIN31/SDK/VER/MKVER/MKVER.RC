@@ -1,0 +1,15 @@
+#include <windows.h>
+#include "mkver.h"
+
+STRINGTABLE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    IDS_OPEN, "Open Version Information In ..."
+    IDS_VER, ",Version Info (*.VER),*.VER,All Files (*.*),*.*,"
+    IDS_VERCUSTOM, ",default,*.VER,"
+
+    IDS_SAVE, "Save Version Information In ..."
+    IDS_RCV, ",Version Info (*.RCV),*.RCV,All Files (*.*),*.*,"
+    IDS_RCVCUSTOM, ",default,*.RCV,"
+END
+
+rcinclude mkver.dlg

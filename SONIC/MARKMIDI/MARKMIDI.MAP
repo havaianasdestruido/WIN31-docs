@@ -1,0 +1,42 @@
+
+ Start  Stop   Length Name                   Class
+ 00000H 017D3H 017D4H _TEXT                  CODE
+ 017E0H 017E1H 00002H EMULATOR_TEXT          CODE
+ 017E2H 017E2H 00000H C_ETEXT                ENDCODE
+ 017F0H 017F0H 00000H EMULATOR_DATA          FAR_DATA
+ 017F0H 01831H 00042H NULL                   BEGDATA
+ 01832H 01D31H 00500H _DATA                  DATA
+ 01D32H 01D33H 00002H XIQC                   DATA
+ 01D34H 01D41H 0000EH DBDATA                 DATA
+ 01D42H 01D4FH 0000EH CDATA                  DATA
+ 01D50H 01D50H 00000H XIFB                   DATA
+ 01D50H 01D50H 00000H XIF                    DATA
+ 01D50H 01D50H 00000H XIFE                   DATA
+ 01D50H 01D50H 00000H XIB                    DATA
+ 01D50H 01D50H 00000H XI                     DATA
+ 01D50H 01D50H 00000H XIE                    DATA
+ 01D50H 01D50H 00000H XPB                    DATA
+ 01D50H 01D51H 00002H XP                     DATA
+ 01D52H 01D52H 00000H XPE                    DATA
+ 01D52H 01D52H 00000H XCB                    DATA
+ 01D52H 01D52H 00000H XC                     DATA
+ 01D52H 01D52H 00000H XCE                    DATA
+ 01D52H 01D52H 00000H XCFB                   DATA
+ 01D52H 01D52H 00000H XCF                    DATA
+ 01D52H 01D52H 00000H XCFE                   DATA
+ 01D52H 01D52H 00000H CONST                  CONST
+ 01D52H 01D59H 00008H HDR                    MSG
+ 01D5AH 01E2FH 000D6H MSG                    MSG
+ 01E30H 01E31H 00002H PAD                    MSG
+ 01E32H 01E32H 00001H EPAD                   MSG
+ 01E34H 01E34H 00000H _BSS                   BSS
+ 01E34H 01E34H 00000H XOB                    BSS
+ 01E34H 01E34H 00000H XO                     BSS
+ 01E34H 01E34H 00000H XOE                    BSS
+ 01E40H 02041H 00202H c_common               BSS
+ 02050H 0284FH 00800H STACK                  STACK
+
+ Origin   Group
+ 017F:0   DGROUP
+
+Program entry point at 0000:03EA

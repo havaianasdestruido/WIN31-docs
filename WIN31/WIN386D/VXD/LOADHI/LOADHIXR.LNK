@@ -1,0 +1,5 @@
+retobj\instinit.obj+retobj\instswap.obj+retobj\loadhi.obj+retobj\umb.obj
+loadhi.exe /NOI /NOD /MAP /NOPACKCODE
+
+
+src\loadHi.def

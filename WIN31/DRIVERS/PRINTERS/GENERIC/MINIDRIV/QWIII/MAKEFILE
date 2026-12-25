@@ -1,0 +1,55 @@
+#-------------------------------------------------------------
+# 
+# MINI-DRIVER Make file template
+#
+# The follwing entries should updated
+#-------------------------------------------------------------
+#
+#-------------------------------------------------------------
+# Enter the DRV file name (without extension) after DRVNAME =
+#-------------------------------------------------------------
+# DRIVER NAME
+DRVNAME = QWIII
+
+#-------------------------------------------------------------
+# Enter the names of all of the resident font file names
+# (with extensions) after FONTS =
+#-------------------------------------------------------------
+FONTS = BOLDPS.PFM  COUR10.PFM  COUR12.PFM\
+        COUR15.PFM COUR17.PFM\
+        F437012.PFM F437013.PFM F437086.PFM F437087.PFM F437157.PFM\
+        F437158.PFM F437255.PFM F437256.PFM F850011.PFM F850012.PFM\
+        F850013.PFM F850018.PFM F850085.PFM F850086.PFM F850087.PFM\
+        F850092.PFM F850155.PFM F850157.PFM F850158.PFM F850159.PFM\
+        F850223.PFM F850254.PFM F850255.PFM F850256.PFM F437092.PFM\
+        F437223.PFM
+ 
+#-------------------------------------------------------------
+# Enter the names of all of the version resource files
+# (with extensions) after RCV =
+#-------------------------------------------------------------
+RCV =   $(DRVNAME).RCV
+
+#**********************************************************************
+# Do not edit below this line
+#**********************************************************************
+target: $(DRVNAME).DRV
+
+minidriv.obj:       ..\minidriv.c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. ..\minidriv.c
+
+$(DRVNAME).res:    $(DRVNAME).rc $(DRVNAME).GPC $(FONTS) $(RCV)
+    rc -r -I. $(DRVNAME).RC
+
+$(DRVNAME).obj:     $(DRVNAME).c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. $(DRVNAME).c
+
+$(DRVNAME).exe:    minidriv.obj $(DRVNAME).obj $(DRVNAME).def
+    link @$(DRVNAME).lnk
+    mapsym $(DRVNAME)
+
+$(DRVNAME).drv:     $(DRVNAME).res $(DRVNAME).exe
+    rc -30 -t -v -I. $(DRVNAME)
+    copy $(DRVNAME).exe $(DRVNAME).drv
+
+

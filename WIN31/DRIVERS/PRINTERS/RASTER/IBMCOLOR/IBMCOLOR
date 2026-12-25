@@ -1,0 +1,53 @@
+.c.fnt:
+	cl -c -Zlep $*.c
+	link ctofnt $*,ctofnt,,slibcec;
+	ctofnt
+	del $*.obj
+	del ctofnt.exe
+
+ctofnt.obj: ..\ctofnt.c
+	cl -c -Zep -DLINT_ARGS ..\ctofnt.c 
+
+ocr_b10.fnt: ocr_b10.c
+
+ocr_b5.fnt: ocr_b5.c
+
+ibmcolor.res:  ibmcolor.rc ocr_b5.fnt ocr_b10.fnt
+    rc -r -e ibmcolor.rc
+
+epson.obj:   ..\epson\epson.asm  ..\epson\epson.inc
+    masm -DR140x84 -DWIDE_PG_SUPPORT -I..\epson ..\epson\epson.asm;
+
+reset.obj:   ..\reset.c
+    cl -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _TEXT ..\reset.c
+
+physical.obj:	  physical.c ..\epson\physical.c
+    cl -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT physical.c
+
+stubs.obj:     ..\stubs.c
+    cl -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\stubs.c
+
+devmode.obj:	..\epson\devmode.c
+    cl -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _CHAR ..\epson\devmode.c
+
+control.obj:	..\epson\control.c
+    cl -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\epson\control.c
+
+realize.obj:  ..\realize.c
+    cl -u -d -c -Alnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _CHAR ..\realize.c
+
+chphys.obj:     chphys.c ..\epson\chphys.c
+    cl -u -d -c -Alnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR chphys.c
+
+data.obj: ..\epson\data.c trans.dat  control.dat
+    cl -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR ..\epson\data.c
+
+ibmcolor.exe:   ibmcolor.lnk ibmcolor.def epson.obj devmode.obj \
+                physical.obj stubs.obj control.obj reset.obj realize.obj \
+                chphys.obj data.obj
+    link4 @ibmcolor.lnk
+    mapsym ibmcolor
+
+ibmcolor.drv:   ibmcolor.exe ibmcolor.res
+    command /c copy ibmcolor.exe ibmcolor.drv
+    rc -e ibmcolor.res ibmcolor.drv

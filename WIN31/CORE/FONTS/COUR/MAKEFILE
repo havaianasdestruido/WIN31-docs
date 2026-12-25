@@ -1,0 +1,37 @@
+all:  coura.fon courb.fon coure.fon courf.fon
+
+### CGA Courier                                         
+coura.fon:   COURA06.FNT COURA07.FNT COURA08.FNT coura.rc coura.rcv
+        ..\link4 @coura.lnk
+        rc -k coura.rc coura.fon
+        del coura.res  
+
+### EGA Courier
+courb.fon:   courb10.FNT courb12.FNT courb15.FNT courb.rc courb.rcv
+        ..\link4 @courb.lnk
+        rc -k courb.rc courb.fon
+        del courb.res  
+
+### Oki Courier
+courc.fon:   courc08.FNT courc10.FNT courc12.FNT courc.rc courc.rcv
+        ..\link4 @courc.lnk
+        rc -k courc.rc courc.fon
+        del courc.res  
+
+### Epson Courier
+courd.fon:   courd08.FNT courd10.FNT courd12.FNT courd.rc courd.rcv
+        ..\link4 @courd.lnk
+        rc -k courd.rc courd.fon
+        del courd.res  
+
+### VGA Courier
+coure.fon:   coure08.FNT coure10.FNT coure12.FNT coure.rc coure.rcv
+        ..\link4 @coure.lnk
+        rc -k coure.rc coure.fon
+        del coure.res  
+
+### 8514 Courier
+courf.fon:   courf08.FNT courf10.FNT courf12.FNT courf.rc courf.rcv
+        ..\link4 @courf.lnk
+        rc -k courf.rc courf.fon
+        del courf.res

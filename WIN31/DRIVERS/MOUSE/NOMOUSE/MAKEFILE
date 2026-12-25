@@ -1,0 +1,9 @@
+nomouse:  nomouse.drv
+
+nomouse.obj: nomouse.asm
+    masm nomouse.asm;
+
+nomouse.drv: nomouse.def nomouse.obj
+    link nomouse.obj,nomouse.drv,nomouse/map/al:16,libw /NOD,nomouse.def
+    rc nomouse.drv
+    mapsym nomouse

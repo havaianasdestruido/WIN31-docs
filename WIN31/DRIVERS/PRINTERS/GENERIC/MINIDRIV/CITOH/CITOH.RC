@@ -1,0 +1,17 @@
+#include <mindrvrc.h>
+#include "citoh.rcv"
+
+
+1      RC_TABLES   PRELOAD MOVEABLE         CITOH.GPC
+
+1      RC_FONT     LOADONCALL DISCARDABLE  ELITE.PFM
+
+
+STRINGTABLE
+
+BEGIN
+       1                  "C-Itoh 8510"
+       2                  "AT&T 470/475"
+       257                "%d x %d DPI"
+       258                "Euro Fanfold (250 x 340mm)"
+END

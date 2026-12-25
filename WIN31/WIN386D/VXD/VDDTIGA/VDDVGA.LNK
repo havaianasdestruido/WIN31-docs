@@ -1,0 +1,9 @@
+vddctl.obj+vddint.obj+vddphmem.obj+vddsvc.obj+vddvmmem.obj+
+vdddebug.obj+vddmsg.obj+vddproc.obj+vddtio.obj+
+vddfonts.obj+vddoem.obj+vddstate.obj+vddvga.obj+
+vddkern.obj
+vddvga.386 /NOI /NOD /NOP
+vddvga.map /MAP
+
+vddvga.def
+

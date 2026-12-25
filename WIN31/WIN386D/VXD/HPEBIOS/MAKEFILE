@@ -1,0 +1,40 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR HP Vectra EBIOS
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = HPEBIOS
+DDB_NAME    = EBIOS
+
+VERSION     = 1.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+$(ROOT)\$(DEVICE).SYM:  $(ROOT)\$(DEVICE).386
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+hpebios.obj hpebios.lst: hpebios.asm ..\..\include/sysinfo.inc \
+	 ..\..\include/ebios.inc ..\..\include/debug.inc ..\..\include/vmm.inc
+
+OBJS =  hpebios.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\HPEBIOS.386: HPEBIOS.def version  $(OBJS)
+        $(LINK) @<<
+hpebios.obj
+$(ROOT)\HPEBIOS.386 $(LFLAGS)
+HPEBIOS.map
+
+HPEBIOS.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\HPEBIOS.386

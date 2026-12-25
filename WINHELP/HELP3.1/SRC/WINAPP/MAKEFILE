@@ -1,0 +1,333 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Windows Applet
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+# Mar 29 89  w-philip   Added nav.obj
+# Apr 10 89  w-philip   Added bs.obj
+# May 17 89  w-kevct    Added annotation obj files, andriver.exe
+# Aug 1  89  w-kevct    Added WIN3_SPECIFIC stuff.  Temporary switch
+#                       before switching completely to WIN3.
+# Oct 18 89  w-bethf    Added H4 stuff.
+# 26-Dec-1989 rp-j      Added hinit
+# 04-Jan-1990 rp-j      Added hmessage
+# 01-Mar-1990 leon      Change to new makefile stuff
+# 01-May-1990 leon      Add dependancy for vernum.h
+# 21-Jun-1990 RussPJ    Added dependencies, etc for PMHelp build.
+# 29-Jun-1990 RussPJ    Moved help icon to winres, pmres
+# 09-Jul-1990 w-bethf   Added system.obj to object list
+# 11-Jul-1990 leon      Added udh
+# 14-Jul-1990 RobertBu  Added h_dll.win for hwproc and helper
+# 17-Jul-1990 leon      Added virus detection code and enabled mapsym always
+# 06-Nov-1990 RobertBu  Removed MENUTABL.* from build
+# 07-Nov-1990 RobertBu  Removed SGLTEST from the build
+# 15-Nov-1990 LeoN      Dependancy addition.
+# 16-Nov-1990 LeoN      Add dependancy for env.obj
+# 14-Nov-1990 kevynct   Added hpntlogo.obj (was in helper.c)
+# 30-Nov-1990 RobertBu  Added dependency for hinit.c
+# 17-Dec-1990 LeoN      Removed UDH.LIB
+# 10-Jan-1991 LeoN      helper and hwproc depend on h_genmsg.win
+# 18-Jan-1991 LeoN      Add winclass.h
+# 14-Apr-1991 RussPJ    Fixed some dependencies for dlgopen.obj
+# 03-Jul-1991 LeoN      HELP31 #1093: hdlgfile is dependant on version.h
+# 08-Aug-1991 LeoN      Remove minifram.*
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: winapp.def
+!ENDIF
+
+# APPOBJ_WIN - object files which make up the win app
+#
+APPOBJ_WIN  =\
+              $(WINLIBDIR)\back.obj\
+              $(WINLIBDIR)\config.obj\
+              $(WINLIBDIR)\dlgopen.obj\
+              $(WINLIBDIR)\env.obj\
+              $(WINLIBDIR)\hctc.obj\
+              $(WINLIBDIR)\hdlgann.obj\
+              $(WINLIBDIR)\hdlgbkmk.obj\
+              $(WINLIBDIR)\hdlgfile.obj\
+              $(WINLIBDIR)\hdlgsrch.obj\
+              $(WINLIBDIR)\helper.obj\
+              $(WINLIBDIR)\hpntlogo.obj\
+              $(WINLIBDIR)\hinit.obj\
+              $(WINLIBDIR)\history.obj\
+              $(WINLIBDIR)\hmain.obj\
+              $(WINLIBDIR)\hmessage.obj\
+              $(WINLIBDIR)\hwproc.obj\
+              $(WINLIBDIR)\print.obj\
+              $(WINLIBDIR)\printset.obj\
+              $(WINLIBDIR)\sbutton.obj\
+              $(WINLIBDIR)\scroller.obj\
+              $(WINLIBDIR)\secndary.obj\
+!IFDEF BETA
+              $(WINLIBDIR)\trackdlg.obj\
+              $(WINLIBDIR)\tracking.obj\
+!ENDIF
+              $(WINLIBDIR)\vlb.obj\
+              $(WINLIBDIR)\wash.obj\
+	      $(WINLIBDIR)\drawicon.obj\
+!IF $(DEBUG)
+	      $(WINLIBDIR)\andriver.obj\
+	      $(WINLIBDIR)\btdriver.obj\
+	      $(WINLIBDIR)\fsdriver.obj\
+!ENDIF
+              $(WINLIBDIR)\virwinn.obj
+
+LIB_WIN  =\
+	      $(WINLIBDIR)\adt.lib\
+	      $(WINLIBDIR)\anno.lib\
+	      $(WINLIBDIR)\bitmap.lib\
+	      $(WINLIBDIR)\bookmark.lib\
+	      $(WINLIBDIR)\btree.lib\
+	      $(WINLIBDIR)\compress.lib\
+	      $(WINLIBDIR)\fcmanage.lib\
+	      $(WINLIBDIR)\frame.lib\
+	      $(WINLIBDIR)\fs.lib\
+	      $(WINLIBDIR)\nav.lib\
+	      $(WINLIBDIR)\search.lib\
+              $(WINLIBDIR)\wpmlayer.lib \
+              $(WINLIBDIR)\zeck.lib\
+!IF $(DEBUG)
+	      $(WINAPP)\wprintf.lib\
+	      $(WINAPP)\cda.lib\
+!ENDIF
+!IF $(COVER)
+	      $(WINAPP)\ncct.lib\
+!ENDIF
+	      $(WINLIBDIR)\winlayer.lib
+
+!IFDEF NOWLO    # Use WLO libs for OS/2 support?? default is yes.
+MLIBCEW=mlibcew
+!ELSE
+MLIBCEW=mlibcew2  # special ver checked into thctools.
+!ENDIF
+
+
+WINRESDIR = winres
+
+# flags
+#
+
+!IFDEF PROJECT
+# targets
+#
+winapp.def: winapp
+
+winhelp:    winapp
+
+winapp:	winhelp.tgt \
+    $(BINDIR)\winhelp.exe
+
+$(WINLIBDIR)\winhelp.lxe:  $(APPOBJ_WIN) $(LIB_WIN) $(WINAPP)\winhelp.def
+	cd $(WINAPP)
+  $(LINK) $(LFLAGS)/NOD/ALIGN:16/SEGMENTS:256 @<<
+$(APPOBJ_WIN: =+^
+)
+$(WINLIBDIR)\winhelp.lxe
+$(BINDIR)\winhelp.map
+libw+
+$(MLIBCEW)+
+$(LIB_WIN: =+^
+)
+$(WINAPP)\$(DEBTYPE)winhelp.def
+<<
+!IF $(DEBUG)
+	-cvpack -p $(WINLIBDIR)\winhelp.lxe
+!ENDIF
+	-mapsym -l $(BINDIR)\winhelp
+	-copy winhelp.sym $(BINDIR)
+	-del winhelp.sym
+
+$(BINDIR)\winhelp.exe: $(WINLIBDIR)\winhelp.lxe $(WINLIBDIR)\winhelp.res
+	cd $(WINAPP)
+	copy $(WINLIBDIR)\winhelp.lxe $(BINDIR)\winhelp.exe
+	rc -v $(WINLIBDIR)\winhelp.res $(BINDIR)\winhelp.exe
+!IF $(COVER)
+	exe2nca -CV -LIB $(BINDIR)\winhelp
+!ENDIF
+	virpatch $(BINDIR)\winhelp.exe $(BINDIR)\winhelp.sym WHASHGOOD
+
+RCFLAGS = -r
+
+!IF $(COVER)
+RCFLAGS = $(RCFLAGS) -l
+!ENDIF
+
+!IF "$(H4)" == "TRUE"
+RCFLAGS = $(RCFLAGS) -dH4
+!ENDIF
+
+!if "$(RAWHIDE)" == "TRUE"
+RCFLAGS= $(RCFLAGS) -dRAWHIDE
+!endif
+
+!IF "$(USEABILITY)" == "TRUE"
+RCFLAGS= $(RCFLAGS) -dUSEABILITY
+!ENDIF
+
+!IF "$(BETA)" == "TRUE"
+RCFLAGS = $(RCFLAGS) -dBETA
+!ENDIF
+
+$(WINLIBDIR)\winhelp.res: $(WINAPP)\winhelp.rc\
+			  $(WINAPP)\winhelp.def\
+			  $(WINAPP)\hdlgmenu.h\
+			  $(WINAPP)\hungary.h\
+			  $(WINAPP)\fsdriver.h\
+			  $(WINAPP)\andriver.h\
+			  $(WINAPP)\mono\*.*\
+			  $(WINAPP)\$(WINRESDIR)\brhand.*\
+			  $(WINAPP)\$(WINRESDIR)\helpicon.*\
+			  $(WINAPP)\$(WINRESDIR)\helpline.dib\
+			  $(INCDIR)\version.h\
+			  h_res.win
+	cd $(WINAPP)
+!IF $(DEBUG)
+	echo #define DEBUG > fdebug.h
+!ELSE
+	echo /* Non-debug version */ > fdebug.h
+!ENDIF
+	rc $(RCFLAGS) -d RESDIR=$(WINRESDIR) -I$(INCDIR) -I$(WININCDIR) winhelp
+	- del $(WINLIBDIR)\winhelp.res
+	mv winhelp.res $(WINLIBDIR)
+
+# object file dependencies & non-standard build commands
+#
+waincs: 	$(WINAPP)\hvar.h \
+		$(WINAPP)\hdef.h \
+		$(WINAPP)\hdlgmenu.h \
+		$(WINAPP)\nodef.h \
+		h_winspc.win
+
+FSINCS= 	$(INCDIR)\fs.h $(INCDIR)\btree.h $(WININCDIR)\str.h
+
+pathincs: h_assert.win h_str.win h_mem.win h_rc.win h_stack h_fmt
+
+$(WINLIBDIR)\dlgopen.obj:   waincs  h_nav.win h_assert.win  \
+                                    h_llfile.win h_dll.win \
+                                    $(WINAPP)\proto.h $(WINAPP)\sid.h \
+                                    $(WINAPP)\dlgopen.h
+$(WINLIBDIR)\env.obj:       waincs  h_assert.win h_llfile.win h_mem.win \
+                                    h_de.win
+$(WINLIBDIR)\print.obj:     waincs  h_assert.win h_nav.win h_frame.win \
+				    h_print.win h_cursor.win
+$(WINLIBDIR)\hdlgann.obj:   waincs  h_anno.win h_assert.win h_cursor.win $(WINAPP)\sid.h
+$(WINLIBDIR)\hdlgbkmk.obj:  waincs
+$(WINLIBDIR)\hdlgfile.obj:  waincs  $(INCDIR)\vernum.h h_vers h_msclyr.win \
+                                    $(WINAPP)\sid.h
+$(WINLIBDIR)\hdlgsrch.obj:  waincs  $(WINAPP)\vlb.h h_search.win \
+                                    h_assert.win h_cursor.win h_msclyr.win
+$(WINLIBDIR)\back.obj:      waincs  pathincs h_back
+$(WINLIBDIR)\history.obj:   waincs  pathincs h_histry.win
+$(WINLIBDIR)\config.obj:    waincs  $(WINAPP)\config.h \
+				    $(WINAPP)\hwproc.h $(WINAPP)\sbutton.h \
+                                    $(WINAPP)\helper.h h_api
+$(WINLIBDIR)\hmain.obj:     waincs  $(WINAPP)\hinit.h \
+            $(WINAPP)\tracking.h $(WINAPP)\trackdlg.h
+$(WINLIBDIR)\hwproc.obj:    waincs  h_dll.win h_genmsg.win \
+                                    $(WINAPP)\hwproc.h $(WINAPP)\helper.h \
+				    $(WINAPP)\hmessage.h $(WINAPP)\hinit.h \
+				    $(WINAPP)\config.h \
+                                    $(WINAPP)\tracking.h $(WINAPP)\trackdlg.h
+$(WINLIBDIR)\secndary.obj:  waincs  $(WINAPP)\hinit.h $(INCDIR)\system.h $(WINAPP)\winclass.h
+$(WINLIBDIR)\hinit.obj:     waincs  $(WINAPP)\hinit.h $(WINAPP)\hwproc.h \
+				    $(WINAPP)\hmessage.h $(WINAPP)\config.h \
+                                    $(WINAPP)\tracking.h $(WINAPP)\trackdlg.h \
+                                    $(WINAPP)\winclass.h \
+                                    h_sgl.win h_font.win h_genmsg.win
+$(WINLIBDIR)\hmessage.obj:  waincs  $(WINAPP)\hmessage.h $(WINAPP)\config.h \
+                                    $(WINAPP)\tracking.h $(WINAPP)\trackdlg.h \
+                                    $(WINAPP)\winclass.h
+$(WINLIBDIR)\helper.obj:    waincs  $(WINAPP)\helper.h $(WINAPP)\hwproc.h \
+                                    $(WINAPP)\winclass.h \
+				    h_genmsg.win h_dll.win \
+            $(WINAPP)\tracking.h $(WINAPP)\trackdlg.h
+$(WINLIBDIR)\hctc.obj:    waincs  $(WINAPP)\proto.h $(WINAPP)\hvar.h \
+            $(WINAPP)\sid.h h_nav
+$(WINLIBDIR)\andriver.obj:  waincs  $(WININCDIR)\wprintf.h $(WINAPP)\andriver.h \
+				    h_anno.win h_assert.win h_cursor.win
+$(WINLIBDIR)\fsdriver.obj:  waincs  $(FSINCS) $(WININCDIR)\wprintf.h \
+				    $(WINAPP)\fsdriver.h
+$(WINLIBDIR)\printset.obj:	    $(WINAPP)\printset.h
+$(WINLIBDIR)\sbutton.obj:	    $(WINAPP)\sbutton.h $(WINAPP)\hdef.h
+$(WINLIBDIR)\vlb.obj:		    $(WINAPP)\vlb.h
+$(WINLIBDIR)\wash.obj:              $(WINAPP)\wash.h h_msclyr.win h_winspc.win
+$(WINLIBDIR)\drawicon.obj:          h_msclyr.win h_winspc.win
+$(WINLIBDIR)\btdriver.obj:  waincs  $(FSINCS) $(WININCDIR)\wprintf.h \
+				    $(WINAPP)\btdriver.h
+$(WINLIBDIR)\winhelp.res:	    $(WINAPP)\winhelp.rc \
+				    $(WINAPP)\$(WINRESDIR)\helpicon.ico \
+				    $(WINAPP)\printset.h \
+				    $(WINAPP)\dlgopen.h $(WINAPP)\sid.h \
+				    $(WINAPP)\hdlgmenu.h
+!ENDIF
+
+# inference rules
+#
+{$(WINAPP)}.c{$(WINLIBDIR)}.obj:
+	cd $(WINAPP)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(WINAPP)}.asm{$(WINLIBDIR)}.obj:
+	cd $(WINAPP)
+	$(ASM) $(AFLAGS) $(<F),$@;
+
+!IFDEF CLEAN
+# cleaning target
+#
+winapp.def: winapp.cln
+
+winapp.cln:
+    -$(COMSPEC) /c <<winclean.$(BAT)
+del $(BINDIR)\winapp.*
+del $(BINDIR)\winhelp.*
+del $(WINLIBDIR)\winhelp.res
+del $(APPOBJ_WIN: =^
+del )
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+winapp.def: winapp.tls
+
+winapp.tls:
+	@echo winapp: currently no winapp tools
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+winapp.def: winapp.tst
+
+winapp.tst:
+	@echo winapp: currently no winapp tests
+!ENDIF

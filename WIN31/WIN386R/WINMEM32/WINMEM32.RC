@@ -1,0 +1,16 @@
+;-------------------------------------------------------
+;
+;   This RC file just defines the version info for WINMEM32
+;
+;   (C) Copyright MICROSOFT Corp. 1990,1991,1992
+;
+#include <version.h>
+
+#define VER_FILETYPE			VFT_DLL
+#define VER_FILESUBTYPE			VFT_UNKNOWN
+#define VER_FILEDESCRIPTION_STR 	"Windows 32-Bit Memory Management DLL (API version 1.01)"
+#define VER_INTERNALNAME_STR		"WINMEM32"
+#define VER_LEGALCOPYRIGHT_YEARS	"1991-1992"
+#define VER_ORIGINALFILENAME_STR	"WINMEM32.DLL"
+
+#include <common.ver>

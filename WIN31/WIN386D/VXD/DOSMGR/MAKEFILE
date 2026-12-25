@@ -1,0 +1,182 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR DOSMGR
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+# international mode
+LANGFILE = dostrans.asm
+LANGFILE2 = dostrans.inc
+LANGBIN = dostrans.obj
+LANGBIN2 = dmreal.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vxd\dosmgr
+!ENDIF
+
+DEVICE	= DOSMGR
+VERSION = 1.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+# international mode
+$(INTL_BIN)\DOSMGR.386: iclean $(LANGBIN) $(LANGBIN2) DOSMGR.def version $(OBJS)
+	    $(LINK) @<<
+dmdebug.obj+dosmappe.obj+dospatch.obj+dosumb.obj+findinst.obj+int21map.obj+
+dmreal.obj+dosmgr.obj+dostrans.obj+dsusftst.obj+i21disk.obj
+$(INTL_BIN)\DOSMGR.386 $(LFLAGS)
+DOSMGR.map
+
+DOSMGR.def
+<<
+      $(TOOLS)\addhdr $(INTL_BIN)\DOSMGR.386
+      if exist $(LANGFILE) erase $(LANGFILE)
+      if exist $(LANGFILE2) erase $(LANGFILE2)
+
+iclean:
+       if exist $(LANGFILE) erase $(LANGFILE)
+       if exist $(LANGBIN) erase $(LANGBIN)
+       if exist $(LANGFILE2) erase $(LANGFILE2)
+       if exist $(LANGBIN2) erase $(LANGBIN2)
+       
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+$(LANGFILE2): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+TOK_DIR = .\ttest
+
+tok: tokm.com toks.com toksm.com tokh.com tokw.com
+
+tokm.com: $(TOK_DIR)\tokm.obj $(TOK_DIR)\num.txt
+	$(TOOLS)\link $(TOK_DIR)\tokm.obj,.\tokm.exe;
+	$(TOOLS)\exe2bin .\tokm.exe .\tokm.com < $(TOK_DIR)\num.txt
+	erase .\tokm.exe
+
+toks.com: $(TOK_DIR)\toks.obj $(TOK_DIR)\num.txt
+	$(TOOLS)\link $(TOK_DIR)\toks.obj,.\toks.exe;
+	$(TOOLS)\exe2bin .\toks.exe .\toks.com < $(TOK_DIR)\num.txt
+	erase .\toks.exe
+
+toksm.com: $(TOK_DIR)\toksm.obj $(TOK_DIR)\num.txt
+	$(TOOLS)\link $(TOK_DIR)\toksm.obj,.\toksm.exe;
+	$(TOOLS)\exe2bin .\toksm.exe .\toksm.com < $(TOK_DIR)\num.txt
+	erase .\toksm.exe
+
+tokh.com: $(TOK_DIR)\tokh.obj
+	$(TOOLS)\link $(TOK_DIR)\tokh.obj,.\tokh.exe;
+	$(TOOLS)\exe2bin .\tokh.exe .\tokh.com
+	erase .\tokh.exe
+
+tokw.com: $(TOK_DIR)\tokw.obj
+	$(TOOLS)\link $(TOK_DIR)\tokw.obj,.\tokw.exe;
+	$(TOOLS)\exe2bin .\tokw.exe .\tokw.com
+	erase .\tokw.exe
+
+$(TOK_DIR)\tokm.obj: $(TOK_DIR)\tokm.asm
+	$(ASM) $(TOK_DIR)\tokm.asm,$(TOK_DIR)\tokm.obj;
+
+$(TOK_DIR)\toks.obj: $(TOK_DIR)\toks.asm
+	$(ASM) $(TOK_DIR)\toks.asm,$(TOK_DIR)\toks.obj;
+
+$(TOK_DIR)\toksm.obj: $(TOK_DIR)\toksm.asm
+	$(ASM) $(TOK_DIR)\toksm.asm,$(TOK_DIR)\toksm.obj;
+
+$(TOK_DIR)\tokh.obj: $(TOK_DIR)\tokh.asm
+	$(ASM) $(TOK_DIR)\tokh.asm,$(TOK_DIR)\tokh.obj;
+
+$(TOK_DIR)\tokw.obj: $(TOK_DIR)\tokw.asm
+	$(ASM) $(TOK_DIR)\tokw.asm,$(TOK_DIR)\tokw.obj;
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+dmdebug.obj dmdebug.lst: dmdebug.asm ..\..\include/debug.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmm.inc
+
+dmreal.obj dmreal.lst: dmreal.asm dostrans.inc dsusftst.inc dmlocal.inc \
+	 ..\..\include/debug.inc ..\..\include/opttest.inc \
+	 ..\..\include/vmm.inc ..\..\dosinc/arena.asm ..\..\include/dbcs.inc
+
+dosmappe.obj dosmappe.lst: dosmappe.asm ..\..\include/dosmgr.inc dmlocal.inc \
+	 ..\..\include/v86mmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmm.inc
+
+dosmgr.obj dosmgr.lst: dosmgr.asm ..\..\dosinc/sf.asm ..\..\include/dosmgr.inc \
+	 ..\..\dosinc/dstack.asm ..\..\dosinc/dpl.asm pdb.inc \
+	 ..\..\include/loader.inc ..\..\include/v86mmgr.inc \
+	 ..\..\include/vpicd.inc ..\..\include/dosnet.inc \
+	 ..\..\include/ebios.inc ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc dmlocal.inc ..\..\include/debug.inc \
+	 ..\..\dosinc/mult.asm ..\..\include/int2fapi.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmm.inc \
+	 ..\..\dosinc/curdir.asm ..\..\dosinc/arena.asm ..\..\include/dbcs.inc
+
+dospatch.obj dospatch.lst: dospatch.asm ..\..\dosinc/sf.asm \
+	 ..\..\dosinc/mult.asm ..\..\include/int2fapi.inc dmlocal.inc \
+	 finst.inc ..\..\include/debug.inc ..\..\include/opttest.inc \
+	 ..\..\include/vmm.inc
+
+dostrans.obj dostrans.lst: dostrans.asm dostrans.inc finst.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+dosumb.obj dosumb.lst: dosumb.asm ..\..\include/loader.inc \
+	 ..\..\include/ebios.inc ..\..\include/v86mmgr.inc \
+	 ..\..\include/shell.inc ..\..\include/shellfsc.inc dmlocal.inc \
+	 ..\..\include/debug.inc ..\..\include/opttest.inc \
+	 ..\..\include/vmm.inc ..\..\dosinc/arena.asm
+
+dsusftst.obj dsusftst.lst: dsusftst.asm dsusftst.inc syscall.inc pdb.inc \
+	 arena.inc ..\..\include/vmm.inc ..\..\include/cmacros.inc
+
+findinst.obj findinst.lst: findinst.asm ..\..\dosinc/pdb.asm \
+	 ..\..\dosinc/curdir.asm ..\..\dosinc/sf.asm ..\..\dosinc/devsym.asm \
+	 ..\..\dosinc/sysvar.asm ..\..\dosinc/arena.asm \
+	 ..\..\include/int2fapi.inc finst.inc ..\..\include/debug.inc \
+	 ..\..\include/v86mmgr.inc ..\..\include/dosmgr.inc dmlocal.inc \
+	 ..\..\dosinc/mult.asm ..\..\include/opttest.inc ..\..\include/vmm.inc
+
+i21disk.obj i21disk.lst: i21disk.asm ..\..\include/dosmgr.inc dmlocal.inc \
+	 ..\..\include/v86mmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmm.inc
+
+int21map.obj int21map.lst: int21map.asm ..\..\include/dosmgr.inc \
+	 ..\..\dosinc/dstack.asm ..\..\dosinc/dpl.asm pdb.inc dmlocal.inc \
+	 ..\..\include/v86mmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmm.inc
+
+
+
+
+
+
+
+
+
+
+OBJS =  dmdebug.obj dosmappe.obj dospatch.obj dosumb.obj findinst.obj int21map.obj \
+        dmreal.obj dosmgr.obj dostrans.obj dsusftst.obj i21disk.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\DOSMGR.386: DOSMGR.def version   $(OBJS)
+        $(LINK) @<<
+dmdebug.obj+dosmappe.obj+dospatch.obj+dosumb.obj+findinst.obj+int21map.obj+
+dmreal.obj+dosmgr.obj+dostrans.obj+dsusftst.obj+i21disk.obj
+$(ROOT)\DOSMGR.386 $(LFLAGS)
+DOSMGR.map
+
+DOSMGR.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\DOSMGR.386

@@ -1,0 +1,46 @@
+#-------------------------------------------------------------
+# 
+# MINI-DRIVER Make file template
+#
+# The follwing entries should updated
+#-------------------------------------------------------------
+#
+#-------------------------------------------------------------
+# Enter the DRV file name (without extention) after DRVNAME =
+#-------------------------------------------------------------
+# DRIVER NAME
+DRVNAME = ESCP2
+
+#-------------------------------------------------------------
+# Enter the names of all of the resident font file names
+# (with extensions) after FONTS =
+#-------------------------------------------------------------
+
+#**********************************************************************
+# Do not edit below this line
+#**********************************************************************
+
+target:  $(DRVNAME).drv
+
+$(DRVNAME).res:    $(DRVNAME).rc $(DRVNAME).GPC
+    rc -r -I. $(DRVNAME).RC
+
+minidriv.obj:	    ..\minidriv.c
+    cl -W2 -u -c -Asnw -PLM -G2sw -Oas -Zpe -DNOENABLE -DNODISABLE -I. ..\minidriv.c
+
+dumputil.obj:	dumputil.asm
+    masm dumputil.asm;
+
+$(DRVNAME).obj:	    $(DRVNAME).c
+    cl -u -c -Asnw -PLM -Gsw -Oas -Zpe -I. $(DRVNAME).c
+
+$(DRVNAME).exe:    minidriv.obj dumputil.obj $(DRVNAME).obj $(DRVNAME).res $(DRVNAME).def
+    link @$(DRVNAME).lnk
+    mapsym $(DRVNAME)
+
+$(DRVNAME).drv:	    $(DRVNAME).res $(DRVNAME).exe
+    rc -v -I. $(DRVNAME)
+    copy $(DRVNAME).exe $(DRVNAME).drv
+
+
+

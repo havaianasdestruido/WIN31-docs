@@ -1,0 +1,6 @@
+### VGA preview font...
+smalle.fon:  smalle.lnk smalle.def helve3.fnt helve4.fnt helve5.fnt \
+	     helve6.fnt helve7.fnt serife6.fnt serife7.fnt smalle.rc smalle.rcv
+        ..\..\link4 @smalle.lnk
+        rc -30 -k smalle.rc smalle.fon
+        del smalle.res

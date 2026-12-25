@@ -1,0 +1,597 @@
+/*****************************************************************************
+*                                                                            *
+*  WINHELP.RC                                                                *
+*                                                                            *
+*  Copyright (C) Microsoft Corporation 1990.                                 *
+*  All Rights reserved.                                                      *
+*                                                                            *
+******************************************************************************
+*                                                                            *
+*  Module Intent:  Defines resources including strings, menus, and dialog    *
+*                  templates.                                                *
+*                                                                            *
+******************************************************************************
+*                                                                            *
+*  Testing Notes:                                                            *
+*                                                                            *
+******************************************************************************
+*                                                                            *
+*  Current Owner:                                                            *
+*                                                                            *
+******************************************************************************
+*                                                                            *
+*  Revision History:							     *
+*   01-May-1990 leon  Changed version number representation		     *
+*   04-May-1990 leon  Add build machine (DLGBUILD) to About dialog	     *
+*                                                                            *
+******************************************************************************
+*                                                                            *
+*  Released by Development:     (date)                                       *
+*                                                                            *
+*****************************************************************************/
+#include <windows.h>
+
+#include "fdebug.h"                     /* File containing debug flag       */
+
+#include "hdlgmenu.h"
+#include "print.h"
+#include "sid.h"
+
+/*
+  The win 2 version of rc doesn't allow -I$(INCDIR) on the command
+  line, so I had to give a relative path for this header file.
+  Also, that rcpp barfs on single backslashes...
+*/
+#include "..\\..\\inc\\version.h"
+
+#include "dlgopen.h"
+#include "printset.h"
+
+#define icon_suffix     IC3
+#define bmp_suffix      DIB
+#define cur_suffix      CR3
+
+HELPICON    ICON   helpicon.icon_suffix
+HAND                CURSOR   brhand.cur_suffix
+
+                                        /* Logo used on opening screen      */
+helplogo    BITMAP   mono\helplogo.bmp_suffix
+                                        /* Annotation symbol                */
+anno        BITMAP   mono\anno.bmp_suffix
+                                        /* Dotted line used for glossaries  */
+helpline    BITMAP   mono\helpline.bmp_suffix
+
+#ifdef DEBUG
+#include  "fsdriver.h"
+#include  "btdriver.h"
+#include  "andriver.h"
+#include  "failallo.h"
+#endif
+
+                                        /* WinHelp main menu                */
+MS_WINHELP     menu
+  {
+  POPUP "&File"
+     {
+     MENUITEM "&Open...", HLPMENUFILEOPEN
+     MENUITEM "" ,MF_SEPARATOR
+     MENUITEM "&Print Topic"   ,HLPMENUFILEPRINT, GRAYED
+     MENUITEM "P&rinter Setup...", HLPMENUFILEPRINTSETUP
+     MENUITEM "" ,MF_SEPARATOR
+     MENUITEM "E&xit"      ,HLPMENUFILEEXIT
+     }
+  POPUP "&Edit"
+    {
+    MENUITEM "&Copy  Ctrl+Ins", HLPMENUEDITCOPY, GRAYED
+    MENUITEM "" ,MF_SEPARATOR
+    MENUITEM "&Annotate...", HLPMENUEDITANNOTATE, GRAYED
+    }
+#ifdef HAS_BROWSE
+  POPUP "&Browse"
+    {
+    MENUITEM "&Next Topic   F8", HLPMENUBROWSENEXT, GRAYED
+    MENUITEM "&Previous Topic  F7", HLPMENUBROWSEPREVIOUS, GRAYED
+    MENUITEM SEPARATOR
+    MENUITEM "&Backtrack F9", HLPMENUBROWSEBACK, GRAYED
+    MENUITEM "&Contents  F2", HLPMENUBROWSECONTENTS, GRAYED
+    MENUITEM "" ,MF_SEPARATOR
+    MENUITEM "&Search...", HLPMENUBROWSESEARCH, GRAYED
+    MENUITEM "Search &Next F4", HLPMENUBROWSESEARCHNEXT, GRAYED
+    }
+#endif /* HAS_BROWSE */
+  POPUP "Book&mark"
+    {
+    MENUITEM "&Define...", HLPMENUBOOKMARKDEFINE, GRAYED
+    }
+
+#ifdef DEBUG
+  POPUP " "
+    {
+    MENUITEM "Step Fail",         HLPMENUDEBUGSTEP
+    MENUITEM "Fail Global Alloc", HLPMENUDEBUGALLOC
+    MENUITEM "Fail Local Alloc",  HLPMENUDEBUGLMALLOC
+    MENUITEM "Fill GDI Heap",     HLPMENUDEBUGFILLGDIHEAP
+    MENUITEM "F&S Test...",       HLPMENUDEBUGFS
+    MENUITEM "S&GL Test",         HLPMENUDEBUGSGL
+    MENUITEM "&Anno Test...",     HLPMENUDEBUGANNO
+    MENUITEM "&BTree Test...",    HLPMENUDEBUGBTREE
+    MENUITEM "Frames",            HLPMENUDEBUGFRAMES
+    MENUITEM "API messages",      HLPMENUDEBUGAPI
+    MENUITEM "Ignore version",    HLPMENUDEBUGVERSION
+    MENUITEM "Add Bu&tton...",	  HLPMENUDEBUGADDBTN
+    MENUITEM "Refresh Buttons"	  HLPMENUDEBUGREFRESHBTNS
+    }
+#endif
+
+#ifdef RAWHIDE
+  POPUP "&Search"
+    {
+    MENUITEM "Do &Search...", HLPMENUSRCHDO, GRAYED
+    MENUITEM SEPARATOR
+    MENUITEM "&First Topic\tF5", HLPMENUSRCHFIRSTTOPIC, GRAYED
+    MENUITEM "Pre&vious Topic\tF6", HLPMENUSRCHPREVTOPIC, GRAYED
+    MENUITEM "Ne&xt Topic\tF7", HLPMENUSRCHNEXTTOPIC, GRAYED
+    MENUITEM "&Last Topic\tF8", HLPMENUSRCHLASTTOPIC, GRAYED
+    MENUITEM SEPARATOR
+    MENUITEM "&Previous Match\tF9", HLPMENUSRCHPREVMATCH, GRAYED
+    MENUITEM "&Next Match\tF10", HLPMENUSRCHNEXTMATCH, GRAYED
+    MENUITEM SEPARATOR
+    MENUITEM "&Highlight Matches", HLPMENUSRCHHILITE, GRAYED, CHECKED
+    }
+#endif
+
+  POPUP "&Help"
+    {
+    MENUITEM "Using &Help F1", HLPMENUHELPHELP
+    MENUITEM "" ,MF_SEPARATOR
+    MENUITEM "&About...", HLPMENUHELPABOUT
+    }
+  }
+
+HELPACCEL ACCELERATORS
+  {
+  VK_F1, HLPMENUHELPHELP,  VIRTKEY, NOINVERT
+  VK_INSERT, HLPMENUEDITCOPY,  VIRTKEY, CONTROL, NOINVERT
+
+#ifdef RAWHIDE
+  VK_F5, HLPMENUSRCHFIRSTTOPIC, VIRTKEY, NOINVERT
+  VK_F6, HLPMENUSRCHPREVTOPIC, VIRTKEY, NOINVERT
+  VK_F7, HLPMENUSRCHNEXTTOPIC, VIRTKEY, NOINVERT
+  VK_F8, HLPMENUSRCHLASTTOPIC, VIRTKEY, NOINVERT
+  VK_F9, HLPMENUSRCHPREVMATCH, VIRTKEY, NOINVERT
+  VK_F10,HLPMENUSRCHNEXTMATCH, VIRTKEY, NOINVERT
+#endif  /* RAWHIDE */
+
+#ifdef HAS_BROWSE
+  VK_BACK, HLPMENUBROWSEBACK,  VIRTKEY, NOINVERT
+#endif
+#ifdef HAS_BROWSE
+  VK_F7, HLPMENUBROWSEPREVIOUS,  VIRTKEY, NOINVERT
+  VK_F8, HLPMENUBROWSENEXT,  VIRTKEY, NOINVERT
+  VK_F2, HLPMENUBROWSECONTENTS,  VIRTKEY, NOINVERT
+  VK_F4, HLPMENUBROWSESEARCHNEXT,VIRTKEY, NOINVERT
+#endif
+  }
+
+/*##########################################################################*/
+/*############################            ##################################*/
+/*###########################   Dialogs    #################################*/
+/*############################            ##################################*/
+/*##########################################################################*/
+
+/***************
+*
+* About dialog
+*
+****************/
+
+ABOUTDLG DIALOG 44,9,162,66
+CAPTION "About"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+  {
+  CONTROL "Microsoft Help", -1, "static", SS_CENTER, 0,  4, 162,  8
+  CONTROL "", DLGBUILD, "static", SS_CENTER, 0, 14, 162,  8
+  CONTROL "", DLGVER, "static", SS_CENTER, 0, 24, 162,	8
+  CONTROL HELPICON, -1, "static", SS_ICON | WS_CHILD, 9, 8, 16, 21
+  CONTROL "Copyright \251 1990 Microsoft Corp.", -1, "static", SS_CENTER, 0, 36, 162,  8
+  CONTROL "OK", DLGOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 66, 48,  30, 14
+  }
+
+
+/***************
+*
+* Printer setup dialog
+*
+****************/
+
+PRINTER_SETUP DIALOG LOADONCALL MOVEABLE DISCARDABLE 16, 16, 186, 82
+CAPTION "Printer Setup"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_POPUP
+BEGIN
+  CONTROL "OK", DLGPRINTSET_OK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 140, 8, 40, 14
+  CONTROL "Cancel", DLGPRINTSET_CANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 140, 26, 40, 14
+  CONTROL "&Setup...", DLGPRINTSET_SETUP, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 140, 59, 40, 14
+  CONTROL "&Printer:", DLGPRINTSET_DUMMYTEXT, "static", SS_LEFT | WS_CHILD, 6, 4, 32, 10
+  CONTROL "", DLGPRINTSET_LISTBOX, "listbox", LBS_NOTIFY | LBS_SORT | LBS_STANDARD | WS_BORDER | WS_TABSTOP | WS_GROUP | WS_VSCROLL | WS_CHILD, 5, 15, 129, 56
+END
+
+/***************
+*
+* Open file dialog
+*
+****************/
+
+DLGOPENBOX DIALOG LOADONCALL MOVEABLE DISCARDABLE 50, 30, 192, 130
+CAPTION "File Open"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+BEGIN
+  CONTROL "File&name:", -1, "static", SS_LEFT | WS_GROUP | WS_CHILD, 6, 7, 33, 12
+  CONTROL "", DLGOPEN_EDIT, "edit", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER | WS_GROUP | WS_TABSTOP | WS_CHILD, 41, 5, 89, 12
+  CONTROL "Directory:", -2, "static", SS_LEFT | WS_GROUP | WS_CHILD, 6, 19, 35, 12
+  CONTROL "", DLGOPEN_PATH, "static", SS_LEFT | WS_GROUP | WS_CHILD, 41, 19, 76, 12
+  CONTROL "&Files:", 117, "static", SS_LEFT | WS_GROUP | WS_CHILD, 6, 32, 32, 10
+  CONTROL "", DLGOPEN_FILE_LISTBOX, "listbox", LBS_NOTIFY | LBS_SORT | LBS_STANDARD | WS_BORDER | WS_VSCROLL | WS_GROUP | WS_TABSTOP | WS_CHILD, 6, 44, 60, 80
+  CONTROL "&Directories:", 119, "static", SS_LEFT | WS_GROUP | WS_CHILD, 72, 32, 54, 10
+  CONTROL "", DLGOPEN_DIR_LISTBOX, "listbox", LBS_NOTIFY | LBS_SORT | LBS_STANDARD | WS_BORDER | WS_VSCROLL | WS_GROUP | WS_TABSTOP | WS_CHILD, 72, 44, 60, 80
+  CONTROL "Open", IDOK, "button", BS_DEFPUSHBUTTON | WS_GROUP | WS_TABSTOP | WS_CHILD, 136, 4, 50, 14
+  CONTROL "Cancel", IDCANCEL, "button", BS_PUSHBUTTON | WS_GROUP | WS_TABSTOP | WS_CHILD, 136, 21, 50, 14
+END
+
+
+/***************
+*
+* Annotation dialog
+*
+****************/
+
+ANNOTATEDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 22, 17, 171, 129
+CAPTION "Help Annotation"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+BEGIN
+  CONTROL "&Annotation:", DLGFOCUS1, "static", SS_LEFT | WS_GROUP | WS_CHILD, 3, 3, 64, 10
+  CONTROL "", DLGEDIT, "edit", ES_LEFT | ES_MULTILINE | ES_AUTOVSCROLL | WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD, 4, 14, 123, 111
+  CONTROL "&Delete", DLGDELETE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 133, 50, 34, 14
+  CONTROL "OK", DLGOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 133, 14, 34, 14
+  CONTROL "Cancel", DLGCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 133, 32, 34, 14
+END
+
+#if 0
+/***************
+*
+* Annotation update dialogs (currently not used)
+*
+****************/
+
+ANNOUPDATEDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 27, 30, 164, 126
+CAPTION "Help Annotation"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+STYLE WS_BORDER | WS_CAPTION | WS_DLGFRAME | WS_POPUP
+BEGIN
+  CONTROL "Annotation and help file versions", 0, "static", SS_CENTER | WS_CHILD, 9, 6, 148, 8
+  CONTROL "do not match.", 0, "static", SS_CENTER | WS_CHILD, 11, 23, 143, 8
+  CONTROL "Update", DLGUPDATE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 8, 44, 50, 14
+  CONTROL "Rename", DLGRENAME, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 8, 62, 50, 14
+  CONTROL "Delete", DLGDELETEALL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 8, 83, 50, 14
+  CONTROL "annotation file", 0, "static", SS_LEFT | WS_CHILD, 67, 46, 76, 8
+  CONTROL "annotation file", 0, "static", SS_LEFT | WS_CHILD, 67, 66, 76, 8
+  CONTROL "all annotations", 0, "static", SS_LEFT | WS_CHILD, 67, 86, 76, 8
+END
+
+ANNOFILENAMEDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 35, 70, 189, 65
+CAPTION "Help Annotation"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+BEGIN
+  CONTROL "", DLGEDIT, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD, 61, 20, 68, 12
+  CONTROL "Enter new annotation file name:", 0, "static", SS_LEFT | WS_CHILD, 31, 7, 127, 8
+  CONTROL "OK", DLGOK, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 52, 45, 40, 14
+  CONTROL "Cancel", DLGCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 103, 45, 40, 14
+END
+
+#endif
+
+/***************
+*
+* Bookmark define dialog
+*
+****************/
+
+DEFINEDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 22,17,203,113
+CAPTION "Bookmark Define"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+  {
+  CONTROL "&Bookmark Name:", DLGFOCUS2, "static", SS_LEFT | WS_GROUP | WS_CHILD, 10, 5, 88, 10
+  CONTROL "", DLGEDIT, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD, 10, 17, 137, 14
+  CONTROL "Bookmarks:", DLGLISTBOX, "listbox", LBS_NOTIFY | LBS_SORT | LBS_STANDARD | WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD, 10, 38, 136, 65
+  CONTROL "OK", DLGOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 160, 17, 32, 14
+  CONTROL "Cancel", DLGCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 160, 35, 32, 14
+  CONTROL "&Delete", DLGDELETE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 160, 53, 32, 14
+  }
+
+
+/***************
+*
+* Search dialog
+*
+****************/
+
+SEARCHDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 20, 17, 222, 199
+CAPTION "Index"
+FONT 8, "Helv"
+STYLE WS_BORDER | WS_CAPTION | WS_DLGFRAME | WS_SYSMENU | WS_VISIBLE | DS_MODALFRAME | WS_POPUP
+BEGIN
+  CONTROL "Type a &word, or select one from the list.  Then choose Show Topics.", 109, "static", SS_LEFT | WS_GROUP | WS_CHILD, 9, 6, 141, 18
+  CONTROL "", 102, "edit", ES_LEFT | WS_BORDER | WS_GROUP | WS_TABSTOP | WS_CHILD, 8, 28, 136, 14
+  CONTROL "", 117, "vlistbox", 1 | WS_BORDER | WS_TABSTOP | WS_CHILD, 23, 42, 121, 50
+  CONTROL "&Cancel", IDCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 155, 7, 54, 14
+  CONTROL "&Show Topics", 116, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 155, 79, 54, 14
+  CONTROL "&Go To", 115, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 155, 103, 54, 14
+  CONTROL "Select a &topic, then choose Go To.", 110, "static", SS_LEFT | WS_GROUP | WS_CHILD, 9, 105, 131, 12
+  CONTROL "", 111, "listbox", LBS_NOTIFY | WS_BORDER | WS_VSCROLL | WS_GROUP | WS_TABSTOP | WS_CHILD, 8, 126, 206, 70
+  CONTROL "Text", 0, "static", SS_BLACKFRAME | WS_GROUP | WS_CHILD, 8, 97, 206, 1
+END
+
+
+/***************
+*
+* Bookmark "more" dialog
+*
+****************/
+
+BOOKMARKDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE  8,  8,136,120
+CAPTION "Bookmark"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+  {
+  CONTROL "&Go To Bookmark:", DLGFOCUS1, "static", SS_LEFT, 2,	0, 132,  10
+  CONTROL "", DLGLISTBOX, "static", LBS_STANDARD|WS_TABSTOP|WS_GROUP, 4, 12, 128, 88
+  CONTROL "OK", DLGOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP, 40, 104, 40, 14
+  CONTROL "Cancel", DLGCANCEL, "static", BS_PUSHBUTTON | WS_TABSTOP , 88,104, 40, 14
+  }
+
+
+/***************
+*
+* Printing abort dialog (when user aborts printing job)
+*
+****************/
+
+ABORTPRINTDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 20, 20, 140, 50
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_POPUP
+BEGIN
+  CONTROL "Printing ", ABORTPRINTTEXT, "static", SS_CENTER | WS_GROUP | WS_CHILD, 4, 10, 132, 17
+  CONTROL "Cancel", IDCANCEL, "button", BS_DEFPUSHBUTTON | WS_GROUP | WS_TABSTOP | WS_CHILD, 54, 28, 32, 14
+END
+
+
+/*****************************************************************************/
+/**********************  Templates for Debug Dialogs  ************************/
+/*****************************************************************************/
+
+/***************
+*
+* About dialog for debug version
+*
+****************/
+
+#ifdef DEBUG
+/* Debug About dialog template */
+DEBUGABOUTDLG DIALOG 44, 9, 162, 90
+CAPTION "About"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+  {
+  CONTROL "Microsoft Help Prototype", -1, "static", SS_CENTER, 0,  4, 162,  8
+  CONTROL "", DLGBUILD, "static", SS_CENTER, 0, 14, 162,  8
+  CONTROL "", DLGVER, "static", SS_CENTER, 0, 24, 162,	8
+  CONTROL HELPICON, -1, "static", SS_ICON | WS_CHILD, 9, 8, 16, 21
+  CONTROL "Copyright \251 1990 Microsoft Corp.", -1, "static", SS_CENTER, 0, 36, 162,  8
+  CONTROL "Compile date: ",-1, "static", SS_RIGHT,  0, 48, 81,	8
+  CONTROL "", DLGDATE, "static", SS_LEFT, 81, 48, 81,  8
+  CONTROL "Compile time: ", -1, "static", SS_RIGHT,  0, 60, 81,  8
+  CONTROL "", DLGTIME, "static", SS_LEFT, 81, 60, 81,  8
+  CONTROL "OK", DLGOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 66, 72,  30, 14
+  }
+
+
+/***************
+*
+* File system driver (testing) dialog
+*
+****************/
+
+FSDRIVERDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 91, 45, 119, 160
+CAPTION "File System Test"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+BEGIN
+  CONTROL "Create FS", FS_CREATEFS, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,      6, 5, 48, 14
+  CONTROL "Destroy FS", FS_DESTROYFS, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,    6, 20, 48, 14
+  CONTROL "Open FS", FS_OPENFS, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,          62, 5, 48, 14
+  CONTROL "Close FS", FS_CLOSEFS, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,        62, 20, 48, 14
+  CONTROL "Create File", FS_CREATEFILE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,  6, 40, 48, 14
+  CONTROL "Unlink File", FS_UNLINKFILE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,  6, 55, 48, 14
+  CONTROL "Open File", FS_OPENFILE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,      62, 40, 48, 14
+  CONTROL "Close File", FS_CLOSEFILE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,    62, 55, 48, 14
+  CONTROL "Read File", FS_READFILE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,      6, 75, 48, 14
+  CONTROL "Write File", FS_WRITEFILE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,    6, 90, 48, 14
+  CONTROL "Tell File", FS_TELLFILE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,      62, 75, 48, 14
+  CONTROL "Seek File", FS_SEEKFILE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,      62, 90, 48, 14
+  CONTROL "Flush FS", FS_FLUSH, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,          6, 110, 48, 14
+  CONTROL "OK/Cancel", 2, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD,                35, 140, 48, 14
+  CONTROL "", 102, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD,                    3, 125, 110, 12
+END
+
+
+/***************
+*
+* Annotation driver (testing) dialog
+*
+****************/
+
+ANDRIVERDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 19, 47, 146, 134
+CAPTION "Annotation Manager Test"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+BEGIN
+  CONTROL "Delete", DB_DELETE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 75, 5, 59, 14
+  CONTROL "Insert", DB_INSERT, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 8, 5, 59, 14
+  CONTROL "Prev/Next", DB_PREVNEXT, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 8, 25, 59, 14
+  CONTROL "Display", DB_DISPLAY, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 75, 25, 59, 14
+  CONTROL "Cancel", ID_CANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 42, 45, 59, 14
+  CONTROL "", DB_EDITOFFS, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD, 47, 67, 78, 12
+  CONTROL "Offset:", -1, "static", SS_LEFT | WS_CHILD, 13, 69, 29, 12
+  CONTROL "", DB_EDITTEXT, "edit", ES_LEFT | ES_MULTILINE | ES_NOHIDESEL | WS_BORDER | WS_TABSTOP | WS_CHILD, 7, 86, 133, 42
+END
+
+/***************
+*
+* BTree driver (testing) dialog
+*
+****************/
+
+BTDRIVERDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 46, 14, 158, 169
+CAPTION "Btree Test Driver"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+BEGIN
+  CONTROL "OK", DLGOK, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 41, 150, 28, 14
+  CONTROL "Cancel", DLGCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 74, 150, 45, 14
+  CONTROL "            ", BT_TEXT1, "static", SS_RIGHT | WS_CHILD, 10, 105, 50, 8
+  CONTROL "            ", BT_TEXT2, "static", SS_RIGHT | WS_CHILD, 10, 120, 50, 8
+  CONTROL "            ", BT_TEXT3, "static", SS_RIGHT | WS_CHILD, 10, 135, 50, 8
+  CONTROL "                                 ", BT_CAPTION, "static", SS_CENTER | WS_CHILD, 5, 90, 130, 12
+  CONTROL "", BT_EDIT1, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD, 74, 105, 70, 12
+  CONTROL "", BT_EDIT2, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD, 74, 120, 70, 12
+  CONTROL "", BT_EDIT3, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD, 74, 135, 70, 12
+  CONTROL "Create Btree", BT_CREATE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 5, 5, 69, 14
+  CONTROL "Destroy Btree", BT_DESTROY, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 82, 5, 69, 14
+  CONTROL "Open Btree", BT_OPEN, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 5, 20, 69, 14
+  CONTROL "Close Btree", BT_CLOSE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 82, 20, 69, 14
+  CONTROL "Insert Key", BT_INSERT, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 5, 35, 69, 14
+  CONTROL "Delete Key", BT_DELETE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 82, 35, 69, 14
+  CONTROL "Update Key", BT_UPDATE, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 82, 50, 69, 14
+  CONTROL "Lookup Key", BT_LOOKUP, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 5, 50, 69, 14
+  CONTROL "Offset Pos", BT_PREV, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 5, 65, 69, 14
+  CONTROL "Next Key", BT_NEXT, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 82, 65, 69, 14
+END
+
+
+/***************
+*
+* Memory failure (testing) dialog
+*
+****************/
+
+FAILALLOCDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 46, 14, 170, 70
+CAPTION "Fail Memory Allocation"
+FONT 8 "Helv"
+STYLE DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_DLGFRAME | WS_VISIBLE | WS_POPUP
+BEGIN
+  CONTROL "OK", IDOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 124, 9, 36, 14
+  CONTROL "Cancel", IDCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 124, 29, 36, 14
+  CONTROL "Fail at: ", FA_TEXT1, "static", SS_LEFT | WS_CHILD, 10, 10, 40, 8
+  CONTROL "Current: ", FA_TEXT2, "static", SS_LEFT | WS_CHILD, 10, 30, 40, 8
+  CONTROL "Total allocated: ", FA_TEXT3, "static", SS_LEFT | WS_CHILD, 10, 50, 70, 8
+  CONTROL "", FAILALLOC, "edit", ES_RIGHT | WS_BORDER | WS_TABSTOP | WS_CHILD, 60, 10, 54, 12
+  CONTROL "", CURALLOC, "edit", ES_RIGHT | WS_BORDER | WS_TABSTOP | WS_CHILD, 60, 30, 54, 12
+  CONTROL "", TOTALALLOC, "static", SS_LEFT | WS_CHILD, 70, 50, 50, 8
+  CONTROL "Debug", FA_DEBUG, "button", BS_CHECKBOX | WS_TABSTOP | WS_CHILD, 110, 50, 60, 10
+END
+
+/***************
+*
+* Dialog for adding a button and a macro (testing)
+*
+****************/
+
+ADDBTNDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 79, 50, 224, 88
+STYLE WS_DLGFRAME | WS_POPUP | WS_VISIBLE
+FONT 8 "Helv"
+BEGIN
+  CONTROL "Add a Push Button", DLGTEXT, "static", SS_CENTER | WS_CHILD, 28, 10, 168, 9
+  CONTROL "OK", DLGOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 64, 64, 32, 14
+  CONTROL "Cancel", DLGCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 127, 64, 32, 14
+  CONTROL "Button &text:", DLGTEXT, "static", SS_RIGHT | WS_CHILD, 28, 30, 64, 8
+  CONTROL "", DLGBTNNAME, "edit", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER | WS_TABSTOP | WS_CHILD, 96, 27, 100, 12
+  CONTROL "Macro &name:", DLGTEXT, "static", SS_RIGHT | WS_CHILD, 28, 45, 64, 8
+  CONTROL "", DLGBTNMACRO, "edit", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER | WS_TABSTOP | WS_CHILD, 96, 43, 100, 12
+END
+#endif /* DEBUG */
+
+
+/*##########################################################################*/
+/*############################            ##################################*/
+/*###########################   Strings    #################################*/
+/*############################            ##################################*/
+/*##########################################################################*/
+
+STRINGTABLE
+BEGIN
+  sidZero            "DONT USE"
+  sidFNF             "Cannot find Help file;\015run Setup again to install Help file."
+  sidNoTopic         "Help topic does not exist"
+  sidNoPrinter       "Cannot print;\015run Control Panel to install and set up printers."
+  sidExport          "Cannot copy to Clipboard;\015close one or more Windows applications and try again."
+  sidMore            "&More..."
+  sidOpen            "&Open..."
+  sidClose           "&Close"             /* Maximum 32 characters            */
+  sidBookmarkDel     "Bookmark does not exist"
+  sidBMKReadOnly     "Cannot create bookmark;\015remove the Read Only attribute for .BMK files."
+  sidBMKFSError      "Cannot create bookmark file"
+  sidBMKDup          "Bookmark with this name already exists"
+  sidBMKCorrupted    "Bookmarks are damaged;\015delete WINHELP.BMK."
+  sidUntitled        "(untitled)"
+  sidSyntax          " on "
+  sidCaption         "Windows Help"      /* Used for caption and WIN.INI     */
+  sidOOMBitmap       "Unable to display picture."
+  sidOpenExt         "*.hlp"             /* Must be << 32 characters         */
+  sidEXEName         "WINHELP"           /* Used for WINHELP.HLP an .BMK     */
+  sidBadFile         "This file is not a Windows Help file"
+  sidOldFile         "This version of Help file not supported"
+  sidAnnoBadOpen     "Annotations unavailable;\015delete the .ANN file and recreate annotations."
+  sidAnnoBadClose    "Annotations unavailable;\015delete one or more files from the disk."
+  sidAnnoBadRead     "Annotations are damaged;\015delete the .ANN file and recreate annotations."
+  sidAnnoBadWrite    "Cannot create or modify annotations;\015remove the Read Only attribute for .ANN files."
+  sidAnnoBadDelete   "Cannot delete existing annotation"
+  sidAnnoNoInfo      "Annotations are damaged;\015delete the .ANN file and recreate annotations."
+  sidNoSrchInfo      "Help file damaged;\015rerun Setup."
+  sidBadKeyword      "Invalid keyword"
+  sidNoHOH           "Help On Help not available;\015rerun Setup."
+  sidNeedNewRuntime  "A newer version of Help\015is needed to read this Help file."
+  sidBadPathSpec     "Invalid path specification"
+  sidBadDrive        "Invalid drive"
+  sidPathNotFound    "Path not found"
+  sidDialogBoxOOM    "Insufficient memory for dialog box"
+#ifdef MAGIC
+  sidDebugMismatch   "Non-magic help file not usable with magic WinHelp"
+#else
+  sidDebugMismatch   "This file contains magic bytes which\015are not readable by this version of WinHelp"
+#endif /* MAGIC */
+  sidNoPrinterSelected  "No printer selected.  Use Printer Setup."
+  sidNoPrinterInstalled "No printers installed;\015use Control Panel to install printers."
+  sidBadPrinter      "Cannot find printer or printer driver"
+  sidNoPrint         "Unable to print"
+  sidPrintOOM        "Insufficient memory to print."
+  sidPrintOODisk     "Insufficient disk space to print."
+  sidDiskFull        "Disk is full"
+  sidFSError         "File read/write failure"
+  sidSrchNoTopics    "No Topics Found"
+  sidSrchTopicFound  "%d &Topic Found"
+  sidSrchTopicsFound "%d &Topics Found"  // Maximum length is defined in hdlgsrch.c (currently 64 bytes)
+  sidNoRoutine       "Routine not found"
+  sidTooMany         "Too many parameters"
+  sidTooFew          "Too few parameters"
+  sidBadParam        "Parameter type wrong"
+  sidUnclosed        "Missing end quote"
+  sidBadName         "Bad routine name"
+  sidTooLong         "Binding too long"
+  sidBadProto        "Bad prototype for routine"
+  sidCantAddBtn      "Couldn't add topic button"
+END

@@ -1,0 +1,576 @@
+#   GDI Make file
+#
+#
+# Macros defined on command line:
+# DEST   - Destination of obj's.
+# CFLAGS - DOS version dependent C compiler flags
+# AFLAGS - DOS version dependent assembler flags
+
+# international mode
+
+!ifndef LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!else
+RES_DIR = $(INTL_SRC)\$(LANG)\core\gdi
+EXE_DIR = $(INTL_EXE)
+!endif
+
+#
+# DBCS:  Far East version
+#
+!ifndef DBCS
+TEXTOUT = textout
+TEXTSIMS= textsims
+!else
+TEXTOUT = d_txtout
+TEXTSIMS= d_txtsim
+!endif
+
+!ifdef CVW
+GDILINK = link /Co
+!else
+GDILINK = link
+!endif
+
+!ifdef RETAIL
+
+!ifdef ROM
+
+DEST   = RROM
+AFLAGS = -DINTERNAL -DDOS5=1 -DPMODE -DBUILDDLL -D?DF=1
+CFLAGS = -DPMODE -DBUILDDLL
+
+!else
+
+DEST   = RETAIL
+AFLAGS = -DINTERNAL -DDOS5=1 -DPMODE -DBUILDDLL -D?DF=1
+CFLAGS = -DPMODE -DBUILDDLL
+
+!endif
+
+!else
+
+!ifdef ROM
+
+DEST   = DROM
+AFLAGS = -DDEBUG -DINTERNAL -DDOS5=1 -DPMODE -DBUILDDLL -D?DF=1
+CFLAGS = -DDEBUG -DPMODE -DBUILDDLL
+
+!else
+
+DEST   = DEBUG
+AFLAGS = -DDEBUG -DINTERNAL -DDOS5=1 -DPMODE -DBUILDDLL -D?DF=1
+CFLAGS = -DDEBUG -DPMODE -DBUILDDLL
+
+!endif
+
+!endif
+
+!ifdef CVW
+AFLAGS = $(AFLAGS) -Zi
+!endif
+
+#
+# cp (ComPile macro):
+#
+CP = cl -c -Alnw -PLM -W3 -G2s -Oacegilsz -Zipe -Fo$*.obj $(CFLAGS) -NT
+CP2= cl -c -Alnw -PLM -G2s -Oxiz -Zipe -Fo$*.obj $(CFLAGS) -NT
+
+##############################################################################
+
+# international mode
+
+!ifndef LANG
+target:  gdi.exe gdi.sym gdi.lib
+!else
+target: $(DEST)\gdi.$(LANG)
+!endif
+
+gdi.lib: gdi.def
+    implib gdi.lib gdi.def
+
+# (leave a blank line above this one)
+#
+# Start of .ASM files.
+#
+$(DEST)\t2gpv.obj:     t2gpv.asm
+    masm -v -p -I.\ $(AFLAGS) t2gpv,$(DEST)\t2gpv.obj;
+
+$(DEST)\addfontr.obj:     addfontr.asm fontdefs.inc
+    masm -v -p -I.\ $(AFLAGS) addfontr,$(DEST)\addfontr.obj;
+
+$(DEST)\arc.obj:        arc.asm
+    masm -v -p -I.\ $(AFLAGS) arc,$(DEST)\arc.obj;
+
+$(DEST)\arcdda2.obj:    arcdda2.asm
+    masm -v -p -I.\ $(AFLAGS) arcdda2,$(DEST)\arcdda2.obj;
+
+$(DEST)\bigfont.obj:      bigfont.asm fontdefs.inc
+    masm -v -p -I.\ $(AFLAGS) bigfont,$(DEST)\bigfont.obj;
+
+$(DEST)\bloat.obj:      bloat.asm
+    masm -v -p -I.\ $(AFLAGS) bloat,$(DEST)\bloat;
+
+$(DEST)\brute.obj:      brute.asm
+    masm -v -p -I.\ $(AFLAGS) brute,$(DEST)\brute;
+
+$(DEST)\clipline.obj:   clipline.asm
+    masm -v -p -I.\ $(AFLAGS) clipline,$(DEST)\clipline;
+
+$(DEST)\clipman.obj:    clipman.asm
+    masm -v -p -I.\ $(AFLAGS) clipman,$(DEST)\clipman;
+
+$(DEST)\charwid.obj:    charwid.asm fontdefs.inc
+    masm -v -p -I.\ $(AFLAGS) charwid,$(DEST)\charwid;
+
+$(DEST)\color.obj:      color.asm
+    masm -v -p -I.\ $(AFLAGS) color,$(DEST)\color;
+
+$(DEST)\colormat.obj:   colormat.asm    gdipal.inc
+    masm -v -p -I.\ $(AFLAGS) colormat,$(DEST)\colormat;
+
+$(DEST)\dcman1.obj:     dcman1.asm
+    masm -v -p -I.\ $(AFLAGS) dcman1,$(DEST)\dcman1;
+
+$(DEST)\dcman2.obj:     dcman2.asm
+    masm -v -p -I.\ $(AFLAGS) dcman2,$(DEST)\dcman2;
+
+$(DEST)\delfont.obj:    delfont.asm fontdefs.inc
+    masm -v -p -I.\ $(AFLAGS) delfont,$(DEST)\delfont;
+
+$(DEST)\dibitm.obj:    dibitm.asm  gdibitm.inc
+    masm -v -p -I.\ $(AFLAGS) dibitm,$(DEST)\dibitm;
+
+$(DEST)\dibrle.obj:    dibrle.asm  gdibitm.inc
+    masm -v -p -I.\ $(AFLAGS) dibrle,$(DEST)\dibrle;
+
+$(DEST)\dibsims.obj:    dibsims.asm  gdibitm.inc
+    masm -v -p -I.\ $(AFLAGS) dibsims,$(DEST)\dibsims;
+
+$(DEST)\dibstrch.obj:    dibstrch.asm  gdibitm.inc
+    masm -v -p -I.\ $(AFLAGS) dibstrch,$(DEST)\dibstrch;
+
+$(DEST)\enumfont.obj:    enumfont.asm fontdefs.inc gdilfont.inc
+    masm -v -p -I.\ $(AFLAGS) enumfont,$(DEST)\enumfont;
+
+$(DEST)\environ.obj:    environ.asm
+    masm -v -p -I.\ $(AFLAGS) environ,$(DEST)\environ;
+
+$(DEST)\esc.obj:        esc.asm
+    masm -v -p -I.\ $(AFLAGS) esc,$(DEST)\esc;
+
+$(DEST)\extextex.obj:   extextex.asm gdifeng.inc
+    masm -v -p -I.\ $(AFLAGS) extextex,$(DEST)\;
+
+$(DEST)\faspect.obj:    faspect.asm fontdefs.inc mapper.inc
+    masm -v -p -I.\ $(AFLAGS) faspect,$(DEST)\faspect;
+
+$(DEST)\fastbord.obj:   fastbord.asm
+    masm -v -p -I.\ $(AFLAGS) fastbord,$(DEST)\fastbord;
+
+$(DEST)\findpfon.obj:     findpfon.asm fontdefs.inc gdifeng.inc
+    masm -v -p -I.\ $(AFLAGS) findpfon,$(DEST)\findpfon;
+
+$(DEST)\flood.obj:      flood.asm
+    masm -v -p -I.\ $(AFLAGS) flood,$(DEST)\flood;
+
+$(DEST)\fonteng1.obj:   fonteng1.asm fontdefs.inc gdifeng.inc gdilfont.inc gdimem.inc
+    masm -v -p -I.\ $(AFLAGS) fonteng1,$(DEST)\fonteng1;
+
+$(DEST)\fonteng2.obj:     fonteng2.asm fontdefs.inc gdifeng.inc gdilfont.inc mapper.inc
+    masm -v -p -I.\ $(AFLAGS) fonteng2,$(DEST)\fonteng2;
+
+$(DEST)\fonteng3.obj:     fonteng3.asm fontdefs.inc gdifeng.inc gdimem.inc
+    masm -v -p -I.\ $(AFLAGS) fonteng3,$(DEST)\fonteng3;
+
+$(DEST)\fonteng4.obj:   fonteng4.asm fontdefs.inc gdifeng.inc gdilfont.inc gdimem.inc
+    masm -v -p -I.\ $(AFLAGS) fonteng4,$(DEST)\fonteng4;
+
+$(DEST)\getpfont.obj:     getpfont.asm fontdefs.inc gdifeng.inc
+    masm -v -p -I.\ $(AFLAGS) getpfont,$(DEST)\;
+
+$(DEST)\gdisim2.obj:    gdisim2.asm
+    masm -v -p -I.\ $(AFLAGS) gdisim2,$(DEST)\;
+
+$(DEST)\getpobj.obj:    getpobj.asm
+    masm -v -p -I.\ $(AFLAGS) getpobj,$(DEST)\;
+
+$(DEST)\getstuff.obj:   getstuff.asm
+    masm -v -p -I.\ $(AFLAGS) getstuff,$(DEST)\;
+
+$(DEST)\gettexte.obj:   gettexte.asm fontdefs.inc gdifeng.inc
+    masm -v -p -I.\ $(AFLAGS) gettexte,$(DEST)\;
+
+$(DEST)\gettextf.obj:   gettextf.asm fontdefs.inc
+    masm -v -p -I.\ $(AFLAGS) gettextf,$(DEST)\;
+
+$(DEST)\gettextm.obj:   gettextm.asm fontdefs.inc
+    masm -v -p -I.\ $(AFLAGS) gettextm,$(DEST)\;
+
+$(DEST)\gdiinit.obj:    gdiinit.asm gdifeng.inc gdimeta.inc
+    masm -v -p -I.\ $(AFLAGS) gdiinit,$(DEST)\;
+
+$(DEST)\gdiinq1.obj:    gdiinq1.asm
+    masm -v -p -I.\ $(AFLAGS) gdiinq1,$(DEST)\;
+
+$(DEST)\gdiinq2.obj:    gdiinq2.asm
+    masm -v -p -I.\ $(AFLAGS) gdiinq2,$(DEST)\;
+
+$(DEST)\helper.obj:     helper.asm
+    masm -v -p -I.\ $(AFLAGS) helper,$(DEST)\;
+
+$(DEST)\initfont.obj:     initfont.asm fontdefs.inc
+    masm -v -p -I.\ $(AFLAGS) initfont,$(DEST)\;
+
+$(DEST)\int2f.obj:        int2f.asm gdimacro.inc gdifeng.inc
+    masm -v -p -I.\ $(AFLAGS) int2f,$(DEST)\;
+
+$(DEST)\iso.obj:        iso.asm
+    masm -v -p -I.\ $(AFLAGS) iso,$(DEST)\;
+
+$(DEST)\lockdc.obj:     lockdc.asm fontdefs.inc
+    masm -v -p -I.\ $(AFLAGS) lockdc,$(DEST)\;
+
+#$(DEST)\mmstuff.obj:    mmstuff.asm
+#   masm -v -p -I.\ $(AFLAGS) mmstuff,$(DEST)\;
+
+$(DEST)\muldiv.obj:     muldiv.asm
+    masm -v -p -I.\ $(AFLAGS) muldiv,$(DEST)\;
+
+$(DEST)\line2gon.obj:   line2gon.asm
+    masm -v -p -I.\ $(AFLAGS) line2gon,$(DEST)\;
+
+$(DEST)\linedda.obj:    linedda.asm
+    masm -v -p -I.\ $(AFLAGS) linedda,$(DEST)\;
+
+$(DEST)\lvb.obj:        lvb.asm
+    masm -v -p -I.\ $(AFLAGS) lvb,$(DEST)\;
+
+$(DEST)\mapfont.obj:        mapfont.asm fontdefs.inc mapper.inc gdifeng.inc
+    masm -v -p -I.\ $(AFLAGS) mapfont,$(DEST)\;
+
+$(DEST)\metahack.obj:   metahack.asm
+    masm -v -p -I.\ $(AFLAGS) metahack,$(DEST)\;
+
+$(DEST)\metaplay.obj:   metaplay.asm
+    masm -v -p -I.\ $(AFLAGS) metaplay,$(DEST)\;
+
+$(DEST)\mrgrgn.obj:     mrgrgn.asm
+    masm -v -p -I.\ $(AFLAGS) mrgrgn,$(DEST)\;
+
+$(DEST)\newxform.obj:   newxform.asm
+    masm -v -p -I.\ $(AFLAGS) newxform,$(DEST)\;
+
+$(DEST)\objdel.obj:     objdel.asm
+    masm -v -p -I.\ $(AFLAGS) objdel,$(DEST)\;
+
+$(DEST)\objman.obj:     objman.asm
+    masm -v -p -I.\ $(AFLAGS) objman,$(DEST)\;
+
+$(DEST)\objsel.obj:     objsel.asm
+    masm -v -p -I.\ $(AFLAGS) objsel,$(DEST)\;
+
+$(DEST)\outman.obj:     outman.asm
+    masm -v -p -I.\ $(AFLAGS) outman,$(DEST)\;
+
+$(DEST)\palette.obj:    palette.asm     gdipal.inc
+    masm -v -p -I.\ $(AFLAGS) palette,$(DEST)\;
+
+$(DEST)\patbl.obj:      patbl.asm
+    masm -v -p -I.\ $(AFLAGS) patbl,$(DEST)\;
+
+$(DEST)\polygon.obj:    polygon.asm   gdisim.inc
+    masm -v -p -I.\ $(AFLAGS) polygon,$(DEST)\;
+
+$(DEST)\polyscan.obj:   polyscan.asm
+    masm -v -p -I.\ $(AFLAGS) polyscan,$(DEST)\;
+
+$(DEST)\realpal.obj:    realpal.asm     gdipal.inc
+    masm -v -p -I.\ $(AFLAGS) realpal,$(DEST)\;
+
+$(DEST)\region.obj:     region.asm
+    masm -v -p -I.\ $(AFLAGS) region,$(DEST)\;
+
+$(DEST)\rg.obj:         rg.asm
+    masm -v -p -I.\ $(AFLAGS) rg,$(DEST)\;
+
+$(DEST)\rgoutz.obj:     rgoutz.asm
+    masm -v -p -I.\ $(AFLAGS) rgoutz,$(DEST)\;
+
+$(DEST)\rgnwalk.obj:    rgnwalk.asm
+    masm -v -p -I.\ $(AFLAGS) rgnwalk,$(DEST)\;
+
+$(DEST)\scanline.obj:   scanline.asm
+    masm -v -p -I.\ $(AFLAGS) scanline,$(DEST)\;
+
+$(DEST)\setpixel.obj:   setpixel.asm
+    masm -v -p -I.\ $(AFLAGS) setpixel,$(DEST)\;
+
+$(DEST)\stock.obj:      stock.asm       gdistock.inc
+    masm -v -p -I.\ $(AFLAGS) stock,$(DEST)\;
+
+$(DEST)\stretchb.obj:   stretchb.asm stretch.inc
+    masm -v -p -I.\ $(AFLAGS) stretchb,$(DEST)\;
+
+$(DEST)\stretchs.obj:   stretchs.asm stretch.inc
+    masm -v -p -I.\ $(AFLAGS) stretchs,$(DEST)\;
+
+$(DEST)\stretchx.obj:   stretchx.asm
+    masm -v -p -I.\ $(AFLAGS) stretchx,$(DEST)\;
+
+$(DEST)\synthfon.obj:   synthfon.asm    fontdefs.inc
+    masm -v -p -I.\ $(AFLAGS) synthfon,$(DEST)\;
+
+$(DEST)\testlc.obj:     testlc.asm
+    masm -v -p -I.\ $(AFLAGS) testlc,$(DEST)\;
+
+$(DEST)\textatts.obj:   textatts.asm
+    masm -v -p -I.\ $(AFLAGS) textatts,$(DEST)\;
+
+$(DEST)\vtout2.obj:   vtout2.asm
+    masm -v -p -I.\ $(AFLAGS) vtout2,$(DEST)\;
+
+$(DEST)\xformman.obj:   xformman.asm
+    masm -v -p -I.\ $(AFLAGS) xformman,$(DEST)\;
+
+$(DEST)\xlate.obj:      xlate.asm
+    masm -v -p -I.\ $(AFLAGS) xlate,$(DEST)\;
+
+$(DEST)\taskend.obj:  taskend.asm
+    masm -v -p -I.\ $(AFLAGS) taskend,$(DEST)\;
+
+$(DEST)\sort.obj:  sort.asm
+    masm -v -p -I.\ $(AFLAGS) sort,$(DEST)\;
+
+$(DEST)\layer.obj:  layer.asm ..\inc\layer.inc gdi.api
+    masm -v -p -I.\ $(AFLAGS) layer,$(DEST)\;
+
+#
+# DBCS:  additional modules for vertical writing support
+#
+!ifdef DBCS
+
+$(DEST)\d_txtrot.obj:	d_txtrot.c vecttext.h d_misc.h d_win211.inc
+    $(CP) _TEXT d_txtrot.c
+
+$(DEST)\d_misc.obj:	d_misc.c d_misc.h
+    $(CP) _TEXT d_misc.c
+
+!endif
+
+#
+# .C files.
+# _TEXT segment files
+#
+$(DEST)\scan.obj:	scan.c sc.h
+    $(CP) _GDI_SC_T2 scan.c
+
+$(DEST)\$(TEXTOUT).obj: $(TEXTOUT).c vecttext.h
+    $(CP) _TEXT $(TEXTOUT).c
+
+$(DEST)\fonteng.obj:	fonteng.c
+    $(CP) _MISC    fonteng.c
+
+#
+# .c files with non-default segment definitions.
+#
+$(DEST)\arcdda1.obj:   arcdda1.c
+    $(CP) _ARCDDA arcdda1.c
+
+$(DEST)\drawtext.obj:   drawtext.c
+    $(CP) _DRAWTEXT drawtext.c
+
+$(DEST)\enumobje.obj:   enumobje.c
+    $(CP) _DCSTUFF enumobje.c
+
+$(DEST)\fontfit.obj:    fontfit.c fontdefs.h vecttext.h mapper.inc gdipfont.inc
+    $(CP2) _FONTLOAD fontfit.c
+
+$(DEST)\gdisim.obj:     gdisim.c    gdisim.inc
+    $(CP) _GDISIM gdisim.c
+
+$(DEST)\meta.obj:       meta.c  gdibitm.inc
+    $(CP) _METAPLAY meta.c
+
+$(DEST)\metarec.obj:    metarec.c gdibitm.inc
+    $(CP) _METAREC metarec.c
+
+$(DEST)\polyhelp.obj:   polyhelp.c  gdisim.inc
+    $(CP) _POLYGON polyhelp.c
+
+$(DEST)\rect.obj:       rect.c      gdisim.inc
+    $(CP) _RECT  rect.c
+
+$(DEST)\rgout.obj:      rgout.c
+    $(CP) _RGOUT rgout.c
+
+$(DEST)\win32.obj:      win32.c 
+    $(CP) _TEXT win32.c
+
+$(DEST)\spool.obj:      spool.c 
+    $(CP) _SPOOL spool.c
+
+$(DEST)\spool2.obj:     spool2.c
+    $(CP) _SPOOL2 spool2.c
+
+$(DEST)\spool3.obj:     spool3.c
+    $(CP) _SPOOL3 spool3.c
+
+$(DEST)\prntctl.obj:    prntctl.c
+    $(CP) _ESC prntctl.c
+
+$(DEST)\resetdc.obj:    resetdc.c
+    $(CP) _ESC resetdc.c
+
+$(DEST)\$(TEXTSIMS).obj:    $(TEXTSIMS).c
+    $(CP) _FONTSIMS $(TEXTSIMS).c
+
+$(DEST)\vector.obj:     vector.c
+    $(CP) _VECTSIM vector.c
+
+$(DEST)\vtoutput.obj:   vtoutput.c  vecttext.h
+    $(CP) _VECTFONT vtoutput.c
+
+$(DEST)\vtutils.obj:    vtutils.c   vecttext.h
+    $(CP) _VECTFONT vtutils.c
+
+$(DEST)\wideline.obj:   wideline.c  gdisim.inc
+    $(CP) _OUTMAN wideline.c
+
+$(DEST)\vttable.exe:    vttable.c   vecttext.h
+    cd $(DEST)
+    cl -c -Ox ..\vttable.c
+    link vttable,,,slibce/NOD;
+    cd ..
+
+$(DEST)\vttable.inc:    $(DEST)\vttable.exe
+    cd $(DEST)
+    vttable
+    cd ..
+
+$(DEST)\trig.obj:      trig.asm    vecttext.h $(DEST)\vttable.inc
+    cd $(DEST)
+    masm -v -p -I..\ $(AFLAGS) ..\trig;
+    cd ..
+
+TrueType:
+    cd TrueType
+    $(MAKE)
+    cd ..
+
+# NOTE: be sure to leave one blank line ABOVE this line!
+#
+# Linking
+#
+# Object file list
+#
+# (note: object lists must begin with "OBJn = ".  All but last must have
+# a "\" on the last line, and there must be one line separating each group.
+#
+OBJ1 = $(DEST)\arc.obj  $(DEST)\arcdda1.obj   $(DEST)\drawtext.obj $(DEST)\sort.obj  \
+ $(DEST)\gdiinit.obj  $(DEST)\dcman1.obj   $(DEST)\dcman2.obj   $(DEST)\clipline.obj \
+ $(DEST)\objman.obj   $(DEST)\outman.obj   $(DEST)\xformman.obj $(DEST)\color.obj    \
+ $(DEST)\clipman.obj  $(DEST)\objdel.obj   $(DEST)\objsel.obj	$(DEST)\vtout2.obj \
+ $(DEST)\lockdc.obj   $(DEST)\helper.obj   $(DEST)\getpobj.obj  $(DEST)\gettextf.obj \
+ $(DEST)\fonteng1.obj $(DEST)\fonteng2.obj $(DEST)\fonteng3.obj $(DEST)\fonteng4.obj \
+ $(DEST)\int2f.obj    $(DEST)\scan.obj	   $(DEST)\fonteng.obj
+
+OBJ2 = $(DEST)\rg.obj $(DEST)\rgnwalk.obj  $(DEST)\patbl.obj  $(DEST)\vector.obj    \
+ $(DEST)\$(TEXTOUT).obj  $(DEST)\flood.obj $(DEST)\gettexte.obj $(DEST)\gettextm.obj  \
+ $(DEST)\textatts.obj $(DEST)\meta.obj     $(DEST)\metarec.obj  $(DEST)\esc.obj \
+ $(DEST)\delfont.obj  $(DEST)\getpfont.obj $(DEST)\initfont.obj $(DEST)\faspect.obj  \
+ $(DEST)\mapfont.obj  $(DEST)\enumfont.obj $(DEST)\linedda.obj  $(DEST)\muldiv.obj   \
+ $(DEST)\fastbord.obj $(DEST)\dibitm.obj   $(DEST)\palette.obj  $(DEST)\dibrle.obj \
+!ifdef DBCS
+ $(DEST)\d_txtrot.obj $(DEST)\d_misc.obj \
+!endif
+ $(DEST)\colormat.obj $(DEST)\realpal.obj  $(DEST)\dibsims.obj $(DEST)\dibstrch.obj
+
+OBJ3 = $(DEST)\setpixel.obj $(DEST)\stretchb.obj $(DEST)\findpfon.obj $(DEST)\wideline.obj \
+ $(DEST)\$(TEXTSIMS).obj $(DEST)\iso.obj   $(DEST)\addfontr.obj $(DEST)\scanline.obj \
+ $(DEST)\line2gon.obj $(DEST)\synthfon.obj $(DEST)\environ.obj  $(DEST)\lvb.obj      \
+ $(DEST)\bloat.obj    $(DEST)\stock.obj    $(DEST)\gdiinq1.obj  $(DEST)\gdiinq2.obj  \
+ $(DEST)\layer.obj    $(DEST)\getstuff.obj $(DEST)\newxform.obj $(DEST)\xlate.obj    \
+ $(DEST)\t2gpv.obj
+
+OBJ4 = $(DEST)\metahack.obj $(DEST)\brute.obj \
+ $(DEST)\rect.obj     $(DEST)\gdisim.obj   $(DEST)\trig.obj     $(DEST)\enumobje.obj \
+ $(DEST)\polygon.obj  $(DEST)\polyhelp.obj $(DEST)\rgout.obj    $(DEST)\region.obj   \
+ $(DEST)\mrgrgn.obj   $(DEST)\spool.obj    $(DEST)\vtutils.obj  $(DEST)\win32.obj    \
+ $(DEST)\spool2.obj   $(DEST)\spool3.obj   $(DEST)\vtoutput.obj $(DEST)\stretchs.obj \
+ $(DEST)\fontfit.obj  $(DEST)\testlc.obj   $(DEST)\arcdda2.obj  $(DEST)\stretchx.obj \
+ $(DEST)\charwid.obj  $(DEST)\rgoutz.obj   $(DEST)\bigfont.obj  \
+ $(DEST)\metaplay.obj $(DEST)\polyscan.obj $(DEST)\gdisim2.obj  \
+ $(DEST)\prntctl.obj  $(DEST)\resetdc.obj  $(DEST)\extextex.obj $(DEST)\taskend.obj
+
+# international mode
+
+!ifndef LANG
+gdi.rc: $(RES_DIR)\$@
+	copy $(RES_DIR)\$@
+gdi.rcv: $(RES_DIR)\$@
+	copy $(RES_DIR)\$@
+gdi.res: gdi.rc gdi.rcv
+	rc -r gdi.rc
+!else
+iclean:
+	del gdi.rc
+	del gdi.res
+        del gdi.rcv
+
+gdi.res: $(RES_DIR)\$@
+	 copy $(RES_DIR)\$@
+!endif
+
+# international mode
+
+$(DEST)\gdi.$(LANG): iclean gdi.res
+	     copy $(EXE_DIR)\$(@B).exe $@
+	     rc $(@B).res $@
+
+#
+# DBCS:  add two more obj files to gdi.lnk
+#
+
+!ifndef DBCS
+
+!ifdef RETAIL
+LNKFILE = gdi.lnk
+!else
+LNKFILE = gdid.lnk
+
+gdid.lnk: gdi.lnk
+    sed -e "s/t2_win/t2_wind/" gdi.lnk >gdid.lnk
+
+!endif
+
+!else
+LNKFILE = d_gdi.lnk
+
+d_gdi.lnk: gdi.lnk
+    sed -e "s/gettexte\.obj/gettexte\.obj d_txtrot\.obj d_misc\.obj/" gdi.lnk >d_tmp.lnk
+    sed -e "s/textout/d_txtout/" -e "s/textsims/d_txtsim/" d_tmp.lnk >d_gdi.lnk
+    del d_tmp.lnk
+!endif
+
+gdi.exe: gdi.def gdi.res makefile $(LNKFILE) $(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) TrueType
+    cd $(DEST)
+    $(GDILINK) @..\$(LNKFILE)
+    rc ..\gdi.res gdi.exe
+    cd ..
+
+gdi.sym: script.grp
+    cd $(DEST)
+    mapsym /n gdi
+!ifndef OS2MAKE
+    if exist gdif.sym del gdif.sym
+    ren gdi.sym gdif.sym
+    if exist gdif.map del gdif.map
+    ren gdi.map gdif.map
+    fgrep -f ..\script.grp gdif.map > gdi.map
+    mapsym /n gdi
+!endif
+    cd ..

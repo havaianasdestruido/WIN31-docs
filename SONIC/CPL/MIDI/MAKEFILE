@@ -1,0 +1,163 @@
+NAME	=MIDI
+EXT	=DRV
+EXENAME = midimap
+
+!if "$(DEBUG)" == "NO"
+ASMOPT  =
+LINKOPT = 
+RCOPT   =
+!else
+
+!if "$(DEBUG)" == "CPLDEBUG"
+DEF=-DDEBUG -DCPLDEBUG
+!else
+DEF=-DDEBUG
+!endif
+
+ASMOPT  = -Zi
+CCOPT   = -Zid $(DEF)
+LINKOPT = /CO/LI/NOPACK
+RCOPT   = -DDEBUG
+!endif
+
+!if "$(STRICT)" == "YES"
+TYPES	=-DSTRICT
+!else
+TYPES	=
+!endif
+
+ASM     = masm -t -Mx -D?QUIET $(ASMOPT)
+CC      = cl -c -nologo -W3 -Asnw -G2s -Zp -Oxws $(TYPES) $(CCOPT)
+LINK    = link /NOD/NOE/MAP/ALIGN:16$(LINKOPT)
+
+OBJ1    = midi.obj setup.obj patch.obj key.obj map.obj midimap.obj
+OBJ2    = cparrow.obj propbox.obj mapcopy.obj lengths.obj
+LIBS    = libw sdllcew mmsystem
+
+.c.obj:
+    $(CC) $*.c
+
+.asm.obj:
+    $(ASM) $*;
+
+
+!IFNDEF LANG
+goal:	..\..\bin\$(EXENAME).$(EXT) ..\..\bin\$(EXENAME).sym ..\..\bin\midimap.cfg
+!ELSE
+goal:	$(EXENAME).$(LANG)
+!ENDIF
+	@echo *****  finished making $(NAME) *****
+	
+DEFFILE = $(NAME).def
+
+$(EXENAME).$(EXT): $(OBJ1) $(OBJ2) $(DEFFILE) $(NAME).res libinit.obj
+    $(LINK) @<<
+libinit.obj +
+$(OBJ1) +
+$(OBJ2),
+$(EXENAME).$(EXT),
+$(EXENAME),
+$(LIBS),
+$(DEFFILE)
+<<
+    rc -t $(NAME).res $(EXENAME).$(EXT)
+!if "$(DEBUG)" != "NO"
+    cvpack -p $(EXENAME).$(EXT)
+!endif
+
+..\..\bin\$(EXENAME).$(EXT):	   $$(@F)
+	@copy $(@F) $@
+
+..\..\bin\$(EXENAME).sym:  $$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+..\..\bin\midimap.cfg:	midimap.cfg
+	@copy $(@F) $@
+
+$(EXENAME).sym:    $$(@B).map
+	@mapsym /n $*.map
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR	=.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\cpl\$(NAME)
+EXE_DIR	=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc: $(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).rc
+
+$(NAME).rcv: $(RES_DIR)\$$(@F)
+	@copy $(RES_DIR)\$@
+	@touch $@
+
+$(NAME).res: $(NAME).rc $(NAME).h $(NAME).rcv
+	@rc -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.dlg
+	-@del *.res
+
+$(EXENAME).$(LANG):	   iclean $(NAME).res
+	@copy $(EXE_DIR)\$(EXENAME).$(EXT) $(EXENAME).$(LANG)
+	rc -t $(NAME).res $(EXENAME).$(LANG)
+
+# Segmentation macros
+
+SEG    = $(CC) -NT TSEG $*.c
+#SEGA   = $(ASM) -DSEGNAME=TSEG $*;
+
+libinit.obj: libinit.asm
+    $(ASM) -DSEGNAME=_INIT -DWEPSEG=_INIT $*;
+
+setup.obj   : ; $(SEG:TSEG=SETUP)
+patch.obj   : ; $(SEG:TSEG=PATCH)
+key.obj     : ; $(SEG:TSEG=PATCH)
+propbox.obj : ; $(SEG:TSEG=PATCH)
+map.obj     : ; $(SEG:TSEG=_TEXT)
+midimap.obj : ; $(SEG:TSEG=_TEXT)
+midi.obj    : ; $(SEG:TSEG=_TEXT)
+lengths.obj : ; $(SEG:TSEG=_FIX)
+
+clean:
+    -del *.obj
+    -del *.rc
+    -del $(EXENAME).map
+    -del $(EXENAME).sym
+    -del $(NAME).res
+    -del $(EXENAME).$(EXT)
+    -del $(NAME).rcv
+
+depend:
+    mv makefile makefile.old
+    sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+    del makefile.old
+    echo # START Dependencies >> makefile
+    includes -l *.c *.asm >> makefile
+    echo # END Dependencies >> makefile
+
+# START Dependencies 
+cparrow.obj: cparrow.c cparrow.h
+
+key.obj: key.c extern.h midi.h preclude.h
+
+midi.obj: midi.c cparrow.h midi.h preclude.h
+
+libinit.obj: libinit.asm
+
+patch.obj: patch.c extern.h midi.h preclude.h
+
+propbox.obj: propbox.c extern.h midi.h preclude.h
+
+setup.obj: setup.c extern.h midi.h preclude.h
+
+# END Dependencies 

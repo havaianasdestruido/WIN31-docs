@@ -1,0 +1,188 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989-1990.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for ADT library
+#
+#############################################################################
+#
+#  Revision History: Munged 04/20/90 by Robertby based on John's and Leo's
+#                    work for the file system.
+# 25-Jan-1991 DavidFe   Added Mac build targets
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: adt.def
+!ENDIF
+
+# ADTOBJ_WIN - object files which make up the windows adt library
+# ADTOBJ_OS2 - object files which make up the os2 adt library
+# ADTOBJ_MAC - object files which make up the mac adt library
+#
+
+ADTOBJ_WIN   = $(WINLIBDIR)\fmt.obj\
+	       $(WINLIBDIR)\hash.obj\
+               $(WINLIBDIR)\ll.obj\
+	       $(WINLIBDIR)\scratch.obj\
+               $(WINLIBDIR)\stack.obj\
+               $(WINLIBDIR)\strcnv.obj
+
+ADTOBJ_OS2   = $(ADTOBJ_WIN:winlib=os2lib)
+
+ADTOBJ_MAC   = $(ADTOBJ_WIN:winlib=maclib)
+
+!IFDEF PROJECT
+# targets
+#
+adt.def: adt
+
+!IF !$(MAC)
+# win and os/2 setup
+adt:    adt.win adt.os2
+!ELSE
+# mac setup
+adt:    adt.mac
+!ENDIF
+
+adt.win:  environ $(WINLIBDIR)\adt.lib
+adt.os2:  environ $(OS2LIBDIR)\adt.lib
+adt.mac:  environ $(MACLIBDIR)\adt.lib
+
+!ENDIF
+
+$(WINLIBDIR)\adt.lib: $(ADTOBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(OS2LIBDIR)\adt.lib: $(ADTOBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\adt.lib: $(ADTOBJ_MAC)
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(ADTmac) >> $(HELPDIR)\makefile.lst
+
+
+# object file dependencies & non-standard build commands
+#
+HLIBS	  = $(OS2LIBDIR)\os2layer.lib
+
+$(WINLIBDIR)\fmt.obj:	  h_fmt   h_str h_rc h_assert.win h_mem.win
+$(WINLIBDIR)\ll.obj:      h_ll    h_str h_rc h_assert.win h_mem.win
+$(WINLIBDIR)\stack.obj:   h_stack h_str h_rc h_assert.win h_mem.win
+$(WINLIBDIR)\strcnv.obj:  h_str
+
+$(OS2LIBDIR)\fmt.obj:     h_fmt   h_str h_rc h_assert.os2 h_mem.os2
+$(OS2LIBDIR)\ll.obj:      h_ll    h_str h_rc h_assert.os2 h_mem.os2
+$(OS2LIBDIR)\stack.obj:   h_stack h_str h_rc h_assert.os2 h_mem.os2
+$(OS2LIBDIR)\strcnv.obj:  h_str
+
+$(MACLIBDIR)\fmt.obj:     h_fmt   h_str h_rc h_assert.mac h_mem.mac
+$(MACLIBDIR)\ll.obj:      h_ll    h_str h_rc h_assert.mac h_mem.mac
+$(MACLIBDIR)\stack.obj:   h_stack h_str h_rc h_assert.mac h_mem.mac
+$(MACLIBDIR)\strcnv.obj:  h_str
+
+
+# inference rules
+#
+{$(ADT)}.c{$(WINLIBDIR)}.obj:
+	cd $(ADT)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(ADT)}.c{$(OS2LIBDIR)}.obj:
+	cd $(ADT)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+{$(ADT)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(ADTmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+
+!IFDEF CLEAN
+# cleaning target
+#
+adt.def: adt.cln
+
+adt.cln:
+    -$(COMSPEC) /c <<adtclean.$(BAT)
+del $(WINLIBDIR)\adt.lib
+del $(ADTOBJ_WIN: =^
+del )
+del $(OS2LIBDIR)\adt.lib
+del $(ADTOBJ_OS2: =^
+del )
+<<
+!ENDIF
+
+
+!IFDEF TEST
+# TESTS & test programs
+#
+adt.def: adt.tst
+
+adt.tst:
+  @echo adt: currently no adt tests
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+adt.def: adt.tls
+
+adt.tls:  $(BINDIR)\strcnvdr.exe\
+	  $(BINDIR)\stackdrv.exe
+
+$(BINDIR)\strcnvdr.exe:  $(OS2LIBDIR)\strcnvdr.obj
+  $(LINK) $(LFLAGS) /NOD @<<
+$(OS2LIBDIR)\strcnvdr.obj
+$(BINDIR)\strcnvdr.exe
+nul
+llibcep os2 $(OS2LIBDIR)\adt.lib
+nul
+<<
+	$(BIND) $(BINDIR)\strcnvdr.exe
+	$(MARKEXE) windowcompat $(BINDIR)\strcnvdr.exe
+
+$(BINDIR)\stackdrv.exe:  $(OS2LIBDIR)\stackdrv.obj
+  $(LINK) $(LFLAGS) /NOD @<<
+$(OS2LIBDIR)\stackdrv.obj
+$(BINDIR)\stackdrv.exe
+$(BINDIR)\stackdrv.map
+llibcep os2 $(OS2LIBDIR)\adt.lib $(OS2LIBDIR)\os2layer.lib
+nul
+<<
+	$(BIND) $(BINDIR)\stackdrv.exe
+	$(MARKEXE) windowcompat $(BINDIR)\stackdrv.exe
+
+!ENDIF

@@ -1,0 +1,36 @@
+17,25d16
+< # Build modes. OFFICIAL is set only by the official builder
+< #              FINAL is set only for the final ship version.
+< !ifdef OFFICIAL
+< RCOFF=-DOFFICIAL
+< !endif
+< !ifdef FINAL
+< RCFINAL=-DFINAL
+< !endif
+< 
+32c23
+< #	copy $(NAME).dll \windows\system
+---
+> 	copy $(NAME).dll \windows\system
+38c29
+<         rc $(RCOFF) $(RCFINAL) -r $(NAME).rc
+---
+>         rc -r $(NAME).rc
+40c31
+< bioscall.obj: bioscall.asm sl.inc
+---
+> bioscall.obj:bioscall.asm sl.inc
+43,48c34,39
+< #clean:
+< #	del	sl.dll
+< #	del	*.obj
+< #	del	*.map
+< #	del	*.sym
+< #	del	*.res
+---
+> clean:
+> 	del	sl.dll
+> 	del	*.obj
+> 	del	*.map
+> 	del	*.sym
+> 	del	*.res

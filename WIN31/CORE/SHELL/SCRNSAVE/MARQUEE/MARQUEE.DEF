@@ -1,0 +1,22 @@
+NAME    SSMARQUE
+
+DESCRIPTION 'SCRNSAVE : Marquee'
+
+STUB    'WINSTUB.EXE'
+EXETYPE WINDOWS
+
+CODE    PRELOAD MOVEABLE
+DATA    PRELOAD MOVEABLE MULTIPLE
+
+HEAPSIZE  1024
+STACKSIZE 4096
+
+EXPORTS
+        ScreenSaverProc                 @1
+        ScreenSaverConfigureDialog      @2
+        ShowTextProc                    @3
+        DlgChangePassword               @4
+        DlgGetPassword                  @5
+        DlgInvalidPassword              @6
+        ChooseFontHookProc              @7
+        HelpMessageFilterHookFunction   @8

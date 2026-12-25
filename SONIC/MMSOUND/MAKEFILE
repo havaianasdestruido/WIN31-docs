@@ -1,0 +1,146 @@
+#
+#       Makefile for sound driver DLL (small model)
+#
+
+NAME    =mmsound
+EXT     =drv
+OBJ	=libinit.obj mmsound.obj utils.obj mdd_core.obj sound.obj
+LIBS    =libw
+
+!if "$(DEBUG)" == "NO"
+CLOPT   =-Oxws                          # -Ox is equivalent to -Oailt -Gs
+MASMOPT = -DROM=1
+LINKOPT =
+RCOPT   =
+!else
+CLOPT   =-Zid -Oxws -DDEBUG
+MASMOPT =-Zi -DDEBUG -DROM=1
+LINKOPT =/CO/LI
+RCOPT   =-DDEBUG -v 
+!endif
+
+!if "$(STRICT)" == "YES"
+TYPES	=-DSTRICT
+!else
+TYPES	=
+!endif
+
+CC      =cl -c -nologo -Asnw -G2s -W3 -Zp $(TYPES) $(CLOPT)
+ASM     =masm -Mx -t -D?QUIET $(MASMOPT)
+LINK    =link $(LINKOPT)/NOPACK/NOD/NOE/MAP/ALIGN:16
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(ASM) $*;
+
+!IFNDEF LANG
+goal:   ..\bin\$(NAME).sym ..\bin\$(NAME).$(EXT)
+!ELSE
+goal:   $(NAME).$(LANG)
+!ENDIF
+	@echo ***** finished making $(NAME) *****
+
+clean:
+	-@del $(NAME).$(EXT)
+	-@del $(NAME).res
+	-@del *.sym
+	-@del *.map
+	-@del *.obj
+	-@del *.rc
+	-@del *.rcv
+# Autodoc
+	-@del *.ex
+	-@del *.doc
+	-@del *.xxx
+	-@del *.log
+
+$(NAME).$(EXT) $(NAME).map:     $(OBJ) $(NAME).def $(NAME).res
+	@$(LINK) @<<
+$(OBJ),
+$(NAME).$(EXT),
+$(NAME),
+$(LIBS),
+$(NAME).def
+<<
+	@rc -t $(RCOPT) $(NAME).res $(NAME).$(EXT)
+!if "$(DEBUG)" != "NO"
+	@cvpack -p $(NAME).$(EXT)
+!endif
+
+..\bin\$(NAME).$(EXT):  $$(@F)
+	@copy $(@F) $@
+
+..\bin\$(NAME).sym:     $$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+$(NAME).sym:    $$(@B).map
+        copy $(NAME).map sound.map
+        @mapsym /n sound.map
+        copy sound.sym $(NAME).sym
+        del sound.map
+        del sound.sym
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR =.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\$(NAME)
+EXE_DIR =$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc:     $(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).rc
+
+$(NAME).rcv:    $(RES_DIR)\$(NAME).rcv ..\rinc\mmsysver.h
+	@copy $(RES_DIR)\$(NAME).rcv
+	@touch $(NAME).rcv
+
+$(NAME).res:    $(NAME).rc $(NAME).rcv 
+	@rc $(RCOPT) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.dlg
+	-@del *.res
+
+$(NAME).$(LANG):        iclean $(NAME).res
+	@copy $(EXE_DIR)\$(NAME).dll $(NAME).$(LANG)
+	@$(RC) -t $(NAME).res $(NAME).$(LANG)
+
+# Autodoc
+
+idocs:
+	extract -o $(NAME).ex *.asm *.c
+	docfmt -x INTERNAL -x EXTERNAL -rd -o $(NAME).doc $(NAME).ex
+	del $(NAME).ex
+
+docs:
+	extract -o $(NAME).ex *.asm *.c
+	docfmt -x EXTERNAL -rd -o $(NAME).doc $(NAME).ex
+	del $(NAME).ex
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+# START Dependencies 
+mmsound.obj: mmsound.c mmsound.h
+
+stubs.obj: stubs.asm
+
+utils.obj: utils.asm
+
+# END Dependencies 

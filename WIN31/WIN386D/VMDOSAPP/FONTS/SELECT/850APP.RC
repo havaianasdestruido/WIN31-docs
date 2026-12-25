@@ -1,0 +1,10 @@
+#include "windows.h"
+
+#include "app850.rcv"
+
+01 FONT 85004x06.fnt
+02 FONT 85005x12.fnt
+03 FONT 85006x08.fnt
+04 FONT 85007x12.fnt
+05 FONT 85010x18.fnt
+06 FONT 85012x16.fnt

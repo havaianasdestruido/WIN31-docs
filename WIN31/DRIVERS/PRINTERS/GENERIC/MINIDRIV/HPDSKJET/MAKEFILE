@@ -1,0 +1,54 @@
+#-------------------------------------------------------------
+# 
+# MINI-DRIVER Make file template
+#
+# The follwing entries should updated
+#-------------------------------------------------------------
+#
+#-------------------------------------------------------------
+# Enter the DRV file name (without extension) after DRVNAME =
+#-------------------------------------------------------------
+# DRIVER NAME
+DRVNAME = HPDSKJET
+
+#-------------------------------------------------------------
+# Enter the names of all of the resident font file names
+# (with extensions) after FONTS =
+#-------------------------------------------------------------
+FONTS = *.pfm pfm\*.pfm
+
+#-------------------------------------------------------------
+# Enter the names of all of the version resource files
+# (with extensions) after RCV =
+#-------------------------------------------------------------
+RCV =   $(DRVNAME).RCV
+
+#-------------------------------------------------------------
+# Enter the names of all of the character translation tables
+# (with extensions) after CTTS =
+#-------------------------------------------------------------
+CTTS  = *.CTT
+
+#**********************************************************************
+# Do not edit below this line
+#**********************************************************************
+target: $(DRVNAME).drv
+
+minidriv.obj:       ..\minidriv.c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. ..\minidriv.c
+
+$(DRVNAME).res: $(DRVNAME).rc $(DRVNAME).GPC $(FONTS) $(CTTS) $(RCV)
+    rc -r -I. $(DRVNAME).RC
+
+modname.obj:     modname.c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. modname.c
+
+$(DRVNAME).exe:     minidriv.obj modname.obj $(DRVNAME).def
+    link @$(DRVNAME).lnk
+    mapsym $(DRVNAME)
+
+$(DRVNAME).drv:      $(DRVNAME).res $(DRVNAME).exe
+    rc -t -30 -v $(DRVNAME).res $(DRVNAME).exe
+    copy $(DRVNAME).exe $(DRVNAME).drv
+
+

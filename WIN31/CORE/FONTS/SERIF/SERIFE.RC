@@ -1,0 +1,10 @@
+/* Version Stamping */
+#include "serife.rcv"
+
+78 FONT tmsre08.fnt
+79 FONT tmsre10.fnt
+80 FONT tmsre12.fnt
+
+81 FONT tmsre14.fnt
+82 FONT tmsre18.fnt
+83 FONT tmsre24.fnt

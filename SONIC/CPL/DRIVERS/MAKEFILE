@@ -1,0 +1,140 @@
+#
+#   Makefile for Drivers Control Panel Applet
+#
+#   Note that SULIB.LIB and COMPRESS.LIB come from the display applet
+#   and are updated here if/when updated there.
+#
+#  Libary name
+
+NAME	=drivers
+EXT	=cpl
+OBJS	=libinit.obj drivers.obj filecopy.obj mmdriver.obj remove.obj install.obj add.obj
+LIBS	=sdllcew libw mmsystem sulib\sulib lzexpand ver commdlg
+
+!if "$(DEBUG)" == "NO"
+DEF	=
+LOPT	=
+COPT	=-Ox
+MOPT	=
+!else 
+!if "$(DEBUG)" == "CPLDEBUG"
+DEF	=-DDEBUG -DCPLDEBUG
+!else
+DEF	=-DDEBUG
+!endif
+LOPT	=/CO
+COPT	=-Zi -Od
+MOPT	=-Zi
+!endif
+
+!if "$(STRICT)" == "YES"
+TYPES	=-DSTRICT
+!else
+TYPES	=
+!endif
+
+CC  = cl -c -nologo -W3 -ASnw -G2s -Zp -I SULIB $(TYPES) $(COPT) $(DEF)
+ASM = masm -t -Mx -D?QUIET $(MOPT) $(DEF)
+LINK= link $(LOPT)/NOD/NOE/NOPACK/LI/MAP/ALIGN:16
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(ASM) $*;
+
+!IFNDEF LANG
+goal:  libs ..\..\bin\$(NAME).sym ..\..\bin\$(NAME).$(EXT) 
+!ELSE
+goal:  $(NAME).$(LANG)
+!ENDIF
+	@echo ***** finished making $(NAME) *****
+
+libs:
+    cd sulib
+    $(MAKE) DEBUG=$(DEBUG)
+    cd ..
+        
+clean:
+	-@del $(NAME).$(EXT)
+	-@del $(NAME).res
+	-@del *.sym
+	-@del *.obj
+	-@del *.map
+	-@del *.rc
+	-@del *.rcv
+        @cd sulib
+        @$(MAKE) clean
+        @cd ..
+
+$(NAME).$(EXT) $(NAME).map: $(OBJS) $(NAME).def $(NAME).res
+	@$(LINK) @<<
+$(OBJS),
+$(NAME).$(EXT),
+$(NAME),
+$(LIBS),
+$(NAME).def
+<<
+	rc -t $(NAME).res $(NAME).$(EXT)
+!if "$(DEBUG)" != "NO"
+	@cvpack -p $(NAME).$(EXT)
+!endif
+
+..\..\bin\$(NAME).$(EXT):	$$(@F)
+	@copy $(@F) $@
+
+..\..\bin\$(NAME).sym:	$$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+$(NAME).sym:	$$(@B).map
+	@mapsym /n $*.map
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR	=.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\cpl\$(NAME)
+EXE_DIR	=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc:	$(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).rc
+
+$(NAME).rcv:	$(RES_DIR)\$$(@F) ..\..\rinc\mmsysver.h
+	@copy $(RES_DIR)\$@
+	@touch $@
+
+$(NAME).res:	$(NAME).rc $(NAME).h $(NAME).rcv 
+	@rc $(DEF) -r -z -I sulib $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.res
+
+$(NAME).$(LANG):	iclean $(NAME).res
+	@copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+	@rc $(RDEBUG) -t $(NAME).res $(NAME).$(LANG)
+
+#
+# place startup code in INIT segment
+#
+libinit.obj: libinit.asm
+        $(ASM) -DSEGNAME=_INIT $*;
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  

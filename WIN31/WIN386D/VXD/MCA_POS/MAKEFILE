@@ -1,0 +1,42 @@
+#*****************************************************************************
+#
+#   MAKEFILE FOR MCA_POS VxD
+#
+# Copyright (c) Microsoft Corp. 1989, 1990.  All rights reserved.
+#
+#  11-15-89 MHS - For DSP
+#  11-16-89 RJW - For MCA_POS
+#
+#=============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = MCA_POS
+VERSION     = 1.0
+EXECUTABLE  = MCA_POS.386
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+mca_pos.obj mca_pos.lst: mca_pos.asm MCA_POS.inc
+
+OBJS =  mca_pos.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\MCA_POS.386: MCA_POS.def version  $(OBJS)
+        $(LINK) @<<
+mca_pos.obj
+$(ROOT)\MCA_POS.386 $(LFLAGS)
+MCA_POS.map
+
+MCA_POS.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\MCA_POS.386

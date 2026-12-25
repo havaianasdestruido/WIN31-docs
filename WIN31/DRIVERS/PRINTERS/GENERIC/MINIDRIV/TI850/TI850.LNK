@@ -1,0 +1,5 @@
+minidriv ti850
+ti850.exe/ALIGN:16
+ti850.map/map
+slibcew libw /NOD
+ti850.def

@@ -1,0 +1,132 @@
+#International mods
+#NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ifdef DBCS
+RES_DIR=.\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\games\sol
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+# Makefile for solitaire and cards
+# make with nmake.exe
+
+SOL = sol.obj util.obj game.obj col.obj klond.obj undo.obj\
+      marq.obj muldiv.obj stat.obj
+CARDS  = cards.obj stub.obj
+cc = cl
+
+
+DFLAGS =
+RCFLAGS =
+CFLAGS = -Gsw -Oals -Zpde -PLM
+LFLAGS =/MAP/LINE/align:16 /NOD/NOE
+
+DFLAGS = $(DFLAGS) -DWIN
+RCFLAGS = $(RCFLAGS) -dWIN
+RC = rc
+
+!IFDEF DLL
+SOLLIB = $(SOLLIB) cards
+DFLAGS = $(DFLAGS) -DDLL
+CARDSEXE = cards.dll
+!ELSE
+SOL = $(SOL) cards.obj
+CARDSEXE =
+!ENDIF
+
+!ifdef DEBUG
+CFLAGS=$(CFLAGS) -Zi
+LFLAGS=$(LFLAGS) /CO
+!endif
+
+!IFNDEF LANG
+target: sol.exe
+!ELSE
+target: sol.$(LANG)
+!ENDIF
+
+.SUFFIXES: .c .asm .obj
+
+.c.obj:
+	$(cc) -c -W1 -AM $(CFLAGS) $(DFLAGS) $<
+
+.asm.obj:
+	masm $*.asm;
+				   
+.c.asm:
+	$(cc) -c -Fa$*.asm $(CFLAGS) $(DFLAGS) $<
+
+#
+#	sol rules
+#
+
+sol.exe: sol.def $(SOL) sol.res $(CARDSEXE)
+	link @<<
+sol.obj         +
+util.obj        +
+game.obj        +
+col.obj         +
+klond.obj       +
+undo.obj        +
+marq.obj        +
+muldiv.obj      +
+stat.obj        +
+cards.obj
+sol.exe $(LFLAGS)
+sol.map
+libw mlibcew shell
+sol.def
+<<
+	$(RC) $(RCFLAGS) sol.res 
+	mapsym sol
+
+iclean:
+    del *.rc
+    del *.dlg
+    del *.res
+
+sol.$(LANG): iclean sol.res
+    copy $(EXE_DIR)\sol.exe sol.$(LANG)
+    $(RC) $(RCFLAGS) sol.res sol.$(LANG)
+
+!IFNDEF LANG
+cards.rc: $(RES_DIR)\cards.rc
+    copy $(RES_DIR)\cards.rc
+
+sol.rc: $(RES_DIR)\sol.rc
+    copy $(RES_DIR)\sol.rc
+
+sol.rcv: $(RES_DIR)\sol.rcv
+    copy $(RES_DIR)\sol.rcv
+
+sol.dlg: $(RES_DIR)\sol.dlg
+    copy $(RES_DIR)\sol.dlg
+
+sol.res: sol.rc sol.rcv sol.dlg cards.rc
+   $(RC) -r $(RCFLAGS) sol.rc
+!ELSE
+sol.res: $(RES_DIR)\sol.res
+    copy $(RES_DIR)\sol.res
+!ENDIF
+
+#
+#	Build for Cards library. 
+#
+
+cards.exe: $(CARDS) cards.res
+	link cards stub,cards/align:16,cards/map,mdllcew libw,cards.def
+	$(RC) $(RCFLAGS) cards.res cards.dll
+	implib cards.lib cards.def
+	mapsym cards
+
+cards.res: cards.rc 
+	$(RC) -r $(RCFLAGS) cards.rc
+
+cards.lib: cards.def
+	implib cards.lib cards.def
+
+stub.obj: stub.asm
+	masm -i\lib stub.asm;

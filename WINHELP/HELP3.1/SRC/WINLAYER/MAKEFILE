@@ -1,0 +1,117 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989-1990.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Windows Layer (windows version)
+#
+#############################################################################
+#
+#  Revision History: Re-created Jun-06-90 separate from winpmlyr - russpj
+#   09 Aug 90 t-AlexC Added FM and FID
+#   29 Nov 90 RobertBu Removed THCWLYR from make
+#   03-Dec-90 LeoN      Added windb
+#   19-Dec-90 RobertBu  Added include file dependencies for WINDB.C
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: winlayer.def
+!ENDIF
+
+# WINLAYEROBJ_WIN - object files which make up the windows layer
+#
+WINLAYEROBJ_WIN    = $(WINLIBDIR)\fm.obj\
+		     $(WINLIBDIR)\fid.obj\
+		     $(WINLIBDIR)\dos.obj\
+		     $(WINLIBDIR)\unlink.obj\
+		     $(WINLIBDIR)\qvcopy.obj\
+                     $(WINLIBDIR)\windb.obj\
+		     $(WINLIBDIR)\access.obj
+
+!IFDEF PROJECT
+# targets
+#
+#   winlayer:	library of winlayer code
+#
+winlayer.def:	winlayer
+
+winlayer: winlayer.win
+
+winlayer.win: environ $(WINLIBDIR)\winlayer.lib
+
+$(WINLIBDIR)\winlayer.lib: $(WINLAYEROBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+
+# object file dependencies & non-standard build commands
+#
+$(WINLIBDIR)\fm.obj:		h_llfile.win
+$(WINLIBDIR)\fid.obj:		h_llfile.win
+$(WINLIBDIR)\windb.obj: 	h_ll h_anno.win h_de.win h_windb
+!ENDIF
+
+# inference rules
+#
+{$(WINLAYER)}.c{$(WINLIBDIR)}.obj:
+	cd $(WINLAYER)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(WINLAYER)}.asm{$(WINLIBDIR)}.obj:
+	cd $(WINLAYER)
+	$(ASM) $(AFLAGS) $(<F),$@;
+
+!IFDEF CLEAN
+# cleaning target
+#
+winlayer.def:	winlayer.cln
+
+winlayer.cln:
+	-$(COMSPEC) /c <<wlyclean.$(BAT)
+del $(WINLAYEROBJ_WIN: =^
+del )
+del $(WINLIBDIR)\winlayer.lib
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+winlayer.def:	winlayer.tls
+
+winlayer.tls:
+	@echo winlayer: no winlayer tools
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+winlayer.def:	winlayer.tst
+
+winlayer.tst:
+	@echo winlayer: currently no winlayer tests
+!ENDIF

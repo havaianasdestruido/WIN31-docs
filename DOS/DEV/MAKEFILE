@@ -1,0 +1,11 @@
+#************************** DEV root level Makefile ***********************
+
+
+all:
+	cd emm386
+	$(MAKE)
+	cd ..\himem
+	$(MAKE)
+	cd ..\ramdrive
+	$(MAKE)
+	cd ..

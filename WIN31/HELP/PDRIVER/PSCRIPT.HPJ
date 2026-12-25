@@ -1,0 +1,17 @@
+[options]
+BMROOT=..\bmp
+CONTENTS=pscript_contents
+TITLE=PostScript Driver Help
+compress=TRUE
+
+[files]
+pscript.rtf
+
+[map]
+IDH_DLG_PRINTERSET		5000
+IDH_DLG_MORE			5001
+IDH_DLG_HEADER			5002
+IDH_DLG_ADVANCEDOPT		5003
+IDH_DLG_SUBSTITUTION		5004
+IDH_DLG_MORE_DUPLEX		5005
+

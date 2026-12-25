@@ -1,0 +1,149 @@
+*% Adobe Systems Printer Description File
+*% For "Colormate PS" version 51.9
+*% Produced by "BuildPPD.ps" version 3.0 edit 58
+*% Date: July 22, 1991
+
+*% This file is only to be used for generating a WPD file
+*% used by the Microsoft Windows Postscript driver.
+*% Modifications were made based on information from related APD files
+*% and from information in the Microsoft Windows 3.0 DDK.
+*% Input also came from Roy Lomicka of the printer group  
+*% Jim Pyle - Digital Equipment Corp.
+
+*FormatVersion: "3.0"
+*FileVersion: "1.0"
+*LanguageVersion: English
+
+*Product: "(Colormate PS)"
+*PSVersion: "(51.9) 2.2"
+*NickName: "Digital Colormate PS"
+
+*% General Information and Defaults ===============
+*FreeVM: "263986"
+*ColorDevice: True
+*VariablePaperSize: False
+*FileSystem: True
+*Throughput: "1"
+
+*DefaultResolution: 300dpi
+
+*% Halftone Information ===============
+*ScreenFreq: "53.0"
+*ScreenAngle: "45.0"
+
+*DefaultTransfer: Null
+*Transfer Null: "{ }"
+*Transfer Null.Inverse: "{ 1 exch sub }"
+
+*% Paper Handling ===================
+
+*% Use these entries to set paper size most of the time, unless there is
+*% specific reason to use PageRegion or PaperTray.
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict /lettertray known {statusdict begin lettertray end"
+*PageSize Legal: "statusdict /legaltray known {statusdict begin legaltray end} if"
+*PageSize A4: "statusdict /a4tray known {statusdict begin a4tray end} if"
+
+*% These entries will set up the frame buffer. Usually used with manual feed.
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion A4: "a4"
+
+*% These entries will invoke a particular tray--error may occur if tray is not inserted.
+*% These errors should be trapped by software and a message displayed
+*DefaultPaperTray: None
+*PaperTray Letter: "statusdict /lettertray known {statusdict begin lettertray end} if"
+*PaperTray Legal: "statusdict /legaltray known {statusdict begin legaltray end} if"
+*PaperTray A4: "statusdict /a4tray known {statusdict begin a4tray end} if"
+
+*% The following entries provide information about specific paper keywords.
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "15 72 597 718 "
+*ImageableArea Legal: "15 77 597 935 "
+*ImageableArea A4: "6 72 589 768 "
+
+*% These provide the physical dimensions of the paper (by keyword)
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+
+*% Edit the following line if necessary.
+*DefaultOutputBin: Upper
+
+*DefaultInputSlot: OnlyOne
+
+*DefaultManualFeed: False
+
+*% Font Information =====================
+
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)"
+*Font AvantGarde-BookOblique: Standard "(001.002)"
+*Font AvantGarde-Demi: Standard "(001.003)"
+*Font AvantGarde-DemiOblique: Standard "(001.003)"
+*Font Bookman-Demi: Standard "(001.001)"
+*Font Bookman-DemiItalic: Standard "(001.001)"
+*Font Bookman-Light: Standard "(001.001)"
+*Font Bookman-LightItalic: Standard "(001.001)"
+*Font Courier: Standard "(001.004)"
+*Font Courier-Bold: Standard "(001.004)"
+*Font Courier-BoldOblique: Standard "(001.004)"
+*Font Courier-Oblique: Standard "(001.004)"
+*Font Helvetica: Standard "(001.002)"
+*Font Helvetica-Bold: Standard "(001.002)"
+*Font Helvetica-BoldOblique: Standard "(001.002)"
+*Font Helvetica-Narrow: Standard "(001.002)"
+*Font Helvetica-Narrow-Bold: Standard "(001.002)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.002)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.002)"
+*Font Helvetica-Oblique: Standard "(001.002)"
+*Font NewCenturySchlbk-Bold: Standard "(001.006)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.004)"
+*Font NewCenturySchlbk-Italic: Standard "(001.003)"
+*Font NewCenturySchlbk-Roman: Standard "(001.004)"
+*Font Palatino-Bold: Standard "(001.002)"
+*Font Palatino-BoldItalic: Standard "(001.002)"
+*Font Palatino-Italic: Standard "(001.002)"
+*Font Palatino-Roman: Standard "(001.001)"
+*Font Symbol: Special "(001.003)"
+*Font Times-Bold: Standard "(001.002)"
+*Font Times-BoldItalic: Standard "(001.004)"
+*Font Times-Italic: Standard "(001.002)"
+*Font Times-Roman: Standard "(001.002)"
+*Font ZapfChancery-MediumItalic: Standard "(001.003)"
+*Font ZapfDingbats: Special "(001.002)"
+
+*% Color Separation Information =====================
+
+*% All Color Separation numbers for all resolutions are included here.
+*% Please edit the following sections and remove unnecessary sections 
+*% leaving only those that make sense for this particular device. 
+*% You will need to uncomment those lines.
+
+*% Also, edit the entry below specifying which frequency is the
+*% default:
+*%DefaultColorSep: ProcessBlack.128lpi.1270dpi/128 lpi / 1270 dpi
+
+*InkName: ProcessBlack/Process Black
+*InkName: CustomColor/Custom Color
+*InkName: ProcessCyan/Process Cyan
+*InkName: ProcessMagenta/Process Magenta
+*InkName: ProcessYellow/Process Yellow
+
+*%  For 53 lpi / 300 dpi  ===============================
+
+*ColorSepScreenAngle ProcessBlack.53lpi.300dpi/53 lpi / 300 dpi: "45.0"
+*ColorSepScreenAngle CustomColor.53lpi.300dpi/53 lpi / 300 dpi: "45.0"
+*ColorSepScreenAngle ProcessCyan.53lpi.300dpi/53 lpi / 300 dpi: "71.5651"
+*ColorSepScreenAngle ProcessMagenta.53lpi.300dpi/53 lpi / 300 dpi: "18.4349"
+*ColorSepScreenAngle ProcessYellow.53lpi.300dpi/53 lpi / 300 dpi: "0.0"
+
+*ColorSepScreenFreq ProcessBlack.53lpi.300dpi/53 lpi / 300 dpi: "53.033"
+*ColorSepScreenFreq CustomColor.53lpi.300dpi/53 lpi / 300 dpi: "53.033"
+*ColorSepScreenFreq ProcessCyan.53lpi.300dpi/53 lpi / 300 dpi: "47.4342"
+*ColorSepScreenFreq ProcessMagenta.53lpi.300dpi/53 lpi / 300 dpi: "47.4342"
+*ColorSepScreenFreq ProcessYellow.53lpi.300dpi/53 lpi / 300 dpi: "50.0"
+
+*% end of PPD file for Colormate PS

@@ -1,0 +1,44 @@
+#*****************************************************************************
+#
+#   MAKEFILE FOR SCSI FASTDISK VxD
+#
+# Copyright (c) Microsoft Corp. 1989, 1990.  All rights reserved.
+#
+#  11-15-89 MHS - For DSP
+#  11-16-89 RJW - For SCSI
+#  12-20-89 RJW - For SCSI FASTDISK
+#  10-16-90 AC  - Added to Windows 3.1 Project
+#
+#=============================================================================
+
+ROOT	= ..\..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = SCSIFD
+VERSION     = 1.0
+EXECUTABLE  = SCSIFD.386
+
+include ..\..\..\makeflag.mk
+include ..\..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+fastdisk.obj fastdisk.lst: fastdisk.asm FastDisk.Inc
+
+OBJS =  fastdisk.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\SCSIFD.386: SCSIFD.def version  $(OBJS)
+        $(LINK) @<<
+fastdisk.obj
+$(ROOT)\SCSIFD.386 $(LFLAGS)
+SCSIFD.map
+
+SCSIFD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\SCSIFD.386

@@ -1,0 +1,48 @@
+#-------------------------------------------------------------
+# 
+# C-Itoh MINI-DRIVER Make file
+#
+# The follwing entries should updated
+#-------------------------------------------------------------
+#
+#-------------------------------------------------------------
+# Enter the DRV file name (without extension) after DRVNAME =
+#-------------------------------------------------------------
+# DRIVER NAME
+DRVNAME = CITOH
+
+#-------------------------------------------------------------
+# Enter the names of all of the resident font file names
+# (with extensions) after FONTS =
+#-------------------------------------------------------------
+FONTS = elite.pfm
+
+#-------------------------------------------------------------
+# Enter the names of all of the version resource files
+# (with extensions) after RCV =
+#-------------------------------------------------------------
+RCV =   CITOH.RCV
+
+#**********************************************************************
+# Do not edit below this line
+#**********************************************************************
+target:  $(DRVNAME).drv
+
+minidriv.obj:	    ..\minidriv.c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. ..\minidriv.c 
+
+$(DRVNAME).res:	   $(DRVNAME).rc $(DRVNAME).GPC $(FONTS) $(RCV)
+    rc -I. -r $(DRVNAME).RC
+
+$(DRVNAME).obj:	    $(DRVNAME).c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. $(DRVNAME).c
+
+$(DRVNAME).exe:	   $(DRVNAME).obj $(DRVNAME).def minidriv.obj
+    link @$(DRVNAME).lnk
+    mapsym $(DRVNAME)
+
+$(DRVNAME).drv:	    $(DRVNAME).res $(DRVNAME).exe
+    rc -30 -t -I. -v $(DRVNAME)
+    copy $(DRVNAME).exe $(DRVNAME).drv
+
+

@@ -1,0 +1,61 @@
+ROOT    = ..\..\..
+
+FNT = \
+dos04x06.fnt \
+dos05x12.fnt \
+dos06x08.fnt \
+dos07x12.fnt \
+dos10x18.fnt \
+dos12x16.fnt
+
+FNT850 = \
+85004x06.fnt \
+85005x12.fnt \
+85006x08.fnt \
+85007x12.fnt \
+85010x18.fnt \
+85012x16.fnt
+
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#       just make allobj
+#
+winall: DOSAPP.fon APP850.FON
+
+include ..\..\..\makeflag.mk
+include ..\..\..\win386.mk
+
+VER = $(ROOT)\include\version.h \
+      $(ROOT)\include\ver.h \
+      $(ROOT)\include\common.ver
+
+#  Tool definitions
+FONTLINK = $(TOOLS)\link4
+RCOMP = $(TOOLS)\rc
+ASM = $(TOOLS)\masm5
+
+RCINC = -X -I$(ROOT)\include
+
+DOSAPP.obj:  DOSAPP.asm $(ROOT)\include\cmacros.inc
+	$(ASM) $(INC) DOSAPP.asm;
+
+DOSAPP.fon:  $(FNT) $(VER) DOSAPP.def DOSAPP.obj dosapp.rc dosapp.rcv
+	$(FONTLINK) @<<
+	    DOSAPP.obj
+	    DOSAPP.fon/align:16
+	    NUL
+	    /NOD
+	    DOSAPP.def
+<<
+	$(RCOMP) $(RCINC) DOSAPP.rc DOSAPP.fon
+
+APP850.fon:  $(FNT850) $(VER) 850APP.def DOSAPP.obj 850app.rc app850.rcv
+	$(FONTLINK) @<<
+	    DOSAPP.obj
+	    APP850.fon/align:16
+	    NUL
+	    /NOD
+	    850APP.def
+<<
+	$(RCOMP) $(RCINC) 850APP.rc APP850.fon

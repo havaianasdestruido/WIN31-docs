@@ -1,0 +1,61 @@
+#-------------------------------------------------------------
+# 
+# MINI-DRIVER Make file template
+#
+# The follwing entries should updated
+#-------------------------------------------------------------
+#
+#-------------------------------------------------------------
+# Enter the DRV file name (without extension) after DRVNAME =
+#-------------------------------------------------------------
+# DRIVER NAME
+DRVNAME = NEC24PIN
+
+#-------------------------------------------------------------
+# Enter the names of all of the resident font file names
+# (with extensions) after FONTS =
+#-------------------------------------------------------------
+FONTS =   S3_LGO5.PFM    S3_BK24.PFM    S1_TIMAS.PFM    S1_COU15.PFM    TIM10.PFM\
+S2_HEL10.PFM    S2_PE12.PFM    S1_ITLBP.PFM    S2_PIC10.PFM    S2_ITLBP.PFM\
+S1_LGO12.PFM    COUR8.PFM    S2_COU15.PFM    S1_CO10L.PFM    S2_CO10L.PFM\
+S1_CO12L.PFM    S2_CO12L.PFM    S1_HEL10.PFM    BPS10.PFM    S1_HMATH.PFM\
+COUR17.PFM    COUR5.PFM    S1_BK10.PFM    S1_TIM18.PFM    S2_TIM24.PFM\
+S2_BK18.PFM    S2_HMATH.PFM    S1_SOU10.PFM    S2_SOU10.PFM    S2_LGO15.PFM\
+S2_LGO12.PFM    S1_OCRA.PFM    S2_OCRA.PFM    S1_OCRB.PFM    S2_OCRB.PFM\
+S1_BAR10.PFM    S1_PE12.PFM      S2_PE12W.PFM    S1_TIM10.PFM\
+S1_PIC10.PFM    S1_SFOC.PFM    S1_PE12W.PFM    S2_TIM10.PFM    S1_TMATH.PFM\
+S2_TMATH.PFM    S1_UEBAR.PFM    S2_UEBAR.PFM    S2_SFOC.PFM    SOUV10.PFM\
+PE12WP.PFM    BPSE10.PFM    HELV10.PFM    S1_ITLBP.PFM    S1_LGO15.PFM\
+S2_BAR10.PFM    SFOC10.PFM    OCRB10.PFM    COUR10.PFM    COUR12.PFM\
+COUR6.PFM    COUR15.PFM    S1_HEL18.PFM    COUR20.PFM    S4_UEBAR.PFM\
+S3_HELAS.PFM COUR7.PFM S4_HMATH.PFM S1_LGO10.PFM    S3_BAR10.PFM S2_HEL24.PFM
+
+#-------------------------------------------------------------
+# Enter the names of all of the version resource files
+# (with extensions) after RCV =
+#-------------------------------------------------------------
+RCV =   $(DRVNAME).RCV
+
+#**********************************************************************
+# Do not edit below this line
+#**********************************************************************
+target: $(DRVNAME).drv
+
+minidriv.obj:   ..\minidriv.c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. ..\minidriv.c
+
+$(DRVNAME).res:    $(DRVNAME).rc $(DRVNAME).GPC $(FONTS) $(RCV)
+    rc -I. -r $(DRVNAME).RC
+
+$(DRVNAME).obj:     $(DRVNAME).c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. $(DRVNAME).c
+
+$(DRVNAME).exe:    $(DRVNAME).obj $(DRVNAME).def minidriv.obj
+    link @$(DRVNAME).lnk
+    mapsym $(DRVNAME)
+
+$(DRVNAME).drv:     $(DRVNAME).res $(DRVNAME).exe
+    rc -30 -t -I. -v $(DRVNAME)
+    copy $(DRVNAME).exe $(DRVNAME).drv
+
+

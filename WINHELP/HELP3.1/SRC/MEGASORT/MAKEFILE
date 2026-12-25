@@ -1,0 +1,119 @@
+#############################################################################
+# 
+# makefile: for megasort
+#
+# Copyright (C) Microsoft Corporation 1989.
+# All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for megasort
+#
+#############################################################################
+#
+#  Revision History:
+#		     26-Feb-1990 modifed for new makefile setup
+#	10/02/90 johnsc		replaced megasort with new sort smag
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: megasort.def
+!ENDIF
+
+# MEGASORTOBJ_OS2 - object files which make up the os2 lib
+#
+MEGASORTOBJ_OS2 =   $(OS2LIBDIR)\megastub.obj
+
+MEGASORTOBJ_WIN = $(MEGASORTOBJ_OS2:os2lib=winlib)
+
+!IFDEF PROJECT
+# targets
+#
+megasort.def:	megasort
+
+megasort:   megasort.os2
+
+megasort.os2: environ $(OS2LIBDIR)\megasort.lib
+
+!ENDIF
+
+
+# This rule doesn't use MEGASORTOBJ_OS2 because it would be a pain.
+#
+$(OS2LIBDIR)\megasort.lib: $(OS2LIBDIR)\megastub.obj $(OS2LIBDIR)\sort.lib
+	$(LIBR) $(OS2LIBDIR)\sort.lib +$(OS2LIBDIR)\megastub.obj,,$@;
+
+# object file dependencies & non-standard build commands
+#
+$(MEGASORTOBJ_OS2): $(MEGASORT)\sort.h
+
+# inference rules
+#
+{$(MEGASORT)}.c{$(OS2LIBDIR)}.obj:
+	cd $(MEGASORT)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+
+# Separate executable
+#
+$(BINDIR)\sortf.exe: $(OS2LIBDIR)\megasort.lib $(OS2LIBDIR)\sortf.obj
+	$(LINK) $(LFLAGS) /packcode @<<
+$(OS2LIBDIR)\sortf.obj
+$(BINDIR)\sortf.exe
+nul
+os2+doscalls+llibcep/NOD +
+$(OS2LIBDIR)\megasort.lib +
+$(OS2LIBDIR)\os2layer.lib
+nul
+<<
+!IF $(DEBUG)
+	-cvpack -p $(BINDIR)\sortf.exe
+!ENDIF
+	bind $(BINDIR)\sortf.exe
+	markexe windowcompat $(BINDIR)\sortf.exe
+
+
+!IFDEF CLEAN
+# cleaning target
+#
+megasort.def:	megasort.cln
+
+megasort.cln:
+    -$(COMSPEC) /c <<mgaclean.$(BAT)
+del $(OS2LIBDIR)\megasort.lib
+del $(MEGASORTOBJ_OS2: =^
+del )
+del $(BINDIR)\sortf.exe
+del $(OS2LIBDIR)\sortf.obj
+<<
+!ENDIF
+
+!IFDEF TOOLS
+megasort.def:	megasort.tls
+
+megasort.tls:
+	echo No megasort tools.
+!ENDIF
+
+!IFDEF TEST
+megasort.def:	megasort.tst
+
+megasort.tst:   $(BINDIR)\sortf.exe
+
+!ENDIF

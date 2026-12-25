@@ -1,0 +1,19 @@
+[options]
+CONTENTS=hlpidx_idx_pb
+TITLE=Paintbrush Help
+compress=TRUE
+
+[files]
+pbrush.rtf
+
+[map]
+k_key_pb        0x001E
+t_tol_pb        0x0022
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

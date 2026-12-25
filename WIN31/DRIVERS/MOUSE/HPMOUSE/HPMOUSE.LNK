@@ -1,0 +1,5 @@
+mouse hpmouse
+hpmouse.drv
+mouse.map/map/al:16
+libw /NOD
+hpmouse.def

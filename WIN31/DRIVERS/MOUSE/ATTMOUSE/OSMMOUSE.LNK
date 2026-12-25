@@ -1,0 +1,5 @@
+osmdata init inquire enable disable
+osmmouse.drv/align:16
+osmmouse.map/map
+libw/NOD
+osmmouse.def

@@ -1,0 +1,37 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR idlestop
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = IDLESTOP
+VERSION     = 2.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+idlestop.obj idlestop.lst: idlestop.asm ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  idlestop.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\idlestop.386: idlestop.def version   $(OBJS)
+        $(LINK) @<<
+idlestop.obj
+$(ROOT)\idlestop.386 $(LFLAGS)
+idlestop.map
+
+idlestop.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\idlestop.386

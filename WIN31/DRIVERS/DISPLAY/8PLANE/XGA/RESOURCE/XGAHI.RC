@@ -1,0 +1,102 @@
+/********************************************************************/
+/*                                                                  */
+/* NAME: XGAHI.RC (Used for WINDOWS 3.0 and BELOW)                  */
+/*                                                                  */
+/* DESCRIPTION: Resource file for XGA display driver (HIGH Res)     */
+/*              (up to WINDOWS Level 3.0)                           */
+/*                                                                  */
+/* CHANGE HISTORY:                                                  */
+/*                                                                  */
+/*  20Sep91 <KJE> -   Creation; as a result of Multiresolution      */
+/*                    support changes for WINDOWS 3.1.              */
+/*                                                                  */
+/*  05Dec91 <KJE04> - Changes for dithered flickering problem       */
+/*                    on a1024x768x4BPP XGA (Used MicroSoft's       */
+/*                    8514 color table scheme to fix the same       */
+/*                    problem).                                     */
+/*                                                                  */
+/********************************************************************/
+
+/********************************************************************/
+/* Include Section.                                                 */
+/********************************************************************/
+#define  OEMRESOURCE
+#include "windows.h"
+
+/********************************************************************/
+/* Note that cursors and icons are the same for Low resolution      */
+/* and High resolution.  We do not map IDs for cursors and          */
+/* icons.                                                           */
+/********************************************************************/
+
+OCR_NORMAL          cursor      PRELOAD FIXED   normal.cur
+OCR_WAIT            cursor      PRELOAD FIXED   wait.cur
+OCR_SIZENWSE        cursor      PRELOAD         sizenwse.cur
+OCR_SIZENESW        cursor      PRELOAD         sizenesw.cur
+OCR_SIZEWE          cursor      PRELOAD         sizewe.cur
+OCR_SIZENS          cursor      PRELOAD         sizens.cur
+OCR_IBEAM           cursor                      ibeam.cur
+OCR_CROSS           cursor                      cross.cur
+OCR_UP              cursor                      up.cur
+OCR_SIZE            cursor                      size.cur
+OCR_ICON            cursor                      icon.cur
+
+OIC_SAMPLE          icon                        sample.ico
+OIC_HAND            icon                        hand.ico
+OIC_QUES            icon                        ques.ico
+OIC_BANG            icon                        bang.ico
+OIC_NOTE            icon                        note.ico
+
+/********************************************************************/
+/* High Resolution Resources.                                       */
+/********************************************************************/
+
+OBM_OLD_RESTORE     bitmap                      HIRES\orest.bmp
+OBM_OLD_REDUCE      bitmap                      HIRES\ored.bmp
+OBM_OLD_ZOOM        bitmap                      HIRES\ozoom.bmp
+OBM_OLD_RGARROW     bitmap                      HIRES\oright.bmp
+OBM_OLD_LFARROW     bitmap                      HIRES\oleft.bmp
+OBM_OLD_UPARROW     bitmap                      HIRES\oup.bmp
+OBM_OLD_DNARROW     bitmap                      HIRES\odown.bmp
+OBM_OLD_CLOSE       bitmap                      HIRES\oclose.bmp
+
+OBM_RESTORE         bitmap      PRELOAD         HIRES\restore.bmp
+OBM_RESTORED        bitmap      PRELOAD         HIRES\restored.bmp
+OBM_REDUCE          bitmap      PRELOAD         HIRES\min.bmp
+OBM_REDUCED         bitmap      PRELOAD         HIRES\mind.bmp
+OBM_ZOOM            bitmap      PRELOAD         HIRES\max.bmp
+OBM_ZOOMD           bitmap      PRELOAD         HIRES\maxd.bmp
+OBM_RGARROW         bitmap      PRELOAD         HIRES\right.bmp
+OBM_RGARROWD        bitmap      PRELOAD         HIRES\rightd.bmp
+OBM_LFARROW         bitmap      PRELOAD         HIRES\left.bmp
+OBM_LFARROWD        bitmap      PRELOAD         HIRES\leftd.bmp
+OBM_UPARROW         bitmap      PRELOAD         HIRES\up.bmp
+OBM_UPARROWD        bitmap      PRELOAD         HIRES\upd.bmp
+OBM_DNARROW         bitmap      PRELOAD         HIRES\down.bmp
+OBM_DNARROWD        bitmap      PRELOAD         HIRES\downd.bmp
+OBM_CLOSE           bitmap      PRELOAD         HIRES\sysmenu.bmp
+OBM_CHECK           bitmap                      HIRES\ocheck.bmp
+OBM_BTSIZE          bitmap                      HIRES\obtsize.bmp
+OBM_SIZE            bitmap                      HIRES\osize.bmp
+OBM_CHECKBOXES      bitmap                      HIRES\obutton.bmp
+OBM_BTNCORNERS      bitmap                      HIRES\obtncorn.bmp
+OBM_COMBO           bitmap                      HIRES\combo.bmp
+OBM_MNARROW         bitmap                      HIRES\mnarrow.bmp
+
+/********************************************************************/
+/* HI RESOLUTION DATA TABLE DEFINITIONS                             */
+/********************************************************************/
+1                   oembin      PRELOAD         HIRES\config.bin
+fonts               oembin      PRELOAD         HIRES\fonts.bin
+2                   oembin                      HIRES\colortab.bin
+
+/********************************************************************/
+/* <KJE04>                                                          */
+/*                                                                  */
+/* HI RESOLUTION 4BPP (16 color) DATA TABLE DEFINITIONS             */
+/*                                                                  */
+/* Note that the below resources have been offset 2000 from         */
+/* the ones defined above.                                          */
+/********************************************************************/
+3001                     oembin  PRELOAD          HIRES\conf4bpp.bin
+

@@ -1,0 +1,9 @@
+swap:  swap.exe
+
+swap.obj: swap.c
+     cl -c -AL -Ox -Zp swap.c
+
+swap.exe: swap.obj
+     link /nod swap,swap,,llibcep doscalls;
+     bind swap.exe apilmr.obj api.lib doscalls.lib
+

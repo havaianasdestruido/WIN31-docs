@@ -1,0 +1,5 @@
+epson control reset physical devmode stubs realize chphys data init
+thinkjet.exe/ALIGN:16
+thinkjet.map/map
+sdllcew libw user gdi /NOD
+thinkjet.def

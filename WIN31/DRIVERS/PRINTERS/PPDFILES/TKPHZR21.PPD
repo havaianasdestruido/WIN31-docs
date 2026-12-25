@@ -1,0 +1,268 @@
+*% Adobe Systems PostScript(R) Printer Description File
+*% For "Phaser II PXi" version 2010.116 
+*% Date: 4 October 1991
+*%
+*% Copyright 1988, 1989, 1990, 1991 Adobe Systems Incorporated.  
+*% All Rights Reserved.
+*% Permission is granted for redistribution of this file as
+*% long as this copyright notice is intact and the contents
+*% of the file is not altered in any way from its original form.
+*%
+*% The byte count of this file should be exactly 010570 or 010862
+*% depending on the filesystem it resides in.
+*%
+*% 
+*FormatVersion: "3.0"
+*FileVersion: "1.0"
+*LanguageVersion: English
+*Product: "(Phaser II PXi)"
+*PSVersion: "(2010.116) 2"
+*NickName: "Tektronix Phaser II PXi"
+
+*% General Information and Defaults ===============
+*FreeVM: "563000"
+*ColorDevice: True
+*VariablePaperSize: False
+*FileSystem: True
+*?FileSystem: "
+save 
+         false (%disk?%)
+        { currentdevparams dup /Writeable known
+           {/Writeable get {pop true} if} {pop} ifelse
+         } 10 string /IODevice resourceforall
+         {(True)}{(False)} ifelse = flush
+restore
+"
+*End
+*Throughput: "1"
+*Password: "0"
+*ExitServer: "
+   count 0 eq
+   { false } { true exch startjob } ifelse
+   not { (WARNING: Cannot modify initial VM.) =
+            (Missing or invalid password.) =
+            (Please contact the author of this software.) = flush quit
+          } if
+"
+*End
+*Reset: "
+   count 0 eq
+   { false } { true exch startjob } ifelse
+   not { (WARNING: Cannot reset printer.) =
+            (Missing or invalid password.) =
+            (Please contact the author of this software.) = flush quit
+          } if
+   systemdict /quit get exec
+   (WARNING : Printer Reset Failed.) = flush
+"
+*End
+
+*DefaultResolution: 300dpi
+*?Resolution: "save
+currentpagedevice /HWResolution get
+aload pop pop
+(                      ) cvs print  (dpi) = flush restore"
+*End
+
+*% Halftone Information ===============
+*ScreenFreq: "60.0"
+*ScreenAngle: "54.0"
+*DefaultScreenProc: TekHalftone
+*ScreenProc TekHalftone: "
+[ /DefaultHalftone /Halftone findresource /GraySpotFunction get ] cvx
+"
+*End
+*ScreenProc Line: "{ pop }"
+*ScreenProc Ellipse: "{ dup 5 mul 8 div mul exch dup mul exch add sqrt 1 exch sub }"
+
+*DefaultTransfer: Null
+*Transfer Null: "{ }"
+*Transfer Null.Inverse: "{ 1 exch sub }"
+
+*% Paper Handling ===================
+*% Use these entries to set paper size most of the time.
+*DefaultPageSize: Letter
+*PageSize Letter: "2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*PageSize Legal: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageSize A4: "2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*PageSize A4Extra:"2 dict dup /PageSize [595 1008] put dup /ImagingBBox null put setpagedevice"
+*?PageSize: "
+save currentpagedevice /PageSize get aload pop 
+2 copy gt {exch} if (Unknown)
+5 dict
+dup [612 792] (Letter) put
+dup [612 1008] (Legal) put
+dup [595 842] (A4) put
+dup [595 1008] (A4Extra) put
+{ exch aload pop 4 index sub abs 5 le exch 5 index sub abs 5 le and 
+        { exch pop exit } { pop } ifelse
+} bind forall = flush pop pop
+restore"
+*End
+
+*DefaultPageRegion: Letter
+*PageRegion Letter: "2 dict dup /PageSize [612 792] put dup /ImagingBBox null put setpagedevice"
+*PageRegion Legal: "2 dict dup /PageSize [612 1008] put dup /ImagingBBox null put setpagedevice"
+*PageRegion A4: "2 dict dup /PageSize [595 842] put dup /ImagingBBox null put setpagedevice"
+*PageRegion A4Extra:"2 dict dup /PageSize [595 1008] put dup /ImagingBBox null put setpagedevice"
+
+*% The following entries provide information about specific paper keywords.
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "13 76 596 710"
+*ImageableArea Legal: "13 111 596 889"
+*ImageableArea A4: "14 77 581 761"
+*ImageableArea A4Extra: "14 179 581 1008"
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+
+*% These provide the physical dimensions of the paper (by keyword)
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension A4: "595 842"
+*PaperDimension A4Extra: "595 1008"
+
+*DefaultOutputBin: OnlyOne
+*DefaultInputSlot: OnlyOne
+*DefaultManualFeed: False
+*DefaultOutputOrder: Normal
+*OutputOrder Normal: ""
+*OutputOrder Reverse: ""
+*DefaultCollator: None
+*DefaultSorter: None
+*DefaultDuplex: None
+
+*% Font Information =====================
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" 
+*Font AvantGarde-BookOblique: Standard "(001.002)" 
+*Font AvantGarde-Demi: Standard "(001.003)" 
+*Font AvantGarde-DemiOblique: Standard "(001.003)" 
+*Font Bookman-Demi: Standard "(001.003)" 
+*Font Bookman-DemiItalic: Standard "(001.003)" 
+*Font Bookman-Light: Standard "(001.003)" 
+*Font Bookman-LightItalic: Standard "(001.003)" 
+*Font Courier: Standard "(002.003)" 
+*Font Courier-Bold: Standard "(002.003)" 
+*Font Courier-BoldOblique: Standard "(002.003)" 
+*Font Courier-Oblique: Standard "(002.003)" 
+*Font Helvetica: Standard "(001.006)" 
+*Font Helvetica-Bold: Standard "(001.007)" 
+*Font Helvetica-BoldOblique: Standard "(001.007)" 
+*Font Helvetica-Condensed: Standard "(001.001)" 
+*Font Helvetica-Condensed-Bold: Standard "(001.002)" 
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)" 
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)" 
+*Font Helvetica-Narrow: Standard "(001.006)" 
+*Font Helvetica-Narrow-Bold: Standard "(001.007)" 
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)" 
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)" 
+*Font Helvetica-Oblique: Standard "(001.006)" 
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" 
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" 
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" 
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" 
+*Font Palatino-Bold: Standard "(001.005)" 
+*Font Palatino-BoldItalic: Standard "(001.005)" 
+*Font Palatino-Italic: Standard "(001.005)" 
+*Font Palatino-Roman: Standard "(001.005)" 
+*Font Symbol: Special "(001.007)" 
+*Font Times-Bold: Standard "(001.007)" 
+*Font Times-BoldItalic: Standard "(001.009)" 
+*Font Times-Italic: Standard "(001.007)" 
+*Font Times-Roman: Standard "(001.007)" 
+*Font ZapfChancery-MediumItalic: Standard "(001.006)" 
+*Font ZapfDingbats: Special "(001.004)" 
+
+*?FontQuery: "
+   save  
+   { count 1 gt
+      { exch dup 127 string cvs (/) print print (:) print
+       /Font resourcestatus {pop pop (Yes)} {(No)} ifelse = 
+      } { exit } ifelse
+   } bind loop
+   (*) = flush
+   restore"
+*End
+
+*?FontList: "
+   save (*) {cvn ==} 128 string /Font resourceforall
+   (*) = flush restore"
+*End
+
+*% Printer Messages (verbatim from printer):
+*Message: "%%[ exitserver: permanent state may be changed ]%%"
+*Message: "%%[ Flushing: rest of job (to end-of-file) will be ignored ]%%"
+*Message: "\FontName\ not found, using Courier"
+
+*% Status (format: %%[ status: <one of these> ]%% )
+*Status: "initializing"
+*Status: "idle"
+*Status: "holding"
+*Status: "busy"
+*Status: "waiting"
+*Status: "printing"
+*%WARNING: /printererror does not exist in statusdict
+
+*% Input Sources (format: %%[ status: <stat>; source: <one of these> ]%% )
+*Source: "Serial"
+*Source: "LocalTalk"
+*Source: "Parallel"
+*Source: "Internal"
+
+*% Printer Error (format: %%[ PrinterError: <one of these> ]%%)
+*PrinterError: "printer is warming up"
+*PrinterError: "printer is not ready"
+*PrinterError: "out of paper"
+*PrinterError: "paper jam"
+*PrinterError: "paper jam at entry"
+*PrinterError: "out of ribbon"
+*PrinterError: "ribbon jam"
+*PrinterError: "cover is open"
+*PrinterError: "thermal head temperature"
+*PrinterError: "internal interface error"
+*PrinterError: "print engine failure"
+
+*DefaultColorSep: ProcessBlack.60lpi.300dpi/60 lpi / 300 dpi
+
+*InkName: ProcessBlack/Process Black
+*InkName: CustomColor/Custom Color
+*InkName: ProcessCyan/Process Cyan
+*InkName: ProcessMagenta/Process Magenta
+*InkName: ProcessYellow/Process Yellow
+
+*%  For 60 lpi / 300 dpi ================================
+
+*ColorSepScreenAngle ProcessBlack.60lpi.300dpi/60 lpi / 300 dpi: "54.0"
+*ColorSepScreenAngle CustomColor.60lpi.300dpi/60 lpi / 300 dpi: "54.0"
+*ColorSepScreenAngle ProcessCyan.60lpi.300dpi/60 lpi / 300 dpi: "54.0"
+*ColorSepScreenAngle ProcessMagenta.60lpi.300dpi/60 lpi / 300 dpi: "54.0"
+*ColorSepScreenAngle ProcessYellow.60lpi.300dpi/60 lpi / 300 dpi: "54.0"
+
+*ColorSepScreenFreq ProcessBlack.60lpi.300dpi/60 lpi / 300 dpi: "60.0"
+*ColorSepScreenFreq CustomColor.60lpi.300dpi/60 lpi / 300 dpi: "60.0"
+*ColorSepScreenFreq ProcessCyan.60lpi.300dpi/60 lpi / 300 dpi: "60.0"
+*ColorSepScreenFreq ProcessMagenta.60lpi.300dpi/60 lpi / 300 dpi: "60.0"
+*ColorSepScreenFreq ProcessYellow.60lpi.300dpi/60 lpi / 300 dpi: "60.0"
+
+*%  For 80 lpi / 300 dpi ================================
+
+*ColorSepScreenAngle ProcessBlack.80lpi.300dpi/80 lpi / 300 dpi: "33.0"
+*ColorSepScreenAngle CustomColor.80lpi.300dpi/80 lpi / 300 dpi: "33.0"
+*ColorSepScreenAngle ProcessCyan.80lpi.300dpi/80 lpi / 300 dpi: "33.0"
+*ColorSepScreenAngle ProcessMagenta.80lpi.300dpi/80 lpi / 300 dpi: "33.0"
+*ColorSepScreenAngle ProcessYellow.80lpi.300dpi/80 lpi / 300 dpi: "33.0"
+
+*ColorSepScreenFreq ProcessBlack.80lpi.300dpi/80 lpi / 300 dpi: "80.0"
+*ColorSepScreenFreq CustomColor.80lpi.300dpi/80 lpi / 300 dpi: "80.0"
+*ColorSepScreenFreq ProcessCyan.80lpi.300dpi/80 lpi / 300 dpi: "80.0"
+*ColorSepScreenFreq ProcessMagenta.80lpi.300dpi/80 lpi / 300 dpi: "80.0"
+*ColorSepScreenFreq ProcessYellow.80lpi.300dpi/80 lpi / 300 dpi: "80.0"
+
+*% end of PPD file for Tektronix Phaser II PXi

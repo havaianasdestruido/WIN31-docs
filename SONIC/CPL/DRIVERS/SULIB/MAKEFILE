@@ -1,0 +1,47 @@
+!if !("$(DEBUG)" == "NO")
+
+CC   = cl -c -W2 -AS -Gsw -Zip -Od  -DDEBUG
+
+!else
+
+CC   = cl -c -W2 -AS -Gsw -Zdp -Od 
+
+!endif
+
+MASM = masm -Mx -Zi -t
+NAME = sulib
+
+OBJ = infparse.obj dos.obj copy.obj exe.obj
+
+C   = $(C) -NT _$(SEG) $*.c
+ASM = $(MASM) -DSEGNAME=$(SEG) $*.asm ;
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(MASM) $*;
+
+goal: $(NAME).lib
+
+$(NAME).lib: $(OBJ)
+	del $(NAME).lib
+        lib $(NAME).lib +$(OBJ) ;
+
+clean:
+	del *.lib
+	del *.res
+	del *.obj
+	del *.map
+	del *.sym
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  

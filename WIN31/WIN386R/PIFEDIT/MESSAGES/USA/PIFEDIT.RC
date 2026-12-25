@@ -1,0 +1,429 @@
+#include "pif.h"
+
+#include "pifedit.rcv"
+
+ID_PIFICON  ICON PRELOAD   PIFEDIT.ICO
+
+/*
+ * HACK ALERT. in order to allow Alt+Mnemonic work for menus even
+ * though pifedit is actually a dialog box, we must test all
+ * WM_SYSCHAR messages to see if we should bypass the dialog manager.
+ * In PifMenuMnemonic() we test for the mnemonic characters which are
+ * defined in the string table to be the mnemonics used here: F,O,M.  If
+ * this is changed when translated,or more menus are added in the future,
+ * make sure to change the defines in pif.h and the procedure
+ * PifMenuMnemonic().
+ *
+ * NOTE TO TRANSLATORS: WHEN YOU TRANSLATE THESE MENU ITEMS MAKE SURE YOU
+ *                      ALSO TRANSLATE THE SINGLE CHARACTER STRINGS IN THE
+ *                      STRING TABLE THAT CORRESPOND (MENUMNEMONIC?).
+ *
+ * 07-Jun-1987. davidhab.
+ *
+ */
+ID_PIFMENU  MENU PRELOAD
+{
+    POPUP "&File"
+      BEGIN
+	MENUITEM    "&New",         M_NEW
+	MENUITEM    "&Open...",     M_OPEN
+	MENUITEM    "&Save"         M_SAVE
+	MENUITEM    "Save &As...",  M_SAVEAS
+	MENUITEM    SEPARATOR
+	MENUITEM    "E&xit",        M_EXIT
+      END
+    POPUP "&Mode"
+      BEGIN
+	MENUITEM    "&Standard", M_286
+	MENUITEM    "&386 Enhanced", M_386
+      END
+    POPUP "&Help"
+      BEGIN
+	MENUITEM    "&Contents",                M_INDXHELP
+	MENUITEM    "&Search for Help on...",   M_SHELP
+	MENUITEM    SEPARATOR
+	MENUITEM    "&Standard Options",        M_286HELP
+	MENUITEM    "&386 Enhanced Options",    M_386HELP
+	MENUITEM    "A&dvanced Options",        M_386AHELP
+	MENUITEM    SEPARATOR
+	MENUITEM    "&How to Use Help",         M_HELPHELP
+	MENUITEM    SEPARATOR
+	MENUITEM    "&About PIF Editor...",     M_ABOUT
+      END
+}
+
+pifaccels ACCELERATORS
+BEGIN
+    VK_F1, M_AHELP, VIRTKEY, NOINVERT
+END
+
+/*
+ * This is the special status line text table resource.
+ *
+ * See the definition of the PIFSTATUSITEM structure in PIF.H
+ * All of the strings here are a FIXED LENGTH (PIFSTATUSLEN).
+ *
+ * Any control that has no entry gets the IDI_GENSTAT text. The
+ * IDI_GENSTAT entry MUST BE LAST!!!!
+ *
+ * NOTE that the \0s in the strings are ONE BYTE zeros, but the ,0s
+ * after those are TWO BYTE zeros. Some strings have two \0s in them
+ * to pad to a word boundary.
+ *
+ */
+STATRESOURCE STATRESOURCETYPE DISCARDABLE PRELOAD
+BEGIN
+    IDI_ENAME,		"Press F1 for Help on Program Filename.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_ETITLE, 	"Press F1 for Help on Window Title.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_EPARM,		"Press F1 for Help on Optional Parameters.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    /* INTL IDI_EPATH Used to size main wnd std Right */
+    IDI_EPATH,		"Press F1 for Help on Start-up Directory.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_VMODETXT,	"Press F1 for Help on Video Memory.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_VMODELRGRFX,	"Press F1 for Help on Video Memory.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_VMODEHRGRFX,	"Press F1 for Help on Video Memory.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_MEMREQ, 	"Press F1 for Help on Memory Requirements.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_MEMDES, 	"Press F1 for Help on Memory Requirements.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_EMSREQ, 	"Press F1 for Help on EMS Memory.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_EMSDES, 	"Press F1 for Help on EMS Memory.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_XMAREQ, 	"Press F1 for Help on XMS Memory.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_XMADES, 	"Press F1 for Help on XMS Memory.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_FSCR,		"Press F1 for Help on Display Usage.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_WND,		"Press F1 for Help on Display Usage.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_BACK,		"Press F1 for Help on Execution.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_EXCL,		"Press F1 for Help on Execution.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    /* INTL IDI_EXIT Used to size main wnd Enh Bottom */
+    IDI_EXIT,		"Press F1 for Help on Close Window on Exit.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_ADVANCED,	"Choose the Advanced button for more PIF Editor options.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+
+    IDI_PSTEXT, 	"Press F1 for Help on Video Mode.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_PSGRAPH,	"Press F1 for Help on Video Mode.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_DMCOM1, 	"Press F1 for Help on Directly Modifies.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_DMCOM2, 	"Press F1 for Help on Directly Modifies.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_DMCOM3, 	"Press F1 for Help on Directly Modifies.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_DMCOM4, 	"Press F1 for Help on Directly Modifies.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_DMKBD,		"Press F1 for Help on Directly Modifies.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_SENONE, 	"Press F1 for Help on No Screen Exchange.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_PSNONE, 	"Press F1 for Help on Prevent Program Switch.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_NOSAVVID,	"Press F1 for Help on No Save Screen.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+
+    M_SYSMENUMAIN,	"Move, size, or close window.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_FILEMENU, 	"Open or save PIF.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_MODEMENU, 	"Change PIF Editor settings mode.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_HELPMENU, 	"Get Help.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_SYSMENUADV,	"Move or close window.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_286HELP,		"Display Help contents for standard mode.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_386HELP,		"Display Help contents for enhanced mode.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_386AHELP, 	"Display Help contents for advanced settings.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_INDXHELP, 	"Display Help contents for current mode.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_SHELP,		"Find help topics using keywords.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_HELPHELP, 	"Display introduction to Windows Help.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_OPEN,		"Open a saved PIF.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_SAVE,		"Save PIF.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_NEW,		"Create new PIF.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_SAVEAS,		"Save the PIF using a new name.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_ABOUT,		"Display program information.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_EXIT,		"Quit PIF Editor.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_286,		"Show settings for standard-mode Windows.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    M_386,		"Show settings for 386 enhanced-mode Windows.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    SC_SIZE,		"Change window size.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    SC_MOVE,		"Change window position.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    SC_MINIMIZE,	"Reduce window to an icon.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    SC_MAXIMIZE,	"Enlarge window to full size.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    SC_CLOSE,		"Close window and quit PIF Editor.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    SC_CLOSEADV,	"Close advanced window and discard your changes.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    SC_RESTORE, 	"Restore window to previous size.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    SC_TASKLIST,	"Activate Task List.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+
+    IDI_BPRI,		"Press F1 for Help on Priority.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_FPRI,		"Press F1 for Help on Priority.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_POLL,		"Press F1 for Help on Detect Idle Time.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_EMSLOCKED,	"Press F1 for Help on EMS Memory Locked.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_XMSLOCKED,	"Press F1 for Help on XMS Memory Locked.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_NOHMA,		"Press F1 for Help on Uses High Memory Area.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_VMLOCKED,	"Press F1 for Help on Lock Application Memory.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_TRAPTXT,	"Press F1 for Help on Monitor Ports.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_TRAPLRGRFX,	"Press F1 for Help on Monitor Ports.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_TRAPHRGRFX,	"Press F1 for Help on Monitor Ports.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_TEXTEMULATE,	"Press F1 for Help on Emulate Text Mode.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_RETAINALLO,	"Press F1 for Help on Retain Video Memory.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_INT16PST,	"Press F1 for Help on Allow Fast Paste.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_CLOSE,		"Press F1 for Help on Allow Close When Active.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_ALTTAB, 	"Press F1 for Help on Reserve Shortcut Keys.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_PRTSC,		"Press F1 for Help on Reserve Shortcut Keys.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_ALTENTER,	"Press F1 for Help on Reserve Shortcut Keys.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_ALTESC, 	"Press F1 for Help on Reserve Shortcut Keys.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_ALTPRTSC,	"Press F1 for Help on Reserve Shortcut Keys.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_CTRLESC,	"Press F1 for Help on Reserve Shortcut Keys.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_ALTSPACE,	"Press F1 for Help on Reserve Shortcut Keys.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_HOTKEY, 	"Press F1 for Help on Application Shortcut Key.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDCANCEL,		"Choose Cancel to discard changes and close the Advanced window.\0",0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDI_CANCLOSE,	"Choose Close to close the Advanced window.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    IDOK,		"Choose OK to accept changes and close the Advanced window.\0\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+
+    IDI_GENSTAT,	"Press F1 for PIF Editor Help.\0",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+END
+
+
+STRINGTABLE PRELOAD
+BEGIN
+errTitle,	"PIF Editor"
+errNOEND,	"PIF Editor
+\r\rCannot quit PIF Editor."
+/*
+ * The following two items are the strings passed to COMMDLG for the
+ *   file name list. Please do not be STUPID!!!!! NO, you cannot change
+ *   the PIF file extension to something else by changing the DEF of
+ *   errFlTypePIF. This is simply the text associated with the type, that
+ *   is all!
+ */
+errFlTypePIF,	"PIF Files (*.PIF)"
+errFlTypeAll,	"All Files (*.*)"
+errNoPIFfnf,	"File not found.
+\r\rCheck to ensure the path and filename are correct."
+errNoPIFpnf,	"Path not found.
+\r\rCheck to ensure the path name is correctly specified, and that the file exists."
+errNoFileHnds,	"Insufficient file handles.
+\r\rIncrease the FILES= entry in CONFIG.SYS."
+errNoAcc,	"Access denied.
+\r\rYou cannot access this PIF now. Try again later."
+errSharing,	"Sharing violation.
+\r\rSome other program is accessing this PIF now. Try again later."
+errNoCreate,	"Cannot create PIF.
+\r\rCheck to ensure the disk has available space and the directory is correctly specified."
+errCrtRO,	"This PIF is read-only.
+\r\rYou will have to turn off this file's read-only attribute, or select another name."
+errNoOpen,	"PIF is too large to load.
+\r\rCheck to ensure the file is a PIF."
+errMmMaxMin386, "Windows KB Desired memory less than KB Required memory.
+\r\rEither increase KB Desired memory or decrease KB Required memory."
+errXMSMaxMin386,"Windows XMS KB Limit memory less than KB Required memory.
+\r\rEither increase XMS KB Limit memory or decrease KB Required memory."
+errXMSMaxMin286,"Windows XMS KB Limit memory less than KB Required memory.
+\r\rEither increase XMS KB Limit memory or decrease KB Required memory."
+errEMMMaxMin386,"Windows EMS KB Limit memory less than KB Required memory.
+\r\rEither increase EMS KB Limit memory or decrease KB Required memory."
+/*
+ * errEMMMaxMin286,"Windows EMS KB Limit memory less than KB Required memory;
+ * \r\reither increase EMS KB Limit memory or decrease KB Required memory."
+ * PIFOLDFIL2,"This file is a Windows 3.00 PIF. If you save it, the PIF editor will convert it to the new Windows 3.10 PIF format."
+ */
+errHiLow,	"The PIF you are editing is damaged.
+\r\rCreate and save the file again."
+warSave,	"Save current changes?"
+EINSMEMORY,	"Insufficient memory to perform this operation.
+\r\rClose one or more Windows applications to increase available memory."
+EINVALIDFILE,	"Invalid filename.
+\r\rCheck to ensure the filename has no more than 8 characters followed by a period and a 3-letter extension."
+errDiskFull,	"Insufficient disk space.
+\r\rDelete one or more files to increase available disk space, and then try again."
+IABOUT, 	"About..."
+errBadExt,	"Invalid extension in program name.
+\r\rCheck to ensure the extension is .EXE, .COM, or .BAT. Choose OK to ignore this error."
+errBadProgram,	"Invalid program filename.
+\r\rCheck to ensure the name includes no more than 8 valid characters. Choose OK to ignore this error."
+errBadNumberMR, "Numbers entered are invalid.
+\r\rKB Required numbers must be -1, or between 0 and 640."
+errBadNumberMD, "Numbers entered are invalid.
+\r\rKB Desired numbers must be -1, or between 0 and 640."
+errBadNumberP,	"Numbers entered are invalid.
+\r\rPriorities must be between 1 and 10000."
+errBadNumberXEMSR, "Numbers entered are invalid.
+\r\rKB Required numbers must be between 0 and 16384."
+errBadNumberXEMSD, "Numbers entered are invalid.
+\r\rKB Limit numbers must be -1, or between 0 and 16384."
+IS386,"Windows is not running in 386 enhanced mode. The PIF information you enter may not be appropriate. Are you sure you want to switch to this mode?"
+IS286,"Windows is not running in standard mode. The PIF information you enter may not be appropriate. Are you sure you want to switch to this mode?"
+PIFCAPTION,	"PIF Editor - "
+PIFCAPTIONADV,	"Advanced Options"
+PIFBADFIL,"This is an invalid Windows PIF. If you save it, PIF Editor will convert it and information not relevant to Windows may be lost."
+PIFOLDFIL,"This file is an old Windows PIF. If you save it, PIF Editor will convert it to the new PIF format."
+WARNCLOSE,"Allowing applications to be closed when active can result in loss of data, and damage to your disk. Are you sure you want to allow this?"
+NONE,		"None"
+BADHK,		"Invalid shortcut key.
+\r\rPress F1 to determine valid keys or consult your documentation."
+errWrongExt,"This file does not have the .PIF filename extension. Are you sure you want to open this file?"
+WININISECT,	"PIFEDIT"
+WININIADV,	"advanced"
+WININION,	"yes"
+MENUMNEMONIC1,	"F"
+MENUMNEMONIC2,	"M"
+MENUMNEMONIC3,	"H"
+/* This is the char used to separate elements in the Shortcut Key control */
+KEYSEPCHAR,	"+"
+NOMODE386,	"Cannot switch to 386 enhanced mode."
+NOMODE286,	"Cannot switch to standard mode."
+NOTITLE,	"(Untitled)"
+PIFCANCELSTRNG, "Cancel"
+PIFDONESTRNG,	"Close"
+END
+
+ID_PIF386TEMPLATE  DIALOG PRELOAD 0, 0, 252, 158
+STYLE  WS_CHILD | DS_LOCALEDIT
+FONT 8,"HELV"
+BEGIN
+    LTEXT    "&Program Filename:",   900,            6,  4,  80, 10
+    EDITTEXT                         IDI_ENAME,     88,  2, 152, 12, WS_TABSTOP | WS_GROUP | ES_AUTOHSCROLL | ES_OEMCONVERT
+
+    LTEXT    "Window &Title:",       901,            6, 19,  80, 10
+    EDITTEXT                         IDI_ETITLE,    88, 17, 120, 12, WS_TABSTOP | WS_GROUP | ES_AUTOHSCROLL
+
+    LTEXT    "&Optional Parameters:",902,            6, 34,  80, 10
+    EDITTEXT                         IDI_EPARM,     88, 32, 152, 12, WS_TABSTOP | WS_GROUP | ES_AUTOHSCROLL | ES_OEMCONVERT
+
+    LTEXT    "&Start-up Directory:", 903,            6, 49,  80, 10
+    EDITTEXT                         IDI_EPATH,     88, 47, 152, 12, WS_TABSTOP | WS_GROUP | ES_AUTOHSCROLL | ES_OEMCONVERT
+
+    LTEXT       "&Video Memory:",           921,     6, 65,  56, 10
+    RADIOBUTTON "Text",            IDI_VMODETXT,    69, 63,  28, 12, WS_TABSTOP | WS_GROUP
+    RADIOBUTTON "Low Graphics", IDI_VMODELRGRFX,   109, 63,  60, 12
+    RADIOBUTTON "High Graphics",IDI_VMODEHRGRFX,   177, 63,  64, 12
+
+    LTEXT "Memory Requirements:",    904,            6, 78,  82, 10
+    LTEXT "KB &Required",            905,           89, 78,  50, 10
+    EDITTEXT                         IDI_MEMREQ,   144, 76,  18, 12, WS_TABSTOP | WS_GROUP
+    LTEXT "KB &Desired",             906,          170, 78,  41, 10
+    EDITTEXT                         IDI_MEMDES,   222, 76,  18, 12, WS_TABSTOP | WS_GROUP
+
+    LTEXT       "EMS Memory:",       909,            6, 92,  56, 10
+    LTEXT       "&KB Required",      910,           89, 92,  46, 10
+    EDITTEXT                  IDI_EMSREQ,          136, 91,  28, 12, WS_TABSTOP | WS_GROUP
+    LTEXT       "KB &Limit",         911,          170, 92,  30, 10
+    EDITTEXT                  IDI_EMSDES,          212, 91,  28, 12, WS_TABSTOP | WS_GROUP
+
+    LTEXT       "XMS Memory:",       912,            6,107,  56, 10
+    LTEXT       "KB Re&quired",      913,           89,107,  46, 10
+    EDITTEXT                  IDI_XMAREQ,          136,106,  28, 12, WS_TABSTOP | WS_GROUP
+    LTEXT       "KB L&imit",         914,          170,107,  30, 10
+    EDITTEXT                  IDI_XMADES,          212,106,  28, 12, WS_TABSTOP | WS_GROUP
+
+    LTEXT "Display Usage:",          907,            6,121,  56, 10
+    RADIOBUTTON "F&ull Screen",      IDI_FSCR,      63,120,  55, 12, WS_TABSTOP | WS_GROUP
+    RADIOBUTTON "&Windowed",         IDI_WND,       63,132,  48, 12
+
+    LTEXT "Execution:",              915,          149,121,  38, 10
+    /* INTL IDI_BACK Used to size main wnd Enh Right */
+    CHECKBOX "&Background",	     IDI_BACK,	   190,120,  51, 12, WS_TABSTOP | WS_GROUP
+    CHECKBOX "&Exclusive",           IDI_EXCL,     190,132,  50, 12, WS_TABSTOP
+
+    CHECKBOX "&Close Window on Exit",IDI_EXIT,       6, 144, 97, 12, WS_TABSTOP | WS_GROUP
+    PUSHBUTTON "&Advanced...",       IDI_ADVANCED, 125, 143, 52, 14, WS_TABSTOP | WS_GROUP
+END
+
+ID_PIF386ADVTEMPLT  DIALOG  05, 20, 290, 201
+STYLE  DS_LOCALEDIT | WS_OVERLAPPED | WS_CAPTION | WS_DLGFRAME | WS_SYSMENU
+FONT 8,"HELV"
+BEGIN
+    GROUPBOX    "Multitasking Options",             143,    3,  3,219, 39, WS_GROUP
+
+    LTEXT       "&Background Priority:",            908,    6, 15, 73, 10
+    EDITTEXT                                   IDI_BPRI,   80, 14, 28, 12, WS_TABSTOP | WS_GROUP
+
+    LTEXT       "&Foreground Priority:",            916,  113, 15, 73, 10
+    EDITTEXT                                   IDI_FPRI,  187, 14, 28, 12, WS_TABSTOP | WS_GROUP
+
+    CHECKBOX    "&Detect Idle Time",           IDI_POLL,   76, 28, 76, 12, WS_TABSTOP | WS_GROUP
+
+
+    GROUPBOX    "Memory Options",                   144,    3, 43,256, 38, WS_GROUP
+
+    CHECKBOX    "EMS Memory Loc&ked",     IDI_EMSLOCKED,   22, 54,100, 12, WS_TABSTOP | WS_GROUP
+
+    CHECKBOX    "XMS Memory L&ocked",     IDI_XMSLOCKED,  147, 54,100, 12, WS_TABSTOP
+
+    CHECKBOX    "Uses &High Memory Area",     IDI_NOHMA,   22, 66,107, 12, WS_TABSTOP
+    CHECKBOX    "&Lock Application Memory",IDI_VMLOCKED,  147, 66,108, 12, WS_TABSTOP
+
+
+    GROUPBOX    "Display Options",                  145,    3, 82,256, 38, WS_GROUP
+
+    LTEXT       "Monitor Por&ts:",                  924,    6, 94, 56, 10
+    CHECKBOX    "Text",                     IDI_TRAPTXT,   76, 92, 28, 12, WS_TABSTOP | WS_GROUP
+    CHECKBOX    "Low Graphics",          IDI_TRAPLRGRFX,  116, 92, 60, 12
+    CHECKBOX    "High Graphics",         IDI_TRAPHRGRFX,  184, 92, 64, 12
+
+    CHECKBOX    "&Emulate Text Mode",   IDI_TEXTEMULATE,   47,105, 85, 12, WS_TABSTOP
+    CHECKBOX    "Retain Video &Memory",  IDI_RETAINALLO,  136,105, 92, 12, WS_TABSTOP
+
+
+    /* INTL IDI_OTHGRP Used to Size adv wnd Bottom & Right*/
+    GROUPBOX	"Other Options",	     IDI_OTHGRP,    3,121,256, 81, WS_GROUP
+
+    CHECKBOX    "Allow Fast &Paste",       IDI_INT16PST,    6,131, 74, 12, WS_TABSTOP | WS_GROUP
+    CHECKBOX    "Allow &Close When Active",   IDI_CLOSE,  146,131,103, 12, WS_TABSTOP
+
+    LTEXT       "Reserve &Shortcut Keys:",          918,    6,146, 88, 10
+    CHECKBOX    "Alt+Tab",                   IDI_ALTTAB,   95,145, 40, 12, WS_TABSTOP | WS_GROUP
+    CHECKBOX    "PrtSc",                      IDI_PRTSC,   95,157, 33, 12, WS_TABSTOP
+    CHECKBOX    "Alt+Enter",               IDI_ALTENTER,   95,169, 47, 12, WS_TABSTOP
+    CHECKBOX    "Alt+Esc",                   IDI_ALTESC,  139,145, 39, 12, WS_TABSTOP
+
+    /* INTL IDI_ALTPRTSC	Used to size main wnd std Bottom */
+    CHECKBOX	"Alt+PrtSc",		   IDI_ALTPRTSC,  139,157, 45, 12, WS_TABSTOP
+    CHECKBOX    "Ctrl+Esc",                 IDI_CTRLESC,  188,145, 43, 12, WS_TABSTOP
+    CHECKBOX    "Alt+Space",               IDI_ALTSPACE,  188,157, 49, 12, WS_TABSTOP
+
+    LTEXT "&Application Shortcut Key:",             917,    6,185, 96, 10
+    CONTROL "", IDI_HOTKEY, "PifHKy", WS_BORDER | WS_TABSTOP | WS_CHILD | WS_GROUP,  103, 184, 116, 12
+
+
+    DEFPUSHBUTTON "OK",                            IDOK,  227,  8, 32, 14, WS_TABSTOP | WS_GROUP
+    PUSHBUTTON    "Close",                     IDCANCEL,  227, 27, 32, 14, WS_TABSTOP
+END
+
+ID_PIF286TEMPLATE  DIALOG PRELOAD 0, 0, 261, 180
+STYLE  WS_CHILD | DS_LOCALEDIT
+FONT 8,"HELV"
+BEGIN
+    LTEXT       "&Program Filename:",     900,           6,   4,  80, 10
+    EDITTEXT                              IDI_ENAME,    90,   2, 152, 12, WS_TABSTOP | WS_GROUP | ES_AUTOHSCROLL | ES_OEMCONVERT
+
+    LTEXT       "Window &Title:",         901,           6,  19,  80, 10
+    EDITTEXT                              IDI_ETITLE,   90,  17, 120, 12, WS_TABSTOP | WS_GROUP | ES_AUTOHSCROLL
+
+    LTEXT       "&Optional Parameters:",  902,           6,  34,  80, 10
+    EDITTEXT                              IDI_EPARM,    90,  32, 152, 12, WS_TABSTOP | WS_GROUP | ES_AUTOHSCROLL | ES_OEMCONVERT
+
+    LTEXT       "&Start-up Directory:",   903,           6,  49,  80, 10
+    EDITTEXT                              IDI_EPATH,    90,  47, 152, 12, WS_TABSTOP | WS_GROUP | ES_AUTOHSCROLL | ES_OEMCONVERT
+
+    LTEXT       "&Video Mode:",           930,           6,  63,  53, 10
+    RADIOBUTTON "Text",                   IDI_PSTEXT,   90,  62,  37, 12, WS_TABSTOP | WS_GROUP
+    RADIOBUTTON "Graphics/Multiple Text", IDI_PSGRAPH, 128,  62, 108, 12
+
+    LTEXT       "Memory Requirements:",   904,           6,  77,  83, 10
+    LTEXT       "KB &Required",           905,          90,  77,  45, 10
+    EDITTEXT                              IDI_MEMREQ,  136,  76,  18, 12, WS_TABSTOP | WS_GROUP
+
+    LTEXT       "XMS Memory:",            912,           6,  92,  56, 10
+    LTEXT       "KB Re&quired",           913,          90,  92,  45, 10
+    EDITTEXT                              IDI_XMAREQ,  136,  91,  28, 12, WS_TABSTOP | WS_GROUP
+    LTEXT       "KB L&imit",              914,         176,  92,  29, 10
+    EDITTEXT                              IDI_XMADES,  206,  91,  28, 12, WS_TABSTOP | WS_GROUP
+
+/*
+ *   LTEXT       "EMS Memory:",            909,           6, 106,  56, 10
+ *   LTEXT       "KB Require&d",           910,          90, 106,  45, 10
+ *   EDITTEXT                              IDI_EMSREQ,  136, 105,  28, 12, WS_TABSTOP | WS_GROUP
+ *   LTEXT       "KB &Limit",              911,         176, 106,  29, 10
+ *   EDITTEXT                              IDI_EMSDES,  206, 105,  28, 12, WS_TABSTOP | WS_GROUP
+ */
+
+    LTEXT       "Directly Modifies:",     907,           6, 107,  70, 10
+    CHECKBOX    "COM&1",                  IDI_DMCOM1,   90, 106,  46, 12, WS_TABSTOP | WS_GROUP
+    CHECKBOX    "COM&2",                  IDI_DMCOM2,   90, 118,  46, 12, WS_TABSTOP
+    CHECKBOX    "COM&3",                  IDI_DMCOM3,  139, 106,  41, 12, WS_TABSTOP
+    CHECKBOX    "COM&4",                  IDI_DMCOM4,  139, 118,  43, 12, WS_TABSTOP
+    CHECKBOX    "&Keyboard",              IDI_DMKBD,   188, 106,  46, 12, WS_TABSTOP
+
+    CHECKBOX    "No Screen &Exchange",    IDI_SENONE,    6, 130,  92, 12, WS_TABSTOP | WS_GROUP
+    CHECKBOX    "Prevent Program S&witch",IDI_PSNONE,  122, 130, 105, 12, WS_TABSTOP
+    CHECKBOX    "&Close Window on Exit",  IDI_EXIT,      6, 142,  97, 12, WS_TABSTOP
+    CHECKBOX    "&No Save Screen",        IDI_NOSAVVID,122, 142,  97, 12, WS_TABSTOP
+
+    LTEXT       "Reserve Shortc&ut Keys:",918,           6, 156,  83, 10
+    CHECKBOX    "Alt+Tab",                IDI_ALTTAB,   90, 155,  40, 12, WS_TABSTOP | WS_GROUP
+    CHECKBOX    "PrtSc",                  IDI_PRTSC,    90, 167,  33, 12, WS_TABSTOP
+    CHECKBOX    "Alt+Esc",                IDI_ALTESC,  139, 155,  39, 12, WS_TABSTOP
+    CHECKBOX    "Alt+PrtSc",              IDI_ALTPRTSC,139, 167,  45, 12, WS_TABSTOP
+    CHECKBOX    "Ctrl+Esc",               IDI_CTRLESC, 188, 155,  43, 12, WS_TABSTOP
+END

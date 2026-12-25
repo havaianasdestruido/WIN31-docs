@@ -1,0 +1,48 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR SDVXD
+#
+#==============================================================================
+
+!IFNDEF LANG
+RES_DIR=..\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\drivers\dos\bambi
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+DOCFILE = VXDDOC.TXT
+
+DEVICE      = SDVXD
+VERSION     = 2.0
+LINK            = link386 /NOI /NOD /MAP /NOPACKCODE
+ASM     = masm5 -Mx -t -p
+
+#******************************************************************************
+#                DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+sdvxd.386 sdvxd.obj sdvxd.lst: sdvxd.asm shell.inc debug.inc vmm.inc shellfsc.inc
+
+sdvxdtxt.obj sdvxdtxt.lst: sdvxdtxt.asm vmm.inc
+
+OBJS =  sdvxd.obj sdvxdtxt.obj 
+
+sdvxdtxt.asm: $(RES_DIR)\sdvxdtxt.asm
+	copy    $(RES_DIR)\sdvxdtxt.asm .
+
+.asm.obj:
+	$(ASM) $*.asm;
+
+SDVXD.386: SDVXD.def $(OBJS)
+	$(LINK) @<<
+sdvxd.obj+sdvxdtxt.obj
+SDVXD.386 
+SDVXD.map
+,
+SDVXD.def
+<<
+	addhdr SDVXD.386
+	copy sdvxd.386 ..\smartdrv.exe
+

@@ -1,0 +1,17 @@
+/********************************************************************/
+/*        COURF.RCV                                                 */
+/*        Version control data generated from layouts.dat           */
+/********************************************************************/
+#include <version.h>
+
+
+#define VER_FILETYPE			VFT_FONT
+#define VER_FILESUBTYPE			VFT2_FONT_RASTER
+#define VER_FILEDESCRIPTION_STR		"Courier font 10"
+#define VER_INTERNALNAME_STR		"12"
+#define VER_LEGALCOPYRIGHT_YEARS	"15 (8514/a resolution)"
+#define VER_ORIGINALFILENAME_STR	"COURF.FON"
+
+
+
+#include <common.ver>

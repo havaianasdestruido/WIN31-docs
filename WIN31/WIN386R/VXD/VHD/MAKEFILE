@@ -1,0 +1,41 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VHD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = VHD
+VERSION     = 3.00
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vhd.obj vhd.lst: vhd.asm ..\..\include/vhd.inc ..\..\include/smartdrv.inc \
+	 ..\..\include/vdmad.inc ..\..\include/sysinfo.inc \
+	 ..\..\include/debug.inc ..\..\include/vtd.inc ..\..\include/vpicd.inc \
+	 ..\..\include/vmm.inc
+
+vhdtext.obj vhdtext.lst: vhdtext.asm ..\..\include/vmm.inc
+
+OBJS =  vhd.obj vhdtext.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VHD.386: VHD.def version   $(OBJS)
+        $(LINK) @<<
+vhd.obj+vhdtext.obj
+$(ROOT)\VHD.386 $(LFLAGS)
+VHD.map
+
+VHD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VHD.386

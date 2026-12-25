@@ -1,0 +1,151 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989-1990.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Windows Layer (windows version)
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#		     Added fontlyr.c on 03/29/89 by Maha
+#		     Added textout.c on 06/23/89 by Maha
+#		     PASCAL type compiler switch is added
+#		     New makefile process
+#        Removed string.asm
+#        Removed SCRAP.* from the make
+#        Removed CBT.OBJ from the make (#1005)
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: winpmlyr.def
+!ENDIF
+
+# WINPMLAYEROBJ_WIN - object files which make up the windows layer
+#
+WINPMLAYEROBJ_WIN    = $(WINLIBDIR)\assertf.obj\
+		  $(WINLIBDIR)\cursor.obj\
+		  $(WINLIBDIR)\failallo.obj\
+		  $(WINLIBDIR)\fontlyr.obj\
+		  $(WINLIBDIR)\genmsg.obj\
+		  $(WINLIBDIR)\mem.obj\
+		  $(WINLIBDIR)\mem2.obj\
+		  $(WINLIBDIR)\misclyr.obj\
+                  $(WINLIBDIR)\qvccopy.obj\
+		  $(WINLIBDIR)\scrollbr.obj\
+		  $(WINLIBDIR)\str.obj\
+		  $(WINLIBDIR)\sgl.obj\
+		  $(WINLIBDIR)\textout.obj\
+		  $(WINLIBDIR)\dll.obj\
+		  $(WINLIBDIR)\button.obj\
+		  $(WINLIBDIR)\imbed.obj\
+      $(WINLIBDIR)\srchmod.obj\
+      $(WINLIBDIR)\pal.obj\
+		  $(WINLIBDIR)\lmem.obj
+
+WINPMLAYEROBJ_PM = $(WINPMLAYEROBJ_WIN:winlib=pmlib)
+
+!IFDEF PROJECT
+# targets
+#
+#   winpmlyr:	library of winpmlayer code
+#
+winpmlyr.def:	winpmlyr
+
+winpmlyr: winpmlyr.win winpmlyr.pm
+
+winpmlyr.win: $(WINLIBDIR)\wpmlayer.lib
+
+$(WINLIBDIR)\wpmlayer.lib: $(WINPMLAYEROBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+# object file dependencies & non-standard build commands
+#
+winincs:  h_winspc.win
+$(WINLIBDIR)\assertf.obj:     winincs $(WINPMLAYER)\assertf.c h_assert.win
+$(WINLIBDIR)\button.obj:      winincs h_button.win h_mem.win h_genmsg.win
+$(WINLIBDIR)\cursor.obj:      winincs $(WINPMLAYER)\cursor.c h_cursor.win h_de.win \
+                              h_res.win
+$(WINLIBDIR)\dll.obj:         winincs h_assert.win
+$(WINLIBDIR)\fontlyr.obj:     winincs $(WINPMLAYER)\fontlyr.c $(WINPMLAYER)\fontlyr.h h_winspc.win h_de.win h_assert.win h_mem.win h_font.win h_txtout.win h_fs.win
+$(WINLIBDIR)\genmsg.obj:      winincs $(WINPMLAYER)\genmsg.c $(GENMSG)
+$(WINLIBDIR)\imbed.obj:       winincs h_assert.win h_dll.win \
+                              h_imbed.win h_de.win h_sgl.win h_llfile.win
+$(WINLIBDIR)\mem.obj:	      winincs $(WINPMLAYER)\mem.c h_mem.win h_assert.win
+$(WINLIBDIR)\mem2.obj:	      winincs $(WINPMLAYER)\mem2.c h_mem.win h_assert.win
+$(WINLIBDIR)\misclyr.obj:     winincs $(WINPMLAYER)\misclyr.c h_msclyr.win \
+                              h_assert.win h_de.win h_llfile.win
+$(WINLIBDIR)\qvccopy.obj:     winincs h_mem.win
+$(WINLIBDIR)\scrollbr.obj:    winincs $(WINPMLAYER)\scrollbr.c h_scroll.win h_assert.win
+$(WINLIBDIR)\sgl.obj:	      winincs h_de.win h_sgl.win h_assert.win \
+			      $(WINPMLAYER)\fontlyr.h
+$(WINLIBDIR)\str.obj:	      winincs $(WINPMLAYER)\str.c h_str.win
+$(WINLIBDIR)\textout.obj:     winincs $(WINPMLAYER)\textout.c $(WINPMLAYER)\fontlyr.h  h_winspc.win h_de.win h_assert.win h_mem.win h_font.win h_txtout.win h_fs.win h_res.win
+
+!ENDIF
+
+# inference rules
+#
+{$(WINPMLAYER)}.c{$(WINLIBDIR)}.obj:
+	cd $(WINPMLAYER)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(WINPMLAYER)}.asm{$(WINLIBDIR)}.obj:
+	cd $(WINPMLAYER)
+	$(ASM) $(AFLAGS) $(<F),$@;
+
+!IFDEF CLEAN
+# cleaning target
+#
+winpmlyr.def:	winpmlyr.cln
+
+winpmlyr.cln:
+	-$(COMSPEC) /c <<wpmclean.$(BAT)
+del $(WINPMLAYEROBJ_WIN: =^
+del )
+del $(WINLIBDIR)\wpmlayer.lib
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+winpmlyr.def:	winpmlyr.tls
+
+winpmlyr.tls:
+	@echo winpmlyr: no winpmlayer tools
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+winpmlyr.def:	winpmlyr.tst
+
+winpmlyr.tst:
+	@echo winpmlayer: currently no winpmlayer tests
+!ENDIF

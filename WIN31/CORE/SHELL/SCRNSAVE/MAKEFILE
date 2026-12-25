@@ -1,0 +1,31 @@
+scrnsave:  default marquee mystify stars flywin
+
+default:  common
+        cd default
+        $(MAKE)
+        cd ..
+
+marquee:  common
+        cd marquee
+        $(MAKE)
+        cd ..
+
+mystify:  common
+        cd mystify
+        $(MAKE)
+        cd ..
+
+stars:  common
+        cd stars
+        $(MAKE)
+        cd ..
+
+flywin:  common
+        cd flywin
+        $(MAKE)
+        cd ..
+
+common:
+        cd common
+        $(MAKE)
+        cd ..

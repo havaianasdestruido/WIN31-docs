@@ -1,0 +1,161 @@
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Basic test of proc1
+Command: proc1(1, 2, 3, 4)
+proc1 1, 2, 3, 4
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Basic test of proc2
+Command: proc2(1, 2, 3, 4):
+proc2 1, 2, 3, 4
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Basic test of proc3
+Command: proc3(1, 2, "life")
+proc3 1, 2, life
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Basic test of proc4
+Command: proc4()
+I am proc4!
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Basic test of proc5
+Command: proc5(`a',"string", "next")
+proc5 a, string, next
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Not enough parameters
+Command: proc1(1)
+',' expected.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Not enough parameters
+Command: proc3(1)
+',' expected.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Too many parameters
+Command: proc3(1,2,3,4)
+Parameter type wrong.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Too many parameters
+Command: proc4(1,2,3,4)
+')' expected.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Multiple calls
+Command: proc4() : proc3(1, 2, "three") : proc5("a", `b', "c") : proc1(11,22,33,44):
+I am proc4!
+proc3 1, 2, three
+proc5 a, b, c
+proc1 11, 22, 33, 44
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Bad type
+Command: proc3("life","death","and everything")
+Parameter type wrong.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Unclosed comment
+Command: proc3(1, 2, "three)
+Missing end quote.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Escaped quote
+Command: proc3(1, 2, "th\"ree")
+proc3 1, 2, th"ree
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Single quotes
+Command: proc3(1, 2, `three'):
+proc3 1, 2, three
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Escaped single quotes
+Command: proc3(1, 2, `th\'ree'):
+proc3 1, 2, th'ree
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Embeded quotes
+Command: proc3(1, 2, `abc`de'fg'):
+proc3 1, 2, abc`de'fg
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Embeded quotes
+Command: proc3(1, 2, `ab\'c`de\'fg'hij'):
+proc3 1, 2, ab'c`de'fg'hij
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Missing end quote
+Command: proc3(1, 2, `ab\'c`de\'fg'hij):
+Missing end quote.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Bad routine name
+Command: 1abcde
+Bad routine name.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Bad routine name
+Command: $abcde
+Bad routine name.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Bad routine name
+Command: proc1$
+Undefined variable
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Unknown routine
+Command: Proc1(1,2,3,4);
+Routine not found.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Internal variable test1
+Command: proc6(hwndApp, "life in the city")
+proc6 660, life in the city
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Internal variable test2
+Command: proc7(hwndApp)
+proc7 660
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Internal variable test3
+Command: proc8("life in the city", hwndApp)
+proc8 life in the city, 660
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Internal variable test4
+Command: proc9(hwndApp, 1, 2)
+proc9 660, 1, 2
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Internal variable test5
+Command: proc10a(hwndApp, hwndApp, hwndApp, hwndApp)
+proc10 660, 660, 660, 660
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Internal variable test6
+Command: proc10b(66)
+',' expected.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Internal variable test7
+Command: proc10c(hwndApp, 77, hwndApp, hwndApp, hwndApp)
+')' expected.
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Internal variable test8
+Command: proc10d(hwndApp, hwndApp, hwndApp, 88)
+proc10 660, 660, 660, 88
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: Macro in a macro test
+Command: proc8("xxxx", proc11())
+proc8 xxxx, 1234
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Comment: We are done
+Command: quit

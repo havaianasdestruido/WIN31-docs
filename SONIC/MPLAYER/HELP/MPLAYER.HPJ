@@ -1,0 +1,24 @@
+[OPTIONS]
+TITLE=Media Player
+ROOT=\LEVEL1\MPLAYER\HELP
+COMPRESS=1
+WARNING=3
+
+[FILES]
+mplayer.idx
+mplayer.kbd
+mplayer.how
+mplayer.cmd
+mplayer.gly
+
+[BITMAPS]
+bmp\mpeject.dib
+bmp\mpstop.dib
+bmp\mppause.dib
+bmp\mpplay.dib
+bmp\mprwnd.dib
+bmp\mpffwd.dib
+
+[MAP]
+#include <..\helpids.h>
+

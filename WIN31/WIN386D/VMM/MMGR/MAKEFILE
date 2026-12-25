@@ -1,0 +1,86 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR MMGR
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+
+all:	version allobjs
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+#
+# Dependencies follow
+instinit.obj instinit.lst: instinit.asm pagemmgr.inc instance.inc \
+	 ..\..\include/debug.inc ..\..\include/opttest.inc \
+	 ..\..\include/vmmsys.inc ..\..\include/loader.inc \
+	 ..\..\include/vmm.inc
+
+instswap.obj instswap.lst: instswap.asm ..\..\include/vpicd.inc pagemmgr.inc \
+	 instance.inc ..\..\include/debug.inc ..\..\include/opttest.inc \
+	 ..\..\include/vmmsys.inc ..\..\include/loader.inc \
+	 ..\..\include/vmm.inc
+
+mdebug.obj mdebug.lst: mdebug.asm ..\..\include/pageswap.inc instance.inc \
+	 pagemmgr.inc heapmmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/vmmsys.inc ..\..\include/loader.inc \
+	 ..\..\include/vmm.inc
+
+mem_allo.obj mem_allo.lst: mem_allo.asm ..\..\include/pageswap.inc \
+	 pagemmgr.inc ..\..\include/debug.inc ..\..\include/opttest.inc \
+	 ..\..\include/vmmsys.inc ..\..\include/loader.inc \
+	 ..\..\include/vmm.inc
+
+mem_heap.obj mem_heap.lst: mem_heap.asm ..\..\include/pageswap.inc \
+	 pagemmgr.inc heapmmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+mem_info.obj mem_info.lst: mem_info.asm pagemmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+mem_init.obj mem_init.lst: mem_init.asm ..\..\include/pageswap.inc sysallo.inc \
+	 pagemmgr.inc ..\..\include/debug.inc ..\..\include/opttest.inc \
+	 ..\..\include/vmmsys.inc ..\..\include/loader.inc \
+	 ..\..\include/vmm.inc
+
+mem_lock.obj mem_lock.lst: mem_lock.asm pagemmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+mem_map.obj mem_map.lst: mem_map.asm ..\..\include/dosmgr.inc \
+	 ..\..\include/v86mmgr.inc instance.inc pagemmgr.inc \
+	 ..\..\include/debug.inc ..\..\include/opttest.inc \
+	 ..\..\include/vmmsys.inc ..\..\include/loader.inc \
+	 ..\..\include/vmm.inc
+
+mem_phr.obj mem_phr.lst: mem_phr.asm pagemmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+mem_pte.obj mem_pte.lst: mem_pte.asm pagemmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+mem_vm.obj mem_vm.lst: mem_vm.asm pagemmgr.inc ..\..\include/debug.inc \
+	 ..\..\include/opttest.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+msysallo.obj msysallo.lst: msysallo.asm sysallo.inc pagemmgr.inc \
+	 ..\..\include/debug.inc ..\..\include/opttest.inc \
+	 ..\..\include/vmmsys.inc ..\..\include/loader.inc \
+	 ..\..\include/vmm.inc
+
+OBJS = instinit.obj mem_allo.obj mem_init.obj mem_phr.obj  msysallo.obj \
+instswap.obj mem_heap.obj mem_lock.obj mem_pte.obj  \
+mdebug.obj   mem_info.obj mem_map.obj  mem_vm.obj   \
+  
+allobjs: $(OBJS) 

@@ -1,0 +1,27 @@
+LIBRARY CPWIN386
+
+DESCRIPTION 'Windows 386 Enhanced Control Panel'
+
+STUB	'.\swapdos.exe'
+
+EXETYPE WINDOWS
+
+CODE	DISCARDABLE MOVEABLE PRELOAD EXECUTEONLY
+DATA	MOVEABLE SINGLE PRELOAD
+
+SEGMENTS
+     _SCODE DISCARDABLE MOVEABLE LOADONCALL EXECUTEONLY
+     _WEP   FIXED EXECUTEONLY
+
+HEAPSIZE   512
+
+EXPORTS
+    WEP
+    CplApplet		@1
+    Win386Dlg		@2
+    SetupSwapFile	@3
+    PagingDlg		@4
+    RestartDlg		@5
+    SetupGetCurSetting	@6
+    ArrowControlProc	@24
+    ArrowTimerProc	@25

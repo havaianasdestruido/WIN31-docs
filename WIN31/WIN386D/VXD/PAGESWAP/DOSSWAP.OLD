@@ -1,0 +1,1625 @@
+PAGE 58,132
+;******************************************************************************
+TITLE PageSwap.Inc - Demand Paging Swap Device
+;******************************************************************************
+;
+;   (C) Copyright MICROSOFT Corp., 1988
+;
+;   Title:	PageSwap.Inc - Demand Paging Swap Device
+;
+;   Version:	2.00
+;
+;   Date:	09-Oct-1988
+;
+;   Author:	RAL
+;
+;------------------------------------------------------------------------------
+;
+;   Change log:
+;
+;      DATE	REV		    DESCRIPTION
+;   ----------- --- -----------------------------------------------------------
+;   09-Oct-1988 RAL Original
+;   02-Feb-1989 RAL Complete re-design (version 2.0)
+;   07-Feb-1989 RAL Victim page finding works
+;   17-Feb-1989 RAL Lots of debugging code
+;
+;==============================================================================
+
+	.386p
+
+;******************************************************************************
+;			      I N C L U D E S
+;******************************************************************************
+
+	INCLUDE VMM.Inc
+	INCLUDE Debug.Inc
+	INCLUDE DOSMgr.Inc
+
+	Create_PageSwap_Service_Table EQU TRUE
+
+	INCLUDE PageSwap.Inc
+
+
+;******************************************************************************
+;		V I R T U A L	D E V I C E   D E C L A R A T I O N
+;******************************************************************************
+
+Declare_Virtual_Device PageSwap, 2, 0, PageSwap_Control, PageSwap_Device_ID
+
+;******************************************************************************
+;			      E Q U A T E S
+;******************************************************************************
+
+PSF_Swapped_Out     EQU     80000000h
+PSF_Recent_Swap_In  EQU     40000000h
+
+PS_Hash_Mask	    EQU     7FFh
+
+
+;******************************************************************************
+;******************************************************************************
+
+VxD_IDATA_SEG
+
+EXTRN PS_Enable_Ini:BYTE
+EXTRN PS_File_Name_Ini:BYTE
+EXTRN PS_Min_Free_Ini:BYTE
+
+
+PS_Default_File_Name   db      "WIN386.SWP", 0
+
+VxD_IDATA_ENDS
+
+Page_File_Entry STRUC
+PFE_Lin_Page_Num    dd	    ?
+PFE_Read_Time	    dd	    ?
+Page_File_Entry ENDS
+
+
+
+VxD_DATA_SEG
+;
+;
+;
+	ALIGN 4
+PS_Orig_DOS_Vector  dd	    ?
+
+PS_Num_File_Pages   dd	    0
+PS_Max_File_Pages   dd	    0
+
+PS_Lin_Page_Num     dd	    0
+PS_Phys_Page_Num    dd	    0
+
+PS_Hash_Table_Base  dd	    ?
+PS_Page_Entry_Base  dd	    ?
+PS_Next_Entry_Base  dd	    ?
+
+PS_Flush_TO_Handle  dd	    0
+
+PS_Free_Page_Count  dd	    0
+
+PS_Free_Page_List   dw	    -1
+
+
+PS_Next_Possible_Victim dd  0
+
+PS_Our_PSP	    dw	    ?
+PS_File_Handle	    dw	    ?
+
+PS_Our_File_Name    db	    256 dup (0)
+
+;
+;   Debugging data
+;
+IFDEF DEBUG
+
+PS_CB_Offset	    dd	    ?
+
+PS_DQ_Total_In	    dd	    0
+PS_DQ_Read_In	    dd	    0
+PS_DQ_Read_Time     dd	    0
+PS_DQ_Total_Out     dd	    0
+PS_DQ_Written_Out   dd	    0
+PS_DQ_Write_Time    dd	    0
+
+PS_Start_Time	    dd	    0
+
+
+
+PS_DS_Idle	    EQU     0
+PS_DS_Reading	    EQU     1
+PS_DS_Writing	    EQU     2
+PS_DS_Flushing	    EQU     3
+
+PS_Debug_State	    dd	    PS_DS_Idle
+
+
+PS_DQ_State_Tab LABEL DWORD
+	dd	OFFSET32 PS_DS0
+	dd	OFFSET32 PS_DS1
+	dd	OFFSET32 PS_DS2
+	dd	OFFSET32 PS_DS3
+
+
+PS_DS0	db  "Idle", 0
+PS_DS1	db  "Paging in", 0
+PS_DS2	db  "Paging out", 0
+PS_DS3	db  "Flushing file", 0
+
+ENDIF
+
+VxD_DATA_ENDS
+
+
+;******************************************************************************
+
+
+Call_DOS MACRO
+	mov	eax, [PS_Orig_DOS_Vector]
+	VMMcall Build_Int_Stack_Frame
+	VMMcall Resume_Exec
+	ENDM
+
+
+
+VxD_ICODE_SEG
+
+;******************************************************************************
+;
+;   PageSwap_Device_Init
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;
+;   EXIT:
+;
+;   USES:
+;
+;==============================================================================
+
+BeginProc PageSwap_Device_Init
+
+	Push_Client_State
+	VMMcall Begin_Nest_V86_Exec
+
+;
+;   Install device services for calls from memory manager
+;
+	mov	esi, OFFSET32 PageSwap_Service_Table
+	mov	ecx, Num_PageSwap_Services
+	mov	eax, PageSwap_Device_ID
+	VMMCall Install_Device_Services
+
+;
+;   Test for paging enabled
+;
+	mov	eax, True			; Default value = ON
+	xor	esi, esi			; Use Win386 section
+	mov	edi, OFFSET32 PS_Enable_Ini	; Look for this string
+	VMMcall Get_Profile_Boolean		; Get the value
+	test	eax, eax			; Q: Has user disabled it
+	jz	PS_Init_No_Paging		;    Y: Done!
+						;    N: Try to open swap file
+
+;
+;   Now check for a swap partition file.  If one exists, use it.
+;   Othewise use DOS for paging.
+;
+
+
+;
+;   Get the REAL DOS Int 21h vector so we can call it directly at all times.
+;
+	mov	eax, 21h
+	VMMcall Get_V86_Int_Vector
+	mov	[PS_Orig_DOS_Vector], edx
+
+;
+;   Create the paging file name
+;
+	mov	edx, OFFSET32 PS_Default_File_Name
+	xor	esi, esi
+	mov	edi, OFFSET32 PS_File_Name_Ini
+	VMMcall Get_Profile_String
+	%OUT Do sanity tests on returned string
+
+	mov	edi, OFFSET32 PS_Our_File_Name
+
+	cmp	WORD PTR [edx+1], "\:"
+	je	SHORT PS_Init_Have_Path
+
+	mov	[ebp.Client_AH], 19h
+	Call_DOS
+	mov	al, [ebp.Client_AL]
+	add	al, "A"
+	cld
+	stosb
+	mov	ax, "\:"
+	stosw
+
+PS_Init_Have_Path:
+	mov	esi, edx
+PS_Init_Copy_File_Name:
+	lodsb
+	stosb
+	test	al, al
+	jnz	PS_Init_Copy_File_Name
+
+
+
+;
+;   Find out how much memory is available on swap disk.
+;
+	mov	al, [PS_Our_File_Name]		; AL = Drive letter of swap disk
+	sub	al, ("A"-1)
+	%OUT ASSUMES DRIVE LETTER IS UPPER CASE!
+	mov	[ebp.Client_DL], al		; For default drive
+	mov	[ebp.Client_AH], 36h		; Get Disk Free Space
+	Call_DOS				; AX * BX * CX = Free space
+
+	movzx	eax, [ebp.Client_AX]
+	movzx	ebx, [ebp.Client_BX]
+	movzx	ecx, [ebp.Client_CX]
+	imul	ecx
+	imul	ebx				; EAX = Total free space
+	mov	ecx, eax
+
+	mov	eax, 500			; Default = Reserve 500K
+	xor	esi, esi			; Use Win386 section
+	mov	edi, OFFSET32 PS_Min_Free_Ini	; Look for this string
+	VMMcall Get_Profile_Decimal_Int 	; EAX = # K to reserve on disk
+	shl	eax, 10 			; EAX = # bytes to reserve
+
+	sub	ecx, eax			; Q: Is there ANY free space?
+	jl	PS_Init_No_Paging		;    N: Nothing to do
+						;    Y: Allocate data struc mem
+	cmp	eax, 4000000h			; Q: More than 64 meg?
+	jb	SHORT PS_Init_Have_Max_Size	;    N: Use this value
+	mov	eax, 4000000h			;    Y: DOS max file = 64 meg
+PS_Init_Have_Max_Size:
+	shr	ecx, 12 			; ECX = Ideal file size in pages
+	jz	PS_Init_No_Paging		; If 0 then quit
+	mov	[PS_Max_File_Pages], ecx
+
+;
+;   Allocate enough memory for our data structures.  Each page requires 8 bytes.
+;
+	lea	edx, [ecx*4]			; EDX = # entries * 4
+	lea	edx, [edx][ecx*4]		; EDX = # entries * 6 (# bytes)
+	add	edx, 0FFFh			; Round up to next page
+	shr	edx, 12 			; EDX = # pages needed
+	mov	ebx, ecx			; Save this for use later
+	VMMcall _PageAllocate,<edx,PG_SYS,0,0,0,0,0,<PageZeroInit+PageLocked>>
+	test	eax, eax
+	jz	PS_Init_No_Paging
+     ;;;   mov	   [PS_Priv_Data_Handle], eax  ; <<-- DON'T REALLY NEED THIS!
+	mov	[PS_Page_Entry_Base], edx
+	lea	ebx, [edx][ebx*4]
+	mov	[PS_Next_Entry_Base], ebx
+
+;
+;   Allocate a page in V86 global memory for mapping.
+;
+	VMMcall _Allocate_Global_V86_Data_Area, <1000h, GVDAPageAlign>
+	test	eax, eax
+	%OUT Need to free our data structures!
+	jz	PS_Init_No_Paging
+	shr	eax, 12
+	mov	[PS_Lin_Page_Num], eax
+
+	VMMcall _CopyPageTable, <eax, 1, <OFFSET32 PS_Phys_Page_Num>, 0>
+	shr	[PS_Phys_Page_Num], 12
+	mov	eax, [PS_Phys_Page_Num]
+	shl	eax, 12
+	VMMcall _MapPhysToLinear, <eax, 1000h, 0>
+	mov	[PS_Hash_Table_Base], eax
+
+
+
+;
+;   Create a temporary file.
+;
+	mov	esi, OFFSET32 PS_Our_File_Name
+	mov	edi, [PS_Lin_Page_Num]
+	shl	edi, 12
+	mov	ecx, 256/4
+	cld
+	rep movsd
+
+;
+;   Open the file
+;
+	mov	[ebp.Client_AH], 3Ch
+	mov	[ebp.Client_CX], 0
+	mov	[ebp.Client_DX], 0
+	mov	eax, [PS_Lin_Page_Num]
+	shl	eax, 8
+	mov	[ebp.Client_DS], ax
+	Call_DOS
+	test	[ebp.Client_Flags], CF_Mask
+	jnz	SHORT PS_Init_No_Paging
+	mov	ax, [ebp.Client_AX]
+	mov	[PS_File_Handle], ax
+
+;
+;   Get the Win386 PSP segment so we can switch back to it.
+;
+	VMMcall Get_PSP_Segment
+	mov	[PS_Our_PSP], ax
+
+;
+;   Map null memory over our page so that the physical memory is not disturbed.
+;
+	call	PageSwap_Map_Null
+
+;
+;   Fill hash table with hash_list_end entries (all buckets empty)
+;
+	mov	edi, [PS_Hash_Table_Base]
+	mov	eax, -1
+	mov	ecx, 1000h/4
+	cld
+	rep stosd
+
+;
+;   Hook Int 24h so we can fail it while paging
+;
+	mov	esi, OFFSET32 PageSwap_Int_24h
+	mov	eax, 24h
+	VMMcall Hook_V86_Int_Chain
+
+;
+;   In DEBUG ONLY we hook Int 21h so we can see what the last DOS call was.
+;
+IFDEF DEBUG
+	pushad
+	mov	esi, OFFSET32 PageSwap_Debug_Int_21h
+	mov	eax, 21h
+	VMMcall Hook_V86_Int_Chain
+
+	VMMcall _Allocate_Device_CB_Area, <4, 0>
+	mov	[PS_CB_Offset], eax
+	popad
+ENDIF
+
+PS_Init_Exit:
+	VMMcall End_Nest_Exec
+	Pop_Client_State
+	clc
+	ret
+
+PS_Init_No_Paging:
+	mov	[PS_Max_File_Pages], 0
+	Trace_Out "Paging not initilized"
+	jmp	PS_Init_Exit
+
+EndProc PageSwap_Device_Init
+
+
+VxD_ICODE_ENDS
+
+VxD_CODE_SEG
+
+;******************************************************************************
+;
+;   PageSwap_Control
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;
+;   EXIT:
+;
+;   USES:
+;
+;==============================================================================
+
+BeginProc PageSwap_Control
+
+	Control_Dispatch Device_Init, PageSwap_Device_Init
+	Control_Dispatch System_Exit, <SHORT PageSwap_System_Exit>
+
+IFDEF DEBUG
+	Control_Dispatch Debug_Query, PageSwap_Debug_Query
+ENDIF
+
+	clc
+	ret
+
+EndProc PageSwap_Control
+
+
+;******************************************************************************
+;
+;   PageSwap_System_Exit
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;
+;   EXIT:
+;
+;   USES:
+;
+;==============================================================================
+
+BeginProc PageSwap_System_Exit
+
+	cmp	[PS_Max_File_Pages], 0		; Q: Is paging enabled?
+	je	PS_SE_Exit
+
+	xor	esi, esi
+	xchg	esi, [PS_Flush_TO_Handle]
+	VMMcall Cancel_Time_Out
+
+	mov	esi, OFFSET32 PS_Our_File_Name
+	mov	edi, [PS_Hash_Table_Base]
+	cld
+	mov	ecx, 128 / 4
+	rep movsd
+
+	mov	esi, [PS_Lin_Page_Num]
+	VMMcall _PhysIntoV86, <[PS_Phys_Page_Num], ebx, esi, 1, 0>
+
+	Push_Client_State
+	VMMcall Begin_Nest_V86_Exec
+
+	mov	ax, [PS_File_Handle]
+	mov	[ebp.Client_BX], ax
+	mov	[ebp.Client_AH], 3Eh
+	Call_DOS
+
+	shl	esi, 8
+	mov	[ebp.Client_DS], si
+	mov	[ebp.Client_DX], 0
+	mov	[ebp.Client_AH], 41h
+	Call_DOS
+
+	VMMcall End_Nest_Exec
+	Pop_Client_State
+
+PS_SE_Exit:
+	clc
+	ret
+
+EndProc PageSwap_System_Exit
+
+
+;******************************************************************************
+;			     S E R V I C E S
+;******************************************************************************
+
+
+;******************************************************************************
+;
+;   PageSwap_Get_Version
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	No entry parameters
+;
+;   EXIT:
+;	EAX = Version number (0 if not installed)
+;	Carry flag clear if page-swapper device installed
+;
+;   USES:
+;
+;==============================================================================
+
+BeginProc PageSwap_Get_Version, Service
+
+	mov	eax, 200h
+	clc
+	ret
+
+EndProc PageSwap_Get_Version
+
+
+;******************************************************************************
+;
+;   PageSwap_Test_Create
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	ECX = Page count
+;	EAX = Flags
+;
+;   EXIT:
+;	If carry clear then OK to create memory handle/realloc
+;
+;   USES:
+;	Flags
+;
+;==============================================================================
+
+BeginProc PageSwap_Test_Create, Service
+
+	%OUT Write me
+	clc
+	ret
+
+EndProc PageSwap_Test_Create
+
+
+;******************************************************************************
+;
+;   PageSwap_Create
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	EAX = Flags
+;	ESI = Memory handle (ignored)
+;	EDX = New linear start
+;	EDX = New size
+;	EBX = Old linear start (0 if none)  <-- These parameters are used
+;	EDI = Old size (0 if new handle)    <-- when a handle moves
+;
+;   EXIT:
+;	Carry clear if could create, else error
+;
+;   USES:
+;	Flags
+;
+;==============================================================================
+
+BeginProc PageSwap_Create, Service
+
+	pushad
+
+	shr	edx, 12 			; Convert linear addresses to
+	shr	ebx, 12 			; linear page numbers
+
+	test	ebx, ebx
+	jz	SHORT PSC_New_Handle
+
+;
+;   Handle is moving or changing size.	 If shrinking then free pages past
+;   end of new size.
+;
+	cmp	ecx, edi			; Q: Is handle shrinking
+	jae	SHORT PSC_Move_Pages		;    N: Move pages around
+						;    Y: Free ones at end
+      ;;  Debug_Out "Shrink a handle"
+	push	edx
+	push	ecx
+	add	edx, edi			; Add old size
+	sub	ecx, edi			; ECX = -Delta of shrink
+	neg	ecx				; ECX = # pages to shrink
+PSC_Free_Loop:
+	dec	edx
+	call	PageSwap_Free_Page
+	loopd	PSC_Free_Loop
+	pop	ecx
+	pop	edx
+
+PSC_Move_Pages:
+	sub	ebx, edx			; Q: Has lin address changed?
+	jz	SHORT PSC_Exit			;    N: Nothing more to do
+						;    Y: EBX = -Delta of move
+       ;; Debug_Out "Move a handle!"
+PSC_Move_Loop:
+	call	PageSwap_Find_Page
+	jc	SHORT PSC_Next_Page
+;
+;   EDI -> Page node
+;   ESI -> Entry that pointed to node EDI.  Take page off of hash table.
+;
+	mov	eax, [PS_Next_Entry_Base]
+	mov	ax, WORD PTR [eax][edi*2]	; AX = Index of next after EDI
+	mov	WORD PTR [esi], ax		; Set prev node past this node
+
+	push	edx
+	sub	edx, ebx
+	call	PageSwap_Add_To_Hash
+
+	mov	eax, [PS_Page_Entry_Base]
+	mov	esi, DWORD PTR [eax][edi*4]
+	and	esi, PSF_Swapped_Out OR PSF_Recent_Swap_In
+	or	esi, edx
+	mov	DWORD PTR [eax][edi*4], esi
+
+	pop	edx
+
+PSC_Next_Page:
+	loopd	PSC_Move_Loop
+	jmp	SHORT PSC_Exit
+
+
+PSC_New_Handle:
+PSC_Exit:
+	popad
+	clc
+	ret
+
+EndProc PageSwap_Create
+
+;******************************************************************************
+;
+;   PageSwap_Destroy
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	ESI = Memory handle
+;	EDX = Linear start
+;	ECX = Number of pages
+;	EAX = Flags
+;
+;   EXIT:
+;
+;   USES:
+;
+;   NOTE:
+;	This procedure frees pages in REVERSE order.  This is so that the
+;	first page of a freed handle will be the first page on the free list.
+;	Since pages are normally touched from lowest to highest, it is usually
+;	more efficent to store the pages in the same order in the file because
+;	DOS can ~~~~~
+;
+;==============================================================================
+
+BeginProc PageSwap_Destroy, Service
+
+	jecxz	PSD_Exit
+	push	ecx
+	push	edx
+	shr	edx, 12
+	add	edx, ecx
+PSD_Loop:
+	dec	edx
+	call	PageSwap_Free_Page
+	loopd	PSD_Loop
+	pop	edx
+	pop	ecx
+PSD_Exit:
+	clc
+	ret
+
+EndProc PageSwap_Destroy
+
+
+
+;******************************************************************************
+;
+;   PageSwap_In
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	EDX = Linear address of page to read in
+;	EAX = Flags
+;
+;   EXIT:
+;	If carry set then error reading page
+;
+;   USES:
+;	Flags
+;
+;==============================================================================
+
+BeginProc PageSwap_In, Async_Service
+
+IFDEF DEBUG
+	pushad
+	cmp	[PS_Debug_State], PS_DS_Idle
+	je	SHORT PSI_State_OK
+	Debug_Out "ERROR:  PageSwap_In called while page swap device busy"
+PSI_State_OK:
+	mov	[PS_Debug_State], PS_DS_Reading
+	VMMcall Get_System_Time
+	mov	[PS_Start_Time], eax
+
+	VxDcall DOSMGR_Get_DOS_Crit_Status
+	je	SHORT PSI_DOS_Calls_OK
+	Debug_Out "WARNING: PageSwap_In called when DOS calls not allowed! (Non-fatal)"
+PSI_DOS_Calls_OK:
+	inc	[PS_DQ_Total_In]
+	popad
+ENDIF
+
+	pushad
+
+	test	eax, PS_Zero_Init_Mask OR PS_Fixed_Page_Mask
+	jnz	DEBFAR PSI_Exit
+
+	test	eax, PS_Ever_Dirty_Mask
+	jz	SHORT PSI_Exit
+
+	shr	edx, 12
+
+	call	PageSwap_Find_Page		; Q: Is page in file?
+	jc	SHORT PSI_Exit			;    N: NOT AN ERROR!
+
+IFDEF DEBUG
+	pushad
+	VMMcall Get_Cur_VM_Handle
+	mov	ebp, [ebx.CB_Client_Pointer]
+	mov	bx, [ebp.Client_CS]
+	shl	ebx, 10h
+	mov	bx, [ebp.Client_IP]
+	Queue_Out "PAGE IN #EAX CS:IP = #EBX", edx, ebx
+
+	VxDcall DOSMGR_Get_DOS_Crit_Status
+	je	SHORT PSI_DOS_Calls_OK_2
+	Debug_Out "ERROR: PageSwap_In called when DOS calls not allowed!"
+	Fatal_Error
+PSI_DOS_Calls_OK_2:
+	inc	[PS_DQ_Read_In]
+	popad
+ENDIF
+
+	mov	ch, 3Fh 			; DOS read = 3Fh
+	call	PageSwap_Read_Or_Write
+	jc	SHORT PSI_Error_Exit
+
+	mov	eax, [PS_Page_Entry_Base]
+	or	edx, PSF_Recent_Swap_In
+	mov	[eax][edi*4], edx
+
+PSI_Exit:
+	clc
+PSI_Error_Exit:
+IFDEF DEBUG
+	pushfd
+	pushad
+	VMMcall Get_System_Time
+	sub	eax, [PS_Start_Time]
+	add	[PS_DQ_Read_Time], eax
+	mov	[PS_Debug_State], PS_DS_Idle
+	popad
+	popfd
+ENDIF
+	popad
+	ret
+
+EndProc PageSwap_In
+
+
+
+;******************************************************************************
+;
+;   PageSwap_Out
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	EDX = Linear address of page to read in
+;	EAX = Flags
+;
+;   EXIT:
+;	If carry set then error writing page
+;
+;   USES:
+;	Flags
+;
+;==============================================================================
+
+
+BeginProc PageSwap_Out, Async_Service
+
+IFDEF DEBUG
+	pushad
+	cmp	[PS_Debug_State], PS_DS_Idle
+	je	SHORT PSO_State_OK
+	Debug_Out "ERROR:  PageSwap_Out called while page swap device busy"
+PSO_State_OK:
+	mov	[PS_Debug_State], PS_DS_Writing
+	VMMcall Get_System_Time
+	mov	[PS_Start_Time], eax
+
+	VxDcall DOSMGR_Get_DOS_Crit_Status
+	je	SHORT PSO_DOS_Calls_OK
+	Debug_Out "WARNING: PageSwap_Out called when DOS calls not allowed!"
+	Fatal_Error
+PSO_DOS_Calls_OK:
+	inc	[PS_DQ_Total_Out]
+	popad
+ENDIF
+
+	bt	eax, PS_Ever_Dirty_Bit
+	jnc	SHORT PSO_Ignore_OK
+
+	pushad
+	shr	edx, 12
+
+	call	PageSwap_Find_Page
+	jc	DEBFAR PSO_Find_Free_Page
+
+	.ERRNZ P_DIRTY-40h
+	bt	eax, PS_Dirty_Bit		; Q: Is the page dirty?
+	jnc	SHORT PSO_Success		;    N: YAHOO!	It's out!
+
+IFDEF DEBUG
+	pushad
+	VMMcall Get_Cur_VM_Handle
+	mov	ebp, [ebx.CB_Client_Pointer]
+	mov	bx, [ebp.Client_CS]
+	shl	ebx, 10h
+	mov	bx, [ebp.Client_IP]
+	Queue_Out "PAGE OUT #EAX CS = #EBX", edx, ebx
+	inc	[PS_DQ_Written_Out]
+	popad
+ENDIF
+
+PSO_Write_Page:
+	mov	ch, 40h
+	call	PageSwap_Read_Or_Write
+	jc	SHORT PSO_Error
+
+PSO_Success:
+	mov	eax, [PS_Page_Entry_Base]
+	or	edx, PSF_Swapped_Out
+	mov	[eax][edi*4], edx
+	popad
+PSO_Ignore_OK:
+
+IFDEF DEBUG
+	pushfd
+	pushad
+	VMMcall Get_System_Time
+	sub	eax, [PS_Start_Time]
+	add	[PS_DQ_Write_Time], eax
+	mov	[PS_Debug_State], PS_DS_Idle
+	popad
+	popfd
+ENDIF
+	clc
+	ret
+
+PSO_Error:
+	Debug_Out "ERROR PAGING IN"
+	stc
+	popad
+	ret
+
+;
+;   Page is not currently in swap file.  Find a place to put it.
+;
+PSO_Find_Free_Page:
+	movzx	edi, [PS_Free_Page_List]	; EDI = Index of first free page
+	cmp	di, -1				; Q: Any pages free?
+	je	SHORT PSO_Try_To_Extend 	;    N: Try to extend file
+						;    Y: Remove from free list
+	mov	ecx, [PS_Next_Entry_Base]
+	mov	cx, WORD PTR [ecx][edi*2]
+	mov	[PS_Free_Page_List], cx
+	dec	[PS_Free_Page_Count]
+
+	call	PageSwap_Add_To_Hash
+	jmp	PSO_Write_Page
+
+;
+;   No free pages.  Try to extend file length.
+;
+PSO_Try_To_Extend:
+	mov	edi, [PS_Num_File_Pages]
+	cmp	edi, [PS_Max_File_Pages]
+	jae	SHORT PSO_Find_Victim_Page
+
+	mov	ch, 40h
+	call	PageSwap_Read_Or_Write
+	jc	SHORT PSO_Find_Victim_Page
+	inc	[PS_Num_File_Pages]
+	call	PageSwap_Add_To_Hash
+	cmp	[PS_Flush_TO_Handle], 0
+	jne	PSO_Success
+	mov	esi, OFFSET32 PageSwap_Flush
+	mov	eax, 30000
+	VMMcall Set_Global_Time_Out
+	mov	[PS_Flush_TO_Handle], esi
+	jmp	PSO_Success
+
+;
+;   No free pages.  Can not extend file.  Find a victim page to replace.
+;
+PSO_Find_Victim_Page:
+;------------------------------------------------------------------------------
+	int 1
+	PUBLIC PSO_Find_Victim_Page
+;------------------------------------------------------------------------------
+
+	mov	ecx, [PS_Num_File_Pages]
+	test	ecx, ecx
+	jz	PSO_Error
+	add	ecx, ecx
+	mov	edi, [PS_Next_Possible_Victim]
+	mov	esi, [PS_Page_Entry_Base]
+PSO_Find_Victim_Loop:
+	mov	eax, DWORD PTR [esi][edi*4]
+	test	eax, PSF_Swapped_Out OR PSF_Recent_Swap_In
+	jz	SHORT PSO_Found_Victim
+	and	eax, NOT PSF_Recent_Swap_In
+	mov	DWORD PTR [esi][edi*4], eax
+	inc	edi
+	cmp	edi, [PS_Num_File_Pages]
+	jb	SHORT PSO_Find_Try_Next
+	xor	edi, edi
+PSO_Find_Try_Next:
+	loopd	PSO_Find_Victim_Loop
+	jmp	PSO_Error
+
+PSO_Found_Victim:
+	push	edx
+	lea	edx, [edi+1]
+	cmp	edx, [PS_Num_File_Pages]
+	jb	SHORT PSO_Set_Next_Victim
+	xor	edx, edx
+PSO_Set_Next_Victim:
+	mov	[PS_Next_Possible_Victim], edx
+	mov	edx, eax
+	;;; NOT NECESSARY -> and     edx, NOT (PSF_Swapped_Out OR PSF_Recent_Swap_In)
+	call	PageSwap_Free_Page
+	pop	edx
+	jnc	PSO_Find_Free_Page
+	jmp	PSO_Error
+
+EndProc PageSwap_Out
+
+
+;******************************************************************************
+;		     L O C A L	 P R O C E D U R E S
+;******************************************************************************
+
+;******************************************************************************
+;
+;   PageSwap_Int_24h
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;
+;   EXIT:
+;
+;   USES:
+;
+;==============================================================================
+
+BeginProc PageSwap_Int_24h
+
+	%OUT FIX THIS
+	;cmp	 [PS_Reenter_Count], -1
+	;jne	 SHORT PS_I24_Fail
+	stc
+	ret
+
+PS_I24_Fail:
+	Debug_Out "ERROR:  Int 24h while paging"
+	mov	[ebp.Client_AL], 3
+	clc
+	ret
+
+EndProc PageSwap_Int_24h
+
+
+;******************************************************************************
+;
+;   PageSwap_Find_Page
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	EDX = Page number
+;
+;   EXIT:
+;	If carry clear then
+;	    EDI = Offset in file of page
+;	    ESI -> Next pointer that points to this hash node (used to free)
+;	else
+;	    Page not in file
+;
+;   USES:
+;
+;
+;==============================================================================
+
+BeginProc PageSwap_Find_Page, High_Freq
+
+	push	eax
+	push	ebx
+	push	ecx
+
+	mov	ebx, [PS_Page_Entry_Base]
+	mov	ecx, [PS_Next_Entry_Base]
+
+
+	mov	esi, [PS_Hash_Table_Base]	; ESI -> Base of hash buckets
+	mov	eax, PS_Hash_Mask
+	and	eax, edx
+	lea	esi, [esi][eax*2]
+
+PS_FP_Loop:
+	movzx	edi, WORD PTR [esi]		; EDI = Index of first entry
+	cmp	di, -1				; Q: Bucket empty
+	je	SHORT PS_FP_Not_Found		;    Y: Not found!
+
+	mov	eax, DWORD PTR [ebx][edi*4]
+	and	eax, NOT (PSF_Swapped_Out OR PSF_Recent_Swap_In)
+	cmp	eax, edx			; Q: Right place?
+	je	SHORT PS_FP_Exit		;    Y: Exit (cmp cleared carry)
+	lea	esi, [ecx][edi*2]		;    N: Keep looking
+	jmp	PS_FP_Loop
+
+PS_FP_Not_Found:
+	stc
+PS_FP_Exit:
+	pop	ecx
+	pop	ebx
+	pop	eax
+	ret
+
+EndProc PageSwap_Find_Page
+
+
+;******************************************************************************
+;
+;   PageSwap_Add_To_Hash
+;
+;   DESCRIPTION:
+;
+;   NOTE:
+;	THIS SERVICE DOES NOT CHANGE ANY DATA IN THE PAGE ENTRY TABLE.	It
+;	is up to the caller to make sure that the page entry table contains
+;	the page number indicated by EDX.
+;
+;   ENTRY:
+;	EDX = Page number
+;	EDI = Hash node index
+;
+;   EXIT:
+;
+;   USES:
+;
+;==============================================================================
+
+BeginProc PageSwap_Add_To_Hash
+
+	push	eax
+	push	ebx
+
+	mov	eax, edx
+	and	eax, PS_Hash_Mask
+	add	eax, eax
+	add	eax, [PS_Hash_Table_Base]
+	mov	bx, di
+	xchg	bx, WORD PTR [eax]
+	mov	eax, [PS_Next_Entry_Base]
+	mov	WORD PTR [eax][edi*2], bx
+
+	pop	ebx
+	pop	eax
+	ret
+
+EndProc PageSwap_Add_To_Hash
+
+
+;******************************************************************************
+;
+;   PageSwap_Free_Page
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	EDX = Page number (must be on hash table)
+;
+;   EXIT:
+;
+;   USES:
+;	Flags
+;
+;==============================================================================
+
+BeginProc PageSwap_Free_Page
+
+	pushad
+
+	call	PageSwap_Find_Page
+	jc	SHORT PS_Free_Exit
+
+	mov	ebx, edi
+	xchg	bx, [PS_Free_Page_List]
+	mov	eax, [PS_Next_Entry_Base]
+	xchg	bx, WORD PTR [eax][edi*2]
+	mov	WORD PTR [esi], bx
+	inc	[PS_Free_Page_Count]
+
+	clc
+
+PS_Free_Exit:
+	popad
+	ret
+
+EndProc PageSwap_Free_Page
+
+
+;******************************************************************************
+;
+;   PageSwap_Read_Or_Write
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	CH = DOS call (read or write)
+;	EDX = Linear page number to read/write
+;	EDI = PAGE offset in file to read/write
+;
+;
+;   EXIT:
+;
+;   USES:
+;	Flags
+;
+;==============================================================================
+
+BeginProc PageSwap_Read_Or_Write
+
+	pushad
+
+	push	ecx
+	VMMcall Get_VMM_Reenter_Count
+	jecxz	SHORT PS_ROW_Begin_DOS_Calls
+	VMMcall Begin_Reentrant_Execution
+
+PS_ROW_Begin_DOS_Calls:
+	xchg	ecx, DWORD PTR [esp]
+	VMMcall Begin_Critical_Section
+	Push_Client_State
+	VMMcall Begin_Nest_V86_Exec
+
+	VMMcall Get_Cur_VM_Handle
+	mov	ebp, [ebx.CB_Client_Pointer]
+
+;
+;   Set PSP to Win386.Exe PSP to make DOS calls
+;
+	call	PageSwap_Set_Our_PSP
+	push	eax
+
+;
+;   Move file pointer to appropriate position
+;
+	mov	[ebp.Client_AX], 4200h
+	mov	ax, [PS_File_Handle]
+	mov	[ebp.Client_BX], ax
+	shl	edi, 12
+	mov	[ebp.Client_DX], di
+	shr	edi, 16
+	mov	[ebp.Client_CX], di
+	Call_DOS
+    %OUT Error checking
+
+;
+;   Set up for read or write (do it after memory mapped)
+;
+	mov	[ebp.Client_AH], ch
+	mov	[ebp.Client_CX], 1000h
+	mov	eax, [PS_Lin_Page_Num]
+	shl	eax, 8
+	mov	[ebp.Client_DS], ax
+	mov	[ebp.Client_DX], 0
+
+;
+;   Map the appropriate page into V86 address space
+;
+	VMMcall Get_Cur_VM_Handle
+	VMMcall _LinMapIntoV86, <edx, ebx, [PS_Lin_Page_Num], 1, 0>
+	test	eax, eax
+	%OUT ERROR CHECKING
+	;;;jz	   Die!!!!!
+
+;
+;   Call DOS now to read or write the sucker
+;
+	Call_DOS
+    %OUT More error checking
+	;test	 [ebp.Client_Flags], CF_Mask
+	;jnz	 Die
+	;cmp	 [ebp.Client_AX], 1000h
+	;jne	 Die
+
+;
+;   Map null memory over the page
+;
+	call	PageSwap_Map_Null
+
+;
+;   Restore original PSP
+;
+	pop	eax
+	call	PageSwap_Set_PSP
+
+	VMMcall End_Nest_Exec
+	Pop_Client_State
+	VMMcall End_Critical_Section
+
+	pop	ecx
+	jecxz	SHORT PS_ROW_Exit
+	VMMcall End_Reentrant_Execution
+
+PS_ROW_Exit:
+	clc
+	popad
+	ret
+
+	%OUT What about int 24h?
+
+EndProc PageSwap_Read_Or_Write
+
+
+
+
+;******************************************************************************
+;
+;   PageSwap_Flush
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;
+;   EXIT:
+;
+;   USES:
+;
+;==============================================================================
+
+BeginProc PageSwap_Flush
+
+      ;;  Debug_Out "Flush time-out"
+
+	mov	esi, OFFSET32 PageSwap_Flush_Event
+	mov	eax, Low_Pri_Device_Boost
+	mov	ecx, 11b
+	VMMjmp	Call_Priority_VM_Event
+
+EndProc PageSwap_Flush
+
+
+
+BeginProc PageSwap_Flush_Event
+
+	Trace_Out "NEVER FLUSH THE SWAP FILE!"
+	mov	[PS_Flush_TO_Handle], 0
+	ret
+
+       ;;; Debug_Out "Flush event (do it now!)"
+IFDEF DEBUG
+	VxDcall DOSMGR_Get_DOS_Crit_Status
+	je	SHORT PSF_DOS_Calls_OK
+	Debug_Out "PageSwap_Flush_Event called when DOS calls not allowed!"
+	Fatal_Error
+PSF_DOS_Calls_OK:
+ENDIF
+
+
+	VMMcall Begin_Critical_Section
+	Push_Client_State
+	VMMcall Begin_Nest_V86_Exec
+
+	call	PageSwap_Set_Our_PSP
+	push	eax
+
+;
+;   Duplicate our file handle
+;
+	mov	ax, [PS_File_Handle]
+	mov	[ebp.Client_AH], 45h
+	mov	[ebp.Client_BX], ax
+	Call_DOS
+	test	[ebp.Client_Flags], CF_Mask
+	jnz	SHORT PS_Flush_Error
+
+;
+;   Close the duplicate handle
+;
+	mov	ax, [ebp.Client_AX]
+	mov	[ebp.Client_BX], ax
+	mov	[ebp.Client_AH], 3Eh
+	Call_DOS
+
+PS_Flush_Error:
+	pop	eax
+	call	PageSwap_Set_PSP
+
+	VMMcall End_Nest_Exec
+	Pop_Client_State
+
+	mov	[PS_Flush_TO_Handle], 0
+
+	VMMcall End_Critical_Section
+
+	ret
+
+EndProc PageSwap_Flush_Event
+
+
+
+;******************************************************************************
+;
+;   PageSwap_Map_Null
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	EBX = Cur_VM_Handle
+;
+;   EXIT:
+;
+;   USES:
+;
+;==============================================================================
+
+BeginProc PageSwap_Map_Null
+
+	push	eax
+	push	ebx
+	push	ecx
+	push	edx
+
+	VMMcall _GetNulPageHandle
+	VMMcall Get_Cur_VM_Handle
+	VMMcall _MapIntoV86, <eax, ebx, [PS_Lin_Page_Num], 1, 0, 0>
+
+	pop	edx
+	pop	ecx
+	pop	ebx
+	pop	eax
+
+	ret
+
+EndProc PageSwap_Map_Null
+
+
+;******************************************************************************
+;
+;   PageSwap_Set_Our_PSP
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	None
+;
+;   EXIT:
+;	AX = Current PSP
+;
+;   USES:
+;	AX, Flags, All client registers and flags
+;
+;==============================================================================
+
+BeginProc PageSwap_Set_Our_PSP
+
+;
+;   Get current PSP
+;
+	mov	[ebp.Client_AH], 51h
+	Call_DOS
+	push	[ebp.Client_EBX]
+
+;
+;   Set PSP to Win386.Exe PSP to make DOS calls
+;
+	mov	ax, [PS_Our_PSP]
+	call	PageSwap_Set_PSP
+
+;
+;   Return with AX = Old PSP segment
+;
+	pop	eax
+	ret
+
+EndProc PageSwap_Set_Our_PSP
+
+
+;******************************************************************************
+;
+;   PageSwap_Set_PSP
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;	AX = PSP to set
+;
+;   EXIT:
+;	None
+;
+;   USES:
+;	Flags
+;
+;==============================================================================
+
+BeginProc PageSwap_Set_PSP
+
+	mov	[ebp.Client_BX], ax
+	mov	[ebp.Client_AH], 50h
+	Call_DOS
+	ret
+
+EndProc PageSwap_Set_PSP
+
+
+;******************************************************************************
+;			D E B U G G I N G   C O D E
+;******************************************************************************
+
+
+IFDEF DEBUG
+
+;******************************************************************************
+;
+;   PageSwap_Debug_Query
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;
+;   EXIT:
+;
+;   USES:
+;
+;==============================================================================
+
+
+BeginProc PageSwap_Debug_Query
+
+	cmp	[PS_Max_File_Pages], 0
+	ja	SHORT PS_DQ_Enabled
+	Trace_Out "Demand paging is disabled"
+	clc
+	ret
+
+PS_DQ_Enabled:
+	Trace_Out "Swap file = ", No_EOL
+	pushad
+	mov	esi, OFFSET32 PS_Our_File_Name
+	VMMcall Out_Debug_String
+	popad
+	Trace_Out " "
+	mov	eax, [PS_Num_File_Pages]
+	mov	ebx, [PS_Max_File_Pages]
+	Trace_Out "File contains #EAX pages of a possible #EBX"
+	mov	eax, [PS_Free_Page_Count]
+	Trace_Out "#EAX pages are on free list"
+	Trace_Out " "
+	mov	ax, [PS_Our_PSP]
+	Trace_Out "Win386 startup PSP = #AX"
+	mov	ax, [PS_File_Handle]
+	Trace_Out "File handle        = #AX"
+	Trace_Out " "
+	mov	eax, [PS_Orig_DOS_Vector]
+	mov	ebx, eax
+	shr	eax, 10h
+	Trace_Out "Original DOS vector  = #AX:#BX"
+	Trace_Out " "
+	mov	eax, [PS_Lin_Page_Num]
+	Trace_Out "V86 lin mapping page = #AX"
+	mov	eax, [PS_Phys_Page_Num]
+	Trace_Out "Physical hash page   = #EAX"
+	mov	eax, [PS_Hash_Table_Base]
+	Trace_Out "Hash table lin base  = #EAX"
+	mov	eax, [PS_Page_Entry_Base]
+	Trace_Out "Page entry lin base  = #EAX"
+	mov	eax, [PS_Next_Entry_Base]
+	Trace_Out "Next entry lin base  = #EAX"
+	mov	eax, [PS_Next_Possible_Victim]
+	Trace_Out "Next possible victim = #EAX"
+	Trace_Out " "
+	mov	ecx, [PS_Flush_TO_Handle]
+	jecxz	SHORT PS_DQ_No_Timeout
+	Trace_Out "Flush time-out handle= #ECX"
+	jmp	SHORT PS_DQ_Show_State
+
+PS_DQ_No_Timeout:
+	Trace_Out "No time-out scheduled"
+
+
+PS_DQ_Show_State:
+	Trace_Out " "
+	Trace_Out "Current state: ", NO_EOL
+	mov	esi, [PS_Debug_State]
+	mov	esi, PS_DQ_State_Tab[esi*4]
+	pushad
+	VMMcall Out_Debug_String
+	popad
+	Trace_Out " "
+
+	VMMcall Get_Cur_VM_Handle
+	add	eax, [PS_CB_Offset]
+	mov	eax, DWORD PTR [ebx+eax]
+	Trace_Out "Last DOS call made by VM #EBX was AX=#AX"
+
+	Trace_Out " "
+	Trace_Out "Press any key to continue...", NO_EOL
+	VMMcall In_Debug_Chr
+	jz	PS_DQ_Exit
+
+	Trace_Out " "
+	Trace_Out " "
+
+	mov	eax, [PS_DQ_Total_In]
+	Trace_Out "Total calls to pageswap_in = #EAX"
+	mov	ecx, [PS_DQ_Read_In]
+	Trace_Out "Total number of pages read = #ECX"
+	xor	edx, edx
+	mov	eax, [PS_DQ_Read_Time]
+	mov	ebx, 1000
+	idiv	ebx
+	VMMcall Debug_Convert_Hex_Decimal
+	xchg	eax, edx
+	VMMcall Debug_Convert_Hex_Decimal
+	shl	eax, 4
+	Trace_Out "Total time for page in     = #EDX.#AX (decimal)"
+	jecxz	SHORT Skip_Read_Perf
+	mov	eax, ecx
+	xor	edx, edx
+	shl	eax, 12
+	idiv	[PS_DQ_Read_Time]
+	VMMcall Debug_Convert_Hex_Decimal
+	Trace_Out "Bytes per second         = #EAX (decimal)"
+Skip_Read_Perf:
+
+
+	Trace_Out " "
+	mov	eax, [PS_DQ_Total_Out]
+	Trace_Out "Total calls to pageswap_out   = #EAX"
+	mov	ecx, [PS_DQ_Written_Out]
+	Trace_Out "Total number of pages written = #ECX"
+	xor	edx, edx
+	mov	eax, [PS_DQ_Write_Time]
+	mov	ebx, 1000
+	idiv	ebx
+	VMMcall Debug_Convert_Hex_Decimal
+	xchg	eax, edx
+	VMMcall Debug_Convert_Hex_Decimal
+	shl	eax, 4
+	Trace_Out "Total time for page out       = #EDX.#AX (decimal)"
+	jecxz	Skip_Write_Perf
+	mov	eax, ecx
+	xor	edx, edx
+	shl	eax, 12
+	idiv	[PS_DQ_Write_Time]
+	VMMcall Debug_Convert_Hex_Decimal
+	Trace_Out "Bytes per second              = #EAX (decimal)"
+Skip_Write_Perf:
+
+PS_DQ_Exit:
+	clc
+	ret
+
+EndProc PageSwap_Debug_Query
+
+
+
+;******************************************************************************
+;
+;   PageSwap_Debug_Int_21h
+;
+;   DESCRIPTION:
+;
+;   ENTRY:
+;
+;   EXIT:
+;
+;   USES:
+;
+;==============================================================================
+
+BeginProc PageSwap_Debug_Int_21h
+
+	add	ebx, [PS_CB_Offset]
+	mov	eax, [ebp.Client_EAX]
+	mov	DWORD PTR [ebx], eax
+
+	stc
+	ret
+
+EndProc PageSwap_Debug_Int_21h
+
+ENDIF
+
+VxD_CODE_ENDS
+
+	END

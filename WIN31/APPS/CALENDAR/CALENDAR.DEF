@@ -1,0 +1,33 @@
+NAME            Calendar WINDOWAPI
+DESCRIPTION     'Microsoft Windows Calendar'
+EXETYPE         WINDOWS
+STUB            'WINSTUB.EXE'
+CODE            MOVEABLE
+DATA            MULTIPLE MOVEABLE
+
+HEAPSIZE        12288 ; Must be non-zero to use Local memory manager was 10240
+STACKSIZE       6144  ; Must be non-zero for SS == DS
+
+SEGMENTS
+    _TEXT       PRELOAD MOVEABLE DISCARDABLE
+    _CAL2       MOVEABLE DISCARDABLE
+    _DLGOPEN    MOVEABLE DISCARDABLE
+    _DATEOUT    MOVEABLE DISCARDABLE
+    _DATOUTL    MOVEABLE DISCARDABLE
+    _DATEIN     MOVEABLE DISCARDABLE
+    _DATEINIT   MOVEABLE DISCARDABLE
+    _DATELINI   MOVEABLE DISCARDABLE
+
+EXPORTS                       ; Must export all procedures called by Windows
+     CalWndProc          @1   ; (ordinal numbers use less resident memory)
+     FnPrint		 @2
+     FnRemove		 @3
+     FnDate		 @4
+     FnControls 	 @5
+     FnSpecialTime	 @6
+     FnDaySettings	 @7
+     FnMarkDay		 @8
+     FnAckAlarms	 @10
+     FnDlgAbortPrint	 @11
+     FnProcAbortPrint	 @12
+     FnPageSetup	 @13

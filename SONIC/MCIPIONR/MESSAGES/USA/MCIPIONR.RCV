@@ -1,0 +1,9 @@
+#include <ver.h>
+#include <mmsysver.h>
+
+#define MMVERSIONNAME               "mcipionr.drv\0"
+#define MMVERSIONDESCRIPTION        "MCI driver for Pioneer videodisc player\0"
+#define MMVERSIONTYPE               VFT_DRV
+#define MMVERSIONSUBTYPE            VFT2_DRV_INSTALLABLE
+
+#include <mmsysver.ver>

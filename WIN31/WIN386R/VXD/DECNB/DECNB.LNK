@@ -1,0 +1,5 @@
+netbuff.obj+netdebug.obj+netstr.obj+decnb.obj
+decnb.386 /NOI /NOD /NOP
+decnb.map /MAP
+
+decnb.def

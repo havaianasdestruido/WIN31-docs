@@ -1,0 +1,47 @@
+#******************************************************************************
+#   Makefile (based on Unix Make)
+#
+#******************************************************************************
+
+#******************************************************************************
+#       R U L E S   and   M A C R O S
+#******************************************************************************
+.SUFFIXES:
+.SUFFIXES:	.c .asm .obj .lnk .exe
+
+ROOT	  = ..\..\..
+
+#       Definitions for assembler
+
+ASM	  = $(ROOT)\tools\masm5
+AFLAGS    = -Mx -t
+AINC      =
+
+#       Definitions for linker for old style .exe files
+LINK	  = $(ROOT)\tools\link5
+LFLAGS  = /NOI /LI
+LIBS    =
+
+#       Defines for C Compiler
+
+C	= $(ROOT)\tools\cl
+CFLAGS	= -c
+
+#       Rules for generating object and linker response and definition files
+
+.asm.obj:
+        $(ASM) $(AFLAGS) $(AINC) $*.asm;
+
+.c.obj:
+	$(C) $(CFLAGS) $(CINC) $*.c
+
+.obj.exe:
+        $(LINK) $(LFLAGS) $*.obj;
+
+#******************************************************************************
+t8042.exe : t8042.obj 8042asm.obj
+	$(LINK) $(LFLAGS) t8042+8042asm ,,/M;
+
+t8042.obj : t8042.c
+
+8042asm.obj: 8042asm.asm

@@ -1,0 +1,5 @@
+minidriv PROPRINT
+PROPRINT.exe/ALIGN:16
+PROPRINT.map/map
+slibcew libw /NOD
+PROPRINT.def

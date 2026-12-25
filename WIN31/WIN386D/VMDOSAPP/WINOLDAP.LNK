@@ -1,0 +1,10 @@
+ttywin.obj ttydde.obj ttydata.obj ttycdata.obj ttysel.obj ttywnd.obj +
+ttymsg.obj ttymsg2.obj ttysmsg.obj ttyoem.obj ttyexec.obj +
+ttyinit.obj ttyyield.obj ttymem.obj ttydlg.obj +
+ttyparse.obj ttypif.obj ttyclip.obj ttytask.obj +
+ttymenu.obj ttymisc.obj +
+fontdlg.obj/NOE
+winoa386.mod/align:16/warnfixup
+winoldap.map/map
+grabber\grabber.lib ..\lib\libw ..\lib\snocrt/NOD
+winoldap.def

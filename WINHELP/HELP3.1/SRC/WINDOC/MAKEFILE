@@ -1,0 +1,33 @@
+CC  = cl -c -W2 -Asnw -G2sw -Zip -Oas $(DEF)
+ASM = masm -Mx -Zi
+LINK= link /NOE/NOPACK/CO/LI/MAP
+DEF =-DDEBUG
+RC  = rc
+
+NAME=WINBOOK
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(ASM) $*;
+
+goal: $(NAME).exe
+
+$(NAME).exe: winhelp.exe
+!IF $(DEBUG)
+	echo #define DEBUG > fdebug.h
+!ELSE
+	echo /* Non-debug version */ > fdebug.h
+!ENDIF
+  rc -r -DRAWHIDE $(NAME).rc
+  rc $(NAME).res winhelp.exe
+  mv winhelp.exe $(NAME).exe
+  patch $(NAME).exe $(NAME) "Microsoft WinBook 0.5"
+  virpatch $(NAME).exe winhelp.sym WHASHGOOD
+
+clean:
+        del windoc.exe
+
+depend:
+        $(NAME).rc: ..\winapp\hdlgmenu.h ..\winappprint.h ..\winappsid.h

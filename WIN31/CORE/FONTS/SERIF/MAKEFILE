@@ -1,0 +1,49 @@
+all:  serifa.fon serifb.fon serife.fon seriff.fon
+
+### CGA Times
+serifa.fon:  TMSRA06.FNT TMSRA07.FNT TMSRA08.FNT \
+            TMSRA09.FNT TMSRA12.FNT TMSRA16.FNT \
+            serifa.rc serifa.rcv
+        ..\link4 @serifa.lnk
+        rc -k serifa.rc serifa.fon
+        del serifa.res
+
+### EGA Times
+serifb.fon:  tmsrb08.FNT tmsrb10.FNT tmsrb12.FNT \
+            tmsrb14.FNT tmsrb18.FNT tmsrb24.FNT \
+            serifb.rc serifb.rcv
+        ..\link4 @serifb.lnk
+        rc -k serifb.rc serifb.fon
+        del serifb.res
+
+### Oki Times
+serifc.fon:  tmsrc08.FNT tmsrc10.FNT tmsrc12.FNT \
+            tmsrc14.FNT tmsrc18.FNT tmsrc24.FNT \
+            serifc.rc serifc.rcv
+        ..\link4 @serifc.lnk
+        rc -k serifc.rc serifc.fon
+        del serifc.res
+
+### Epson Times
+serifd.fon:  tmsrd08.FNT tmsrd10.FNT tmsrd12.FNT \
+            tmsrd14.FNT tmsrd18.FNT tmsrd24.FNT \
+            serifd.rc serifd.rcv
+        ..\link4 @serifd.lnk
+        rc -k serifd.rc serifd.fon
+        del serifd.res
+
+### VGA Times
+serife.fon:  tmsre08.FNT tmsre10.FNT tmsre12.FNT \
+            tmsre14.FNT tmsre18.FNT tmsre24.FNT \
+            serife.rc serife.rcv
+        ..\link4 @serife.lnk
+        rc -k serife.rc serife.fon
+        del serife.res
+
+### 8514 Times
+seriff.fon:  tmsrf08.FNT tmsrf10.FNT tmsrf12.FNT \
+            tmsrf14.FNT tmsrf18.FNT tmsrf24.FNT \
+            seriff.rc seriff.rcv
+        ..\link4 @seriff.lnk
+        rc -k seriff.rc seriff.fon
+        del seriff.res

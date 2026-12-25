@@ -1,0 +1,49 @@
+FUJI24.DRV
+
+Fujitsu 24 pin dot matrix printer driver.
+
+Master Units:  X=360  Y=180
+These units represent the smallest available movement in the X and Y
+directions.
+
+Resolutions:  360 x 180,  180 x 180,  90 x 60.
+
+Models:  DL 2400  DL 2600  DL 3300  DL 3400  DL 5600.  A DL 4600 has
+just been introduced.  This is not included in the present driver since
+info was not available at this time.
+
+For the fText dialogue box, the TC_UA_ABLE bit is off.  All of these
+printers have an underline command, but this command automatically skips
+blanks.  This makes it impossible to underline an entire sentence and it
+causes difficulties with double underlining.  It also causes problems
+when spacing is used for X movement.  GDI graphics are used for underlining.
+
+No text qualities are entered.  (i.e. - no Draft or NLQ)  The font select
+commands for this series of printers requires that the text quality be sent
+along with the font select command.  It can't be sent separately.  To
+support both draft and NLQ for all fonts would have required duplicate
+font files for all fonts.  Windows is not set up to support this feature
+at this time.  (The old 3.0 driver did not support draft and NLQ fonts
+either.)
+
+The DL 2400 and DL 2600 models use font cartridges.  Each cartridge has
+only one font.  The DL 3300, DL 3400 and DL 5600 use font cards.  Each
+card has two fonts per card.  For this reason some extra PFM files were
+required that were duplicates of other files so that the font cards and
+cartriges could both be supported from the same driver.
+
+All models support color printout.
+
+Graphics can be printed in landscape mode, but the rotation is done by
+UNIDRV.
+
+No X-move command was available.  X moves are done by 10 cpi spacing and
+graphics moves.
+
+A linefeed command generates an automatic carriage return in the printer.
+The CR can't be shut off.  As a result, the CM_YM_CR bit is set to
+generate a CR in UNIDRV everytime a linefeed is sent.  This causes two
+CRs in the printer which is harmless, but UNIDRV knows the X position
+of the cursor after a linefeed.
+
+The compressed mode fonts can't be printed in bold type.

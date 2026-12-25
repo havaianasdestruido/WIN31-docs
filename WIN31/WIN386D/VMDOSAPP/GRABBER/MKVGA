@@ -1,0 +1,131 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VGA GRABBER
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+#
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#	just make allobj
+#
+!IFDEF	MAKEDOC
+graball:    doc msg
+!ELSE
+graball:    vga.3gr
+!ENDIF
+
+OLDAP	      = ..
+
+GRABVER       = EGA
+
+# Warning level 2 (the default) just generates lots of useless warnings
+# about mismatches between operand and segment sizes, so let's scale it back
+
+WARNINGLEVEL  = 1
+
+LOCALINCS     = -I. -I$(OLDAP)
+RCINC	      = -X -I$(ROOT)\include
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+#	Definitions for grabber DEF file
+GRABDEF = grabber.def
+!ifdef	DBCS
+GRABDEF = d_grab.def
+!endif
+
+#	Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+WLINKFL = /MAP
+WLIBID	= $(ROOT)\lib
+
+#	Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#	Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#	Definitions for .LIB generation
+IMPLIB = $(TOOLS)\implib
+
+grbvga.res: grbvga.rc .\grabber.rcv ..\..\include\version.h \
+	    ..\..\include\ver.h ..\..\include\common.ver
+	$(RCOMP) $(RCINC) /r $*.rc
+
+VGA.3gr vga.3gr: v31.obj v31grfx.obj v31text.obj v31util.obj v31sel.obj \
+	v31grab.obj v31misc.obj $(GRABDEF) \
+	grbvga.res $(WLIBID)\libw.lib
+	$(WINLINK) @<<
+	v31.obj v31grfx.obj v31text.obj v31util.obj v31sel.obj v31grab.obj v31misc.obj$(WLINKFL)
+	vga.3gr
+	vga.map
+	$(WLIBID)\libw /NOD
+	$(GRABDEF)
+<<
+	$(RCOMP) /31 grbvga.res vga.3gr
+	command /c copy vga.map grabber.map
+	$(MKSYM) grabber
+	command /c copy grabber.sym vga.sym
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+
+v31.obj v31.lst: vga.asm ../statusfl.inc vga.inc ..\..\include/vmdavga.inc \
+	 grabmac.inc ../grabpnt.inc ../selectio.inc ..\..\include/int2fapi.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vga.asm,v31.obj;
+
+v31grab.obj v31grab.lst: vgagrab.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgagrab.asm,v31grab.obj;
+
+v31grfx.obj v31grfx.lst: vgagrfx.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgagrfx.asm,v31grfx.obj;
+
+v31misc.obj v31misc.lst: vgamisc.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgamisc.asm,v31misc.obj;
+
+v31sel.obj v31sel.lst: vgasel.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgasel.asm,v31sel.obj;
+
+v31text.obj v31text.lst: vgatext.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgatext.asm,v31text.obj;
+
+v31util.obj v31util.lst: vgautil.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgautil.asm,v31util.obj;
+
+OBJS = v31.obj v31grfx.obj v31text.obj v31util.obj v31sel.obj v31grab.obj \
+       v31misc.obj
+
+allobjs: $(OBJS) 

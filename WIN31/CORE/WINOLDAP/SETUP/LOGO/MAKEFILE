@@ -1,0 +1,82 @@
+AS = masm
+CC = cl -c -Zp
+
+#
+#  Standard inference rules
+#
+.asm.obj:
+	$(AS) $*.asm;
+
+.c.obj:
+	$(CC) $*.c
+
+logo1 = ..\vgalogo.lgo ..\egalogo.lgo ..\cgalogo.lgo
+logo2 = ..\cgalogo.lgo ..\egamono.lgo ..\herclogo.lgo
+
+goal:  $(logo1) $(logo2)
+
+..\vgalogo.lgo: newlogo.asm vgalogo.inc
+	masm -DVGA newlogo;
+	link newlogo;
+        exe2bin newlogo.exe ..\vgalogo.lgo
+	erase newlogo.exe
+        copy vgalogo.rle ..
+
+..\egalogo.lgo: newlogo.asm egalogo.inc
+	masm -DEGA newlogo;
+	link newlogo;
+        exe2bin newlogo.exe ..\egalogo.lgo 
+	erase newlogo.exe
+        copy egalogo.rle ..
+
+..\herclogo.lgo: newlogo.asm
+	masm -DHERCULES newlogo;
+	link newlogo;
+        exe2bin newlogo.exe ..\herclogo.lgo 
+	erase newlogo.exe
+        copy herclogo.rle ..
+
+..\cgalogo.lgo: newlogo.asm
+	masm -DIBM_CGA newlogo;
+	link newlogo;
+        exe2bin newlogo.exe ..\cgalogo.lgo 
+	erase newlogo.exe
+        copy cgalogo.rle ..
+
+..\egamono.lgo: newlogo.asm
+	masm -DEGAMONO newlogo;
+	link newlogo;
+        exe2bin newlogo.exe ..\egamono.lgo 
+	erase newlogo.exe
+        copy egamono.rle ..
+
+#convlogo.exe: convlogo.c
+#        cl -c convlogo.c
+#        link /NOD convlogo,,,slibcec.lib;
+#
+#
+#..\cgalogo.lgd: logo.bmp convlogo.c convlogo.exe
+#        convlogo logo.bmp > cgalogo.asm
+#        masm cgalogo
+#        link cgalogo
+#        exe2bin cgalogo.exe ..\cgalogo.lgd
+#        erase cgalogo.exe
+#
+#..\cgalogo.lgo: logo.asm
+#        masm -D?CGA logo
+#        link logo
+#        exe2bin logo.exe ..\cgalogo.lgo
+#        erase logo.exe
+#
+#..\egamono.lgo: logo.asm
+#        masm -D?EGAMONO logo
+#        link logo
+#        exe2bin logo.exe ..\egamono.lgo
+#        erase logo.exe
+#
+#..\hercules.lgo: logo.asm
+#        masm -D?HERCULES logo
+#        link logo
+#        exe2bin logo.exe ..\hercules.lgo
+#        erase logo.exe
+

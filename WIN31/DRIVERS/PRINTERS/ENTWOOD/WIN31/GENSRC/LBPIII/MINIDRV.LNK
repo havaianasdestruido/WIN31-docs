@@ -1,0 +1,6 @@
+heap copy minidrv dump9 selfont scalewid download initprn+
+lstrncpy lmemset
+minidrv.exe/ALIGN:16
+minidrv.map/map
+mdllcew libw /NOD
+minidrv.def

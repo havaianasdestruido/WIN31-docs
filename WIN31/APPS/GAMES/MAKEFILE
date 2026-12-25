@@ -1,0 +1,11 @@
+games:  sol winmine
+
+sol:
+        cd sol
+        $(MAKE)
+        cd ..
+
+winmine:
+        cd winmine
+        $(MAKE)
+        cd ..

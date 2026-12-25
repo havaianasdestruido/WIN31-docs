@@ -1,0 +1,22 @@
+LIBRARY     PBRUSH
+
+DESCRIPTION 'Virtual bitmap manager'
+
+EXETYPE     WINDOWS
+CODE        FIXED
+DATA        SINGLE MOVEABLE PRELOAD
+
+HEAPSIZE    1024
+
+SEGMENTS
+      _TEXT FIXED
+
+EXPORTS     WEP            @1
+            VCreateBitmap  @2
+            GetVCacheDC    @3
+            VPatBlt        @4
+            VBitBlt        @5
+            VStretchBlt    @6
+            VDeleteObject  @7
+            DiscardBand    @8
+

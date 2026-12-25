@@ -1,0 +1,188 @@
+#
+#   Winfile makefile
+#
+#   Set DEBUG to build a DEBUG winfile
+#   Set LFN to build a long filename enabled winfile
+
+#international mods
+#note INTL_SRC, and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ifdef DBCS
+RES_DIR=.\messages\$(DBCS)
+DBCSLIB=winnls.lib
+!endif
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\shell\winfile
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+CFLAGS = -nologo -c -G2 -Gsw -W3 -Zp -Fo$*.obj -NT # C flags used in all cases
+CDBGFLAGS = -Od -Zid -DDEBUG		    # C debugging flags
+CRETFLAGS = -Oas			    # C retail flags
+
+AFLAGS = -W2				    # assembler flags
+ADBGFLAGS = -Zi -DDEBUG 		    # assembler debug flags
+ARETFLAGS =				    # assembler retail flags
+
+LFLAGS =				    # linker flags
+LDBGFLAGS = /CO 			    # debug linker flags
+LRETFLAGS =				    # retail linker flags
+FSFLAGS = -DLFN		# use long file name stuff
+
+!ifdef DEBUG
+DEST = .
+CC = cl $(CDBGFLAGS) $(FSFLAGS) $(CFLAGS)
+ASM = masm $(ADBGFLAGS) $(AFLAGS)
+LINK = link  /ALIGN:16 /MAP /NOE /NOD $(LDBGFLAGS) $(LFLAGS)
+!else
+DEST = LFN
+CC = cl $(CRETFLAGS) $(ENVCFLAGS) $(FSFLAGS) $(CFLAGS)
+ASM = masm $(ARETFLAGS) $(ENVAFLAGS) $(AFLAGS)
+LINK = link  /ALIGN:16 /MAP /NOE /NOD $(LRETFLAGS) $(LFLAGS)
+!endif
+
+#international mods
+!IFNDEF LANG
+$(DEST)\winfile: $(DEST)\winfile.exe
+!ELSE
+target : $(DEST)\winfile.$(LANG)
+!ENDIF
+
+#international mods
+!IFNDEF LANG
+$(DEST)\winfile.res: $(RES_DIR)\winfile.rc $(RES_DIR)\winfile.rcv $(RES_DIR)\winfile.dlg winfile.h wfdlgs.h wfcopy.h bitmap.bmp
+	rc -r -Fo $(DEST)\winfile.res $(RES_DIR)\winfile.rc
+!ELSE
+$(DEST)\winfile.res: $(RES_DIR)\winfile.res
+    copy $(RES_DIR)\winfile.res $(DEST)\winfile.res
+!ENDIF
+
+$(DEST)\winstart.obj:	winstart.asm
+    $(ASM) -DSEGNAME=_TEXT winstart.asm, $(DEST)\;
+
+$(DEST)\wfdisk.obj:	wfdisk.asm winfile.inc
+    $(ASM) -DSEGNAME=FORMAT wfdisk.asm,$(DEST)\;
+
+$(DEST)\wfdos.obj:	wfdos.asm winfile.inc
+    $(ASM) -DSEGNAME=TREE wfdos.asm,$(DEST)\;
+
+$(DEST)\wffile.obj:	wffile.asm winfile.inc
+    $(ASM) -DSEGNAME=COPY wffile.asm,$(DEST)\;
+
+$(DEST)\wffsc.obj:	wffsc.asm winfile.inc
+    $(ASM) -DSEGNAME=_TEXT wffsc.asm,$(DEST)\;
+
+$(DEST)\lmemcpy.obj:	lmemcpy.asm
+    $(ASM) -DSEGNAME=UTIL lmemcpy.asm,$(DEST)\;
+
+$(DEST)\lfn.obj:	lfn.c
+    $(CC) _LFN lfn.c
+
+$(DEST)\wfext.obj:	wfext.c winfile.h wfext.h
+    $(CC) _EXT wfext.c
+
+$(DEST)\wfcomman.obj:	wfcomman.c winfile.h
+    $(CC) _COMMAND wfcomman.c
+
+$(DEST)\wfdlgs.obj:	wfdlgs.c winfile.h wfdlgs.h wfcopy.h
+    $(CC) _DLGOTHER wfdlgs.c
+
+$(DEST)\wfdlgs2.obj:	wfdlgs2.c winfile.h wfdlgs.h wfcopy.h
+    $(CC) _DLGFILE wfdlgs2.c
+
+$(DEST)\wfdlgs3.obj:	wfdlgs3.c winfile.h wfdlgs.h wfcopy.h
+    $(CC) _DLGDISK wfdlgs3.c
+
+$(DEST)\wfdcopy.obj:	wfdcopy.c winfile.h wfdisk.h
+    $(CC) _DCOPY wfdcopy.c
+
+$(DEST)\wfformat.obj:	wfformat.c winfile.h wfdisk.h
+    $(CC) _FORMAT wfformat.c
+
+$(DEST)\wfsys.obj:	wfsys.c  winfile.h
+    $(CC) _FORMAT wfsys.c
+
+$(DEST)\wflabel.obj :	wflabel.c winfile.h
+    $(CC) _DCOPY wflabel.c
+
+$(DEST)\wfdir.obj:   wfdir.c winfile.h
+    $(CC) _DIR wfdir.c
+
+$(DEST)\wfdirsrc.obj:	wfdirsrc.c winfile.h
+    $(CC) _DIRSRC wfdirsrc.c
+
+$(DEST)\wfcopy.obj: wfcopy.c winfile.h wfcopy.h
+    $(CC) _COPY -Fc wfcopy.c
+
+$(DEST)\wfprint.obj: wfprint.c winfile.h
+    $(CC) _PRINT wfprint.c
+
+$(DEST)\wfinit.obj:	wfinit.c winfile.h
+    $(CC) _INIT wfinit.c
+
+$(DEST)\wfsearch.obj:	wfsearch.c winfile.h
+    $(CC) _SEARCH wfsearch.c
+
+$(DEST)\wftree.obj:	wftree.c winfile.h
+    $(CC) _TREE wftree.c
+
+$(DEST)\wfdrives.obj:	wfdrives.c winfile.h
+    $(CC) _DRIVES wfdrives.c
+
+$(DEST)\wfutil.obj:	wfutil.c winfile.h
+    $(CC) _UTIL wfutil.c
+
+$(DEST)\lstrfns.obj :	..\lstrfns.c ..\lstrfns.h
+    $(CC) _UTIL -AM -DSTR -DCPY ..\lstrfns.c
+
+$(DEST)\winfile.obj:	winfile.c winfile.h
+    $(CC) _TEXT winfile.c
+
+$(DEST)\treectl.obj:	treectl.c winfile.h
+    $(CC) _TREECTL treectl.c
+
+$(DEST)\winfile.exe: \
+	$(DEST)\winstart.obj $(DEST)\winfile.obj \
+	$(DEST)\wfdos.obj $(DEST)\wffile.obj  \
+	$(DEST)\wfdcopy.obj $(DEST)\wfformat.obj \
+	$(DEST)\wfsys.obj $(DEST)\wfdir.obj \
+	$(DEST)\wfdirsrc.obj $(DEST)\wfdlgs.obj \
+	$(DEST)\wfdlgs2.obj $(DEST)\wfdlgs3.obj $(DEST)\wfdisk.obj \
+	$(DEST)\wfdrives.obj $(DEST)\wfinit.obj $(DEST)\wfutil.obj \
+	$(DEST)\wftree.obj winfile.def $(DEST)\treectl.obj \
+	$(DEST)\wffsc.obj $(DEST)\wfcomman.obj $(DEST)\wfcopy.obj \
+	$(DEST)\wfsearch.obj $(DEST)\wflabel.obj $(DEST)\wfprint.obj \
+	$(DEST)\wfext.obj $(DEST)\lfn.obj $(DEST)\lstrfns.obj \
+	$(DEST)\lmemcpy.obj $(DEST)\winfile.res
+    $(LINK) @<<
+	$(DEST)\winstart + $(DEST)\winfile  + $(DEST)\wfsearch + $(DEST)\wfcopy +
+	$(DEST)\wffile   + $(DEST)\wfdir    + $(DEST)\wfdirsrc + $(DEST)\wfutil + 
+	$(DEST)\wfdisk   + $(DEST)\wfformat + $(DEST)\wfdlgs   + $(DEST)\wfdlgs2 + 
+	$(DEST)\wfdrives + $(DEST)\wfdlgs3  + $(DEST)\wfdos    + $(DEST)\wfinit + 
+	$(DEST)\wftree   + $(DEST)\wfcomman + $(DEST)\treectl  + $(DEST)\lfn + 
+	$(DEST)\wfprint  + $(DEST)\wffsc    + $(DEST)\wflabel  + $(DEST)\wfsys + 
+	$(DEST)\wfdcopy  + $(DEST)\wfext    + $(DEST)\lmemcpy  + $(DEST)\lstrfns
+	$(DEST)\winfile.exe
+	$(DEST)\winfile.map
+	libw commdlg shell $(DBCSLIB)
+	winfile.def
+<<
+    mapsym $(DEST)\winfile.map
+!ifdef DEBUG
+    cvpack -p $(DEST)\winfile.exe
+!else
+    copy winfile.sym $(DEST)
+!endif
+    rc -l $(DEST)\winfile.res
+
+#international mods
+iclean:
+    del $(DEST)\*.res
+    del *.rc
+    del *.rcv
+    del *.dlg
+
+$(DEST)\winfile.$(LANG): iclean $(DEST)\winfile.res
+    copy $(EXE_DIR)\winfile.exe $(DEST)\winfile.$(LANG)
+    rc -l $(DEST)\winfile.res $(DEST)\winfile.$(LANG)

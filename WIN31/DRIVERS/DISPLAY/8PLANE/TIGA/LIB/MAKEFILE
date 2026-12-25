@@ -1,0 +1,19 @@
+#-----------------------------------------------------------------------#
+#   ai.mak  -  TIGA Application Interface make file                     #
+#   Copyright (c) 1988,89 Texas Instruments, Inc.                       #
+#-----------------------------------------------------------------------#
+LIB = WinAI
+WININCDIR = i:\current\host
+
+.asm.obj:
+    masm /ML $*;
+    lib $(LIB) -+$*.obj;
+    del $(LIB).bak
+
+ai.obj:         $*.asm defs.inc $(WININCDIR)\cmacros.inc
+
+env.obj:        $*.asm defs.inc $(WININCDIR)\cmacros.inc
+
+$(LIB).cpy:     $*.lib
+    copy $*.lib ..\host
+

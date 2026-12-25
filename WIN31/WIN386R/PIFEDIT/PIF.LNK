@@ -1,0 +1,5 @@
+pif pifsubs pifasm
+pifedit.exe /ALIGN:16
+pifedit.map /map
+..\lib\snocrt.lib ..\lib\commdlg.lib ..\lib\libw.lib ..\lib\slibcew.lib/NOD/NOE
+pif.def

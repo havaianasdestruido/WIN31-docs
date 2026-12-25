@@ -1,0 +1,89 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VMM
+#
+#==============================================================================
+
+ROOT	  = ..
+DOCFILE   = VMMDOC.TXT
+
+# international mode
+LANGFILE = vmmmsg.asm
+LANGBIN = vmmmsg.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vmm
+!ENDIF
+
+DEVICE	   = VMM
+
+DESCRIPTION = Win386 VMM Kernel  Version 3.00
+
+STUB	  = loader\loader.exe
+LOCALLINK = VMM.lnk
+OTHEROBJS = mmgr\*.OBJ debug\*.OBJ
+ADDEXEBLD = $$(TOOLS)\sizestub $$(ROOT)\vmm.386
+
+total:	loader mmgr debug all
+norecur: all
+win386: all
+
+include ..\makeflag.mk
+include ..\win386.mk
+
+MAKE1	= ..\$(MAKE)
+
+loader:
+	cd loader
+	$(MAKE1)
+	cd ..
+
+mmgr:
+	cd mmgr
+	$(MAKE1)
+	cd ..
+
+debug:
+	cd debug
+	$(MAKE1)
+	cd ..
+
+# international mode
+
+$(INTL_BIN)\VMM.386: iclean VMM.def version VMM.lnk .\loader\loader.exe $(LANGBIN) $(OBJS) $(OTHEROBJS)
+	$(LINK) $(LFLAGS) @VMM.lnk
+	$(TOOLS)\addhdr $(ROOT)\VMM.386
+	$(TOOLS)\sizestub $(ROOT)\vmm.386
+	copy $(ROOT)\VMM.386 $(INTL_BIN)\VMM.386
+	erase $(ROOT)\VMM.386
+	erase .\loader\loader.exe
+	if exist $(LANGFILE) erase $(LANGFILE)
+
+iclean:
+	if exist $(LANGFILE) erase $(LANGFILE)
+	if exist $(LANGBIN) erase $(LANGBIN)
+	copy $(INTL_BIN)\loader.exe .\loader\loader.exe
+
+$(LANGFILE): $(RES_DIR)\$@
+	    copy $(RES_DIR)\$@
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+OBJS =  dynalink.obj fatalerr.obj int31.obj schedule.obj tsdebug.obj vmmutil.obj \
+        enter.obj gpfault.obj list.obj sysctrl.obj vmint.obj vmmver.obj \
+        event.obj initinfo.obj nestexec.obj timeout.obj vmio.obj vmtrap.obj \
+        exit.obj int2fapi.obj pfault.obj timeslic.obj vmmmsg.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VMM.386: VMM.def version VMM.lnk loader\loader.exe $(OBJS) $(OTHEROBJS)
+        $(LINK) $(LFLAGS) @VMM.lnk
+        $(TOOLS)\addhdr $(ROOT)\VMM.386
+        $(TOOLS)\sizestub $(ROOT)\vmm.386

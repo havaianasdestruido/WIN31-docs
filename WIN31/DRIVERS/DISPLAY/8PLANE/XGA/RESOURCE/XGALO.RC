@@ -1,0 +1,87 @@
+/********************************************************************/
+/*                                                                  */
+/* NAME: XGALO.RC (Used by WINDOWS 3.0 and BELOW)                   */
+/*                                                                  */
+/* DESCRIPTION: Resource file for XGA display driver (Low Res).     */
+/*              (up to WINDOWS Level 3.0)                           */
+/*                                                                  */
+/* CHANGE HISTORY:                                                  */
+/*                                                                  */
+/*  20Sep91 <KJE> -   Creation; as a result of Multiresolution      */
+/*                    support changes for WINDOWS 3.1.              */
+/*                                                                  */
+/********************************************************************/
+
+/********************************************************************/
+/* Include Section.                                                 */
+/********************************************************************/
+#define  OEMRESOURCE
+#include "windows.h"
+
+/********************************************************************/
+/* Note that cursors and icons are the same for Low resolution      */
+/* and High resolution.  We do not map IDs for cursors and          */
+/* icons.                                                           */
+/********************************************************************/
+
+OCR_NORMAL          cursor      PRELOAD FIXED   normal.cur
+OCR_WAIT            cursor      PRELOAD FIXED   wait.cur
+OCR_SIZENWSE        cursor      PRELOAD         sizenwse.cur
+OCR_SIZENESW        cursor      PRELOAD         sizenesw.cur
+OCR_SIZEWE          cursor      PRELOAD         sizewe.cur
+OCR_SIZENS          cursor      PRELOAD         sizens.cur
+OCR_IBEAM           cursor                      ibeam.cur
+OCR_CROSS           cursor                      cross.cur
+OCR_UP              cursor                      up.cur
+OCR_SIZE            cursor                      size.cur
+OCR_ICON            cursor                      icon.cur
+
+OIC_SAMPLE          icon                        sample.ico
+OIC_HAND            icon                        hand.ico
+OIC_QUES            icon                        ques.ico
+OIC_BANG            icon                        bang.ico
+OIC_NOTE            icon                        note.ico
+
+/********************************************************************/
+/* Low Resolution Resources.                                        */
+/********************************************************************/
+
+OBM_OLD_RESTORE     bitmap                      LOWRES\orest.bmp
+OBM_OLD_REDUCE      bitmap                      LOWRES\ored.bmp
+OBM_OLD_ZOOM        bitmap                      LOWRES\ozoom.bmp
+OBM_OLD_RGARROW     bitmap                      LOWRES\oright.bmp
+OBM_OLD_LFARROW     bitmap                      LOWRES\oleft.bmp
+OBM_OLD_UPARROW     bitmap                      LOWRES\oup.bmp
+OBM_OLD_DNARROW     bitmap                      LOWRES\odown.bmp
+OBM_OLD_CLOSE       bitmap                      LOWRES\oclose.bmp
+
+OBM_RESTORE         bitmap      PRELOAD         LOWRES\restore.bmp
+OBM_RESTORED        bitmap      PRELOAD         LOWRES\restored.bmp
+OBM_REDUCE          bitmap      PRELOAD         LOWRES\min.bmp
+OBM_REDUCED         bitmap      PRELOAD         LOWRES\mind.bmp
+OBM_ZOOM            bitmap      PRELOAD         LOWRES\max.bmp
+OBM_ZOOMD           bitmap      PRELOAD         LOWRES\maxd.bmp
+OBM_RGARROW         bitmap      PRELOAD         LOWRES\right.bmp
+OBM_RGARROWD        bitmap      PRELOAD         LOWRES\rightd.bmp
+OBM_LFARROW         bitmap      PRELOAD         LOWRES\left.bmp
+OBM_LFARROWD        bitmap      PRELOAD         LOWRES\leftd.bmp
+OBM_UPARROW         bitmap      PRELOAD         LOWRES\up.bmp
+OBM_UPARROWD        bitmap      PRELOAD         LOWRES\upd.bmp
+OBM_DNARROW         bitmap      PRELOAD         LOWRES\down.bmp
+OBM_DNARROWD        bitmap      PRELOAD         LOWRES\downd.bmp
+OBM_CLOSE           bitmap      PRELOAD         LOWRES\sysmenu.bmp
+OBM_CHECK           bitmap                      LOWRES\ocheck.bmp
+OBM_BTSIZE          bitmap                      LOWRES\obtsize.bmp
+OBM_SIZE            bitmap                      LOWRES\osize.bmp
+OBM_CHECKBOXES      bitmap                      LOWRES\obutton.bmp
+OBM_BTNCORNERS      bitmap                      LOWRES\obtncorn.bmp
+OBM_COMBO           bitmap                      LOWRES\combo.bmp
+OBM_MNARROW         bitmap                      LOWRES\mnarrow.bmp
+
+/********************************************************************/
+/* LOW RESOLUTION DATA TABLE DEFINITIONS                            */
+/********************************************************************/
+1                   oembin      PRELOAD         LOWRES\config.bin
+fonts               oembin      PRELOAD         LOWRES\fonts.bin
+2                   oembin                      LOWRES\colortab.bin
+

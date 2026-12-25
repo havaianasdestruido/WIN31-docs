@@ -1,0 +1,5 @@
+clipbrd clipfile dos 
+clipbrd.exe /NOE/MAP/AL:16
+clipbrd.map
+libw snocrt slibcew commdlg shell
+clipbrd.def

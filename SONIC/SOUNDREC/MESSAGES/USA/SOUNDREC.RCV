@@ -1,0 +1,9 @@
+#include <ver.h>
+#include <mmsysver.h>
+
+#define MMVERSIONNAME               "soundrec.exe\0"
+#define MMVERSIONDESCRIPTION        "Sound Recorder accessory\0"
+#define MMVERSIONTYPE               VFT_APP
+#define MMVERSIONSUBTYPE            VFT2_UNKNOWN
+
+#include <mmsysver.ver>

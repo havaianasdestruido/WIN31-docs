@@ -1,0 +1,39 @@
+#include "windows.h"
+#include "qa.h"
+#include "dlgopen.h"
+
+AppIcon  ICON	qa.ico
+
+ABOUTBOX DIALOG 22, 17, 144, 75
+STYLE WS_POPUP | WS_DLGFRAME
+BEGIN
+    CTEXT "Microsoft Windows"			-1, 37,  5, 60, 8
+    CTEXT "Template Application"		-1,  0, 14, 144, 8
+    CTEXT "Version 1.00"			-1, 38, 34, 64, 8
+    CTEXT "Copyright © 1986, Microsoft Corp."	-1,  5, 47,132, 9
+    ICON  "AppIcon"				-1,  9, 23,  0, 0
+    DEFPUSHBUTTON "Ok"			      IDOK, 53, 59, 32, 14, WS_GROUP
+END
+
+TEXTDLG DIALOG LOADONCALL MOVEABLE DISCARDABLE 12, 19, 160, 33
+STYLE WS_DLGFRAME | WS_POPUP
+BEGIN
+	   CONTROL "" ID_EDIT, "edit", ES_LEFT | WS_BORDER | WS_TABSTOP | WS_CHILD, 7, 15, 116, 12
+	   CONTROL "Ok" IDOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 128, 1, 28, 14
+	   CONTROL "Cancel" IDCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 128, 17, 28, 14
+END
+
+
+AppMenu menu
+begin
+    POPUP "&File"
+	begin
+	    MENUITEM "&Open..." 	 , MENU_OPEN
+	    MENUITEM "&Save..." 	 , MENU_SAVE
+	    MENUITEM SEPARATOR
+	    MENUITEM "&Text..." 	 , MENU_TEXT
+	    MENUITEM SEPARATOR
+	    MENUITEM "&About..."	 , MENU_ABOUT
+	    MENUITEM "E&xit"		 , MENU_EXIT
+	end
+end

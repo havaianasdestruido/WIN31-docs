@@ -1,0 +1,13 @@
+LIBRARY MOUSE
+
+DESCRIPTION 'No pointing device'
+EXETYPE WINDOWS
+
+CODE PRELOAD FIXED
+DATA NONE
+
+EXPORTS
+    Inquire		@1
+    Enable		@2
+    Disable		@3
+    MouseGetIntVect	@4

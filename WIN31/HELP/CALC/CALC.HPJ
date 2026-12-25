@@ -1,0 +1,17 @@
+[options]
+BMROOT=..\bmp
+CONTENTS=hlpidx_idx_calc
+TITLE=Calculator Help
+compress=TRUE
+
+[files]
+calc.rtf
+
+[map]
+k_key_calc      0x001E
+c_cmd_calc      0x0020
+ht_how_calc     0x0021
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

@@ -1,0 +1,196 @@
+# international mode
+LANGFILE = dxmsg.asm
+LANGBIN = dxmsg.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\core\dosx
+!ENDIF
+
+SRC     = .
+DEST    = .
+INCLUDE = -I. -I..\inc
+LINKCMD = dosx.exe/exepack/far/map/cp:1,dosx.map;
+OPTIONS = -DDEBUG=1
+VCPI    = -DVCPI=1
+
+ASM     = masm $(INCLUDE) $(OPTIONS) $(VCPI)
+
+OBJS =  $(DEST)\dxstrt.obj      \
+	$(DEST)\dxmain.obj      \
+	$(DEST)\dxintr.obj      \
+	$(DEST)\dxfunc.obj      \
+	$(DEST)\dxutil.obj      \
+	$(DEST)\dxmmgr.obj      \
+	$(DEST)\dxend.obj       \
+	$(DEST)\dxboot.obj      \
+	$(DEST)\dxmsg.obj       \
+	$(DEST)\dxbug.obj       \
+	$(DEST)\dxnetbio.obj    \
+	$(DEST)\dxint31.obj     \
+	$(DEST)\dxdisk.obj      \
+	$(DEST)\dxini.obj       \
+	$(DEST)\dxoem.obj       \
+	$(DEST)\dxemm.obj       \
+	$(DEST)\dxendpm.obj     \
+	$(DEST)\dxhpbios.obj    \
+	$(DEST)\dxfind.obj      \
+	$(DEST)\dxdma.obj       \
+	$(DEST)\dxemm2.obj      \
+	$(DEST)\dxvcpi.obj      \
+	$(DEST)\dxvcpibt.obj    \
+	$(DEST)\qemmpat.obj     \
+	$(DEST)\patchmax.obj    \
+	$(DEST)\dxrom.obj
+
+# international mode
+
+!IFNDEF LANG
+$(DEST)\dosx.exe: $(OBJS) dosx.lnk dosx.def
+    cd $(DEST)
+    copy $(SRC)\dosx.lnk $(SRC)\tmp.lnk
+    echo $(LINKCMD) >>$(SRC)\tmp.lnk
+    link @$(SRC)\tmp.lnk
+    del $(SRC)\tmp.lnk
+    mapsym dosx
+    cd $(SRC)
+
+!ELSE
+$(DEST)\dosx.$(LANG): iclean $(OBJS) dosx.lnk dosx.def
+    cd $(DEST)
+    copy $(SRC)\dosx.lnk $(SRC)\tmp.lnk
+    echo $(LINKCMD) >>$(SRC)\tmp.lnk
+    link @$(SRC)\tmp.lnk
+    del $(SRC)\tmp.lnk
+    copy $(@B).exe $(@F)
+    del $(@B).exe
+    cd $(SRC) 
+    if exist $(LANGFILE) erase $(LANGFILE)
+
+!ENDIF
+
+iclean:
+	if exist $(DEST)\$(LANGBIN) erase $(DEST)\$(LANGBIN)
+	if exist $(LANGFILE) erase $(LANGFILE)
+
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+depend: $(LANGFILE)
+	copy makefile makefile.old
+	sed "/^# Dependencies follow/,/^# see depend: above/D" makefile.old > makefile
+	echo # Dependencies follow >> makefile
+	includes $(INCLUDE) *.asm | sed -f program.sed>> makefile
+	echo # IF YOU PUT STUFF HERE IT WILL GET BLASTED >> makefile
+	echo # see depend: above >> makefile
+
+# DO NOT DELETE THE FOLLOWING LINE
+# Dependencies follow 
+$(DEST)\dxboot.obj dxboot.lst: dxboot.asm ../inc/cmacros.inc ../inc/rom.inc \
+	dxrom.inc dxvcpi.inc gendefs.inc pmdefs.inc segdefs.inc \
+	smartdrv.inc
+	$(ASM) dxboot,$(DEST)\;
+
+$(DEST)\dxbug.obj dxbug.lst: dxbug.asm ../inc/cmacros.inc ../inc/rom.inc dxrom.inc \
+	gendefs.inc pmdefs.inc segdefs.inc
+	$(ASM) dxbug,$(DEST)\;
+
+$(DEST)\dxdisk.obj dxdisk.lst: dxdisk.asm ../inc/cmacros.inc ../inc/rom.inc \
+	dxrom.inc gendefs.inc interupt.inc pmdefs.inc segdefs.inc
+	$(ASM) dxdisk,$(DEST)\;
+
+$(DEST)\dxdma.obj dxdma.lst: dxdma.asm ../inc/cmacros.inc dxvcpi.inc gendefs.inc \
+	interupt.inc pmdefs.inc segdefs.inc
+	$(ASM) dxdma,$(DEST)\;
+
+$(DEST)\dxemm.obj dxemm.lst: dxemm.asm ../inc/cmacros.inc ../inc/rom.inc dxrom.inc \
+	gendefs.inc segdefs.inc
+	$(ASM) dxemm,$(DEST)\;
+
+$(DEST)\dxemm2.obj dxemm2.lst: dxemm2.asm ../inc/cmacros.inc gendefs.inc \
+	segdefs.inc
+	$(ASM) dxemm2,$(DEST)\;
+
+$(DEST)\dxend.obj dxend.lst: dxend.asm ../inc/cmacros.inc gendefs.inc segdefs.inc
+	$(ASM) dxend,$(DEST)\;
+
+$(DEST)\dxendpm.obj dxendpm.lst: dxendpm.asm ../inc/cmacros.inc segdefs.inc
+	$(ASM) dxendpm,$(DEST)\;
+
+$(DEST)\dxfind.obj dxfind.lst: dxfind.asm ../inc/cmacros.inc gendefs.inc \
+	segdefs.inc
+	$(ASM) dxfind,$(DEST)\;
+
+$(DEST)\dxfunc.obj dxfunc.lst: dxfunc.asm ../inc/cmacros.inc ../inc/dosx.inc \
+	../inc/rom.inc dxrom.inc gendefs.inc pmdefs.inc segdefs.inc \
+	woaswapi.inc
+	$(ASM) dxfunc,$(DEST)\;
+
+$(DEST)\dxhpbios.obj dxhpbios.lst: dxhpbios.asm ../inc/cmacros.inc ../inc/rom.inc \
+	dxrom.inc gendefs.inc interupt.inc pmdefs.inc segdefs.inc
+	$(ASM) dxhpbios,$(DEST)\;
+
+$(DEST)\dxini.obj dxini.lst: dxini.asm ../inc/cmacros.inc gendefs.inc segdefs.inc
+	$(ASM) dxini,$(DEST)\;
+
+$(DEST)\dxint31.obj dxint31.lst: dxint31.asm ../inc/cmacros.inc ../inc/int31.inc \
+	../inc/rom.inc dxrom.inc gendefs.inc interupt.inc pmdefs.inc \
+	segdefs.inc
+	$(ASM) dxint31,$(DEST)\;
+
+$(DEST)\dxintr.obj dxintr.lst: dxintr.asm ../inc/cmacros.inc ../inc/rom.inc \
+	dxrom.inc dxvcpi.inc gendefs.inc interupt.inc pmdefs.inc \
+	segdefs.inc
+	$(ASM) dxintr,$(DEST)\;
+
+$(DEST)\dxmain.obj dxmain.lst: dxmain.asm ../inc/cmacros.inc ../inc/rom.inc \
+	dxrom.inc gendefs.inc pmdefs.inc segdefs.inc
+	$(ASM) dxmain,$(DEST)\;
+
+$(DEST)\dxmmgr.obj dxmmgr.lst: dxmmgr.asm ../inc/cmacros.inc dxvcpi.inc \
+	gendefs.inc pmdefs.inc segdefs.inc woaswapi.inc
+	$(ASM) dxmmgr,$(DEST)\;
+
+$(DEST)\dxmsg.obj dxmsg.lst: dxmsg.asm ../inc/cmacros.inc gendefs.inc segdefs.inc
+	$(ASM) dxmsg,$(DEST)\;
+
+$(DEST)\dxnetbio.obj dxnetbio.lst: dxnetbio.asm ../inc/cmacros.inc ../inc/rom.inc \
+	dxrom.inc gendefs.inc interupt.inc netbios.inc pmdefs.inc \
+	segdefs.inc
+	$(ASM) dxnetbio,$(DEST)\;
+
+$(DEST)\dxoem.obj dxoem.lst: dxoem.asm ../inc/cmacros.inc gendefs.inc pmdefs.inc \
+	segdefs.inc
+	$(ASM) dxoem,$(DEST)\;
+
+$(DEST)\dxrom.obj dxrom.lst: dxrom.asm ../inc/cmacros.inc ../inc/rom.inc dxrom.inc \
+	gendefs.inc pmdefs.inc segdefs.inc
+	$(ASM) dxrom,$(DEST)\;
+
+$(DEST)\dxstrt.obj dxstrt.lst: dxstrt.asm ../inc/cmacros.inc ../inc/rom.inc \
+	dxrom.inc dxvcpi.inc gendefs.inc pmdefs.inc segdefs.inc \
+	smartdrv.inc
+	$(ASM) dxstrt,$(DEST)\;
+
+$(DEST)\dxutil.obj dxutil.lst: dxutil.asm ../inc/cmacros.inc ../inc/rom.inc \
+	dxrom.inc dxvcpi.inc gendefs.inc pmdefs.inc segdefs.inc
+	$(ASM) dxutil,$(DEST)\;
+
+$(DEST)\dxvcpi.obj dxvcpi.lst: dxvcpi.asm ../inc/cmacros.inc dxvcpi.inc \
+	gendefs.inc pmdefs.inc prot386.inc segdefs.inc
+	$(ASM) dxvcpi,$(DEST)\;
+
+$(DEST)\dxvcpibt.obj dxvcpibt.lst: dxvcpibt.asm ../inc/cmacros.inc dxvcpi.inc \
+	gendefs.inc patchmax.inc pmdefs.inc prot386.inc segdefs.inc
+	$(ASM) dxvcpibt,$(DEST)\;
+
+$(DEST)\patchmax.obj patchmax.lst: patchmax.asm ../inc/cmacros.inc gendefs.inc \
+	patchmax.inc segdefs.inc
+	$(ASM) patchmax,$(DEST)\;
+
+$(DEST)\qemmpat.obj qemmpat.lst: qemmpat.asm ../inc/cmacros.inc gendefs.inc \
+	segdefs.inc
+	$(ASM) qemmpat,$(DEST)\;
+
+# IF YOU PUT STUFF HERE IT WILL GET BLASTED 
+# see depend: above 

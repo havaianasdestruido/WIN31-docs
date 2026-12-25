@@ -1,0 +1,40 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR EBIOS
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = AEBIOS
+DDB_NAME    = EBIOS
+VERSION     = 1.0
+
+LOCALINCS     = -I..\EBIOS
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+aebios.obj aebios.lst: aebios.asm ..\EBIOS/ebios.asm ..\..\include/sysinfo.inc \
+	 ..\..\include/ebios.inc ..\..\include/debug.inc ..\..\include/vmm.inc
+
+OBJS =  aebios.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\AEBIOS.386: AEBIOS.def version   $(OBJS)
+        $(LINK) @<<
+aebios.obj
+$(ROOT)\AEBIOS.386 $(LFLAGS)
+AEBIOS.map
+
+AEBIOS.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\AEBIOS.386

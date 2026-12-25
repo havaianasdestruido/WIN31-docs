@@ -1,0 +1,12 @@
+#define IDC_FONTLIST                101
+#define IDD_FONTDLG                 200
+#define IDC_STATIC                  201
+#define IDC_SAVEFONT                202
+#define IDC_STATIC2                 204
+#define IDC_TEXTDIMENSIONS          205
+#define IDC_PREVIEWLABEL            203
+#define IDC_GROUP                   206
+#define IDC_FONTWIDTH               207
+#define IDC_STATIC3                 208
+#define IDC_STATIC4                 209
+#define IDC_FONTHEIGHT              210

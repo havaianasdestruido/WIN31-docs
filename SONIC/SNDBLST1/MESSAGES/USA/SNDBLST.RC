@@ -1,0 +1,63 @@
+/****************************************************************************
+ *
+ *   sndblst.rc
+ *
+ *   Copyright (c) 1991 Microsoft Corporation.  All Rights Reserved.
+ *
+ ***************************************************************************/
+
+#include <windows.h>
+#include "sndblst.h"
+#include "sndblst.rcv"
+
+DLG_CONFIG DIALOG LOADONCALL MOVEABLE DISCARDABLE 69, 35, 142, 122
+CAPTION "Sound Blaster Setup"
+STYLE WS_BORDER | WS_CAPTION | WS_DLGFRAME | WS_SYSMENU | DS_MODALFRAME | WS_POPUP
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 14, 104, 45, 12
+    CONTROL "Cancel", 2, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 83, 104, 45, 12
+
+    CONTROL "Port", IDC_PORTGRP, "button", BS_GROUPBOX | WS_TABSTOP | WS_CHILD, 14, 7, 45, 88
+    CONTROL "Interrupt", IDC_INTGRP, "button", BS_GROUPBOX | WS_TABSTOP | WS_CHILD, 83, 7, 45, 88
+    CONTROL "210", IDC_210, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 19, 28, 12
+    CONTROL "220", IDC_220, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 31, 28, 12
+    CONTROL "230", IDC_230, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 43, 28, 12
+    CONTROL "240", IDC_240, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 55, 28, 12
+    CONTROL "250", IDC_250, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 67, 28, 12
+    CONTROL "260", IDC_260, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 79, 28, 12
+    CONTROL "2", IDC_2, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 87, 20, 28, 12
+    CONTROL "3", IDC_3, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 87, 31, 28, 12
+    CONTROL "5", IDC_5, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 87, 43, 28, 12
+    CONTROL "7", IDC_7, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 87, 55, 28, 12
+END
+
+//
+// Localizable strings - these are read into aszErrorBuffer (defined in
+// initc.c and currently 250 bytes long).  Keep this buffer the length of
+// the longest error message plus about 30% for localization.
+//
+STRINGTABLE MOVEABLE DISCARDABLE
+BEGIN
+
+//
+//  Product Description string for sndblst driver
+//
+IDS_SNDBLSTPRODUCT  "Creative Labs Sound Blaster 1.0"
+
+//  The error messages below are display in a HARD SYSTEM MODAL dlg box.
+//  This requires that absolute line feeds be placed in the string for
+//  proper formatting.
+
+IDS_ERRBADVERSION "An upgraded Sound Blaster card is installed in your computer.\nUse the Drivers option in the Control Panel to install the Sound Blaster 1.5 driver.\nNote: You must remove the Sound Blaster 1.0 driver first."
+IDS_ERRBADCONFIG  "A configuration or hardware problem has occurred.\nUse the Drivers option in the Control Panel to re-configure the Sound Blaster driver."
+IDS_ERRTWODRIVERS "You have two Sound Blaster drivers loaded in memory. Use the\nDrivers option in the Control Panel to remove one driver if you haven't already,\nand then restart your system for the changes to take effect."
+IDS_ERRMCANOTSUPPORTED "The Sound Blaster 1.0 driver is not compatible\nwith your Micro Channel Architecture (MCA) Sound Blaster.\nYou should contact Creative Labs for a driver specific to your card."
+
+//  The error messages below are displayed in a normal modal dlg box.
+//  Absolute line feeds are not required...
+
+IDS_ERRBADPORT    "The port setting does not match those on the card. Check your hardware settings, and then try again."
+IDS_ERRBADINT     "The interrupt setting does not match those on the card. Check your hardware settings, and then try again."
+
+END

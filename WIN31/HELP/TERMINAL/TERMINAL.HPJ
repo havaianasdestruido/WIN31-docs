@@ -1,0 +1,20 @@
+[options]
+CONTENTS=hlpidx_idx_trm
+TITLE=Terminal Help
+compress=TRUE
+
+[files]
+terminal.rtf
+
+[map]
+k_key_trm       0x001E
+c_cmd_trm       0x0020
+ht_how_trm      0x0021
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

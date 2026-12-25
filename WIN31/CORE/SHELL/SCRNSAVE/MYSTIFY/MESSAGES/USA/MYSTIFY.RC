@@ -1,0 +1,18 @@
+#include            <windows.h>
+#include            "scrnsave.h"
+#include            "strings.h"
+#include            "mystify.dlg"
+#include            "..\common\scrnsave.dlg"
+
+#include "ssmyst.rcv"
+
+ID_APP              ICON        mystify.ico
+
+STRINGTABLE PRELOAD
+BEGIN
+// strings unique to Mystify...
+    idsAppName      "Screen Saver.Mystify"
+    idsName         "Mystify"
+END
+
+#include            "..\common\strings.rc"

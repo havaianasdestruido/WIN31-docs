@@ -1,0 +1,46 @@
+LIBRARY ibmcolor
+DESCRIPTION 'DDRV IBM Color Printer:167,140,84;60,84,140:IBMColor 140 X 84 DPI'
+
+EXETYPE WINDOWS
+
+CODE MOVEABLE DISCARDABLE LOADONCALL
+DATA FIXED SINGLE PRELOAD
+
+SEGMENTS
+    _TEXT       MOVEABLE DISCARDABLE LOADONCALL
+    _CHAR       MOVEABLE DISCARDABLE LOADONCALL
+
+EXPORTS
+    Bitblt              @1
+    ColorInfo           @2
+    Control             @3
+    Disable             @4
+    Enable              @5
+    EnumDFonts          @6
+    EnumObj             @7
+    Output              @8
+    Pixel               @9
+    RealizeObject       @10
+    StrBlt              @11
+    ScanLR              @12
+    DeviceMode		@13
+
+    ExtDeviceMode	@90
+    DeviceCapabilities	@91
+
+    DevModeDlgProc	@100
+    AboutDlgProc	@101
+    WEP 		@102
+
+
+IMPORTS
+    dmBitblt		= dmcolor.1
+    dmColorInfo 	= dmcolor.2
+    dmDisable		= dmcolor.4
+    dmEnable		= dmcolor.5
+    dmEnumObj		= dmcolor.7
+    dmOutput		= dmcolor.8
+    dmPixel		= dmcolor.9
+    dmRealizeObject	= dmcolor.10
+    dmStrBlt		= dmcolor.11
+    dmScanLR		= dmcolor.12

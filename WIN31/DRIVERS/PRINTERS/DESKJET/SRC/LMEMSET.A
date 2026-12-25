@@ -1,0 +1,58 @@
+;
+;       File:   lmemset.a
+;
+;               this module contains a c-language callable routine for
+;               initializing a block of bytes.
+;
+;  $Revision:   1.1  $
+;
+;      $Date:   24 Feb 1989 17:09:06  $
+;
+;    $Author:   steved  $
+;
+;   $Logfile:   P:/deskjet/src/vcs/lmemset.a_v  $
+;
+;       $Log:   P:/deskjet/src/vcs/lmemset.a_v  $
+;  
+;     Rev 1.1   24 Feb 1989 17:09:06   steved
+;  
+;  	Changed include statement to specify filename only.
+;  
+;     Rev 1.0   18 Feb 1989 18:12:54   steved
+;  
+;  	This is the A.01.01 release of the DeskJet driver.  This
+;  	will be the starting point for the DeskJet PLUS driver.
+;
+
+
+		title	lmemset - byte storer
+		page	60,132
+
+		.xlist
+?win=1		;compile with windows epilog/prolog
+?plm=1		;we're playing the pascal calling sequence game
+
+		include cmacros.inc
+		.list
+
+sBegin	CODE
+assumes	CS, CODE
+
+cProc	lmemset,<FAR,PUBLIC>,<es,di>
+	parmD	dst
+	parmB	val
+	parmW	cnt
+
+cBegin
+	les		di,dst			;get destination address
+	mov		dx,es			;return destination as
+	mov		ax,di			; value of the function
+	mov		al,val			;get value
+	mov		cx,cnt			;get count
+	jcxz	$1				;out of here if zero
+	cld						;say "store'em forward"
+	rep		stosb			; and move'em like crazy
+$1:
+cEnd
+sEnd
+end

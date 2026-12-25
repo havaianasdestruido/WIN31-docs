@@ -1,0 +1,5 @@
+/************************************************************
+	MOUSE.RC - Define resources found in MOUSE.DRV
+************************************************************/
+#include "windows.h"
+#include "mouse.rcv"

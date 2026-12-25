@@ -1,0 +1,6 @@
+exec + sumain + defcolor + sudisp + suutil +
+sutext + suinst + sucheck + screen + disptest,
+dossetup,dossetup,slibcec.lib ..\common\sulib.lib;
+
+
+

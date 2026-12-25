@@ -1,0 +1,109 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR HERC
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+# international mode
+LANGFILE = hercmsg.asm
+LANGBIN = hercmsg.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa 
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vxd\herc
+!ENDIF
+
+DEVICE	= VDDHERC
+DDB_NAME = VDD
+VERSION = 1.0
+
+#LOCALFLAGS = -DHERC
+
+SOURCES = .
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+# international mode
+
+$(INTL_BIN)\VDDHERC.386: iclean $(LANGBIN) VDDHERC.def version $(OBJS)
+	$(LINK) @<<
+hercinit.obj+hercmem.obj+hercproc.obj+hercstat.obj+herctio.obj+
+hercint.obj+hercmsg.obj+hercsave.obj+hercsvc.obj
+$(INTL_BIN)\VDDHERC.386 $(LFLAGS)
+VDDHERC.map
+
+VDDHERC.def
+<<
+	$(TOOLS)\addhdr $(INTL_BIN)\VDDHERC.386
+	if exist $(LANGFILE) erase $(LANGFILE)
+
+iclean:
+	if exist $(LANGFILE) erase $(LANGFILE)
+       if exist $(LANGBIN) erase $(LANGBIN)
+
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+hercinit.obj hercinit.lst: .\hercinit.asm ..\..\include/debug.inc \
+	 ..\..\include/vdd.inc herc.inc ..\..\include/vmdaherc.inc \
+	 ..\..\include/vmm.inc
+
+hercint.obj hercint.lst: .\hercint.asm ..\..\include/debug.inc herc.inc \
+	 ..\..\include/vmdaherc.inc ..\..\include/vdd.inc \
+	 ..\..\include/vmm.inc
+
+hercmem.obj hercmem.lst: .\hercmem.asm ..\..\include/debug.inc herc.inc \
+	 ..\..\include/vmdaherc.inc ..\..\include/vdd.inc \
+	 ..\..\include/vmm.inc
+
+hercmsg.obj hercmsg.lst: .\hercmsg.asm ..\..\include/vmm.inc
+
+hercproc.obj hercproc.lst: .\hercproc.asm ..\..\include/debug.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc herc.inc ..\..\include/vmdaherc.inc \
+	 ..\..\include/vdd.inc ..\..\include/vmm.inc
+
+hercsave.obj hercsave.lst: .\hercsave.asm ..\..\include/vdd.inc \
+	 ..\..\include/debug.inc herc.inc ..\..\include/vmdaherc.inc \
+	 ..\..\include/vmm.inc
+
+hercstat.obj hercstat.lst: .\hercstat.asm ..\..\include/debug.inc herc.inc \
+	 ..\..\include/vmdaherc.inc ..\..\include/vdd.inc \
+	 ..\..\include/vmm.inc
+
+hercsvc.obj hercsvc.lst: .\hercsvc.asm ..\..\include/debug.inc \
+	 ..\..\include/shell.inc ..\..\include/shellfsc.inc herc.inc \
+	 ..\..\include/vmdaherc.inc ..\..\include/vdd.inc \
+	 ..\..\include/vmm.inc
+
+herctio.obj herctio.lst: .\herctio.asm ..\..\include/debug.inc \
+	 ..\..\include/vdd.inc herc.inc ..\..\include/vmdaherc.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  hercinit.obj hercmem.obj hercproc.obj hercstat.obj herctio.obj \
+        hercint.obj hercmsg.obj hercsave.obj hercsvc.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VDDHERC.386: VDDHERC.def version   $(OBJS)
+        $(LINK) @<<
+hercinit.obj+hercmem.obj+hercproc.obj+hercstat.obj+herctio.obj+
+hercint.obj+hercmsg.obj+hercsave.obj+hercsvc.obj
+$(ROOT)\VDDHERC.386 $(LFLAGS)
+VDDHERC.map
+
+VDDHERC.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VDDHERC.386

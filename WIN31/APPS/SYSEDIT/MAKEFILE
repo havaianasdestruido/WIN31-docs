@@ -1,0 +1,86 @@
+#International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!IFDEF DBCS
+RES_DIR=.\messages\$(DBCS)
+!ENDIF
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\sysedit
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!ifdef CVW
+OPTS = -c -AS -G2sw -Zipe -W3 -Od $(DEFINES)
+LFLAGS = /CO
+!else
+OPTS = -c -AS -G2sw -Zpe -W3 -Oas $(DEFINES)
+LFLAGS = 
+!endif
+CC = cl $(OPTS) -NT
+
+# International mods
+!IFNDEF LANG
+target:  sysedit.exe
+!ELSE
+target:  sysedit.$(LANG)
+!ENDIF
+
+OBJS = sysedit.obj mpinit.obj mpfile.obj find.obj mpprint.obj\
+  mpopen.obj mpasm.obj lstrfns.obj 
+
+sysedit.obj: sysedit.c sysedit.h
+    $(CC) _TEXT $*.c
+
+mpinit.obj: mpinit.c sysedit.h
+    $(CC) _MPINIT $*.c
+
+find.obj: find.c sysedit.h
+    $(CC) _FIND $*.c
+
+mpfile.obj: mpfile.c sysedit.h
+    $(CC) _MPFILE $*.c
+
+mpprint.obj: mpprint.c sysedit.h
+    $(CC) _MPPRINT $*.c
+
+mpopen.obj: mpopen.c sysedit.h
+    $(CC) _MPFILE $*.c
+
+lstrfns.obj:..\common\lstrfns.c ..\common\lstrfns.h 
+    $(CC) _FIND -DDBCS -DSTR -DCMP -DINSENS ..\common\lstrfns.c
+
+mpasm.obj: mpasm.asm
+    masm mpasm;
+
+!IFNDEF LANG
+sysedit.rc: $(RES_DIR)\sysedit.rc
+    copy $(RES_DIR)\sysedit.rc
+
+sysedit.rcv: $(RES_DIR)\sysedit.rcv
+    copy $(RES_DIR)\sysedit.rcv
+
+sysedit.dlg: $(RES_DIR)\sysedit.dlg
+    copy $(RES_DIR)\sysedit.dlg
+
+sysedit.res: sysedit.rc sysedit.rcv sysedit.h mp300.ico
+		rc -r $(DEFINES) sysedit.rc
+!ELSE
+sysedit.res: $(RES_DIR)\sysedit.res
+    copy $(RES_DIR)\sysedit.res
+!ENDIF
+
+
+sysedit.exe: $(OBJS) sysedit.lnk sysedit.def sysedit.res
+		link $(LFLAGS) @sysedit.lnk
+		rc sysedit.res
+		mapsym sysedit
+
+iclean:
+    del *.rc
+    del *.dlg
+    del *.res
+
+sysedit.$(LANG): iclean sysedit.res
+    copy $(EXE_DIR)\sysedit.exe sysedit.$(LANG)
+    rc sysedit.res sysedit.$(LANG)

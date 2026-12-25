@@ -1,0 +1,44 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR DEBUG
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	= Debug
+VERSION = 1.0
+STUB	= $(TOOLS)\WDEBSTUB.EXE
+
+total:	all copy
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+copy:
+	copy $(ROOT)\Debug.386 $(TOOLS)\wdeb386.exe
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+debug.obj debug.lst: debug.asm ..\..\include/vkd.inc \
+	 ..\..\include/vkdpaste.inc ..\..\include/debugsys.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+OBJS =  debug.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\Debug.386: Debug.def version  ..\..\tools\WDEBSTUB.EXE $(OBJS)
+        $(LINK) @<<
+debug.obj
+$(ROOT)\Debug.386 $(LFLAGS)
+Debug.map
+
+Debug.def
+<<
+        $(TOOLS)\addhdr /v:0300 $(ROOT)\Debug.386

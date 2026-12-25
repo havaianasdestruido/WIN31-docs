@@ -1,0 +1,7 @@
+copy -r -t "APPL" -c "MPS " mpwshell ":::mpw:MPW Shell"
+copy -l -t "TEXT" -c "MPS " startup ":::mpw:Startup"
+copy -l -t "TEXT" -c "MPS " suspend ":::mpw:Suspend"
+copy -l -t "TEXT" -c "MPS " resume ":::mpw:Resume"
+copy -l -t "TEXT" -c "MPS " quit ":::mpw:Quit"
+copy -l -t "TEXT" -c "MPS " mpwhelp ":::mpw:MPW.Help"
+copy -l -t "TEXT" -c "MPS " worksht ":::mpw:Worksheet"

@@ -1,0 +1,273 @@
+########################################################################
+#
+#   makefile for separately compilable mouse
+#
+#   NOTE: make sure MOUSE.LRF contains all the files which must be linked
+#         for a particular version.  Also make sure OBJLIST and ASMLIST
+#         contain all the files for the version you want to build.  Make
+#         sure a rule is defined on how to make each file.
+#
+#   "nmake mouse" will make the current test version of the mouse by
+#   checking the dates on the .OBJ files and re-assemblying only those
+#   files which need re-assemblying.  All other calls to nmake will
+#   re-assemble all the modules.  (i.e. "nmake new" is equivilent to
+#   "nmake mouse" except all the modules are re-assembled regardless of
+#   the state of the .OBJ files.
+#
+########################################################################
+
+default:
+  @echo to make the current test MOUSE.COM
+  @echo    without re-assemblying each module:    nmake mouse
+  @echo ----------------------------------------------------------------
+  @echo to make the current test MOUSE.COM:       nmake com
+  @echo to make the current test MOUSE.SYS:       nmake sys
+  @echo to make the last released MOUSE.COM:      nmake relcom
+  @echo to make the last released MOUSE.SYS:      nmake relsys
+  @echo ----------------------------------------------------------------
+  @echo to make the HP version of MOUSE.COM:      nmake hp
+  @echo to make the HP version of MOUSE.SYS:      nmake hpsys
+  @echo to make the IBM version of MOUSE.COM:     nmake ibm
+  @echo ----------------------------------------------------------------
+  @echo to make the Arabic version of MOUSE.COM:  nmake arabic
+  @echo ----------------------------------------------------------------
+
+########################################################################
+#
+# Definitions
+#
+########################################################################
+
+# MASM switches
+#
+#	/w2  => warning level 2
+#	/z   => display error lines
+#	/t   => don't output to screen unless errors occur
+#	/b63 => set file buffer size to 63K (this is maximum value)
+#	/Mx  => make public and external names case sensitive
+#	/l   => make listing file
+#
+# MASM 6.0 switches
+#
+#	/W2  =>	Same as MASM 5.10 /w2
+#	/c   =>	Assemble only, don't auto-link (same as C 6.0 /c)
+#	/Cx  => Controls case sensitivity (converts all
+#					   identifiers to uppercase)
+#	/Zm  =>	MASM 5.10 compatibility
+#	/Zt  =>	MASM 5.10 compatibility (undocumented, fixes pass 2 problems)
+#	/VM  =>	Use virtual memory
+#
+
+#MASM=masm /w2 /z /t /b63 /Mx /l 
+MASM=masm /w2 /z /t /b63 /Mx 
+#MASM6=ml /W2 /Cx /Zt /c /Zm /VM 
+# THIS WORKS WITH XMSMAKE AND FIXING SEGMENT IN MOUSE.ASM : MASM=masm /Zt
+
+# LINK switches
+#
+#	/m => create .MAP file
+
+LINK=link /m 
+
+COM=/DCOMFILE			# Create .COM file
+HP=/DHPDRIVER			# Create HP driver
+IBM=/DIBMDRIVER			# Create IBM driver
+LCD=/DLCD			# Add LCD solution
+ARABIC=/DArabic			# Add BiDi support
+V820=/DV820 /DV820A		# Add new support for version 8.20
+
+########################################################################
+#
+# Inference rules
+#
+########################################################################
+
+.asm.obj:
+        $(MASM) $(COM) $(LCD) $(V820) $*.asm;
+
+.asm.nco:
+        $(MASM) $(COM) $(LCD) $(V820) $*.asm;
+
+.asm.nsy:
+        $(MASM) $(LCD) $(V820) $*.asm;
+
+.asm.rco:
+        $(MASM) $(COM) $(LCD) $*.asm;
+
+.asm.rsy:
+        $(MASM) $(LCD) $*.asm;
+
+.asm.hp:
+        $(MASM) $(COM) $(HP) $*.asm;
+
+.asm.hps:
+        $(MASM) $(HP) $*.asm;
+
+.asm.ibm:
+        $(MASM) $(IBM) $*.asm;
+
+.asm.ara:
+        $(MASM) $(COM) $(V820) $(ARABIC) $*.asm;
+
+ambiance:
+#       set path=$(TOOLSDIR)\bin;$(TOOLSDIR)\masm510\bin;
+#       set lib=$(TOOLSDIR)\c600a\lib;
+
+########################################################################
+#
+# Dependency lists
+#
+########################################################################
+
+ASMLIST= entry.asm mousevar.asm mouse.asm function.asm newfunc.asm local.asm \
+         isr.asm cursor.asm setmasks.asm egaint10.asm sprite2.asm video7.asm \
+         init.asm parse.asm mouseini.asm hpinit.asm isr2.asm hpbios.asm \
+         writeini.asm mousestr.asm
+
+OBJLIST= entry.obj mousevar.obj mouse.obj function.obj newfunc.obj local.obj \
+         isr.obj cursor.obj setmasks.obj egaint10.obj sprite2.obj video7.obj \
+         init.obj parse.obj mouseini.obj hpinit.obj isr2.obj hpbios.obj \
+         writeini.obj mousestr.obj
+
+OBJCOM=  entry.nco mousevar.nco mouse.nco function.nco newfunc.nco local.nco \
+         isr.nco cursor.nco setmasks.nco egaint10.nco sprite2.nco video7.nco \
+         init.nco parse.nco mouseini.nco hpinit.nco isr2.nco hpbios.nco \
+         writeini.nco mousestr.nco
+
+OBJSYS=  entry.nsy mousevar.nsy mouse.nsy function.nsy newfunc.nsy local.nsy \
+         isr.nsy cursor.nsy setmasks.nsy egaint10.nsy sprite2.nsy video7.nsy \
+         init.nsy parse.nsy mouseini.nsy hpinit.nsy isr2.nsy hpbios.nsy \
+         writeini.nsy mousestr.nsy
+
+OBJRCOM= entry.rco mousevar.rco mouse.rco function.rco newfunc.rco local.rco \
+         isr.rco cursor.rco setmasks.rco egaint10.rco sprite2.rco video7.rco \
+         init.rco parse.rco mouseini.rco hpinit.rco isr2.rco hpbios.rco \
+         writeini.rco mousestr.rco
+
+OBJRSYS= entry.rsy mousevar.rsy mouse.rsy function.rsy newfunc.rsy local.rsy \
+         isr.rsy cursor.rsy setmasks.rsy egaint10.rsy sprite2.rsy video7.rsy \
+         init.rsy parse.rsy mouseini.rsy hpinit.rsy isr2.rsy hpbios.rsy \
+         writeini.rsy mousestr.rsy
+
+OBJHP=   entry.hp mousevar.hp mouse.hp function.hp newfunc.hp local.hp \
+         isr.hp cursor.hp setmasks.hp egaint10.hp sprite2.hp video7.hp \
+         init.hp parse.hp mouseini.hp hpinit.hp isr2.hp hpbios.hp \
+         mousestr.hp
+
+OBJHPSYS=entry.hps mousevar.hps mouse.hps function.hps newfunc.hps local.hps \
+         isr.hps cursor.hps setmasks.hps egaint10.hps sprite2.hps video7.hps \
+         init.hps parse.hps mouseini.hps hpinit.hps isr2.hps hpbios.hps \
+         mousestr.hps
+
+OBJIBM=  entry.ibm mousevar.ibm mouse.ibm function.ibm newfunc.ibm local.ibm \
+         isr.ibm cursor.ibm setmasks.ibm egaint10.ibm sprite2.ibm video7.ibm \
+         init.ibm parse.ibm mouseini.ibm hpinit.ibm isr2.ibm hpbios.ibm \
+         mousestr.ibm
+
+OBJARACOM=entry.ara mousevar.ara mouse.ara function.ara newfunc.ara local.ara \
+         isr.ara cursor.ara setmasks.ara egaint10.ara sprite2.ara video7.ara \
+         init.ara parse.ara mouseini.ara hpinit.ara isr2.ara hpbios.ara \
+         writeini.ara mousestr.ara aramouse.ara
+
+DEPENDENCIES= version.inc optimize.inc equates.inc macros.inc structs.inc
+
+
+########################################################################
+#
+# Individual file dependencies
+#
+########################################################################
+
+mouse.obj: mouse.asm $(DEPENDENCIES)
+
+mousevar.obj: mousevar.asm $(DEPENDENCIES)
+
+entry.obj: entry.asm srmemory.inc $(DEPENDENCIES)
+
+cursor.obj: cursor.asm $(DEPENDENCIES)
+
+setmasks.obj: setmasks.asm $(DEPENDENCIES)
+
+egaint10.obj: egaint10.asm $(DEPENDENCIES)
+
+sprite2.obj: sprite2.asm $(DEPENDENCIES)
+
+local.obj: local.asm $(DEPENDENCIES)
+
+function.obj: function.asm $(DEPENDENCIES)
+
+newfunc.obj: newfunc.asm $(DEPENDENCIES)
+
+isr.obj: isr.asm srmemory.inc $(DEPENDENCIES)
+
+sprite2.obj: sprite2.asm $(DEPENDENCIES)
+
+video7.obj: video7.asm $(DEPENDENCIES)
+
+init.obj: init.asm stubs.inc search.inc $(DEPENDENCIES)
+
+parse.obj: parse.asm $(DEPENDENCIES)
+
+mouseini.obj: mouseini.asm utilini.inc inistr.inc $(DEPENDENCIES)
+
+writeini.obj: writeini.asm utilini.inc inistr.inc version.inc
+
+hpinit.obj: hpinit.asm $(DEPENDENCIES)
+
+isr2.obj: isr2.asm $(DEPENDENCIES)
+
+hpbios.obj: hpbios.asm $(DEPENDENCIES)
+
+mousestr.obj: mousestr.asm version.inc versnums.inc
+
+
+########################################################################
+#
+# Target definitions
+#
+########################################################################
+
+mouse:  ambiance $(OBJLIST) $(ASMLIST)
+  $(LINK) @mouse.lrf 
+  mapsym entry
+  exe2bin entry mouse.com
+
+com:  ambiance $(OBJCOM) $(ASMLIST)
+  $(LINK) @mouse.lrf 
+  mapsym entry
+  exe2bin entry mouse.com
+
+sys:  ambiance $(OBJSYS) $(ASMLIST)
+  $(LINK) @mouse.lrf 
+  mapsym entry
+  exe2bin entry mouse.sys
+
+relcom:  ambiance $(OBJRCOM) $(ASMLIST)
+  $(LINK) @mouse.lrf 
+  mapsym entry
+  exe2bin entry mouse.com
+
+relsys:  ambiance $(OBJRSYS) $(ASMLIST)
+  $(LINK) @mouse.lrf 
+  mapsym entry
+  exe2bin entry mouse.sys
+
+hp:  ambiance $(OBJHP) $(ASMLIST)
+  $(LINK) @mouse.lrf 
+  mapsym entry
+  exe2bin entry mousehp.com
+
+hpsys:  ambiance $(OBJHPSYS) $(ASMLIST)
+  $(LINK) @mouse.lrf 
+  mapsym entry
+  exe2bin entry mousehp.sys
+
+ibm:  ambiance $(OBJIBM) $(ASMLIST)
+  $(LINK) @mouse.lrf 
+  mapsym entry
+  exe2bin entry mouseibm.sys
+
+arabic:  ambiance $(OBJARACOM) $(ASMLIST) aramouse.asm aramouse.inc aravar.inc trnsient.inc
+  $(LINK) @aramouse.lrf 
+  mapsym entry
+  exe2bin entry amouse.com

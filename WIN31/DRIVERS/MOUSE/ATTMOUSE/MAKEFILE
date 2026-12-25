@@ -1,0 +1,47 @@
+# This makefile builds 2 drivers, KBDMOUSE.DRV and OSMMOUSE.DRV.
+# The KBDMOUSE.DRV driver is to run under a normal DOS environment
+# on Olivetti M24's, M28's with a keyboard mouse, and AT&T
+# 6300's and 6300 Plus systems without OSMERGE.
+#
+# The OSMMOUSE.DRV driver is for AT&T 6300 Plus systems running
+# in the Unix/DOS OSMERGE environment.
+#
+
+attmice:  kbdmouse.drv osmmouse.drv
+
+data.obj: data.asm kbdmouse.inc mouseint.inc
+    masm data;
+
+osmdata.obj: data.asm kbdmouse.inc mergeint.inc
+    masm -D?OSMERGE data,osmdata;
+
+init.obj: init.asm kbdmouse.inc
+    masm init;
+
+inquire.obj: inquire.asm kbdmouse.inc
+    masm inquire;
+
+enable.obj: enable.asm kbdmouse.inc
+    masm enable;
+
+disable.obj: disable.asm kbdmouse.inc
+    masm disable;
+
+# Mouse driver for most Olivetti/AT&T systems with M24-type keyboard mouse
+# interface for the Logitech parallel-port mouse.
+
+kbdmouse.drv: kbdmouse.def kbdmouse.lnk \
+	   data.obj inquire.obj enable.obj disable.obj \
+	   init.obj 
+    link @kbdmouse.lnk
+    mapsym kbdmouse
+    rc kbdmouse.drv
+
+# Mouse driver for AT&T 6300 Plus OS Merge
+
+osmmouse.drv: osmmouse.def osmmouse.lnk \
+	      osmdata.obj inquire.obj enable.obj disable.obj \
+	      init.obj 
+    link @osmmouse.lnk
+    mapsym osmmouse
+    rc osmmouse.drv

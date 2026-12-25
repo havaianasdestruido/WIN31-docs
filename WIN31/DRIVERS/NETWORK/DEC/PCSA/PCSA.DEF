@@ -1,0 +1,67 @@
+;*****************************************************************************
+;*                                                                           *
+;*  (C) Copyright MICROSOFT Corp., 1989                                      *
+;*  Copyright (c) 1990,1991                                                  *
+;*  by DIGITAL Equipment Corporation, Maynard, Mass.  All Rights Reserved.   *
+;*                                                                           *
+;*  This software is furnished under a license and may be used and  copied   *
+;*  only  in  accordance  with  the  terms  of  such  license and with the   *
+;*  inclusion of the above copyright notice.  This software or  any  other   *
+;*  copies  thereof may not be provided or otherwise made available to any   *
+;*  other person.  No title to and ownership of  the  software  is  hereby   *
+;*  transferred.                                                             *
+;*                                                                           *
+;*  The information in this software is subject to change  without  notice   *
+;*  and  should  not  be  construed  as  a commitment by DIGITAL Equipment   *
+;*  Corporation.                                                             *
+;*                                                                           *
+;*  DIGITAL assumes no responsibility for the use or  reliability  of  its   *
+;*  software on equipment which is not supplied by DIGITAL.                  *
+;*                                                                           *
+;*  This software module is a derivative of a module from Microsoft          *
+;*  Corporation's VNETBIOS sources.                                          *
+;*****************************************************************************
+LIBRARY PCSA
+
+DESCRIPTION 'PATHWORKS for Windows 3.0 Network Driver'
+
+EXETYPE WINDOWS
+
+
+CODE MOVEABLE DISCARDABLE LOADONCALL
+DATA FIXED SINGLE PRELOAD
+
+SEGMENTS
+    _TEXT   MOVEABLE DISCARDABLE PRELOAD
+    _DEV    MOVEABLE DISCARDABLE LOADONCALL
+    _MSN    MOVEABLE DISCARDABLE LOADONCALL
+    _LAD    MOVEABLE DISCARDABLE LOADONCALL
+    _CONS   MOVEABLE DISCARDABLE LOADONCALL
+    _PRNT   MOVEABLE DISCARDABLE LOADONCALL
+
+EXPORTS
+        WNetOpenJob             @1
+        WNetCloseJob            @2
+        WNetHoldJob             @4
+        WNetReleaseJob          @5
+        WNetCancelJob           @6
+        WNetSetJobCopies        @7
+        WNetWatchQueue          @8
+        WNetUnwatchQueue        @9
+        WNetLockQueueData       @10
+        WNetUnlockQueueData     @11
+        WNetGetConnection       @12
+        WNetGetCaps             @13
+        WNetDeviceMode          @14
+        WNetBrowseDialog        @15
+        WNetGetUser             @16
+        WNetAddConnection       @17
+        WNetCancelConnection    @18
+        WNetGetError            @19
+        WNetGetErrorText        @20
+        WNetEnable              @21
+        WNetDisable             @22
+
+        TimerProc               @501
+        DeviceModeDialog        @502
+        WEP

@@ -1,0 +1,59 @@
+NAME	CONTROL
+
+DESCRIPTION 'Windows Control Panel'
+
+STUB	'WINSTUB.EXE'
+
+EXETYPE WINDOWS
+
+CODE	LOADONCALL MOVEABLE DISCARDABLE
+DATA	MULTIPLE MOVEABLE PRELOAD
+
+SEGMENTS
+	_TEXT		MOVEABLE PRELOAD 
+	MAINWND		MOVEABLE DISCARDABLE PRELOAD
+	ARROW_TEXT	MOVEABLE PRELOAD 
+	MOUSE_TEXT	MOVEABLE PRELOAD
+
+HEAPSIZE    1024
+STACKSIZE   5120
+
+EXPORTS
+	ControlWndProc	@1
+	ControlChildWndProc	@2
+        CommDlg         @4
+        PrinterDlg      @5
+        ColorDlg        @6
+        FontDlg         @7
+        MouseDlg        @8
+        KeyboardDlg     @9
+	DateTimeDlg 	@10
+        ShortCommDlg    @11
+	IntlDlg   	@12
+	TimeoutDlg	@13
+	DateIntlDlg     @14
+	TimeIntlDlg     @15
+	NumIntlDlg      @16
+	CurIntlDlg      @17
+        OtherDlg        @18
+
+        NetPrnDlg       @22
+        ArrowControlProc @24
+        ArrowTimerProc  @25
+        ConflictDlg     @26
+        SaveScheme      @27
+        AddFileDlg      @28
+        RainbowDlg      @30
+        WantArrows      @31
+        SoundDlg        @32
+        PatternDlgProc  @33
+        CursorBlinkTimerFunc @34
+        AddUnlistedDlg  @35
+        GetPrnDiskDlg   @36
+        RemoveFontDlg   @37
+        PreviousDlgProc @38
+        AdvancedPortDlg @39
+	MessageFilter	@40
+    FontHookProc    @41
+        TrueTypeDlg     @42
+        RestartDlg      @43

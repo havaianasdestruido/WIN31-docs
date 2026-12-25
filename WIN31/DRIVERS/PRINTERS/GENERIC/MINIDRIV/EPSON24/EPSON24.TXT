@@ -1,0 +1,60 @@
+Epson 24 pin minidriver
+
+1) Top of paper is defined as the the print head lined
+up with the top of the paper.  If the top of the print
+head is not visible, line up the top of the paper with
+the top of the ribbon.
+
+Note: this is different from the shipping EPSON 24
+driver, and is also different from the automatic paper
+feed top of form.  Basically, UNIDRV printers assume
+that the page and the printer cursor (the physical
+print head) begin in the same place.  Shipping driver
+provides an unprintable region, and starts printing
+earlier.  To exactly match top of form on shipping
+driver would require unprintable top and bottom margins
+for the tractor feed paper source.
+
+2) Manual feed and cut sheet fed paper have unprintable
+areas (where the print cannot physically print on the 
+page).  The left and right unprintable margins have been
+incorporated into the letter, legal, A4, A5 and B5 sizes.
+
+3) X movement is absolute.  EPSON 24 pin absolute move
+command changes resolution depending on print quality
+setting, while X absolute is stable.  Therefore, X
+absolute is used for X move (note this is different
+from EPSON 9 pin).
+
+4) Epson 24 pin paper sources can only be partially
+software selected.  Cut sheet and manual paper sources
+must be first selected from the printer's control panel
+(on the printer itself, not the Windows control panel).
+Once cut sheet feed has been selected, either bin one
+or bin two can be selected by software.  To renable
+tractor feed, the paper source on the printer front
+panel must again be selected, then the software paper
+source as well.
+
+Note: Cut sheet and manual feed will correctly feed to
+the top of form (these have unprintable areas).
+However, tractor feed paper must be manually readjusted
+after loading to align top of page with the top of the
+print head (or top of ribbon).
+
+5) Text formatted to print in the color white will print
+black text.  The currently shipping EPSON 24 pin driver
+does not print text formatted as white: it simply skips
+over the white text.
+
+6) All paper sizes include unprintable left and right
+margins of 1/8".  Since cut sheet feeders and tractor
+feed use the same paper sizes, this is neccessary to
+enforce the cut sheets feed's unprintable areas.
+
+EPSONXTA.CTT vs. EPSONXTB.CTT
+
+The difference between these 2 is that the EPSONXTB.CTT supports
+the ESC R @ (Legal) char set.
+
+

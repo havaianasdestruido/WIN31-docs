@@ -1,0 +1,84 @@
+Epson 9 pin minidriver
+
+1) Print position is different from shipping EPSON 9
+pin driver.  Top of form is defined as top of print head
+aligned with top of paper.
+
+If the top of the print head is not visible, line the
+top of the paper up with the top of the ribbon.
+
+Note: EPSON 9 pin printers with automatic paper feeds
+will load paper 9/32" above top of print head, the
+assumed top of page for UNIDRV.
+
+2) Medium and high resolution graphics are inaccurate
+due to round-off errors in UNIDRV.  Printing an 11"
+vertical graphics object (for instance, a line) will
+result in the object being about 10/32" too short.
+
+Low resolution graphics (and device fonts in all
+resolutions) are quite accurate.
+
+For this reason, all page sizes have hard coded
+set page length/send form feed commands.  While med and
+high res graphics may result in object on a page being
+fractionally shorter than expected, the top of the
+page remains constant.  If accurate graphics are
+neccessary, use low res graphics.
+
+User defined paper sizes will be accurate with all
+resolutions if no graphics are used.  If graphics
+are being used, it would be better to use low
+resolution, especially with continuous feed forms
+since page creep will set in, otherwise.
+
+3) Manual feed and cut sheet fed paper have unprintable
+areas (where the print cannot physically print on the 
+page).  The left and right unprintable margins have been
+incorporated into the letter, legal, A4, A5 and B5 sizes.
+
+4) There are two cursor move structures: one for older
+EPSON 9 pins without x movement commands, and one for
+more recent models, with x movements.  The x movement
+used is x relative, which is different from the
+EPSON 24 pins (which use x absolute).  The 24 pins 
+have different resolution in x relative depending on
+whether the printer is in draft or letter quality.
+Since the 9 pins don't have this undesirable feature,
+they use x relative.
+
+5) There are additional device fonts in the EPSON 9
+pin minidriver: 20 point versions of Roman 10cpi, 12cpi
+and Sans Serif 10cpi, 12cpi; 10 point Roman 20cpi and
+Sans Serif 20cpi; 10 point Roman PX and Sans Serif PX
+(proportional expanded faces).
+
+Note that the font called Roman is actually a sans
+serif font on the older EPSON 9 pin printers. 
+
+6) Some of the EPSON 9 pin printers have had ROM
+updates during their production run.  Typically, this
+provides additional device fonts.  Unfortunatly, fonts
+are provided by model, and supporting different builds
+of a single printer would require adding models.
+In all cases, the earliest build of each printer model
+is the one supported.
+
+7) Text formatted to print in the color white will print
+black text.  The currently shipping EPSON 9 pin driver
+does not print text formatted as white: it simply skips
+over the white text.
+
+8) Disable cut sheet feed is used as the select tractor
+or manual paper source command.  Epson documents this
+as \x1b\x19 followed by ascii "0" (disable cut sheet),
+"1" (bin 1), "2" (bin 2), "4" (enable cut sheet).
+
+Epson RX-80 (and probably all pre FX-80 models) will
+PRINT the "0"!  Using numeric \x00 instead works.
+
+9) Fonts are selected with a "master select" command
+(\x1b!), which works on FX-80s and later.  Since
+pre FX-80s don't have master select, the MX/RX fonts
+shared with early FX-80s don't use master select.
+

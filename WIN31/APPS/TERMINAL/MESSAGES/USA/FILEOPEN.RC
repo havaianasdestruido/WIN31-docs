@@ -1,0 +1,351 @@
+#include "fileopen.h"
+#include "dlgs.h"
+
+FO_DBFILETYPE DIALOG LOADONCALL MOVEABLE DISCARDABLE 
+36, 24,  264, 134
+CAPTION "Open"
+STYLE WS_CAPTION | WS_SYSMENU | DS_MODALFRAME
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "File &Name:", stc3, "static", SS_LEFT | WS_CHILD, 
+            6,    6,  76,  10
+    CONTROL "", edt1, "edit", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER |
+            WS_TABSTOP | WS_CHILD | ES_OEMCONVERT,
+            6,    16,  90,  12
+    CONTROL "", lst1, "listbox", 
+             //LBS_SORT | LBS_NOTIFY | LBS_DISABLENOSCROLL |
+             //WS_VSCROLL | WS_BORDER | WS_TABSTOP | LBS_OWNERDRAWFIXED,
+           LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+           | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+           | LBS_OWNERDRAWFIXED,
+            6, 32, 90, 68
+
+    CONTROL "&Directories:", -1, "static", SS_LEFT | WS_CHILD,
+            110,   6,  92,   9
+    CONTROL "", stc1, "static", SS_LEFT | WS_CHILD,
+            110,  18,  92,   9
+    CONTROL "", lst2, "listbox", 
+            LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+            | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+            | LBS_OWNERDRAWFIXED,
+            110,  32,  92,  68
+
+    CONTROL "List Files of &Type:", stc2, "static", SS_LEFT | WS_CHILD,
+            6,  104,  90,   9
+    CONTROL "", cmb1, "combobox", CBS_DROPDOWNLIST | CBS_AUTOHSCROLL |
+            WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD,
+            6,  114,  90,  36
+
+    CONTROL "Dri&ves:", -1, "static", SS_LEFT | WS_CHILD,
+            110, 104,  92,  9
+    CONTROL "", cmb2, "combobox", 
+            CBS_SORT | CBS_HASSTRINGS | CBS_OWNERDRAWFIXED | CBS_DROPDOWNLIST 
+            | WS_CHILD | CBS_AUTOHSCROLL | WS_BORDER | WS_VSCROLL 
+            | WS_TABSTOP,
+            110, 114,  92, 68 
+
+    CONTROL "OK", IDOK, "button", BS_DEFPUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,   6,  50,  14
+    CONTROL "Cancel", IDCANCEL, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,  24,  50,  14
+#ifndef NOHELP
+    CONTROL "Help", psh15, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,  46,  50,  14
+#endif
+    CONTROL "&Read only", chx1, "button", BS_AUTOCHECKBOX|WS_CHILD|WS_TABSTOP|WS_GROUP,
+            208,  68,  50,  12
+END
+
+FO_DBSNDTEXT DIALOG LOADONCALL MOVEABLE DISCARDABLE 
+36, 24,  264, 134
+CAPTION "Send Text File"
+STYLE WS_CAPTION | WS_SYSMENU | DS_MODALFRAME
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "File &Name:", stc3, "static", SS_LEFT | WS_CHILD, 
+            6,    6,  76,  10
+    CONTROL "", edt1, "edit", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER |
+            WS_TABSTOP | WS_CHILD | ES_OEMCONVERT,
+            6,    16,  90,  12
+    CONTROL "", lst1, "listbox", 
+             //LBS_SORT | LBS_NOTIFY | LBS_DISABLENOSCROLL |
+             //WS_VSCROLL | WS_BORDER | WS_TABSTOP| LBS_OWNERDRAWFIXED,
+           LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+           | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+           | LBS_OWNERDRAWFIXED,
+            6,   32,  90,  68
+
+    CONTROL "&Directories:", -1, "static", SS_LEFT | WS_CHILD,
+            110,   6,  92,   9
+    CONTROL "", stc1, "static", SS_LEFT | WS_CHILD,
+            110,  18,  92,   9
+    CONTROL "", lst2, "listbox", 
+            LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+            | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+            | LBS_OWNERDRAWFIXED,
+            110,  32,  92,  68
+
+    CONTROL "List Files of &Type:", stc2, "static", SS_LEFT | WS_CHILD,
+            6,  104,  90,   9
+    CONTROL "", cmb1, "combobox", CBS_DROPDOWNLIST | CBS_AUTOHSCROLL |
+            WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD,
+            6,  114,  90,  36
+
+    CONTROL "Dri&ves:", -1, "static", SS_LEFT | WS_CHILD,
+            110, 104,  92,  9
+    CONTROL "", cmb2, "combobox", 
+            CBS_SORT | CBS_HASSTRINGS | CBS_OWNERDRAWFIXED | CBS_DROPDOWNLIST 
+            | WS_CHILD | CBS_AUTOHSCROLL | WS_BORDER | WS_VSCROLL 
+            | WS_TABSTOP,
+            110, 114,  92, 68 
+
+    CONTROL "OK", IDOK, "button", BS_DEFPUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,   6,  50,  14
+    CONTROL "Cancel", IDCANCEL, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,  24,  50,  14
+#ifndef NOHELP
+    CONTROL "Help", psh15, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,  46,  50,  14
+#endif
+    CONTROL "&Read only", chx1, "button", BS_AUTOCHECKBOX|WS_CHILD|WS_TABSTOP|WS_GROUP,
+            208,  68,  50,  12
+   LTEXT "Following CR:" -1,                       208,  82,  52,   8
+   CHECKBOX "&Append LF" FO_IDSNDLF,               208,  94,  54,  10, WS_GROUP
+   CHECKBOX "&Strip LF" FO_IDSNDNOLF,              208,  106,  44,  10
+END
+
+
+FO_DBSNDFILE DIALOG LOADONCALL MOVEABLE DISCARDABLE 
+36, 24,  264, 134
+CAPTION "Send Binary File"
+STYLE WS_CAPTION | WS_SYSMENU | DS_MODALFRAME
+FONT 8, "MS Sans Serif"
+BEGIN
+   CONTROL "File &Name:", stc3, "static", SS_LEFT | WS_CHILD, 
+           6,    6,  76,  10
+   CONTROL "", edt1, "edit", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER |
+           WS_TABSTOP | WS_CHILD | ES_OEMCONVERT,
+           6,    16,  90,  12
+   
+   LTEXT "H&OST File:" FO_IDPROMPT2,                   4,   22,  44,   10
+   EDITTEXT FO_IDFILENAME2,                          44,   18, 110,  12, ES_AUTOHSCROLL | ES_OEMCONVERT /* jtf gold 025 */
+   
+   CONTROL "", lst1, "listbox",
+           LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+           | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+           | LBS_OWNERDRAWFIXED,
+           6,   32,  90,  68
+   
+   CONTROL "&Directories:", -1, "static", SS_LEFT | WS_CHILD,
+           110,   6,  92,   9
+   CONTROL "", stc1, "static", SS_LEFT | WS_CHILD,
+           110,  18,  92,   9
+   CONTROL "", lst2, "listbox", 
+           LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+           | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+           | LBS_OWNERDRAWFIXED,
+           110,  32,  92,  68
+   
+   CONTROL "List Files of &Type:", stc2, "static", SS_LEFT | WS_CHILD,
+           6,  104,  90,   9
+   CONTROL "", cmb1, "combobox", CBS_DROPDOWNLIST | CBS_AUTOHSCROLL |
+           WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD,
+           6,  114,  90,  36
+   
+   CONTROL "Dri&ves:", -1, "static", SS_LEFT | WS_CHILD,
+           110, 104,  92,  9
+   CONTROL "", cmb2, "combobox", 
+           CBS_SORT | CBS_HASSTRINGS | CBS_OWNERDRAWFIXED | CBS_DROPDOWNLIST 
+           | WS_CHILD | CBS_AUTOHSCROLL | WS_BORDER | WS_VSCROLL 
+           | WS_TABSTOP,
+           110, 114,  92, 68 
+   
+   CONTROL "OK", IDOK, "button", BS_DEFPUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+           208,   6,  50,  14
+   CONTROL "Cancel", IDCANCEL, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+           208,  24,  50,  14
+#ifndef NOHELP
+   CONTROL "Help", psh15, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+           208,  46,  50,  14
+#endif
+   CONTROL "&Read only", chx1, "button", BS_AUTOCHECKBOX|WS_CHILD|WS_TABSTOP|WS_GROUP,
+           208,  68,  50,  12
+END
+
+
+/*---------------------------------------------------------------------------*/
+
+FO_DBFILESAVE DIALOG LOADONCALL MOVEABLE DISCARDABLE 
+36, 24,  264, 134
+CAPTION ""
+STYLE WS_CAPTION | WS_SYSMENU | DS_MODALFRAME
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "File &Name:", stc3, "static", SS_LEFT | WS_CHILD, 
+            6,    6,  76,  10
+    CONTROL "", edt1, "edit", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER |
+            WS_TABSTOP | WS_CHILD | ES_OEMCONVERT,
+            6,    16,  90,  12
+    CONTROL "", lst1, "listbox", 
+                //LBS_SORT | LBS_NOTIFY | LBS_DISABLENOSCROLL |
+             //WS_VSCROLL | WS_BORDER | WS_TABSTOP,
+           LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+           | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+           | LBS_OWNERDRAWFIXED,
+            6,   32,  90,  68
+
+    CONTROL "&Directories:", -1, "static", SS_LEFT | WS_CHILD,
+            110,   6,  92,   9
+    CONTROL "", stc1, "static", SS_LEFT | WS_CHILD,
+            110,  18,  92,   9
+    CONTROL "", lst2, "listbox", 
+            LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+            | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+            | LBS_OWNERDRAWFIXED,
+            110,  32,  92,  68
+
+    CONTROL "Save Files of &Type:", stc2, "static", SS_LEFT | WS_CHILD,
+            6,  104,  90,   9
+    CONTROL "", cmb1, "combobox", CBS_DROPDOWNLIST | CBS_AUTOHSCROLL |
+            WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD,
+            6,  114,  90,  36
+
+    CONTROL "Dri&ves:", -1, "static", SS_LEFT | WS_CHILD,
+            110, 104,  92,  9
+    CONTROL "", cmb2, "combobox", 
+            CBS_SORT | CBS_HASSTRINGS | CBS_OWNERDRAWFIXED | CBS_DROPDOWNLIST 
+            | WS_CHILD | CBS_AUTOHSCROLL | WS_BORDER | WS_VSCROLL 
+            | WS_TABSTOP,
+            110, 114,  92, 68 
+
+    CONTROL "OK", IDOK, "button", BS_DEFPUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,   6,  50,  14
+    CONTROL "Cancel", IDCANCEL, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,  24,  50,  14
+#ifndef NOHELP
+    CONTROL "Help", psh15, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,  46,  50,  14
+#endif
+    CONTROL "&Read only", chx1, "button", BS_AUTOCHECKBOX|WS_CHILD|WS_TABSTOP|WS_GROUP,
+            208,  68,  50,  12
+END
+
+
+
+FO_DBRCVTEXT DIALOG LOADONCALL MOVEABLE DISCARDABLE 
+36, 24,  264, 134
+CAPTION "Receive Text File"
+STYLE WS_CAPTION | WS_SYSMENU | DS_MODALFRAME
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "File &Name:", stc3, "static", SS_LEFT | WS_CHILD, 
+            6,    6,  76,  10
+    CONTROL "", edt1, "edit", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER |
+            WS_TABSTOP | WS_CHILD | ES_OEMCONVERT,
+            6,    16,  90,  12
+    CONTROL "", lst1, "listbox", 
+                //LBS_SORT | LBS_NOTIFY | LBS_DISABLENOSCROLL |
+             //WS_VSCROLL | WS_BORDER | WS_TABSTOP,
+           LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+           | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+           | LBS_OWNERDRAWFIXED,
+            6,   32,  90,  68
+
+    CONTROL "&Directories:", -1, "static", SS_LEFT | WS_CHILD,
+            110,   6,  92,   9
+    CONTROL "", stc1, "static", SS_LEFT | WS_CHILD,
+            110,  18,  92,   9
+    CONTROL "", lst2, "listbox", 
+            LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+            | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+            | LBS_OWNERDRAWFIXED,
+            110,  32,  92,  64
+
+    CONTROL "List Files of &Type:", stc2, "static", SS_LEFT | WS_CHILD,
+            6,  104,  90,   9
+    CONTROL "", cmb1, "combobox", CBS_DROPDOWNLIST | CBS_AUTOHSCROLL |
+            WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD,
+            6,  114,  90,  36
+
+    CONTROL "Dri&ves:", -1, "static", SS_LEFT | WS_CHILD,
+            110, 104,  92,  9
+    CONTROL "", cmb2, "combobox", 
+            CBS_SORT | CBS_HASSTRINGS | CBS_OWNERDRAWFIXED | CBS_DROPDOWNLIST 
+            | WS_CHILD | CBS_AUTOHSCROLL | WS_BORDER | WS_VSCROLL 
+            | WS_TABSTOP,
+            110, 114,  92, 68 
+
+    CONTROL "OK", IDOK, "button", BS_DEFPUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,   6,  50,  14
+    CONTROL "Cancel", IDCANCEL, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,  24,  50,  14
+#ifndef NOHELP
+    CONTROL "Help", psh15, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,  46,  50,  14
+#endif
+    CONTROL "&Read only", chx1, "button", BS_AUTOCHECKBOX|WS_CHILD|WS_TABSTOP|WS_GROUP,
+            208,  68,  50,  12
+
+   CHECKBOX "&Append File" FO_IDAPPEND,             208,  82,  64,  10, WS_GROUP
+   CHECKBOX "Save &Controls" FO_IDCTRL,             208,  94,  64,  10
+   CHECKBOX "Table &Format" FO_IDTABLE,             208,  106,  64,  10
+END
+
+
+FO_DBRCVFILE DIALOG LOADONCALL MOVEABLE DISCARDABLE 
+36, 24,  264, 134
+CAPTION "Receive Binary File"
+STYLE WS_CAPTION | WS_SYSMENU | DS_MODALFRAME
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "File &Name:", stc3, "static", SS_LEFT | WS_CHILD, 
+            6,    6,  76,  10
+    CONTROL "", edt1, "edit", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER |
+            WS_TABSTOP | WS_CHILD | ES_OEMCONVERT,
+            6,    16,  90,  12
+   LTEXT "D&OS File:" FO_IDPROMPT2,                 4,   22,  44,   10
+   EDITTEXT FO_IDFILENAME2,                         44,  18,  78,  12, ES_AUTOHSCROLL | ES_OEMCONVERT /* jtf gold 025 */
+
+    CONTROL "", lst1, "listbox", 
+                //LBS_SORT | LBS_NOTIFY | LBS_DISABLENOSCROLL |
+             //WS_VSCROLL | WS_BORDER | WS_TABSTOP,
+           LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+           | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+           | LBS_OWNERDRAWFIXED,
+            6,   32,  90,  68
+
+    CONTROL "&Directories:", -1, "static", SS_LEFT | WS_CHILD,
+            110,   6,  92,   9
+    CONTROL "", stc1, "static", SS_LEFT | WS_CHILD,
+            110,  18,  92,   9
+    CONTROL "", lst2, "listbox", 
+            LBS_SORT | LBS_HASSTRINGS | LBS_NOTIFY | LBS_DISABLENOSCROLL
+            | WS_VSCROLL | WS_CHILD | WS_BORDER | WS_TABSTOP
+            | LBS_OWNERDRAWFIXED,
+            110,  32,  92,  68
+
+    CONTROL "List Files of &Type:", stc2, "static", SS_LEFT | WS_CHILD,
+            6,  104,  90,   9
+    CONTROL "", cmb1, "combobox", CBS_DROPDOWNLIST | CBS_AUTOHSCROLL |
+            WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD,
+            6,  114,  90,  36
+
+    CONTROL "Dri&ves:", -1, "static", SS_LEFT | WS_CHILD,
+            110, 104,  92,  9
+    CONTROL "", cmb2, "combobox", 
+            CBS_SORT | CBS_HASSTRINGS | CBS_OWNERDRAWFIXED | CBS_DROPDOWNLIST 
+            | WS_CHILD | CBS_AUTOHSCROLL | WS_BORDER | WS_VSCROLL 
+            | WS_TABSTOP,
+            110, 114,  92, 68 
+
+    CONTROL "OK", IDOK, "button", BS_DEFPUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,   6,  50,  14
+    CONTROL "Cancel", IDCANCEL, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,  24,  50,  14
+#ifndef NOHELP
+    CONTROL "Help", psh15, "button", BS_PUSHBUTTON|WS_TABSTOP|WS_CHILD|WS_GROUP,
+            208,  46,  50,  14
+#endif
+    CONTROL "&Read only", chx1, "button", BS_AUTOCHECKBOX|WS_CHILD|WS_TABSTOP|WS_GROUP,
+            208,  68,  50,  12
+END

@@ -1,0 +1,71 @@
+############################################################################
+#
+#   makefile
+#
+#   Copyright (c) 1991 Microsoft Corporation.  All Rights Reserved.
+#
+#   constructs adlib device driver as a medium model DLL
+#
+############################################################################
+
+!if "$(DEBUG)" == "NO"
+CLOPT   = -Ox
+!else
+CLOPT   = -Zid -Od -DDEBUG #-DSQUIRTYOUTS
+!endif
+
+goal:
+    @echo             make bank
+    @echo                or
+    @echo             make drumkit
+
+############# bank ################
+
+bank: bank.exe
+
+bank.obj: bank.c
+        cl -Lp -c -nologo -W2 -AS $(CLOPT) bank.c  
+
+bank.exe: bank.obj
+        link /NOD/NOE/MAP @<<
+        bank.obj,
+        bank.exe,
+        bank.map,
+        slibcep os2;
+<<
+        bind bank
+
+############ drumkit ##############
+
+drumkit: drumkit.bin
+
+drumkit.bin: drumkit.dat makekit.exe
+        makekit
+
+makekit.obj: makekit.c
+        cl -Lp -c -nologo -W2 -AS $(CLOPT) makekit.c
+
+makekit.exe: makekit.obj
+        link /NOD/NOE/MAP @<<
+        makekit.obj,
+        makekit.exe,
+        makekit.map,
+        slibcep os2;
+<<
+        bind makekit
+
+############## clean ##############
+
+clean:
+        -del bank.exe
+        -del drumkit.bin
+        -del makekit.exe
+        -del *.obj
+        -del *.map
+
+# START Dependencies 
+makekit.obj: makekit.c
+
+bank.obj: bank.c ..\adlib.h
+
+# END Dependencies 

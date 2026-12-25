@@ -1,0 +1,166 @@
+;**********************************************************************
+;
+;       File:   lasport.a
+;
+;  $Revision:   1.2  $
+;
+;      $Date:   26 Sep 1989 17:08:02  $
+;
+;    $Author:   steved  $
+;
+;   $Logfile:   V:/deskjet/src/vcs/lasport.a_v  $
+;
+;  2-24-89  jimmat  Split out from dump.a to eliminate some unnecessary
+;		    segment loading
+;
+;   Note: the lp_enbl and lp_disable routines are in the standard code
+;	  segment (_TEXT), while the remaining routines are in the
+;	  grxdmp (_DUMP) segment.  The lp_enbl and lp_disable routines
+;	  were moved to _TEXT to eliminate loading the _DUMP segment
+;	  just to determine if the LaserPort card is installed.  The
+;	  other routines remain in _DUMP since they are only used in
+;	  conjunction with the dump.a/dump.c code.
+;
+;***********************************************************************
+	page	60,132
+	title	lasport - DP-TEK/LaserPort support routines
+
+	.xlist
+?win=1	;compile with windows epilog/prolog
+?plm=1	;using the pascal calling sequence
+
+	include cmacros.inc
+	include gdidefs.inc
+	include device.i
+	.list
+
+
+;***********************************************************************
+;		       _ T E X T   S E G M E N T
+;***********************************************************************
+
+sBegin	code
+	assumes CS,code
+
+;
+; LaserPort/Intel 09/29/88
+;   The following  routines were all modified to utilize interupt 2Fh
+;   The verify routine no longer looks for a string to verify that
+;   LaserPort is installed.  It rather executes an interupt 2fh
+;   and looks at the returned status, per DOS.
+;
+;  LaserPort
+;    Enable Function - Returns TRUE if LaserPort installed
+;  
+cProc lp_enbl,<FAR,PUBLIC>
+cBegin
+;  Before issueing interupt, verify that LaserPort software
+;    is installed
+	mov	ax,0cd00h
+	int	2Fh
+	cmp	al,0ffh
+	jne	lpe_false
+
+;  LaserPort software installed at Interupt 67
+;    enable for application
+        mov	ax,0cd0fh              ;2601h
+        mov	bl,01h
+	int	2Fh
+	or   	al,al
+        mov     ax,TRUE
+	jz	lpe_exit
+lpe_false:
+        mov	ax,FALSE
+lpe_exit:
+cEnd
+
+;  LaserPort
+;    Disable Function
+;
+cProc lp_disable,<FAR,PUBLIC>
+cBegin
+        mov	ax,0cd0fh         ;2602h
+        mov	bl,02
+	int	2Fh
+	or   	al,al
+        mov     ax,TRUE
+	jz	lpd_exit
+        mov	ax,FALSE
+lpd_exit:
+cEnd
+
+sEnd	code
+
+
+;***********************************************************************
+;		       _ D U M P   S E G M E N T
+;***********************************************************************
+
+createSeg _DUMP,grxdmp,byte,public,CODE
+
+sBegin	grxdmp
+	assumes CS, grxdmp
+
+
+;  LaserPort 
+;    Ejects Pages
+;
+cProc lp_ff,<FAR,PUBLIC>
+	parmD	lpDevice
+cBegin
+        les     bx,LpDevice
+        mov     ax,es:epOptions[bx]
+	and     ax,OPTIONS_DPTEKCARD
+	jz	lp_ff_exit
+        mov     ax,0cd0fh              ;2605h
+        mov	bl,05
+	int	2Fh
+lp_ff_exit:
+cEnd
+
+
+;  LaserPort
+;     Initializes LaserPort
+;
+cProc lp_Reset,<FAR,PUBLIC>
+	parmD	lpDevice
+cBegin
+        les     bx,LpDevice
+        mov     ax,es:epOptions[bx]
+	and     ax,OPTIONS_DPTEKCARD
+	jz	lp_rst_exit
+        mov     ax,0cd0fh                ;2606h
+        mov	bl,06
+	int	2Fh
+lp_rst_exit:
+cEnd
+
+
+;  LaserPort
+;     Sends DeviceData escape to LaserPort
+;     Returns TRUE if LaserPort executed function
+; 
+cProc lp_DeviceData,<FAR,PUBLIC>
+	parmD	lpDevice
+	parmD   astring
+	parmW	numbytes
+cBegin
+        les     bx,LpDevice
+        mov     ax,es:epOptions[bx]
+	and     ax,OPTIONS_DPTEKCARD
+	jz	lp_dd_exitf
+	mov	ax,0cd0fh                ;2603h
+	mov	bl,03
+	int	2Fh
+ 	cmp	al,88h			;88 means not for me
+ 	mov     ax,TRUE
+ 	jne	lp_dd_exit		; send to printer if 88h
+lp_dd_exitf:
+        mov	ax,FALSE
+lp_dd_exit:
+cEnd
+
+
+sEnd	grxdmp
+end
+

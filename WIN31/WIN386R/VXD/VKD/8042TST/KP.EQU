@@ -1,0 +1,24 @@
+;******************************************************************************
+;   KP.EQU - KP Equates
+;******************************************************************************
+
+; Miscellaneous KP Equates
+BAD_CHAR                equ     042h
+BIG_WAIT                equ     0ffffh
+
+; Exit Return Codes
+OK_EXIT                 equ     0       ; Successful operation
+ESC_EXIT                equ     1       ; User exited entry with <ESC>
+ALR_LKD_EXIT            equ     2       ; Keyboard already locked upon entry
+KBD_ERR_EXIT            equ     3       ; Error conversing with the keyboard
+INV_ENV_EXIT            equ     4       ; Operating in invalid HW or SW env.
+
+SEND_C_TO               equ     -1      ; send command time out
+SEND_D_TO               equ     -2      ; send data time out
+GET_C_TO                equ     -3      ; get command time out
+GET_D_TO                equ     -4      ; get data time out
+
+; KP Specific Equates
+LEFT_SHIFT_SCAN         equ     02ah        ; scan code for the left shift
+RIGHT_SHIFT_SCAN        equ     036h        ; scan code for the right shift
+ILLEGAL_CHAR            equ     0ffh        ; an illegal character

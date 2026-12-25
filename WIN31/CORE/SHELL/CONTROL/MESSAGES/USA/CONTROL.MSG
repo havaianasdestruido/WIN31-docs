@@ -1,0 +1,330 @@
+STRINGTABLE DISCARDABLE LOADONCALL
+BEGIN
+  /* initialization strings */
+  INITS,       "Not enough memory available for this task.\n\nQuit one or more applications to increase available memory, and then try again."
+  INITS + 1,   "Control Panel"         /* for message box titles */
+  INITS + 5,   "Cannot display the cursor blink rate.\n\nTo display the rate, quit one or more applications, and then try again."
+  INITS + 6,   "TEST"                  /* panel dbl click testpad */
+  INITS + 7,   "None"                  /* default null port name */
+  INITS + 8,   " on "       /* separator printer/port in listboxes */
+  INITS + 9,   "Close"       /* for the printer dialog */
+  INITS + 10,  "Continue"       /* for the printer dialog during setup */
+
+  CLASS,       "CtlPanelClass"    /* Class Name, Not To Be Localized */
+  CLASS + 1,   "CtlChildClass"    /* Class Name, Not To Be Localized */
+
+  UTILS,       "No printers installed"
+  UTILS+1,     "Cannot save the new settings in the WIN.INI file."
+  UTILS+2,     "SYSTEM.INI"
+  UTILS+3,     "boot"
+  UTILS+4,     "language.dll"
+  UTILS+5,     "keyboard"
+  UTILS+6,     "keyboard.dll"
+  UTILS+7,     "boot.description"
+    
+  ERRORS,      "Type or select a positive number for the Baud Rate option."
+  ERRORS + 1,  "No more ports are available for the selected printer.\n\nRemove a printer from a port, and then try again."
+  ERRORS + 2,  "The selected printer is already installed on this port.\n\nSelect a different port."
+  ERRORS + 3,  "You are already using %s to specify your network connections.\n\nChoose the OK button to switch to the Network Connections dialog box."
+  ERRORS + 4,  "You are already using %s to install or configure a printer.\n\nChoose the OK button to switch to the dialog box you were using."
+  ERRORS + 5,  "ERROR\t"
+  ERRORS + 6,   "The specified path points to a font file that may not be available during later Windows sessions.\n\nDo you want to continue?"
+  ERRORS + 7,   "Windows did not copy the %s font to your Windows directory.\n\nDo you still want to delete the original font file?"
+  ERRORS + 8,   "The file '%s' does not exist in this directory."
+  ERRORS + 9,   "The %s font is compressed and cannot be installed, unless you copy it to your Windows directory.\n\nDo you want to copy it to your Windows directory?"
+
+
+/* The constant CHILDNAMELENGTH must be greater than the length of each
+   individual children's name string, e.g. 16 works in English */
+  CHILDREN,       "&Color"
+  CHILDREN + 1    "&Printers"
+  CHILDREN + 2    "&Fonts"
+  CHILDREN + 3    "&International"
+  CHILDREN + 4    "P&orts"
+  CHILDREN + 5    "&Keyboard"
+  CHILDREN + 6    "&Mouse"
+  CHILDREN + 7    "Date/&Time"
+  CHILDREN + 8    "&Desktop"
+#ifdef SOUNDAPP
+  CHILDREN + 9    "&Sound"
+#endif
+  CHILDREN + 10   "&Network"
+
+  /* colors dialog */
+  COLOR+BACKGROUND,          "Desktop"
+  COLOR+MDIWINDOW,           "Application Workspace"
+  COLOR+CLIENT,              "Window Background"
+  COLOR+CLIENTTEXT,          "Window Text"
+  COLOR+MENUBAR,             "Menu Bar"
+  COLOR+MENUTEXT,            "Menu Text"
+  COLOR+MYCAPTION,           "Active Title Bar"
+  COLOR+CAPTION2,            "Inactive Title Bar"
+  COLOR+CAPTIONTEXT,         "Active Title Bar Text"
+  COLOR+BORDER,              "Active Border"
+  COLOR+BORDER2,             "Inactive Border"
+  COLOR+WINDOWFRAME,         "Window Frame"
+  COLOR+SCROLLBARS,          "Scroll Bars"
+  COLOR+BUTTONFACE,          "Button Face"
+  COLOR+BUTTONSHADOW,        "Button Shadow"
+  COLOR+BUTTONTEXT,          "Button Text"
+  COLOR+BUTTONHIGHLIGHT,     "Button Highlight"
+  COLOR+GRAYTEXT,            "Disabled Text"
+  COLOR+HIGHLIGHT,           "Highlight"
+  COLOR+HIGHLIGHTTEXT        "Highlighted Text"
+  COLOR+CAPTION2TEXT,        "Inactive Title Bar Text"
+  COLOR+ACTIVESTRING,        "Active"
+  COLOR+INACTIVESTRING,      "Inactive"
+  COLOR+MENUTEXTSTRING,      "File  Edit"
+  COLOR+WINDOWTEXTSTRING,    "Window Text"
+  COLOR+GRAYTEXTSTRING,      "Disabled"
+  COLOR+HIGHLIGHTTEXTSTRING, "Highlighted"
+  COLOR+COLORSCHEMES,        "Windows Default"
+  COLOR+COLORSCHEMES+1,      "Cannot remove the %s color scheme."
+  COLOR+COLORSCHEMES+2,      "Default"
+  COLOR+COLORSCHEMES+3,      "C0C0C0,DFFFFF,FFFFFF,0,FFFFFF,0,804000,FFFFFF,FFFFFF,C0C0C0,FFFFFF,0,C1C1C1"
+  COLOR+SCHEMEERR + 1,   "You cannot change the Windows Default color scheme.\n\nSpecify a new name for the color scheme."
+  COLOR+SCHEMEERR + 2,   "The scheme name cannot include an equal sign (=)."
+  COLOR+SCHEMEERR + 3,   "The scheme name cannot include left or right brackets ([ ])."
+  COLOR+SCHEMEERR + 4,   "The scheme name cannot be blank."
+  COLOR+SCHEMEERR + 5,   "OK"	/* This is the sample OK button text */
+
+  MYFONT,        "No fonts are installed. The Add Fonts dialog box will appear so that you can install fonts."           /* del10 */
+  MYFONT + 1,    "A sample is not available because TrueType fonts\nare disabled. To use TrueType fonts, choose the TrueType button."
+  MYFONT + 2,    "Font Sample"
+  MYFONT + 3,    "Not enough memory to display all the fonts."
+  MYFONT + 4,    "Unable to remove the %s font."
+  MYFONT + 5,    "Not enough memory."
+  MYFONT + 6,    "Not enough disk space."
+  MYFONT + 7,    "Unable to create file" /*message box title*/
+  MYFONT + 8,    "The drive door is open. Close the door, and then try again."
+  MYFONT + 9,    "Unable to copy %s."
+  MYFONT + 10,   "The selected font is already installed."
+  MYFONT + 11,   "%s is an invalid font file. "
+  MYFONT + 12,   "%s is an invalid TrueType font file or it may be damaged.\n\nCheck with your font vendor about obtaining a new file."
+  MYFONT + 13,   "The size of the font on the disk is:  %d KB."
+#ifdef ROM
+  MYFONT + 14,   "This font is installed in ROM."
+#endif
+  MYFONT + 16,   "Unable to create %s. The TrueType font was not installed. The file may be damaged.\n\nCheck with your font vendor about obtaining a new file."
+  MYFONT + 18,   "Are you sure you want to remove the %s font?"
+  MYFONT + 19,   "Unable to install the %s font. The font file may be damaged.\n\nCheck with your font vendor about obtaining a new file."
+  MYFONT + 20,   "Unable to install the font"  /*Message box title*/
+  MYFONT + 21,   "The %s font is already installed.\n\nTo install a new version, first remove the old version."
+  MYFONT + 22,   "TrueType fonts are disabled.\n\nTo use TrueType fonts, select the Enable TrueType Fonts check box in the TrueType dialog box, and then restart Windows before installing TrueType fonts."
+  MYFONT + 23,   "Retrieving font names: %02d%%"
+  MYFONT + 24,   "No fonts are selected."
+  MYFONT + 25,   "Windows cannot display samples of more than one font at a time. Select the font you want to see."
+  MYFONT + 26,   "There is a problem with the font file. You may need to remove and reinstall the font."
+  MYFONT + 27,   "This is a scalable TrueType font that can be displayed on the screen and printed on your printer."
+  MYFONT + 28,   "This is a screen or plotter font."
+  MYFONT + 29,   "No fonts found."
+
+  KBD,         "You cannot change the speed for your keyboard."
+  KBD + 1,     "usa"
+  KBD + 2,     "nodll"
+
+  MEASUREMENTSYS,     "Metric"
+  MEASUREMENTSYS+1,   "English"
+
+  REMOVEMSG_COLOR,           "Are you sure you want to remove the %s color scheme?"
+  REMOVEMSG_PRN,             "Are you sure you want to remove the %s printer?"
+  REMOVEMSG_FONT,            "Are you sure you want to remove the %s font?"
+  REMOVEMSG_PATTERN,         "Are you sure you want to remove the %s pattern?"
+
+  PRN + 1,     "Local Port"
+  PRN + 2,     "Local Port Not Present"
+  PRN + 3,     "Not enough memory available to add printers.\n\nQuit one or more applications to increase available memory, and then try again."
+  PRN + 4,     "Insert unlisted, updated, or vendor-provided printer driver disk in:"
+  PRN + 5,     "0:NO.DRV,""Install Unlisted or Updated Printer"",""DEVICESPECIFIC"""
+  PRN + 6,     "Control Panel could not find the %s printer-driver file.\n\nTry installing the printer again."
+  PRN + 7,     "Specify a positive number for the Transmission Retry and Device Not Selected options."
+  PRN + 8,     "Control Panel cannot perform the current operation because %s is not a valid printer-driver file.\n\nMake sure that you have a valid printer-driver file, reinstall the printer, and then try again."
+  PRN + 9,     "Not enough memory available to configure the %s printer driver.\n\nQuit one or more applications to increase available memory, and then try again."
+  PRN + 10,    "The maximum number of printers is already installed.\n\nRemove an unused printer, and then try again."
+  PRN + 11,    "Print Manager is still running.\n\nYou must close Print Manager before you can disable it."
+  PRN + 12,    "No Default Printer"
+  PRN + 13,    "A:\\" /* The default drive for printer drivers */
+  PRN + 14,    "Control Panel is unable to install the selected printer because there is a problem with the %s file."
+  PRN + 15,    "This driver cannot be updated because it is currently being used by Windows.\n\nWait until Windows is finished using the driver, and then try again."
+  PRN + 16,    "Control Panel has run out of memory and may not copy some optional files for the selected printer.\n\nTo ensure that all files are copied, quit one or more Windows applications to increase available memory, and then install the printer again."
+  PRN + 17,    "Cannot assign a port to the selected printer because the [ports] section of the WIN.INI file is missing.\n\nChoose OK to set other options, or choose Cancel, and then use Notepad to edit the WIN.INI file."
+  PRN + 18,    "This printer is already connected to a port. "
+  PRN + 19,    "Do you want to use the current port connection, or do you want to connect to a new port?"
+  PRN + 20,    "Install Printer" /*Message box title*/
+  PRN + 21,    "The network dialog box is currently in use."
+
+  DATE,        " "
+  DATE+1,      "Sun"
+  DATE+2,      "Sunday"
+  DATE+3,      "Mar"
+  DATE+4,      "March"
+  DATE+5,      "dddd"
+  DATE+6,      "MMMM"
+  DATE+7,      "yyyy"
+  DATE+8,      "You must specify a value for the Date Separator."
+
+  CONFLICT,    "A printer driver for the selected printer is already installed.  "
+  CONFLICT+1,  "Do you want to use the current driver or install a new one?"
+  CONFLICT+2,  "Install Printer"  /*Message box title*/
+
+  INSTALLIT,   "Insert %s or a disk with the updated %s file in:"
+  INSTALLIT + 1, "Insert the disk with the %s file in:"
+
+  DESKTOP,     "(None)"
+  DESKTOP+1,   "Patterns"         /* WinIni Sect, Not To Be Localized */
+  DESKTOP+2,   "Grid Granularity entry must be between %d and %d."
+//  DESKTOP+3,   "GridGranularity"  /* WinIni Entry, Not To Be Localized */
+  DESKTOP+4,   "WallPaper"        /* WinIni Entry, Not To Be Localized */
+  DESKTOP+5,   "TileWallPaper"    /* WinIni Entry, Not To Be Localized */
+  DESKTOP+6,   "*.BMP"            /* File Ext., Not To Be Localized */
+  DESKTOP+7,   "CursorBlinkRate"  /* WinIni Entry, Not To Be Localized */
+  DESKTOP+8,   "Specify a value for the Border Width between %d and %d."
+  DESKTOP+9,   "Control Panel cannot find the selected wallpaper.\n\nMake sure the path and filename are correct."
+  DESKTOP+10,  "EMS detected.  Restart Windows to see new background Wallpaper."
+  DESKTOP+11,  "IconSpacing"      /* WinIni Entry, Not To Be Localized */
+  DESKTOP+12,  "Specify a value for Icon Spacing between %d and %d."
+  DESKTOP+13,  "Unlisted Pattern"
+  DESKTOP+14,  "Specify a value for the Screen Saver Delay between %d and %d."
+  DESKTOP+15,  "*.SCR"            /* Screen Saver Extension */
+  DESKTOP+16   "*.IW"             /* IdleWild Extension */
+  DESKTOP+17   "SCRNSAVE.SCR "    /* default screen saver, add IW saver to this */
+
+  MYPORT    ,  "Default"
+  /* For the next 3 strings, the first char is the separator
+   * for items in a combobox (in case you want a separator other than ',')
+   */
+  MYPORT + 1,  ",Even,Odd,None,Mark,Space"
+  MYPORT + 2,  ",1,1.5,2"
+  MYPORT + 3,  ",Xon / Xoff,Hardware,None"
+
+  MYPORT + 5,  "Settings for COM%d:"
+  MYPORT + 9,  "Advanced Settings for COM%d:"
+  MYPORT + 11, "The value for the Base I/O Port Address is invalid.\n\nType a new value or select one from the list."
+
+  DAYSOFWK,    "Sunday"
+  DAYSOFWK+1,  "Monday"
+  DAYSOFWK+2,  "Tuesday"
+  DAYSOFWK+3,  "Wednesday"
+  DAYSOFWK+4,  "Thursday"
+  DAYSOFWK+5,  "Friday"
+  DAYSOFWK+6,  "Saturday"
+  DAYSOFWK+7,  "Sun"
+  DAYSOFWK+8,  "Mon"
+  DAYSOFWK+9,  "Tue"
+  DAYSOFWK+10, "Wed"
+  DAYSOFWK+11, "Thu"
+  DAYSOFWK+12, "Fri"
+  DAYSOFWK+13, "Sat"
+
+  MON_OF_YR,    "January"
+  MON_OF_YR+1,  "February"
+  MON_OF_YR+2,  "March"
+  MON_OF_YR+3,  "April"
+  MON_OF_YR+4,  "May"
+  MON_OF_YR+5,  "June"
+  MON_OF_YR+6,  "July"
+  MON_OF_YR+7,  "August"
+  MON_OF_YR+8,  "September"
+  MON_OF_YR+9,  "October"
+  MON_OF_YR+10, "November"
+  MON_OF_YR+11, "December"
+  MON_OF_YR+12, "Jan"
+  MON_OF_YR+13, "Feb"
+  MON_OF_YR+14, "Mar"
+  MON_OF_YR+15, "Apr"
+  MON_OF_YR+16, "May"
+  MON_OF_YR+17, "Jun"
+  MON_OF_YR+18, "Jul"
+  MON_OF_YR+19, "Aug"
+  MON_OF_YR+20, "Sep"
+  MON_OF_YR+21, "Oct"
+  MON_OF_YR+22, "Nov"
+  MON_OF_YR+23, "Dec"
+
+  MOUSE, "A mouse is not installed.\n\nRun Windows Setup to install a mouse."
+
+  INSTALL+0, "The %s file is read-only.\n\nDo you want to replace it?"
+  INSTALL+1, "The %s file is currently being used and cannot be replaced.\n\nWait until Windows is finished using the file, and then try again."
+  INSTALL+2, "Not enough disk space to install the %s file.\n\nDelete any unwanted files, and then try again."
+  INSTALL+3, "Not enough memory available to complete the installation.\n\nQuit one or more applications to increase available memory, and then try again."
+  INSTALL+4, "The destination disk or drive may be full, or files may be locked by SHARE.\n\nDelete unwanted files or wait until the files are unlocked, and then try again."
+  INSTALL+5, "is newer ...\n\n"
+  INSTALL+6, "supports different languages ...\n\n"
+  INSTALL+7, "is a different type ...\n\n"
+  INSTALL+8, "The currently installed %s\n\n%s%s%sthan the one you are attempting to install. Do you still want to install the file?"
+  INSTALL+9, "An unknown error has occurred."
+  INSTALL+14, "The information file is damaged or not in the SYSTEM directory.\n\nCopy the original CONTROL.INF or SETUP.INF on Windows Disk 1 to your SYSTEM directory, or contact your device manufacturer to get a new information file."
+
+  NETWORK,     "NET.DRV"
+  NETWORK+14,  "The network driver you are using does not support connecting to network printers. You must print to a local printer."
+  NETWORK+15,  "Files are still printing on the selected network printer.\n\nAre you sure you want to disconnect from it?"
+
+
+  IDS_NETERROR,	    "An unknown network error has occurred."
+  NET_NOTSUPP,	    "The network driver does not support this task."
+  NET_ERROR,	    "A network error has occurred."
+  NET_MORE,	    "A buffer error has occurred."
+  NET_POINTER,	    "A pointer error has occurred."
+  NET_VALUE,	    "A value error has occurred."
+  NET_PASSWORD,	    "The password for the network printer is incorrect.\n\nVerify that you have the correct password, and then try again."
+  NET_ACCESS,  	    "Access to the network device is denied."
+  NET_WINDOWSERR,   "Net: Windows error."
+  NET_BADUSER,      "The network username is incorrect.\n\nUse the Network option to specify the correct username, and then try again."
+  NET_OUTOFMEM,	    "Not enough memory available to perform this task.\n\nQuit one or more applications to increase memory, and then try again."
+  NET_BADCANCEL,    "Operation cancelled."
+  IDS_NETERROR+0x30,   "Unable to connect."
+  IDS_NETERROR+0x31,   "Unable to disconnect from the server.\n\nWait for the current files to finish printing, and then try again."
+  IDS_NETERROR+0x32,   "Unable to connect to the specified server.\n\nMake sure the network path is correct."
+  IDS_NETERROR+0x33,   "The local device name is invalid."
+  IDS_NETERROR+0x34,   "You are already connected to the specified network printer."
+  NET_JOBID,	    "A job error has occurred."
+  NET_JNF, 	    "A print-job error has occurred."
+  NET_JNH, 	    "A print-job error has occurred."
+  NET_BADQ,	    "The print queue does not exist. The print queue may have been removed by a network administrator."
+  NET_BFH, 	    "A handle error has occurred."
+  NET_COPIES,	    "Unable to specify the number of copies."
+  IDS_NETERROR+0x46,   "A print-queue error has occurred."
+
+  INFO,		"Changes the Windows screen colors"
+  INFO + 1,	"Installs and removes printers, and sets printing options"
+  INFO + 2,	"Adds and removes fonts and sets TrueType options"
+  INFO + 3,	"Specifies international settings"
+  INFO + 4,	"Specifies communications settings for serial ports"
+  INFO + 5,	"Specifies the keyboard repeat rate and delay"
+  INFO + 6,	"Changes settings for your mouse"
+  INFO + 7,	"Changes the date and time of your computer's clock"
+  INFO + 8,	"Changes the look of your desktop"
+#ifdef SOUNDAPP
+  INFO + 9,	"Turns the Windows warning beep on or off"
+#endif
+  INFO + 10,	"Specifies settings for your network connections"
+
+  /* country dialog */
+  INTL,        "You must specify a value for the Decimal Separator."
+  INTL+1,      "Specify a value between 0 and 6 for the Decimal Digit."
+  INTL+2,      "You must specify a value for the Date Separator."
+  INTL+3,      "You must specify a value for the Currency Symbol."
+  INTL+4,      "Specify a value between 0 and 9 for the Decimal Digit."
+  INTL + 5,    "The required driver is already installed.  "
+  INTL + 6,    "Do you want to use the current driver or install a new one?"
+  INTL + 7,    "International - Drivers"
+  INTL + 8,    "Control Panel cannot display the International dialog box. The SETUP.INF and CONTROL.INF files may be damaged or may not be in the SYSTEM directory.\n\nCopy the original files on Windows Disk 1 to your SYSTEM directory."
+
+  IDS_SYSSETCHANGE	"System Setting Change"
+
+  IDS_TRUETYPECHANGE	"Your TrueType setting has changed.\n\n"
+  IDS_COMCHANGE		"Your COM Port settings have changed.\n\n"
+  IDS_RESTART		"You will need to quit and restart Windows so that the new setting(s) can take effect."
+
+  /* The first entry is the default, the second entry is the default if TT
+   * is disabled.
+   */
+  IDS_ALLFONTSFILTER "A#*.ttf;*.tt_;*.fon;*.fo_#" /* The name is not seen */
+  IDS_NORMALFONTSFILTER "A#*.fon;*.fo_#" /* The name is not seen */
+ 
+/* Control Panel used to have a whole bunch of International stuff here,
+   but that's all been moved to SETUP.INF.  So if you want to change things
+   in Control Panel's International Dialog Country combobox, go there.  */
+
+END
+

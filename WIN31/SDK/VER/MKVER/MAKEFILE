@@ -1,0 +1,51 @@
+CFLAGS  = -W3 -AS -G2sw -Zlpi -Os $(DEF)
+AFLAGS = -Mx
+LINK= link /NOE/LI/MAP/CO
+DEF =
+
+NAME1=mkver
+
+OBJ1 = $(NAME1).obj filename.obj
+LIBS = libw slibcew snocrt commdlg verw
+
+goal: $(NAME1).exe mkvrc.exe
+
+$(NAME1).exe:	$(NAME1).tmp $(NAME1).res
+	copy $(NAME1).tmp $(NAME1).exe
+        rc $(NAME1).res
+
+$(NAME1).tmp $(NAME1).map: $(OBJ1) $(NAME1).def
+	$(LINK) @<<
+	   $(OBJ1),
+	   $(NAME1).tmp,
+	   $(NAME1),
+	   $(LIBS),
+	   $(NAME1).def
+<<
+	mapsym $(NAME1).map
+
+$(NAME1).res:	$(NAME1).dlg
+
+mkvrc.exe:	mkvrc.obj
+	link /CO mkvrc, , , , nul
+
+mkvrc.obj:	mkvrc.c
+	cl -c -W3 -Os -Zi mkvrc.c
+
+clean:
+	del $(NAME1).exe
+        del *.res
+        del *.obj
+        del *.map
+        del *.sym
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  

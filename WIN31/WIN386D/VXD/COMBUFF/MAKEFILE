@@ -1,0 +1,39 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR COMBUFF
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = COMBUFF
+VERSION     = 1.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+cbtext.obj cbtext.lst: cbtext.asm ..\..\include/vmm.inc
+
+combuff.obj combuff.lst: combuff.asm ..\..\include/vcd.inc \
+	 ..\..\include/vpicd.inc ..\..\include/debug.inc ..\..\include/vmm.inc
+
+OBJS =  cbtext.obj combuff.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\COMBUFF.386: COMBUFF.def version   $(OBJS)
+        $(LINK) @<<
+cbtext.obj+combuff.obj
+$(ROOT)\COMBUFF.386 $(LFLAGS)
+COMBUFF.map
+
+COMBUFF.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\COMBUFF.386

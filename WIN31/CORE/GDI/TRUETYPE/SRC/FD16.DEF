@@ -1,0 +1,35 @@
+LIBRARY INITGLOBAL
+PROTMODE
+
+DESCRIPTION 'True type rasterizer'
+
+DATA    MULTIPLE;IOPL
+CODE	SHARED ;IOPL
+
+SEGMENTS
+  RING3CODE  CLASS 'CODE' SHARED NOIOPL
+  _DATA      CLASS 'DATA' NONSHARED NOIOPL
+
+IMPORTS
+  DOSALLOCSEG=PMGRE.100
+  DOSFREESEG=PMGRE.102
+
+EXPORTS
+
+  FONT_DRIVER_DISPATCH_TABLE = _fdheader
+
+; Only used to specify the number of params to pass
+
+FdLoadFontFile       @100    4
+FdUnloadFontFile     @101    2
+FdQueryFaces         @102    12
+FdQueryMetrics       @110    10
+FdOpenFontContext    @103    4
+FdSetFontContext     @104    4
+FdCloseFontContext   @105    2
+FdQueryFaceAttr      @106    11
+FdQueryCharAttr      @107    6
+FdClaimFontFile      @108    2
+FdConvertFontFile    @109    6
+
+_localGS             @200

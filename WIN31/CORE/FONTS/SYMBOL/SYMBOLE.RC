@@ -1,0 +1,9 @@
+/* Version Stamping */
+#include "symbole.rcv"
+
+1 FONT SYME08.FNT
+2 FONT SYME10.FNT
+3 FONT SYME12.FNT
+4 FONT SYME14.FNT
+5 FONT SYME18.FNT
+6 FONT SYME24.FNT

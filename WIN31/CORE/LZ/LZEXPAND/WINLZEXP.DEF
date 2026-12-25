@@ -1,0 +1,25 @@
+LIBRARY     LZEXPAND
+EXETYPE     WINDOWS
+DESCRIPTION 'Windows file expansion library'
+
+CODE        MOVEABLE DISCARDABLE
+DATA        MOVEABLE SINGLE SHARED PRELOAD
+
+HEAPSIZE    1024
+
+SEGMENTS
+   INIT_TEXT         PRELOAD
+
+EXPORTS
+   LZCOPY            @1 
+   LZOPENFILE        @2 
+   LZINIT            @3 
+   LZSEEK            @4 
+   LZREAD            @5 
+   LZCLOSE           @6 
+   LZSTART           @7 
+   COPYLZFILE        @8 
+   LZDONE            @9 
+   GETEXPANDEDNAME   @10
+   WEP                     ;Internal
+

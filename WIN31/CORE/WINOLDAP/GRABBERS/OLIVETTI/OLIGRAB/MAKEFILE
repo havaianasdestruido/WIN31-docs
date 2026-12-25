@@ -1,0 +1,74 @@
+#
+# Define alias macros for code generators
+#
+AS              = masm
+CC              = cc
+EXE2BIN         = exe2bin
+LINK            = link
+MAPSYM          = mapsym
+
+
+#
+# Define flag macros
+#
+AFLAGS          = -i.\ -i..\ -i..\..\ -i..\..\..\ -v
+AFLAGS2         = -dOLIVETTI
+CFLAGS          =
+LFLAGS          =
+MFLAGS          =
+
+
+#
+# Define environment dependent and miscellaneous macros
+#
+LIBS            =
+OBJECTS         =
+
+
+#
+# Define default inference rules
+#
+.asm.obj:
+                $(AS) $(AFLAGS) $(AFLAGS2) $*;
+
+.obj.2gr:
+                $(LINK) $(LFLAGS) @$*.lnk
+                $(EXE2BIN) $*.2gr
+                copy $*.bin $*.2gr
+                del $*.bin
+
+
+#
+# define dependencies
+#
+oligrab:  parent oligrab.2gr
+
+parent:
+                        cd ..
+                        $(MAKE) AFLAGS2=$(AFLAGS2) DEST=OLIGRAB
+                        cd oligrab
+
+oligrab.obj:            oligrab.asm ..\dc.inc ..\..\ic.inc ..\olivetti.inc \
+                        ..\..\oem.inc ..\..\abs0.inc
+
+oligrab.2gr:  makefile \
+              oligrab.obj \
+              oligrab.lnk \
+              bepaint.obj \
+              blockdev.obj \
+              edsave.obj \
+              gsmode.obj \
+              setswap.obj \
+              srscr.obj \
+              ..\..\oliblock.obj \
+              ..\..\edgrab.obj \
+              ..\..\entry.obj \
+              ..\..\getinfo.obj \
+              ..\..\oligbits.obj \
+              ..\..\grabscr.obj \
+              ..\..\inout.obj \
+              ..\..\inquire.obj \
+              ..\..\olioem.obj \
+              ..\..\prompt.obj \
+              ..\..\rcolor.obj \
+              ..\..\bin2hex.obj

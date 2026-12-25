@@ -1,0 +1,37 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VSD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VSDDOC.TXT
+
+DEVICE	    = VSD
+VERSION     = 2.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vsd.obj vsd.lst: vsd.asm ..\..\include/vsd.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  vsd.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VSD.386: VSD.def version  $(OBJS)
+        $(LINK) @<<
+vsd.obj
+$(ROOT)\VSD.386 $(LFLAGS)
+VSD.map
+
+VSD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VSD.386

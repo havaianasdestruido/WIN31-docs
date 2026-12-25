@@ -1,0 +1,20 @@
+sc copy ":::mpw:libraries:clibraries:CInterface.o" CIntface.d
+sc copy -r ":::mpw:libraries:clibraries:CInterface.o" CIntface.r
+sc copy ":::mpw:libraries:clibraries:CLib881.o" CLib881.d
+sc copy -r ":::mpw:libraries:clibraries:CLib881.o" CLib881.r
+sc copy ":::mpw:libraries:clibraries:Complex.o" Complex.d
+sc copy -r ":::mpw:libraries:clibraries:Complex.o" Complex.r
+sc copy ":::mpw:libraries:clibraries:Complex881.o" Comp881.d
+sc copy -r ":::mpw:libraries:clibraries:Complex881.o" Comp881.r
+sc copy ":::mpw:libraries:clibraries:CRuntime.o" CRuntime.d
+sc copy -r ":::mpw:libraries:clibraries:CRuntime.o" CRuntime.r
+sc copy ":::mpw:libraries:clibraries:CSANELib.o" CSANELib.d
+sc copy -r ":::mpw:libraries:clibraries:CSANELib.o" CSANELib.r
+sc copy ":::mpw:libraries:clibraries:CSANELib881.o" CSANE881.d
+sc copy -r ":::mpw:libraries:clibraries:CSANELib881.o" CSANE881.r
+sc copy ":::mpw:libraries:clibraries:Math.o" Math.d
+sc copy -r ":::mpw:libraries:clibraries:Math.o" Math.r
+sc copy ":::mpw:libraries:clibraries:Math881.o" Math881.d
+sc copy -r ":::mpw:libraries:clibraries:Math881.o" Math881.r
+sc copy ":::mpw:libraries:clibraries:StdCLib.o" StdCLib.d
+sc copy -r ":::mpw:libraries:clibraries:StdCLib.o" StdCLib.r

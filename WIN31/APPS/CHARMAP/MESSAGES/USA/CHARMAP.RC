@@ -1,0 +1,33 @@
+#include "windows.h"
+#include "cmdlg.h"
+
+/* Version Stamping */
+#include "charmap.rcv"
+
+IDBM_TT BITMAP font.bmp
+
+IDIC_CHARMAP ICON PRELOAD charmap.ico
+
+/*
+ * Important Stringtable note:
+ *   The ids for the ID_* strings must the same as their corresponding control.
+ */
+STRINGTABLE PRELOAD {
+    ID_CHARGRID, "Table of available characters in the selected font."
+    ID_FONT, "Fonts available for character selection."
+    ID_STRING, "Accumulated characters to be copied to the clipboard."
+    ID_CLOSE, "Closes the Character Map window."
+    ID_SELECT,"Places selected character in the Characters to Copy box."
+    ID_COPY, "Copies contents of the Characters to Copy box to the clipboard."
+    ID_HELP, "Provides Help for Character Map."
+    IDS_HELP, "charmap.hlp"
+    IDS_RTF, "Rich Text Format"
+    IDS_KEYSTROKE, "Keystroke: "
+    IDS_SPACE, "Spacebar"
+    IDS_CTRL, "Ctrl+"
+    IDS_CTRLALT, "Ctrl+Alt+"
+    IDS_SHIFTCTRLALT, "Shift+Ctrl+Alt+"
+    IDS_ALT, "Alt+0"
+}
+
+rcinclude charmap.dlg

@@ -1,0 +1,5 @@
+epson control reset numconv mbits physical devmode stubs realize chphys data init
+toshiba.exe/align:16
+toshiba.map/map
+sdllcew libw user gdi /NOD
+toshiba.def

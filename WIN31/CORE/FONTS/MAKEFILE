@@ -1,0 +1,62 @@
+all:    fonts.obj       fixed           system          cour            \
+        sserif          serif           vector          symbol          \
+        digital         preview         times           arial           
+
+fonts.obj:  fonts.asm
+        masm fonts;
+
+fixed:
+        cd fixed
+        $(MAKE)
+        cd ..
+
+system:
+        cd system
+        $(MAKE)
+        cd ..
+
+cour:
+        cd cour
+        $(MAKE)
+        cd ..
+
+sserif:
+        cd sserif
+        $(MAKE)
+        cd ..
+
+serif:
+        cd serif
+        $(MAKE)
+        cd ..
+
+vector:
+        cd vector
+        $(MAKE)
+        cd ..
+
+symbol:
+        cd symbol
+        $(MAKE)
+        cd ..
+
+digital:
+        cd digital
+        $(MAKE)
+        cd ..
+
+preview:
+        cd preview
+        $(MAKE)
+        cd ..
+
+times:
+        cd times
+        $(MAKE)
+        cd ..
+
+arial:
+        cd arial
+        $(MAKE)
+        cd ..
+

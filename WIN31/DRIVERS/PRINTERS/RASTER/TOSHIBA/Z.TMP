@@ -1,0 +1,11 @@
+Version 8.02 - 18-Jun-1987
+80 23
+SRCH:
+SRC:
+DST:
+> 0 0 80 23
+ p:\src\drivers\printers\raster\toshiba\control.dat 0 0 0 0
+ p:\src\drivers\printers\raster\toshiba\toshiba. 0 46 0 46
+ p:\src\drivers\printers\raster\epson\data.c 0 0 0 0
+ p:\src\drivers\printers\raster\toshiba\physical.c 0 262 0 276
+

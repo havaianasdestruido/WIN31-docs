@@ -1,0 +1,39 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR LOADHI
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = QEMMFix
+VERSION     = 1.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+
+qemmfix.obj qemmfix.lst: qemmfix.asm ..\..\include/debug.inc \
+	 ..\..\include/dosmgr.inc  ..\..\include/vmm.inc \
+	 ..\..\include/opttest.inc ..\..\dosinc/sysvar.asm
+
+OBJS =	qemmfix.obj
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\qemmfix.386: qemmfix.def version $(OBJS)
+        $(LINK) @<<
+qemmfix
+$(ROOT)\qemmfix.386 $(LFLAGS)
+qemmfix.map
+
+qemmfix.def
+<<
+	$(TOOLS)\addhdr $(ROOT)\qemmfix.386

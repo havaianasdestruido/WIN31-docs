@@ -1,0 +1,24 @@
+[OPTIONS]
+TITLE=Sound Recorder Help
+COMPRESS=1
+WARNING=3
+
+[FILES]
+soundrec.idx
+soundrec.how
+soundrec.cmd
+soundrec.kbd
+soundrec.gly
+
+[BITMAPS]
+..\bmp\sdrecfor.bmp
+..\bmp\sdrecmic.bmp
+..\bmp\sdrecply.bmp
+..\bmp\sdrecps.bmp
+..\bmp\sdrecrew.bmp
+..\bmp\sdrecst.bmp
+
+[MAP]
+#include <..\helpids.h>
+
+

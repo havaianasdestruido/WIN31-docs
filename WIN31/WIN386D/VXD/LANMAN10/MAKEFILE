@@ -1,0 +1,37 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR DMAHACK
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = LANMAN10
+VERSION     = 1.00
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+lanman10.obj lanman10.lst: lanman10.asm ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  lanman10.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\LANMAN10.386: LANMAN10.def version   $(OBJS)
+        $(LINK) @<<
+lanman10.obj
+$(ROOT)\LANMAN10.386 $(LFLAGS)
+LANMAN10.map
+
+LANMAN10.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\LANMAN10.386

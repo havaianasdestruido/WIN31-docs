@@ -1,0 +1,9 @@
+[options]
+BMROOT=..\bmp
+CONTENTS=hlpidx_idx_ac
+TITLE=Application Compatibility Help
+compress=TRUE
+
+[files]
+apps.rtf
+

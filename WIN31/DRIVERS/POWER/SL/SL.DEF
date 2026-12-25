@@ -1,0 +1,21 @@
+;
+; SL.DEF
+;
+; (C) Copyright	Intel Corporation	1991
+;
+; module definition file for SL enhanced options
+;
+
+LIBRARY		SLEXTNS
+
+DESCRIPTION	'SL Enhanced APM Options - Version 1.05 - 02/20/92'
+EXETYPE		WINDOWS
+CODE		PRELOAD MOVABLE DISCARDABLE
+DATA		PRELOAD SINGLE MOVABLE
+
+HEAPSIZE	512
+
+EXPORTS		LibMain
+		APMExtensions
+		SL_DlgProc
+		ArrowBtnWndProc

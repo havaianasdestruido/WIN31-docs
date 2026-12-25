@@ -1,0 +1,18 @@
+[options]
+CONTENTS=hlpidx_idx_sol
+TITLE=Solitaire Help
+compress=TRUE
+
+[files]
+sol.rtf
+
+[map]
+k_key_sol   0x001E
+pg_how_sol  0x0021
+rg_how_sol  0x0022
+sco_how_sol 0x0023
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+

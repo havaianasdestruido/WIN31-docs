@@ -1,0 +1,73 @@
+NAME WinSetup WINDOWAPI
+
+PROTMODE
+
+DESCRIPTION 'Windows SETUP'
+
+STUB '..\dos\wbdebug\dossetup.exe'
+EXETYPE WINDOWS
+
+CODE MOVEABLE DISCARDABLE LOADONCALL
+DATA MOVEABLE MULTIPLE
+
+HEAPSIZE  4096
+STACKSIZE 16384
+
+SEGMENTS
+   _TEXT MOVEABLE PRELOAD
+   _DATA MOVEABLE PRELOAD
+
+EXPORTS
+   DeskWndProc          @2
+   AppAbout             @3
+
+   wsCustomizeDlg
+   wsOptionsDlg
+   wsAddRemoveDlg
+   wsAppSearchDlg       @6
+   wsDiskDlg            @8
+   wsErrorDlg           @9
+   wsChangeSettingsDlg  @11
+   wsExitDlg            @12
+   wsMaintainDlg        @13
+   wsConfigSysDlg       @14
+   wsSysEditDlg         @15
+   CatchFocusProc
+   wsSelectAppsDlg      @17
+   wsSysBackEditDlg     @18
+   ddeWndProc           @20
+   fnText
+   fnButton
+
+   wsUserInfoDlg
+   wsUsrInfVerifyDlg
+   wsUserNameDlg
+   wsUsrNameVerifyDlg
+   wsCopyWarnDlg
+   wsDefSetupDlgProc
+
+   wsRunTutorialDlg
+
+   wsConfirmDlg
+   wsGetOemPathDlg
+   wsChooseOEMDrvDlg
+   wsConflictDlg
+
+   wsAppsOptionDlg
+   wsSpecAppDlg
+   wsAppConflictDlg
+   wsAppOptimizeDlg
+   wsExpressPrinterDlg 
+   wsStatusDlg
+   wsDuplicatePifDlg
+   ForcedAltWriteDlg
+
+   wsVersionConflictDlg
+
+   fnWBNCDCallBack
+
+   ProDlgProc           @100
+   ProBarProc           @110
+
+IMPORTS
+   KernelFlushCache=kernel.319

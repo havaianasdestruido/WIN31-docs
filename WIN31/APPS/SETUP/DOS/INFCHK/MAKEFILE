@@ -1,0 +1,40 @@
+################### These macros are for retail ... ###################
+
+cswitch =-W2 -Oas -AS -Gs -I..\..\common -G2
+asmsw   =-Mx -t
+linksw	=/NOD /MAP
+
+#################### These macros are for debug ... ###################
+
+!ifdef DEBUG
+
+cswitch =-Zi -W2 -Od -AS -I..\..\common -G2 -DLINT_ARGS -DDEBUG
+asmsw   =-Mx -t -Zi
+linksw  =/NOD /CO /LI /MAP
+
+!endif
+
+#
+################  Standard inference rules ... #################
+#
+
+.c.obj:
+    cl -c $(cswitch) $*.obj $*.c
+
+.asm.obj:
+    masm $(asmsw) $*.asm;
+
+#
+#################  Dependencies begin here ... #################
+#
+
+infchk.exe: infchk.obj ..\..\common\sulib.lib makefile
+  link $(linksw) infchk.obj,infchk,infchk,slibce.lib  \
+       ..\..\common\sulibd.lib lzexpdos.lib;
+!ifdef DEBUG
+  cvpack -p infchk.exe
+!endif
+  mapsym infchk.map infchk.sym
+
+infchk.obj: infchk.c
+

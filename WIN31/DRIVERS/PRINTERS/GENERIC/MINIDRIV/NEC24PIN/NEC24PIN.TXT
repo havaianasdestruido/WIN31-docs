@@ -1,0 +1,177 @@
+
+This driver covers all models of the NEC 24 pin dot matrix printers.
+The following models are included in this driver:
+CP6
+CP7
+P2200
+P5200
+P5300
+P6
+P7
+P5XL
+P9XL
+
+Resolutions:
+360 x 360
+180 x 180
+60  x 180
+
+Note:  The old 3.0 Driver lists 60 x 60 but the actual driver is 60 x 180.
+I tried using 60 x 72 but the print is so light that it doesn't look good.
+The reason is that NEC addresses every third pin in 8 dot mode rather than
+three pins per byte.  This causes the low resolution graphics to look very
+light in the printout.  
+
+
+Printer Resident Fonts.  (Excludes Font Cartridges)
+
+                       P6    P7   CP6   CP7 P2200  P5200 P5300  P5XL  P9XL
+**************************************************************************
+LQ Courier 5 CPI       X     X     X     X     X     X     X     X     X
+LQ Courier 6 CPI       X     X     X     X     X     X     X     X     X
+LQ Courier 7.5 CPI     X     X     X     X     X     X     X     X     X
+LQ Courier 8.5 CPI     X     X     X     X     X     X     X     X     X
+LQ Courier 10 CPI      X     X     X     X     X     X     X     X     X
+LQ Courier 12 CPI      X     X     X     X     X     X     X     X     X    
+LQ Courier 15 CPI      X     X     X     X     X     X     X     X     X
+LQ Courier 20 CPI      X     X     X     X     X     X     X     X     X       
+Bold PS                X     X     X     X     X     X     X     X     X
+Bold PS Elong          x     x     x     x     x     x     x     x     x
+ITC Souvenir                                   x     x     x
+Prestige Elite                                       x     x
+Times PS                                             x     x
+Helvette PS                                          x     x
+
+Note:  
+A Draft Gothic is available, but this was not supported in the mini-driver
+because it requires switching back and forth between text qualities.
+*********************************************************************
+The double high fonts (14,18 and 24 pt) could not be used because the
+printer firmware internally changes the y scale when these fonts are
+selected.  This causes problems with mixed text and graphics mode printouts,
+because UNIDRV has no way of knowing the actual position of the cursor in
+the y direction when these fonts are used.  As a result, these fonts were
+not supported.
+
+Individual Font Cartridges: Use UNITOOL to look at each printer.                                                                          
+
+The P5200/P5300 has only one slot, but the font cards have up to 4 fonts
+per card.  The .pfm files are named s1_***, s2_***, s3_*** or s4_***.
+The s1,s2,s3,s4 refers to the number of the font on the card.  (Maybe it
+would have been smarter to name them F1,f2,f3,f4 to avoid confusion.
+This was already set up when I got the driver.)
+
+Any other printer that has font cards/cartridges/chips with multiple fonts
+uses the same numbering system.
+
+For printers with multiple font cartridge slots, the font cartridges are
+S1:** or S2:**  respectively.  Since the cartridges can go in either slot, 
+this required duplicate cartridges for S1 and S2.
+
+As of 5/22/91, I did not have cut sheet feeders that worked.  As such, the
+unprintable regions entered in the driver are a best guess.  If working
+hardware is not obtained by 5/31/91, someone else will have to redo this 
+portion of the driver.
+
+I did manage to get a woking Cut Sheet feeder for the P7. The printer/feeder
+responded correctly to the commands, but there is a mechanical problem with
+the feeder.  The design calls for the feeder to feed paper centered on the
+printer.  All of the drivers are set up with the paper fed into the left
+hand side of the printer so the cursor will always go to the extreme left
+hand position following a CR.  This causes print to go off of the left hand
+side of paper that is fed from the center.   The user can get around this
+problem by fooling UNIDRV.  For instance, using 8.5" x 11" paper in the
+cut sheet feeder, I selected User Defined size and used 11" x 11" with
+a 4.25" left margin.  This causes the print to center on the paper.  This
+could be documented in a README.TXT file, but ultimately, I think UNIDRV
+will have to be modified to accomodate this type of setup.
+
+The manuals were not clear about paper setup. i.e. they did not give very
+definite instructions about how to align the paper.  There is room to adjust
+the paper horizontally for each printer, so I set up the printers with an 
+arbitrary 1/2 inch unprintable region on the left hand margin.  The user
+will have to adjust the paper until the proper margin is acheived.  (There
+weren't any definitive alignment marks either.)  Using a cut sheet feeder
+may change the unprintable regions.
+
+Mike Stock
+
+PS: 9/3/91
+
+Font names: The shipping NEC printer driver used a rather
+unusual naming scheme for many fonts.  Most fonts have the
+string "xxPI" appended to the end of the font name, where
+xx is the pitch (as in, "LQ Courier 12PI").  In addition,
+the fonts "LQ Courier  5PI", "LQ Courier  6PI",
+"LQ Courier  7PI" and "LQ Courier  8PI" have 2 spaces
+between the word "Courier" and the pitch size.  Finally,
+some of the fonts on the shipping driver cartridges use
+yet another naming scheme, with a space between the pitch
+size and the terminating "PI".
+
+The font names in the NEC24PIN minidriver have been changed
+to match the shipping NEC font names wherever possible.
+
+In addition, the font sizes reported by the shipping 3.0 NEC
+printer driver are 9.5 point under Microsoft Excel 3.0, while
+the Windows 3.1 NEC minidriver fonts are reported as 10 points.
+(Under PageMaker 3.01, point sizes are identical with old &
+new NEC drivers).  This may change some document leading and
+layout slightly.
+
+Rulers: Some of the cut sheet feeders have rulers with marks for
+different paper sizes.  These marks are all measured from the
+center of the carriage, while UNIDRV measures from the left edge
+of the paper.  For the cut sheet feeders, use the left hand
+edge for 8.5 x 11 paper, then adjust the right hand margin
+against the edge of the paper.  Some of printers have rulers
+built into the paper guide.  These rulers mark where the
+printable area starts and stops, not where the paper is to be
+inserted.  On narrow carriage (8.5") NECs, adjust paper so the
+first ruler mark is .5" to the right of the left edge of the
+paper (of the left perforation of the paper with tractor feed).
+On wide carriage (14") NECs, the first ruler mark can be even
+with the left edge/perforation of the paper.
+
+A4 paper: Paper sizes longer than 11 inches require a page length
+command in inches.  Unfortunatly, A4 paper length is not evenly
+divisible in inches, and has been set to be 12 inches (a little
+long).  Perhaps for this reason, A4 paper will not print
+properly at the bottom of the page.  Instead, it skews or tears.
+Giving A4 paper an unprintable region of .5 inches solves this.
+
+Unprintable areas: As Mike mentioned above, the printable
+areas are unclear.  However, narrow carriage (8.5") printers
+have a very definate right margin.  Any attempt to print beyond
+this margin produces erratic behavoir in the printer (either
+printer will lock up, or the right most characters on the
+remaining lines will print immediately to the right of the next
+to right most characters, producing a bad sort of "shadow").
+Much experimentation finally produced an unprintable area
+combination that works: all paper sizes that can be used by
+narrow printers have an unprintable right margin of .25".
+All narrow carriage printers have an unprintable left margin
+of .5".  All wide carriage printers and wide carriage paper
+have 0 left and right unprintable areas.
+
+120 dpi: Shipping driver has resolutions of 360 x 360,
+180 x 180, 60 x 60 dpi.  Minidriver NEC has res of 360 x 360,
+180 x 180, 60 x 180.  Unfortunatly, 60 dpi produces illegible
+TrueType.  For this reason, lowest resolution is changed to
+120 x 180 dpi.
+
+60 x 180 dpi res:
+string: \x1B\x20%1
+
+=================================================================
+1/7/92 ericbi
+
+The sheet feeder commands in this driver (ESC EM #, where
+#=1 for bin 1, 2 for bin 2 & 3 for manual) are not described
+in the printer manuals but are used in the 3.0 driver.
+
+Sheet feeder stuff is largely untested & you need to set a dip
+switch on the printer to chg the left margin when using the
+sheet feeder.  Sometime, Unidrv will need to add the ability to
+set a left margin position for the correct page size.
+

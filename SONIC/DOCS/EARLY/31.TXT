@@ -1,0 +1,168 @@
+Work items for Windows 3.1  
+--------------------------
+
+1. Full integration:
+--------------------
+
+Offer to Windows MMSYSTEM (with waveform and MIDI low level services), 
+MCI, the sequencer, timer driver, file i/o services, the sound applet, the 
+drivers applet, and our complete set of audio drivers.  We may want to 
+offer the MIDI Mapper as well.  But the current feeling is it needs to be 
+rewritten.  If we ship them the current one we incur a maintenance 
+liability for a dead app.  Creating a good one MIGHT be within the Win 3.1 
+time frame.
+
+1.1 Component list:
+-------------------
+
+    mmsystem.dll
+    mmtask.tsk
+
+    mmsound.drv
+    timer.drv
+
+    sndblst.drv
+    sndblst2.drv
+    
+    mpu401.drv
+    adlib.drv
+    
+    mciwave.drv
+    mciseq.drv
+    mcicda.drv
+    
+    soundrec.exe
+
+    drivers.cpl
+    midi.cpl
+    snd.cpl
+
+    vadmad.386
+    vtdapi.386
+    vsbd.386
+
+    setup support
+
+1.2. Sizing:
+------------
+
+Executable   Fixed    Discard  Total    Heap  Stack Data     Total    Total
+File Name    Code     Code     Code     Size  Size  Size     Data     Resources
+------------ -------- -------- -------- ----- ----- -------- -------- ---------
+ADLIB.DRV        4063     1484     5547     0     0     7254     7254      8768
+DRIVERS.CPL        14    28208    28222  3000     0     3978     6978      7568
+IBMJOY.DRV          6     1448     1454     0     0      158      158       672
+JOYSTICK.CPL       14     5912     5926     0     0     1000     1000      6896
+MCICDA.DRV        146    10205    10351  1024     0      656     1680      2048
+MCISEQ.DRV      10907     9064    19971 16384     0     4054    20438       480
+MCIWAVE.DRV        60    12230    12290  2048     0       62     2110      2560
+MIDI.CPL           14    24093    24107  4096     0      892     4988      7920
+MMSOUND.DRV       848        0      848     0     0      168      168       448
+MMSYSTEM.DLL     3117    49299    52416  1024     0     1338     2362     13328
+MMTASK.TSK          0        0      119     0  4096       28     4124       464
+MPLAYER.EXE         0    25838    25838  4096  8192     1732    14020      6176
+MPU401.DRV       1792     2282     4074     0     0      452      452       832
+SND.CPL            14     4093     4107     0     0      388      388      3200
+SNDBLST.DRV      3460     4721     8181   148     0      170      318       784
+SNDBLST2.DRV     3376     4838     8214   148     0      170      318       784
+SOUNDREC.EXE        0    38176    38176  1024  8192     2142    11358      5664
+TIMER.DRV        2217        0     2217     0     0      550      550       448
+
+vadmad.386  4690 
+vsbd.386    5321 
+vtdapi.386  5245 
+
+
+mmsystem.dll:
+
+    Stub joystick api's
+    Remove driver interface - leave pass-thru to user.exe
+ 
+    Improve parameter validation ?
+    Rewrite mapper code ?
+    Integrate timer driver with system.drv?
+    Support SystemExit sound in 3.1 ?
+    Localization work on return strings and MCI command tables ?
+
+mmsound.drv
+
+    Delete 3.0 specific code for loading mmsystem
+
+    Unstub windows sound APIs ?
+
+Timer.drv
+
+    Integrate with system.drv ?
+
+sndblst.drv / sndblst2.drv
+
+    increased queue protection ?
+
+mciwave.drv
+
+    Remove dependence on mediaman and medwave in favour of mmio. This 
+    will break waveedit.
+
+    Localization of custom commands?
+
+mciseq.drv
+
+    Remove dependence on mediaman and medwave in favour of mmio.
+
+soundrec.exe
+
+    use commdlg instead of mmdlg
+    localization
+
+alarmclk.exe
+
+    add sound support to 3.1 clock ?
+
+vadmad.386
+
+    generalize if win386 group requires. ?
+
+vtdapi.386
+
+    integrate or change with vtd.386 if win386 group requires ?
+
+vsbd.386
+
+    support for contention if required ?
+
+drivers.cpl
+
+    UI changes
+    
+midi.cpl
+
+    remove wincom/mmdlg    
+
+    redesign ?
+    add midi driver setup box if windows won't take drivers applet ?
+
+snd.cpl
+    
+    remove wincom/mmdlg
+
+    add wave driver setup box if windows won't take drivers applet ?
+
+mci.cpl 
+
+    needed if can't sell drivers.cpl ?
+
+
+1.3. Setup - How?
+-----------------
+
+2. Audio support only:
+----------------------
+
+Paul says: 
+
+Offer Windows a fall-back of waveform only, which would consist of a 
+stubbed MMSYSTEM, MCI, the sound applet, the drivers applet, our complete 
+set of audio drivers, and our file i/o.
+
+I would actually strip this option to DAC/ADC primitives only at the 
+API layer + some applets like soundrec.exe 

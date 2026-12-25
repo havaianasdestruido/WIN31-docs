@@ -1,0 +1,5 @@
+[io.device]
+
+7:toshiba.DRV,7:unidrv.dll,"Toshiba P351" ,"167,120,72","60,72,120"
+
+7:toshiba.DRV,7:unidrv.dll,"Toshiba P1351","167,120,72","60,72,120"

@@ -1,0 +1,132 @@
+#------------------------------------------------------------------------
+#
+# WinOldAp -- make file for WinOldAp
+#
+#-------------------------------------------------------------------------
+
+#International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=..\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\winoldap
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+#
+#	define alias paths
+#
+
+LOC		= ..
+#
+# define alias macros for code generators
+#
+
+AS		= masm
+CC		= cl
+EXE2BIN 	= exe2bin
+LINK		= link
+MAPSYM		= mapsym
+RC		= rc
+
+#
+# define flag macros
+#
+
+AFLAGS		= -DREALMODE 
+CFLAGS		= -c -AS -G2 -Gw -W2 -Oas -Zpd -PLM -I..
+LFLAGS 		= /M /F
+MFLAGS		=
+RFLAGS		= -r -I..
+LIMFLAGS	= -L
+
+#
+# define default inference rules
+#
+
+.c.obj:
+		$(CC) $(CFLAGS) $*.c
+
+.asm.obj:
+		$(AS) $(AFLAGS) $*;
+
+.obj.grb:
+		$(LINK) $(LFLAGS) $*;
+		$(EXE2BIN) $* $*.grb
+
+.rc.res:
+		$(RC) $(RFLAGS) ..\$*  $*
+
+#
+# define object-file dependencies
+#
+#Internaltional mods
+!IFNDEF LANG
+target:  winoldap.mod
+!ELSE
+target: winoldap.$(LANG)
+!ENDIF
+
+winnewap.obj:	..\winnewap.c $(LOC)\woaerr.inc  $(LOC)\woaids.inc
+		$(CC) $(CFLAGS) ..\$*.c
+
+newwlist.obj:   ..\newwlist.c 
+		$(CC) $(CFLAGS) ..\$*.c
+
+newutils.obj:	..\newutils.asm ..\switch.inc
+		$(AS) $(AFLAGS) ..\$*.asm;
+
+newpif.obj:	..\newpif.asm
+		$(AS) $(AFLAGS) ..\$*.asm;
+
+newfile.obj:	..\newfile.asm
+		$(AS) $(AFLAGS) ..\$*.asm;
+
+newpaste.obj:	..\newpaste.asm
+		$(AS) $(AFLAGS) ..\$*.asm;
+
+#
+# define resource-file dependencies
+#
+!IFNDEF LANG
+..\winoldap.rc: $(RES_DIR)\winoldap.rc $(RES_DIR)\winoldap.rcv
+    copy $(RES_DIR)\winoldap.rc ..\winoldap.rc
+
+..\winoldap.rcv: $(RES_DIR)\winoldap.rcv
+    copy $(RES_DIR)\winoldap.rcv ..\winoldap.rcv
+
+..\winoldap.res:  ..\winoldap.rc ..\winoldap.rcv
+		$(RC) $(RFLAGS) ..\winoldap.rc
+!ELSE
+..\winoldap.res: $(RES_DIR)\winoldap.res
+    copy $(RES_DIR)\winoldap.res ..\winoldap.res
+!ENDIF
+
+#
+# link'em together
+#
+
+winoldap.mod:	winnewap.obj	    \
+		newwlist.obj	    \
+		newutils.obj		    \
+		newpif.obj	    \
+		newfile.obj	    \
+		newpaste.obj	    \
+		..\winoldap.def	    \
+		winnewap.lnk	    \
+		..\winoldap.res
+		$(LINK) $(LFLAGS) @winnewap.lnk
+		$(MAPSYM) $(MFLAGS) winnewap
+                if exist winoldap.sym del winoldap.sym
+	        ren winnewap.sym winoldap.sym
+		$(RC) $(LIMFLAGS) ..\winoldap.res winoldap.mod
+
+
+iclean:
+    del ..\*.rc
+    del ..\*.rcv
+    del ..\*.res
+
+winoldap.$(LANG): iclean ..\winoldap.res
+    copy $(EXE_DIR)\winoldap.mod winoldap.$(LANG)
+    $(RC) $(LIMFLAGS) ..\winoldap.res winoldap.$(LANG)

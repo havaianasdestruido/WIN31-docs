@@ -1,0 +1,60 @@
+Windows SETUP notes:
+
+Tasks involved in windows setup.
+
+    WinVer
+	DONE
+
+    setup shell
+	Basic shell for the windows app
+	2 Days
+
+    Parsing/modifying of SETUP.INF, WIN.INT, SYSTEM.INI
+	mikecole is doing this, and I hope to be able to use it as is
+
+    help/cbt connect
+	Put in support for using WinHelp with WinSetup, must define ALL
+	semantic events and devise a easy way to link to the dialogs
+	2 Days
+
+    detect first time install
+	Devise and implement first time install detection as opposed to
+	config modification
+	.5 Day
+
+    copy pif files
+	detect what PIF files are installed and allow user to copy new ones
+	1 Day
+
+    copy applications
+	allow user to copy applications to his disk
+	1 Day
+
+    setup printers
+    install fonts.
+	USE the printer and font install code from CONTROL, with slight
+	modifications for WinHelp
+	1 Day
+
+    Win SPART
+	Modify the SPART utility to run in windows.
+	2 Days
+
+    MUCK  config.sys and autoexec.bat and REBOOT!!
+	I plan to be able to use the SAME code in DOS setup.
+	need to devise a way to REBOOT under windows.
+	3 Days
+
+    View/Print README files.
+	Write a simple notepad to view all/some of the README files
+	3 Days
+
+    Windows settings, DISPLAY,SHELL,TASKNAN, ....
+	allow user to change settings in SYSTEM.INI
+	2 Days
+
+    Copy dialog's
+	implement a generic copy file dialog, PLANNING to call routine
+	writen by mikecole to do a low level copy, that understands the
+	file arc stuff.
+	2-3 Days

@@ -1,0 +1,123 @@
+#*****************************************************************************
+#*                                                                           *
+#*  (C) Copyright MICROSOFT Corp., 1989                                      *
+#*  Copyright (c) 1990,1991                                                  *
+#*  by DIGITAL Equipment Corporation, Maynard, Mass.  All Rights Reserved.   *
+#*                                                                           *
+#*  This software is furnished under a license and may be used and  copied   *
+#*  only  in  accordance  with  the  terms  of  such  license and with the   *
+#*  inclusion of the above copyright notice.  This software or  any  other   *
+#*  copies  thereof may not be provided or otherwise made available to any   *
+#*  other person.  No title to and ownership of  the  software  is  hereby   *
+#*  transferred.                                                             *
+#*                                                                           *
+#*  The information in this software is subject to change  without  notice   *
+#*  and  should  not  be  construed  as  a commitment by DIGITAL Equipment   *
+#*  Corporation.                                                             *
+#*                                                                           *
+#*  DIGITAL assumes no responsibility for the use or  reliability  of  its   *
+#*  software on equipment which is not supplied by DIGITAL.                  *
+#*                                                                           *
+#*  This software module is a derivative of a module from Microsoft          *
+#*  Corporation's VNETBIOS sources.                                          *
+#*****************************************************************************
+# International mods
+# NOTE: INTL_SRC, INTL_EXE andLANG  are macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\drivers\network\dec\pcsa
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+# Build modes. OFFICIAL is set only by the official builder
+#              FINAL is set only for the final ship version.
+!ifdef OFFICIAL
+RCOFF=-DOFFICIAL
+!endif
+!ifdef FINAL
+RCFINAL=-DFINAL
+!endif
+
+MOPT =
+LOPT = /NOD
+NAME = PCSA
+
+!IFNDEF LANG
+all: $(NAME).drv
+!ELSE
+all: $(NAME).$(LANG)
+!ENDIF
+
+libinit.obj:    libinit.asm
+        masm $(MOPT) libinit;
+
+msnetdev.obj: msnetdev.asm
+        masm $(MOPT) msnetdev;
+
+wnetcap.obj:   wnetcap.asm wnet.inc
+        masm $(MOPT) wnetcap;
+
+wnetuser.obj:   wnetuser.asm
+        masm $(MOPT) wnetuser;
+
+wnetcons.obj:   wnetcons.asm
+        masm $(MOPT) wnetcons;
+
+wnetprnt.obj:   wnetprnt.asm
+        masm $(MOPT) wnetprnt;
+
+$(NAME).obj:      $(NAME).asm
+        masm $(MOPT) $(NAME);
+
+netiface.obj:      netiface.asm
+        masm $(MOPT) netiface;
+
+utils.obj:      utils.asm
+        masm $(MOPT) utils;
+
+wnetpoll.obj:   wnetpoll.asm
+        masm $(MOPT) wnetpoll;
+
+wnetlock.obj: wnetlock.asm
+        masm $(MOPT) wnetlock;
+
+wnetprnq.obj: wnetprnq.asm
+        masm $(MOPT) wnetprnq;
+
+lad.obj:  lad.asm
+        masm $(MOPT) lad;
+
+stubs.obj:  stubs.asm
+        masm $(MOPT) stubs;
+
+!IFNDEF LANG
+$(NAME).rc: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+$(NAME).rcv: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+$(NAME).res: $(NAME).rc $(NAME).rcv
+    rc $(RCOFF) $(RCFINAL) -r $(NAME).rc
+!ELSE
+$(NAME).res: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+!ENDIF
+
+$(NAME).drv:   libinit.obj msnetdev.obj wnetcap.obj stubs.obj\
+            wnetuser.obj wnetcons.obj wnetprnt.obj\
+            $(NAME).obj netiface.obj utils.obj wnetpoll.obj\
+            wnetlock.obj wnetprnq.obj lad.obj $(NAME).res $(NAME).def $(NAME).lnk
+        link $(LOPT) @$(NAME).lnk
+        rc $(NAME).res $(NAME).drv
+        mapsym $(NAME)
+
+iclean:
+    del *.rc
+    del *.rcv
+    del *.res
+
+$(NAME).$(LANG): iclean $(NAME).res
+    copy $(EXE_DIR)\$(NAME).drv $(NAME).$(LANG)
+    rc $(NAME).res $(NAME).$(LANG)

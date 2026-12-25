@@ -1,0 +1,14 @@
+#include "printer.h"
+#include "..\\epson\\resource.h"
+
+1      MYFONT    Cour10.fnt
+2      MYFONT    Cour5.fnt
+3      MYFONT    Elite10.fnt
+4      MYFONT    Elite5.fnt
+5      MYFONT	 PS10.fnt
+6      MYFONT	 PS5.fnt
+
+#define DEVMODE_WIDEPAPER 1
+#define DEVMODE_NO_PRINT_QUALITY 1
+
+#include "..\epson\printer.rc"

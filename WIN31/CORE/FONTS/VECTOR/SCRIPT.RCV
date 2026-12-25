@@ -1,0 +1,17 @@
+/********************************************************************/
+/*        SCRIPT.RCV                                                 */
+/*        Version control data generated from layouts.dat           */
+/********************************************************************/
+#include <version.h>
+
+
+#define VER_FILETYPE			VFT_FONT
+#define VER_FILESUBTYPE			VFT2_FONT_VECTOR
+#define VER_FILEDESCRIPTION_STR		"Script font (all resolutions)"
+#define VER_INTERNALNAME_STR		"SCRIPT"
+#define VER_LEGALCOPYRIGHT_YEARS	"1991-1992"
+#define VER_ORIGINALFILENAME_STR	"SCRIPT.FON"
+
+
+
+#include <common.ver>

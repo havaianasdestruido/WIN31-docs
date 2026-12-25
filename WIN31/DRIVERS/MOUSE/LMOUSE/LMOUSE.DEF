@@ -1,0 +1,26 @@
+LIBRARY MOUSE
+
+EXETYPE WINDOWS
+
+DESCRIPTION 'Logitech Mouse Driver V2.10MS 01-09-92'
+
+STUB 'WINSTUB.EXE'
+
+CODE PRELOAD DISCARDABLE
+DATA PRELOAD FIXED SINGLE
+
+EXPORTS
+    Inquire          @1
+    Enable		      @2
+    Disable		      @3
+    MouseGetIntVect	@4
+    BugStop          @5
+    GetWmdParm       @6
+    SetWmdParm       @7
+    CplApplet        @8
+    WEP
+
+;$Header:
+;
+;$Log:
+

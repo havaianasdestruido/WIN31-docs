@@ -1,0 +1,236 @@
+#############################
+# makefile for Control Panel
+#############################
+
+# International mods
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\shell\control
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!ifdef ROM
+RCLFLG=-DROM
+RRCFLG=-DROM
+RLNFLG=
+!else
+RCLFLG=
+RRCFLG=
+RLNFLG=
+!endif
+
+!ifdef DEBUG
+DCLFLG=-Zi -DDEBUG
+DLNFLG=/CO
+!else
+DCLFLG=
+CLNFLG=
+!endif
+
+CL = cl -c -AMw -G2 -Gs -Os -W3 -PLM -Zpe $(DCLFLG) $(RCLFLG) -DBUILDDLL -NT
+LINK = link $(DLNFLG) $(RLNFLG) /ALIGN:16 /NOE /NOD /MAP
+
+#################
+# target modules
+#################
+
+# International mods
+!IFNDEF LANG
+target:  main.cpl main.sym
+!ELSE
+target:  main.$(LANG)
+!ENDIF
+
+
+######################
+# build Control Panel
+######################
+
+lstrfns.obj: ..\lstrfns.c
+    $(CL) _TEXT -DALL -DINSENS ..\lstrfns.c
+
+cpmain.obj: cpmain.c control.h
+    $(CL) _TEXT cpmain.c
+
+control.obj: control.c control.h
+    $(CL) MAINWND control.c
+
+cpsetup.obj: cpsetup.c cpsetup.h control.h
+    $(CL) SETUP_TEXT cpsetup.c
+
+cparrow.obj: cparrow.c control.h
+    $(CL) ARROW_TEXT cparrow.c
+
+cpport.obj: cpport.c control.h
+    $(CL) PORT_TEXT cpport.c
+
+cpfont.obj: cpfont.c control.h
+    $(CL) FONT_TEXT cpfont.c
+
+cpfont2.obj: cpfont2.c cpfont2.h control.h
+    $(CL) FONT_TEXT cpfont2.c
+
+cpfont3.obj: cpfont3.c control.h
+    $(CL) FONT_TEXT cpfont3.c
+
+cpt2.obj: cpt2.c control.h
+    $(CL) T2 cpt2.c
+
+cpintl.obj: cpintl.c control.h
+    $(CL) INTL_TEXT cpintl.c
+
+cpicur.obj: cpicur.c control.h
+    $(CL) ICUR_TEXT cpicur.c
+
+cpinum.obj: cpinum.c control.h
+    $(CL) INUM_TEXT cpinum.c
+
+cpidate.obj: cpidate.c control.h
+    $(CL) IDAT_TEXT cpidate.c
+
+cpitime.obj: cpitime.c control.h
+    $(CL) ITIM_TEXT cpitime.c
+
+cpprn.obj: cpprn.c cpsetup.h control.h
+    $(CL) PRN_TEXT cpprn.c
+
+cpprnini.obj: cpprnini.c control.h
+!IFDEF READOEMINF
+    $(CL) PRN_INI -DREADOEMINF cpprnini.c
+!ELSE
+    $(CL) PRN_INI cpprnini.c
+!ENDIF
+
+cpprnins.obj: cpprnins.c control.h
+    $(CL) PRN_INS cpprnins.c
+
+cpcolor.obj: cpcolor.c control.h
+    $(CL) COLOR_TEXT cpcolor.c
+
+cpcolor2.obj: cpcolor2.c control.h
+    $(CL) COLOR2_TEXT cpcolor2.c
+
+cpmouse.obj: cpmouse.c control.h
+    $(CL) MOUSE_TEXT cpmouse.c
+
+cpkbd.obj: cpkbd.c control.h
+    $(CL) KBD_TEXT cpkbd.c
+
+cpdate.obj: cpdate.c control.h
+    $(CL) DATE_TEXT cpdate.c
+
+cpother.obj: cpother.c control.h
+    $(CL) DESKTOP_TEXT cpother.c
+
+cpnet.obj: cpnet.c control.h
+    $(CL) NET_TEXT cpnet.c
+
+# cpwin386.obj: cpwin386.c control.h
+#    $(CL) WIN386_TEXT cpwin386.c
+
+utiltext.obj: utiltext.c
+    $(CL) _TEXT utiltext.c
+
+instfls.obj: instfls.c
+    $(CL) _TEXT instfls.c
+
+util.obj: util.c
+    $(CL) _UTIL util.c
+
+oeminf.obj: oeminf.c
+    $(CL) PRN_TEXT oeminf.c
+
+doscall.obj: doscall.asm
+    masm doscall.asm;
+
+dos.obj: dos.asm
+    masm dos.asm;
+
+libinit.obj: libinit.asm
+    masm libinit.asm;
+
+winstart.obj: winstart.asm
+    masm winstart.asm;
+
+cpl.obj: cpl.c
+    $(CL) CPL cpl.c
+
+!IFNDEF LANG
+control.res: $(RES_DIR)\control.rc control.h $(RES_DIR)\control.rcv $(RES_DIR)\control.msg
+    rc $(RRCFLG) -r -z -focontrol.res $(RES_DIR)\control.rc
+!ELSE
+control.res:
+    copy $(RES_DIR)\control.res
+!ENDIF
+
+OBJ1= cparrow.obj  cpcolor.obj  cpcolor2.obj cpdate.obj 
+OBJ2= cpfont.obj   cpfont2.obj  cpfont3.obj  cpicur.obj 
+OBJ3= cpidate.obj  cpintl.obj   cpinum.obj   cpitime.obj 
+OBJ4= cpkbd.obj    cpmouse.obj  cpnet.obj    cpother.obj 
+OBJ5= cpport.obj   cpprn.obj    cpprnini.obj cpprnins.obj 
+OBJ6= cpsetup.obj  cpt2.obj     doscall.obj  instfls.obj 
+!IFDEF READOEMINF
+OBJ7= lstrfns.obj  util.obj     utiltext.obj dos.obj      oeminf.obj 
+!ELSE
+OBJ7= lstrfns.obj  util.obj     utiltext.obj 
+!ENDIF
+OBJ=$(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) $(OBJ5) $(OBJ6) $(OBJ7)
+
+
+control.exe: $(OBJ) control.res control.def control.obj cpmain.obj winstart.obj
+	$(LINK) @<<
+	winstart.obj cpmain.obj control.obj +
+	$(OBJ1) +
+	$(OBJ2) +
+	$(OBJ3) +
+	$(OBJ4) +
+	$(OBJ5) +
+	$(OBJ6) +
+	$(OBJ7)
+	control.exe
+	control.map
+	libw libh ver commdlg lzexpand ..\library\shell
+	control.def
+<<
+!ifdef DEBUG
+	cvpack -p control.exe
+!endif
+	mapsym control
+	rc -31 control.res
+
+main.tmp main.sym: $(OBJ) cpl.def libinit.obj cpl.obj
+	$(LINK) @<<
+	libinit.obj cpl.obj +
+	$(OBJ1) +
+	$(OBJ2) +
+	$(OBJ3) +
+	$(OBJ4) +
+	$(OBJ5) +
+	$(OBJ6) +
+	$(OBJ7)
+	main.cpl
+	maincpl.map
+	libw libh ver commdlg lzexpand ..\library\shell
+	cpl.def
+<<
+!ifdef DEBUG
+	cvpack -p main.cpl
+!endif
+	mapsym maincpl
+	if exist main.sym del main.sym
+	ren maincpl.sym main.sym
+	type cpl.def > main.tmp
+
+main.cpl:	control.res main.tmp
+	rc -31 control.res main.cpl
+
+iclean:
+    del *.rc
+    del *.dlg
+    del *.res
+
+main.$(LANG): iclean control.res
+    copy $(EXE_DIR)\main.cpl main.$(LANG)
+    rc -31 control.res main.$(LANG)

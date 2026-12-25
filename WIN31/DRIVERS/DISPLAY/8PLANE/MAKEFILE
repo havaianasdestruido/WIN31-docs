@@ -1,0 +1,26 @@
+8plane:  8514 v7vga xga tiga
+
+v7vga:
+        cd v7vga
+        $(MAKE)
+        cd ..
+
+8514:
+        cd 8514\source
+        $(MAKE)
+        cd ..\..
+
+xga:
+        cd xga
+        $(MAKE)
+        cd ..
+
+cpqavga:
+        cd cpqavga
+        mkp
+        cd ..
+
+tiga:
+        cd tiga
+        makewin
+        cd ..

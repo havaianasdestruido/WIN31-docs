@@ -1,0 +1,118 @@
+#############################################################################
+#
+#  MAKEFILE
+#  Copyright (C) Microsoft Corporation 1989-1990.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for rtf code
+#
+#############################################################################
+#
+#  Revision History:
+#		     26-Feb-1990 modifed for new makefile setup
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: rtf.def
+!ENDIF
+
+# RTFOBJ_OS2 = object files making up the rtf library for OS2
+#
+RTFOBJ_OS2 =	$(OS2LIBDIR)\scan.obj\
+		$(OS2LIBDIR)\rtfio.obj\
+		$(OS2LIBDIR)\symbol.obj\
+		$(OS2LIBDIR)\parsearg.obj\
+		$(OS2LIBDIR)\rtfmem.obj\
+		$(OS2LIBDIR)\lex.obj
+
+!IFDEF PROJECT
+# targets
+#
+rtf.def:    rtf
+
+rtf:  rtf.os2
+
+rtf.os2:	environ $(OS2LIBDIR)\rtf.lib
+
+!ENDIF
+
+$(OS2LIBDIR)\rtf.lib: $(RTFOBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+# object file dependencies & non-standard build commands
+#
+$(RTFOBJ_OS2): $(RTF)\_rtf.h h_rtf.os2
+
+# inference rules
+#
+{$(RTF)}.c{$(OS2LIBDIR)}.obj:
+	cd $(RTF)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+!IFDEF CLEAN
+# cleaning target
+#
+rtf.def:    rtf.cln
+
+rtf.cln:
+    -$(COMSPEC) /c <<rtfclean.$(BAT)
+del $(BINDIR)\testrtf.exe
+del $(OS2LIBDIR)\rtf.lib
+del $(RTFOBJ_OS2: =^
+del )
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+rtf.def:    rtf.tls
+
+rtf.tls:    $(BINDIR)\testrtf.exe
+
+# Test program 
+#
+$(BINDIR)\testrtf.exe: $(OS2LIBDIR)\rtf.lib $(OS2LIBDIR)\testrtf.obj
+	$(LINK) $(LFLAGS)/NOD @<<
+$(OS2LIBDIR)\testrtf.obj $(OS2LIBDIR)\setargv.obj
+$(BINDIR)\testrtf.exe
+nul
+$(OS2LIBDIR)\rtf.lib $(OS2LIBDIR)\os2layer.lib llibcep os2
+nul
+<<
+  $(BIND) $(BINDIR)\testrtf.exe
+  $(MARKEXE) windowcompat $(BINDIR)\testrtf.exe
+
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+rtf.def:    rtf.tst
+
+rtf.tst:
+	@echo rtf: currently no rtf tests
+!ENDIF

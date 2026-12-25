@@ -1,0 +1,6 @@
+### EGA preview font...
+smallb.fon:  smallb.lnk smallb.def helvb3.fnt helvb4.fnt helvb5.fnt \
+	     helvb6.fnt helvb7.fnt serifb6.fnt serifb7.fnt smallb.rc smallb.rcv
+        ..\..\link4 @smallb.lnk
+        rc -30 -k smallb.rc smallb.fon
+        del smallb.res

@@ -1,0 +1,18 @@
+#include            <windows.h>
+#include            "scrnsave.h"
+#include            "strings.h"
+#include            "stars.dlg"
+#include            "..\common\scrnsave.dlg"
+
+#include "ssstars.rcv"
+
+/* This is the icon for the program and must be defined as ID_APP... */
+ID_APP              ICON        stars.ico
+
+STRINGTABLE PRELOAD
+BEGIN
+    idsAppName          "Screen Saver.Stars"
+    idsName             "Stars"
+END
+
+#include "..\common\strings.rc"

@@ -1,0 +1,530 @@
+/****************************************************************************\
+ *      File:   deskjet.rc
+ *
+ * $Revision:   
+ *
+ *     $Date:
+ *
+ *   $Author:   steved  $
+ *
+ *  $Logfile:   V:/deskjet/rc/vcs/deskjet.rcv  $
+ *
+ *      $Log:   V:/deskjet/rc/vcs/deskjet.rcv  $
+ * 
+ *    Rev 1.17   30 Jan 1990 14:02:04   steved
+ * 
+ * 	Changed location of ROM fonts to PFM subdirectory.  Added ifndef HELP
+ * 	around Help button in dialog box.
+ * 
+ *    Rev 1.16   23 Jan 1990 11:00:06   steved
+ * 
+ * 	Resource file now gets ROM pfm files from pfm subdirectory.
+ * 
+ *    Rev 1.15   13 Jan 1990 18:05:02   steved
+ * 
+ * 	Changed name in copyright from Hewlett-Packard to Hewlett-Packard Company
+ * 
+ *    Rev 1.14   12 Jan 1990 14:45:48   steved
+ * 
+ * 	Expanded some fields in the escape strings for the ROM fonts.  This
+ * 	change necessary to acommodate type director.
+ * 
+ *    Rev 1.13   05 Dec 1989 16:06:14   steved
+ * 
+ * 	Changed orientation icons to match HPPCL driver, version 1.43.
+ * 	Changed copyright strings in About box to 1990 and added "All
+ * 	rights reserved" after copyright strings.
+ * 
+ *    Rev 1.12   08 Nov 1989 15:14:22   steved
+ * 
+ * 	Changed location of pcm files to devel\rc\pfm\.
+ * 
+ *    Rev 1.11   06 Oct 1989  8:33:38   steved
+ * 
+ * 	Added a few more spaces to the "No Cartridges" field.  This is 
+ * 	necessary to work around a bug in redrawing text in groupboxes.
+ * 
+ *    Rev 1.10   03 Oct 1989 17:28:12   robinm
+ * 
+ * 	New Dialog look
+ * 
+ *    Rev 1.9   03 Oct 1989 16:39:26   steved
+ * 
+ * 	Changes to put cartridges back in resource file as PCM files.
+ * 
+ *    Rev 1.8   27 Sep 1989 15:39:56   robinm
+ * 
+ * 	Capitalized Manual Feed
+ * 
+ *    Rev 1.7   26 Sep 1989 14:36:34   steved
+ * 
+ * 	Put cartridges back in resource file per Microsoft's request.
+ * 
+ *    Rev 1.6   15 Sep 1989  9:32:20   robinm
+ * 
+ * 	Added About Dialog box and removed copies from setup menu
+ *
+ ****************************************************************************/
+ 
+/***************************************************************************\
+ *							Include  Files
+\***************************************************************************/
+
+#include "nocrap.h"
+#undef NOCTLMGR
+#undef NOWINSTYLES
+#include "windows.h"
+#include "resource.h"
+#include "strings.h"
+#include "debug.h"
+#include "version.h"
+
+/***************************************************************************\
+ *						Translation tables
+\***************************************************************************/
+
+XTBL_USASCII   TRANSTBL LOADONCALL MOVEABLE DISCARDABLE usascii.tbl
+XTBL_ROMAN8    TRANSTBL LOADONCALL MOVEABLE DISCARDABLE Roman8.tbl
+XTBL_GENERIC7  TRANSTBL LOADONCALL MOVEABLE DISCARDABLE generic7.tbl
+XTBL_GENERIC8  TRANSTBL LOADONCALL MOVEABLE DISCARDABLE generic8.tbl
+XTBL_ECMA94    TRANSTBL LOADONCALL MOVEABLE DISCARDABLE ecma94.tbl
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+/* Paper formats
+ */
+PAPER1         PAPERFMT LOADONCALL MOVEABLE DISCARDABLE paperfmt.bin
+PF_NORMAL      PAPERFMT LOADONCALL MOVEABLE DISCARDABLE normal.pf
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+/* Alias table
+ */
+#ifdef OLD_FACES_STUFF
+FACES1	       XFACES LOADONCALL MOVEABLE DISCARDABLE faces1.bin
+#endif
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+/* Icons for orientation selection
+ */
+
+ICO_PORTRAIT	ICON  portrait.ico
+ICO_LANDSCAPE	ICON  landscap.ico
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+/* Icons for binding (duplex) selection (OPTIONS dialog)
+*/
+ICO_NONEPORT	ICON	p_none.ico
+ICO_VERTPORT	ICON	p_vert.ico
+ICO_HORPORT	ICON	p_horz.ico
+
+ICO_NONELAND	ICON	l_none.ico
+ICO_VERTLAND	ICON	l_vert.ico
+ICO_HORLAND	ICON	l_horz.ico
+
+/* built-in PCM files, which do not need to be installed by the soft font
+ * installer...
+ */
+
+/* the CLIST resource is a 0-terminated list of cartridge indices.  This list
+ * is used to fill in the listbox...
+ */
+CLIST PCMFILE BEGIN
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+ 10,
+ 11,
+ 12,
+ 13,
+ 14,
+ 15,
+ 16,
+  0
+
+END
+
+ 1 PCMFILE pfm\hpdja.pcm
+ 2 PCMFILE pfm\hpdjb.pcm
+ 3 PCMFILE pfm\hpdjc.pcm
+ 4 PCMFILE pfm\hpdjd.pcm
+ 5 PCMFILE pfm\hpdje.pcm
+ 6 PCMFILE pfm\hpdjf.pcm
+ 7 PCMFILE pfm\hpdjg.pcm
+ 8 PCMFILE pfm\hpdjh.pcm
+ 9 PCMFILE pfm\hpdjj.pcm
+ 10 PCMFILE pfm\hpdjm.pcm
+ 11 PCMFILE pfm\hpdjp.pcm
+ 12 PCMFILE pfm\hpdjq.pcm
+ 13 PCMFILE pfm\hpdjr.pcm
+ 14 PCMFILE pfm\hpdjt.pcm
+ 15 PCMFILE pfm\hpdju.pcm
+ 16 PCMFILE pfm\hpdjv.pcm
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+/* Internal and Cartridge Fonts */
+/* This must stay in this order because the first resource
+	file does not have any alogrithmic fonts except bold */
+1      MYFONT LOADONCALL MOVEABLE DISCARDABLE pfm\co120r6p.pfm
+2      MYFONT LOADONCALL MOVEABLE DISCARDABLE pfm\co120rpp.pfm
+3      MYFONT LOADONCALL MOVEABLE DISCARDABLE pfm\co120ipp.pfm
+
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+STRINGTABLE BEGIN
+	/* "None" MUST match Windows' string for "None" to indicate
+	 *  NO port, like "HP DeskJet on None"
+	 */
+	NULL_PORT	"None"
+
+	/*error messages*/
+	ERROR_BASE	"Printing Error"
+	ERROR_BASE+1 	"MEMORY LIMIT: Too Many Permanently DownLoaded Fonts"
+	ERROR_BASE+2 	"Incorrect version of FINSTALL.DLL"
+	ERROR_BASE+3 	"Setup Error"
+
+	WARNING_BASE	"Printing Warning"
+	/*use the following when max fonts per page exceeded or otherwise
+	unable to download font for current page  
+	WARNING_BASE+1	"SOFT FONT PAGE LIMIT: some fonts will be substituted" */
+			   
+	/* Stuff that we read from the win.ini file
+	 */
+	WININI_PAPER		"paper"
+	WININI_COPIES		"copies"
+	WININI_ORIENT		"orient"
+	WININI_PRTRESFAC	"prtresfac"
+	WININI_TRAY			"tray"
+	WININI_PRTINDEX		"prtindex"
+	WININI_NUMCART		"numcart"
+	WININI_DUPLEX		"duplex"
+	WININI_CARTINDEX	"cartindex"
+	WININI_CARTINDEX1	"cartindex1"
+	WININI_CARTINDEX2	"cartindex2"
+	WININI_CARTINDEX3	"cartindex3"
+	WININI_CARTINDEX4	"cartindex4"
+	WININI_CARTINDEX5	"cartindex5"
+	WININI_CARTINDEX6	"cartindex6"
+	WININI_CARTINDEX7	"cartindex7"
+	WININI_TXWHITE		"white_text"
+	WININI_OPTIONS		"options"
+	WININI_FSVERS		"fsvers"
+	WININI_PRTCAPS		"prtcaps"
+	WININI_PAPERIND		"paperind"
+	WININI_CARTRIDGE	"CARTRIDGE"
+
+	FSUM_NAME			"FontSummary"
+	FSUM_MEMLIMIT		"MaxFontSummary"
+	FSUM_FILEPREFIX		"FS"
+	FSUM_FILEEXTENSION	"DJ"
+
+	/* This message can be up to 8 lines in length.
+	 */
+	FSUM_MESSAGE+0		"This file was created by the "
+	FSUM_MESSAGE+1		"Windows' HP DeskJet printer "
+	FSUM_MESSAGE+2		"driver, DO NOT ALTER ITS CONTENTS.  "
+	FSUM_MESSAGE+3		"Delete this file whenever you "		 
+	FSUM_MESSAGE+4		"want the driver to rebuild its "
+	FSUM_MESSAGE+5		"font information."
+
+         /* % sign will be replaced by number of cartridges
+	 * the user may select
+	 * The second string has lots of blanks at the end due to
+	 * a bug in redrawing text in groupboxes.
+	 */
+	IDS_NUMCARTS	"Font Car&tridges (% max)"
+	IDS_NOCARTS		"No Car&tridges             "
+
+	/* These strings must exactly match the section in the
+	 * win.ini file for windows and the switch for the spooler
+	 */
+	IDS_WINDOWS		"windows"
+	IDS_SPOOLER		"spooler"
+
+	IDS_UPPER       "Paper Tray"
+	IDS_LOWER       "Lower Tray"
+	IDS_MANUAL      "Manual Feed"
+	IDS_ENVELOPE    "Envelope"
+	IDS_AUTO        "Auto select"
+
+	IDS_POINT		"pt"
+	IDS_BOLD		"bold"
+	IDS_ITALIC		"italic"
+
+#ifdef SUPPORT_DUPLEX
+
+/* use these names for VDUPLEX and HDUPLEX for some printers: */
+	IDS_DUPVBIND		"&Vertical"
+	IDS_DUPHBIND		"&Horizontal"
+
+/* and these names for other printers... */
+	IDS_DUPLBIND		"&Long Edge"
+	IDS_DUPSBIND		"&Short Edge"
+
+#endif
+
+// ANSI Fractions: 1/4 = \274,  1/2 = \275,  3/4 = \276 (octal):
+
+	IDS_LETTER		"Letter 8 \275 x 11 in"
+	IDS_LEGAL		"Legal  8 \275 x 14 in"
+	IDS_LEDGER		"Ledger 17 x 11 in"
+	IDS_EXEC		"Executive 7 \274 x 10 \275 in"
+	IDS_A3			"A3 297 x 420 mm"
+	IDS_A4			"A4 210 x 297 mm"
+	IDS_B5			"B5 182 x 257 mm"
+
+	SF_SOFTFONTS		"SoftFonts"
+
+	NULL_CART		"None"	/* no cartridges */
+
+	NO_QUEUE_MEMORY		"Not enough memory to print text on current page."
+
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+	/*in the strings that follow, the % represents the character that is 
+	used to separate fields; it can be any character that does not appear
+	in the fields*/
+	
+/*	PRINTER NAMES
+ *	format of printer string is:
+ *	"%devname%availmem%realmem%caps%romind%romcount%numcart"
+ *	where:
+ *	   devname  is the printer name string
+ *	   availmem is a number representing the available memory in KB
+ *	   realmem  is a string representing the memory that the printer
+ *	   	"offically" has (and which the user is familiar with); it
+ *		   is printed next to the default button in the printer dialog
+ *	   caps is a bit field of printer capabilities
+ *	   romind is an integer representing the index of the first
+ *	   	rom font in the escape string list
+ *	   romcount is an integer representing the number of rom fonts
+ *	   	in the escape string list
+ *	   maxpgsoft is an integer representing the maximum number of soft
+ *		   fonts that can be used per page
+ *	   maxsoft is an integer representing the maximum number of soft
+ *		   fonts that can be downloaded
+ *    numcart is the number of cartridges that may be selected
+ * 		at one time for this printer (maximum allowable number is 8)
+ *         paperind   is the index into the internal paper list structure
+ *              for the paper sizes supported (paperfmt.h)
+ *
+ * printer capabilities:
+ *  0x0001	printer has capabilities of a 'basic' laserjet 
+ *  0x0002	printer has capabilities of a laserjet plus    
+ *  0x0004	printer has capabilities of a laserjet 500     
+ *  0x0008	lower tray is handled                          
+ *  0x0010	printer doesn't support d.l. fonts             
+ *  0x0020	manual feed is not supported                   
+ *  0x0040	print cannot support internal bit stripping    
+ *  0x0080  printer supports manual envelope feed          
+ *  0x0100	printer emulates an hplaserjet                 
+ *  0x0200  printer supports new (LJ IID) envelope feed    
+ *  0x0400  Has HP LJ IIP white rules and compression      
+ *  0x1000	printer can print duplex                       
+ *  0x2000	printer selects paper bin based on paper size  
+ *  0x4000	printer can print fonts in any orientation     
+ *  0x8000  printer has capabilities of a series II        
+ *
+ * note: the first item in the list is the default when the driver cannot
+ * find defaults in win.ini
+ * MULTIPLE PRINTERS WITH DIFFERENT MEMORY OPTIONS must be listed together
+ * and must match exactly on everything except the memory fields
+ */
+	
+	DEVNAME_BASE	"%HP DeskJet%0%None%96%0%2%36%36%2%0"
+	DEVNAME_BASE+1  "%HP DeskJet%128%128 KB%96%0%2%36%36%1%0"
+	DEVNAME_BASE+2  "%HP DeskJet%256%256 KB%96%0%2%36%36%0%0"
+	DEVNAME_BASE+3	"%HP DeskJet PLUS%0%None%96%0%3%35%35%2%0"
+	DEVNAME_BASE+4	"%HP DeskJet PLUS%128%128 KB%96%0%3%35%35%1%0"
+	DEVNAME_BASE+5	"%HP DeskJet PLUS%256%256 KB%96%0%3%35%35%1%0"
+	DEVNAME_BASE+6	"%HP DeskJet PLUS%384%384 KB%96%0%3%35%35%0%0"
+	DEVNAME_BASE+7	"%HP DeskJet PLUS%512%512 KB%96%0%3%35%35%0%0"
+	DEVNAME_BASE+8	"%"
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+/*	ESCAPES				       
+ * format of escape string is:
+ *	"%resnum%type%escape%num_passes"
+ * where:
+ *	resnum		is the number corresponding to the resource file that
+ *			matches this font (resource files are listed at the
+ *			top of hppcl.rc -- resnum is the number on the left)
+ *	type		char indicates portrait(P) or landscape(L) or both (PL)
+ *	num_passes	number of passes required to print this font and all of
+ *			its derivatives			
+ *	escape		is the actual escape sequence that will be output to
+ *			invoke the font
+ * note: the character set is read from the escape string (it defaults
+ * to Roman 8), the driver scans for 'ESC(' and interprets the character
+ * set to one documented in the HP DeskJet technical documentation
+ */
+
+ 	/* ROM fonts -- indices for these fonts are stored with
+	 * the printer name
+	 */
+	ROM_ESC_BASE   "%01%P%1%\033( 0N\033(s0p016.67h012.00v  0s 0b00003T"/* Cour 12pt */
+	ROM_ESC_BASE+1 "%02%P%1%\033( 0N\033(s0p010.00h012.00v  0s 0b00003T" /* Cour 12pt */
+	ROM_ESC_BASE+2 "%03%P%1%\033( 0N\033(s0p010.00h012.00v  1s 0b00003T"/* Cour 12pt I*/
+	ROM_ESC_BASE+3 "%"
+
+	CART_ESC_BASE	  "%"
+
+END /* stringtable */
+	
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+DTMODE DIALOG LOADONCALL MOVEABLE DISCARDABLE 10, 10, 275, 195
+CAPTION " HP DeskJet Family on "
+FONT 6, "Helv"
+STYLE WS_BORDER | WS_CAPTION | WS_DLGFRAME | WS_SYSMENU | WS_POPUP
+BEGIN
+	   CONTROL "OK", 1, "button", BS_DEFPUSHBUTTON | WS_GROUP | WS_TABSTOP | WS_CHILD, 230, 5, 40, 14
+	   CONTROL "Cancel", 2, "button", BS_PUSHBUTTON | WS_GROUP | WS_TABSTOP | WS_CHILD, 230, 22, 40, 14
+	   CONTROL "&Fonts...", 50, "button", BS_PUSHBUTTON | WS_GROUP | WS_TABSTOP | WS_CHILD, 230, 39, 40, 14
+#ifndef NOHELP
+	   CONTROL "&Help...", 53, "button", BS_PUSHBUTTON | WS_GROUP | WS_TABSTOP | WS_CHILD, 230, 56, 40, 14
+#endif
+	   CONTROL "&About...", 52, "button", BS_PUSHBUTTON | WS_GROUP | WS_TABSTOP | WS_CHILD, 230, 73, 40, 14
+	   CONTROL "&Printer:", -1, "static", SS_LEFT | WS_GROUP | WS_CHILD, 8, 5, 32, 12
+	   CONTROL "", 10, "combobox", CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP | WS_CHILD, 65, 5, 128, 48
+	   CONTROL "Paper &Source:", -1, "static", SS_LEFT | WS_GROUP | WS_CHILD, 8, 20, 52, 12
+	   CONTROL "", 30, "combobox", CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP | WS_CHILD, 65, 20, 88, 48
+	   CONTROL "Paper Si&ze:", -1, "static", SS_LEFT | WS_GROUP | WS_CHILD, 8, 35, 48, 12
+	   CONTROL "", 29, "combobox", CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP | WS_CHILD, 65, 35, 88, 48
+	   CONTROL "Softfont RA&M", -1, "static", SS_LEFT | WS_GROUP | WS_CHILD, 8, 50, 52, 12
+	   CONTROL "Cartridges:", -1, "static", SS_LEFT | WS_GROUP | WS_CHILD, 8, 59, 44, 12
+	   CONTROL "", 11, "combobox", CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP | WS_CHILD, 65, 50, 48, 48
+	   CONTROL "Orientation", -1, "button", BS_GROUPBOX | WS_GROUP | WS_CHILD, 8, 72, 111, 56
+	   CONTROL "Po&rtrait", 15, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 58, 86, 56, 12
+	   CONTROL "&Landscape", 16, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 58, 103, 56, 12
+	   CONTROL "ICO_PORTRAIT", 17, "static", SS_ICON | WS_CHILD, 20, 95, 0, 0
+	   CONTROL "Graphics Resolution", -1, "button", BS_GROUPBOX | WS_GROUP | WS_CHILD, 8, 131, 111, 60
+	   CONTROL "&75  dots per inch", 34, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 20, 143, 79, 15
+	   CONTROL "&150 dots per inch", 35, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 20, 157, 79, 15
+	   CONTROL "&300 dots per inch", 36, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 20, 171, 79, 15
+	   CONTROL "Car&tridges", 41, "button", BS_GROUPBOX | WS_GROUP | WS_CHILD, 133, 91, 138, 100
+	   CONTROL "", 12, "listbox", LBS_NOTIFY | LBS_MULTIPLESEL | WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD, 139, 104, 126, 81
+END
+
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+SFSTARTUPBUSY DIALOG 8, 8, 226, 50
+STYLE WS_DLGFRAME | WS_POPUP
+BEGIN
+    CONTROL "Examining Windows Initialization File" 0,
+    	"static", SS_CENTER | WS_CHILD, 8, 12, 210, 8
+    CONTROL "" 1, "static", SS_CENTER | WS_CHILD, 8, 28, 210, 8
+END
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+#ifdef LASERJET
+QUEUEMEMORY DIALOG LOADONCALL MOVEABLE DISCARDABLE 10, 10, 184, 60
+STYLE WS_DLGFRAME | WS_POPUP
+BEGIN
+    CONTROL "Printing Error:                         " -1, "static", SS_LEFT | WS_CHILD, 8, 24, 164, 8
+    CONTROL "Not enough memory to print all of the   " -1, "static", SS_LEFT | WS_CHILD, 8, 34, 164, 8
+    CONTROL "text on the current page.   " -1, "static", SS_LEFT | WS_CHILD, 8, 44, 164, 8
+		     
+    CONTROL "Continue" IDOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 180, 5, 32, 14
+    CONTROL "Cancel" IDCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 180, 22, 32, 14
+END
+#endif
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+#ifdef DIALOG_MESSAGES
+
+LOTSOF_FONTS DIALOG LOADONCALL MOVEABLE DISCARDABLE 18, 18, 184, 50
+CAPTION "PCL / HP LaserJet on "
+STYLE WS_BORDER | WS_CAPTION | DS_MODALFRAME | WS_POPUP
+FONT 8 "Helv"
+BEGIN
+    CONTROL "Building font database.  Please wait." -1, "static",
+	SS_CENTER | WS_CHILD, 8, 12, 168, 8
+    CONTROL "" LOTSFONT_PCNT, "static",
+	SS_RIGHT | WS_CHILD, 11, 28, 15, 8
+    CONTROL "%" -1, "static",
+	SS_LEFT | WS_CHILD, 27, 28, 6, 8
+    CONTROL "" LOTSFONT_FONT, "static",
+	SS_LEFT | WS_CHILD, 44, 28, 132, 8
+END
+
+#endif
+
+/***************************************************************************\
+ *
+\***************************************************************************/
+
+SFABOUT DIALOG LOADONCALL MOVEABLE DISCARDABLE 10, 10, 180, 106
+CAPTION "About"
+STYLE  WS_BORDER | WS_CAPTION | DS_MODALFRAME | WS_SYSMENU | WS_POPUP
+FONT 8 "Helv"
+BEGIN
+    CONTROL "Hewlett-Packard DeskJet Family Driver" -1, "static",
+	SS_CENTER | WS_CHILD,
+	10, 8, 160, 8
+
+    /* version number from VERSION.H appears here */
+    CONTROL VNUM -1, "static", SS_CENTER | WS_CHILD,
+	10, 20, 160, 8
+
+    CONTROL "Copyright \251 Hewlett-Packard Company, 1990" -1, "static",
+	SS_CENTER | WS_CHILD, 10, 32, 160, 8
+
+    CONTROL "\251 Microsoft Corporation, 1990." -1, "static",
+	SS_CENTER | WS_CHILD, 10, 44, 160, 8
+
+    CONTROL "\251 Aldus Corporation, 1990." -1, "static",
+	SS_CENTER | WS_CHILD, 10, 56, 160, 8
+
+    CONTROL "All rights reserved." -1, "static",
+	SS_CENTER | WS_CHILD, 10, 68, 160, 8
+
+    CONTROL "OK" IDOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD,
+	74, 88, 32, 14
+
+
+END
+
+
+
+

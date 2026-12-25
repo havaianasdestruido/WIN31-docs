@@ -1,0 +1,60 @@
+#
+# Define alias macros for code generators
+#
+AS              = masm
+CC              = cc
+EXE2BIN         = exe2bin
+LINK            = link
+MAPSYM          = mapsym
+
+
+#
+# Define flag macros
+#
+AFLAGS          = -i.\ -i..\ -i..\..\ -v
+AFLAGS2         = -DOLIVETTI
+CFLAGS          =
+LFLAGS          =
+MFLAGS          =
+
+
+#
+# Define environment dependent and miscellaneous macros
+#
+LIBS            =
+OBJECTS         =
+DEST            =.
+
+
+#
+# Define dependencies
+#
+olivetti:  parent $(DEST)\bepaint.obj $(DEST)\blockdev.obj \
+                  $(DEST)\edsave.obj $(DEST)\gsmode.obj $(DEST)\setswap.obj \
+                  $(DEST)\srscr.obj
+
+parent:
+                        cd ..
+                        $(MAKE) AFLAGS2=$(AFLAGS2) -f grabbers
+                        cd olivetti
+
+$(DEST)\bepaint.obj:            bepaint.asm dc.inc olivetti.inc
+                $(AS) $(AFLAGS) $(AFLAGS2) bepaint.asm,$(DEST)\;
+
+$(DEST)\blockdev.obj:           blockdev.asm dc.inc ..\ic.inc
+                $(AS) $(AFLAGS) $(AFLAGS2) blockdev.asm,$(DEST)\;
+
+$(DEST)\edsave.obj:             edsave.asm
+                $(AS) $(AFLAGS) $(AFLAGS2) edsave.asm,$(DEST)\;
+
+$(DEST)\gsmode.obj:             gsmode.asm dc.inc olivetti.inc \
+                        ..\abs0.inc ..\ic.inc
+                $(AS) $(AFLAGS) $(AFLAGS2) gsmode.asm,$(DEST)\;
+
+$(DEST)\setswap.obj:            setswap.asm dc.inc fileio.inc
+                $(AS) $(AFLAGS) $(AFLAGS2) setswap.asm,$(DEST)\;
+
+$(DEST)\srscr.obj:              srscr.asm dc.inc olivetti.inc ..\ic.inc ..\abs0.inc \
+                        ..\oem.inc fileio.inc
+                $(AS) $(AFLAGS) $(AFLAGS2) srscr.asm,$(DEST)\;
+

@@ -1,0 +1,175 @@
+#
+# Copyright (C) Microsoft Corporation 1990.  All Rights reserved.
+#
+# goal		Create executables (default).
+# clean		Remove all files created by any goal.
+# docs		Create internal and external docfmt files.
+# idocs		Create internal docfmt files.
+# ddkdocs	Create ddk docfmt files.
+#
+# DEBUG		=YES	Create debug version and define "DEBUG" (default).
+#		=NO	Create non-debug version.
+# STRICT	=YES	Build a version with STRICT enabled
+
+NAME		=mciwave
+EXT		=drv
+OBJS		=libinit.obj math.obj valid.obj mciwave.obj config.obj mwinfo.obj mwrec.obj mwplay.obj drvproc.obj
+LIBS		=libw mdllcew mmsystem
+
+!if "$(DEBUG)" == "NO"
+DEF     =
+CDEBUG	=$(DEF)
+LDEBUG	=
+RDEBUG	=
+ADEBUG	=
+!else
+DEF     =-DDEBUG
+CDEBUG	=-Zid $(DEF)
+LDEBUG	=/CO
+RDEBUG	=-dDEBUG -v
+ADEBUG	=-Zi -DDEBUG
+!endif
+
+!if "$(STRICT)" == "YES"
+TYPES	=-DSTRICT
+!else
+TYPES	=
+!endif
+
+# Note that CC is defined here because of a previous NMAKE bug that destroys
+# the variable upon NMAKE recursion.  Also note the items defined at the C
+# and MASM command lines.  For MASM, the ?MEDIUM define is used to define
+# Medium model compiling.
+
+INIT_SEGMENT	=INIT_TEXT
+
+CC	=cl
+C_FLAGS	=-c -nologo -W3 -Zp -G2s -AMnw -Ox $(TYPES) $(CDEBUG)
+L_FLAGS	=/NOD/NOE/NOPACK/MAP$(LDEBUG)
+A_FLAGS	=-t -MX -D?MEDIUM -D?QUIET $(ADEBUG)
+
+!IFNDEF LANG
+goal:  ..\bin\$(NAME).sym ..\bin\$(NAME).$(EXT)
+!ELSE
+goal:  $(NAME).$(LANG)
+!ENDIF
+	@echo ***** finished making $(NAME) *****
+
+clean:
+	-@del $(NAME).$(EXT)
+	-@del $(NAME).res
+	-@del *.sym
+	-@del *.map
+	-@del *.obj
+	-@del *.rc
+	-@del *.dlg
+	-@del *.rcv
+# Autodoc
+	-@del *.ex
+	-@del *.doc
+	-@del *.xxx
+	-@del *.log
+
+libinit.obj:	$$(@B).asm
+	@echo $(@B).asm
+	@$(AS) $(A_FLAGS) -DSEGNAME=$(INIT_SEGMENT) $*,$@;
+
+math.obj:	$$(@B).asm
+	@echo $(@B).asm
+	@$(AS) $(A_FLAGS) -DSEGNAME=_TEXT $*,$@;
+
+valid.obj:	$$(@B).asm
+	@echo $(@B).asm
+	@$(AS) $(A_FLAGS) -DSEGNAME=MCIWAVE_TEXT $*,$@;
+
+mciwave.obj:	$$(@B).c $(NAME).h
+	@$(CC) $(C_FLAGS) $*.c
+
+config.obj:	$$(@B).c $(NAME).h config.h
+	@$(CC) $(C_FLAGS) $*.c
+
+mwinfo.obj:	$$(@B).c $(NAME).h
+	@$(CC) $(C_FLAGS) $*.c
+
+mwrec.obj:	$$(@B).c $(NAME).h
+	@$(CC) $(C_FLAGS) $*.c
+
+mwplay.obj:	$$(@B).c $(NAME).h
+	@$(CC) $(C_FLAGS) $*.c
+
+drvproc.obj:	$$(@B).c $(NAME).h
+	@$(CC) $(C_FLAGS) $*.c
+
+$(NAME).$(EXT) $(NAME).map:	\
+		$(OBJS) \
+		$(NAME).def \
+		$$(@B).res
+	@link @<<
+$(OBJS),
+$(NAME).$(EXT) $(L_FLAGS),
+$(NAME),
+$(LIBS),
+$(NAME).def
+<<
+	@rc -t $(RDEBUG) $*.res $*.$(EXT)
+!if "$(DEBUG)" != "NO"
+	@cvpack -p $(NAME).$(EXT)
+!endif
+
+..\bin\$(NAME).$(EXT):	$$(@F)
+	@copy $(@F) $@
+
+..\bin\$(NAME).sym:	$$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+$(NAME).sym:	$$(@B).map
+	@mapsym /n $*.map
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR	=.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\$(NAME)
+EXE_DIR	=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc:	$(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).rc
+	@touch $(NAME).rc
+
+$(NAME).rcv:	$(RES_DIR)\$$(@F) ..\rinc\mmsysver.h
+	@copy $(RES_DIR)\$@
+	@touch $@
+
+$(NAME).res:	$(NAME).rc $(NAME).h $(NAME).rcv config.h
+	@rc $(RDEBUG) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.dlg
+	-@del *.res
+
+$(NAME).$(LANG):	iclean $(NAME).res
+	@copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+	@rc $(RDEBUG) -t $(NAME).res $(NAME).$(LANG)
+
+# Autodoc
+
+docs:
+	@extract -o $(NAME).ex *.asm *.c *.d
+	@docfmt -x EXTERNAL -rd -o $(NAME).doc $(NAME).ex
+
+idocs:
+	@extract -o $(NAME).ex *.asm *.inc *.c *.d
+	@docfmt -X -rd -o $(NAME).doc $(NAME).ex
+
+ddkdocs:
+	@extract -o $(NAME).ex *.asm *.inc *.c
+	@docfmt -x DDK -rd -o $(NAME).doc $(NAME).ex

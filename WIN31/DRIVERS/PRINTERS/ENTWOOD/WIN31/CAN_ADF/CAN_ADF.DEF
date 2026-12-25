@@ -1,0 +1,24 @@
+LIBRARY can_adf
+DESCRIPTION 'SOFT FONT INSTALLER ROUTINE'
+EXETYPE WINDOWS
+
+CODE MOVEABLE DISCARDABLE PRELOAD LOADONCALL
+DATA MOVEABLE SINGLE PRELOAD
+
+
+HEAPSIZE     1024      ; Must be non-zero to use Local memory manager
+
+EXPORTS
+        SoftFontInstall         @1
+        SFdlgFn                 @2
+        AddDlgFn                @3
+;       NoDLdlgFn               @4
+        tDirDlgFn               @5
+;       CopyDlgFn               @6
+        EditDlgFn               @7
+        DupIdDlgFn              @8
+;       DLdlgFn                 @9
+;       DIRdlgFn                @10
+        duDlgFn                 @11
+;       OPdlgFn                 @12
+        GenericWndProc          @13

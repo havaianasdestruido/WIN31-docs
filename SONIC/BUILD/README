@@ -1,0 +1,18 @@
+March 25, 1992
+
+All tools to build the Sonic portion of Windows 3.1 except for walkslm.exe
+and chmod.exe, are contained within the project. Set the specified environment
+variables to the following. Note that the build process and environment
+variables assume that the project directory structure is contained within
+"c:\sonic".
+
+set lib=c:\sonic\lib;c:\sonic\tools\lib
+set include=c:\sonic\inc;c:\sonic\tools\inc
+set path=c:\sonic\tools\bin
+
+The "build" directory within the project contains the batch files used
+to create the binaries. The inhouse batch files are made to be turn-key,
+and rely on SLM, NET, and that the user is enlisted in the SLM project.
+Do not use "build.bat", instead use "makeit.bat", which simulates as
+closely as possible the process of building binaries, and produces both
+the retail and debug set of binaries that were released with Window 3.1.

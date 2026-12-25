@@ -1,0 +1,37 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR INTTRACE
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = INTTRACE
+VERSION     = 2.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+inttrace.obj inttrace.lst: inttrace.asm ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  inttrace.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\INTTRACE.386: INTTRACE.def version   $(OBJS)
+        $(LINK) @<<
+inttrace.obj
+$(ROOT)\INTTRACE.386 $(LFLAGS)
+INTTRACE.map
+
+INTTRACE.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\INTTRACE.386

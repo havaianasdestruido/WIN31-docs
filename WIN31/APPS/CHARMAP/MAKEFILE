@@ -1,0 +1,58 @@
+# International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\charmap
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+# This line allows NMAKE to work as well
+# International mods
+!IFNDEF LANG
+all: charmap.exe
+!ELSE
+all: charmap.$(LANG)
+!ENDIF
+
+# Update the resource if necessary
+# International mods
+!IFNDEF LANG
+charmap.rc: $(RES_DIR)\charmap.rc
+    copy $(RES_DIR)\charmap.rc
+
+charmap.rcv: $(RES_DIR)\charmap.rcv
+    copy $(RES_DIR)\charmap.rcv
+
+charmap.dlg: $(RES_DIR)\charmap.dlg
+    copy $(RES_DIR)\charmap.dlg
+
+charmap.res: charmap.rc charmap.rcv charmap.dlg cmdlg.h charmap.h charmap.ico \
+              font.bmp
+    rc -r charmap.rc
+!ELSE
+charmap.res: $(RES_DIR)\charmap.res
+    copy $(RES_DIR)\charmap.res
+!ENDIF
+
+# Update the object file if necessary
+
+charmap.obj: charmap.c charmap.h
+    cl -c -AS -Gsw -Oas -Zpe -W3 charmap.c
+
+# Update the executable file if necessary, and if so, add the resource back in.
+
+charmap.exe: charmap.obj charmap.def charmap.res
+    link /M /NOD charmap,,, libw slibcew, charmap.def
+    rc charmap.res
+    mapsym charmap
+
+# International mods
+iclean:
+    del *.rc
+    del *.dlg
+    del *.res
+
+charmap.$(LANG): iclean charmap.res
+    copy $(EXE_DIR)\charmap.exe charmap.$(LANG)
+    rc charmap.res charmap.$(LANG)

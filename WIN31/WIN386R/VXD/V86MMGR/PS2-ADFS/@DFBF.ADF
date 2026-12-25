@@ -1,0 +1,9 @@
+AdapterId 0DFBFh
+AdapterName "Streaming Tape Adapter Card"
+NumBytes 2
+FixedResources
+POS[0]=0000010Xb
+POS[1]=00000010b
+	io  3120h-312fh
+	int 6
+

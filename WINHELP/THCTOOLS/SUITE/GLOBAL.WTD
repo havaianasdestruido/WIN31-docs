@@ -1,0 +1,107 @@
+'Function declaration and global const module for COMMON and COMSUPOR
+
+'Common.wtd functions
+
+declare sub       VType (a$)
+declare Sub       VOpenFile (a$, f%)
+declare function  HStartApp (a$) as integer
+Declare Sub	  VStartApp(stAppName$)
+declare Sub       VMoveActiveWindow (iXPixels%, iYPixels%, fAbsOrRel%, fMouseOrKey%)
+declare Sub       VSizeActiveWindow (iXPixels%, iYPixels%, fAbsOrRel%, fMouseOrKey%)
+declare sub       VMouse(i%, i%, i%, i%)
+declare sub       VSelectControl(a$, i%, i%)
+declare Sub       VZoomWindow ()
+Declare Function  StGetWinDir () as string
+Declare Sub       VDeleteFile (stFileSpec$)
+Declare Sub	  VCaptionExists(stCaption$)
+Declare Sub	  VCaptionNotExists(stCaption$)
+
+'*** MENU STUFF ***
+declare sub       VSelectMenuItem(stMenu$,stMenuItem$,stHMenuItem$,fMouseOrKey%)
+declare function  FMenuItemExists(stMenu$,stMenuItem$,stHMenuItem$) as integer
+Declare Sub	  VMenuItemExists(stMenu$,stMenuItem$, stHMenuItem$)
+Declare Sub	  VMenuItemNotExists(stMenu$,stMenuItem$, stHMenuItem$)
+
+declare function  IGetMenuCount(stMenu$, stMenuItem$) as integer
+declare function  STGetMenuItemText(stMenu$,stMenuItem$, iIndex%) as string
+declare function  FIsMenuItemGrayed(stMenu$,stMenuItem$, stHMenuItem$) as integer
+Declare Sub	  VIsMenuItemGrayed(stMenu$,stMenuItem$, stHMenuItem$)
+Declare Sub	  VIsMenuItemNotGrayed(stMenu$,stMenuItem$, stHMenuItem$)
+
+declare Function  FIsMenuItemChecked(stMenu$, stMenuItem$, stHMenuItem$) as integer
+Declare Sub	  VIsMenuItemChecked(stMenu$,stMenuItem$, stHMenuItem$)
+Declare Sub	  VIsMenuItemNotChecked(stMenu$,stMenuItem$, stHMenuItem$)
+
+declare Function  FIsMenuItemEnabled(stMenu$,stMenuItem$, stHMenuItem$) as integer
+Declare Sub	  VIsMenuItemEnabled(stMenu$,stMenuItem$, stHMenuItem$)
+Declare Sub	  VIsMenuItemNotEnabled(stMenu$,stMenuItem$, stHMenuItem$)
+
+' *** BUTTON STUFF
+declare Function  FButtonExists(stButtonName$) as integer
+Declare Sub	  VButtonExists(stButton$)
+Declare Sub	  VButtonNotExists(stButton$)
+
+declare Function  FButtonEnabled(stButtonName$) as integer
+Declare Sub	  VButtonEnabled(stButton$)
+Declare Sub	  VButtonNotEnabled(stButton$)
+
+declare Sub       VClickButton(stButtonName$)
+declare function  FGetButtonState(stButtonName$) as integer
+
+
+
+
+
+'Comsupor.wtd function
+
+Declare function  HFindWindow(Cl$,Cp$) as integer
+declare function  HFindApplication (a$) as integer
+declare sub       PlayHWND (a$, h%)
+declare sub       VLog (a$)
+declare function  HFindControl(i%, a$, a$) as integer
+Declare Function  StGetCaption() as string
+Declare Sub	  VSetLogOptions(wLogOptions as integer)
+Declare Sub	  VLogOff()
+Declare Sub	  VLogOn()
+Declare Sub	  VLogFailure(stFailure$)
+Declare function  iRandom(lower%, upper%) as integer
+declare function  STStripNull(target$) as string
+
+
+
+
+Const gfABSOLUTE = -1
+Const gfRELATIVE = 0
+
+Const gfKEYBOARD = 0
+Const gfMOUSE = -1
+Const gfKEY = 0
+
+'Control Types
+cgBUTTON = 1
+cgRADIO_BUTTON = 2
+cgCHECK_BOX = 3
+cgTEXT_FIELD = 4
+
+
+'Constants to describe where and how to log stuff
+Const LOG_DISK   = 2      'log to disk (path and filename somewher else?)
+Const LOG_SCREEN = 4      'log to screen (viewport in wattdrvr)
+Const LOG_COM1   = 8      'log to COM1 port
+Const LOG_COM2   = 16     'log to COM2 port
+Const LOG_MSGBOX = 32     'log the string in a msgbox (Pause in wattdrvr)
+'Global to be used to describe Log Options by ORing above Const's
+Global gfLogOptions as Integer
+'Global to be used to save above flag when logging is temporarily turned off.
+Global gfTmpLogOptions as Integer
+
+
+Global ghAppHwnd as Integer    'generic hwnd to main app to test?
+Global ghWATThWnd as Integer   'hwnd to WATT
+
+Global GlobalErr as integer    'Global error flag used in each common api 
+			       'procedure. Aborts the procedure if true.
+
+
+Global stCurrentDir as string
+stCurrentDir = curdir$

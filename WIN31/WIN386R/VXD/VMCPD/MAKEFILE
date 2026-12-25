@@ -1,0 +1,37 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VMCPD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = VMCPD
+VERSION     = 1.04
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vmcpd.obj vmcpd.lst: vmcpd.asm ..\..\include/debug.inc ..\..\include/vmcpd.inc \
+	 ..\..\include/vpicd.inc ..\..\include/vmm.inc
+
+OBJS =  vmcpd.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VMCPD.386: VMCPD.def version   $(OBJS)
+        $(LINK) @<<
+vmcpd.obj
+$(ROOT)\VMCPD.386 $(LFLAGS)
+VMCPD.map
+
+VMCPD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VMCPD.386

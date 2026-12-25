@@ -1,0 +1,15 @@
+LIBRARY MOUSE
+
+DESCRIPTION 'Olivetti/AT&T Keyboard Mouse'
+EXETYPE WINDOWS
+
+CODE PRELOAD FIXED
+DATA PRELOAD FIXED SINGLE
+
+SEGMENTS
+    _INIT PRELOAD FIXED
+
+EXPORTS
+    Inquire     @1
+    Enable      @2
+    Disable     @3

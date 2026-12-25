@@ -1,0 +1,15 @@
+[options]
+CONTENTS=IDM_INDEX
+TITLE=Sound Recorder Help
+compress=TRUE
+
+[files]
+soundrec.rtf
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

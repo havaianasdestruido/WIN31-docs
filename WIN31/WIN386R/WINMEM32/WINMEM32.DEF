@@ -1,0 +1,27 @@
+LIBRARY WINMEM32
+
+EXETYPE WINDOWS
+
+DESCRIPTION 'Windows 32 bit memory manager version 1.01'
+
+;
+; This program does NOT require a STUB because the target executable
+; does not have a .EXE file extension.
+;
+
+CODE	PRELOAD DISCARDABLE PURE
+
+DATA	MOVEABLE SINGLE PRELOAD
+
+HEAPSIZE 8192
+
+EXPORTS
+	GetWinMem32Version	@1
+	Global32Alloc		@2
+	Global32Realloc 	@3
+	Global32Free		@4
+	Global16PointerAlloc	@5
+	Global16PointerFree	@6
+	Global32CodeAlias	@7
+	Global32CodeAliasFree	@8
+	WEP                                     ;Internal

@@ -1,0 +1,16 @@
+# FindFile
+# look for the file in the {Path} path
+
+# first just try to open it normally
+
+if `exists -f "{1}"`
+  echo ¶""{1}"¶"
+  exit
+end
+
+for name in `echo {Path} | translate "," "¶n"`
+  if `exists -f "{name}{1}"`
+    echo ¶""{name}{1}"¶"
+    exit
+  end
+end

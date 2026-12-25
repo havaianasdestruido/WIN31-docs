@@ -1,0 +1,49 @@
+LIBRARY
+
+DESCRIPTION 'True type rasterizer'
+
+HEAPSIZE  1024
+STACKSIZE 4096
+
+DATA	SINGLE SHARED
+
+SEGMENTS
+  _TEXT32	       CLASS 'CODE'  SHARED
+  RING2CODE	       CLASS 'CODE'  SHARED
+  RING3CODE	       CLASS 'CODE'  SHARED
+
+
+EXPORTS
+  FONT_DRIVER_DISPATCH_TABLE = _fdheader
+
+; Only used to specify the number of params to pass
+
+FdLoadFontFile=FdLoadFontFile32         @100    4
+FdUnloadFontFile=FdUnloadFontFile32     @101    2
+FdQueryFaces=FdQueryFaces32             @102    12
+FdQueryMetrics=FdQueryMetrics32         @110    10
+FdOpenFontContext=FdOpenFontContext32   @103    4
+FdSetFontContext=FdSetFontContext32     @104    4
+FdCloseFontContext=FdCloseFontContext32 @105    2
+FdQueryFaceAttr=FdQueryFaceAttr32       @106    12
+FdQueryCharAttr=_FdQueryCharAttr32      @107    6
+FdClaimFontFile=FdClaimFontFile32       @108    2
+FdConvertFontFile=FdConvertFontFile32   @109    6
+
+
+;FdLoadFontFile       @100    4
+;FdUnloadFontFile     @101    2
+;FdQueryFaces         @102    12
+;FdQueryMetrics       @110    10
+;FdOpenFontContext    @103    4
+;FdSetFontContext     @104    4
+;FdCloseFontContext   @105    2
+;FdQueryFaceAttr      @106    12
+;FdQueryCharAttr      @107    6
+;FdClaimFontFile      @108    2
+;FdConvertFontFile    @109    6
+
+_localGS             @200
+
+IMPORTS
+	DOSR2STACKREALLOC=DOSCALLS.160

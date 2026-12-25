@@ -1,0 +1,31 @@
+The driver should be installed by the control panel program the first
+time. After that, if new versions of the driver have the same name, they
+can just be coppied to the windows directory, replacing the older version.
+
+The driver by itself supports about 30 diferent variations of the five
+fonts Roman, Sans Serif, Courier, Prestige, and Script.
+To use additional fonts, .pcm files must be
+present in the font directory, and WIN.INI must have some entries in the
+[EPSON-LQdrv] section. The entries are of the form:
+
+cartridge1=\epsonlq\ocr-b.pcm
+
+where the .pcm files named must exist in the \epsonlq directory and must
+correspond to fonts that have already been downloaded or are in the
+installed font cartridge. The following pcm files are available now:
+
+     OCR-B.PCM   ---   Ocr-b font
+
+Cartridge numbers can be in the range of 1 to 5 and can be in any order.
+The numbers are arbitrary and have nothing to do with the font number or
+with the order in which fonts were loaded.
+
+The [EPSON-LQdrv] section of WIN.INI is automatically created the first time
+the driver's dialog box is used. It has entries such as:
+Orient=0
+Height=03
+Width=04
+etc.
+
+The cartridge entries should follow these.
+

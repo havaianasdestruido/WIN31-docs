@@ -1,0 +1,17 @@
+#include <mindrvrc.h>
+#include "thinkjet.rcv"
+
+1      RC_TABLES   PRELOAD MOVEABLE         THINKJET.GPC
+
+1      RC_FONT     LOADONCALL DISCARDABLE  ELIT12.PFM
+2      RC_FONT     LOADONCALL DISCARDABLE  ELITCOMP.PFM
+3      RC_FONT     LOADONCALL DISCARDABLE  ELEXPCMP.PFM
+4      RC_FONT     LOADONCALL DISCARDABLE  ELITEXP.PFM
+
+
+STRINGTABLE
+
+BEGIN
+       1                  "HP ThinkJet (2225 C-D)"
+       257                "%d x %d"
+END

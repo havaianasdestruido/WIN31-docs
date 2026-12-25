@@ -1,0 +1,9 @@
+#define GETFILE			1
+#define GETDRIVE		2
+#define GETFOCUS		3
+#define GETCOUNT		4
+#define MULTIPLE		5
+#define LFN			6
+#define REFRESH			7
+#define REFRESHALL		8
+#define RELOAD			9

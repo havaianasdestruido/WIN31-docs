@@ -1,0 +1,98 @@
+
+Oh boy there's lots o' things to say!
+
+****************************************************************
+New modules:
+
+zeck.c - routines that interface with the rest of Help
+zeck.h - Zeck things
+zkcomp.c - Zeck compression stuff
+zkdeco.c - Zeck decompression stuff
+zkpatch.c - stuff that allows back patching of topic sizes and browse
+            sequences in a file that has been zecked.  Does not work
+            well at all.
+zksuppor.c - other stuff
+
+****************************************************************
+Zeck.c
+
+ZeckInit():
+  Sets up the global arrays that are needed for (de)compression.
+
+ZeckEnd():
+  Finishes up with Zecking.
+
+ZeckWriteTopic():
+  Compresses stuff and puts it to a buffer and eventually to disk.
+
+ZeckReadBlock():
+  Decompresses a block.
+
+ZeckPatch():
+  Back patches a value into a compressed topic - eg. topic size or 
+browse sequence
+
+****************************************************************
+Zkcomp.c
+
+How does Zeck compression work?
+
+  Zeck compression involves seeing if you can replace the current 
+string that you're considering with an offset and a length of a 
+similar string that you've encountered in the past 4K.  If not then
+the first byte of the string is output a new byte is added to the end
+of the string and we try again. The length of such a "match" is encoded 
+in 4 bits and represents a match length of between 3 and 18 (since 
+replacing a 1 or 2 byte match saves nothing).
+
+  Now the tricky part.  12 bits (4K) for an offset and 4 bits for a 
+length doesn't leave a bit to tell whether we've offset/length encoded
+or just output straight.  So there's a flag byte at the beginning of
+each group of 8 "units" to tell what to expect of these 8 units.  So, 
+each bunch of units (which is stored in rgbCodeBuf) can be between 
+9 bytes (1 flag and 8 bytes straight) and 17 bytes (1 flag and 8 
+offset/length pairs).
+
+  This implementation is quite different from BillHu's stuff on
+\\luau\slmro!src\compress\zk1 since he assumed you had ALL that you
+we're going to compress before you called the routine.  I wanted to be
+able to call with some stuff, compress until you had read all that you 
+had, leave and then come back when you had found more stuff to output.
+Note that this requires keeping the 72K! (qndNodes (64K), qndRoots and 
+qbRingBuf) around at all times.  Don't worry during decompression all
+you need is a 4K qbRingBuf.
+
+  Relating to the above paragraph, we have a problem with the first 18
+bytes.  The Zeck stuff can't start working until it has an entire 
+(18 byte) string to use for comparison so... the first 17 bytes in a 
+block are saved up in rgbStartBuf until Zeck can start.
+
+  The compression halts when there is no more stuff to read so we have
+to know where it failed (either reading in rgbStartBuf or reading in 
+qbRingBuf) so that we can continue at that point when compress()
+is called again.  I think this should work.
+
+  Since stuff is added to the end of the (18 byte long) string but 
+gets output from the beginning of the string this means that there is
+a delay between being read and being written.  So we have to be tricky
+to ensure that something isn't compressed if we don't want it to be 
+compressed. This happens when we want to back patch something later.
+The topic size bytes MUST NOT be embedded in some offset/length pair.
+We have to ensure that there are 4 bytes available when we go to 
+back patch.  Also because of the delay if we want to remember where the
+topic bytes are then we have to wait until they move to the beginning
+of the string.  This requires funky things which I doubt work right now.
+Also the way I've implemented things you cannot remember two no-compress
+locations within 18 bytes of each other.  Problem???
+
+  The reason for the TFA (Topic File address for back patching).  In
+order to back patch a 4 byte topic size we have to know not only where 
+it starts, disk block and offset, but also which unit it is within it's
+bunch so we know where we'll find the next flag byte.  I think we better
+make sure that a no-compress region doesn't cross a block boundary.
+
+  Compress() is the only public function in this module.  Compresses 
+stuff thats passed to it and puts it wherever WriteByte() puts it.
+ 
+
+

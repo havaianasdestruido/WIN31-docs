@@ -1,0 +1,66 @@
+; 7437 PS/2 Interface Adapter Card                 6/21/89
+; Adapter Description File
+; for 8 MSR version 4.1: EC 227919 or higher
+;
+; (c) Copyright IBM Corporation 1988, 1989
+;
+
+AdapterID 0FA74h
+
+AdapterName  "IBM 7437 Personal/370"
+
+NumBytes 3
+
+fixedresources
+        pos[0]=XXXXX00Xb
+        io 0330h-0337h
+        int 7
+
+nameditem
+        Prompt  "370 Memory Location"
+          Choice "D000 - D7FF"
+            pos[0]=XXXX000Xb
+            pos[1]=00001101b
+            mem 0d0000h-0d7fffh
+          Choice "C000 - C7FF"
+            pos[0]=XXXX000Xb
+            pos[1]=00001100b
+            mem 0c0000h-0c7fffh
+        Help
+        "You must select a 32K byte area which the PS/2 will use to access
+         370 processor memory.  It can be on any 64K boundary in PS/2 memory.
+         Under normal circumstances, select <D000 - D7FF>."
+
+nameditem
+        Prompt  "370 Communications Buffer Location"
+          Choice "C000 - C3FF"
+            pos[2]=00110000b
+            mem 0c0000h-0c3fffh
+          Choice "C400 - C7FF"
+            pos[2]=00110001b
+            mem 0c4000h-0c7fffh
+          Choice "C800 - CBFF"
+            pos[2]=00110010b
+            mem 0c8000h-0cbfffh
+          Choice "CC00 - CFFF"
+            pos[2]=00110011b
+            mem 0cc000h-0cffffh
+          Choice "D000 - D3FF"
+            pos[2]=00110100b
+            mem 0d0000h-0d3fffh
+          Choice "D400 - D7FF"
+            pos[2]=00110101b
+            mem 0d4000h-0d7fffh
+          Choice "D800 - DBFF"
+            pos[2]=00110110b
+            mem 0d8000h-0dbfffh
+          Choice "DC00 - DFFF"
+            pos[2]=00110111b
+            mem 0dc000h-0dffffh
+        Help
+        "You must select a 16K byte area which the PS/2 will use to access
+         the 370 Communications Buffer.  It can be on any 16K boundary in the
+         low 2 Megabytes of PS/2 memory.
+         Under normal circumstances, select <C000 - C3FF>."
+
+

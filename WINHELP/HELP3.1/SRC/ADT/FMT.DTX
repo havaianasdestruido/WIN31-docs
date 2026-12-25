@@ -1,0 +1,36 @@
+_subsystem( FMT )
+
+Design document for FMT Module
+
+
+Definition of module:
+
+This module implements a cache of FMs.	By using it, several references
+ to the same FM can be kept without the space overhead of storing the FM
+each time.
+
+
+Owner:    John Schwabacher
+
+Status:   Not released
+
+Files:
+   src\adt\fmt.c inc\fmt.h
+
+
+The FMT module is currently used only in History and Back (both in WINAPP).
+
+The FM cache is implemented as a dynamically resized array of FMs.
+Rather than copying the FM to a local buffer each time an FM is looked
+up, a pointer into the table is returned.  This places some demands on
+the user:
+1.  Don't modify this FM: others may be using it.
+2.  When you are done using the FM, call UnlockFmt().  This will unlock
+    the handle containing the FM array.
+
+A reference count to the FMT module is kept:  when the last user calls
+RcFiniFmt(), all memory is freed.
+
+There's really no reason this module couldn't be generalized to cache
+any relatively large object (note I assume fixed size, but this could
+be worked around too, if need be (e.g. for a string table)).

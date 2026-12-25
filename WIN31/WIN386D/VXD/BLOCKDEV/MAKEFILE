@@ -1,0 +1,50 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VHD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = BLOCKDEV
+VERSION     = 3.10
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+bddebug.obj bddebug.lst: bddebug.asm ..\..\include/blockdev.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+bdint13.obj bdint13.lst: bdint13.asm ..\..\include/int13.inc bdlocal.inc \
+	 ..\..\include/blockdev.inc ..\..\include/opttest.inc \
+	 ..\..\include/vtd.inc ..\..\include/debug.inc ..\..\include/vmm.inc
+
+bdtext.obj bdtext.lst: bdtext.asm ..\..\include/vmm.inc
+
+blockdev.obj blockdev.lst: blockdev.asm bdlocal.inc ..\..\include/blockdev.inc \
+	 ..\..\include/power.inc ..\..\include/int13.inc \
+	 ..\..\include/smartdrv.inc ..\..\include/sysinfo.inc \
+	 ..\..\include/vdmad.inc ..\..\include/vpicd.inc \
+	 ..\..\include/opttest.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  bddebug.obj bdint13.obj bdtext.obj blockdev.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\BLOCKDEV.386: BLOCKDEV.def version   $(OBJS)
+        $(LINK) @<<
+bddebug.obj+bdint13.obj+bdtext.obj+blockdev.obj
+$(ROOT)\BLOCKDEV.386 $(LFLAGS)
+BLOCKDEV.map
+
+BLOCKDEV.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\BLOCKDEV.386

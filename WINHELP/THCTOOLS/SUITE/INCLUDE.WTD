@@ -1,0 +1,31 @@
+'Check and see if this file has already been included
+'If not then include it
+'$ifNdef ISINCLUDED
+
+'Include.SCR 
+'This file includes all files.
+
+
+
+'$include 'WINKERN.INC'
+'$include 'WINAPI.INC'
+'$include 'WINGDI.INC'
+'$include 'WINUSER.INC'
+
+'$DEFINE WATT
+'$include 'watt.inc'
+
+'$include 'global.wtd'
+'$include 'strings.wtd'
+'$include 'comsupor.wtd'
+'$include 'common.wtd'
+
+'$IFNDEF NOTRAP
+   '$include 'trap.wtd'
+   '$include 'cwtrap.inc'
+'$ENDIF
+
+'$EndIF
+
+'Add symbol so that this file can't be included again
+'$DEFINE ISINCLUDED

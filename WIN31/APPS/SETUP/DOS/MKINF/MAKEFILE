@@ -1,0 +1,16 @@
+cswitch = -c -G2
+linksw  =
+
+!ifdef DEBUG
+cswitch = $(cswitch) -DDEBUG -Zi
+linksw  = $(linksw) /MAP /LI /CO
+!endif
+
+mkinf.exe:  mkinf.obj support.obj
+    link $(linksw) mkinf support,mkinf;
+
+mkinf.obj:  mkinf.c mkinf.h support.h
+    cl $(cswitch) mkinf.c
+
+support.obj:  support.c mkinf.h support.h
+    cl $(cswitch) support.c

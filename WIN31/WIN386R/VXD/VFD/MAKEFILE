@@ -1,0 +1,39 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VFD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = VFD
+VERSION     = 2.00
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vfd.obj vfd.lst: vfd.asm ..\..\include/vpicd.inc ..\..\include/debug.inc \
+	 ..\..\include/vdmad.inc ..\..\include/vtd.inc ..\..\include/vmm.inc
+
+vfdmsg.obj vfdmsg.lst: vfdmsg.asm ..\..\include/vmm.inc
+
+OBJS =  vfd.obj vfdmsg.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VFD.386: VFD.def version   $(OBJS)
+        $(LINK) @<<
+vfd.obj+vfdmsg.obj
+$(ROOT)\VFD.386 $(LFLAGS)
+VFD.map
+
+VFD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VFD.386

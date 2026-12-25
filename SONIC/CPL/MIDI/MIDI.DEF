@@ -1,0 +1,27 @@
+LIBRARY		MIDI
+DESCRIPTION 'midimapper:MIDI Mapper'
+EXETYPE		WINDOWS
+PROTMODE
+
+CODE		MOVEABLE DISCARDABLE LOADONCALL
+DATA            SINGLE MOVEABLE PRELOAD
+
+HEAPSIZE        0
+
+SEGMENTS
+        _INIT   MOVEABLE DISCARDABLE PRELOAD
+	_FIX	MOVEABLE DISCARDABLE PRELOAD
+
+EXPORTS
+	WEP
+	CPlApplet		@1
+;	MainBox			@2
+;	SetupBox		@4
+;	PatchBox		@5
+;	KeyBox			@6
+;	PropBox			@7
+;	EnumFunc		@8
+;	FSetupEnumPortsFunc	@9
+;	ArrowControlProc	@10
+        DriverProc              @11
+        modMessage              @12

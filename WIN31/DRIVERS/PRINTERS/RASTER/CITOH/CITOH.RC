@@ -1,0 +1,6 @@
+#include "printer.h"
+#include "resource.h"
+
+1      MYFONT	 Elite12.fnt
+
+#include "printer.rc"

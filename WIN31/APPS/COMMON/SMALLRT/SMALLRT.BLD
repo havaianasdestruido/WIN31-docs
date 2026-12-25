@@ -1,0 +1,13 @@
+smallrt.lib/p:16
+y
++nocrt&
++lmul&
++ldiv&
++lrem&
++uldiv&
++ulrem&
++lshl&
++lshr&
++ulshr&
++llrot&
++lrrot;

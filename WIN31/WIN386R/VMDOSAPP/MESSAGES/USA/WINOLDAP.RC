@@ -1,0 +1,470 @@
+#include "style.h"
+#include "menu.h"
+#include "winoldap.rcv"
+
+/*************************************************************************
+ *
+ *   Cursors and Icons
+ *
+ *   (C) Copyright MICROSOFT Corp. 1986-1990
+ *
+ *   ************* MICROSOFT CONFIDENTIAL ******************
+ *
+ */
+
+DOSICO	      ICON    WINOLDAP.ICO
+
+/*************************************************************************
+ *
+ *   Dialogs
+ *
+ */
+
+/*
+BeginMsg
+ *
+ * This is the template for the parameters dialog that comes up if ? is
+ *	specified in the parameters field of the PIF file.
+ *
+ */
+DID_PARAMETERS DIALOG 35, 35, 206, 48
+STYLE  WS_POPUP | WS_CAPTION | DS_MODALFRAME | WS_VISIBLE | WS_SYSMENU
+CAPTION ""
+FONT 8,"HELV"
+BEGIN
+    RTEXT	"Parameters",	      200,  4,	8,  40,  8
+    EDITTEXT		      PARM_PARAMS, 48,	6, 154, 12, WS_TABSTOP | WS_GROUP | ES_AUTOHSCROLL
+    DEFPUSHBUTTON  "OK"     ,		1, 87, 24,  32, 14, WS_TABSTOP | WS_GROUP
+END
+/*
+EndMsg
+ */
+
+/*
+ * NOTE: This dialog cannot be converted to a message box because the text
+ *	 is longer than 254 chracters.
+ *
+BeginMsg
+ *
+ * This is the template for the dialog that comes up if you select TERMINATE
+ *	in the settings dialog.
+ *
+ */
+DID_DESTROY DIALOG 13, 20, 190, 164
+CAPTION ""
+STYLE WS_VISIBLE | WS_CAPTION | WS_POPUP | DS_MODALFRAME | WS_SYSMENU
+FONT 8,"HELV"
+BEGIN
+   LTEXT "WARNING!"					 ,100, 32, 10, 168, 10
+   LTEXT "Use the Terminate button only as a last resort",200, 32, 20, 168, 10
+   LTEXT "to quit an application that has stopped"	 ,300, 32, 30, 168, 10
+   LTEXT "responding to the system."			 ,400, 32, 40, 168, 10
+   LTEXT "To quit an application, use the application's" ,500, 32, 55, 168, 10
+   LTEXT "quit or exit command."			 ,600, 32, 65, 168, 10
+   LTEXT "*"						 ,900, 32, 80,	 8, 10
+   LTEXT "Choose Cancel to return to your non-" 	 ,910, 40, 80, 160, 10
+   LTEXT "Windows application." 			 ,920, 40, 90, 160, 10
+   LTEXT "*"						 ,930, 32,105,	 8, 10
+   LTEXT "Choose the OK button to terminate this"	 ,940, 40,105, 160, 10
+   LTEXT "application. You will lose any unsaved"	 ,950, 40,115, 160, 10
+   LTEXT "information in this application."		 ,960, 40,125, 160, 10
+   ICON  IDI_HAND					 ,970,	7, 14,	16, 21
+   DEFPUSHBUTTON    "Cancel"				 ,  2, 99,144,	32, 14, WS_TABSTOP|WS_GROUP
+   PUSHBUTTON	    "OK"				 ,  1, 59,144,	32, 14, WS_TABSTOP
+END
+/*
+EndMsg
+ */
+
+/*
+BeginMsg
+ *
+ * This is the template for the dialog that comes up on device contention
+ *
+ */
+DID_CONTENTION DIALOG 12, 28, 194, 92
+CAPTION "Device Conflict"
+STYLE WS_BORDER | WS_CAPTION | DS_MODALFRAME | WS_POPUP | WS_SYSMENU
+FONT 8,"HELV"
+BEGIN
+   RADIOBUTTON "Windows"				    , CONT_APP1, 50,  5, 136, 12, WS_TABSTOP|WS_GROUP
+   RADIOBUTTON "Windows"				    , CONT_APP2, 50, 20, 136, 12
+   LTEXT "These applications both tried to use the"	    ,	    400,  7, 38, 146, 10
+   LTEXT "        "					    ,  CONT_DEV,154, 38,  34, 10
+   LTEXT "device.  Only one of them may use it at a time."  ,	    500,  7, 48, 171, 10
+   LTEXT "Please select the one you want to use the device.",	    600,  7, 58, 182, 10
+   ICON  IDI_EXCLAMATION				    ,	    700, 11,  7,  20, 23
+   DEFPUSHBUTTON       "OK"				    ,	      1, 81, 72,  32, 14, WS_TABSTOP|WS_GROUP
+END
+/*
+EndMsg
+ */
+
+/*
+BeginMsg
+ *
+ * This is the template for the settings dialog
+ *
+ */
+DID_SETTINGS DIALOG  9, 27, 190, 141
+CAPTION ""
+STYLE WS_VISIBLE | WS_CAPTION | WS_POPUP | DS_MODALFRAME | WS_SYSMENU
+FONT 8,"HELV"
+BEGIN
+   DEFPUSHBUTTON "OK",		      SETT_OK,	55, 120,  32,  14, WS_TABSTOP|WS_GROUP
+   PUSHBUTTON	 "Cancel",	     SETT_CAN,	97, 120,  32,  14, WS_TABSTOP
+   GROUPBOX	 "Display Options",	 2000,	10,  11,  75,  45, WS_GROUP
+   RADIOBUTTON	 "&Window",	    SETT_WIND,	15,  23,  64,  12, WS_TABSTOP|WS_GROUP
+   RADIOBUTTON	 "F&ull Screen",    SETT_FSCN,	15,  35,  64,  12
+   GROUPBOX	 "Tasking Options",	 3000,	10,  62,  75,  43, WS_GROUP
+   CHECKBOX	 "E&xclusive",	    SETT_EXCL,	15,  75,  54,  12, WS_TABSTOP|WS_GROUP
+   CHECKBOX	 "&Background",     SETT_BACK,	15,  87,  57,  12
+   GROUPBOX	 "Special",		 4000,	92,  62,  83,  33, WS_GROUP
+   PUSHBUTTON	 "&Terminate...",   SETT_TERM, 106,  74,  57,  14, WS_TABSTOP|WS_GROUP
+   GROUPBOX	 "Priority",		 5000,	93,  11,  83,  45, WS_GROUP
+   LTEXT	 "&Foreground:",	 6000,	97,  24,  44,  10
+   EDITTEXT			    SETT_FPRI, 143,  23,  28,  12, WS_TABSTOP|WS_GROUP
+   LTEXT	 "B&ackground:",	 7000,	97,  39,  44,  10
+   EDITTEXT			    SETT_BPRI, 143,  38,  28,  12
+END
+/*
+EndMsg
+ */
+
+/*************************************************************************
+ *
+ *   Menus
+ *
+ */
+
+ID_WOMENU  MENU PRELOAD
+BEGIN
+  MENUITEM    "Mar&k",	      cmMark
+  MENUITEM    "Cop&y\tEnter", cmCopy
+  MENUITEM    "&Paste",       cmPaste
+  MENUITEM    "Scro&ll",      cmScroll
+END
+
+/*************************************************************************
+ *
+ *   Strings
+ *
+ */
+STRINGTABLE PRELOAD
+BEGIN
+/*  NOTE: ALL OF THESE STRINGS MUST BE < msgMax BYTES IN LENGTH (see tty.inc) */
+/* errors */
+/*
+BeginMsg
+ *
+ * These are the VMDOSAPP originated error message box texts
+ *
+ */
+    /*
+     * Occurs when the grabber encounters an application that is running
+     *	  in an unsupported (in a window) video mode.
+     */
+    msgNotWind, "This application cannot run in a window due to the way it uses the display.
+\r\rRun the application in a full screen."
+    /*
+     * Occurs when you try to ALT-ENTER or change the state via settings
+     *	  while a selection or scroll command is in progress. The application
+     *	  is suspended during this time. Hit ESC or Control-C to get out of
+     *	  these modes.
+     */
+    msgCanDisp, "Cannot switch to a full screen.
+\r\rCancel your selection or scroll command before switching to a full screen."
+    /*
+     * Occurs when the application does some not allowed horrible thing that
+     *	  means it can no longer be allowed to run.
+     *
+     * There are 7 of these messages which map to different cases. The first,
+     *	msgCrash, is the "default" crash message. NOTE THE SPECIAL CASE
+     *	FOR msgCrash7, msgCrash8 and that there is no message for msgCrash6.
+     *
+     */
+    msgCrash, "This application has violated system integrity and will be terminated.
+\r\rQuit all applications, quit Windows, and then restart your computer."
+
+    msgCrash1, "This application has violated system integrity due to execution of a privileged instruction and will be terminated.
+\r\rQuit all applications, quit Windows, and then restart your computer."
+    msgCrash1ok, "This application has violated system integrity due to execution of a privileged instruction and will be terminated.
+\r\rIt is recommended that you save all your changed data as soon as possible."
+
+    msgCrash2, "This application has violated system integrity due to execution of an invalid instruction and will be terminated.
+\r\rQuit all applications, quit Windows, and then restart your computer."
+    msgCrash2ok, "This application has violated system integrity due to execution of an invalid instruction and will be terminated.
+\r\rIt is recommended that you save all your changed data as soon as possible."
+
+    msgCrash3, "This application has violated system integrity due to an invalid page fault and will be terminated.
+\r\rQuit all applications, quit Windows, and then restart your computer."
+    msgCrash3ok, "This application has violated system integrity due to an invalid page fault and will be terminated.
+\r\rIt is recommended that you save all your changed data as soon as possible."
+
+    msgCrash4, "This application has violated system integrity due to an invalid general protection fault and will be terminated.
+\r\rQuit all applications, quit Windows, and then restart your computer."
+    msgCrash4ok, "This application has violated system integrity due to an invalid general protection fault and will be terminated.
+\r\rIt is recommended that you save all your changed data as soon as possible."
+
+    msgCrash5, "This application has violated system integrity due to an invalid fault and will be terminated.
+\r\rQuit all applications, quit Windows, and then restart your computer."
+    msgCrash5ok, "This application has violated system integrity due to an invalid fault and will be terminated.
+\r\rIt is recommended that you save all your changed data as soon as possible."
+    /*
+     * msgCrash6,  NO MESSAGE FOR msgCrash6
+     *
+     * SPECIAL TRANSLATION NOTE:
+     *	  The first byte of these 5 messages is an OFFSET that defines where
+     *	  to place the 8 character device name, or ugly TSR name. This byte,
+     *	  the offset byte, is offset 0, thus the first byte of the actual
+     *	  message is offset 1.
+     *
+     *	  ex:  "\047This is the message, device goes here xxxxxxxx"
+     *		   |______________________________________^
+     *
+     *	  NOTE THAT THE NUMERIC VALUE IS IN OCTAL!
+     *
+     */
+    msgCrash7, "\052This application has been stopped by the          device.
+\r\rQuit all applications, quit Windows, and then restart your computer."
+    msgCrash7ok, "\052This application has been stopped by the          device.
+\r\rIt is recommended that you save all your changed data as soon as possible."
+
+    msgCrash8, "\052This application has been stopped by the          device because of invalid hardware manipulation.
+\r\rQuit all applications, quit Windows, and then restart your computer."
+    msgCrash8ok, "\052This application has been stopped by the          device because of invalid hardware manipulation.
+\r\rIt is recommended that you save all your changed data as soon as possible."
+
+    msgUglyTsr, "\070You cannot start a non-Windows application because the xxxxxxxx TSR is loaded.
+\r\rYou must remove this TSR from your system before you can run any non-Windows applications."
+    /*
+     * Occurs when the grabber has a problem painting the application in a
+     *	 window. With 3.00 you will have to work VERY HARD to get this occur.
+     */
+    msgNoPaint, "Insufficient memory to display the application.
+\r\rQuit one or more Windows applications, decrease the size of the application's window, or switch the application to a full screen by pressing ALT+ENTER."
+    msgNoPaintnc, "Insufficient memory to display the application.
+\r\rDecrease the size of the application's window, free up disk space, or switch the application to full screen by pressing ALT+ENTER."
+    /*
+     *	Occurs when an attempt to suspend (for selection activity) fails
+     */
+    msgSuspErr, "Cannot suspend application at this time.
+\r\rWait a while and try again."
+    /*
+     *	Occurs when an attempt to resume (after selection activity) or in low
+     *	  memory sits of certain types
+     */
+    msgResmErr, "Not enough memory to run the application.
+\r\rQuit one or more applications, or free up disk space, to increase available memory. Then try again."
+    msgResmErrnc, "Cannot run the application.
+\r\rYou will have to terminate this application."
+    /*
+     *	Occurs when a paste cannot take place due to lack of memory
+     */
+    msgNoClip,	"Cannot paste.
+\r\rQuit one or more Windows applications, or free up disk space, to increase available memory. Then try again."
+    msgNoClipnc,  "Cannot paste.
+\r\rInsufficient memory to perform the paste."
+    /*
+     *	Occurs when there is an error on the APP exec which is not insufficient
+     *	   memory
+     */
+    msgNoExec, "Cannot start application."
+    /*
+     *	Occurs when the initial dir field in a PIF file is bad
+     */
+    msgBadDir, "Start-up directory not found.
+\r\rCheck the application's program information file (PIF) to ensure the directory is correctly specified."
+    /*
+     *	Occurs when you do a Windows system Exit but a enable close app
+     *	    is still running
+     */
+    msgActive2, "Application still active.
+\r\rChoose OK to end it."
+    /*
+     *	Occurs when you do a Windows system Exit but a non-enable close app
+     *	    is still running
+     */
+    msgActive, "Application still active.
+\r\rQuit the application before quitting Windows."
+    /*
+     *	Some sort of error occured during a paste
+     */
+    msgPasteErr, "Error during paste.
+\r\rPaste cancelled."
+    /*
+     *	Occurs when you try to start an old app under Windows, but Windows
+     *	    is not running in the correct VM (user is trying to start an
+     *	    old app in a windows which is running in a VM under WIN386).
+     */
+    msgBadSys, "Windows not set up correctly.
+\r\rRun the Windows Setup program again or run Windows in standard mode."
+    /*
+     *	The insuff memory message which is used in about 1,000,000 different
+     *	    cases.
+     */
+    msgNoMem, "Insufficient memory to run application.
+\r\rQuit one or more applications, or free up disk space, to increase available memory. Then try again."
+    msgNoMemnc, "Insufficient memory to run this application."
+    /*
+     *	Trying to PASTE but no TEXT in Clipboard.
+     */
+    msgBadPaste, "There is no text in the Clipboard."
+    /*
+     *	Version mismatch
+     */
+    msgBadVer, "Incorrect system version.
+\r\rRun the Windows Setup program again."
+    /*
+     *	Grabber and VDD do not match (user is being a hosebag....)
+     */
+    msgBadDisplay, "386 System display type mismatch."
+    /*
+     *	File (usually executable) is not found.
+     */
+    msgNoFile, "Cannot find file.
+\r\rCheck to ensure the path and filename are correct."
+    /*
+     *	File (usually executable) couldn't be opened due to access denied
+     */
+    msgNoAccess, "Cannot access the file at this time.
+\r\rMake sure the file is not in use by another program, and is a valid program file."
+    /*
+     *	File (usually executable) couldn't be opened due to lack of FILES=
+     */
+    msgNoHandles, "Insufficient file handles.
+\r\rIncrease the FILES= value in CONFIG.SYS."
+    /*
+     *	File (usually executable) couldn't be opened due to sharing violation
+     */
+    msgShare, "Sharing violation.
+\r\rMake sure the file is read only."
+    /*
+     *	A hot key define didn't work. Not enough mem is usual cause.
+     */
+    msgBadHtKy, "Not enough memory to define the shortcut key for one of your applications.
+\r\rQuit one or more applications, or free up disk space, to increase available memory."
+    msgBadHtKync, "Cannot define the shortcut key for one of your applications.
+\r\rChange the shortcut key that is causing the problem."
+    /*
+     *  Not enough memory for the font list
+     */
+    msgNoMemFontList, "Not enough memory is available to construct the font list.
+\r\rQuit one or more applications, or free up disk space, to increase available memory. Then try again."
+
+    /*
+     *	The ICON set up didn't work. Not enough mem is usual cause.
+     */
+    msgIconProb, "Cannot set up the custom application icon.
+\r\rQuit one or more applications, or free up disk space, to increase available memory. Then try again."
+    msgIconProbnc, "Insufficient memory to set up a custom icon."
+    /*
+     * The following messages are the extended insufficient memory messages
+     *
+     *	NOTE THE SPECIAL CASE FOR msgExtMem8
+     *
+     */
+    msgExtMem1, "Insufficient memory for application's required space.
+\r\rDecrease PIF KB Required, or quit one or more applications, or free up disk space, to increase available memory. Then try again."
+    msgExtMem1nc, "Insufficient memory for application's required space.
+\r\rDecrease PIF KB Required, and try again."
+    msgExtMem2, "The KB Required value is too large.
+\r\rDecrease PIF KB Required."
+    msgExtMem3, "Insufficient memory for application's required XMS memory.
+\r\rDecrease PIF XMS KB Required, or quit one or more applications, or free up disk space, to increase available memory. Then try again."
+    msgExtMem3nc, "Insufficient memory for application's required XMS memory.
+\r\rDecrease PIF XMS KB Required, and try again."
+    msgExtMem4, "Insufficient memory for application's required EMS memory.
+\r\rDecrease PIF EMS KB Required, or close one or more applications, or free up disk space, to increase available memory. Then try again."
+    msgExtMem4nc, "Insufficient memory for application's required EMS memory.
+\r\rDecrease PIF EMS KB Required, and try again."
+    msgExtMem5, "Insufficient memory for application's high MS-DOS memory.
+\r\rQuit one or more applications, or free up disk space, to increase available memory. Then try again."
+    msgExtMem5nc, "Insufficient memory for application's high MS-DOS memory.
+\r\rYou cannot run this application."
+    msgExtMem6, "Insufficient memory for application's required video memory.
+\r\rChange PIF Video Memory, quit one or more applications, or free up disk space, to increase available memory. Then try again."
+    msgExtMem6nc, "Insufficient memory for application's required video memory.
+\r\rChange PIF Video Memory, and try again."
+    msgExtMem7, "Insufficient memory to start this application.
+\r\rClose one or more applications, or free up disk space, to increase available memory. Then try again."
+    msgExtMem7nc, "Insufficient memory to start this application.
+\r\rYou cannot run this application."
+    /*
+     *	SPECIAL TRANSLATION NOTE:
+     *	  The first byte of these messages is an OFFSET that defines where to
+     *	  place the 8 character device name. This byte, the offset byte, is
+     *	  offset 0, thus the first byte of the actual message is offset 1.
+     *
+     *	  ex:  "\047This is the message, device goes here xxxxxxxx"
+     *		  |_______________________________________^
+     *
+     *	  NOTE THAT THE NUMERIC VALUE IS IN OCTAL!
+     *
+     */
+    msgExtMem8, "\035Insufficient memory for the          device to start this application.
+\r\rQuit one or more applications, or free up disk space, to increase available memory. Then try again."
+    msgExtMem8nc, "\035Insufficient memory for the          device to start this application.
+\r\rYou cannot run this application."
+/*
+EndMsg
+ */
+/* just menu items */
+    cmControl,	"Se&ttings..."
+    cmEdit,	"&Edit"
+    cmFont,	"&Fonts..."
+    cmWinMouse	"&Mouse"
+
+/* menu items and caption diddles */
+    cmScroll,	"Scro&ll"
+    cmMark,	"Mar&k"
+    cmPaste,	"&Paste"
+/* Just caption diddles */
+    cmSelect,	"Select"
+    cmInactive, "Inactive"
+/* Menu items that replace the standard ones. These don't have the accelerators */
+    0xF120	"&Restore"	    /* Value == SC_RESTORE */
+    0xF010	"&Move" 	    /* Value == SC_MOVE */
+    0xF000	"&Size" 	    /* Value == SC_SIZE */
+    0xF020	"Mi&nimize"	    /* Value == SC_MINIMIZE */
+    0xF030	"Ma&ximize"	    /* Value == SC_MAXIMIZE */
+    0xF060	"&Close"	    /* Value == SC_CLOSE */
+/*
+BeginDoc
+ *
+ * This [386ENH] SYSTEM.INI variable controls the automatic COMMAND.COM
+ *   environment size setting. It allows all runs of COMMAND.COM to have a
+ *   setting of the environment size (like /e:xxxx does on SHELL= in
+ *   CONFIG.SYS). Please NOTE that runs of .BAT files are also runs of
+ *   COMMAND.COM, so this setting applies to batch files as well.
+ *
+ *   Example:
+ *	[NonWindowsApp]
+ *	CommandEnvSize=512
+ *
+ *   This variable effects only:
+ *	o runs of COMMAND.COM (and thus to .BAT files as well)
+ *	o runs which do not already include an environment parameter in the args
+ *	o MS-DOS versions >= 3.20 (this setting is ALWAYS 0 on MS-DOS < 3.20)
+ *
+ *   The setting is a number which equals the size in bytes for the
+ *   environment (same as /e parameter of COMMAND.COM).
+ *
+ *   Setting of 0 (this is the default) turns this feature off.
+ *
+ *   Values must be 0, or >= 160 and <= 32768. Invalid values will result
+ *   in a round up to 160, or a round down to 32768. Note that if this setting
+ *   is less than the current size of the actual environment, the feature will
+ *   be effectively disabled (will act like a setting of 0).
+ *
+ */
+    psCmdEnv	"CommandEnvSize"
+/*
+EndDoc
+ */
+
+END
+
+#include "fontdlg.h"
+
+#include "fontdlg.dlg"

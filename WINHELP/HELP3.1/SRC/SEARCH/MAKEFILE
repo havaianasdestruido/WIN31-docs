@@ -1,0 +1,120 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989-1990.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Search
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#		     Changes for new makefile structure
+# 25-Jan-1991 DavidFe   Added Mac build targets
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: search.def
+!ENDIF
+
+# SEARCHOBJ_WIN - object files which make up search for windows build
+#
+SEARCHOBJ_WIN	= $(WINLIBDIR)\search.obj
+
+SEARCHOBJ_MAC   = $(MACLIBDIR)\search.obj
+
+!IFDEF PROJECT
+# targets
+#
+#   search:
+#
+search.def: search
+
+!IF !$(MAC)
+# win setup
+search: search.win
+!ELSE
+# mac setup
+search: search.mac
+!ENDIF
+
+search.win: environ $(WINLIBDIR)\search.lib
+search.mac: environ $(MACLIBDIR)\search.lib
+
+$(WINLIBDIR)\search.lib:  $(SEARCHOBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\search.lib: $(SEARCHOBJ_MAC)
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(SEARCHmac) >> $(HELPDIR)\makefile.lst
+
+# object file dependencies & non-standard build commands
+#
+$(WINLIBDIR)\search.obj:	$(SEARCH)\search.c h_search.win h_assert.win
+
+$(MACLIBDIR)\search.obj:        $(SEARCH)\search.c h_search.mac h_assert.mac
+
+# inference rules
+#
+{$(SEARCH)}.c{$(WINLIBDIR)}.obj:
+	cd $(SEARCH)
+        $(CC) $(CFLAGS_WIN) -I$(HELPDIR)\src\hc -Fo$@ $(BROWSE_WIN)
+
+{$(SEARCH)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(SEARCHmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+!ENDIF
+
+!IFDEF CLEAN
+# cleaning target
+#
+search.def: search.cln
+
+search.cln:
+	-del $(WINLIBDIR)\search.lib
+	-del $(SEARCHOBJ_WIN)
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+search.def: search.tls
+search.tls:
+	@echo search: no search tools
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+search.def: search.tst
+
+search.tst:
+	@echo search: currently no search tests
+!ENDIF

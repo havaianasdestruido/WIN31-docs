@@ -1,0 +1,230 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989-1990.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for FileSystem Manager
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#		     Change to new makefile setup 26-Feb-1990 LeoN
+# 25-Jan-1991 DavidFe   Added Mac build targets
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: fs.def
+!ENDIF
+
+# FSOBJ_WIN - object files which make up the windows fs
+# FSOBJ_OS2 - object files which make up the os2 fs
+# FSOBJ_MAC - object files which make up the mac fs
+#
+FSOBJ_WIN   = $(WINLIBDIR)\fscreate.obj\
+	      $(WINLIBDIR)\fsmisc.obj\
+	      $(WINLIBDIR)\fsopen.obj\
+	      $(WINLIBDIR)\fsread.obj\
+              $(WINLIBDIR)\fswrite.obj
+
+FSOBJ_OS2   = $(FSOBJ_WIN:winlib=os2lib)
+
+FSOBJ_MAC   = $(FSOBJ_WIN:winlib=maclib)
+
+FS_TOOLS    = $(BINDIR)\fsls.exe\
+	      $(BINDIR)\fscat.exe\
+	      $(BINDIR)\fsput.exe\
+	      $(BINDIR)\fsrm.exe\
+	      $(BINDIR)\btdump.exe\
+	      $(BINDIR)\fsfree.exe\
+	      $(BINDIR)\btsmush.exe\
+	      $(BINDIR)\dumpann.exe\
+              $(BINDIR)\kw.exe
+
+!IFDEF PROJECT
+# targets
+#
+fs.def: fs
+
+!IF !$(MAC)
+# win and os/2 setup
+fs: fs.win fs.os2
+!ELSE
+# mac setup
+fs: fs.mac
+!ENDIF
+
+fs.win: environ $(WINLIBDIR)\fs.lib
+fs.os2: environ $(OS2LIBDIR)\fs.lib
+fs.mac: environ $(MACLIBDIR)\fs.lib
+
+!ENDIF
+
+$(WINLIBDIR)\fs.lib: $(FSOBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(BINDIR)\fs.dll: $(FSOBJ_WIN) $(FS)\fs.def $(FS)\fsdll.obj $(FS)\libinit.obj \
+		  $(WINLIBDIR)\fs.lib $(WINLIBDIR)\btree.lib
+        $(LINK) $(LFLAGS)/NOD/ALIGN:16 @<<
+        libinit.obj+
+        fsdll.obj,
+        fs.dll,
+        fs,
+	$(WINLIBDIR)\fs.lib $(WINLIBDIR)\winlayer.lib mlibw mlibcew $(WINLIBDIR)\btree.lib,
+        fs.def
+<<
+
+$(BINDIR)\fs.lib: $(FS)\fs.def
+	implib $(BINDIR)\fs.lib $(FS)\fs.def
+
+$(OS2LIBDIR)\fs.lib: $(FSOBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\fs.lib:: $(FSOBJ_MAC)
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(FSmac) >> $(HELPDIR)\makefile.lst
+
+$(MACLIBDIR)\fs.lib:: $(FS)\fspriv.h
+        ! echo $? >> $(HELPDIR)\copy.lst
+
+# object file dependencies & non-standard build commands
+#
+$(FSOBJ_WIN): $(FSINC)	$(FS)\fspriv.h h_assert.win h_btree.win h_fs.win \
+			h_llfile.win h_mem.win
+
+$(FSOBJ_OS2): $(FSINC)	$(FS)\fspriv.h h_assert.os2 h_btree.os2 h_fs.os2 \
+			h_llfile.os2 h_mem.os2
+
+$(FSOBJ_MAC): $(FSINC)	$(FS)\fspriv.h h_assert.mac h_btree.mac h_fs.mac \
+			h_llfile.mac h_mem.mac
+
+# inference rules
+#
+{$(FS)}.c{$(WINLIBDIR)}.obj:
+	cd $(FS)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(FS)}.c{$(OS2LIBDIR)}.obj:
+	cd $(FS)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+{$(FS)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(FSmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+!IFDEF CLEAN
+# cleaning target
+#
+fs.def: fs.cln
+
+fs.cln:
+    -$(COMSPEC) /c <<fsclean.$(BAT)
+del $(WINLIBDIR)\fs.lib
+del $(OS2LIBDIR)\fs.lib
+del $(FSOBJ_WIN: =^
+del )
+del $(FSOBJ_OS2: =^
+del )
+del $(FS_TOOLS: =^
+del )
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+fs.def: fs.tls
+
+fs.tls: $(FS_TOOLS)
+
+# object file dependencies & non-standard build commands
+#
+HLIBS			= $(OS2LIBDIR)\os2layer.lib \
+			  $(OS2LIBDIR)\btree.lib \
+			  $(OS2LIBDIR)\fs.lib
+
+$(OS2LIBDIR)\fscat.obj:     h_fs.os2 h_mem.os2 h_llfile.os2
+$(OS2LIBDIR)\fsfree.obj:    h_fs.os2 h_mem.os2 h_llfile.os2
+$(OS2LIBDIR)\fsput.obj:     h_fs.os2 h_mem.os2 h_llfile.os2
+$(OS2LIBDIR)\fsrm.obj:	    h_fs.os2 h_mem.os2 h_llfile.os2
+$(OS2LIBDIR)\fsls.obj:	    h_fs.os2 h_mem.os2 h_llfile.os2
+$(OS2LIBDIR)\dumpann.obj:   h_fs.os2 h_mem.os2 h_llfile.os2
+$(OS2LIBDIR)\bb.obj:	    h_btree.os2 h_str.os2 $(FS)\kw.inc $(FS)\num.inc
+$(OS2LIBDIR)\bbb.obj:	    h_btree.os2 h_assert.os2 h_llfile.os2
+$(OS2LIBDIR)\bug.obj:	    h_btree.os2 $(FS)\strings.inc $(FS)\num.inc
+$(OS2LIBDIR)\btdump.obj:    h_btree.os2 h_fs.os2 h_assert.os2 $(BTREE)\btpriv.h
+$(OS2LIBDIR)\btsmush.obj:   h_btree.os2 h_fs.os2 h_assert.os2 h_llfile.os2 h_str.os2
+$(OS2LIBDIR)\kw.obj:        h_btree.os2 h_fs.os2 h_assert.os2 h_llfile.os2 h_str.os2 $(FS)\fspriv.h
+
+
+$(BINDIR)\fscat.exe:	    $(OS2LIBDIR)\fscat.obj $(HLIBS) $(FSOBJ_OS2)
+$(BINDIR)\fsfree.exe:	    $(OS2LIBDIR)\fsfree.obj $(HLIBS) $(FSOBJ_OS2)
+$(BINDIR)\fsput.exe:	    $(OS2LIBDIR)\fsput.obj $(HLIBS) $(FSOBJ_OS2)
+$(BINDIR)\fsrm.exe:	    $(OS2LIBDIR)\fsrm.obj $(HLIBS) $(FSOBJ_OS2)
+$(BINDIR)\fsls.exe:	    $(OS2LIBDIR)\fsls.obj $(HLIBS) $(FSOBJ_OS2)
+$(BINDIR)\dumpann.exe:	    $(OS2LIBDIR)\fsls.obj $(HLIBS) $(FSOBJ_OS2)
+$(BINDIR)\btdump.exe:	    $(OS2LIBDIR)\btdump.obj $(HLIBS) $(FSOBJ_OS2)
+$(BINDIR)\btsmush.exe:	    $(OS2LIBDIR)\btsmush.obj $(HLIBS) $(FSOBJ_OS2)
+$(BINDIR)\kw.exe:           $(OS2LIBDIR)\kw.obj $(HLIBS) $(FSOBJ_OS2)
+
+$(BINDIR)\bb.exe:	    $(OS2LIBDIR)\bb.obj $(HLIBS) $(FSOBJ_OS2)
+$(BINDIR)\bbb.exe:	    $(OS2LIBDIR)\bbb.obj $(HLIBS) $(FSOBJ_OS2)
+$(BINDIR)\bug.exe:	    $(OS2LIBDIR)\bug.obj $(HLIBS) $(FSOBJ_OS2)
+
+#
+#  Bitmap format conversion utility
+#
+{$(OS2LIBDIR)}.obj{$(BINDIR)}.exe:
+	$(LINK) $(LFLAGS)/NOD @<<
+$(<R).obj $(FSOBJ_OS2: =+^
+)
+$@
+nul
+$(HLIBS)+
+llibcep os2
+nul
+<<
+	bind $@
+	markexe windowcompat $@
+
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+fs.def: fs.tst
+
+fs.tst:
+	@echo fs: currently no fs tests
+!ENDIF

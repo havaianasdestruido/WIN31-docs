@@ -1,0 +1,17 @@
+/********************************************************************/
+/*        SOL.RCV                                                 */
+/*        Version control data generated from layouts.dat           */
+/********************************************************************/
+#include <version.h>
+
+
+#define VER_FILETYPE			VFT_APP
+#define VER_FILESUBTYPE			VFT_UNKNOWN
+#define VER_FILEDESCRIPTION_STR		"Windows Solitare game"
+#define VER_INTERNALNAME_STR		"Sol"
+#define VER_LEGALCOPYRIGHT_YEARS	"1991-1992"
+#define VER_ORIGINALFILENAME_STR	"SOL.EXE"
+
+
+
+#include <common.ver>

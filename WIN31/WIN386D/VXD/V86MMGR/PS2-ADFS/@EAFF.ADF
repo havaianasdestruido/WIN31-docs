@@ -1,0 +1,196 @@
+
+AdapterId 0EAFFh
+
+AdapterName  "4 Port Serial Adapter"
+
+NumBytes 4
+
+Begin RS422 DynArbAlloc
+   NamedItem Prompt "Port 1"
+      choice "SERIAL_1" pos[0]=xxx1xxxxb pos[1]=xxxx0000b
+	 io 03f8h-03ffh 083f8h-083ffh 4620h-4620h
+      choice "SERIAL_2" pos[0]=xxx1xxxxb pos[1]=xxxx0001b
+	 io 02f8h-02ffh 082f8h-082ffh 4621h-4621h
+      choice "SERIAL_3" pos[0]=xxx1xxxxb pos[1]=xxxx0010b
+	 io 3220h-3227h 0b220h-0b227h 4622h-4622h
+      choice "SERIAL_4" pos[0]=xxx1xxxxb pos[1]=xxxx0011b
+	 io 3228h-322fh 0b228h-0b22fh 4623h-4623h
+      choice "SERIAL_5" pos[0]=xxx1xxxxb pos[1]=xxxx0100b
+	 io 4220h-4227h 0c220h-0c227h 4624h-4624h
+      choice "SERIAL_6" pos[0]=xxx1xxxxb pos[1]=xxxx0101b
+	 io 4228h-422fh 0c228h-0c22fh 4625h-4625h
+      choice "SERIAL_7" pos[0]=xxx1xxxxb pos[1]=xxxx0110b
+	 io 5220h-5227h 0d220h-0d227h 4626h-4626h
+      choice "SERIAL_8" pos[0]=xxx1xxxxb pos[1]=xxxx0111b
+	 io 5228h-522fh 0d228h-0d22fh 4627h-4627h
+      choice "SERIAL_9" pos[0]=xxx1xxxxb pos[1]=xxxx1000b
+	 io 3a20h-3a27h 0ba20h-0ba27h 4628h-4628h
+      choice "SERIAL_10" pos[0]=xxx1xxxxb pos[1]=xxxx1001b
+	 io 3a28h-3a2fh 0ba28h-0ba2fh 4629h-4629h
+      choice "SERIAL_11" pos[0]=xxx1xxxxb pos[1]=xxxx1010b
+	 io 3a30h-3a37h 0ba30h-0ba37h 462ah-462ah
+      choice "SERIAL_12" pos[0]=xxx1xxxxb pos[1]=xxxx1011b
+	 io 3a38h-3a3fh 0ba38h-0ba3fh 462bh-462bh
+      choice "SERIAL_13" pos[0]=xxx1xxxxb pos[1]=xxxx1100b
+	 io 3a80h-3a87h 0ba80h-0ba87h 462ch-462ch
+      choice "SERIAL_14" pos[0]=xxx1xxxxb pos[1]=xxxx1101b
+	 io 3a88h-3a8fh 0ba88h-0ba8fh 462dh-462dh
+      choice "SERIAL_15" pos[0]=xxx1xxxxb pos[1]=xxxx1110b
+	 io 3a90h-3a97h 0ba90h-0ba97h 462eh-462eh
+      choice "SERIAL_16" pos[0]=xxx1xxxxb pos[1]=xxxx1111b
+	 io 3a98h-3a9fh 0ba98h-0ba9fh 462fh-462fh
+      choice "Disabled" pos[0]=xxx0xxxxb
+
+      Help
+      "Select a serial port."
+
+   NamedItem Prompt "Interrupt level for Port 1"
+      choice "Level 4" pos[3]=xxxxxxx1b int 4
+      choice "Level 3" pos[3]=xxxxxxx0b int 3
+
+      Help
+      "Select an interrupt level."
+End
+
+Begin RS422 DynArbAlloc
+   NamedItem Prompt "Port 2"
+      choice "SERIAL_1" pos[0]=xx1xxxxxb pos[1]=0000xxxxb
+	 io 03f8h-03ffh 083f8h-083ffh 4620h-4620h
+      choice "SERIAL_2" pos[0]=xx1xxxxxb pos[1]=0001xxxxb
+	 io 02f8h-02ffh 082f8h-082ffh 4621h-4621h
+      choice "SERIAL_3" pos[0]=xx1xxxxxb pos[1]=0010xxxxb
+	 io 3220h-3227h 0b220h-0b227h 4622h-4622h
+      choice "SERIAL_4" pos[0]=xx1xxxxxb pos[1]=0011xxxxb
+	 io 3228h-322fh 0b228h-0b22fh 4623h-4623h
+      choice "SERIAL_5" pos[0]=xx1xxxxxb pos[1]=0100xxxxb
+	 io 4220h-4227h 0c220h-0c227h 4624h-4624h
+      choice "SERIAL_6" pos[0]=xx1xxxxxb pos[1]=0101xxxxb
+	 io 4228h-422fh 0c228h-0c22fh 4625h-4625h
+      choice "SERIAL_7" pos[0]=xx1xxxxxb pos[1]=0110xxxxb
+	 io 5220h-5227h 0d220h-0d227h 4626h-4626h
+      choice "SERIAL_8" pos[0]=xx1xxxxxb pos[1]=0111xxxxb
+	 io 5228h-522fh 0d228h-0d22fh 4627h-4627h
+      choice "SERIAL_9" pos[0]=xx1xxxxxb pos[1]=1000xxxxb
+	 io 3a20h-3a27h 0ba20h-0ba27h 4628h-4628h
+      choice "SERIAL_10" pos[0]=xx1xxxxxb pos[1]=1001xxxxb
+	 io 3a28h-3a2fh 0ba28h-0ba2fh 4629h-4629h
+      choice "SERIAL_11" pos[0]=xx1xxxxxb pos[1]=1010xxxxb
+	 io 3a30h-3a37h 0ba30h-0ba37h 462ah-462ah
+      choice "SERIAL_12" pos[0]=xx1xxxxxb pos[1]=1011xxxxb
+	 io 3a38h-3a3fh 0ba38h-0ba3fh 462bh-462bh
+      choice "SERIAL_13" pos[0]=xx1xxxxxb pos[1]=1100xxxxb
+	 io 3a80h-3a87h 0ba80h-0ba87h 462ch-462ch
+      choice "SERIAL_14" pos[0]=xx1xxxxxb pos[1]=1101xxxxb
+	 io 3a88h-3a8fh 0ba88h-0ba8fh 462dh-462dh
+      choice "SERIAL_15" pos[0]=xx1xxxxxb pos[1]=1110xxxxb
+	 io 3a90h-3a97h 0ba90h-0ba97h 462eh-462eh
+      choice "SERIAL_16" pos[0]=xx1xxxxxb pos[1]=1111xxxxb
+	 io 3a98h-3a9fh 0ba98h-0ba9fh 462fh-462fh
+      choice "Disabled" pos[0]=xx0xxxxxb
+
+      Help
+      "Select a serial port."
+
+   NamedItem Prompt "Interrupt level for Port 2"
+      choice "Level 4" pos[3]=xxxxxx1xb int 4
+      choice "Level 3" pos[3]=xxxxxx0xb int 3
+
+      Help
+      "Select an interrupt level."
+End
+
+Begin RS422 DynArbAlloc
+   NamedItem Prompt "Port 3"
+      choice "SERIAL_1" pos[0]=x1xxxxxxb pos[2]=xxxx0000b
+	 io 03f8h-03ffh 083f8h-083ffh 4620h-4620h
+      choice "SERIAL_2" pos[0]=x1xxxxxxb pos[2]=xxxx0001b
+	 io 02f8h-02ffh 082f8h-082ffh 4621h-4621h
+      choice "SERIAL_3" pos[0]=x1xxxxxxb pos[2]=xxxx0010b
+	 io 3220h-3227h 0b220h-0b227h 4622h-4622h
+      choice "SERIAL_4" pos[0]=x1xxxxxxb pos[2]=xxxx0011b
+	 io 3228h-322fh 0b228h-0b22fh 4623h-4623h
+      choice "SERIAL_5" pos[0]=x1xxxxxxb pos[2]=xxxx0100b
+	 io 4220h-4227h 0c220h-0c227h 4624h-4624h
+      choice "SERIAL_6" pos[0]=x1xxxxxxb pos[2]=xxxx0101b
+	 io 4228h-422fh 0c228h-0c22fh 4625h-4625h
+      choice "SERIAL_7" pos[0]=x1xxxxxxb pos[2]=xxxx0110b
+	 io 5220h-5227h 0d220h-0d227h 4626h-4626h
+      choice "SERIAL_8" pos[0]=x1xxxxxxb pos[2]=xxxx0111b
+	 io 5228h-522fh 0d228h-0d22fh 4627h-4627h
+      choice "SERIAL_9" pos[0]=x1xxxxxxb pos[2]=xxxx1000b
+	 io 3a20h-3a27h 0ba20h-0ba27h 4628h-4628h
+      choice "SERIAL_10" pos[0]=x1xxxxxxb pos[2]=xxxx1001b
+	 io 3a28h-3a2fh 0ba28h-0ba2fh 4629h-4629h
+      choice "SERIAL_11" pos[0]=x1xxxxxxb pos[2]=xxxx1010b
+	 io 3a30h-3a37h 0ba30h-0ba37h 462ah-462ah
+      choice "SERIAL_12" pos[0]=x1xxxxxxb pos[2]=xxxx1011b
+	 io 3a38h-3a3fh 0ba38h-0ba3fh 462bh-462bh
+      choice "SERIAL_13" pos[0]=x1xxxxxxb pos[2]=xxxx1100b
+	 io 3a80h-3a87h 0ba80h-0ba87h 462ch-462ch
+      choice "SERIAL_14" pos[0]=x1xxxxxxb pos[2]=xxxx1101b
+	 io 3a88h-3a8fh 0ba88h-0ba8fh 462dh-462dh
+      choice "SERIAL_15" pos[0]=x1xxxxxxb pos[2]=xxxx1110b
+	 io 3a90h-3a97h 0ba90h-0ba97h 462eh-462eh
+      choice "SERIAL_16" pos[0]=x1xxxxxxb pos[2]=xxxx1111b
+	 io 3a98h-3a9fh 0ba98h-0ba9fh 462fh-462fh
+      choice "Disabled" pos[0]=x0xxxxxxb
+
+      Help
+      "Select a serial port."
+
+   NamedItem Prompt "Interrupt level for Port 3"
+      choice "Level 4" pos[3]=xxxxx1xxb int 4
+      choice "Level 3" pos[3]=xxxxx0xxb int 3
+
+      Help
+      "Select an interrupt level."
+End
+
+Begin RS422 DynArbAlloc
+   NamedItem Prompt "Port 4"
+      choice "SERIAL_1" pos[0]=1xxxxxxxb pos[2]=0000xxxxb
+	 io 03f8h-03ffh 083f8h-083ffh 4620h-4620h
+      choice "SERIAL_2" pos[0]=1xxxxxxxb pos[2]=0001xxxxb
+	 io 02f8h-02ffh 082f8h-082ffh 4621h-4621h
+      choice "SERIAL_3" pos[0]=1xxxxxxxb pos[2]=0010xxxxb
+	 io 3220h-3227h 0b220h-0b227h 4622h-4622h
+      choice "SERIAL_4" pos[0]=1xxxxxxxb pos[2]=0011xxxxb
+	 io 3228h-322fh 0b228h-0b22fh 4623h-4623h
+      choice "SERIAL_5" pos[0]=1xxxxxxxb pos[2]=0100xxxxb
+	 io 4220h-4227h 0c220h-0c227h 4624h-4624h
+      choice "SERIAL_6" pos[0]=1xxxxxxxb pos[2]=0101xxxxb
+	 io 4228h-422fh 0c228h-0c22fh 4625h-4625h
+      choice "SERIAL_7" pos[0]=1xxxxxxxb pos[2]=0110xxxxb
+	 io 5220h-5227h 0d220h-0d227h 4626h-4626h
+      choice "SERIAL_8" pos[0]=1xxxxxxxb pos[2]=0111xxxxb
+	 io 5228h-522fh 0d228h-0d22fh 4627h-4627h
+      choice "SERIAL_9" pos[0]=1xxxxxxxb pos[2]=1000xxxxb
+	 io 3a20h-3a27h 0ba20h-0ba27h 4628h-4628h
+      choice "SERIAL_10" pos[0]=1xxxxxxxb pos[2]=1001xxxxb
+	 io 3a28h-3a2fh 0ba28h-0ba2fh 4629h-4629h
+      choice "SERIAL_11" pos[0]=1xxxxxxxb pos[2]=1010xxxxb
+	 io 3a30h-3a37h 0ba30h-0ba37h 462ah-462ah
+      choice "SERIAL_12" pos[0]=1xxxxxxxb pos[2]=1011xxxxb
+	 io 3a38h-3a3fh 0ba38h-0ba3fh 462bh-462bh
+      choice "SERIAL_13" pos[0]=1xxxxxxxb pos[2]=1100xxxxb
+	 io 3a80h-3a87h 0ba80h-0ba87h 462ch-462ch
+      choice "SERIAL_14" pos[0]=1xxxxxxxb pos[2]=1101xxxxb
+	 io 3a88h-3a8fh 0ba88h-0ba8fh 462dh-462dh
+      choice "SERIAL_15" pos[0]=1xxxxxxxb pos[2]=1110xxxxb
+	 io 3a90h-3a97h 0ba90h-0ba97h 462eh-462eh
+      choice "SERIAL_16" pos[0]=1xxxxxxxb pos[2]=1111xxxxb
+	 io 3a98h-3a9fh 0ba98h-0ba9fh 462fh-462fh
+      choice "Disabled" pos[0]=0xxxxxxxb
+
+      Help
+      "Select a serial port."
+
+   NamedItem Prompt "Interrupt level for Port 2"
+      choice "Level 4" pos[3]=xxxx1xxxb int 4
+      choice "Level 3" pos[3]=xxxx0xxxb int 3
+
+      Help
+      "Select an interrupt level."
+End
+
+

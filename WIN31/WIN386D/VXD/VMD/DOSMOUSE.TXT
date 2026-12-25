@@ -1,0 +1,82 @@
+BeginDoc
+;*****************************************************************************
+;EXTENSIONS TO THE MOUSE DRIVER TO SUPPORT MOUSE IN A WINDOWED DOS APP
+;---------------------------------------------------------------------
+;
+;    DETECTING THE PRESENCE OF EXTENDED DOS MOUSE SUPPORT
+;    ----------------------------------------------------
+;
+; When Windows initializes it  will broadcast an Int 2Fh that
+; the mouse driver must respond to when extended mouse support
+; is supported  by the  driver. The register values set  by
+; Windows are:
+;
+;    AX = 1607h
+;     BX = 000Ch (Virtual Mouse Device ID number)
+;    CX = 0001h (Mouse API extension number)
+;
+; The DOS  mouse driver  must repond by changing the following
+; registers:
+;
+;     AX = 0 (indicates that support exists)
+;     DS:SI -> Address to call for mouse extensions
+;
+; This procedure  will be called with interrupts and the trace
+; flag disabled and must return by executing an IRET.
+;
+;                  API CALL-BACK INTERFACE
+;		  -----------------------
+;
+; Disable mouse cursor drawing
+; ----------------------------
+;
+; When a  DOS VM  is going  to run  in a  window, Windows will
+; invoke this  function to  prevent 2 mouse cursors from being
+; drawn.   The user's mouse enable/disable calls should behave
+; normally, but  the mouse cursor should NOT be drawn by the
+; DOS driver.   The state variable that enables/disables mouse
+; cursor drawing  should be instanced so that each VM can have
+; a different state. The procedure must return by executing an
+; IRET.
+;
+;     AX = 0002h
+;
+; Enable mouse cursor drawing
+; ---------------------------
+;
+; This is  the default  state for  a full-screen  DOS box  and
+; should be  the initial  default  state  for  the  DOS  mouse
+; driver.   This call  will be  made to  re-enable  the  mouse
+; cursor drawing  when a  DOS VM  is switched from a window to
+; full-screen. Again the procedure must return by executing an
+; IRET.
+;
+;     AX = 0003h
+;
+; Mouse move/button click call-back
+; ---------------------------------
+;
+; Whenever the  mouse moves  or a  button is pressed the call-
+; back will  be called  in the  proper  VM  context  with  the
+; following parameters:
+;
+;     AX = 0001h
+;     BX = X position in pixels of mouse
+;     CX = Y position in pixels of mouse
+;     DX = Button state (see function 0ch, int33h)
+;     SI = mouse event flags. (see function 0ch, int33h)
+;
+; The driver  should update  its internal  state appropriately
+; and call any user installed mouse handler if appropriate.
+; Again, the procedure must return by executing an IRET.
+;
+;
+;
+; Additional notes:
+; -----------------
+; Applications that draw their own cursors will still have two mouse cursors
+; in a windowed state. Apllications which don't depend on the mouse driver 
+; will NOT have mouse support in a windowed dos box.
+;
+;=============================================================================
+EndDoc

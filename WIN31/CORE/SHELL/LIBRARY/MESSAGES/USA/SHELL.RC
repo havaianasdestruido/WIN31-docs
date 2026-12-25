@@ -1,0 +1,41 @@
+#define WIN31
+#include "windows.h"
+#include "shell.h"
+#include "shelldlg.h"
+#include "dlgs.h"
+
+#include "messages\usa\shell.dlg"
+
+#include "messages\usa\shell.rcv"
+
+WINBMP BITMAP windows.bmp
+
+STRINGTABLE
+BEGIN
+
+   IDS_DBNAME             "REG.DAT"
+
+   IDS_REALMODE           "Real Mode"                   /* 32 */
+   IDS_REALMODELARGE      "Real Mode (Large Frame EMS)" /* 32 */
+   IDS_REALMODESMALL      "Real Mode (Small Frame EMS)" /* 32 */
+   IDS_286PMODE           "Standard Mode"               /* 32 */
+   IDS_386PMODE           "386 Enhanced Mode"           /* 32 */
+   IDS_DEBUG              "(Debug)"                     /* 32 */
+   IDS_FREESYSRESOURCES   "System Resources:"           /* 32 */
+   IDS_VERSIONMSG         "Version %s %s"               /* 32 */
+   IDS_LDK                "%s KB Free"                  /* 16 */
+   IDS_LDKEMS             "%s KB Free (%s KB in EMS)"   /* 32 */
+   IDS_PERCENTFREE        "%d%% Free"
+   IDS_STILLNOTFOUND      "Cannot find file '%s'."
+
+   IDS_PROGFOUND          "(found)"			/* 40 */
+   IDS_PROGNOTFOUND       "(not found)"			/* 40 */
+   IDS_NOCOMMDLG          "Cannot load COMMDLG.DLL"	/* 40 */
+   IDS_TOOMANYCLOSES      "\r\nSHELL.DLL: RegCloseKey called with no corresponding RegOpenKey"	/* 80; this will only show up in debug Windows */
+END
+
+#include "messages\usa\watson.rc"
+
+// if the registration database does not exist, create one!
+//
+100 100 empty.dat

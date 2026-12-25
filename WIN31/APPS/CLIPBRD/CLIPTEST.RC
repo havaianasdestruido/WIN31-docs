@@ -1,0 +1,28 @@
+#include "windows.h"
+#include "cliptest.h"
+
+cliptest ICON    cliptest.ICO
+
+cliptest MENU
+BEGIN
+    POPUP "Copy"
+        BEGIN
+            MENUITEM "Bitmap", miBitmap
+            MENUITEM "Anisotropic", miAnisotropic
+            MENUITEM "Isotropic", miIsotropic
+            MENUITEM "HiEnglish", miHiEnglish
+            MENUITEM "LoEnglish", miLoEnglish
+            MENUITEM "HiMetric", miHiMetric
+            MENUITEM "LoMetric", miLoMetric
+            MENUITEM "Twips", miTwips
+            MENUITEM "Text (pixels)", miText
+            MENUITEM "Latest Failure", miFailure
+	    MENUITEM "Palette", miPalette
+        END
+END
+
+STRINGTABLE	DISCARDABLE
+BEGIN
+    1, "Clipboard Test Application"
+END
+

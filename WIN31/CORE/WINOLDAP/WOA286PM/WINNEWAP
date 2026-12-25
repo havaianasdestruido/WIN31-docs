@@ -1,0 +1,99 @@
+#------------------------------------------------------------------------
+#
+# WinOldAp -- make file for WinOldAp
+#
+#-------------------------------------------------------------------------
+
+#
+#	define alias paths
+#
+
+LOC		= ..
+#
+# define alias macros for code generators
+#
+
+AS		= masm
+CC		= cl
+EXE2BIN 	= exe2bin
+LINK		= link
+MAPSYM		= mapsym
+RC		= rc
+
+#
+# define flag macros
+#
+
+AFLAGS		= -DPROTECTEDMODE 
+CFLAGS		= -c -AS -Gw -W2 -Oas -Zpd -PLM -I..
+LFLAGS 		= /M /F
+MFLAGS		=
+RFLAGS		= -r -I..
+LIMFLAGS	= -L
+
+#
+# define default inference rules
+#
+
+.c.obj:
+		$(CC) $(CFLAGS) $*.c
+
+.asm.obj:
+		$(AS) $(AFLAGS) $*;
+
+.obj.grb:
+		$(LINK) $(LFLAGS) $*;
+		$(EXE2BIN) $* $*.grb
+
+.rc.res:
+		$(RC) $(RFLAGS) ..\$*  $*
+
+#
+# define object-file dependencies
+#
+
+target:  winoa286.mod
+
+winnewap.obj:	..\winnewap.c $(LOC)\woaerr.inc  $(LOC)\woaids.inc
+		$(CC) $(CFLAGS) ..\$*.c
+
+newwlist.obj:   ..\newwlist.c 
+		$(CC) $(CFLAGS) ..\$*.c
+
+newutils.obj:	..\newutils.asm $(LOC)\switch.inc
+		$(AS) $(AFLAGS) ..\$*.asm;
+
+newpif.obj:	..\newpif.asm
+		$(AS) $(AFLAGS) ..\$*.asm;
+
+newfile.obj:	..\newfile.asm
+		$(AS) $(AFLAGS) ..\$*.asm;
+
+newpaste.obj:	..\newpaste.asm
+		$(AS) $(AFLAGS) ..\$*.asm;
+
+#
+# define resource-file dependencies
+#
+
+..\winoldap.res:  ..\winoldap.rc
+		$(RC) $(RFLAGS) ..\winoldap.rc
+
+#
+# link'em together
+#
+
+winoa286.mod:	winnewap.obj	    \
+		newwlist.obj	    \
+		newutils.obj		    \
+		newpif.obj	    \
+		newfile.obj	    \
+		newpaste.obj	    \
+		..\winoldap.def	    \
+		winnewap.lnk	    \
+		..\winoldap.res
+		$(LINK) $(LFLAGS) @winnewap.lnk
+		$(MAPSYM) $(MFLAGS) winnewap
+                if exist winoa286.sym del winoa286.sym
+	        ren winnewap.sym winoa286.sym
+		$(RC) $(LIMFLAGS) ..\winoldap.res winoa286.mod

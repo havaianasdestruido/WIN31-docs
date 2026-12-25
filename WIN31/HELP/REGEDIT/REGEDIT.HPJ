@@ -1,0 +1,41 @@
+[options]
+BMROOT=..\bmp
+CONTENTS=main_index
+TITLE=Registration Info Editor Help
+compress=TRUE
+
+[files]
+regedit.rtf
+
+[alias]
+file_merge=dlg_openreg
+edit_add=dlg_add
+edit_copy=dlg_copy
+edit_modify=dlg_modify
+
+[map]
+; regedit half
+sysmenu 0x2000
+file_merge 0x2411
+file_exit 0x2412
+edit_add 0x2421
+edit_copy 0x2422
+edit_modify 0x2423
+edit_delete 0x2424
+help_index 0x2701
+help_search 0x2702
+help_usinghelp 0x2703
+help_about 0x2704
+dlg_add 0x4001
+dlg_copy 0x4002
+dlg_modify 0x4000
+dlg_openreg 0x3000
+dlg_openexe 0x3001
+main_index 0x2801
+keyboard 0x2802
+commands 0x2803
+procedures 0x2804
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

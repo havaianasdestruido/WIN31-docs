@@ -1,0 +1,50 @@
+;
+;	-	-	-	-	-	-	-	-	-
+;
+;	Compares a string at ES:DI with another one at DS:SI.  Characters
+;	in the strings are first indirected through a table of bytes at SS:BX.
+;
+;	Trashed:	AX, CX, DI, SI, FLAGS.
+;
+;	Must preserve:	DX, BX.
+;
+COMPARE	MACRO
+	LOCAL	lbl00, lbl10, lbl80, lbl90
+lbl00:
+	mov	al, [si]		; Find a difference or a tab char.
+	mov	ah, es:[di]
+	cmp	al, ah
+	jne	lbl90			; Figure out what happened.
+	inc	si
+	inc	di
+	cmp	al, 09h
+	jne	lbl00
+	xor	cx, cx			; Deal with number.
+lbl10:
+	mov	al, [si]
+	mov	ah, es:[di]
+	inc	si
+	inc	di
+	cmp	al, 09h			; See if the first is a tab.
+	je	lbl80			;  YES: try to leave.
+	cmp	ah, 09h			; See if the second is a tab.
+	je	lbl80			;  YES: try to leave.
+	cmp	al, ah			; Are the characters the same?
+	je	lbl10			;  YES: Get new characters.
+	or	cx, cx			; Have I already found a difference?
+	jnz	lbl10			;  YES: Get a new characters.
+	mov	cx, ax			;  NO: Remember these characters.
+	jmp	lbl10
+lbl80:
+	cmp	al, ah
+	jne	lbl90
+	or	cx, cx			; Is there a character saved in CX?
+	jz	lbl90			;  NO: use the characters in AL/AH.
+	mov	ax, cx			;  YES: restore from CX.
+lbl90:					; Characters that caused the problem
+					;  are in AL and AH.
+	cmp	al, ah
+ENDM
+;
+;	-	-	-	-	-	-	-	-	-
+;

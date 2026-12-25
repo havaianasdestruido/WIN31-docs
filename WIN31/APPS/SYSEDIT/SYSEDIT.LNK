@@ -1,0 +1,6 @@
+sysedit mpinit mpfile find +
+mpprint mpopen lstrfns mpasm
+sysedit/align:16
+sysedit/map/li
+/NOD libw slibcew shell/NOE
+sysedit.def;

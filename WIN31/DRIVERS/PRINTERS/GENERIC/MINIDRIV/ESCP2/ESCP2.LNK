@@ -1,0 +1,6 @@
+dumputil minidriv escp2
+escp2.exe/ALIGN:16
+escp2.map/map
+slibcew libw /NOD
+escp2.def
+

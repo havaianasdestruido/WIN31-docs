@@ -1,0 +1,235 @@
+/****************************************************************************/
+/*									    */
+/*  USER.RC -								    */
+/*									    */
+/*	USER's Resource File						    */
+/*									    */
+/****************************************************************************/
+
+#define OEMRESOURCE
+
+#include "windows.h"
+#include "strtable.h"
+#include "netdlg.h"
+#include "version.h"
+#include "user.dlg"
+#include "user.rcv"
+
+/* Default System Menu */
+1 MENU PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    POPUP " "
+    BEGIN
+	MENUITEM "&Restore",	SC_RESTORE
+	MENUITEM "&Move",	SC_MOVE
+	MENUITEM "&Size",	SC_SIZE
+	MENUITEM "Mi&nimize",	SC_MINIMIZE
+	MENUITEM "Ma&ximize",	SC_MAXIMIZE
+	MENUITEM SEPARATOR
+        MENUITEM "&Close\tAlt+F4",      SC_CLOSE
+	MENUITEM SEPARATOR
+        MENUITEM "S&witch To...\tCtrl+Esc",SC_TASKLIST
+    END
+END
+
+/* MDI child window system menu */
+2 MENU PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    POPUP "-"
+    BEGIN
+	MENUITEM "&Restore",			 SC_RESTORE
+	MENUITEM "&Move",			 SC_MOVE
+	MENUITEM "&Size",			 SC_SIZE
+	MENUITEM "Mi&nimize",			 SC_MINIMIZE, GRAYED
+	MENUITEM "Ma&ximize",			 SC_MAXIMIZE
+	MENUITEM SEPARATOR
+	MENUITEM "&Close\tCtrl+F4",		 SC_CLOSE
+	MENUITEM SEPARATOR
+	MENUITEM "Nex&t\tCtrl+F6",		 SC_NEXTWINDOW
+    END
+END
+
+OCR_SIZEALL  CURSOR PRELOAD DISCARDABLE MOVEABLE SIZEALL.CUR
+OCR_ICOCUR   ICON   PRELOAD DISCARDABLE MOVEABLE WINDOWS.ICO
+
+/* DangerMouse "can't drop here" cursor...
+ * FIX30: check that this is a suitable id for it
+ */
+100	     CURSOR PRELOAD DISCARDABLE MOVEABLE DMNODROP.CUR
+
+/* 1 BITNAP DISCARDABLE MOVEABLE "mdibits.bmp"
+ */
+
+STRINGTABLE PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    STR_WINDOWS,	    "Windows"
+    STR_COLORS, 	    "Colors"
+    STR_DESKPATTERN,	    "Pattern"
+    STR_FONTS,		    "Fonts"
+    STR_BLINK,		    "CursorBlinkRate"
+    STR_SWAPBUTTONS,	    "SwapMouseButtons"
+    STR_DBLCLKSPEED,	    "DoubleClickSpeed"
+    STR_MENUSHOWDELAY,      "MenuShowDelay"
+    STR_MENUHIDEDELAY,      "MenuHideDelay"
+    STR_MENUDROPALIGNMENT,  "MenuDropAlignment"
+    STR_DOUBLECLICKWIDTH,   "DoubleClickWidth"
+    STR_DOUBLECLICKHEIGHT,  "DoubleClickHeight"
+    STR_TYPEAHEAD,	    "TypeAhead"
+    STR_GRID,		    "GridGranularity"
+    STR_BEEP,		    "Beep"
+    STR_MOUSETHRESH1,       "MouseThreshold1"
+    STR_MOUSETHRESH2,       "MouseThreshold2"
+    STR_MOUSESPEED,	    "MouseSpeed"
+    STR_KEYSPEED,	    "KeyboardSpeed"
+    STR_BORDER, 	    "BorderWidth"
+    STR_QSIZE,		    "DefaultQueueSize"
+    STR_ICONHORZSPACING,    "IconSpacing"
+    STR_ICONVERTSPACING,    "IconVerticalSpacing"
+    STR_ICONTITLEWRAP,      "IconTitleWrap"
+    STR_ICONTITLEFACENAME,  "IconTitleFaceName"
+    STR_ICONTITLESIZE,      "IconTitleSize"
+    STR_ICONTITLESTYLE,     "IconTitleStyle"
+    STR_FASTALTTAB,         "CoolSwitch"
+
+    STR_BUTTONCLASS,	    "Button"
+    STR_EDITCLASS,	    "Edit"
+    STR_STATICCLASS,	    "Static"
+    STR_LISTBOXCLASS,	    "ListBox"
+    STR_SCROLLBARCLASS,     "ScrollBar"
+    STR_COMBOLISTBOXCLASS,  "ComboLBox"
+    STR_COMBOBOXCLASS,	    "ComboBox"
+    STR_MDICLASS,	    "MDIClient"
+
+    STR_SCROLLBAR,	    "Scrollbar"
+    STR_BACKGROUND,	    "Background"
+    STR_ACTIVETITLE,	    "ActiveTitle"
+    STR_INACTIVETITLE,	    "InactiveTitle"
+    STR_MENU,		    "Menu"
+    STR_WINDOW, 	    "Window"
+    STR_WINDOWFRAME,	    "WindowFrame"
+    STR_MENUTEXT,	    "MenuText"
+    STR_WINDOWTEXT,	    "WindowText"
+    STR_TITLETEXT,	    "TitleText"
+    STR_ACTIVEBORDER,	    "ActiveBorder"
+    STR_INACTIVEBORDER,     "InactiveBorder"
+    STR_APPWORKSPACE,	    "AppWorkspace"
+    STR_HIGHLIGHT,	    "Hilight"
+    STR_HIGHLIGHTTEXT,	    "HilightText"
+    STR_BTNFACE,            "ButtonFace"
+    STR_BTNSHADOW,          "ButtonShadow"
+    STR_GRAYTEXT,           "GrayText"
+    STR_BTNTEXT,            "ButtonText"
+    STR_INACTIVECAPTIONTEXT,"InactiveTitleText"
+    STR_BTNHILITE,          "ButtonHilight"
+
+    STR_DTBITMAP	    "Wallpaper"
+    STR_DTSTYLE 	    "WallpaperStyle"
+    STR_DTORIGINX	    "WallpaperOriginX"
+    STR_DTORIGINY	    "WallpaperOriginY"
+
+    STR_NETDRIVER	    "NETWORK.DRV"
+    STR_BOOT		    "boot"
+    STR_LANGDRIVER	    "LANGUAGE.DLL"
+    STR_SYSTEMINI	    "SYSTEM.INI"
+    STR_TASKMAN             "TASKMAN.EXE"
+
+    STR_DESKTOP 	    "Desktop"
+    STR_PATTERNS	    "Patterns"
+    STR_NONE		    "(None)"
+    STR_TILEWALL	    "TileWallpaper"
+
+    STR_SCREENSAVETIMEOUT   "ScreenSaveTimeOut"
+    STR_SCREENSAVEACTIVE    "ScreenSaveActive"
+    STR_SCREENSAVEEXE       "SCRNSAVE.EXE"
+
+    STR_DRIVERS             "DRIVERS"
+    STR_BEEPYES		    "Yes"
+    STR_BEEPNO		    "No"
+    STR_KEYDELAY	    "KeyboardDelay"
+    STR_DRAGFULLWINDOWS     "DragFullWindows"
+
+/*    STR_FASTFRAME	    "FastFrame" */
+
+
+/* Strings used for device driver initialization which we don't want hanging
+ * around our ds. 
+ */
+    STR_COMMMODULENAME,     "COMM"
+    STR_COMMWRITESTRING,    "COMMWRITESTRING"
+    STR_COMMREADSTRING,     "READCOMMSTRING"
+    STR_COMMENABLENOTIFICATION "ENABLENOTIFICATION"
+    STR_MOUSEMODULENAME,    "MOUSE"
+
+/*---------------------------------------------------------------------------*/
+/* All strings above this line MUST NOT be localized.  All strings below
+ * this line should be localized.
+ */
+    STR_FILEPORT,	    "FILE:"
+    STR_CANTOPEN,           "Cannot open output file for writing.  Check to ensure path and filename are correct."
+    STR_OVERWRITE,	    "Overwrite existing output file?"
+
+    STR_MOREWINDOWS,	    "&More Windows..."
+
+    STR_SYSERR,             "System Error"
+    STR_DIVBYZERO,          "Divide By Zero or Overflow Error"
+
+    STR_UNTITLED,           "Untitled"
+    STR_ERROR,              "Error"
+    STR_OK,                 "OK"
+    STR_CANCEL,             "Cancel"
+    STR_ABORT,              "&Abort"
+    STR_RETRY,              "&Retry"
+    STR_IGNORE,             "&Ignore"
+    STR_YES,                "&Yes"
+    STR_NO,                 "&No"
+    STR_CLOSE,              "&Close"
+
+/* The following string is the concatenation of all the accelerators for
+ * the Hard sysmodal box, namely "yes", "no", "retry", "abort", "ignore", 
+ * "close". (The way they are stored in the AllMBbtnStrings global)
+ */
+    STR_ACCELERATORS,	    "ynraic"
+    STR_AM,                 "am"
+    STR_PM,                 "pm"
+    STR_NOMEMBITMAP,	    "Insufficient memory to create the bitmap.  Quit one or more applications to increase available memory."
+
+    STR_TSRCAPTION,	    "TSR Support"
+    STR_TSREXECERR,	    "Cannot run the application specified by "
+    STR_TSRLLIBERR,	    "Cannot load the library specified by "
+    STR_TSRDRIVERR,	    "Cannot open the driver specified by "
+
+    STR_NETCONNTTL	    "Error Restoring Network Connections"
+    STR_NETCONNMSG	    "Cannot connect to %s: %s"
+    STR_NETCRASHEDTITLE     "Error Restoring Network Connections"
+    STR_NETCRASHEDMSG       "Windows was restarted while restoring network connections. Retry establishing connections or cancel network connections for this session?"
+
+    STR_NETERRORS	    "Unexpected network error: 0x%4.4X"
+    STR_NETERRORS+1	    "Network function not supported."
+    STR_NETERRORS+2	    "Network error."
+    STR_NETERRORS+6	    "Incorrect password."
+    STR_NETERRORS+7	    "Access denied."
+    STR_NETERRORS+11	    "Out of memory."
+    STR_NETERRORS+0x30	    "Device not connected."
+    STR_NETERRORS+0x31	    "Device has open files."
+    STR_NETERRORS+0x32	    "Invalid network name."
+    STR_NETERRORS+0x33	    "Invalid local device."
+    STR_NETERRORS+0x34	    "Device already connected."
+    STR_NETERRORS+0x35	    "Connection has gone down."
+    STR_NETERRORS+0x36	    "Permanent connection not available."
+
+/* DO NOT MODIFY THESE STRINGS WITHOUT CONSULTING SETUP
+
+   They are used by setup to perform User verification
+ */
+   STR_SEARCH_TAG         "BOULAMITE"
+   STR_USER_NAME          "Unknown User                  "
+   STR_ORG_NAME           "Unknown Organization          "
+   STR_BUILDVERSION       VERSION
+#ifdef OEMVERSTRING
+   // OEMs!  Change this line to let people know who you are.
+   // suggested OEM version
+   STR_SERIALNUM	  "Please contact your hardware manufacturer for Windows technical support.                          "
+#else
+   STR_SERIALNUM	  "Your serial number label is on the inside back cover of Getting Started with Microsoft Windows.   "
+#endif
+END

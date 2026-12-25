@@ -1,0 +1,348 @@
+#
+#       constructs mmsystem DLL
+#
+#   Defines:
+#       DEBUG   - Enable debug code
+#       STRICT  - Build a version with STRICT enabled
+#
+
+NAME    =mmsystem
+EXT     =dll
+OBJ1    =init.obj time.obj joy.obj sound.obj playwav.obj wave.obj
+OBJ2    =midi.obj mci.obj mcisys.obj mciparse.obj drvproc.obj
+OBJ3    =mmwnd.obj auxout.obj debug.obj drvr31.obj taska.obj timea.obj
+OBJ4    =task.obj bwinexec.obj comm.obj stack.obj heap.obj dpmipage.obj
+OBJ5    =mmio.obj mmioriff.obj hmemcpy.obj dosa.obj
+
+OBJ     =$(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) $(OBJ5) $(OBJD)
+LIBS    =libw mdllcew
+
+OPT     = -Oxws
+
+#
+#   build a retail build
+#
+!if "$(DEBUG)" == "NO"
+
+CLOPT   =
+MASMOPT =
+LINKOPT =
+RC      =rc
+OBJD    =
+
+#
+#   build a retail debug build
+#
+!else
+!if "$(DEBUG)" == "RETAIL"
+
+CLOPT   =-Zd -DDEBUG_RETAIL
+MASMOPT =-DDEBUG_RETAIL
+LINKOPT =/LI
+RC      =rc -DDEBUG_RETAIL
+OBJD    =
+
+#
+#   build a full debug build
+#
+!else
+
+CLOPT   =-Zid -DDEBUG
+MASMOPT =-Zi -DDEBUG
+LINKOPT =/CO/LI
+RC      =rc -DDEBUG
+OBJD    =mmsex.obj
+
+!endif
+!endif
+
+!if "$(STRICT)" == "YES"
+TYPES	=-DSTRICT
+!else
+TYPES	=
+!endif
+
+#
+# NOTE
+#
+# this code is compiled *without* windows prolog/epilog (no -Gw)
+# thus all exported routines, must have _loadds
+#
+
+CC      = cl -c -nologo -Alnw -G2s -Zp -W3 $(CLOPT) $(OPT) $(TYPES) -DBUILDDLL
+ASM     = masm -Mx -t -D?QUIET $(MASMOPT)
+LINK    = link /NOD/NOE/MAP/ALIGN:16/NOPACK $(LINKOPT)
+
+.c.obj:
+        $(CC) $*.c
+
+.asm.obj:
+        $(ASM) -DSEGNAME=_TEXT $*;
+
+###################################
+
+!IFNDEF LANG
+goal:   ..\bin\$(NAME).$(EXT) ..\bin\$(NAME).sym ..\lib\$(NAME).lib \
+	..\inc\$(NAME).h ..\inc\$(NAME).inc ..\inc\mmddk.h \
+	..\inc\mmddk.inc ..\inc\mci.rc mmtask
+!ELSE
+goal:   $(NAME).$(LANG)
+!ENDIF
+	@echo ***** finished making mmsystem *****
+
+$(NAME).$(EXT) $(NAME).map: libentry.obj $(OBJ) $(NAME).def $(NAME).res 
+	@$(LINK) @<<
+libentry.obj +
+$(OBJ1)+
+$(OBJ2)+
+$(OBJ3)+
+$(OBJ4)+
+$(OBJ5)+
+$(OBJD),
+$(NAME).$(EXT),
+$(NAME),
+$(LIBS),
+$(NAME).def
+<<
+	@$(RC) -t $(NAME).res $(NAME).$(EXT)
+!if "$(DEBUG)" != "NO"
+!if "$(DEBUG)" != "RETAIL"
+	@cvpack -p $(NAME).$(EXT)
+!endif
+!endif
+
+$(NAME).lib:    $$(@B).$(EXT)
+	@mkpublic $(NAME).def $(NAME)
+	@implib $@ $(NAME)
+	@del $(NAME)
+
+..\lib\$(NAME).lib:     $$(@F)
+	@copy $(@F) $@
+
+..\bin\$(NAME).$(EXT):  $$(@F)
+	@copy $(@F) $@
+
+..\bin\$(NAME).sym:     $$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+$(NAME).sym:    $$(@B).map
+	@mapsym /n $*.map
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR =.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\$(NAME)
+EXE_DIR =$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc: $(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).rc
+
+mci.rc: $(RES_DIR)\$$(@F)
+	@copy $(RES_DIR)\$@
+
+$(NAME).rcv: $(RES_DIR)\$$(@F) ..\rinc\mmsysver.h
+	@copy $(RES_DIR)\$@
+	@touch $@
+
+$(NAME).res: $(NAME).rc mci.rc $(NAME).h $(NAME).rcv mmsysi.h mmddk.h
+	@$(RC) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.dlg
+	-@del *.res
+
+$(NAME).$(LANG):        iclean $(NAME).res
+	@copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+	@$(RC) -t $(NAME).res $(NAME).$(LANG)
+
+
+############## mmtask #############
+
+mmtask:
+	@cd mmtask
+	@$(MAKE)
+	@cd ..
+
+############## includes ##############
+
+..\inc\$(NAME).h ..\inc\$(NAME).inc ..\inc\mmddk.h ..\inc\mmddk.inc ..\inc\mci.rc : $$(@F)
+	@copy $(@F) $@
+
+############## clean ##############
+
+clean:
+	-@del $(NAME).$(EXT)
+	-@del $(NAME).res
+	-@del *.sym
+	-@del *.map
+	-@del *.lib
+	-@del *.cod
+	-@del *.obj
+	-@del *.rcv
+	-@del *.rc
+	-@del netname.h
+	@cd mmtask
+	@$(MAKE) clean
+        @cd ..
+
+############## netname ##############
+
+netname.h:
+!if "$(DEBUG)" == "NO"
+!else
+!if "$(DEBUG)" == "RETAIL"
+!else
+	@netname > $@
+!endif
+!endif
+
+########### segmentation ##########
+#
+#   INIT  is the init/exit time segment
+#   FIXED is the interupt time fixed segment
+#   _TEXT is the non-resident "random" segment (was NRES)
+
+SEGC = $(CC) -NT CSEG $*.c
+SEGA = $(ASM) -DSEGNAME=CSEG $*;
+
+debug.obj       : ; $(SEGA:CSEG=FIX)
+init.obj        : ; $(SEGC:CSEG=INIT)
+libentry.obj    : ; $(SEGA:CSEG=INIT)
+mmwnd.obj       : ; $(SEGC:CSEG=INIT)
+playwav.obj     : ; $(SEGC:CSEG=WAVE)
+sound.obj       : ; $(SEGC:CSEG=WAVE)
+wave.obj        : ; $(SEGC:CSEG=WAVE)
+midi.obj        : ; $(SEGC:CSEG=MIDI)
+dpmipage.obj    : ; $(SEGA:CSEG=_TEXT)
+mci.obj         : ; $(SEGC:CSEG=MCI)
+mcisys.obj      : ; $(SEGC:CSEG=MCI)
+mciparse.obj    : ; $(SEGC:CSEG=MCI)
+dosa.obj        : ; $(SEGA:CSEG=MCI)
+heap.obj        : ; $(SEGA:CSEG=MCI)
+task.obj        : ; $(SEGC:CSEG=_TEXT)
+drvproc.obj     : ; $(SEGC:CSEG=_TEXT)
+taska.obj       : ; $(SEGA:CSEG=_TEXT)
+timea.obj       : ; $(SEGA:CSEG=FIX)
+joy.obj         : ; $(SEGC:CSEG=RARE)
+time.obj        : ; $(SEGC:CSEG=FIX)
+bwinexec.obj    : ; $(SEGA:CSEG=_TEXT)
+auxout.obj      : ; $(SEGC:CSEG=RARE)
+drvr31.obj      : ; $(SEGA:CSEG=_TEXT)
+comm.obj        : ; $(SEGA:CSEG=FIX)
+stack.obj       : ; $(SEGA:CSEG=FIX)
+hmemcpy.obj     : ; $(SEGA:CSEG=MMIO)
+mmio.obj        : ; $(SEGC:CSEG=MMIO)
+mmioriff.obj    : ; $(SEGC:CSEG=MMIO)
+mmsex.obj       : ; $(SEGC:CSEG=RARE)
+
+############# autodoc #############
+
+!ifndef IDOCNAME
+IDOCNAME=mmsysint
+!endif
+idocs:
+    extract -o $(IDOCNAME).ex *.asm *.c
+    docfmt -x INTERNAL -x EXTERNAL -rd -o $(IDOCNAME).doc $(IDOCNAME).ex
+    -del $(IDOCNAME).ex
+
+!ifndef DOCNAME
+DOCNAME=mmsyssdk
+!endif
+docs:
+    extract -o $(DOCNAME).ex *.asm *.c
+    docfmt -x EXTERNAL -c1 -rd -o $(DOCNAME).doc $(DOCNAME).ex
+    -del $(DOCNAME).ex
+
+!ifndef DDKDOCNAME
+DDKDOCNAME=mmsysddk
+!endif
+ddkdocs:
+    extract -o $(DDKDOCNAME).ex *.asm *.c *.d
+    docfmt -x DDK -c1 -rd -o $(DDKDOCNAME).doc $(DDKDOCNAME).ex
+    -del $(DDKDOCNAME).ex
+
+!ifndef MMIODOCNAME
+MMIODOCNAME=mmioapi
+!endif
+mmiodocs:
+    extract -o $(MMIODOCNAME).ex mmio*.c
+    docfmt -x EXTERNAL -c1 -rd -o $(MMIODOCNAME).doc $(MMIODOCNAME).ex
+    -del $(MMIODOCNAME).ex
+
+############# depend ##############
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	-del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+##################################################################
+# START Dependencies 
+auxout.obj: auxout.c mmddk.h mmsysi.h mmsystem.h
+
+dpmipage.obj: dpmipage.asm int31.inc
+
+comm.obj: comm.asm
+
+bwinexec.obj: bwinexec.asm
+
+dosa.obj: dosa.asm
+
+init.obj: init.c drvr.h mmddk.h mmsysi.h mmsystem.h
+
+hmemcpy.obj: hmemcpy.asm
+
+heap.obj: heap.asm
+
+joy.obj: joy.c drvr.h mmddk.h mmsysi.h mmsystem.h
+
+mci.obj: mci.c mmddk.h mmsysi.h mmsystem.h
+
+libentry.obj: libentry.asm
+
+mciparse.obj: mciparse.c mmddk.h mmsysi.h mmsystem.h
+
+mcisys.obj: mcisys.c mmddk.h mmsysi.h mmsystem.h
+
+midi.obj: midi.c mmddk.h mmsysi.h mmsystem.h
+
+mmio.obj: mmio.c mmioi.h mmsystem.h mmsysi.h
+
+mmioriff.obj: mmioriff.c mmioi.h mmsystem.h
+
+mmwnd.obj: mmwnd.c mmsysi.h mmsystem.h netname.h
+
+playwav.obj: playwav.c mmsysi.h mmsystem.h playwav.h
+
+sound.obj: sound.c mmsysi.h mmsystem.h playwav.h
+
+task.obj: task.c mmddk.h mmsysi.h mmsystem.h mmtask\mmtask.h
+
+taska.obj: taska.asm mmsystem.inc
+
+timea.obj: timea.asm mmsystem.inc mmddk.inc
+
+stack.obj: stack.asm mmddk.inc mmsystem.inc
+
+time.obj: time.c drvr.h mmddk.h mmsysi.h mmsystem.h
+
+wave.obj: wave.c mmddk.h mmsysi.h mmsystem.h
+
+debug.obj: debug.asm mmddk.inc mmsystem.inc
+
+drvproc.obj: drvproc.c mmsysi.h mmsystem.h mmioi.h
+
+# END Dependencies 

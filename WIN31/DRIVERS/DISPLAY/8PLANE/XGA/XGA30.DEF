@@ -1,0 +1,76 @@
+LIBRARY DISPLAY
+
+DESCRIPTION 'DISPLAY : 100, 120, 120 : IBM XGA Display Adapter '
+
+EXETYPE WINDOWS
+
+STUB 'WINSTUB.EXE'
+
+DATA FIXED SINGLE PRELOAD
+
+SEGMENTS
+_TEXT FIXED PRELOAD SHARED
+_ETOCODE FIXED PRELOAD SHARED
+_INIT PRELOAD MOVEABLE DISCARDABLE SHARED
+_DIB PRELOAD MOVEABLE DISCARDABLE SHARED
+_ENUM LOADONCALL MOVEABLE DISCARDABLE SHARED
+_DEIGHT LOADONCALL MOVEABLE DISCARDABLE SHARED
+_DFOUR LOADONCALL MOVEABLE DISCARDABLE SHARED
+_OUTPUT LOADONCALL MOVEABLE DISCARDABLE SHARED
+_SCANLR LOADONCALL MOVEABLE DISCARDABLE SHARED
+
+EXPORTS
+    BitBlt              @1
+    ColorInfo           @2
+    Control             @3
+    Disable             @4
+    Enable              @5
+    EnumDFonts          @6
+    EnumObj             @7
+    Output              @8
+    Pixel               @9
+    RealizeObject       @10
+    StrBlt              @11
+    ScanLR              @12
+    DeviceMode          @13     NODATA          ;Stub
+
+    ExtTextOut          @14
+    GetCharWidth        @15
+    DeviceBitmap        @16     NODATA          ;Stub
+    FastBorder          @17     NODATA          ;Stub
+    SetAttribute        @18     NODATA          ;Stub
+
+    MemoryDIBBits       @19
+    CreateBitmap        @20     NODATA          ;Stub
+    PhysicalDIBBits     @21
+
+    SetPalette          @22
+    GetPalette          @23
+    SetPalTrans         @24
+    GetPalTrans         @25
+    UpdateColors        @26
+
+    Spare2              @27     NODATA          ;Stub
+    Spare3              @28     NODATA          ;Stub
+
+    SaveScreenBitmap    @92
+
+    Inquire             @101
+    SetCursor           @102
+    MoveCursor          @103
+    CheckCursor         @104
+
+    UserRepaintDisable  @500
+
+IMPORTS
+    ScreenSwitchEnable  = KEYBOARD.100  ; For DOS 3.x Box
+    __AHIncr            = KERNEL.114    ;
+    GetExePtr           = KERNEL.133    ;
+    AllocCSToDSAlias    = KERNEL.170    ;
+    AllocDSTOCSAlias    = KERNEL.171    ;
+    __virtualize_io     = KERNEL.172    ;
+    ScreenSelector      = KERNEL.174    ;
+    AllocSector         = KERNEL.175    ; need those functions to make a
+    FreeSector          = KERNEL.176    ; bimodal display driver
+    PrestoChangoSector  = KERNEL.177    ;
+    __WinFlags          = KERNEL.178    ; if LSB set -> we're in protect mode

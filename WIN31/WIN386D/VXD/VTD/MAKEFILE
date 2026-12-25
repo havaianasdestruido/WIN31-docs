@@ -1,0 +1,40 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VTD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VTDDOC.TXT
+
+DEVICE	= VTD
+VERSION = 2.01
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vtd.obj vtd.lst: vtd.asm ..\..\include/sysinfo.inc ..\..\include/vtd.inc \
+	 ..\..\include/dosmgr.inc ..\..\include/vpicd.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+vtdtext.obj vtdtext.lst: vtdtext.asm ..\..\include/vmm.inc
+
+OBJS =  vtd.obj vtdtext.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VTD.386: VTD.def version   $(OBJS)
+        $(LINK) @<<
+vtd.obj+vtdtext.obj
+$(ROOT)\VTD.386 $(LFLAGS)
+VTD.map
+
+VTD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VTD.386

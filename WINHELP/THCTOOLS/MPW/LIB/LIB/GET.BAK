@@ -1,0 +1,18 @@
+sc copy ":::mpw:libraries:libraries:DRVRRuntime.o" DRVRRun.d
+sc copy -r ":::mpw:libraries:libraries:DRVRRuntime.o" DRVRRun.r
+sc copy ":::mpw:libraries:libraries:HyperXLib.o" HyperLib.d
+sc copy -r ":::mpw:libraries:libraries:HyperXLib.o" HyperLib.r
+sc copy ":::mpw:libraries:libraries:Interface.o" Intrface.d
+sc copy -r ":::mpw:libraries:libraries:Interface.o" Intrface.r
+sc copy ":::mpw:libraries:libraries:ObjLib.o" ObjLib.d
+sc copy -r ":::mpw:libraries:libraries:ObjLib.o" ObjLib.r
+sc copy ":::mpw:libraries:libraries:PerformLib.o" Perform.d
+sc copy -r ":::mpw:libraries:libraries:PerformLib.o" Perform.r
+sc copy ":::mpw:libraries:libraries:Runtime.o" Runtime.d
+sc copy -r ":::mpw:libraries:libraries:Runtime.o" Runtime.r
+sc copy ":::mpw:libraries:libraries:SERD" SERD.d
+sc copy -r ":::mpw:libraries:libraries:SERD" SERD.r
+sc copy ":::mpw:libraries:libraries:Stubs.o" Stubs.d
+sc copy -r ":::mpw:libraries:libraries:Stubs.o" Stubs.r
+sc copy ":::mpw:libraries:libraries:ToolLibs.o" ToolLibs.d
+sc copy -r ":::mpw:libraries:libraries:ToolLibs.o" ToolLibs.r

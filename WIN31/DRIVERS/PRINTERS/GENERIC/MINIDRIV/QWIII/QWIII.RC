@@ -1,0 +1,74 @@
+#include <mindrvrc.h>
+#include "qwiii.rcv"
+
+1      RC_TABLES   PRELOAD MOVEABLE         QWIII.GPC
+
+1      RC_FONT     LOADONCALL DISCARDABLE  BOLDPS.PFM
+2      RC_FONT     LOADONCALL DISCARDABLE  COUR10.PFM
+3      RC_FONT     LOADONCALL DISCARDABLE  COUR12.PFM
+4      RC_FONT     LOADONCALL DISCARDABLE  COUR15.PFM
+5      RC_FONT     LOADONCALL DISCARDABLE  COUR17.PFM
+6      RC_FONT     LOADONCALL DISCARDABLE  F437012.PFM
+7      RC_FONT     LOADONCALL DISCARDABLE  F437013.PFM
+8      RC_FONT     LOADONCALL DISCARDABLE  F437086.PFM
+9      RC_FONT     LOADONCALL DISCARDABLE  F437087.PFM
+10     RC_FONT     LOADONCALL DISCARDABLE  F437157.PFM
+11     RC_FONT     LOADONCALL DISCARDABLE  F437158.PFM
+12     RC_FONT     LOADONCALL DISCARDABLE  F437255.PFM
+13     RC_FONT     LOADONCALL DISCARDABLE  F437256.PFM
+14     RC_FONT     LOADONCALL DISCARDABLE  F850011.PFM
+15     RC_FONT     LOADONCALL DISCARDABLE  F850012.PFM
+16     RC_FONT     LOADONCALL DISCARDABLE  F850013.PFM
+17     RC_FONT     LOADONCALL DISCARDABLE  F850018.PFM
+18     RC_FONT     LOADONCALL DISCARDABLE  F850085.PFM
+19     RC_FONT     LOADONCALL DISCARDABLE  F850086.PFM
+20     RC_FONT     LOADONCALL DISCARDABLE  F850087.PFM
+21     RC_FONT     LOADONCALL DISCARDABLE  F850092.PFM
+22     RC_FONT     LOADONCALL DISCARDABLE  F850155.PFM
+23     RC_FONT     LOADONCALL DISCARDABLE  F850157.PFM
+24     RC_FONT     LOADONCALL DISCARDABLE  F850158.PFM
+25     RC_FONT     LOADONCALL DISCARDABLE  F850159.PFM
+26     RC_FONT     LOADONCALL DISCARDABLE  F850223.PFM
+27     RC_FONT     LOADONCALL DISCARDABLE  F850254.PFM
+28     RC_FONT     LOADONCALL DISCARDABLE  F850255.PFM
+29     RC_FONT     LOADONCALL DISCARDABLE  F850256.PFM
+30     RC_FONT     LOADONCALL DISCARDABLE  F437092.PFM
+31     RC_FONT     LOADONCALL DISCARDABLE  F437223.PFM
+
+
+STRINGTABLE
+
+BEGIN
+       1                  "IBM QuietWriter III"
+       267                "DL Gothic 17 437"
+       268                "DL Letter Gothic 12 437"
+       269                "DL Modern PS 437"
+       270                "DL Prestige Pica 10 437"
+       271                "DL Prestige Elite 12 437"
+       272                "DL Prestige 17 437"
+       273                "DL Title PS 437"
+       274                "DL Artisan 10 850"
+       275                "DL Bolface PS 850"
+       276                "DL Courier 10 850"
+       277                "DL Courier 12 850"
+       278                "DL Courier 12 Italic 850"
+       279                "DL Courier 15 850"
+       280                "DL Courier 17 850"
+       281                "DL Gothic 17 850"
+       282                "DL Letter Gothic 12 850"
+       283                "DL Modern PS 850"
+       284                "DL Prestige Pica 10 850"
+       285                "DL Prestige Elite 12 850"
+       286                "DL Prestige 17 850"
+       287                "DL Title PS 850"
+       258                "#1301526"
+       259                "#1318010"
+       260                "#1318030"
+       261                "#1318040"
+       262                "#1318050"
+       263                "#1318060"
+       264                "DL Artisan 10 437"
+       265                "DL Courier 12 Italic 437"
+       266                "DL Courier 15 437"
+       257                "%d x %d"
+END

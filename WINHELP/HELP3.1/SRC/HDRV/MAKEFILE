@@ -1,0 +1,112 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Help Compiler
+#
+#############################################################################
+#
+#  Revision History:
+#	26-Feb-1990 leon	Change to new makefile setup
+#	11-Jul-1990 leon	Remove ENV
+#	02-Oct-1990 leon	mlibw => libw
+#	21-Dec-1990 LeoN	Allow monolithc build(s)
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: hdrv.def
+!ENDIF
+
+HDRVOBJ_WIN = $(WINLIBDIR)\hdrv.obj
+
+!IFDEF PROJECT
+# targets
+#
+hdrv.def: hdrv.win
+
+hdrv.win: $(BINDIR)\hdrv.exe
+!ENDIF
+
+$(BINDIR)\hdrv.exe: $(WINLIBDIR)\hdrv.obj $(WINLIBDIR)\hdrv.res
+  cd $(HDRV)
+  $(LINK) /NOD/ALIGN:16 $(LFLAGS) @<<
+$(WINLIBDIR)\hdrv.obj
+$(BINDIR)\hdrv.exe
+$(BINDIR)\hdrv.map
+libw+
+mlibcew
+$(HDRV)\hdrv.def
+<<
+  rc $(WINLIBDIR)\hdrv.res $(BINDIR)\hdrv.exe
+  -mapsym -l $(BINDIR)\hdrv
+  mv hdrv.sym $(BINDIR)
+
+
+$(WINLIBDIR)\hdrv.res: $(HDRV)\hdrv.rc $(HDRV)\hdrv.h $(HDRV)\hdrv.def
+	cd $(HDRV)
+        rc -r hdrv.rc
+        mv hdrv.res $(WINLIBDIR)
+
+# object file dependencies & non-standard build commands
+#
+
+$(WINLIBDIR)\hdrv.obj: h_api
+
+# inference rules
+#
+
+{$(HDRV)}.c{$(WINLIBDIR)}.obj:
+  cd $(HDRV)
+  $(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+!IFDEF CLEAN
+# cleaning target
+#
+hdrv.def: hdrv.cln
+
+hdrv.cln:
+    -$(COMSPEC) /c <<hdrvcln.$(BAT)
+del $(BINDIR)\hdrv.*
+del $(HDRVOBJ_WIN: =^
+del )
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+hdrv.def: hdrv.tls
+
+hdrv.tls:
+  @echo hdrv: currently no hdrv tools
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+hdrv.def: hdrv.tst
+
+hdrv.tst:
+  @echo hdrv: currently no hdrv tests
+!ENDIF

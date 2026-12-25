@@ -1,0 +1,45 @@
+[options]
+BMROOT=..\bmp
+CONTENTS=sdk_index
+TITLE=Registration Info Editor Help
+compress=TRUE
+
+[files]
+regeditv.rtf
+
+[alias]
+sdk_dlg_add=sdk_edit_add
+sdk_dlg_delete=sdk_edit_delete
+sdk_dlg_copy=sdk_edit_copy
+sdk_dlg_search=sdk_search_find
+sdk_dlg_write=sdk_file_save_file
+sdk_file_merge=dlg_openreg
+
+[map]
+sysmenu 0x2000
+file_merge 0x2411
+dlg_openreg 0x3000
+sdk_index 0x2881
+sdk_file_save_changes 0x2681
+sdk_file_restore 0x2682
+sdk_file_merge 0x2491
+sdk_file_exit 0x2492
+sdk_file_save_file 0x2683
+sdk_edit_add 0x24a1
+sdk_edit_copy 0x24a2
+sdk_edit_delete 0x24a4
+sdk_search_find 0x2691
+sdk_search_find_next 0x2692
+sdk_help_index 0x2781
+sdk_help_search 0x2782
+sdk_help_using_help 0x2783
+sdk_help_about 0x2784
+sdk_dlg_write 0x3002
+sdk_dlg_add 0x3fff
+sdk_dlg_copy 0x3ffe
+sdk_dlg_delete 0x3ffd
+sdk_dlg_search 0x3ffc
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

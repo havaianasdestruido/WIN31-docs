@@ -1,0 +1,129 @@
+
+!ifndef WINBALL
+#########################################################
+#
+# The following is the normal Win 3.1 Build Environment
+#
+#########################################################
+!ifdef DEBUG
+DDIR = debug
+LINK = link /NOE/CO/LI/MAP
+CC   = cl -c -W3 -AM -Gw -Zdip -Od -G2 $(DBCS_SW) -DDEBUG
+!else
+DDIR = retail
+LINK = link /NOE
+CC   = cl -c -W3 -AM -Gsw -Zdp -Ot -G2 $(DBCS_SW)
+!endif
+!else
+#########################################################
+#
+# The following is the WinBall Build Environment
+#
+#########################################################
+!ifdef DEBUG
+DDIR = WBDEBUG
+LINK = link /NOE/CO/LI/MAP
+CC   = cl -c -W3 -AM -Gw -Zdip -Od -G2 $(DBCS_SW) -DDEBUG -DWINBALL
+!else
+DDIR = WBRETAIL
+LINK = link /NOE
+CC   = cl -c -W3 -AM -Gsw -Zdp -Ot -G2 $(DBCS_SW) -DWINBALL
+!endif
+!endif
+
+!ifdef DBCS
+DBCS_SW = -DDBCS
+DBCSOBJ = $(DDIR)\dbcs.obj
+!else
+DBCS_SW = 
+DBCSOBJ = 
+!endif
+
+BASM = masm -Mx -Zi -t -W2
+NAME = $(DDIR)\sulib
+NAMED = $(DDIR)\sulibd
+
+OBJ1  = $(DDIR)\fileop.obj   $(DDIR)\fqsort.obj   $(DDIR)\glist.obj
+OBJ2  = $(DDIR)\infparse.obj $(DDIR)\dos.obj      $(DDIR)\ginf.obj
+OBJ3  = $(DDIR)\exe.obj      $(DDIR)\suuvcd.obj   $(DDIR)\lstr.obj
+OBJ4  = $(DDIR)\bootmod.obj   $(DDIR)\bootutil.obj  $(DDIR)\ginstal.obj
+OBJ   = $(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) 
+
+OBJD1 = $(DDIR)\infparsd.obj $(DDIR)\dos.obj      $(DDIR)\fqsort.obj 
+OBJD2 = $(DDIR)\fileopd.obj  $(DDIR)\suuvcdd.obj  $(DDIR)\lstrd.obj
+OBJD3 = $(DDIR)\ginstald.obj $(DDIR)\ginf.obj     $(DDIR)\glistd.obj
+OBJD4 = $(DDIR)\bootmodd.obj  $(DDIR)\bootutid.obj
+OBJD  = $(OBJD1) $(OBJD2) $(OBJD3) $(OBJD4) $(DBCSOBJ)
+
+{}.c{$(DDIR)}.obj: 
+	$(CC) -Fo$@ $< 
+
+{}.asm{$(DDIR)}.obj:
+	$(BASM) $<, $@;
+
+goal: setenv checkdir $(NAME).lib $(NAMED).lib
+
+setenv:
+!ifdef WINBALL
+!include ..\setenv.mk
+!endif
+
+checkdir:
+   if not exist $(DDIR)\nul md $(DDIR)
+
+$(NAME).lib: $(OBJ)
+	del $(NAME).lib
+   lib @<<
+$(NAME).lib + $(OBJ);
+<<
+
+$(NAMED).lib: $(OBJD)
+   del $(NAMED).lib
+   lib @<<
+$(NAMED).lib + $(OBJD);
+<<
+
+$(DDIR)\infparse.obj : sulib.h
+$(DDIR)\infparsd.obj : sulib.h
+$(DDIR)\ginstal.obj  : sulib.h glist.h
+$(DDIR)\ginstald.obj : sulib.h glist.h
+$(DDIR)\ginf.obj     : sulib.h glist.h
+$(DDIR)\fileop.obj   : sulib.h
+$(DDIR)\fileopd.obj  : sulib.h
+$(DDIR)\bootmod.obj  : sulib.h
+$(DDIR)\bootmodd.obj : sulib.h
+$(DDIR)\bootutil.obj : sulib.h
+$(DDIR)\bootutid.obj : sulib.h
+$(DDIR)\exe.obj      : sulib.h
+$(DDIR)\suuvcd.obj   : sulib.h
+$(DDIR)\suuvcdd.obj  : sulib.h
+$(DDIR)\lstr.obj     : sulib.h
+$(DDIR)\lstrd.obj    : sulib.h
+$(DDIR)\glist.c      : sulib.h glist.h
+$(DDIR)\dbcs.obj     :
+$(DDIR)\fqsort.obj   : 
+
+
+$(DDIR)\infparsd.obj : infparse.c
+   $(CC) -DDOSONLY -Fo$@ $**
+
+$(DDIR)\ginstald.obj : ginstal.c
+   $(CC) -DDOSONLY -Fo$@ $**
+
+$(DDIR)\glistd.obj   : glist.c
+   $(CC) -DDOSONLY -Fo$@ $**
+
+$(DDIR)\bootmodd.obj : bootmod.c
+   $(CC) -DDOSONLY -Fo$@ $**
+
+$(DDIR)\bootutid.obj : bootutil.c
+   $(CC) -DDOSONLY -Fo$@ $**
+
+$(DDIR)\fileopd.obj  : fileop.c
+   $(CC) -DDOSONLY -Fo$@ $**
+
+$(DDIR)\suuvcdd.obj  : suuvcd.c
+   $(CC) -DDOSONLY -Fo$@ $**
+
+$(DDIR)\lstrd.obj    : lstr.c
+   $(CC) -DDOSONLY -Fo$@ $**

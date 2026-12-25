@@ -1,0 +1,129 @@
+# Makefile for PACKAGER.EXE
+#
+# Created by Microsoft Corporation.
+#
+#International mods
+#NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\packager
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+ASM     =       masm
+CC      =       cl -c -AM -Gsw -Od -Zpe
+LF      =       /align:16 /map /NOD
+LIBS    =       commdlg libw olecli olesvr mlibcew shell
+OBJS    =       packager.obj cmdlink.obj dialog.obj dialogs.obj dos.obj
+OBJS2   =       embed.obj icon.obj pane.obj picture.obj register.obj
+OBJS3   =       server.obj stream.obj virtable.obj
+TH  =   1
+
+!ifdef CVW
+ASM     =       $(ASM) -W2 -Zi
+CC      =       $(CC) -W3 -Zi
+LF      =       $(LF) /CodeView
+!endif
+
+!ifdef TH
+CC      =       $(CC) -DTOOLHELPER
+LIBS    =       $(LIBS) toolhelp
+PKDEF   =       packager.def
+!else
+PKDEF   =       pknth.def
+!endif
+
+# Dependencies
+#
+#INTL mods
+!IFNDEF LANG
+all: packager.exe
+!ELSE
+all: packager.$(LANG)
+!ENDIF
+
+#INTL mods
+!IFNDEF LANG
+packager.rc: $(RES_DIR)\packager.rc
+    copy $(RES_DIR)\packager.rc
+
+packager.rcv: $(RES_DIR)\packager.rcv
+    copy $(RES_DIR)\packager.rcv
+
+progman.dlg: $(RES_DIR)\progman.dlg
+    copy $(RES_DIR)\progman.dlg
+
+packager.res:   makefile packager.ico packager.rc packager.rcv olerc.h progman.dlg
+    rc -r packager.rc
+!ELSE
+packager.res: $(RES_DIR)\packager.res
+    copy $(RES_DIR)\packager.res
+!ENDIF
+
+packager.obj:   dialog.h packager.c packager.h\
+                picture.h olerc.h register.h server.h stream.h
+    $(CC) packager.c
+
+cmdlink.obj:    cmdlink.c
+    $(CC) -NT _CMDLINK cmdlink.c
+
+dialog.obj:     dialog.c dialog.h olerc.h register.h
+    $(CC) -NT _DIALOG dialog.c
+
+dialogs.obj:    dialogs.c
+    $(CC) -NT _DIALOG2 dialogs.c
+
+dos.obj:        dos.asm
+    $(ASM) -DSEGNAME=COMMAND dos.asm;
+
+embed.obj:      embed.c
+    $(CC) -NT _EMBED embed.c
+
+icon.obj:       icon.c
+    $(CC) -NT _ICON icon.c
+
+picture.obj:    dialog.h packager.h picture.c\
+                picture.h olerc.h register.h stream.h
+    $(CC) -NT _OBJECT picture.c
+
+pane.obj:       pane.c
+    $(CC) -NT _PANE pane.c
+
+register.obj:   packager.h olerc.h register.c register.h
+    $(CC) -NT _REGISTER register.c
+
+server.obj:     dialog.h packager.h picture.h olerc.h \
+                server.c server.h stream.h virtable.h
+    $(CC) -NT _SERVER server.c
+
+stream.obj:     picture.h stream.c stream.h
+    $(CC) -NT _OBJECT stream.c
+
+virtable.obj:   dialog.h picture.h packager.h olerc.h \
+                server.h stream.h virtable.c virtable.h
+    $(CC) -NT _SERVER virtable.c
+
+packager.lnk:    makefile
+    echo  $(OBJS)+  >  packager.lnk
+    echo  $(OBJS2)+ >> packager.lnk
+    echo  $(OBJS3), >> packager.lnk
+    echo  packager, >> packager.lnk
+    echo  packager, >> packager.lnk
+    echo  $(LIBS),  >> packager.lnk
+    echo  $(PKDEF)  >> packager.lnk
+
+packager.exe: $(OBJS) $(OBJS2) $(OBJS3) packager.def packager.lnk packager.res
+    link $(LF) @packager.lnk
+    rc packager.res
+    mapsym packager
+
+# International mods
+iclean:
+    del *.res
+    del *.rc
+    del *.dlg
+
+packager.$(LANG) : iclean packager.res
+    copy $(EXE_DIR)\packager.exe packager.$(LANG)
+    rc packager.res packager.$(LANG)

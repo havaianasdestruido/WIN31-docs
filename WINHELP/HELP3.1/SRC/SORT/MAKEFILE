@@ -1,0 +1,77 @@
+
+!if "$(DEBUG)" == ""
+CDEBUG=-Ox -W3
+MDEBUG=
+LDEBUG=
+!else
+CDEBUG=-Od -Zi -DDEBUG -W3
+MDEBUG=-Zi
+LDEBUG=/CO
+!endif
+
+!if "$(MSL)" == ""
+!if "$(HC)" == ""
+!if "$(TEXT)" == ""
+DEFINE=-DSLOW
+XOBJS=
+LDEPEND=
+LMODS=
+!else
+DEFINE=-DTEXT
+XOBJS=txtqueue.obj txtsort.obj
+LDEPEND=$(XOBJS)
+LMODS=txtqueue txtsort
+!endif
+!else
+DEFINE=-DHC
+XOBJS=hcqueue.obj hcsort.obj
+LDEPEND=$(XOBJS)
+LMODS=hcqueue hcsort
+!endif
+!else
+DEFINE=-DMSL
+XOBJS=mslqueue.obj mslsort.obj
+LDEPEND=$(XOBJS)
+LMODS=mslqueue mslsort
+!endif
+
+MODEL=L#				 cannot change.
+
+goal:	sortf.exe
+
+sortf.obj:	$$(@B).c sort.h
+	cl -c -A$(MODEL) -nologo $(CDEBUG) $(DEFINE) $*.c
+
+sort.obj:	$$(@B).c sort.h
+	cl -c -A$(MODEL) -nologo $(CDEBUG) $(DEFINE) $*.c
+
+mslsort.obj:	$$(@B).asm mslcmp.mac
+	masm -t -MX -D?LARGE -B63 $(MDEBUG) $*,$@;
+
+mslqueue.obj:	$$(@B).asm mslcmp.mac
+	masm -t -MX -D?LARGE -B63 $(MDEBUG) $*,$@;
+
+txtsort.obj:	$$(@B).asm txtcmp.mac
+	masm -t -MX -D?LARGE -B63 $(MDEBUG) $*,$@;
+
+txtqueue.obj:	$$(@B).asm txtcmp.mac
+	masm -t -MX -D?LARGE -B63 $(MDEBUG) $*,$@;
+
+hcsort.obj:	$$(@B).asm hccmp.mac
+	masm -t -MX -D?LARGE -B63 $(MDEBUG) $*,$@;
+
+hcqueue.obj:	$$(@B).asm hccmp.mac
+	masm -t -MX -D?LARGE -B63 $(MDEBUG) $*,$@;
+
+sort.lib:	$$(@B).obj $(LDEPEND)
+	-del $@
+	lib $@ $* $(XOBJS);
+
+sortf.exe:	$$(@B).obj sort.lib
+	link $*,$(LDEBUG) /ST:8192,,sort;
+
+clean:
+	-del *.obj
+	-del sortf.map
+	-del sort.lib
+	-del sortf.exe

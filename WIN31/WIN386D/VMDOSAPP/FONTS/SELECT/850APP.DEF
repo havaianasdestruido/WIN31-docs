@@ -1,0 +1,12 @@
+LIBRARY     APP850
+
+DESCRIPTION 'FONTRES 100,96,96:MS-DOS CP 850'
+
+EXETYPE     WINDOWS
+
+;
+; This program does NOT require a STUB because the target executable
+; does not have a .EXE file extension.
+;
+
+DATA        NONE

@@ -1,0 +1,89 @@
+#########################
+# makefile for DOS Setup
+#########################
+
+
+!ifdef DBCS
+DBCS_SW = -DDBCS
+!else
+DBCS_SW =
+!endif
+
+
+#########################################################
+#
+# The following is the normal Win 3.1 Build Environment
+#
+#########################################################
+!ifdef DEBUG
+
+#################### These macros are for debug ... ###################
+
+od      = debug
+cswitch =-Zi -W3 -Od -AM -G2 -DLINT_ARGS -DDEBUG
+cswitch2=-Zi -W3 -Od -AM -DLINT_ARGS -DDEBUG
+asmsw   =-Zi -W2 -Mx -t -DSETUP -DDEBUG
+linksw  =/NOD /CO /LI /STACK:8144 /MAP
+
+!else
+
+################### These macros are for retail ... ###################
+
+od      = retail
+cswitch =-W3 -Oas -AM -Gs -G2
+cswitch2=-W3 -Oas -AM -Gs 
+asmsw   =-W2 -Mx -t -DSETUP
+linksw  =/NOD /MAP /STACK:8144
+
+!endif
+
+
+#
+################  Standard inference rules ... #################
+#
+
+{}.c{$(od)}.obj:
+    cl -c $(cswitch) $(DBCS_SW) -DDOSONLY -Fo$@ $<
+
+{}.asm{$(od)}.obj:
+    masm $(asmsw) $<, $@;
+
+#
+##################  List of all Objects Needed for Link #################
+#
+
+OBJ  = ..\$(od)\dsudnet.obj  ..\$(od)\dsunet.obj ..\$(od)\dsuhwtst.obj $(od)\main.obj
+
+#
+#################  Dependencies begin here ... #################
+#
+
+#
+# build detect
+#
+
+goal: checkdir $(od)\detect.exe
+
+checkdir:
+   if not exist $(od)\nul md $(od)
+
+$(od)\main.obj: 
+    cl -c $(cswitch2) $(DBCS_SW) -DDOSONLY -Fo$@ main.c
+
+$(od)\detect.exe: $(OBJ) makefile
+   link $(linksw) @<<
+   $(OBJ),
+   $(od)\detect,
+   $(od)\detect,
+   ..\..\common\$(od)\sulibd.lib mlibce.lib;
+<<
+   cd $(od)
+   mapsym detect.map detect.sym
+!ifdef DEBUG
+   cvpack -p detect.exe
+!endif
+   cd ..
+
+clean:
+	del $(od)\*.exe 
+	del $(od)\*.obj

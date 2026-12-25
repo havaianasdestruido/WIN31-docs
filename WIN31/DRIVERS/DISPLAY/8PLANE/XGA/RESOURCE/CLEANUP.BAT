@@ -1,0 +1,9 @@
+cd \builddc\resource\hires
+del *.bin
+del *.obj
+cd \builddc\resource\lowres
+del *.bin
+del *.obj
+cd \builddc\resource
+del *.res
+del failures

@@ -1,0 +1,14 @@
+IF "%2"=="" GOTO COPY2
+cp %1 %2
+IF ERRORLEVEL 1 GOTO ERROR
+IF ERRORLEVEL 0 GOTO OK
+
+:COPY2
+cp %1 .
+IF ERRORLEVEL 1 GOTO ERROR
+IF ERRORLEVEL 0 GOTO OK
+
+:ERROR
+ECHO copy error copying %1 to %2 >> d:\win31\logs\logfile.txt
+
+:OK

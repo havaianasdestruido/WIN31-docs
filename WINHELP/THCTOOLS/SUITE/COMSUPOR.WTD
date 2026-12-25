@@ -1,0 +1,746 @@
+'---------------------------------------------------------------------
+'   StGetWinDir() as String
+'---------------------------------------------------------------------
+'   Description: Used to get the windows directory. It calls the windows
+'                API GetWindowsDirectory()
+'
+'   Parameters: none
+'
+'   Returns: stWindowsDirectory$  - string path to windir
+'
+'   Example:  stWinDir$ = StGetWinDir()
+'
+'   Revision: Ebbe Altberg, June 30, Created
+'             Ebbe Altberg, Sept 9,  Removed PTR and StripNull call
+'
+'---------------------------------------------------------------------
+Function StGetWinDir() as String
+   'get the windows directory
+    stTmpDir$ = String$(100, 32)
+    x% = GetWindowsDirectory (stTmpDir$, len(stTmpDir$))
+    'return windows directory
+    StGetWinDir = stTmpDir$
+end function
+
+
+
+'------------------------------------------------------------------------
+'   Function HFocusCaption(stCaption$) as integer
+'------------------------------------------------------------------------
+'   Description: 
+' Find window with stCaption$ and set focus to it.
+'   Parameters: 
+' stCaption$  - caption of window set focus to.
+'   Return: 
+' Handle to matching window given focus, or null if not found
+'   Example: 
+' h = HFocusCaption("appname")
+'   Revision: 
+' Ebbe Altberg - September 6 or so
+'
+'------------------------------------------------------------------------
+Declare Function HFocusCaption(stCaption$) as Integer
+Function HFocusCaption(stCaption$) as Integer
+	tmphwnd% = HFindWindow("", stCaption$)
+	If tmphwnd% <> 0 Then
+		x% = SetFocus(tmphwnd%)
+	EndIf
+	HFocusCaption = tmphwnd%
+End Function
+
+
+
+'------------------------------------------------------------------------
+'   Sub VFocusCaption(stCaption$)
+'------------------------------------------------------------------------
+'   Description: 
+' Find window with stCaption$ and set focus to it. Fails if not
+' successful.
+'   Parameters: 
+' stCaption$  - caption of window set focus to.
+'   Return: 
+' nothing
+'   Example: 
+' VFocusCaption("appname")
+'   Revision: 
+' Ebbe Altberg - September 6 or so
+'
+'------------------------------------------------------------------------
+Declare Sub VFocusCaption(stCaption$)
+Sub VFocusCaption(stCaption$)
+	tmphwnd% = HFindWindow("", stCaption$)
+	If tmphwnd% <> 0 Then
+		x% = SetFocus(tmphwnd%)
+	Else
+		VLogFailure "VFocusCaption could not set Focus to " + stCaption$
+	EndIf
+End Sub
+
+
+'------------------------------------------------------------------------
+'   Function HFindWindow(stClass$,stCapt$) as integer
+'------------------------------------------------------------------------
+'   Description: 
+'       Find window with Class$ as subset of window's class name
+'           and Capt$ as subset of window's caption.
+'           Null string in either position matches everything
+'           Can also be used to locate controls, buttons, etc
+'           Partial match on stCaption is ok, but not on stClass$.
+'   Parameters: 
+'       stClass$  - class name of desired window
+'       stCapt$ - caption of window get handle for
+'   Return: 
+'       Handle to matching window, or null
+'   Example: 
+'       h = HFindWindow("","Excel")
+'       h = HFindWindow("button","Breakpoi")
+'   Revision: 
+'       Jamie Dulfer - Created 9-4-91
+'       J. Dulfer      now uses char count returned by GetClassName
+'       EbbeA          now calls WATTCTRL.DLL's WFndWndC($,$,f) instead
+'
+'------------------------------------------------------------------------
+FUNCTION HFindWindow(stClass$,stCapt$) as integer
+
+ hwnd% = WFndWndC(stCapt$, stClass$, FW_PART)
+ HFindWindow = hwnd%
+
+End Function
+
+
+
+
+'------------------------------------------------------------------------
+'   Function StGetCaption()
+'------------------------------------------------------------------------
+'   Description: 
+'       Returns the caption of the Active window
+'   Parameters: 
+'       none
+'   Return: 
+'       Caption of the Active window
+'   Example: 
+'       stCaption$ = StGetCaption()
+'   Revision: 
+'       Ebbe Altberg - Created 8/28/91
+'       jdulfer      - added mid$ so garbage will not be returned
+'                       at end of string if < 40 chars
+'       EbbeA        - removed PTR()
+'
+'------------------------------------------------------------------------
+Function StGetCaption() as string
+  stCaption$ = String$(100, 32)
+  x% = GetWindowText (GetActiveWindow(), stCaption$, len(stCaption$))
+  'don't know if the following is needed
+  StGetCaption = mid$(stCaption$,1,x%)
+End Function
+
+'------------------------------------------------------------------------
+'   Sub VSetLogOptions (wLogOptions)
+'------------------------------------------------------------------------
+'   Description: 
+'       Sets the global log options flag to the passed options
+'   Parameters: 
+'       wOptions  - a set of bits AND'ed together.
+'             currently we have LOG_COM1 LOG_COM2 LOG_SCREEN LOG_DISK
+'   Return: 
+'       nothing
+'   Example: 
+'       VSetLogOptions LOG_COM1+LOG_SCREEN    'enable logging to screen and com1
+'   Revision: 
+'       Ebbe Altberg - Created 8/27/91
+'
+'------------------------------------------------------------------------
+Sub VSetLogOptions (wLogOptions as integer)
+    'set the global log flag
+    gfLogOptions = wLogOptions
+    gfTmpLogOptions = gfLogOptions
+End Sub
+
+
+'------------------------------------------------------------------------
+'   Sub VLogOff ()
+'------------------------------------------------------------------------
+'   Description: 
+'       Turn off logging
+'   Parameters: 
+'       none
+'   Return: 
+'       nothing
+'   Example: 
+'       VLogOff
+'   Revision: 
+'       Ebbe Altberg - Created 8/27/91
+'
+'------------------------------------------------------------------------
+Sub VLogOff ()
+    'save the global log flag to a temporary and set options to zero
+    VLog "VLogOff"
+    gfTmpLogOptions = gfLogOptions
+    gfLogOptions = 0
+End Sub
+
+
+
+'------------------------------------------------------------------------
+'   Sub VLogOn ()
+'------------------------------------------------------------------------
+'   Description: 
+'       Turn on logging
+'   Parameters: 
+'       none
+'   Return: 
+'       nothing
+'   Example: 
+'       VLogOn
+'   Revision: 
+'       Ebbe Altberg - Created 8/27/91
+'
+'------------------------------------------------------------------------
+Sub VLogOn ()
+    'restore log options saved in temporary
+    gfLogOptions = gfTmpLogOptions
+    VLog "VLogOn"
+End Sub
+
+
+'------------------------------------------------------------------------
+'   Sub VLogFailure (stFailure$)
+'------------------------------------------------------------------------
+'   Description: 
+'       Logs failure with banner
+'   Parameters: 
+'       stFailure - Error string to logged
+'   Return: 
+'       nothing
+'   Example: 
+'       VLogFailure "Button does not exist"
+'   Revision: 
+'       Ebbe Altberg - Created 8/29/91
+'
+'------------------------------------------------------------------------
+
+Sub VLogFailure(stFailure$)
+	VLog "***************** FAILURE ******************"
+	VLog stFailure$ + "  Ending script"
+	VLog "********************************************"
+	Pause stFailure$ + "  Ending script"
+	End
+End Sub
+
+
+
+'------------------------------------------------------------------------
+'   Function iRandom (iLower, iUpper) as Integer
+'------------------------------------------------------------------------
+'   Description: 
+'       Returns a random vaule between and including iLower and iUpper
+'   Parameters: 
+'       iLower - the lower bound of the random number.
+'       iUpper - the upper bound of the random number.
+'   Return: 
+'       random number within the range specified.
+'   Example: 
+'       x = iRandom (10, 50)  'returns a value between and including 10 and 50.
+'       x = iRandom (0,1)     'will return only 0 or 1.
+'   Revision: 
+'       Ebbe Altberg - Created 8/21/91
+'
+'------------------------------------------------------------------------
+Function iRandom(lower%, upper%) as integer
+	upper% = upper% + 1    'to get it to include the upper value
+	num% = rnd
+	iRandom = num% - ((num%/(upper% - lower%)) * (upper% - lower%)) + lower%
+End Function
+
+
+'************************************************************
+'PlayHWND
+'Play string to specified window handle
+'NOTE: IS THIS REALLY NEEDED@@23411!#*&^!#!^#*!&
+Sub PlayHWND (a$, h%)
+
+    ErrCode% = PlayKeyshWnd(a$, Len(a$), h%)
+    If (ErrCode%) Then
+	ErrString$ = Str$(ErrCode%)
+	VLog "An error occured during Playkeys: " + TmpString$
+    End If
+
+End Sub
+
+
+
+
+'------------------------------------------------------------------------
+'   VSelectControl(stControlTitle, iControlType, fMouseOrKey)
+'------------------------------------------------------------------------
+'   Description: Used to click on a Control in the active window.
+'
+'   Parameters:
+'       stControlTitle - Title (caption) on the Control
+'       iControlType -
+'           cgBUTTON = 1
+'           cgRADIO_BUTTON = 2
+'           cgCHECK_BOX = 3
+'           cgTEXT_FIELD = 4
+'
+'       fMouseOrKey - Click with Mouse or Keyboard (only Mouse
+'                       at this time)
+'   Return: none
+'
+'   Example: Call vSelectControl ("Search", 1, TRUE)
+'
+'   Revision: Matt Muldoon - Mac Prototype - 07/01/91
+'       Dave Ball - Windows VB implementation - 07/18/91
+'       Ebbe Altberg - Cleaned up logging and some stuff. - 8/16/91
+'
+'------------------------------------------------------------------------
+'
+Sub VSelectControl (stControlTitle$, iControlType%, fMouseOrKey%)
+
+'VLog "VSelectControl            " + stControlTitle$
+		
+    Dim hWndControl As Integer
+    Dim iMidControlX As Integer
+    Dim iMidControlY As Integer
+    Dim xyControlRect As Rect
+
+
+
+    Select Case iControlType% '
+	Case cgBUTTON
+	    stClassName$ = "BUTTON" 'gstBUTTON
+	Case cgRADIO_BUTTON
+	    ' stClassName$ = gstBUTTON
+	Case cgCHECK_BOX
+	    ' stClassName$ = gstBUTTON
+	Case cgTEXT_FIELD
+	    ' stClassName$ = gstBUTTON
+	Case Else   ' Must be something else.
+	    ' stClassName$ = gstBUTTON
+	    stClassName$ = "BUTTON"
+    End Select
+
+
+    'Search the active window for a window of stClassName$ class
+    '   and stControlTitle caption/text
+
+    hWndControl = WFndWndC ( stControlTitle$, stClassName$, FW_ACTIVE )
+
+	If (hWndControl) Then
+	' we have a handle
+	' but is it enabled?
+	    If (IsWindowEnabled(hWndControl)) Then
+		' control exists and is enabled
+		' do nothing, continue sub
+	Else
+	    VLog "ERROR: Control is disabled"
+	    Exit Sub
+	End If
+    Else
+	'no handle was returned
+	VLog "Unable to find " + stClassName$ + " control with title " + stControlTitle$
+	Exit Sub
+    End If
+
+
+    'Get the size of the Control window
+    GetWindowRect hWndControl, xyControlRect
+
+	'Reduce the bottom left corner by one pixel
+	'  as GetWindowRect is "off by one."
+    xyControlRect.Right = xyControlRect.Right - 1
+    xyControlRect.Bottom = xyControlRect.Bottom - 1
+
+	'Determine the center coordinates of the Control
+    iMidControlX = (xyControlRect.Left + xyControlRect.Right) / 2
+    iMidControlY = (xyControlRect.Top + xyControlRect.Bottom) / 2
+
+	'Cause a left mouse click at the absolute cooridinates specified
+    vMouse WM_LCLICK, iMidControlX, iMidControlY, cgABSOLUTE
+
+End Sub
+
+
+'---------------------------------------------------------------------
+'   HFindApplication (Caption$)
+'---------------------------------------------------------------------
+'   Description: Returns the handle to window with caption Caption$
+'
+'   Parameters: Caption$  - a string representing a substring of
+'                            caption to find
+'           
+'   Returns: Handle to window if window with caption Caption$ exists
+'            If no such caption is found then 0 (zero) is returned
+'
+'   Example: HFindApplication ("Excel")
+'
+'   Revision: Ebbe Altberg, WATT for Windows - July 1991
+'             EbbeA         Sep 9    Removed PTR()
+'             
+'   NOTE:  THIS FUNCTION SHOULD NOT REALLY BE NEEDED!!!!!
+'---------------------------------------------------------------------
+'
+Function HFindApplication (stCaption$) as integer
+    stTitle$ = String$(100,32)
+
+    hwnd1% = GetDesktopWindow ()
+    hwnd1% = GetWindow (hwnd1%, GWCHILD)
+
+    while (hwnd1%)
+	x% = GetWindowText (hwnd1%, stTitle$, len(stTitle$)-1)
+	If InStr(1, stTitle$, stCaption$) Then
+	    'window was found
+	    HFindApplication = hwnd1%
+	    Exit Function
+	End If
+	hwnd1% = GetWindow (hwnd1%, GWHWNDNEXT)
+    wend
+	
+    'no such window was found, so return 0    
+    HFindApplication = 0
+
+End Function
+
+'*********************************************************************************************
+'                  STStripNull(target$)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This function removes the Null character from a null terminated string
+' Parameters:      target$      = string to remove Null from.
+' Returns:         a string without Null character.
+' Example:         Print MyString$("aaa"+chr$(0))      'output is 'aaa' without chr$(0).
+'=============================================================================================
+' History:
+'  MMK    8/12/91     Original; code extracted from STGetWinDir() by Ebbea.
+'  DaveBa 8/23/91     Added boundary checking for null string
+'******************************************************************
+function STStripNull(target$) as string
+    pos% = InStr(1, target$, Chr$(0))                'find the null terminator
+    If pos% > 1 then
+	target$ = Mid$(target$, 1, pos% - 1)             'save only chars up to null   
+	STStripNull = target$                            'return target$
+    Else
+	STStripNull = ""
+    End If
+end function    'STStripNull  
+
+
+
+
+'*********************************************************************************************
+'                  VMaxWin
+'=============================================================================================
+' Author:          Dave Ball
+' Description:     Maximize the current active window
+' Parameters:      None
+' Returns:         None
+' Example:         VMaxWin
+'=============================================================================================
+' History:
+'  DaveBa 9/04/91     Original 
+'
+'******************************************************************
+
+Declare Sub VMaxWin()
+
+Sub VMaxWin()
+
+  lhwndTemp% = GetActiveWindow ()
+
+  ' Get the window's style attributes
+  lWndStyle& = GetWindowLong(lhwndTemp%, GWL_STYLE)
+
+  ' If maximized, vlog the descrepancy
+  If ((lWndStyle& And WS_MAXIMIZE) <> 0) Then
+    VLogFailure "WARNING: Could not maximize active window, already maximized"
+  Else
+    VLog "Maximizing Window"
+    bogus% = ShowWindow(lhwndTemp%, SW_SHOWMAXIMIZED)
+  End If
+
+End Sub
+
+
+'*********************************************************************************************
+'                  VMinWin
+'=============================================================================================
+' Author:          Dave Ball
+' Description:     Minimize the current active window
+' Parameters:      None
+' Returns:         None
+' Example:         VMinWin
+'=============================================================================================
+' History:
+'  DaveBa 9/04/91     Original 
+'
+'******************************************************************
+
+Declare Sub VMinWin()
+
+Sub VMinWin()
+  lhwndTemp% = GetActiveWindow ()
+
+  ' Get the window's style attributes
+  lWndStyle& = GetWindowLong(lhwndTemp%, GWL_STYLE)
+
+  ' If maximized, vlog the descrepancy
+  If ((lWndStyle& And WS_MINIMIZE) <> 0) Then
+    VLogFailure "WARNING: Could not minimize active window, already minimized"
+  Else
+    VLog "Minimizing Window"
+    bogus% = ShowWindow(lhwndTemp%, SW_SHOWMINIMIZED)
+  End If
+
+End Sub
+
+'*********************************************************************************************
+'                  VRestoreWin
+'=============================================================================================
+' Author:          Dave Ball
+' Description:     Restore the current active window.  NOTE: You must make
+'                  the icon the active window before calling VRestoreWin!
+' Parameters:      None
+' Returns:         None
+' Example:         VRestoreWin
+'=============================================================================================
+' History:
+'  DaveBa 9/04/91     Original 
+'
+'******************************************************************
+
+Declare Sub VRestoreWin()
+
+Sub VRestoreWin()
+  lhwndTemp% = GetActiveWindow ()
+
+  ' Get the window's style attributes
+  lWndStyle& = GetWindowLong(lhwndTemp%, GWL_STYLE)
+
+  VLog "Restoring Window"
+
+  ' If maximized, vlog the descrepancy
+  If ((lWndStyle& And WS_MINIMIZE) = 0) Then
+    bogus% = ShowWindow(lhwndTemp%, SW_RESTORE)
+  Else
+    VLogFailure "WARNING: Active window is not minimized."
+  End If
+
+End Sub
+
+
+
+'*********************************************************************************************
+'                  StGetStaticText()
+'=============================================================================================
+' Author:          Dave Ball
+' Description:     This function returns msgbox text
+' Parameters:      none
+' Returns:         a string
+' Example:         foo$ = StGetStaticText
+'=============================================================================================
+' History:
+'  DaveBa 9/6/91   created
+'  EbbeA  9/6/91   cleaned up some bugs here!
+'  DaveBa 9/9/91   wicked re-write
+'  DaveBa 9/10/91  debugging
+'******************************************************************
+
+Declare Function StGetStaticText () As String
+
+Function StGetStaticText() As String
+
+
+
+lpszMsgClass$ = String$(6, 32)
+lpszMsgClass$ = "Static"
+lpszStaticText$ = String$(128, 32)
+lpszTempClass$ = String$(128, 32)
+
+' Get handle to current focused window
+' which should be the message box
+hwndMsg% = GetActiveWindow()
+print "Window with Focus: " + Str$(hwndMsg%)
+
+' Get a handle to the first child
+hwndMsg% = GetWindow(hwndMsg%, GW_CHILD)
+print "First Child" + Str$(hwndMsg%)
+
+bogus% = GetClassName(hwndMsg%, lpszTempClass$, Len(lpszTempClass$))
+print "Class name call returned number of characters: " + Str$(bogus%)
+print "The Class name is: " + lpszTempClass$
+
+If (bogus% <> 0) Then  'we have a child with a class name
+  If (InStr(lpszTempClass$,lpszMsgClass$)) Then
+    bogus% = GetWindowText(hwndMsg%, lpszStaticText$, Len(lpszStaticText$))
+    print "Static Text is:" + lpszStaticText$ + "END"
+    VLog "Static Text is:" + lpszStaticText$ + "END"
+  End If
+End If
+
+lpszStaticText$ = RTrim$(lpszStaticText$)
+print "StaticText:" + lpszStaticText$ + "END"
+
+While (lpszStaticText$ = "")
+' while StaticText is empty, keep looking
+
+  ' get the Window class after making some room for it
+  lpszTempClass$ = String$(128, 32)
+  bogus% = GetClassName(hwndMsg%, lpszTempClass$, Len(lpszTempClass$))
+  print "Class name is: " + lpszTempClass$
+  vlog "Class name is: " + lpszTempClass$
+    
+  ' if no class is found...
+  If (bogus% = 0) Then
+    'Class name call found no class name???
+
+  Else
+
+    If (InStr(lpszTempClass$,lpszMsgClass$)) Then
+
+      ' We have a window with Static class
+      ' Make room for the return string
+      lpszStaticText$ = String$(128, 32)
+
+      ' Get the current window's text
+      bogus% = GetWindowText(hwndMsg%, lpszStaticText$, Len(lpszStaticText$))
+	    
+      ' Clean up the returned text
+      lpszStaticText$ = RTrim$(lpszStaticText$)
+
+      print "StaticText:" + lpszStaticText$ + "END"
+      vlog "StaticText:" + lpszStaticText$ + "END"
+
+      If (lpszStaticText$ <> "") Then 
+	' StaticText is not empty, return static text
+	StGetStaticText = lpszStaticText$
+	Exit Function
+      End If
+    End If
+  End If
+	
+  hwndMsg% = GetWindow(hwndMsg%, GW_HWNDNEXT)
+  
+  If (hwndMsg% = 0)  Then    ' no more children!
+    StGetStaticText = ""
+    Exit Function
+  End If
+
+Wend 
+' end of while loop
+
+' Not sure how we could ever get here...
+print "StaticText:" + lpszStaticText$ + "END"
+StGetStaticText = lpszStaticText$
+
+End Function
+
+
+
+
+'*********************************************************************************************
+'                  FPortExists(iPortNum%)
+'=============================================================================================
+' Author:          Dave Ball
+' Description:     This function determines if a commport exists
+' Parameters:      port number 1, 2, 3, 4
+' Returns:         flag (TRUE or FALSE)
+' Example:         If (FPortExists(1)) Then
+' NOTE:            Window's seems to clobber the default
+'                  DOS settings (9600,8,1,n), which will
+'                  mash WATT.  Hard coded the correct (?)
+'                  settings into FPortExists.
+'=============================================================================================
+' History:
+'  DaveBa 9/19/91   created
+'******************************************************************
+
+Declare Function FPortExists (iPortNum%) As Integer
+
+Function FPortExists (iPortNum%) As Integer
+
+Dim DavesDCB as DCB
+Dim DaveStat as COMSTAT
+Dim lpszInput as string
+Dim lpscEvent as Long
+Dim foo as long
+
+  lpszInput = String$(128, 32)
+  lpPort$ = "COM" + RTrim$(LTrim$(Str$(iPortNum%)))
+  print lpPort$
+  
+  bogus% = BuildCommDCB("com1 9600,n,8,1", DavesDCB)
+  print "BuildComm returns: " + Str$(bogus%)
+  
+  print "Id code is: " + Str$(ASC(DavesDCB.ID))
+
+  DavesDCB.BaudRate = 9600
+  DavesDCB.ByteSize = CHR$(8)
+  DavesDCB.Parity = CHR$(0)
+  DavesDCB.StopBits = CHR$(0)  'maps to onestopbit
+
+  print "Old baud rate: " + Str$(DavesDCB.BaudRate)
+  print "Old byte size: " + Str$(ASC(DavesDCB.ByteSize))
+  print "Old parity:    " + Str$(ASC(DavesDCB.Parity))
+  print "Old stop bits: " + Str$(ASC(DavesDCB.StopBits))
+   
+  nCidComm% = OpenComm (lpPort$, 1000, 1000)
+  print "Opening Comm - " + Str$(nCidComm%)
+  
+  If nCidComm% < 0 Then
+    ' bogus% = CloseComm(nCidComm%)
+    ' print bogus%
+    FPortExists = FALSE
+  Else
+    bogus% = SetCommState(DavesDCB)
+    print "SetCommState returned: " + Str$(bogus%)
+    
+    bogus% = GetCommState(nCidComm%, DavesDCB)
+    
+    print "baud rate: " + Str$(DavesDCB.BaudRate)
+    print "byte size: " + Str$(ASC(DavesDCB.ByteSize))
+    print "parity:    " + Str$(ASC(DavesDCB.Parity))
+    print "stop bits: " + Str$(ASC(DavesDCB.StopBits))
+    
+    'bogus% = EscapeCommFunction(nCidComm%, 7)
+    'print "ResetDev returned: " + Str$(bogus%)
+    'bogus% = EscapeCommFunction(nCidComm%, 6)
+    'print "ClrDTR returned: " + Str$(bogus%)
+    'bogus% = EscapeCommFunction(nCidComm%, 5)
+    'print "SetDTR returned: " + Str$(bogus%)
+    'bogus% = EscapeCommFunction(nCidComm%, 4)
+    'print "ClrRTS returned: " + Str$(bogus%)
+    'bogus% = EscapeCommFunction(nCidComm%, 3)
+    'print "SetRTS returned: " + Str$(bogus%)
+    'bogus% = EscapeCommFunction(nCidComm%, 2)
+    'print "SetXOn returned: " + Str$(bogus%)
+    'bogus% = EscapeCommFunction(nCidComm%, 1)
+    'print "SetXOff returned: " + Str$(bogus%)
+
+    lpscEvent = SetCommEventMask(nCidComm%, EV_ERR)
+
+    print "SetCommEvent returned: " + Str$(lpscEvent)
+
+    bogus% = WriteComm(nCidComm%, lpPort$, len(lpPort$))
+    print "WriteComm returned: " + Str$(bogus%)
+    bogus% = FlushComm(nCidComm%, 0)
+    print "FlushComm returned: " + Str$(bogus%)
+    bogus% = ReadComm(nCidComm%, lpszInput, len(lpszInput)-1)
+    print "ReadComm returned: " + Str$(bogus%)
+    bogus% = GetCommError(nCidComm%, DaveStat)
+    print "GetCommError returned: " + Str$(bogus%)
+
+    foo = GetCommEventMask(nCidComm%, lpscEvent)
+    print "GetCommEvent returned: " + Str$(lpscEvent)
+
+    If bogus% <> 0 Then
+	print "No Error at comm level: " + Str$(bogus%) 
+	FPortExists = FALSE
+    Else
+	print "Error at comm level: " + Str$(bogus%)
+	FPortExists = TRUE
+    End If
+    bogus% = CloseComm(nCidComm%)
+    print "If not zero, could not close comm: " + Str$(bogus%)
+  EndIf
+End Function

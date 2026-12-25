@@ -1,0 +1,51 @@
+# Select all this text either by dragging over it or typing Command-A and
+# then press the Enter key to execute it.  Please note that you should press
+# the enter key and NOT the Return key, they mean different things.
+#
+# When the cursor stops spinning and is back to the arrow, please Quit MPW
+# or at least bring the Finder to the top under MultiFinder or the transfer
+# program will not send the files.
+
+directory {mpw}
+newfolder Interfaces
+newfolder :Interfaces:AIncludes
+newfolder :Interfaces:AStructMacs
+newfolder :Interfaces:CIncludes
+newfolder :Interfaces:RIncludes
+newfolder Libraries
+newfolder :Libraries:CLibraries
+newfolder :Libraries:Libraries
+newfolder 'Rom Maps'
+newfolder Scripts
+newfolder Tools
+
+directory HELP
+newfolder Inc
+newfolder :Inc:MacInc
+newfolder Scripts
+newfolder Src
+
+directory Src
+newfolder Anno
+newfolder Bitmap
+newfolder Bookmark
+newfolder BTree
+newfolder Compress
+newfolder Exe
+newfolder FCManage
+newfolder Frame
+newfolder FS
+newfolder HDrv
+newfolder MacApp
+newfolder MacLayer
+newfolder MacShell
+newfolder MakePhr
+newfolder Meta
+newfolder Nav
+newfolder RM
+newfolder RTF
+newfolder Search
+newfolder Upgrade
+newfolder Util
+newfolder WalkFC
+newfolder WHC

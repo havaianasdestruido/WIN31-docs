@@ -1,0 +1,18 @@
+[options]
+CONTENTS=hlpidx_idx_wri
+TITLE=Write Help
+compress=TRUE
+
+[files]
+write.rtf
+
+[map]
+k_key_wri       0x001E
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

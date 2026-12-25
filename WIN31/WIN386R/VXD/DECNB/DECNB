@@ -1,0 +1,30 @@
+# sample make file for building decnb virtual device for Windows/386
+
+# comment this definition out with a "#", if building a non-debugging version
+Debug=-DDEBUG
+
+.asm.obj:
+        masm5 -l -n -p -w2 -Mx $(Debug) -I..\include $*;
+
+netbuff.obj : netbuff.asm ..\include\shell.inc \
+	 ..\include\shellfsc.inc ..\include\v86mmgr.inc nblocal.inc \
+	 ..\include\debug.inc ..\include\vmm.inc
+
+netdebug.obj : netdebug.asm nblocal.inc ..\include\debug.inc \
+	 ..\include\vmm.inc
+
+netstr.obj : netstr.asm ..\include\vmm.inc
+
+decnb.obj : decnb.asm ..\include\shell.inc \
+	 ..\include\shellfsc.inc ..\include\vdmad.inc ..\include\sysinfo.inc \
+	 ..\include\v86mmgr.inc ..\include\int2fapi.inc nblocal.inc \
+	 ..\include\dosmgr.inc ..\include\debug.inc ..\include\vmm.inc
+
+
+OBJS =  netbuff.obj netdebug.obj netstr.obj decnb.obj 
+
+decnb.386: decnb.def $(OBJS)
+        link386 @decnb.lnk
+        addhdr decnb.386
+        mapsym32 decnb
+

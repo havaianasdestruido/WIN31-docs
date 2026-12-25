@@ -1,0 +1,127 @@
+# International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ifdef DBCS
+RES_DIR=.\messages\$(DBCS)
+DBCSLIB=winnls.lib
+!endif
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\recorder
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+MSGPATH=.
+
+!ifdef OS2
+CFLAGSDLL=-c -u -Asnw -G2csw -DNOCOMM -DOS2 -Oas -Zpe -FPi -W3 
+CFLAGS=-AM -Zpe -DNOCOMM -Oas -G2csw -W3 -FPi -DOS2
+RCFLAGS=-DOS2
+!else
+CFLAGSDLL=-c -u -Asnw -G2csw -DNOCOMM -Oas -Zpe -FPi -W3 
+CFLAGS=-AM -Zpe -DNOCOMM -Oas -G2csw -W3 -FPi
+RCFLAGS=
+!endif
+
+
+.c.obj:
+    cl -c $(CFLAGS) $*.c
+
+.asm.obj:
+    masm $*.asm;
+
+#International mods
+!IFNDEF LANG
+recorder:  recorder.exe recorder.dll
+!ELSE
+recorder: recorder.$(LANG)
+!ENDIF
+
+recorder.lib: recorder.def
+    implib recorder.lib recorder.def
+
+recordll.obj: recordll.c msgs.h recordll.h rdlocal.h
+    cl $(CFLAGSDLL) recordll.c
+
+rddis.obj: rddis.c msgs.h recordll.h rdlocal.h
+    cl $(CFLAGSDLL) rddis.c
+
+rdglob.obj: rdglob.c msgs.h recordll.h rdlocal.h
+    cl $(CFLAGSDLL) rdglob.c
+
+rdinit.obj: rdinit.asm
+    masm rdinit;
+
+recorder.dll: recordll.obj rdinit.obj rddis.obj rdglob.obj recorder.def
+    link @<<
+	 rdinit recordll rddis rdglob
+	 recorder.dll/align:16
+	 recordll/nod/noe/nof/nop/map
+	 sdllcew libw $(DBCSLIB)
+	 recorder.def
+<<
+    mapsym recordll.map
+
+rinit.obj: rinit.c recordll.h recorder.h msgs.h
+
+fileio.obj: fileio.c recordll.h recorder.h msgs.h
+
+dlg.obj: dlg.c recorder.h recordll.h msgs.h
+
+recorder.obj: recorder.c recordll.h recorder.h msgs.h
+
+globals.obj: globals.c recordll.h recorder.h
+
+util.obj: util.c recordll.h recorder.h msgs.h
+
+utilasm.obj: utilasm.asm
+
+record.obj: record.c recordll.h recorder.h msgs.h
+
+#International mods
+!IFNDEF LANG
+$(MSGPATH)\recorder.rc: $(RES_DIR)\recorder.rc
+    copy $(RES_DIR)\recorder.rc $(MSGPATH)\recorder.rc
+
+$(MSGPATH)\recorder.rcv: $(RES_DIR)\recorder.rcv
+    copy $(RES_DIR)\recorder.rcv $(MSGPATH)\recorder.rcv
+
+$(MSGPATH)\recorder.dlg: $(RES_DIR)\recorder.dlg
+    copy $(RES_DIR)\recorder.dlg $(MSGPATH)\recorder.dlg
+
+recorder.res: $(MSGPATH)\recorder.rc $(MSGPATH)\recorder.rcv $(MSGPATH)\recorder.dlg recorder.ico recorder.h \
+    msgs.h
+    rc $(RCFLAGS) -r recorder.rc
+!ELSE
+recorder.res: $(RES_DIR)\recorder.res
+    copy $(RES_DIR)\recorder.res
+!ENDIF
+
+recorder.exe: recorder.obj recorder.res globals.obj record.obj dlg.obj \
+	      util.obj utilasm.obj fileio.obj recorder.lib rinit.obj   \
+	      recmain.def makefile
+    link @<<
+	recorder record globals dlg util utilasm fileio rinit
+	recmain/align:16
+	recorder/nod/NOE/nop/map/li
+	recorder libw mlibcew commdlg.lib shell $(DBCSLIB)
+	recmain.def
+
+<<
+    copy recmain.exe recorder.exe
+    del recmain.exe
+    rc $(RCFLAGS) recorder.res recorder.exe
+    mapsym recorder.map
+!   ifdef OS2
+    exehdr /newfiles recorder.exe
+!   endif
+
+#International mods
+iclean:
+    del *.rc
+    del *.dlg
+    del *.res
+
+recorder.$(LANG): iclean recorder.res
+    copy $(EXE_DIR)\recorder.exe recorder.$(LANG)
+    rc $(RCFLAGS) recorder.res recorder.$(LANG)

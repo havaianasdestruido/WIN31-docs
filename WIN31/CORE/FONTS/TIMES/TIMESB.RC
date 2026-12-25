@@ -1,0 +1,7 @@
+/* Version Stamping */
+#include "timesb.rcv"
+
+12 FONT timesb08.fnt
+13 FONT timesb10.fnt
+14 FONT tmsb08bd.fnt
+15 FONT tmsb10bd.fnt

@@ -1,0 +1,8 @@
+all:  timesb.fon
+
+### EGA timesier
+timesb.fon:   timesb08.FNT timesb10.FNT tmsb08bd.fnt tmsb10bd.fnt \
+              timesb.rc timesb.rcv
+        ..\link4 @timesb.lnk
+        rc -k timesb.rc timesb.fon
+        del timesb.res  

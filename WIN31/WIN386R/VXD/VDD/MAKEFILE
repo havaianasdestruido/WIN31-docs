@@ -1,0 +1,36 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR EGA & VGA display drivers
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+subdirs= vga 8514
+
+!IFDEF MAKEDOC
+total:	doc msg
+!ELSE
+total:	all
+!ENDIF
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+doc:
+	$(TOOLS)\MakeDoc1 $(TOOLS) DOCFILE.TXT
+
+msg:
+	$(TOOLS)\MakeMsg1 $(TOOLS) MSGFILE.TXT
+
+all:    $(subdirs)
+
+vga: vga\makefile
+	cd vga
+	..\$(MAKE)
+	cd ..
+
+8514: 8514\makefile
+	cd 8514
+	..\$(MAKE)
+	cd ..

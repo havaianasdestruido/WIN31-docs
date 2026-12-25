@@ -1,0 +1,47 @@
+#  MAKEFILE.MAK - make file for PageMaker.exe (Windows)
+#                 using POLYMAKE
+#  Copyright (C) 1986 Aldus Corporation.  All rights reserved.
+#
+#      $Revision:   1.1  $
+#      $Author:   steved  $
+#      $Date:   09 Aug 1989 13:49:46  $
+#
+#
+#.IGNORE
+#
+DRIVE=
+
+COMPILER=cl
+
+RESOURCER=rc
+
+LINKER=link4 
+
+GET_OPTION=-q -t
+
+PCL_LOC=src
+
+INC_LOC=inc
+
+SRC_LOC=src
+
+RES_LOC=rc
+	  
+deskjet.exe: $(PCL_LOC)\lmemcpy.obj  $(RES_LOC)\deskjet.res  $(PCL_LOC)\offsrect.obj \
+             $(PCL_LOC)\heap.obj     $(PCL_LOC)\lmemset.obj  $(PCL_LOC)\control.obj \
+             $(PCL_LOC)\dump.obj     $(PCL_LOC)\reset.obj    $(PCL_LOC)\utils.obj \
+             $(PCL_LOC)\physical.obj $(PCL_LOC)\fontutil.obj $(PCL_LOC)\lasport.obj \
+             $(PCL_LOC)\lclstr.obj   $(PCL_LOC)\devcap.obj   $(PCL_LOC)\devmode.obj \
+             $(PCL_LOC)\environ.obj  $(PCL_LOC)\stubs.obj    $(PCL_LOC)\fntutils.obj \
+             $(PCL_LOC)\fontman.obj  $(PCL_LOC)\fontbld.obj  $(PCL_LOC)\debug.lib \
+             $(PCL_LOC)\options.obj  $(PCL_LOC)\paper.obj    $(PCL_LOC)\realize.obj \
+             $(PCL_LOC)\dlgutils.obj $(SRC_LOC)\deskjet.def  $(PCL_LOC)\lstrncpy.obj \
+             $(PCL_LOC)\charwdth.obj  $(PCL_LOC)\memoman.obj   $(PCL_LOC)\escquery.obj \
+             $(PCL_LOC)\transtbl.objxx
+        $(LINKER) @deskjet.lnk
+	copy deskjet.exe pclstub.exe
+	mapsym deskjet
+	rc deskjet.res
+	copy deskjet.drv deskjet.old
+	copy deskjet.exe deskjet.drv
+	copy deskjet.drv ..

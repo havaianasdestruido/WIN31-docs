@@ -1,0 +1,179 @@
+#
+#	constructs mci seq driver as a medium model DLL
+#
+
+NAME	=MCISEQ
+EXT	=DRV
+OBJS	=libinit.obj task.obj $(NAME).obj formats.obj mcicmds.obj math.obj list.obj callback.obj mmseq.obj util.obj crit.obj
+RC	=rc
+LIBS	=libw mdllcew mmsystem
+
+!IF	"$(DEBUG)" == "NO"
+DEF	=
+ASM	=masm -Mx -t
+LINK	=link /NOD/NOE/MAP/A:16
+CDEBUG	=$(DEF)
+RDEBUG	=
+!ELSE
+DEF	=-DDEBUG
+ASM	=masm -Mx -Zi -t
+LINK	=link /NOD/NOE/CO/LI/MAP/A:16
+#LINK	=link /NOD/NOE/CO/LI/NOPACK/MAP
+CDEBUG	=-Zid $(DEF)
+RDEBUG	=-dDEBUG -v
+!ENDIF
+
+!if "$(STRICT)" == "YES"
+TYPES	=-DSTRICT
+!else
+TYPES	=
+!endif
+
+CC	=cl -c -nologo -AMnw -G2s -Zp -W3 -Ox $(TYPES) $(CDEBUG)
+
+.c.obj:
+	@$(CC) $*.c
+
+.asm.obj:
+	@echo $(@B).asm
+	@$(ASM) -D?MEDIUM -D?QUIET -DSEGNAME=_TEXT $*;
+
+!IFNDEF	LANG
+goal:	..\bin\$(NAME).sym ..\bin\$(NAME).$(EXT)
+!ELSE
+goal:	$(NAME).$(LANG)
+!ENDIF
+	@echo ***** finished making $(NAME) *****
+
+clean:
+	-@del $(NAME).$(EXT)
+	-@del $(NAME).res
+	-@del *.sym
+	-@del *.map
+	-@del *.obj
+	-@del *.rc
+	-@del *.rcv
+	-@del *.dlg
+# Autodoc
+	-@del *.ex
+	-@del *.doc
+	-@del *.xxx
+	-@del *.log
+
+$(NAME).$(EXT) $(NAME).map: $(OBJS) $(NAME).def $(NAME).res
+	@$(LINK) @<<
+$(OBJS),
+$(NAME).$(EXT),
+$(NAME),
+$(LIBS),
+$(NAME).def
+<<
+	@$(RC) -t $*.res $*.$(EXT)
+!if "$(DEBUG)" != "NO"
+	@cvpack -p $(NAME).$(EXT)
+!endif
+
+..\bin\$(NAME).$(EXT):	$$(@F)
+	@copy $(@F) $@
+
+..\bin\$(NAME).sym:	$$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+$(NAME).sym:	$$(@B).map
+	@mapsym /n $*.map
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF	LANG
+RES_DIR	=.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\$(NAME)
+EXE_DIR	=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF	LANG
+$(NAME).rc:	$(RES_DIR)\$(NAME).rc $(RES_DIR)\$(NAME).dlg
+	@copy $(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).dlg
+	@touch $(NAME).rc
+	@touch $(NAME).dlg
+
+$(NAME).rcv:	$(RES_DIR)\$$(@F) ..\rinc\mmsysver.h
+	@copy $(RES_DIR)\$@
+	@touch $@
+
+$(NAME).res:	$(NAME).rc $(NAME).h $(NAME).rcv $(NAME).dlg
+	@rc $(RDEBUG) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.dlg
+	-@del *.res
+
+$(NAME).$(LANG):	iclean $(NAME).res
+	@copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+	@rc $(RDEBUG) -t $(NAME).res $(NAME).$(LANG)
+
+# Autodoc
+
+docs:
+	@extract -o $(NAME).ex *.asm *.c *.d
+	@docfmt -x EXTERNAL -rd -o $(NAME).doc $(NAME).ex
+
+idocs:
+	@extract -o $(NAME).ex *.asm *.inc *.c *.d
+	@docfmt -X -rd -o $(NAME).doc $(NAME).ex
+
+ddkdocs:
+	@extract -o $(NAME).ex *.asm *.inc *.c
+	@docfmt -x DDK -rd -o $(NAME).doc $(NAME).ex
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	-del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+
+# START Dependencies 
+mciseq.obj: mciseq.c mciseq.h list.h mmsys.h
+mcicmds.obj: mcicmds.c mciseq.h mmsys.h
+formats.obj: formats.c mciseq.h mmsys.h
+list.obj: list.c list.h
+libinit.obj: libinit.asm
+callback.obj: callback.c mciseq.h list.h
+mmseq.obj: mmseq.c mmseqi.h list.h mmsys.h
+util.obj: util.c mmseqi.h list.h
+task.obj: task.asm
+# END Dependencies 
+
+
+########### segmentation ##########
+#
+#   _TEXT is the interupt time fixed segment
+#   SEQ_INIT  is the initialization segment
+#   SEQ_RELOC is the generic non-fixed segment
+
+SEG  = $(CC) -NT TSEG $*.c
+SEGA = $(ASM) -D?MEDIUM -D?QUIET -DSEGNAME=TSEG $*;
+
+mciseq.obj	: ; @$(SEG:TSEG=SEQ_RELOC)
+mcicmds.obj	: ; @$(SEG:TSEG=SEQ_RELOC) 
+formats.obj	: ; @$(SEG:TSEG=SEQ_RELOC) 
+libinit.obj	: ; $(SEGA:TSEG=SEQ_INIT)
+callback.obj    : ; @$(SEG:TSEG=_TEXT)
+mmseq.obj       : ; @$(SEG:TSEG=_TEXT)
+util.obj	: ; @$(SEG:TSEG=_TEXT)
+list.obj	: ; @$(SEG:TSEG=_TEXT)
+crit.obj	: ; $(SEGA:TSEG=_TEXT)     
+task.obj	: ; $(SEGA:TSEG=_TEXT)
+
+# Note:  list code segment could be split in the future into fixed and reloc
+# portions.

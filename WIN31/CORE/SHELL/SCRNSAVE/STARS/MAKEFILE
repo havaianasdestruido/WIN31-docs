@@ -1,0 +1,117 @@
+!ifndef DEBUG
+CLOPT  =-Ox
+MASMOPT=
+LINKOPT=
+RCOPT  =
+!else
+CLOPT  =-Ox -Zi -DDEBUG
+MASMOPT=-Zi -t -D?QUIET
+LINKOPT=/NOPACK/CO/LI
+RCOPT  =-DDEBUG
+!endif
+
+CC  = cl -c -W3 -AS -G2sw -nologo -I..\common $(CLOPT)
+ASM = masm -Mx $(MASMOPT)
+LINK= link /NOD/NOE/MAP/ALIGN:16 $(LINKOPT)
+RC  = rc -I..\common $(RCOPT)
+
+#  Program name
+NAME= stars
+RNAME=ssstars
+
+.c.obj:
+    $(CC) $*.c
+
+.asm.obj:
+    $(ASM) $*;
+
+LIBS = snocrt slibcew libw ..\common\scrnsave
+OBJ  = $(NAME)
+OBJ2 = $(NAME).obj
+
+#international mods
+#note INTL_SRC, and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\shell\scrnsave
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+goal: $(RNAME).scr
+!ELSE
+goal: $(RNAME).$(LANG)
+!ENDIF
+
+
+DEFFILE = $(NAME).DEF
+
+#
+#   Link the DLL, NOTE LibInit.asm *must* be first
+#
+$(RNAME).exe: $(NAME).res $(OBJ2) $(DEFFILE) makefile ..\common\scrnsave.lib
+	$(LINK) $(OBJ), $(RNAME), $(RNAME), $(LIBS), $(DEFFILE)
+	rc $(NAME).res $(RNAME).exe
+!ifdef DEBUG
+	cvpack -p $(RNAME).exe
+!endif
+	mapsym $(RNAME).map
+
+$(RNAME).SCR:  $(RNAME).EXE
+	copy $(RNAME).EXE $(RNAME).SCR
+
+#intl mods
+
+$(RNAME).$(LANG): $(NAME).res
+	copy $(EXE_DIR)\$(RNAME).scr $(RNAME).$(LANG)
+	$(RC) $(NAME).res $(RNAME).$(LANG)
+
+!IFNDEF LANG
+$(NAME).rc:  $(RES_DIR)\$(NAME).rc
+	copy $(RES_DIR)\$(NAME).rc
+
+$(RNAME).rcv:  $(RES_DIR)\$(RNAME).rcv
+	copy $(RES_DIR)\$(RNAME).rcv
+
+$(NAME).dlg: $(RES_DIR)\$(NAME).dlg
+	copy $(RES_DIR)\$(NAME).dlg
+
+..\common\scrnsave.dlg:
+	copy ..\common\messages\usa\scrnsave.dlg ..\common\scrnsave.dlg
+
+..\common\strings.rc:
+	copy ..\common\messages\usa\strings.rc ..\common\strings.rc
+
+$(NAME).res:  $(NAME).rc $(RNAME).rcv $(NAME).dlg ..\common\scrnsave.dlg ..\common\strings.rc
+	$(RC) -r $(NAME).rc
+!ELSE
+$(NAME).res:  iclean
+	copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	del *.res
+	del *.rc
+	del *.dlg
+	del ..\common\scrnsave.dlg
+	del ..\common\strings.rc
+
+clean:
+	del $(DEFFILE)
+	del $(RNAME).exe
+	del *.res
+	del *.obj
+	del *.map
+	del *.sym
+
+depend:
+    mv makefile makefile.old
+    sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+    del makefile.old
+    echo # START Dependencies >> makefile
+    includes -l *.c *.asm >> makefile
+    echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  

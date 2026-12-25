@@ -1,0 +1,14 @@
+NAME    Cliptest
+
+DESCRIPTION     'Microsoft Windows Clipboard Test'
+EXETYPE         WINDOWS
+STUB 'WINSTUB.EXE'
+
+CODE    MOVEABLE
+DATA    MOVEABLE MULTIPLE
+
+HEAPSIZE    1024        ; Must be non-zero to use Local memory manager
+STACKSIZE   2048        ; Must be non-zero for SS == DS
+
+EXPORTS                 ; Must export all procedures called by Windows
+    CliptestWndProc @1  ; (ordinal numbers use less resident memory)

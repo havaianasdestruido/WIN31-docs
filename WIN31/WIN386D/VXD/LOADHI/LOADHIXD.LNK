@@ -1,0 +1,5 @@
+dbgobj\instinit.obj+dbgobj\instswap.obj+dbgobj\loadhi.obj+dbgobj\umb.obj
+loadhi.exe /NOI /NOD /MAP /NOPACKCODE
+
+
+src\loadHi.def

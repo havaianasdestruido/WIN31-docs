@@ -1,0 +1,47 @@
+	BYTE epFontSub;			/* set if wrning message has already been given
+	BYTE epGDItext;			/* set if GDI simulates text attributes */
+	BYTE epOpaqText;			/* set if we got an opaque rectangle */
+	BYTE epFontSub;			/* set if wrning message has already been given
+	BYTE epGDItext;			/* set if GDI simulates text attributes */
+	BYTE epOpaqText;			/* set if we got an opaque rectangle */
+								;*/			BYTE fordos[21];			/*
+								;*/			BYTE att;					/*
+								;*/			BYTE name[13];				/*
+; extern int FAR PASCAL dos_gtfree(BYTE, LPDISKINFO);
+#define BYTESIZE 8
+/*number of bytes per raster line*/
+#define RasterMEM(i) (i+10)			/*i= number of bytes on raster line*/
+LPSTR FAR PASCAL lmemset(LPSTR, BYTE, WORD);
+	BYTE select[16];			/* paper select string */
+#define HP_DF_CH	((BYTE) 0x7F)
+	BYTE	dfItalic, dfUnderline, dfStrikeOut;
+	BYTE	dfCharSet;
+	BYTE	dfPitchAndFamily;
+	BYTE	dfFirstChar, dfLastChar, dfDefaultChar, dfBreakChar;
+	WORD	dfWidthBytes;
+		BYTE each[2];
+	WORD len;					/* length (in bytes) of table */
+	BYTE firstchar, lastchar;	/* table ranges from firstchar to lastchar */
+typedef unsigned char      BYTE;
+#define LOBYTE(w)       ((BYTE)w)
+#define HIBYTE(w)       (((WORD)w >> 8) & 0xff)
+        BYTE    cBytes;                 /* length of structure */
+        BYTE    fFixedDisk;             /* non-zero if file located on non- */
+        BYTE    reserved[ 4 ];
+        BYTE    szPathName[ 120 ];
+BYTE        FAR PASCAL GetTempDrive( BYTE );
+LPSTR		far PASCAL lmemset( LPSTR, BYTE, WORD );
+BYTE        FAR PASCAL AnsiUpper( LPSTR );
+BYTE        FAR PASCAL AnsiLower( LPSTR );
+	short availmem;		/* available mem in Kbytes */
+        WORD size;                                              /* Size of entry in bytes */
+        DWORD size;                                             /* Size of sf buf in bytes */
+        BYTE orient;              /* Font's orientation */
+        BYTE fIsPCM;              /* FALSE==soft font, TRUE==cartridge */
+        BYTE s[1];                /* Description, DL name, PFM name */
+        BYTE s[1];                 /* Description, scrn font file name */
+        BYTE s[1];                 /* Logical drive, label, description */
+        BYTE s[1];                 /* String */
+/*	Dialog states.  The "state" struct is a WORD where the left BYTE
+ *	holds the left listbox state and the right BYTE holds the right
+ *	the next four bits, all in the same byte.

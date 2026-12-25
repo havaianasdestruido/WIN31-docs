@@ -1,0 +1,48 @@
+#-------------------------------------------------------------------------
+#  Minidriver Makefile for:   Canon Bubble-Jet Printer
+#-------------------------------------------------------------------------
+#
+#  Windows Generic Printer Driver Minidriver makefile
+#  (c) Microsoft Corporation 1990, All Rights Reserved, Worldwide
+#
+#-------------------------------------------------------------------------
+#
+# Macro definitions
+#
+# MINIDRIVER Name
+#
+mdname = canon10e
+#
+# Directories
+#
+inc = ..\..\inc
+md  = ..\
+#
+# Header files
+#
+hdr = $(inc)\minidriv.h
+#
+# Font files
+#
+fonts1 = cour10.pfm courps.pfm cour05.pfm cour06.pfm cour12.pfm cour17.pfm pres12.pfm pres06.pfm
+#
+# Compiler options
+#
+Copt = -u -c -Asnw -PLM -Gsw -Oas -Zpe -I.
+
+$(mdname).res:	$*.rc $(hdr) tables.dat command.dat $(fonts1)
+    rc -r $*
+
+minidriv.obj:	  ..\minidriv.c
+    cl $(Copt) ..\minidriv.c
+
+modname.obj:	    $*.c
+    cl $(Copt) $*.c
+
+#
+# Create link response file for driver, attach resources
+#
+$(mdname).exe:	  minidriv.obj modname.obj $*.res
+    link4 @$*.lnk
+    rc -v $*
+    mapsym $*

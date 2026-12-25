@@ -1,0 +1,61 @@
+# Chuck's additions to ScottQ's makefile, to allow Soft-Ice source
+#  level debugging.  Taken from JohnHe's BIOS makefile.
+
+!IF	"$(DEBUG)" == "soft_ice" || "$(debug)" == "soft_ice" || \
+	"$(DEBUG)" == "SOFT_ICE" || "$(debug)" == "SOFT_ICE"
+
+ASM = masm -MX -D?SMALL -Zd
+LINK= link /NOE/MAP/NOD/LI
+!ELSE
+ASM = masm -MX -D?SMALL 
+LINK= link /NOE/MAP/NOD
+!ENDIF
+
+CC  = cl -c -W2 -AS -Gcsw -Ox -nologo -G2
+##CFLAGS = -c -G2 -Zip -AS -Ox
+
+NAME= tracker
+LIBS = 
+
+OBJS1 = $(NAME).obj dec_out.obj btinit.obj i21names.obj
+
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(ASM) $*.asm;
+
+goal: $(NAME).com
+
+$(NAME).exc: $(OBJS1)  
+	$(LINK) @<<
+$(OBJS1)
+$(NAME).exc 
+$(NAME)
+$(LIBS)
+NUL;
+<<
+
+$(NAME).com: $(NAME).exc
+        exe2bin $(NAME).exc $(NAME).com
+
+clean:
+	del $(NAME).exc
+	del *.obj
+	del *.map
+	del *.sym
+	del *.bak
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  
+
+

@@ -1,0 +1,46 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR DECNB
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = VPOWERD
+VERSION     = 3.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+vpowerd.386: vpowerd.def version $(OBJS)
+	$(LINK) @<<
+vpowerd.obj
+VPOWERD.386 $(LFLAGS)
+vpowerd.map
+
+vpowerd.def
+<<
+	$(TOOLS)\addhdr vpowerd.386
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vpowerd.obj vpowerd.lst: vpowerd.asm vpowerd.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  vpowerd.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VPOWERD.386: VPOWERD.def version   $(OBJS)
+        $(LINK) @<<
+vpowerd.obj
+$(ROOT)\VPOWERD.386 $(LFLAGS)
+VPOWERD.map
+
+VPOWERD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VPOWERD.386

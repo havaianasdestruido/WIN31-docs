@@ -1,0 +1,8 @@
+[386Enh]
+; BUGBUG this should be 20 for a winball install
+netheapsize=16
+
+[Network]
+ComputerName=***COMPUTERNAMEINCAPS***
+WorkGroup=***WORKGROUPINCAPS***
+LanRoot=***PathToLMFiles***

@@ -1,0 +1,14 @@
+#include <mindrvrc.h>
+#include "diconix.rcv"
+
+1      RC_TABLES   PRELOAD MOVEABLE         DICONIX.GPC
+
+1      RC_FONT     LOADONCALL DISCARDABLE  ROMN10.PFM
+
+
+STRINGTABLE
+
+BEGIN
+       1                  "Diconix 150 Plus"
+       257                "%d x %d"
+END

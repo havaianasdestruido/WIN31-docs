@@ -1,0 +1,355 @@
+//#define BAND_SELECTION
+
+//#define DIB_BRUTE
+
+#include <drivinit.h>
+#include "..\inc\minidriv.h"
+#include "resid.h"
+#include "windows.h"
+#include "unidrv.rcv"
+
+// default translation table
+// By default, the custom resources are MOVEABLE, LOADONCALL.
+//
+1  RC_TRANSTAB	    CP437.ctt
+2  RC_TRANSTAB	    CP850.ctt
+3  RC_TRANSTAB	    CP863.ctt
+
+// By default, icons, dialogs, and the string table resources are
+// MOVEABLE, DISCARDABLE, LOADONCALL.
+
+// orientation and duplex icons
+//
+// It didn't work if using IDD_PORTRAIT and IDD_LANDSCAPE for the icon names
+// because they are defined in the form: <num> + <num>. Doesn't make sense!
+ICO_PORTRAIT   ICON    PORT.ICO
+ICO_LANDSCAPE  ICON    LAND.ICO
+ICO_NONEPORT   ICON    p_none.ico
+ICO_VERTPORT   ICON    p_vert.ico
+ICO_HORPORT    ICON    p_horz.ico
+ICO_NONELAND   ICON    l_none.ico
+ICO_VERTLAND   ICON    l_vert.ico
+ICO_HORLAND    ICON    l_horz.ico
+
+//
+// device mode dialog templates: 1 for the standard device mode dialog
+// and 2 for the Options setup dialog (w/ or w/o duplex option).
+//
+DLG_STANDARD_SETUP DIALOG LOADONCALL MOVEABLE DISCARDABLE 20, 20, 248, 182
+STYLE WS_BORDER | WS_CAPTION | WS_DLGFRAME | WS_SYSMENU | DS_MODALFRAME | WS_POPUP
+FONT 8, "Helv"
+BEGIN
+    LTEXT "&Resolution:", -1, 4, 4, 52, 14
+    COMBOBOX IDD_PRINTQUALITY, 56, 4, 136, 50, CBS_DROPDOWNLIST | WS_VSCROLL |
+    WS_CHILD | WS_TABSTOP
+    LTEXT "Paper Si&ze:", -1, 4, 18, 52, 14
+    COMBOBOX IDD_PAPERSIZE, 56, 18, 136, 50, CBS_DROPDOWNLIST | WS_VSCROLL |
+    WS_CHILD | WS_TABSTOP
+    LTEXT "Paper &Source:", -1, 4, 32, 52, 14
+    COMBOBOX IDD_PAPERSOURCE, 56, 32, 136, 50, CBS_DROPDOWNLIST | WS_VSCROLL |
+    WS_CHILD | WS_TABSTOP
+    LTEXT "&Memory:", IDD_MEMORY_LABEL, 4, 46, 52, 14
+    COMBOBOX IDD_MEMORY, 56, 46, 136, 50, CBS_DROPDOWNLIST | WS_VSCROLL |
+    WS_CHILD | WS_TABSTOP
+
+    GROUPBOX "Orientation", IDD_ORIENTATION, 4, 60, 92, 52
+    RADIOBUTTON "&Portrait", IDD_PORTRAIT, 40, 76, 48, 12
+    RADIOBUTTON "&Landscape", IDD_LANDSCAPE, 40, 92, 48, 12
+    ICON    "PORTRAIT_ICON", IDD_ORIENT_ICON, 12, 80, 0, 0
+
+//  LTEXT "Reserved Memory (KB)", IDD_MEMRES_LABEL, 100, 68, 80, 14
+//  EDITTEXT IDD_MEMRES, 176, 66, 18, 12
+    LTEXT "&Copies:", IDD_COPIES_LABEL, 100, 82, 28, 14
+    EDITTEXT IDD_COPIES, 132, 82, 24, 12
+
+#ifdef BAND_SELECTION
+    CHECKBOX "&64K band", IDD_BAND, 104, 96, 54, 14, BS_AUTOCHECKBOX |
+    WS_TABSTOP | WS_GROUP
+#endif
+
+    DEFPUSHBUTTON "OK", IDOK, 200, 4, 42, 14, BS_DEFPUSHBUTTON | WS_TABSTOP | WS_GROUP
+    PUSHBUTTON "Cancel", IDCANCEL, 200, 22, 42, 14
+    PUSHBUTTON "&Options...", IDD_OPTIONS, 200, 40, 42, 14
+    PUSHBUTTON "&Fonts...", IDD_FONT, 200, 58, 42, 14
+    PUSHBUTTON "&About...", IDD_ABOUT, 200, 76, 42, 14
+    PUSHBUTTON "&Help", IDD_HELP, 200, 94, 42, 14
+
+    GROUPBOX "Car&tridges (max:   )", IDD_CARTBOX, 4, 120, 140, 58
+    LISTBOX IDD_CARTRIDGE, 8, 134, 132, 40, LBS_MULTIPLESEL | WS_BORDER |
+    WS_VSCROLL | LBS_NOTIFY | WS_TABSTOP
+    LTEXT "", IDD_CART_MAX, 63, 122, 4, 8, SS_LEFT
+END
+
+DLG_ADV_SETUP DIALOG LOADONCALL MOVEABLE DISCARDABLE 0, 120, 212, 130
+STYLE WS_BORDER | WS_CAPTION | WS_DLGFRAME | WS_SYSMENU | DS_MODALFRAME | WS_POPUP
+CAPTION "Options"
+FONT 8, "Helv"
+BEGIN
+    GROUPBOX "Dithering", -1, 4, 4, 52, 62
+    RADIOBUTTON "Non&e", IDD_DB_NONE, 10, 14, 36, 12
+    RADIOBUTTON "C&oarse", IDD_DB_COARSE, 10, 26, 36, 12
+    RADIOBUTTON "&Fine", IDD_DB_FINE, 10, 38, 36, 12
+    RADIOBUTTON "Line Ar&t", IDD_DB_LINEART, 10, 50, 40, 12
+
+    GROUPBOX "&Intensity Control", -1, 62, 4, 96, 50
+    SCROLLBAR IDD_INTENSITY, 68, 28, 84, 10, SBS_HORZ | WS_TABSTOP
+    LTEXT "Darker", -1, 68, 18, 28, 8
+    LTEXT "Lighter", -1, 130, 18, 24, 8
+    LTEXT "Normal", -1, 100, 42, 28, 8
+
+    CHECKBOX "&Color", IDD_COLOR, 66, 56, 32, 14, BS_AUTOCHECKBOX | WS_TABSTOP
+
+    DEFPUSHBUTTON "OK", IDOK, 164, 4, 42, 14, BS_DEFPUSHBUTTON | WS_TABSTOP | WS_GROUP
+    PUSHBUTTON "Cancel", IDCANCEL, 164, 22, 42, 14
+    PUSHBUTTON "&About...", IDD_ABOUT, 164, 40, 42, 14
+    PUSHBUTTON "&Help", IDD_HELP, 164, 58, 42, 14
+
+    CHECKBOX "Print TrueType as &Graphics", IDD_TTBITMAP, 4, 76, 112, 14,
+    BS_AUTOCHECKBOX | WS_TABSTOP
+
+    LTEXT "Print &Quality:", IDD_TEXTQUALITY_LABEL, 4, 96, 46, 14
+    COMBOBOX IDD_TEXTQUALITY, 54, 94, 100, 50, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "&Paper Quality:", IDD_PAPERQUAL_LABEL, 4, 114, 50, 14
+    COMBOBOX IDD_PAPERQUALITY, 54, 112, 100, 50, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+END
+
+DLG_ADV_SETUP_DUPLEX DIALOG LOADONCALL MOVEABLE DISCARDABLE 0, 120, 212, 178
+STYLE WS_BORDER | WS_CAPTION | WS_DLGFRAME | WS_SYSMENU | DS_MODALFRAME | WS_POPUP
+CAPTION "Options"
+FONT 8, "Helv"
+BEGIN
+    GROUPBOX "Dithering", -1, 4, 4, 52, 62
+    RADIOBUTTON "Non&e", IDD_DB_NONE, 10, 14, 36, 12
+    RADIOBUTTON "C&oarse", IDD_DB_COARSE, 10, 26, 36, 12
+    RADIOBUTTON "&Fine", IDD_DB_FINE, 10, 38, 36, 12
+    RADIOBUTTON "Line Ar&t", IDD_DB_LINEART, 10, 50, 40, 12
+
+    GROUPBOX "&Intensity Control", -1, 62, 4, 96, 50
+    SCROLLBAR IDD_INTENSITY, 68, 28, 84, 10, SBS_HORZ | WS_TABSTOP
+    LTEXT "Darker", -1, 68, 18, 28, 8
+    LTEXT "Lighter", -1, 130, 18, 24, 8
+    LTEXT "Normal", -1, 100, 42, 28, 8
+
+    CHECKBOX "&Color", IDD_COLOR, 66, 56, 32, 14, BS_AUTOCHECKBOX | WS_TABSTOP
+
+    DEFPUSHBUTTON "OK", IDOK, 164, 4, 42, 14, BS_DEFPUSHBUTTON | WS_TABSTOP | WS_GROUP
+    PUSHBUTTON "Cancel", IDCANCEL, 164, 22, 42, 14
+    PUSHBUTTON "&About...", IDD_ABOUT, 164, 40, 42, 14
+    PUSHBUTTON "&Help", IDD_HELP, 164, 58, 42, 14
+
+    GROUPBOX "Duplex Printing", -1, 4, 68, 84, 50
+    RADIOBUTTON "&None", IDD_SIMPLEX, 34, 78, 48, 12
+    RADIOBUTTON "&Long Edge", IDD_VERT_DUPLEX, 34, 90, 48, 12
+    RADIOBUTTON "&Short Edge", IDD_HORIZ_DUPLEX, 34, 102, 48, 12
+    ICON "ICO_HORPORT", IDD_DUPLEX_ICON, 10, 86, 0, 0
+
+    CHECKBOX "Print TrueType as &Graphics", IDD_TTBITMAP, 4, 124, 112, 14,
+    BS_AUTOCHECKBOX | WS_TABSTOP
+
+    LTEXT "Print &Quality:", IDD_TEXTQUALITY_LABEL, 4, 144, 46, 14
+    COMBOBOX IDD_TEXTQUALITY, 54, 142, 100, 50, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "&Paper Quality:", IDD_PAPERQUAL_LABEL, 4, 162, 50, 14
+    COMBOBOX IDD_PAPERQUALITY, 54, 160, 100, 50, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+END
+
+DLG_PAPERSIZE DIALOG LOADONCALL MOVEABLE DISCARDABLE 80, 33, 194, 85
+STYLE  WS_DLGFRAME | DS_MODALFRAME | WS_POPUP | WS_BORDER | WS_CAPTION | WS_SYSMENU
+CAPTION "User Defined Size"
+FONT 8, "Helv"
+BEGIN
+    GROUPBOX "Unit", -1, 9, 9, 59, 50
+    RADIOBUTTON "0.1 &mm", IDD_TENTHMM, 16, 23, 46, 12
+    RADIOBUTTON "0.01 &inch", IDD_HUNDREDTHINCH, 16, 39, 49, 12
+    LTEXT "Width Range:   [", -1, 83, 6, 57, 8
+    LTEXT "0000", IDD_MINWIDTH, 140, 6, 16, 8
+    LTEXT "..", -1, 156, 6, 8, 8
+    LTEXT "00000", IDD_MAXWIDTH, 164, 6, 20, 8
+    LTEXT "]", -1, 184, 6, 4, 8
+    LTEXT "Length Range:  [", -1, 83, 19, 57, 8
+    LTEXT "0000", IDD_MINLENGTH, 140, 19, 16, 8
+    LTEXT "..", -1, 156, 19, 8, 8
+    LTEXT "00000", IDD_MAXLENGTH, 164, 19, 20, 8
+    LTEXT "]", -1, 184, 19, 4, 8
+    LTEXT "&Width:", -1, 83, 37, 36, 10
+    EDITTEXT IDD_PAPERWIDTH, 122, 34, 51, 11
+    LTEXT "&Length:", -1, 83, 49, 42, 10
+    EDITTEXT IDD_PAPERLENGTH, 122, 49, 51, 11
+    DEFPUSHBUTTON "OK", IDOK, 24, 67, 42, 14
+    PUSHBUTTON "Cancel", IDCANCEL, 110, 67, 42, 14
+END
+
+ABOUT DIALOG LOADONCALL MOVEABLE DISCARDABLE 64, 34, 150, 90
+CAPTION "About"
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_DLGFRAME | WS_POPUP | WS_SYSMENU
+FONT 8,"Helv"
+BEGIN
+    CTEXT "Universal Printer Driver V.         ", -1, 0, 10, 150, 8
+    LTEXT "", IDD_UNIVER, 108, 10, 28, 8
+
+    CTEXT "", IDD_MINIDRV, 0, 22, 150, 8, SS_NOPREFIX
+    CTEXT "", IDD_MINIVER, 0, 32, 150, 8
+    CTEXT "\251 Microsoft Corp. 1990-1992", -1, 0, 48, 150, 8
+    CTEXT "All Rights Reserved.", -1, 0, 60, 150, 8
+    DEFPUSHBUTTON "OK", IDOK, 58, 72, 42, 14
+END
+
+DLG_PAGE_ERROR	DIALOG	LOADONCALL MOVEABLE DISCARDABLE 64, 34, 200, 90
+STYLE WS_BORDER | WS_CAPTION | WS_DLGFRAME | WS_SYSMENU | DS_MODALFRAME | WS_POPUP
+CAPTION "Page Errors"
+FONT 8, "Helv"
+BEGIN
+    LTEXT "Page Errors:", 100, 4, 2, 80, 10
+    LISTBOX IDD_PAGEERR, 4, 14, 192, 56
+    DEFPUSHBUTTON "Close", IDOK, 83, 72, 34, 14
+END
+
+//
+// strings
+//
+STRINGTABLE
+{
+    // paper sizes
+    IDS_PAPER_LETTER	    "Letter 8 \275 x 11 in"
+    IDS_PAPER_LETTERSMALL   "Letter Small 8 \275 x 11 in"
+    IDS_PAPER_TABLOID	    "Tabloid 11 x 17 in"
+    IDS_PAPER_LEDGER	    "Ledger 17 x 11 in"
+    IDS_PAPER_LEGAL	    "Legal 8 \275 x 14 in"
+    IDS_PAPER_STATEMENT     "Statement 5 \275 x 8 \275 in"
+    IDS_PAPER_EXECUTIVE     "Executive 7 \274 x 10 \275 in"
+    IDS_PAPER_A3	    "A3 297 x 420 mm"
+    IDS_PAPER_A4	    "A4 210 x 297 mm"
+    IDS_PAPER_A4SMALL	    "A4 Small 210 x 297 mm"
+    IDS_PAPER_A5	    "A5 148 x 210 mm"
+    IDS_PAPER_B4	    "B4 250 x 354 mm"
+    IDS_PAPER_B5	    "B5 182 x 257 mm"
+    IDS_PAPER_FOLIO	    "Folio 8 \275 x 13 in"
+    IDS_PAPER_QUARTO	    "Quarto 215 x 275 mm"
+    IDS_PAPER_10X14	    "10 x 14 in"
+    IDS_PAPER_11X17	    "11 x 17 in"
+    IDS_PAPER_NOTE	    "Note 8 \275 x 11 in"
+    IDS_PAPER_ENV_9	    "Envelope #9 3 7/8 x 8 7/8 in"
+    IDS_PAPER_ENV_10	    "Envelope #10 4 1/8 x 9 \275 in"
+    IDS_PAPER_ENV_11	    "Envelope #11 4 \275 x 10 3/8 in"
+    IDS_PAPER_ENV_12	    "Envelope #12 4 \276 x 11 in"
+    IDS_PAPER_ENV_14	    "Envelope #14 5 x 11 \275 in"
+    IDS_PAPER_CSHEET	    "C size sheet"
+    IDS_PAPER_DSHEET	    "D size sheet"
+    IDS_PAPER_ESHEET	    "E size sheet"
+    IDS_PAPER_ENV_DL	    "Envelope DL 110 x 220 mm"
+    IDS_PAPER_ENV_C5	    "Envelope C5 162 x 229 mm"
+
+    IDS_PAPER_ENV_C3		 "Envelope C3  324 x 458 mm"
+    IDS_PAPER_ENV_C4		 "Envelope C4  229 x 324 mm"
+    IDS_PAPER_ENV_C6		 "Envelope C6  114 x 162 mm"
+    IDS_PAPER_ENV_C65		 "Envelope C65 114 x 229 mm"
+    IDS_PAPER_ENV_B4		 "Envelope B4  250 x 353 mm"
+    IDS_PAPER_ENV_B5		 "Envelope B5  176 x 250 mm"
+    IDS_PAPER_ENV_B6		 "Envelope B6  176 x 125 mm"
+    IDS_PAPER_ENV_ITALY 	 "Envelope 110 x 230 mm"
+    IDS_PAPER_ENV_MONARCH	 "Envelope Monarch 3 7/8 x 7 \275 in"
+    IDS_PAPER_ENV_PERSONAL	 "6 3/4 Envelope 3 5/8 x 6 \275 in"
+    IDS_PAPER_FANFOLD_US	 "US Standard Fanfold 14 7/8 x 11 in"
+    IDS_PAPER_FANFOLD_STD_GERMAN "German Standard Fanfold 8\275 x 12 in"
+    IDS_PAPER_FANFOLD_LGL_GERMAN "German Legal Fanfold 8 \275 x 13 in"
+
+    IDS_PAPER_USER	    "User Defined Size..."
+
+    // paper source strings:
+    IDS_BIN_UPPER		"Upper Tray"
+    IDS_BIN_LOWER		"Lower Tray"
+    IDS_BIN_MIDDLE		"Middle Tray"
+    IDS_BIN_MANUAL		"Manual Feed"
+    IDS_BIN_ENVELOPE		"Envelope"
+    IDS_BIN_ENVMANUAL		"Envelope Manual Feed"
+    IDS_BIN_AUTO		"Auto Sheet Feeder"
+    IDS_BIN_TRACTOR		"Tractor"
+    IDS_BIN_SMALLFMT		"Small Format"
+    IDS_BIN_LARGEFMT		"Large Format"
+    IDS_BIN_LARGECAPACITY	"Large Capacity"
+    IDS_BIN_CASSETTE		"Cassette"
+    // This is a special hack for WinWord 1.1.	This string cannot
+    // start with Manual or Envelop.  This is used for GETBINNAMES
+    // escape.	IDS_BIN_ENVMANUAL is used for DeviceCapabilities and
+    // ExtDeviceMode DLG display
+    IDS_BIN_ENVMANUAL2		"Env Manual Feed"
+
+    // text quality strings:
+    IDS_TEXT_LQ 	    "Letter Quality"
+    IDS_TEXT_NLQ	    "Near Letter Quality"
+    IDS_TEXT_MEMO	    "Memo"
+    IDS_TEXT_DRAFT	    "Draft"
+    IDS_TEXT_TEXT	    "Text"
+
+    // paper quality strings:
+    IDS_PAPERQUAL_PAPER     "Paper"
+    IDS_PAPERQUAL_TRANS     "Transparency"
+
+    // message string:
+    IDS_MSG_DIALOGBUSY	    "A Printer Setup dialog box is already open. Close it, and then try again."
+    IDS_MSG_WARNINGCAPTION  "Warning"
+    IDS_MSG_VERSIONCHECK    "An old version of UNIDRV.DLL is installed on your system. Your printer requires a newer version. Install the updated UNIDRV.DLL file into your Windows SYSTEM directory."
+//  IDS_MSG_WRONGDRIVER     "Invalid printer name. The printer driver will use the default model."
+    IDS_MSG_UNDEFINEDID     "Invalid mini-driver data."
+    IDS_MSG_WIDTHTOOBIG     "Paper width is not within the valid Width Range."
+    IDS_MSG_LENGTHTOOBIG    "Paper length is not within the valid Length Range."
+//  IDS_MSG_INVALIDDCINDEX  "Invalid DC index: %"
+    IDS_MSG_MISMATCHSIZESRC "The values for the Paper Size and Paper Source options are incompatible."
+//  IDS_MSG_NOMODELSELECT   "Please use CONTROL PANEL to add/change models."
+    IDS_MSG_QUERYLANDSCAPE  "Do you want to use Landscape orientation with this paper size?"
+    IDS_MSG_PROMPT	    "Please insert paper"
+    IDS_MSG_USERSIZE	    "User Defined Size"
+    IDS_CART_NONE	    "None"
+
+    IDS_MSG_WRN_OVER_FONT   "page % - Too many different fonts on page; page was printed twice."
+    IDS_MSG_WRN_OUT_OF_MEM  "page % - Low on printer memory; page was printed twice."
+    IDS_MSG_ERR_OVER_FONT   "page % - Too many different fonts on page; unable to print page."
+    IDS_MSG_ERR_OUT_OF_MEM  "page % - Not enough printer memory; unable to print page."
+    IDS_MSG_ERR_DUP_FONT    "page % - Too many different fonts on double-sided page; unable to print page."
+    IDS_MSG_ERR_DUP_MEM     "page % - Not enough printer memory for double-sided page; unable to print page."
+
+//  IDS_MSG_NORESOURCE	    "%: cannot load the resources!"
+    IDS_MSG_WIDTHWRONGFORM  "Specify a positive integer for the Paper Width option."
+    IDS_MSG_LENGTHWRONGFORM "Specify a positive integer for the Paper Height option."
+//  IDS_MSG_MARGINWRONGFORM "Paper margin must be a positive integer."
+//  IDS_MSG_MARGINCHANGED   "Paper margins changed. Please verify."
+    IDS_MSG_MODELSELECTCAP  "Printer Selection"
+    IDS_MSG_TOOWIDE	    "Cannot print full-page graphics using the current values for the Paper Size, Resolution, and Color options. Use narrower paper, a lower resolution, or clear the Color option."
+
+    IDS_MSG_NONAPPL	    "Not Applicable"
+    IDS_MSG_ILLEGALMEM	    "Invalid Memory Configuration"
+    IDS_MSG_BADPAPERSRC     "The current paper source cannot be used with the selected paper size. Change the paper size or paper source."
+    IDS_MSG_BADPAPERSIZE    "The current paper size cannot be used with the selected paper source. Change the paper size or paper source."
+    IDS_MSG_NOPRINTABLE     "The current values for Paper Size and Paper Source do not leave room on the page for printing. Change these values."
+ }
+
+// define the mapping array for memory configuration strings.
+// Each string has an exact length of 16 bytes, including the null
+// terminators. At least one null terminator must be present.
+// The array may be expanded but it should always end with a null entry,
+// i.e. <0, "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0">.
+
+1   RCDATA LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    1,	    "None\0\0\0\0\0\0\0\0\0\0\0\0",
+    128,    "128 KB\0\0\0\0\0\0\0\0\0\0",
+    256,    "256 KB\0\0\0\0\0\0\0\0\0\0",
+    384,    "384 KB\0\0\0\0\0\0\0\0\0\0",
+    512,    "512 KB\0\0\0\0\0\0\0\0\0\0",
+    640,    "640 KB\0\0\0\0\0\0\0\0\0\0",
+    1024,   "1 MB\0\0\0\0\0\0\0\0\0\0\0\0",
+    1331,   "1.3 MB\0\0\0\0\0\0\0\0\0\0",
+    1536,   "1.5 MB\0\0\0\0\0\0\0\0\0\0",
+    1638,   "1.6 MB\0\0\0\0\0\0\0\0\0\0",
+    2048,   "2 MB\0\0\0\0\0\0\0\0\0\0\0\0",
+    2560,   "2.5 MB\0\0\0\0\0\0\0\0\0\0",
+    2662,   "2.6 MB\0\0\0\0\0\0\0\0\0\0",
+    3072,   "3 MB\0\0\0\0\0\0\0\0\0\0\0\0",
+    3584,   "3.5 MB\0\0\0\0\0\0\0\0\0\0",
+    4096,   "4 MB\0\0\0\0\0\0\0\0\0\0\0\0",
+    4608,   "4.5 MB\0\0\0\0\0\0\0\0\0\0",
+    4710,   "4.6 MB\0\0\0\0\0\0\0\0\0\0",
+    5120,   "5 MB\0\0\0\0\0\0\0\0\0\0\0\0",
+    5632,   "5.5 MB\0\0\0\0\0\0\0\0\0\0",
+    0, "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+END
+

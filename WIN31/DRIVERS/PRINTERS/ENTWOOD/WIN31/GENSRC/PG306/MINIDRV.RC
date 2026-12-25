@@ -1,0 +1,229 @@
+#include "..\\resource.h"
+#include "..\\nocrap.h"
+#undef NOCTLMGR
+#undef NOWINSTYLES
+#include "windows.h"
+#include "..\\tables.h"
+
+1    MYFONT  lp085mec.efm   /* lineprinter 8.5v */
+2    MYFONT  co120mec.efm   /*  courier 12pt */
+3    MYFONT  co120bec.efm   /*  courier 12pt bold */
+4    MYFONT  co120iec.efm   /*  courier 12pt italic */
+
+
+/*  cart F  tms rmn */
+1   MYOPTFONT1  tf100mec.efm     /* 10pt */
+2   MYOPTFONT1  tf100bec.efm     /* 10pt bold */
+3   MYOPTFONT1  tf100iec.efm     /* 10pt italic */
+4   MYOPTFONT1  hf140bec.efm     /* helv 14.4pt bold */
+5   MYOPTFONT1  tf080mr.efm      /* tms rmn 8pt  */
+
+/*  cart K  tms rmn */
+1   MYOPTFONT2  tf100mec.efm     /* 10pt */
+2   MYOPTFONT2  tf100bec.efm     /* 10pt bold */
+3   MYOPTFONT2  tf100iec.efm     /* 10pt italic */
+4   MYOPTFONT2  tk080mr.efm      /* tms rmn 8pt  */
+
+/*  cartN (Letter Gothic P&L) */
+1   MYOPTFONT3 lg120mec.efm    /* 12pt Letter Gothic P&L */
+2   MYOPTFONT3 lg120bec.efm    /* 12pt Letter Gothic bold P&L */
+3   MYOPTFONT3 lg120iec.efm    /* 12pt Letter Gothic italic P&L */
+
+/*  cartD (Prestige Elite P&L) */
+1   MYOPTFONT4 pe100mec.efm    /* 10pt Prestige P&L */
+2   MYOPTFONT4 pe100bec.efm    /* 10pt Prestige bold P&L */
+3   MYOPTFONT4 pe100iec.efm    /* 10pt Prestige italic P&L */
+
+/*  cartPP (Prestige Plus P&L) */
+1   MYOPTFONT5 pe100mec.efm    /* 10pt Prestige P&L */
+2   MYOPTFONT5 pe100bec.efm    /* 10pt Prestige bold P&L */
+3   MYOPTFONT5 pe100iec.efm    /* 10pt Prestige italic P&L */
+4   MYOPTFONT5 pe070mec.efm    /* 7pt Prestige P&L */
+5   MYOPTFONT5 ld120umu.efm    /* 12pt Line Draw P&L */
+
+/*  cartX Bar Code */
+1   MYOPTFONT6 lg095mec.efm    /* 9.5 pt Letter Gothic */
+2   MYOPTFONT6 lg140mec.efm    /* 14 pt Letter Gothic */
+3   MYOPTFONT6 ocrb120.efm     /* 12 pt OCR B */
+4   MYOPTFONT6 ocra120.efm     /* 12 pt OCR A */
+5   MYOPTFONT6 bc39882.efm     /* Bar Code 39 8.82 cpi */
+6   MYOPTFONT6 bc39491.efm     /* Bar Code 39 4.91 cpi */
+
+/*  cartZ */
+1  MYOPTFONT7 h408rec.efm       /* Helv 8pt             */
+2  MYOPTFONT7 h410bec.efm       /* Helv 10pt bold       */
+3  MYOPTFONT7 h410iec.efm       /* Helv 10pt italic     */
+4  MYOPTFONT7 h410rec.efm       /* Helv 10pt            */
+5  MYOPTFONT7 h412bec.efm       /* Helv 12pt bold       */
+6  MYOPTFONT7 h412iec.efm       /* Helv 12pt italic     */
+7  MYOPTFONT7 h412rec.efm       /* Helv 12pt            */
+8  MYOPTFONT7 h414bec.efm       /* Helv 14pt bold       */
+9  MYOPTFONT7 t408rec.efm       /* Tms Rmn  8pt         */
+10 MYOPTFONT7 t410bec.efm       /* Tms Rmn  10pt bold   */
+11 MYOPTFONT7 t410iec.efm       /* Tms Rmn  10pt italic */
+12 MYOPTFONT7 t410rec.efm       /* Tms Rmn  10pt        */
+13 MYOPTFONT7 t412bec.efm       /* Tms Rmn  12pt bold   */
+14 MYOPTFONT7 t412iec.efm       /* Tms Rmn  12pt italic */
+15 MYOPTFONT7 t412rec.efm       /* Tms Rmn  12pt        */
+16 MYOPTFONT7 t414bec.efm       /* Tms Rmn  14pt bold   */
+/* end Z-card additions */
+
+/*  Courier */
+1   MYOPTFONT8 co060mec.efm        /* Courier  6pt             */
+2   MYOPTFONT8 co080mec.efm        /* Courier  8pt             */
+3   MYOPTFONT8 co080bec.efm        /* Courier  8pt bold        */
+4   MYOPTFONT8 co080iec.efm        /* Courier  8pt italic      */
+5   MYOPTFONT8 co100mec.efm        /* Courier 10pt             */
+6   MYOPTFONT8 co100bec.efm        /* Courier 10pt bold        */
+7   MYOPTFONT8 co100iec.efm        /* Courier 10pt italic      */
+8   MYOPTFONT8 co140bec.efm        /* Courier 14pt bold        */
+9   MYOPTFONT8 co300bec.efm        /* Courier 30pt bold        */
+
+/*  Swiss */
+1   MYOPTFONT9 swiss6.efm          /* Swiss  6pt             */
+2   MYOPTFONT9 swiss8.efm          /* Swiss  8pt             */
+3   MYOPTFONT9 swiss8i.efm         /* Swiss  8pt italic      */
+4   MYOPTFONT9 swiss8b.efm         /* Swiss  8pt bold        */
+5   MYOPTFONT9 swiss10.efm         /* Swiss 10pt             */
+6   MYOPTFONT9 swiss10i.efm        /* Swiss 10pt italic      */
+7   MYOPTFONT9 swiss10b.efm        /* Swiss 10pt bold        */
+8   MYOPTFONT9 swiss12.efm         /* Swiss 12pt             */
+9   MYOPTFONT9 swiss12i.efm        /* Swiss 12pt italic      */
+10  MYOPTFONT9 swiss12b.efm        /* Swiss 12pt bold        */
+11  MYOPTFONT9 swiss14b.efm        /* Swiss 14pt bold        */
+12  MYOPTFONT9 swiss18b.efm        /* Swiss 18pt bold        */
+13  MYOPTFONT9 swiss30b.efm        /* Swiss 30pt bold        */
+
+/*  Dutch */
+1   MYOPTFONT10 dutch6.efm          /* Dutch  6pt             */
+2   MYOPTFONT10 dutch8.efm          /* Dutch  8pt             */
+3   MYOPTFONT10 dutch8i.efm         /* Dutch  8pt italic      */
+4   MYOPTFONT10 dutch8b.efm         /* Dutch  8pt bold        */
+5   MYOPTFONT10 dutch10.efm         /* Dutch 10pt             */
+6   MYOPTFONT10 dutch10i.efm        /* Dutch 10pt italic      */
+7   MYOPTFONT10 dutch10b.efm        /* Dutch 10pt bold        */
+8   MYOPTFONT10 dutch12.efm         /* Dutch 12pt             */
+9   MYOPTFONT10 dutch12i.efm        /* Dutch 12pt italic      */
+10  MYOPTFONT10 dutch12b.efm        /* Dutch 12pt bold        */
+11  MYOPTFONT10 dutch14b.efm        /* Dutch 14pt bold        */
+12  MYOPTFONT10 dutch18b.efm        /* Dutch 18pt bold        */
+13  MYOPTFONT10 dutch30b.efm        /* Dutch 30pt bold        */
+
+/*  Sistema */
+1   MYOPTFONT11 si033mec.efm        /* Sistema 3.3pt             */
+2   MYOPTFONT11 si047mec.efm        /* Sistema 4.7pt             */
+3   MYOPTFONT11 si060mec.efm        /* Sistema 6.0pt             */
+4   MYOPTFONT11 si083mec.efm        /* Sistema 8.3pt             */
+
+
+1   PRINTER0  trans.dat
+2   PRINTER0  command.dat
+3   PRINTER0  tables.dat
+
+
+#define SF_FACE_OFFSET 0x7000
+
+STRINGTABLE
+BEGIN
+
+	MODULENAME "PG306"
+	APPNAME    "PG306"
+	VERSION    " v3.06"
+	DLG_TEMP   "dtMODE"
+
+	FONTLIB_ID "sfinst.exe"         /* font installer file name */
+	FONT_PROC1 "SoftFontInstall"    /* font installer proc name */
+	ST_RASTER_FONTS "Tru&eType fonts as Graphics"
+
+
+	FIRST_FAMILY+0  "F  - Dutch, Swiss"
+	FIRST_FAMILY+1  "K  - Dutch"
+	FIRST_FAMILY+2  "N  - Letter Gothic"
+	FIRST_FAMILY+3  "D  - Prestige Elite"
+	FIRST_FAMILY+4  "PP - Prestige Plus"
+	FIRST_FAMILY+5  "X  - Bar Code"
+	FIRST_FAMILY+6  "Z  - Dutch, Swiss"
+	FIRST_FAMILY+7  "1  - Courier"
+	FIRST_FAMILY+8  "2  - Swiss"
+	FIRST_FAMILY+9  "3  - Dutch"
+	FIRST_FAMILY+10 "4  - Sistema"
+
+	NUM_CARTS   "5"
+
+	0x8000      "Legal 13"
+	0x8001      "Envelope Monarch"
+	0x8002      "Envelope DL"
+	0x8003      "Envelope C5"
+
+	OPTION_STR  "O&verlays:"
+	ST_OPTION0  "Form 1"
+	ST_OPTION1  "Form 2"
+	ST_OPTION2  "Form 3"
+	ST_OPTION3  "Form 4"
+	ST_OPTION4  "Form 5"
+	ST_OPTION5  "Form 6"
+	ST_OPTION6  "Form 7"
+	ST_OPTION7  "Form 8"
+	ST_OPTION8  "Form 9"
+	ST_OPTION9  "Form 10"
+	ST_OPTION10 "Form 11"
+	ST_OPTION11 "Form 12"
+	ST_OPTION12 "Form 13"
+	ST_OPTION13 "Form 14"
+	ST_OPTION14 "Form 15"
+	ST_OPTION15 "Form 16"
+END
+
+#define TABGRP  WS_TABSTOP | WS_GROUP
+
+dtMODE DIALOG 0, 20,  290, 165
+/*  Page printer with option list box */
+	STYLE   WS_POPUP | WS_DLGFRAME
+	CAPTION "  "
+BEGIN
+	DEFPUSHBUTTON  "",   IDOK,         248,  8, 32, 14, TABGRP
+	PUSHBUTTON   "", IDCANCEL,     248, 23, 32, 14, TABGRP
+	CTEXT        "", GVERSION,    246, 39, 36, 14
+/*    PUSHBUTTON   "",   ABOUT,        248, 39, 32, 14, TABGRP*/
+
+	LTEXT        "", GRAPH_RES_LABEL, 10,  4, 110, 8
+	LISTBOX      GRAPH_RES,       10, 15, 110, 24, LBS_STANDARD | TABGRP
+
+	LTEXT        "", COPIES_LABEL,  130, 17, 32, 10
+	EDITTEXT                         COPIES,165, 15, 20, 12, TABGRP
+
+	PUSHBUTTON   "",   ID_FONTS,      203, 23, 32, 14, TABGRP
+
+	LTEXT        "", PAPER_SOURCE_LABEL,  10, 49, 140, 8
+	LISTBOX      PAPER_SOURCE,         10, 60, 140, 32, LBS_STANDARD | TABGRP
+
+	LTEXT        "",FONTS_LABEL, 165, 49, 115, 8
+	LISTBOX      FONT_FAMILY, 165, 60,115, 32, LBS_STANDARD | TABGRP | LBS_MULTIPLESEL
+
+	GROUPBOX,    "", ORIENTATION_LABEL,  10, 105, 60, 37, WS_GROUP
+	RADIOBUTTON  "", PORTRAIT,        15, 118, 50, 10, WS_GROUP
+	RADIOBUTTON  "",  LANDSCAPE,     15, 129, 50, 10
+
+	LTEXT        "", PAPER_WIDTH_LABEL,  80,100, 50, 8
+	LISTBOX      PAPER_WIDTH,   80, 110, 95, 32, LBS_STANDARD | TABGRP
+
+	LTEXT        "", OPTION_LABEL, 185,100, 95, 8
+	LISTBOX      OPTION, 185, 110, 95, 32, LBS_STANDARD | TABGRP | LBS_MULTIPLESEL
+
+	LTEXT        "",PRINTER_LABEL, 165, 49, 115, 8
+	LISTBOX      PRINTER,      165, 60,115, 32, LBS_STANDARD | TABGRP
+
+	CHECKBOX     "",RASTER_FONTS, 10, 143, 215, 10, TABGRP
+	LTEXT        "",INFO1, 10, 155, 225, 8
+/*    LTEXT        "",INFO2, 10, 155, 225, 8*/
+
+END
+
+ABOUTBOX DIALOG 20, 20, 180, 100
+STYLE WS_POPUP | WS_DLGFRAME
+BEGIN
+    DEFPUSHBUTTON "OK"                         IDOK,140, 60,  30,14, WS_GROUP
+END
+
+#include "minidrv.rcv"
+

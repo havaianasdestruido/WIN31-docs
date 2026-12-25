@@ -1,0 +1,29 @@
+;
+; (C) Copyright Intel Corporation. 1991-92
+;
+; POWER.DEF module definition file
+;
+
+LIBRARY		POWER
+
+DESCRIPTION	'APM Installable driver version 1.05 - 02/20/92'
+EXETYPE		WINDOWS
+CODE		PRELOAD FIXED
+DATA		PRELOAD SINGLE FIXED
+SEGMENTS
+		_POLL	PRELOAD	MOVABLE DISCARDABLE
+		_INIT	PRELOAD MOVABLE DISCARDABLE
+		_UITEXT	MOVABLE DISCARDABLE
+
+HEAPSIZE	1536
+
+EXPORTS		LibMain
+		PMBIOSPoller
+		DriverProc
+		NotifyApps
+    		CPlApplet
+    		Power_DlgProc
+		BatteryLowWndProc
+		WEP
+
+IMPORTS		USER.WNetGetCaps

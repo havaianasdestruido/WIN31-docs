@@ -1,0 +1,165 @@
+/********************************************************************/
+/*                                                                  */
+/* NAME: XGA.RC                                                     */
+/*                                                                  */
+/* DESCRIPTION: Resource file for XGA display driver                */
+/*              (WINDOWS Level 3.1)                                 */
+/*                                                                  */
+/* CHANGE HISTORY:                                                  */
+/*                                                                  */
+/*  17Sep91 <KJE> -   Added Multiresolution support allowing        */
+/*                    only one XGA.DRV file to be built with        */
+/*                    all the resources for each resolution         */
+/*                    being built into one driver.                  */
+/*                                                                  */
+/*  05Dec91 <KJE04> - Changes for dithered flickering problem       */
+/*                    on a1024x768x4BPP XGA (Used MicroSoft's       */
+/*                    8514 color table scheme to fix the same       */
+/*                    problem).                                     */
+/*                                                                  */
+/********************************************************************/
+
+/********************************************************************/
+/* Include Section.                                                 */
+/********************************************************************/
+#define  OEMRESOURCE
+#include "windows.h"
+#include "lowresid.h"
+
+#include "xga.rcv"
+
+/********************************************************************/
+/* Note that cursors and icons are the same for Low resolution      */
+/* and High resolution.  We do not map IDs for cursors and          */
+/* icons.                                                           */
+/********************************************************************/
+
+OCR_NORMAL               cursor  PRELOAD FIXED    normal.cur
+OCR_WAIT                 cursor  PRELOAD FIXED    wait.cur
+OCR_SIZENWSE             cursor  PRELOAD          sizenwse.cur
+OCR_SIZENESW             cursor  PRELOAD          sizenesw.cur
+OCR_SIZEWE               cursor  PRELOAD          sizewe.cur
+OCR_SIZENS               cursor  PRELOAD          sizens.cur
+OCR_IBEAM                cursor                   ibeam.cur
+OCR_CROSS                cursor                   cross.cur
+OCR_UP                   cursor                   up.cur
+OCR_SIZE                 cursor                   size.cur
+OCR_ICON                 cursor                   icon.cur
+
+OIC_SAMPLE               icon                     sample.ico
+OIC_HAND                 icon                     hand.ico
+OIC_QUES                 icon                     ques.ico
+OIC_BANG                 icon                     bang.ico
+OIC_NOTE                 icon                     note.ico
+
+/********************************************************************/
+/* High Resolution Resources.                                       */
+/********************************************************************/
+
+OBM_OLD_RESTORE          bitmap                   HIRES\orest.bmp
+OBM_OLD_REDUCE           bitmap                   HIRES\ored.bmp
+OBM_OLD_ZOOM             bitmap                   HIRES\ozoom.bmp
+OBM_OLD_RGARROW          bitmap                   HIRES\oright.bmp
+OBM_OLD_LFARROW          bitmap                   HIRES\oleft.bmp
+OBM_OLD_UPARROW          bitmap                   HIRES\oup.bmp
+OBM_OLD_DNARROW          bitmap                   HIRES\odown.bmp
+OBM_OLD_CLOSE            bitmap                   HIRES\oclose.bmp
+
+OBM_RESTORE              bitmap  PRELOAD          HIRES\restore.bmp
+OBM_RESTORED             bitmap  PRELOAD          HIRES\restored.bmp
+OBM_REDUCE               bitmap  PRELOAD          HIRES\min.bmp
+OBM_REDUCED              bitmap  PRELOAD          HIRES\mind.bmp
+OBM_ZOOM                 bitmap  PRELOAD          HIRES\max.bmp
+OBM_ZOOMD                bitmap  PRELOAD          HIRES\maxd.bmp
+OBM_RGARROW              bitmap  PRELOAD          HIRES\right.bmp
+OBM_RGARROWD             bitmap  PRELOAD          HIRES\rightd.bmp
+OBM_LFARROW              bitmap  PRELOAD          HIRES\left.bmp
+OBM_LFARROWD             bitmap  PRELOAD          HIRES\leftd.bmp
+OBM_UPARROW              bitmap  PRELOAD          HIRES\up.bmp
+OBM_UPARROWD             bitmap  PRELOAD          HIRES\upd.bmp
+OBM_DNARROW              bitmap  PRELOAD          HIRES\down.bmp
+OBM_DNARROWD             bitmap  PRELOAD          HIRES\downd.bmp
+OBM_CLOSE                bitmap  PRELOAD          HIRES\sysmenu.bmp
+OBM_CHECK                bitmap                   HIRES\ocheck.bmp
+OBM_BTSIZE               bitmap                   HIRES\obtsize.bmp
+OBM_SIZE                 bitmap                   HIRES\osize.bmp
+OBM_CHECKBOXES           bitmap                   HIRES\obutton.bmp
+OBM_BTNCORNERS           bitmap                   HIRES\obtncorn.bmp
+OBM_COMBO                bitmap                   HIRES\combo.bmp
+OBM_MNARROW              bitmap                   HIRES\mnarrow.bmp
+
+OBM_UPARROWI             bitmap  PRELOAD          HIRES\upi.bmp
+OBM_DNARROWI             bitmap  PRELOAD          HIRES\downi.bmp
+OBM_LFARROWI             bitmap  PRELOAD          HIRES\lefti.bmp
+OBM_RGARROWI             bitmap  PRELOAD          HIRES\righti.bmp
+
+/********************************************************************/
+/* HI RESOLUTION DATA TABLE DEFINITIONS                             */
+/********************************************************************/
+1                        oembin  PRELOAD          HIRES\config.bin
+2                        oembin                   HIRES\colortab.bin
+3                        oembin  PRELOAD          HIRES\fonts.bin
+fonts                    oembin  PRELOAD          HIRES\fonts.bin
+
+/*********************************************************************/
+/* Low Resolution Resources.                                         */
+/*********************************************************************/
+
+OBM_LOWRES_OLD_RESTORE   bitmap                   LOWRES\orest.bmp
+OBM_LOWRES_OLD_REDUCE    bitmap                   LOWRES\ored.bmp
+OBM_LOWRES_OLD_ZOOM      bitmap                   LOWRES\ozoom.bmp
+OBM_LOWRES_OLD_RGARROW   bitmap                   LOWRES\oright.bmp
+OBM_LOWRES_OLD_LFARROW   bitmap                   LOWRES\oleft.bmp
+OBM_LOWRES_OLD_UPARROW   bitmap                   LOWRES\oup.bmp
+OBM_LOWRES_OLD_DNARROW   bitmap                   LOWRES\odown.bmp
+OBM_LOWRES_OLD_CLOSE     bitmap                   LOWRES\oclose.bmp
+
+OBM_LOWRES_RESTORE       bitmap  PRELOAD          LOWRES\restore.bmp
+OBM_LOWRES_RESTORED      bitmap  PRELOAD          LOWRES\restored.bmp
+OBM_LOWRES_REDUCE        bitmap  PRELOAD          LOWRES\min.bmp
+OBM_LOWRES_REDUCED       bitmap  PRELOAD          LOWRES\mind.bmp
+OBM_LOWRES_ZOOM          bitmap  PRELOAD          LOWRES\max.bmp
+OBM_LOWRES_ZOOMD         bitmap  PRELOAD          LOWRES\maxd.bmp
+OBM_LOWRES_RGARROW       bitmap  PRELOAD          LOWRES\right.bmp
+OBM_LOWRES_RGARROWD      bitmap  PRELOAD          LOWRES\rightd.bmp
+OBM_LOWRES_LFARROW       bitmap  PRELOAD          LOWRES\left.bmp
+OBM_LOWRES_LFARROWD      bitmap  PRELOAD          LOWRES\leftd.bmp
+OBM_LOWRES_UPARROW       bitmap  PRELOAD          LOWRES\up.bmp
+OBM_LOWRES_UPARROWD      bitmap  PRELOAD          LOWRES\upd.bmp
+OBM_LOWRES_DNARROW       bitmap  PRELOAD          LOWRES\down.bmp
+OBM_LOWRES_DNARROWD      bitmap  PRELOAD          LOWRES\downd.bmp
+OBM_LOWRES_CLOSE         bitmap  PRELOAD          LOWRES\sysmenu.bmp
+OBM_LOWRES_CHECK         bitmap                   LOWRES\ocheck.bmp
+OBM_LOWRES_BTSIZE        bitmap                   LOWRES\obtsize.bmp
+OBM_LOWRES_SIZE          bitmap                   LOWRES\osize.bmp
+OBM_LOWRES_CHECKBOXES    bitmap                   LOWRES\obutton.bmp
+OBM_LOWRES_BTNCORNERS    bitmap                   LOWRES\obtncorn.bmp
+OBM_LOWRES_COMBO         bitmap                   LOWRES\combo.bmp
+OBM_LOWRES_MNARROW       bitmap                   LOWRES\mnarrow.bmp
+
+OBM_LOWRES_UPARROWI      bitmap  PRELOAD          LOWRES\upi.bmp
+OBM_LOWRES_DNARROWI      bitmap  PRELOAD          LOWRES\downi.bmp
+OBM_LOWRES_LFARROWI      bitmap  PRELOAD          LOWRES\lefti.bmp
+OBM_LOWRES_RGARROWI      bitmap  PRELOAD          LOWRES\righti.bmp
+
+/********************************************************************/
+/* LOW RESOLUTION DATA TABLE DEFINITIONS                            */
+/*                                                                  */
+/* Note that the below resources have been offset 2000 from         */
+/* the ones defined above.                                          */
+/********************************************************************/
+2001                     oembin  PRELOAD          LOWRES\config.bin
+2003                     oembin  PRELOAD          LOWRES\fonts.bin
+
+/********************************************************************/
+/* <KJE04>                                                          */
+/*                                                                  */
+/* HI RESOLUTION 4BPP (16 color) DATA TABLE DEFINITIONS             */
+/*                                                                  */
+/* Note that the below resources have been offset 2000 from         */
+/* the ones defined above.                                          */
+/********************************************************************/
+4001                     oembin  PRELOAD          HIRES\conf4bpp.bin
+
+
+

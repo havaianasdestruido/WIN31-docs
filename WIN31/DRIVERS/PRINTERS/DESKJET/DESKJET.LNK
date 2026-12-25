@@ -1,0 +1,10 @@
+src\offsrect.obj+   src\lmemset.obj+    src\lmemcpy.obj+    src\lstrncpy.obj+   src\heap.obj+
+src\charwdth.obj+   src\control.obj+    src\dump.obj+       src\reset.obj+      src\utils.obj+
+src\fntutils.obj+   src\fontman.obj+    src\fontbld.obj+    src\fontutil.obj+   src\memoman.obj+
+src\lasport.obj+    src\lclstr.obj+     src\physical.obj+   src\devcap.obj+     src\devmode.obj+
+src\environ.obj+    src\escquery.obj+   src\options.obj+    src\paper.obj+      src\stubs.obj+
+src\realize.obj+    src\transtbl.obj+   src\dlgutils.obj 
+deskjet.exe
+deskjet.map/map/li
+src\debug sdllcew libw
+deskjet.def		

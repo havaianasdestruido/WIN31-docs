@@ -1,0 +1,365 @@
+
+Real Mode Initialization for Windows/386 Device Drivers
+
+
+    Each Windows/386 device driver can have a portion that is run in real
+mode at load time.  This capability is provided to allow a device driver to
+determine if it can operate in the current environment and to provide
+information to the loader about how it should vary the environment.  This
+portion is only executed at load time and then is discarded, so it is not
+possible to have a portion that remains permanently in virtual machines.
+
+    A real mode portion is declared as a NEAR procedure in a special 16 bit
+segment with the rest of the device driver code.  At load time, if the loader
+determines that a real mode portion is present, then it loads it and jumps
+to CS:0, the start of the segment.   Upon entry CS = DS = ES, so code and
+data must be mixed in the same segment.  The code can then perform the checks
+that are necessary and return an exit code back to the loader.	Valid exit
+codes are:
+
+	0 - Every thing is fine and the loader should continue loading the
+	    protected mode portion and the rest of the device drivers.
+	1 - This device is not compatible with the current environment, but
+	    the loader can continue to load other device drivers.
+	2 - Something is wrong and the loader should abort the load completely
+
+If 1 or 2 is returned, then the loader will normally print an appropriate
+failure message naming the device driver that failed.  If the real mode portion
+has already handled the message reporting, or doesn't want any then it should
+set the high bit of the return code in AX  (i.e. 8001h or 8002h.)
+
+    The real mode portion can also inform the loader to pass a dword of
+reference data to the protected mode portion of the device, pass a table of
+pages in low memory (0-1Mb) that should be excluded from the general use by
+the Windows/386 memory manager, and pass a table of pointers to data that
+should be instanced for each virtual machine.  It is possible for a device
+driver to exclude pages and/or declare instance data without actually having
+a protected mode portion; it should return 8001h as the return code, so that
+the loader will attempt no further load of the device and won't display the
+default failure message.
+
+
+    The real mode portion can perform most BIOS or DOS interrupts and examine
+memory to check the environment of the machine.  It can not attempt to perform
+any type of DOS exit calls, because these will halt the loader in an unclean
+state and it will be necessary to reboot the machine!  Also, any open files
+should be closed before returning, since they will not be closed by the loader.
+
+
+Full Definition:
+
+  ENTER:
+    CS = DS = ES = segment of loaded code and data
+    IP = 0, start of the loaded segment
+    AX = VMM version #,  AH = Major, AL = Minor
+    BX = flags
+	    0000000000000001b - device with same Device ID already loaded
+	    0000000000000010b - duplicate device ID loaded from INT 2F chain
+	    0000000000000100b - device load specified in INT 2F chain
+    EDX = INT 2Fh reference data, or 0
+    ECX = Real Mode Init loader service entry point
+	  This is a FAR CALL 16:16 address; the high 16 bits are the segment,
+	  the low 16 bits are the offset. This is an entry point in the loader
+	  that the device real mode init routine can call to get special
+	  services. NOTE THAT THIS CALL ADDRESS IS VALID IF AND ONLY IF
+	  AX >= 030Ah. This entry point does not exist for VMM versions
+	  less than 3.10. Example of use:
+
+		Serv_Addr	dd	0
+		....
+		mov	[Serv_Addr],ecx
+		...
+		cmp	ax,030Ah
+		jb	short NoServCall
+
+		<Set registers for call>
+
+		call	cs:[Serv_Addr]
+	  NoServCall:
+
+    SI = segment of environment passed to the loader from DOS
+    SS:SP point to loader's stack
+
+  EXIT:
+    Must return with a NEAR return
+    AX = return code
+	    0 - Every thing is fine and the loader should continue loading the
+		protected mode portion and the rest of the device drivers.
+	    1 - This device is not compatible with the current environment, but
+		the loader can continue to load other device drivers.
+	    2 - Something is wrong and the loader should abort the load completely
+	8001h - same as 1, but disables loader from displaying a default
+		failure message
+	8002h - same as 2, but disables loader from displaying a default
+		failure message
+
+    BX = pointer to null terminated list of pages to exclude (0, if none)
+    SI = pointer to null terminated list of instance data items (0, if none)
+		instance data item = segment:offset pointer to data
+				     length word
+		(So each item is 3 words, and the list is terminated with
+		 an entry of 0:0, since there is no reason to instance 0:0,
+		 in fact 0:0 through 0:3FFh (the interrupt table) is always
+		 instanced, so there is no reason for a device to try to
+		 instance portions of it again)
+
+    EDX = dword of reference data to be passed to the protected mode portion
+		(This can be a linear pointer to ROM data, a constant, etc.
+		 that will affect the way that the protected portion might
+		 operate.  For example, an EBIOS device can pass the EBIOS
+		 page #, so that the protected mode portion doesn't have to
+		 look for the page again.)
+
+    All other registers except SS:SP can be modified
+
+Real Mode Init loader services:
+
+    These are the services implemented via calling the address passed
+    in the real mode init entry ECX register on VMM versions >= 3.10.
+
+    Get_Profile_String
+
+	DESCRIPTION:
+	    This service will search the initialization file (SYSTEM.INI) for
+	    a specified entry and return a pointer to a string.  DO NOT MODIFY
+	    THE STRING.  The pointer returned points into the intialization
+	    file data area and it is READ ONLY.
+
+	ENTRY:
+	    AX = 0000h
+	    DS:SI = Pointer to program name string or SI == 0 for [386ENH]
+		    PLEASE NOTE: Do not make the mistake of pointing at
+		    a string at OFFSET 0 in your real mode init segment.
+		    This will put a 0 in SI and this service will completely
+		    ignore the string you are trying to point at.
+	    DS:DI = Pointer to key name string
+	    ES:DX = Pointer to default string (optional)
+
+	EXIT:
+	    If carry clear
+		ES:DX = Pointer to ASCIIZ string from System.Ini
+	    else
+		ES:DX is unchanged
+
+	USES:
+	    FLAGS,EAX,EDX,ES
+
+    Get_Next_Profile_String
+
+	DESCRIPTION:
+	    This service, given a pointer to a profile string, will return
+	    a pointer to the next profile string with the key name provided.
+	    It is used by devices which have multiple entries with the same
+	    key name. First use Get_Profile_String to get the first entry
+	    with a given key name and then use this service to get subsequent
+	    entries. DO NOT MODIFY THE STRING RETURNED.
+
+	ENTRY:
+	    AX = 0001h
+	    DS:DI = Pointer to key name string
+	    ES:DX = Pointer returned from previous Get_(Next)_Profile_String
+		    call that returned with carry clear.
+
+	EXIT:
+	    If carry clear
+		ES:DX = Pointer to next ASCIIZ string from System.Ini
+	    else
+		No more matching entries found
+
+	USES:
+	    FLAGS,EAX,EDX,ES
+
+    RESERVED
+
+	DESCRIPTION:
+	    This service is for private use by the DOSMGR device only
+
+	ENTRY:
+	    AX = 0002h
+	    ????
+
+	EXIT:
+	    ????
+
+	USES:
+	    ????
+
+    Get_Profile_Boolean
+
+	DESCRIPTION:
+	    This service returns the value of a Boolean profile entry from
+	    the System.Ini file in ECX. If the profile string is not found
+	    then ECX will not be modified. Profile entries are of the form:
+		[ProgramName]
+		KeyName=<value>
+	    That is, Program Name is delineated by square brackets and
+	    KeyName is followed by an equal sign. Neither name should have
+	    any spaces or non printable characters. The value following the
+	    equal sign can be in a number of formats. Boolean is "Yes", "No",
+	    "True", "False", "On", "Off", "1" or "0"(foreign
+	    versions of WIN386 may add other language equivalents to the
+	    above). Logical TRUE returns 0FFFFFFFFh and logical FALSE returns
+	    0.
+
+	ENTRY:
+	    AX = 0003h
+	    ECX = Default value
+	    DS:SI = Pointer to program name string or SI == 0 for [386ENH]
+		    PLEASE NOTE: Do not make the mistake of pointing at
+		    a string at OFFSET 0 in your real mode init segment.
+		    This will put a 0 in SI and this service will completely
+		    ignore the string you are trying to point at.
+	    DS:DI = Pointer to key name string
+
+	EXIT:
+	    If carry set
+		Entry not found or invalid boolean value
+		ECX = Default value
+	    else If value string was null, zero flag is set and
+		    ECX = Default value
+		else
+		    ECX = 0 if FALSE, 0FFFFFFFFh if TRUE System.Ini entry value
+
+	USES:
+	    FLAGS,ECX
+
+    Get_Profile_Decimal_Int
+
+	DESCRIPTION:
+	    This service returns the value of a decimal profile entry from
+	    the System.Ini file in ECX.  If the profile string is not found
+	    then ECX will not be modified.  Profile entries are of the form:
+
+		[ProgramName]
+		KeyName=<value>
+
+	    That is, ProgramName is delineated by square brackets and KeyName
+	    is followed by an equal sign.  Neither name should have any spaces
+	    or non printable characters.  The value following the equal sign
+	    must be a decimal value.  It can optionally begin with a plus (+)
+	    or minus (-) and must contain all decimal digits with no embedded
+	    spaces or decimal points.
+
+	ENTRY:
+	    AX = 0004h
+	    ECX = Default value
+	    DS:SI = Pointer to program name string or SI == 0 for [386ENH]
+		    PLEASE NOTE: Do not make the mistake of pointing at
+		    a string at OFFSET 0 in your real mode init segment.
+		    This will put a 0 in SI and this service will completely
+		    ignore the string you are trying to point at.
+	    DS:DI = Pointer to key name string
+
+	EXIT:
+	    If carry set
+		Entry not found
+		ECX = Default value
+	    else If value string was null, zero flag is set and
+		    ECX = Default value
+		else
+		    ECX = Value from SYSTEM.INI
+
+	USES:
+	    FLAGS,ECX
+
+    Get_Profile_Hex_Int
+
+	DESCRIPTION:
+	    This service returns the value of a hexadecimal profile entry from
+	    the System.Ini file in ECX.  If the profile string is not found
+	    then ECX will not be modified.  Profile entries are of the form:
+
+		[ProgramName]
+		KeyName=<value>
+
+	    That is, ProgramName is delineated by square brackets and KeyName
+	    is followed by an equal sign.  Neither name should have any spaces
+	    or non printable characters.  The value following the equal sign
+	    can be in a number of formats. Hexadecimal is zero or more
+	    hexadecimal digits(0-9, A-F) followed by a terminating character or a small or
+	    capital letter 'h'. The 'h' has no effect on the value. If the value
+	    following the equal sign is not a valid hexadecimal number, ECX is
+	    unchanged.
+
+	ENTRY:
+	    AX = 0005h
+	    ECX = Default value
+	    DS:SI = Pointer to program name string or SI == 0 for [386ENH]
+		    PLEASE NOTE: Do not make the mistake of pointing at
+		    a string at OFFSET 0 in your real mode init segment.
+		    This will put a 0 in SI and this service will completely
+		    ignore the string you are trying to point at.
+	    DS:DI = Pointer to key name string
+
+	EXIT:
+	    If carry set
+		Entry not found
+		ECX = Default value
+	    else If value string was null, zero flag is set and
+		    ECX = Default value
+		else
+		    ECX = Value from SYSTEM.INI
+
+	USES:
+	    FLAGS,ECX
+
+Example:
+
+    The macros VxD_REAL_INIT_SEG and VxD_REAL_INIT_ENDS are defined in VMM.INC
+to facilitate creating a real mode portion of a device driver; in addition
+the macros BeginProc and EndProc can be used in the real mode portion as well.
+It is not possible for the real mode portion to access code or data outside of
+its segment (the linker will generate warnings for any attempts, and will not
+generate a correct EXE.)  It is possible to have real mode portions declared
+in multiple source files that will all be linked together (i.e. separating
+message text from the code, etc.)
+
+
+;******************************************************************************
+;******************************************************************************
+;
+; Real mode initialization code
+;
+;******************************************************************************
+
+VxD_REAL_INIT_SEG
+
+BeginProc ebios_init
+
+	mov	ah, 0C0h
+	int	15h
+	test	es:[bx.SD_feature1], EBIOS_allocated
+	jz	short no_ebios_fnd
+	mov	ah, 0C1h		    ; get segment adr of EBIOS
+	int	15h
+	jc	short no_ebios_fnd
+	mov	ax, es			    ; get EBIOS segment address
+	shr	ax, 8			    ; convert to a page #
+	movzx	edx, ax 		    ; return EBIOS page as reference data
+	mov	bx, OFFSET exc_ebios_page   ; pointer to exclusion table
+	mov	[bx], ax		    ; 1 entry, to exclude EBIOS page
+					    ; from memory manager use
+	xor	si, si			    ; no instance data to declare
+	mov	ax, Device_Load_Ok	    ; go ahead and load the device
+	jmp	short init_exit 	    ; return to loader
+
+no_ebios_fnd:
+	mov	ah, 9
+	mov	dx, OFFSET no_ebios_msg     ; print message thru DOS
+	int	21h
+	xor	bx, bx			    ; no exclusion table
+	xor	si, si			    ; no instance data table
+	xor	edx, edx		    ; no reference data
+	mov	ax, Abort_Device_Load + No_Fail_Message
+					    ; don't load pmode portion and
+					    ; don't display a failure message
+init_exit:
+	ret
+
+exc_ebios_page	dw  0, 0
+
+no_ebios_msg  db 'PS/2 type EBIOS not detected', 13, 10, '$'
+
+EndProc ENDP
+
+VxD_REAL_INIT_ENDS

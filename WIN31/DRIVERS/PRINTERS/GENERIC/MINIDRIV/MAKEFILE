@@ -1,0 +1,169 @@
+#########################################################################
+#
+#  MAKEFILE to build all 3.1 printer drivers
+#
+#  You MUST have the \generic\inc dir on your INCLUDE path OR
+#  have BUILD defined & then this makefile will set a custom
+#  INCLUDE path for Rickem's build machine
+#
+#########################################################################
+!ifdef BUILD
+INCLUDE=d:\win31\core\inc;d:\win31\dev\inc;\win31\drivers\printers\generic\inc;
+!endif
+
+minidriv:       hppcl hpdskjet paintjet epson9 epson24 \
+                nec24pin proprint proprn24 fuji9 fuji24 \
+                oki9ibm canon10e canon130 canon330 thinkjet \
+                citoh ti850 ibm5204 qwiii diconix cit24us cit9us \
+                oki9 oki24 execjet toshiba panson9 panson24 ps1 escp2
+
+citoh:
+        cd citoh
+        $(MAKE)
+        cd ..
+
+hppcl:
+        cd hppcl
+        $(MAKE)
+        cd ..
+
+hpdskjet:
+        cd hpdskjet
+        $(MAKE)
+        cd ..
+
+fuji9:
+        cd fuji9
+        $(MAKE)
+        cd ..
+
+thinkjet:
+        cd thinkjet
+        $(MAKE)
+        cd ..
+
+fuji24:
+        cd fuji24
+        $(MAKE)
+        cd ..
+
+paintjet:
+        cd paintjet
+        $(MAKE)
+        cd ..
+
+epson9:
+        cd epson9
+        $(MAKE)
+        cd ..
+
+epson24:
+        cd epson24
+        $(MAKE)
+        cd ..
+
+nec24pin:
+        cd nec24pin
+        $(MAKE)
+        cd ..
+
+proprint:
+        cd proprint
+        $(MAKE)
+        cd ..
+
+proprn24:
+        cd proprn24
+        $(MAKE)
+        cd ..
+
+oki9ibm:
+        cd oki9ibm
+        $(MAKE)
+        cd ..
+
+canon10e:
+        cd canon10e
+        $(MAKE)
+        cd ..
+
+canon130:
+        cd canon130
+        $(MAKE)
+        cd ..
+
+canon330:
+        cd canon330
+        $(MAKE)
+        cd ..
+
+ti850:
+        cd ti850
+        $(MAKE)
+        cd ..
+
+ibm5204:
+        cd ibm5204
+        $(MAKE)
+        cd ..
+
+qwiii:
+        cd qwiii
+        $(MAKE)
+        cd ..
+
+diconix:
+        cd diconix
+        $(MAKE)
+        cd ..
+
+cit24us:
+        cd cit24us
+        $(MAKE)
+        cd ..
+
+cit9us:
+        cd cit9us
+        $(MAKE)
+        cd ..
+
+oki9:
+        cd oki9
+        $(MAKE)
+        cd ..
+
+oki24:
+        cd oki24
+        $(MAKE)
+        cd ..
+
+execjet:
+        cd execjet
+        $(MAKE)
+        cd ..
+
+toshiba:
+        cd toshiba
+        $(MAKE)
+        cd ..
+
+panson9:
+        cd panson9
+        $(MAKE)
+        cd ..
+
+panson24:
+        cd panson24
+        $(MAKE)
+        cd ..
+
+ps1:
+        cd ps1
+        $(MAKE)
+        cd ..
+
+escp2:
+        cd escp2
+        $(MAKE)
+        cd ..
+

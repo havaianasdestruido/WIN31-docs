@@ -1,0 +1,81 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VNETBIOS
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+# international mode
+LANGFILE = netstr.asm
+LANGBIN = netstr.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vxd\vnetbios
+!ENDIF
+
+DEVICE	    = VNETBIOS
+VERSION     = 3.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+# international mode
+
+$(INTL_BIN)\VNETBIOS.386: iclean $(LANGBIN) VNETBIOS.def version $(OBJS)
+	$(LINK) @<<
+netbuff.obj+netdebug.obj+netstr.obj+vnetbios.obj
+$(INTL_BIN)\VNETBIOS.386 $(LFLAGS)
+VNETBIOS.map
+
+VNETBIOS.def
+<<
+	$(TOOLS)\addhdr $(INTL_BIN)\VNETBIOS.386
+	if exist $(LANGFILE) erase $(LANGFILE)
+
+iclean:
+	if exist $(LANGFILE) erase $(LANGFILE)
+	if exist $(LANGBIN) erase $(LANGBIN)
+
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+netbuff.obj netbuff.lst: netbuff.asm ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc ..\..\include/v86mmgr.inc nblocal.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+netdebug.obj netdebug.lst: netdebug.asm nblocal.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+netstr.obj netstr.lst: netstr.asm ..\..\include/vmm.inc
+
+vnetbios.obj vnetbios.lst: vnetbios.asm ..\..\include/vnetbios.inc \
+	 ..\..\include/opttest.inc ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc ..\..\include/vdmad.inc \
+	 ..\..\include/sysinfo.inc ..\..\include/v86mmgr.inc \
+	 ..\..\include/int2fapi.inc nblocal.inc ..\..\include/dosmgr.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+OBJS =  netbuff.obj netdebug.obj netstr.obj vnetbios.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VNETBIOS.386: VNETBIOS.def version   $(OBJS)
+        $(LINK) @<<
+netbuff.obj+netdebug.obj+netstr.obj+vnetbios.obj
+$(ROOT)\VNETBIOS.386 $(LFLAGS)
+VNETBIOS.map
+
+VNETBIOS.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VNETBIOS.386

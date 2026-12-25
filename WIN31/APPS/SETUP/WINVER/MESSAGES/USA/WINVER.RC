@@ -1,0 +1,27 @@
+#include "windows.h"
+#include "winver.h"
+
+#include "winver.rcv"
+
+WinVer  ICON   windows.ico
+
+ID_WINVER DIALOG LOADONCALL MOVEABLE DISCARDABLE 22, 17, 200, 80
+FONT 8 "Helv"
+STYLE WS_BORDER | WS_CAPTION | DS_MODALFRAME | WS_SYSMENU | WS_POPUP
+BEGIN
+	   CONTROL "", ID_WINVER, "static", SS_CENTER | WS_CHILD, 0, 5, 200, 10
+	   CONTROL "Copyright \251 1991, Microsoft Corp.", -1, "static", SS_CENTER | WS_CHILD, 0, 47, 200, 10
+	   CONTROL "WinVer", -1, "static", SS_ICON | WS_CHILD, 92, 21, 32, 32
+	   CONTROL "OK", IDOK, "button", BS_DEFPUSHBUTTON | WS_GROUP | WS_TABSTOP | WS_CHILD, 84, 59, 32, 16
+END
+
+
+STRINGTABLE
+BEGIN
+IDS_StdMode,"Standard Mode"
+IDS_EnhMode,"386 Enhanced Mode"
+IDS_VersionF,"%s Windows %sVersion %d.%d%c";
+// IDS_LgEMSMode,"Large Frame EMS"
+// IDS_SmEMSMode,"Small Frame EMS"
+// IDS_RealMode,"Real Mode"
+END

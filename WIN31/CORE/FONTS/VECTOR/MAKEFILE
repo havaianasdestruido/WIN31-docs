@@ -1,0 +1,66 @@
+all:  modern.fon roman.fon script.fon
+
+vfconv.obj: vfconv.c trans.dat
+    cl -u -d -c -I..\..\gdi -Zp vfconv.c
+
+vfconv.exe: vfconv.obj
+    link vfconv,vfconv,vfconv/map,slibce,,
+    mapsym vfconv
+
+f001.fnt: f001.sft vfconv.exe
+    vfconv f001.sft f001.fnt
+
+f017.fnt: f017.sft vfconv.exe
+    vfconv f017.sft f017.fnt
+
+f033.fnt: f033.sft vfconv.exe
+    vfconv f033.sft f033.fnt
+
+f081.fnt: f081.sft vfconv.exe
+    vfconv f081.sft f081.fnt
+
+f129.fnt: f129.sft vfconv.exe
+    vfconv f129.sft f129.fnt
+
+f145.fnt: f145.sft vfconv.exe
+    vfconv f145.sft f145.fnt
+
+f209.fnt: f209.sft vfconv.exe
+    vfconv f209.sft f209.fnt
+
+
+vectfont.obj: vectfont.asm
+    masm vectfont;
+
+vectfont.fon: vectfont.rc vectfont.def vectfont.obj \
+	f001.FNT f017.FNT f033.FNT f081.FNT f129.FNT f145.FNT f209.FNT
+    ..\link4 vectfont.obj,vectfont.fon,NUL,/NOD,vectfont.def
+    rc -k vectfont.rc vectfont.fon
+    del vectfont.res
+
+modern.obj: modern.asm
+    masm modern;
+
+modern.fon: modern.rc modern.rcv modern.def modern.obj \
+	f001.FNT
+    ..\link4 modern.obj,modern.fon,NUL,/NOD,modern.def
+    rc -k modern.rc modern.fon
+    del modern.res
+
+script.obj: script.asm
+    masm script;
+
+script.fon: script.rc script.rcv script.def script.obj \
+	f033.FNT
+    ..\link4 script.obj,script.fon,NUL,/NOD,script.def
+    rc -k script.rc script.fon
+    del script.res
+
+roman.obj: roman.asm
+    masm roman;
+
+roman.fon: roman.rc roman.rcv roman.def roman.obj \
+	f017.FNT
+    ..\link4 roman.obj,roman.fon,NUL,/NOD,roman.def
+    rc -k roman.rc roman.fon
+    del roman.res

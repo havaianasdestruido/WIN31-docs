@@ -1,0 +1,139 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for OS2 Layer
+#
+#############################################################################
+#
+#  Revision History: Created 00/00/89 by JohnSc
+#		     Change to new makefile setup 05-Mar-1990 LeoN
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: os2layer.def
+!ENDIF
+
+# OBJ_OS2 - object files which make up the os2 layer
+#
+OBJ_OS2 =   $(OS2LIBDIR)\assertf.obj\
+            $(OS2LIBDIR)\qvccopy.obj\
+	    $(OS2LIBDIR)\fid.obj\
+	    $(OS2LIBDIR)\fm.obj\
+	    $(OS2LIBDIR)\mem.obj\
+	    $(OS2LIBDIR)\qvcopy.obj\
+	    $(OS2LIBDIR)\str.obj
+
+# OBJ_DOS - object files which make up the os2 layer
+#
+OBJ_DOS =   $(OS2LIBDIR)\assertf.obj\
+            $(OS2LIBDIR)\qvccopy.obj\
+	    $(OS2LIBDIR)\fidr.obj\
+	    $(OS2LIBDIR)\io.obj\
+	    $(OS2LIBDIR)\fm.obj\
+	    $(OS2LIBDIR)\mem.obj\
+	    $(OS2LIBDIR)\qvcopy.obj\
+	    $(OS2LIBDIR)\str.obj
+
+!IFDEF PROJECT
+# targets
+#
+os2layer.def:	os2layer
+
+os2layer: os2layer.os2 os2layer.dos
+
+os2layer.os2: environ $(OS2LIBDIR)\os2layer.lib
+
+os2layer.dos: environ $(OS2LIBDIR)\doslayer.lib
+
+!ENDIF
+
+$(OS2LIBDIR)\os2layer.lib: $(OBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+
+$(OS2LIBDIR)\doslayer.lib: $(OBJ_DOS)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+
+# object file dependencies & non-standard build commands
+#
+$(OS2LIBDIR)\assertf.obj:	h_assert.os2
+$(OS2LIBDIR)\qvccopy.obj:       h_mem.os2
+$(OS2LIBDIR)\fid.obj:		h_llfile.os2 h_assert.os2 h_str.os2
+$(OS2LIBDIR)\fm.obj:		h_llfile.os2 h_assert.os2 h_str.os2
+$(OS2LIBDIR)\mem.obj:		h_mem.os2 h_assert.os2
+$(OS2LIBDIR)\str.obj:		$(OS2LAYER)\maps.h h_str.os2
+
+# inference rules
+#
+{$(OS2LAYER)}.c{$(OS2LIBDIR)}.obj:
+	cd $(OS2LAYER)
+	$(CC) -c $(CFLAGS_OS2) -NTLAYER_TEXT -Fo$@ $(BROWSE_OS2)
+
+{$(OS2LAYER)}.asm{$(OS2LIBDIR)}.obj:
+	cd $(OS2LAYER)
+	$(ASM) $(AFLAGS) $(<F),$@;
+
+!IFDEF CLEAN
+# cleaning target
+#
+os2layer.def:	os2layer.cln
+
+os2layer.cln:
+    -$(COMSPEC) /c <<os2clean.$(BAT)
+del $(OS2LIBDIR)\os2layer.lib
+del $(OS2LIBDIR)\doslayer.lib
+del $(OBJ_OS2: =^
+del )
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+os2layer.def:	os2layer.tls
+
+os2layer.tls:
+	@echo os2layer: currently no os2layer tools
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+os2layer.def:	os2layer.tst
+
+os2layer.tst:
+	@echo os2layer: currently no os2layer tests
+!ENDIF

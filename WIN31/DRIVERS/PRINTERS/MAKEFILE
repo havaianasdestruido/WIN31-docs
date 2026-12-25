@@ -1,0 +1,42 @@
+printers:  ps34 ppdfiles raster generic tty finstall hppcl5a 
+
+generic:
+        cd generic
+        $(MAKE)
+        cd..
+
+hppcl:
+        cd hppcl
+        $(MAKE) -f hppcl
+        cd ..
+
+ps34:
+        cd pstt
+        $(MAKE)
+        cd ..
+
+ppdfiles:  ps34
+        cd ppdfiles
+        $(MAKE)
+        cd ..
+
+raster:
+        cd raster
+        $(MAKE)
+        cd ..
+
+tty:
+        cd tty
+        $(MAKE)
+        cd ..
+
+finstall:
+        cd finstall
+        $(MAKE)
+        cd ..
+
+hppcl5a:
+        cd hppcl5a
+        $(MAKE)
+        cd ..
+

@@ -1,0 +1,41 @@
+
+/*
+ * POWER.RC
+ *
+ * (C) Copyright Intel Corporation. 1991-92
+ *
+ * RC file file for the installable advanced power management driver
+ *
+ */
+
+#include <windows.h>
+#include "power.h"
+#include "pwrdlg.h"
+#include "power.rcv"
+
+
+/*------------------------------------------
+      APPLET.RC resource script
+ *------------------------------------------*/
+
+PMICON		ICON	battplug.ico
+BATTERYICON	ICON	batt.ico
+PLUGICON	ICON	plug.ico
+
+STRINGTABLE 
+{
+	IDS_APPNAME,		"Power"
+	IDS_SHORTMESSAGE,	"Changes power management options"
+	IDS_ADVANCED,		"Advanced"
+	IDS_STANDARD,		"Standard"
+	IDS_OFF,		"Off"
+	IDS_PCONBATTERY,	"PC is currently battery powered"
+	IDS_PCONAC,		"PC is currently AC Powered"
+	IDS_UNKNOWN,		"Battery status Unknown"
+	IDS_PCCHARGING,		"The battery is charging"
+	IDS_BATTERYLOWMSG,
+	"You should change your battery or switch to outlet power immediately to keep from losing your work."
+	IDS_BATTLOWICONTITLE,	"Low Battery"
+}
+
+rcinclude	power.dlg

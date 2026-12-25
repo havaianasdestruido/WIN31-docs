@@ -1,0 +1,95 @@
+# sample make file for building vddvga virtual device for Windows/386
+
+# comment this definition out with a "#", if building a non-debugging version
+include ..\..\makeflag.mk
+Version=-DVGA
+
+.asm.obj:
+	masm5 -p -w2 -Mx $(Version) $(MAKEFLAG) -I..\..\include $*;
+
+.asm.lst:
+	masm5 -l -p -w2 -Mx $(Version) $(MAKEFLAG) -I..\..\include $*;
+
+# international mode
+LANGFILE=vddmsg.asm
+LANGBIN=vddmsg.obj
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\win386\vxd\v7vdd
+INTL_BIN=..\..\intl
+!ENDIF
+
+# international mode
+!IFNDEF LANG
+all:    vddvga.386
+!ELSE
+all: $(INTL_BIN)\v7vdd.386
+!ENDIF
+
+$(LANGFILE): $(RES_DIR)\$(@F)
+	     copy $(RES_DIR)\$(@F)
+
+vddctl.obj vddctl.lst: vddctl.asm ..\..\include\debug.inc ..\..\include\pageswap.inc \
+	 ega.inc ..\..\include\vmdaega.inc ..\..\include\vdd.inc ..\..\include\vmm.inc
+
+vdddata.obj vdddata.lst: vdddata.asm ega.inc ..\..\include\vmdaega.inc \
+	 ..\..\include\vmm.inc
+
+vddinit.obj vddinit.lst: vddinit.asm ..\..\include\debug.inc ..\..\include\vdd2.inc \
+	 ..\..\include\vdd.inc ega.inc ..\..\include\vmdaega.inc ..\..\include\vmm.inc
+
+vddint.obj vddint.lst: vddint.asm ..\..\include\debug.inc ega.inc \
+	 ..\..\include\vmdaega.inc ..\..\include\vdd.inc ..\..\include\vmm.inc
+
+vddmem.obj vddmem.lst: vddmem.asm ..\..\include\debug.inc ega.inc \
+	 ..\..\include\vmdaega.inc ..\..\include\pageswap.inc ..\..\include\vdd.inc \
+	 ..\..\include\vmm.inc
+
+vddmsg.obj vddmsg.lst: vddmsg.asm ..\..\include\vmm.inc
+
+vddproc.obj vddproc.lst: vddproc.asm ..\..\include\debug.inc \
+	 ..\..\include\vddgrb.inc ..\..\include\shell.inc ..\..\include\shellfsc.inc \
+	 ega.inc ..\..\include\vmdaega.inc ..\..\include\vdd.inc ..\..\include\vmm.inc
+
+vddsave.obj vddsave.lst: vddsave.asm ..\..\include\debug.inc vga.inc \
+	 ..\..\include\vddgrb.inc ..\..\include\vdd.inc ..\..\include\shell.inc \
+	 ..\..\include\shellfsc.inc ega.inc ..\..\include\vmdaega.inc \
+	 ..\..\include\vmm.inc
+
+vddstate.obj vddstate.lst: vddstate.asm ..\..\include\debug.inc ega.inc \
+	 ..\..\include\vmdaega.inc ..\..\include\vdd.inc ..\..\include\vmm.inc
+
+vddsvc.obj vddsvc.lst: vddsvc.asm ..\..\include\debug.inc ..\..\include\shell.inc \
+	 ..\..\include\shellfsc.inc ega.inc ..\..\include\vmdaega.inc \
+	 ..\..\include\vdd.inc ..\..\include\vmm.inc
+
+vddtio.obj vddtio.lst: vddtio.asm vga.inc ..\..\include\debug.inc \
+	 ..\..\include\vdd.inc ega.inc ..\..\include\vmdaega.inc ..\..\include\vmm.inc
+
+vddvga.obj vddvga.lst: vddvga.asm vga.inc ..\..\include\debug.inc ega.inc \
+	 ..\..\include\vmdaega.inc ..\..\include\vmm.inc
+
+
+OBJS =  vddctl.obj vddinit.obj vddmem.obj vddproc.obj vddstate.obj vddtio.obj \
+	vdddata.obj vddint.obj vddmsg.obj vddsave.obj vddsvc.obj vddvga.obj 
+
+vddvga.386: vddvga.def $(OBJS)
+	link386 @vddvga.lnk
+	addhdr vddvga.386
+	mapsym32 vddvga
+	copy vddvga.386 v7vdd.386
+	copy vddvga.sym v7vdd.sym
+	del vddvga.386
+	del vddvga.sym
+
+$(INTL_BIN)\v7vdd.386: iclean vddvga.def $(OBJS)
+	link386 @vddvga.lnk
+	addhdr vddvga.386
+	copy vddvga.386 $(INTL_BIN)\v7vdd.386
+	del vddvga.386
+	IF EXIST $(LANGFILE) ERASE $(LANGFILE)
+
+iclean:
+	IF EXIST $(LANGFILE) ERASE $(LANGFILE)
+	IF EXIST $(LANGBIN) ERASE $(LANGBIN)

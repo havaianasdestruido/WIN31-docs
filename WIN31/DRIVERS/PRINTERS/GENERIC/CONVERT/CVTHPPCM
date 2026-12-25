@@ -1,0 +1,6 @@
+cvthppcm.obj:   cvthppcm.c  
+	cl -c -Od -Zip cvthppcm.c
+
+cvthppcm.exe:   cvthppcm.obj  
+        link cvthppcm.obj,,,slibce /CO;
+

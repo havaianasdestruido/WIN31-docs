@@ -1,0 +1,60 @@
+# International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFDEF LANG
+RES_DIR=$(INTL_SRC)\$(LANG)\drivers\printers\generic\minidriv\canon10e
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+# data files
+DATS = canon10e.gpc
+
+#-------------------------------------------------------------
+# Enter the names of all of the resident font file names
+# (with extensions) after FONTS =
+#-------------------------------------------------------------
+FONTS = COUR05.PFM COUR10.PFM COUR17.PFM COURPS.PFM PRES06.PFM \
+        PRES12.PFM DRAFT06.PFM DRAFT12.PFM
+
+#-------------------------------------------------------------
+# Enter the names of all of the version resource files
+# (with extensions) after RCV =
+#-------------------------------------------------------------
+RCV =   CANON10E.RCV
+
+!IFNDEF LANG
+target:  canon10e.drv
+!ELSE
+target:  canon10e.$(LANG)
+!ENDIF
+
+!IFNDEF LANG
+canon10e.res:      canon10e.rc $(DATS) $(FONTS) $(RCV)
+    rc -r -I. canon10e
+!ELSE
+canon10e.res: $(RES_DIR)\canon10e.res $(RCV)
+    copy $(RES_DIR)\canon10e.res
+!ENDIF
+
+minidriv.obj:       ..\minidriv.c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. ..\minidriv.c
+
+modname.obj:        modname.c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. modname.c
+
+canon10e.exe:      minidriv.obj modname.obj canon10e.def
+    link @canon10e.lnk
+    mapsym canon10e
+
+canon10e.drv:       canon10e.res canon10e.exe
+    rc -t -30 -v canon10e.res canon10e.exe
+    copy canon10e.exe canon10e.drv
+
+# International mods
+iclean:
+    del *.res
+
+canon10e.$(LANG): iclean canon10e.res
+    copy $(EXE_DIR)\canon10e.drv canon10e.$(LANG)
+    rc -30 -v canon10e.res canon10e.$(LANG)
+
+

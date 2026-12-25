@@ -1,0 +1,58 @@
+/*****************************************************************************
+ *                                                                           *
+ *  (C) Copyright MICROSOFT Corp., 1989                                      *
+ *  Copyright (c) 1990,1991                                                  *
+ *  by DIGITAL Equipment Corporation, Maynard, Mass.  All Rights Reserved.   *
+ *                                                                           *
+ *  This software is furnished under a license and may be used and  copied   *
+ *  only  in  accordance  with  the  terms  of  such  license and with the   *
+ *  inclusion of the above copyright notice.  This software or  any  other   *
+ *  copies  thereof may not be provided or otherwise made available to any   *
+ *  other person.  No title to and ownership of  the  software  is  hereby   *
+ *  transferred.                                                             *
+ *                                                                           *
+ *  The information in this software is subject to change  without  notice   *
+ *  and  should  not  be  construed  as  a commitment by DIGITAL Equipment   *
+ *  Corporation.                                                             *
+ *                                                                           *
+ *  DIGITAL assumes no responsibility for the use or  reliability  of  its   *
+ *  software on equipment which is not supplied by DIGITAL.                  *
+ *                                                                           *
+ *  This software module is a derivative of a module from Microsoft          *
+ *  Corporation's VNETBIOS sources.                                          *
+ *****************************************************************************/
+#include        "windows.h"
+
+100 DIALOG LOADONCALL MOVEABLE DISCARDABLE 10, 18, 245, 100
+CAPTION "Windows 3.0 Network for PATHWORKS"
+FONT 8, "Helv"
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_DLGFRAME | WS_POPUP | WS_SYSMENU
+BEGIN
+    CONTROL "Windows 3.0 Network Driver for PATHWORKS", 100, "static", SS_CENTER | WS_CHILD, 0, 10, 245, 11
+    CONTROL "V4.1.003", 101, "static", SS_CENTER | WS_CHILD, 0, 17, 245, 11
+    CONTROL "DECnet Driver V", 299, "static", SS_RIGHT | WS_CHILD, 52, 26, 82, 11
+    CONTROL "", 300, "static", SS_RIGHT | WS_CHILD, 135, 26, 5, 11
+    CONTROL ".",301, "static", SS_CENTER | WS_CHILD, 141, 26, 3, 11
+    CONTROL "", 302, "static", SS_LEFT | WS_CHILD, 145, 26, 5, 11
+    CONTROL ".",303, "static", SS_CENTER | WS_CHILD, 151, 26, 3, 11
+    CONTROL "", 304, "static", SS_LEFT | WS_CHILD, 155, 26, 50, 11
+    CONTROL "Copyright © 1991 by Digital Equipment Corp.", 103, "static", SS_CENTER | WS_CHILD, 0, 40, 245, 11
+    CONTROL "Disable warning when network not running", 200, "button", BS_AUTOCHECKBOX | WS_TABSTOP | WS_CHILD, 40, 50, 200, 12
+    CONTROL "&Restore all connections at startup", 201, "button", BS_AUTOCHECKBOX | WS_TABSTOP | WS_CHILD, 40, 65, 200, 12
+    CONTROL "OK", 1, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 103, 80, 42, 14
+END
+
+
+101 DIALOG LOADONCALL MOVEABLE DISCARDABLE 10, 18, 245, 65
+CAPTION "Windows 3.0 Network for PATHWORKS"
+FONT 8, "Helv"
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_DLGFRAME | WS_POPUP | WS_SYSMENU
+BEGIN
+    CONTROL "The network software has not been installed.", 100, "static", SS_CENTER | WS_CHILD, 0, 10, 245, 11
+    CONTROL "Network options will not be enabled.", 101, "static", SS_CENTER | WS_CHILD, 0, 20, 245, 11
+    CONTROL "Disable warning when network not running", 200, "button", BS_AUTOCHECKBOX | WS_TABSTOP | WS_CHILD, 40, 30, 200, 12
+    CONTROL "OK", IDOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 103, 45, 42, 14
+END
+
+/* VERSION STAMPING INFORMATION */
+#include "pcsa.rcv"

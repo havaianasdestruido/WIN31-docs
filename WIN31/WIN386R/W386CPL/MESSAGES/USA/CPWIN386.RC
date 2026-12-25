@@ -1,0 +1,324 @@
+#define WIN31
+#include "..\include\windows.h"
+#include "cpwin386.h"
+#include "spartrc.h"
+#include "cpw386.h"
+
+#include "cpwin386.rcv"
+
+#define FOO -1
+
+BMPHARDDRV     BITMAP  IMPURE smhard.bmp
+BMPNETDRV      BITMAP  IMPURE smnet.bmp
+
+WIN386ICON   ICON    PRELOAD    cpwin386.ico
+
+#define CTY_DEVCONX        4
+#define CTY_DEVCONY        4
+
+DLG_WIN386 DIALOG LOADONCALL MOVEABLE DISCARDABLE  6, 0, 232, 140
+CAPTION "386 Enhanced"
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_POPUP | WS_SYSMENU
+FONT 8 "Helv"
+BEGIN
+  GROUPBOX "&Device Contention", FOO, CTY_DEVCONX, CTY_DEVCONY, 156, 60
+  LISTBOX WIN386_PORTS, CTY_DEVCONX+2, CTY_DEVCONY+14, 50, 44, LBS_NOTIFY | LBS_DISABLENOSCROLL | NOT LBS_SORT | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+
+  RADIOBUTTON "&Always Warn", WIN386_ALWAYS, CTY_DEVCONX+62, CTY_DEVCONY+14, 62, 12,
+						      WS_GROUP | WS_TABSTOP
+  RADIOBUTTON "&Never Warn", WIN386_NEVER, CTY_DEVCONX+62, CTY_DEVCONY+28, 62, 12
+  RADIOBUTTON "&Idle (in sec.)", WIN386_DELAY,
+				     CTY_DEVCONX+62, CTY_DEVCONY+42, 62, 12
+  EDITTEXT, WIN386_DELAYSEC, CTY_DEVCONX+128, CTY_DEVCONY+42, 18, 12,
+						      WS_GROUP | WS_TABSTOP
+  CONTROL "", WIN386_DLYSCROLL, "cpArrow", WS_BORDER | WS_GROUP | WS_CHILD,
+			     CTY_DEVCONX+146, CTY_DEVCONY+42, 7, 12
+
+#define CTY_TSX        CTY_DEVCONX
+#define CTY_TSY        CTY_DEVCONY + 62
+
+  GROUPBOX "Scheduling", FOO, CTY_TSX, CTY_TSY, 156, 54
+
+  LTEXT "Windows in &Foreground:", FOO, CTY_TSX+2, CTY_TSY+14, 116, 9
+  EDITTEXT, WIN386_FOREGRD, CTY_TSX+120, CTY_TSY+12, 26, 12,
+						      WS_GROUP | WS_TABSTOP
+  CONTROL "", WIN386_FGSCROLL, "cpArrow", WS_BORDER | WS_GROUP | WS_CHILD,
+			     CTY_TSX+146, CTY_TSY+12, 7, 12
+  LTEXT "Windows in &Background:", FOO, CTY_TSX+2, CTY_TSY+28, 116, 9
+  EDITTEXT, WIN386_BACKGRD, CTY_TSX+120, CTY_TSY+26, 26, 12,
+						      WS_GROUP | WS_TABSTOP
+  CONTROL "", WIN386_BGSCROLL, "cpArrow", WS_BORDER | WS_GROUP | WS_CHILD,
+			     CTY_TSX+146, CTY_TSY+26, 7, 12
+  CHECKBOX "&Exclusive in Foreground", WIN386_EXCLUSIVE,
+		       CTY_TSX+2, CTY_TSY+40, 120, 12, WS_GROUP | WS_TABSTOP
+
+  LTEXT "&Minimum Timeslice (in msec):", FOO, CTY_TSX+2, CTY_TSY+60, 116, 9
+  EDITTEXT, WIN386_MINSLICE, CTY_TSX+120, CTY_TSY+58, 26, 12,
+						      WS_GROUP | WS_TABSTOP
+  CONTROL "", WIN386_SLICESCROLL, "cpArrow", WS_BORDER | WS_GROUP | WS_CHILD,
+			     CTY_TSX+146, CTY_TSY+58, 7, 12
+
+  DEFPUSHBUTTON "OK",              IDOK,        164, 14, 66, 14, WS_TABSTOP | WS_GROUP
+  PUSHBUTTON "Cancel",             IDCANCEL,    164, 30, 66, 14, WS_TABSTOP | WS_GROUP
+  PUSHBUTTON "&Virtual Memory...", IDD_PAGING,  164, 50, 66, 14, WS_TABSTOP | WS_GROUP
+  PUSHBUTTON "&Help",        IDH_CHILD_WIN386,    164, 66, 66, 14, WS_TABSTOP | WS_GROUP
+END
+
+DLG_RESTRT DIALOG 76, 34, 224, 83
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_POPUP | WS_SYSMENU
+CAPTION "Virtual Memory"
+FONT 8, "Helv"
+BEGIN
+    /* 32515 = IDI_EXCLAMATION, can't use IDI_EXCLAMATION because it uses MAKEINTRESOURCE */
+    ICON            32515,                                               700, 11,  7,  20, 23
+    LTEXT           "You need to quit and restart Windows so that the", 101, 44,  4, 170, 8
+    LTEXT           "changes you made will take effect. Do not press",  102, 44, 13, 170, 8
+    LTEXT           "CTRL+ALT+DEL to restart Windows--this will",       103, 44, 22, 170, 8
+    LTEXT           "result in loss of information.",                   104, 44, 31, 170, 8
+
+    LTEXT           "Restart Windows now?",                              108, 76, 49, 110, 8
+
+    DEFPUSHBUTTON   "&Restart Windows", IDP_RESTRT,  30, 65, 71, 14
+    PUSHBUTTON      "&Continue",        IDP_CONTIN, 121, 65, 71, 14
+END
+
+DLG_PAGING DIALOG LOADONCALL MOVEABLE DISCARDABLE  62, 44, 236, 70
+CAPTION "Virtual Memory"
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_POPUP | WS_SYSMENU
+FONT 8 "Helv"
+BEGIN
+    GROUPBOX        "Current Settings", 107,  3,   6, 181, 43
+    LTEXT           "Drive:", 101,            9,  18,  20,  8
+    LTEXT           "Size:", 102,             9,  27,  20,  8
+    LTEXT           "Type:", 103,             9,  36,  20,  8
+    LTEXT           "", IDP_CSDRV,           41,  18, 134,  8
+    LTEXT           "", IDP_CSSZ,            41,  27, 134,  8
+    LTEXT           "", IDP_CSTYP,           41,  36, 134,  8
+
+    GROUPBOX        "New Settings", 111,      3,  72, 181, 94
+    LTEXT           "&Drive:", 114,           9,  92,  20,  8
+    COMBOBOX        IDP_DRVCOMB,             41,  90, 134, 68, CBS_DROPDOWNLIST |
+		    CBS_SORT | WS_VSCROLL | WS_TABSTOP | CBS_HASSTRINGS |
+		    CBS_OWNERDRAWFIXED
+    LTEXT           "&Type:", 115,            9, 106,  20,  8
+    COMBOBOX        IDP_TYPCOMB,             41, 104, 134, 40, CBS_DROPDOWNLIST |
+		    CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Space Available:",116,   9, 120, 108,  8
+    RTEXT           "", IDP_FREESPC,        120, 120,  40,  8
+    LTEXT           "KB", 118,              164, 120,  17,  8
+    LTEXT           "", IDP_ST1,              9, 129, 108,  8
+    RTEXT           "", IDP_SZ1,            120, 129,  40,  8
+    LTEXT           "KB", IDP_KB1,          164, 129,  17,  8
+    LTEXT           "", IDP_ST2,              9, 138, 108,  8
+    RTEXT           "", IDP_SZ2,            120, 138,  40,  8
+    LTEXT           "KB", IDP_KB2,          164, 138,  18,  8
+    LTEXT           "&Size:", IDP_STSZ,       9, 151, 106,  8
+    EDITTEXT                  IDP_EDITSZ,   118, 149,  44, 13, WS_TABSTOP | ES_RIGHT | ES_MULTILINE
+    LTEXT           "KB",     IDP_SZKB,     164, 151,  17,  8
+
+    CHECKBOX	    "&Use 32-Bit Disk Access",
+			    IDP_FASTDISK,     9, 170, 200, 14, WS_TABSTOP
+
+    DEFPUSHBUTTON   "OK", IDOK,             193,   4,  40, 14, WS_TABSTOP
+    PUSHBUTTON      "Cancel", IDCANCEL,     193,  20,  40, 14, WS_TABSTOP
+    PUSHBUTTON "&Change>>",IDP_CHANGE     , 193,  36,  40, 14, WS_TABSTOP
+    PUSHBUTTON "&Help",IDH_DLG_VIRTUAL_MEM, 193,  52,  40, 14, WS_TABSTOP
+END
+
+DLG_PAGING_SETUP DIALOG LOADONCALL MOVEABLE DISCARDABLE  62, 44, 236, 70
+CAPTION "Virtual Memory"
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_POPUP | WS_SYSMENU
+FONT 8 "Helv"
+BEGIN
+    GROUPBOX        "Current Settings", 107,  3,   6, 181, 43
+    LTEXT           "Drive:", 101,            9,  18,  20,  8
+    LTEXT           "Size:", 102,             9,  27,  20,  8
+    LTEXT           "Type:", 103,             9,  36,  20,  8
+    LTEXT           "", IDP_CSDRV,           41,  18, 134,  8
+    LTEXT           "", IDP_CSSZ,            41,  27, 134,  8
+    LTEXT           "", IDP_CSTYP,           41,  36, 134,  8
+
+    GROUPBOX        "New Settings", 111,      3,  72, 181, 94
+    LTEXT           "&Drive:", 114,           9,  92,  20,  8
+    COMBOBOX        IDP_DRVCOMB,             41,  90, 134, 68, CBS_DROPDOWNLIST |
+		    CBS_SORT | WS_VSCROLL | WS_TABSTOP | CBS_HASSTRINGS |
+		    CBS_OWNERDRAWFIXED
+    LTEXT           "&Type:", 115,            9, 106,  20,  8
+    COMBOBOX        IDP_TYPCOMB,             41, 104, 134, 40, CBS_DROPDOWNLIST |
+		    CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Space Available:",116,   9, 120, 108,  8
+    RTEXT           "", IDP_FREESPC,        120, 120,  40,  8
+    LTEXT           "KB", 118,              164, 120,  17,  8
+    LTEXT           "", IDP_ST1,              9, 129, 108,  8
+    RTEXT           "", IDP_SZ1,            120, 129,  40,  8
+    LTEXT           "KB", IDP_KB1,          164, 129,  17,  8
+    LTEXT           "", IDP_ST2,              9, 138, 108,  8
+    RTEXT           "", IDP_SZ2,            120, 138,  40,  8
+    LTEXT           "KB", IDP_KB2,          164, 138,  18,  8
+    LTEXT           "&Size:", IDP_STSZ,       9, 151, 106,  8
+    EDITTEXT                  IDP_EDITSZ,   118, 149,  44, 13, WS_TABSTOP | ES_RIGHT | ES_MULTILINE
+    LTEXT           "KB",     IDP_SZKB,     164, 151,  17,  8
+
+    CHECKBOX	    "&Use 32-Bit Disk Access",
+			    IDP_FASTDISK,     9, 170, 200, 14, WS_TABSTOP
+
+    DEFPUSHBUTTON   "Continue", IDCANCEL,   193,   4,  40, 14, WS_TABSTOP
+    PUSHBUTTON "&Change>>",IDP_CHANGE	  , 193,  20,  40, 14, WS_TABSTOP
+    PUSHBUTTON "&Help",IDH_DLG_VIRTUAL_MEM, 193,  36,  40, 14, WS_TABSTOP
+    PUSHBUTTON "&Change",IDOK,		    193,  75,  40, 14, WS_TABSTOP
+END
+
+STRINGTABLE DISCARDABLE PRELOAD
+BEGIN
+  /* initialization strings */
+  INITS, "Control Panel - 386 Enhanced"     /* for message box titles */
+
+  WIN386, "&386 Enhanced"
+  INFO,   "Optimizes Windows for 386 enhanced mode."
+
+  /* General error messages */
+  ERRORS  , "Not enough memory to perform this operation. Increase available memory by quitting Windows applications you are not using."
+  ERRORS+1, "Cannot save new settings."
+
+  STR386,      "Unable to initialize ports."
+  STR386 + 1,  "Invalid delay entry."
+  STR386 + 2,  "Invalid minimum timeslice value;\n\nit must be a value between 1 and 10000."
+  STR386 + 3,  "Invalid foreground value."
+  STR386 + 4,  "Invalid background value."
+
+  PERMMAXSZ,      "Maximum Size:"
+  PERMRECSZ,      "Recommended Size:"
+  PERMSETSZ,      "New &Size:"
+  TEMPSETSZ,      "New &Size:"
+  TEMPRECMAXSZ,   "Recommended Maximum Size:"
+  KILOSTR,        "KB"
+
+  TYPPERM,        "Permanent"
+  TYPTEMP,        "Temporary"
+  TYPNONE,        "None"
+
+  USEFAST,        " (using 32-bit access)"
+  USEBIOS,        " (using BIOS)"
+  USEDOS,         " (using MS-DOS)"
+
+  SWAPFNAME,      "Virtual Memory"
+
+  NOMEM,          "Not enough memory to perform this operation. Increase available memory by quitting Windows applications you are not using."
+
+  SWAPFILECOULDNT,"Windows cannot create a permanent swap file on drive %c. Select a different drive."
+
+  BADSIZE1T,      "In the Size box, you can only type positive numbers, without separator characters."
+
+  BADSIZE1P,      "In the Size box, you can only type positive numbers, without separator characters."
+
+  BADSIZE2,       "The number you specified is too large. The number currently displayed is the largest you can specify."
+
+  SIZEIS0P,       "You have Size set to zero or the box is blank. This is the same as selecting None from the Type list.
+\r\rDo you want to set the swap-file type to None?"
+
+  SIZEIS0T,	  "The swap-file size you have specified is too small for Windows to use effectively. This has the effect of setting the swap-file type to None.
+\r\rDo you want to set the swap-file type to None?"
+
+  NOPARTODD,      "A permanent swap file has been found on a drive where one cannot be created. Select a different drive, or change Type to None.
+\r\rDo you want to set the swap-file type to None?"
+
+  INITISCHNG,     "The specified swap-file settings are different than the current settings. Choosing the OK button in the Virtual Memory dialog box will change your swap-file settings."
+
+  PRMSWAPNONE,    "Windows cannot create a permanent swap file on your system."
+
+  SWAPNONE,       "Windows cannot create a temporary swap file on your system."
+
+  BADSECTSIZE,    "Drive %c does not have 512 bytes per disk sector. Windows cannot create a permanent swap file on this drive."
+
+  INSUFFDISKF,    "Drive %c does not have enough free disk space for a permanent swap file."
+
+  INSUFFDISKFREQ, "Drive %c does not have enough free disk space to create a permanent swap file of the specified size."
+
+  FRAGDISK,       "The free disk space on drive %c is fragmented. If you have a disk-compaction utility, you should use it to compact this drive."
+
+  DYNFILESYS,     "There are applications running that may have unsaved information. Unsaved information may interfere with the swap-file analysis. Save any new information before proceeding.
+\r\rProceed with analysis now?"
+
+  DYNFILESYSCRT,  "WARNING: There are applications running that may have unsaved information. Unsaved information may be lost during the creation of a permanent swap file. Save any new information before proceeding.
+\r\rProceed now?"
+
+  DYNFILESYSCRT2, "WARNING: Running applications while creating a permanent swap file may result in lost data. Quit any running applications before proceeding.
+\r\rProceed now?"
+
+  DYNFILESYSCRT3, "Information on drive %c has changed since the drive was analyzed. A permanent swap file cannot be created. Cancel the Virtual Memory dialog box, and then try again."
+
+  DOSPART,        "A %luK permanent swap file has been created on drive %c."
+
+  COULDNTMAKE,    "A permanent swap file cannot be created."
+
+  COULDNTREAD,    "Windows cannot read drive %c. A swap-file analysis cannot be performed."
+
+  INSUFGOODDISKF, "Drive %c does not have 1024K of contiguous storage. A permanent swap file cannot be created."
+
+  BADDOSVER,      "You must use MS-DOS version 3.1 or later."
+
+  BADWINVER,      "You must use Windows version 3.1 or later."
+
+  NOPAGEINFO,     "You have a non-standard set of Windows files. System files must be Windows version 3.1 or later."
+
+  BOGUSDRIVER,    "The partitioning scheme used on your hard disk prevents the creation of a permanent swap file. You can create a temporary swap file."
+
+  NO_EXT_MEMORY,  "Not enough extended memory to run Windows in 386 enhanced mode.
+\r\rDo you want to continue anyway?"
+
+  DELTPGDRV,      "Your SYSTEM.INI file contains a PagingDrive setting, which has been replaced by PagingFile in Windows version 3.1.
+\r\rDo you want to update your SYSTEM.INI file now?"
+
+  BADPFILE,       "A previously created swap file has been found, but it is corrupted. It will be deleted."
+
+  SPNOACC,        "Windows cannot access the SPART.PAR file at this time. A permanent swap-file analysis cannot be performed. It recommended that you wait until the file can be accessed.
+\r\rContinue?"
+
+  DELORPHPRM,	  "A permanent swap file has been found on drive %c. The installation of Windows that you are using did not create the file. If this file is not used by another installation of Windows, you can delete it.
+\r\rDo you want to delete the file now?"
+
+  CDNTCHECK,      "A swap file has been found that is not associated with a SPART.PAR file. It could not be deleted. This may prevent an accurate swap-file analysis."
+
+  CANTCREATEACC,  "Windows cannot access the SPART.PAR file at this time. A permanent swap file cannot be created."
+
+  CANTCREATE,     "Windows cannot create a SPART.PAR file at this time (file-creation error). A permanent swap file cannot be created."
+
+  CANTCRTWAC,     "A new permanent swap file cannot be created. Another permanent swap file is in use on one of your drives, or a temporary swap file is in use on the specified drive."
+
+  CANTWRITE,      "Windows cannot create a SPART.PAR file at this time (write error). A permanent swap file cannot be created."
+
+  DIFFSMALL,      "The change you made to Size is probably not large enough to make a difference in the size of the permanent swap file. If you want to create a larger swap file, increase the Size.
+\r\rDo you want to make this change anyway?"
+
+  TMPSWPINUSE,    "Windows is currently using a temporary swap file located on drive %c. This may prevent an accurate permanent swap-file analysis."
+
+  CORRUPTSWAP,    "A corrupt permanent swap file was found on drive %c. To get accurate swap-file analysis, the file should be set to zero length.
+\r\rSet corrupt file to zero length now?"
+
+  PMDONLY,        "This operation can only be performed in protected mode."
+
+  WRONGCPU,       "This operation can only be performed on a computer capable of running Windows in 386 enhanced mode (an 80386 or 80486 computer, with at least 2 MB of RAM)."
+
+  NOWINDIR,       "A WINDIR environment setting is required before this process can be completed. Quit and restart Windows, and then try again."
+
+  SECINSTAN,      "Windows is already running a swap-file setup program."
+
+  NODISKSPACE,    "There is not enough disk space to create a permanent or temporary swap file."
+
+  CANTLOCKDWN,	  "There is not enough memory to lock down the swap-file code. A permanent swap file cannot be created. Increase available memory by quitting applications you aren't using."
+
+ SWAP300WARN, "The information about your swap file was copied from an installation of Windows in another directory.  If you make changes to your swap-file configuration, the swap file will be unusable by your other Windows installation."
+
+  NOPDIFF,        "The change you made to Size was not large enough to cause changes to the permanent swap file. If you want to create a larger swap file, increase the Size."
+
+  NON13DRV,       "Windows cannot create a permanent swap file on drive %c: because it is not an INT 13h drive."
+
+  VFYCHANGE,      "Are you sure you want to make changes to virtual-memory settings?"
+
+  BADSIZE3,	  "Windows will not use more than the virtual memory specified by the Recommended Size.  Are you sure you want to create a larger swap file?"
+
+  NOCHANGE,	  "&No Change"
+
+  FASTDISK,	  "Using 32-bit disk access on some battery-powered portable computers may be unreliable when the computer's power-saving features are enabled.\n\nDo you want to use 32-bit disk access?"
+
+END

@@ -1,0 +1,2492 @@
+{\rtf1\ansi
+{\fonttbl
+{\f0\froman Times New Roman;}
+{\f1\fdecor Courier;}
+{\f2\fswiss Helv;}
+{\f3\fdecor ZapfDingbats;}
+{\f4\fdecor Symbol;}
+}
+{\stylesheet
+{\s255\sl240\ri180\li120\sa60\f2\fs20 Normal;}
+{\s254\sl-320\ri180\li120\sb280\sa120\b\f2\fs24\sbasedon0 heading 1;}
+{\s253\sl240\ri180\li120\sb180\sa30\b\f2\fs20\sbasedon0 heading 2;}
+{\s1\sl240\ri180\li920\sb60\sa60\fi-800\tx920\f2\fs20\sbasedon12 Cp;}
+{\s2\sl240\ri180\li1180\sa60\fi-780\tx1180\f2\fs20\sbasedon1 Cpi;}
+{\s3\sl240\ri180\li120\sb60\sa60\b\f2\fs20\sbasedon253 Gh;}
+{\s4\sl240\ri240\li120\sa120\f2\fs20\sbasedon0 Gp;}
+{\s5\sl240\ri180\li400\sa40\fi-280\f2\fs20\sbasedon0 Jl;}
+{\s6\sl240\ri180\li120\sb180\sa30\f2\fs20\sbasedon0 Jlh;}
+{\s7\sl240\ri180\li400\sa60\fi-280\tx400\f2\fs20\sbasedon0 Ln1;}
+{\s8\sl240\ri180\li400\sb60\sa120\fi-280\tx400\f2\fs20\sbasedon7 Lne1;}
+{\s9\sl240\ri180\li400\sa60\fi-280\tx400\f2\fs20\sbasedon0 Lb1;}
+{\s10\sl240\ri180\li400\sb60\sa120\fi-280\tx400\f2\fs20\sbasedon9 Lbe1;}
+{\s11\sl240\ri180\li400\sb60\sa60\fi-280\tx400\f2\fs20\sbasedon0 Li1;}
+{\s12\sl240\ri180\li660\sb60\sa60\fi-540\tx660\f2\fs20\sbasedon0 Np;}
+{\s13\sl240\ri180\li940\sa60\fi-540\tx940\f2\fs20\sbasedon12 Npi;}
+{\s14\sl240\ri180\li400\sb60\fi-280\tx400\f2\fs20\sbasedon7 Ns;}
+{\s15\sl240\ri180\li120\sb120\sa30\b\f2\fs20\sbasedon0 proch;}
+{\s16\sl240\ri180\li120\sa60\f2\fs20\sbasedon0 Tl;}
+{\s17\sl240\ri180\li120\sb120\sa30\brdrb\brdrs\brdrw15\brsp20\b\f2\fs20\sbasedon0 Tlh;}
+{\s18\sl240\ri180\li120\sa120\f2\fs20\sbasedon0 Tle;}
+{\s19\sl240\ri180\li980\sb60\sa60\fi-860\tx980\f2\fs20\sbasedon12 Wp;}
+{\s20\sl240\ri180\li1280\sa60\fi-880\tx1280\f2\fs20\sbasedon19 Wpi;}
+{\s21\sl240\ri180\li520\sb60\sa60\fi-400\tx490\tx520\f2\fs20\sbasedon0 Lno1;}
+{\s22\sl240\ri180\li520\sb60\sa120\fi-400\tx490\tx520\f2\fs20\sbasedon21 Lnoe1;}
+{\s23\sl240\ri180\li400\sa60\sbasedon0 Lp1;}
+{\s24\sl240\ri180\li120\sa40\sbasedon0 Gj;}
+{\s25\sl240\ri180\li120\sb240\sa120\sbasedon0 ArtG;}
+{\s26\sl240\ri180\li120\sa30\b\sbasedon15 proch2;}
+}
+\pard\f2\fs20
+${\footnote Contents For PostScript Printer Options}
+#{\footnote pscript_contents}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Contents For PostScript Printer Options}\par
+\pard\s255\li120\sa60\fs20\ri180
+The following topics describe tasks that you can perform to determine how 
+your documents print on a PostScript printer. 
+\par
+\s253\li120\sb180\sa30\fs20
+{\b How To...}\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Compress Graphics}{\v compress_how_ps} 
+\par
+{\uldb Create Encapsulated PostScript Files}{\v eps_how_ps} 
+\par
+{\uldb Print Documents That Conform to Adobe Standards}{\v conform_how_ps} 
+\par
+{\uldb Print Graphics in Color}{\v color_how_ps} 
+\par
+{\uldb Print PostScript Error Information}{\v diaginfo_how_ps} 
+\par
+{\uldb Print Negative or Mirror Images of Your Documents}{\v negmir_how_ps} 
+\par
+{\uldb Print on Both Sides of the Paper}{\v duplex_how_ps} 
+\par
+{\uldb Print with Printer Fonts in Place of TrueType Fonts}{\v subtrue_how_ps} 
+\par
+{\uldb Reduce or Enlarge Documents}{\v reducelarge_how_ps} 
+\par
+{\uldb Send Fonts When Printing Each Page}{\v sendfonts_how_ps} 
+\par
+{\uldb Send Header Information to the Printer}{\v header_how_ps} 
+\par
+{\uldb Specify Halftoning Options}{\v halftone_how_ps} 
+\par
+{\uldb Specify Printing Resolution}{\v resolution_how_sp} 
+\par
+{\uldb Specify the Amount of Virtual Printer Memory}{\v memory_how_sp} 
+\par
+{\uldb Specify the Format for Sending TrueType Fonts to Your Printer}{\v convert_how_ps} 
+\par
+{\uldb Specify the Number of Copies}{\v copies_how_sp} 
+\par
+{\uldb Specify the Paper Size}{\v papersize_how_ps} 
+\par
+{\uldb Specify the Paper Source}{\v papersource_how_ps} 
+\par
+{\uldb Specify the Printing Area}{\v printarea_how_ps} 
+\par
+{\uldb Specify the Print Orientation}{\v orientation_how_sp} 
+\par
+\pard
+\page
+${\footnote Creating Encapsulated PostScript Files}
+#{\footnote eps_how_ps}
+K{\footnote Encapsulated PostScript (EPS) files, creating}
+K{\footnote printing to Encapsulated PostScript files (EPS)}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Creating Encapsulated PostScript Files}\par
+\pard\s255\li120\sa60\fs20\ri180
+When printing to a PostScript printer, you can create Encapsulated 
+PostScript (EPS) files. These files print at the highest possible resolution 
+for your printer and may print faster than other graphics files. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To create an EPS file}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Print To area of the Options dialog box, select the Encapsulated 
+PostScript File option. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Name box, type a drive, directory, and filename for the EPS file 
+you are creating. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\pard\s12\li660\sb60\sa60\fi-540\tx660\fs20\ri180
+Note:
+\tab
+EPS files created in Windows produce only PostScript output. Binary 
+representations of bitmaps are not supported. 
+\par
+\pard\f2\s255\li120\sa60\fs20\ri180
+For help with the Options dialog box, choose the Help button or press {\fs16 F1} 
+while using the dialog box. 
+\par
+\page
+${\footnote Compressing Graphics}
+#{\footnote compress_how_ps}
+K{\footnote graphics, compressing bitmaps;bitmaps, compressing}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Compressing Graphics}\par
+\pard\s255\li120\sa60\fs20\ri180
+If your documents contain graphics, you can compress them before they are 
+sent to your printer. This frees up applications sooner 
+for other tasks, but your documents may take longer to print. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To compress graphics}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Graphics area of the Advanced Options dialog box, select the 
+Compress Bitmaps check box. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+6
+\tab
+In the Options dialog box, choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Advanced Options dialog box, choose the Help button or 
+press {\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote Sending Header Information to the Printer}
+#{\footnote header_how_ps}
+K{\footnote header information, sending to a printer;downloading header information}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Sending Header Information to the Printer}\par
+\pard\s255\li120\sa60\fs20\ri180
+To print from a Windows application to a PostScript printer, Windows must 
+first send {\ul header information}{\v GLS_HEADER@glossary.hlp} to the printer. You can send 
+header information to your printer each time you print a document or, if you 
+are using a {\ul local printer}{\v GLS_LOCAL_PRINTER@glossary.hlp}, only once while your printer 
+is turned on. 
+\par
+\s255\li120\fs20
+Sending header information to your printer only once can save you printing 
+time. There are two methods you can use to do this: You can send the header 
+information directly to your printer, or you can store header information in 
+a file and then send the file to your printer. 
+\par
+\s255\li120\fs20
+For help on how to send header information, choose the method you 
+want to use. 
+\par
+\s9\li400\fi-280\tx400\fs20
+\{bmc bullet.bmp\}
+\tab
+{\uldb Sending Header Information Each Time You Print}{\v headereach_how_cp} 
+\par
+\s9\li400\fi-280\tx400\fs20
+\{bmc bullet.bmp\}
+\tab
+{\uldb Sending Header Information Once, Directly to Your Printer}{\v headerdtp_how_ps} 
+\par
+\s9\li400\fi-280\tx400\fs20
+\{bmc bullet.bmp\}
+\tab
+{\uldb Creating a Header File}{\v headerfile_how_ps} 
+\par
+\pard
+\page
+${\footnote Sending Header Information Each Time You Print}
+#{\footnote headereach_how_cp}
+K{\footnote header information, sending with each job}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Sending Header Information Each Time You Print}\par
+\pard\s255\li120\sa60\fs20\ri180
+Sending header information each time you print a document is recommended 
+when printing to a file on a disk that will be printed later at a different 
+location and when printing to a shared network printer. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To send header information each time you print}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, select the Send Header With Each Job check 
+box. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Choose the OK button. 
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Sending Header Information Once, Directly to Your Printer}{\v headerdtp_how_ps} 
+\par
+{\uldb Creating a Header File}{\v headerfile_how_ps} 
+\par
+\pard
+\page
+${\footnote Sending Header Information Once, Directly to Your Printer}
+#{\footnote headerdtp_how_ps}
+K{\footnote header information, downloading once}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Sending Header Information Once, Directly to Your Printer}\par
+\pard\s255\li120\sa60\fs20\ri180
+You can save printing time by sending header information directly to your 
+printer only once. Before you send header information to your printer, your 
+printer must be turned on. If you turn your printer off, you will need to 
+resend the header information the next time you print. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To send header information directly to your printer}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Send Header button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Send Header dialog box, select the Printer option. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Choose the Send Now button. 
+\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+The PostScript driver sends the header information to your printer. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+In the Options dialog box, clear the Send Header With Each Job check 
+box. 
+\par
+\s7\li400\fi-280\tx400\fs20
+6
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+7
+\tab
+Choose the OK button. 
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Sending Header Information Each Time You Print}{\v headereach_how_cp} 
+\par
+{\uldb Creating a Header File}{\v headerfile_how_ps} 
+\par
+\pard
+\page
+${\footnote Creating a Header File}
+#{\footnote headerfile_how_ps}
+K{\footnote header file, creating}
+K{\footnote header file, sending to a printer;downloading the header file}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Creating a Header File}\par
+\pard\s255\li120\sa60\fs20\ri180
+You can send header information to your printer by first creating a header 
+file and then sending the file to the port that your printer is connected 
+to. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To create a header file}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Send Header button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Send Header dialog box, select the File option. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+In the Name box, type the drive, directory, and filename for the location 
+of the header file. For example, if the name of the header file is 
+PSPREP.TXT and it is located in the WINDOWS directory, type 
+{\b c:\\windows\\psprep.txt}. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the Send Now button. 
+\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+The PostScript driver creates the file you specified and sends the 
+information to it. 
+\par
+\s7\li400\fi-280\tx400\fs20
+6
+\tab
+In the Options dialog box, clear the Send Header With Each Job check 
+box. 
+\par
+\s7\li400\fi-280\tx400\fs20
+7
+\tab
+Choose the OK button. 
+\par
+\pard\s15\li120\sb120\sa30\fs20\ri180
+{\b To send the header file to your printer}\par
+\pard\s255\li120\sa60\fs20\ri180
+If you are using a serial printer connected to a COM port, make sure that 
+you have specified the communications settings used by your printer before 
+copying the header file to the port. To specify the communication settings, 
+use the Ports option in Control Panel or choose the Settings button in the 
+Connect dialog box. 
+\par
+\s255\li120\fs20
+Or, use the Mode command to specify communications settings from MS-DOS 
+Prompt. For example, you might type {\b mode com1:9600,n,8,1} (depending on the 
+settings your printer uses). 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To send the header file to your printer port}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the Main group, choose the MS-DOS Prompt icon. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+Copy the header file to the port. 
+\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+For example, if your printer is connected to COM1 and the name of the 
+header file is PSPREP.TXT, type the following: 
+\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+{\b copy c:\\windows\\psprep.txt com1} 
+\par
+\pard\s12\li660\sb60\sa60\fi-540\tx660\fs20\ri180
+Tip:
+\tab
+You can add the MS-DOS commands to your AUTOEXEC.BAT file so that your 
+computer sends the header file to your printer each time you turn it on. If 
+you do, turn on your printer before you turn on your computer so that your 
+printer can receive the header information. If you forget to turn on your 
+printer first, follow step 2 to prepare your printer. 
+\par
+\pard\f2\fs20
+\page
+${\footnote Printing on Both Sides of the Paper}
+#{\footnote duplex_how_ps}
+K{\footnote double-sided (duplex) printing;printing, double-sided (duplex)}
+K{\footnote duplex printing}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Printing on Both Sides of the Paper}\par
+\pard\s255\li120\sa60\fs20\ri180
+If you are using a PostScript printer that supports printing on both sides 
+of the paper (duplex printing), you can specify how you want the paper to be 
+turned over when printing. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To select a duplex printing option}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Duplex Printing area, select the option you want to use. 
+\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+(If your printer doesn't support duplex printing, this option does not 
+appear in the dialog box.) 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+Specify any other options you want. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+4
+\tab
+Choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For more information about Duplex Printing and other options in the Options 
+dialog box, choose the Help button or press {\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote Reducing or Enlarging Documents}
+#{\footnote reducelarge_how_ps}
+K{\footnote reducing (scaling) documents;enlarging (scaling) documents;}
+K{\footnote sizing documents;documents, reducing and enlarging (scaling)}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Reducing or Enlarging Documents}\par
+\pard\s255\li120\sa60\fs20\ri180
+When you print your documents, you can reduce or enlarge them by using the 
+Scaling option. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To reduce or enlarge documents}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Scaling box, type a value less than 100 to reduce the document or 
+greater than 100 to enlarge it. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+Specify any other options you want. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+4
+\tab
+Choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Options dialog box, choose the Help button or press {\fs16 F1} 
+while using the dialog box. 
+\par
+\page
+${\footnote Printing PostScript Error Information}
+#{\footnote diaginfo_how_ps}
+K{\footnote printing error information; error information, printing}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Printing PostScript Error Information}\par
+\pard\s255\li120\sa60\fs20\ri180
+The PostScript printer driver can detect certain errors that Print Manager 
+cannot detect. You can print information about these errors after your 
+document has finished printing. This information may help you, a system 
+administrator, or a product-support representative determine what 
+caused the error. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To print PostScript error information}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Advanced Options dialog box, select the Print PostScript Error 
+Information check box. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+6
+\tab
+In the Options dialog box, choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Advanced Options dialog box, choose the Help button or 
+press {\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote Printing Negative or Mirror Images of Your Documents}
+#{\footnote negmir_how_ps}
+K{\footnote documents, printing mirror images;negative images, printing}
+K{\footnote documents, printing reverse (negative) images;mirror images, printing}
+K{\footnote printing mirror images;printing negative images}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Printing Negative or Mirror Images of Your Documents}\par
+\pard\s15\li120\sb120\sa30\fs20\ri180
+{\b To print negative or mirror images of your documents}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Advanced Options dialog box, select the Mirror check box to print 
+a mirror image, or select the Negative Image check box to print a 
+negative image. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+6
+\tab
+In the Options dialog box, choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Advanced Options dialog box, choose the Help button or 
+press {\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote Specifying Halftoning Options}
+#{\footnote halftone_how_ps}
+K{\footnote graphics, using halftoning;halftoning, setting options}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Specifying Halftoning Options}\par
+\pard\s255\li120\sa60\fs20\ri180
+If you are printing complex graphics such as photographs or detailed images, 
+you can specify values for halftone frequency and halftone angle. The 
+default values should work in most cases. Unless you are experienced with 
+using halftones, you should not change these values. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To specify halftone values}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Graphics area of the Advanced Options dialog box, type the number 
+of lines per inch that you want to use for halftone screens in the 
+Halftone Frequency box, and a value for the angle of the pattern you 
+want to use in the Halftone Angle box. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+6
+\tab
+In the Options dialog box, choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Advanced Options dialog box, choose the Help button or 
+press {\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote Specifying the Printing Area}
+#{\footnote printarea_how_ps}
+K{\footnote setting margins (printing area);margins (printing area), setting}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Specifying the Printing Area}\par
+\pard\s255\li120\sa60\fs20\ri180
+With the Margins option, you can specify the printing area on the page. If 
+you set the margins in an application, they are usually measured from within 
+this printing area. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To specify the printing area}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, select either Default or None in the Margins 
+area. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+Specify any other options you want. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+4
+\tab
+Choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Options dialog box, choose the Help button or press {\fs16 F1} 
+while using the dialog box. 
+\par
+\page
+${\footnote Specifying the Paper Source}
+#{\footnote papersource_how_ps}
+K{\footnote paper feeder (source), specifying}
+K{\footnote selecting paper feeder (paper source)}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Specifying the Paper Source}\par
+\pard\s255\li120\sa60\fs20\ri180
+You can specify which tray or paper feeder to use for feeding paper to your 
+printer. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To specify the paper source}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+In the printer setup dialog box, open the Paper Source list and select 
+the source (for example, Upper Tray, Envelope Feed, or Manual Feed) you 
+want. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the printer setup dialog box, choose the Help button or press 
+{\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote Specifying the Paper Size}
+#{\footnote papersize_how_ps}
+K{\footnote paper size, specifying;setting paper size}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Specifying the Paper Size}\par
+\pard\s255\li120\sa60\fs20\ri180
+In the printer setup dialog box, you can specify the size of paper you want 
+to print on. You can either select from a list of paper sizes, or, if the 
+printer you are using supports it, you can define your own paper size. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To specify the size of the paper you want to print on}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+In the printer setup dialog box, open the Paper Size list and select the 
+size you want. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the printer setup dialog box, choose the Help button or press 
+{\fs16 F1} while using the dialog box. 
+\par
+\s6\li120\sb180\sa30\fs20
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Defining Your Own Paper Size}{\v paperdefine_how_uni} 
+\par
+\pard
+\page
+${\footnote Defining Your Own Paper Size}
+#{\footnote paperdefine_how_uni}
+K{\footnote paper size, defining custom sizes; defining own paper size}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Defining Your Own Paper Size}\par
+\pard\s255\li120\sa60\fs20\ri180
+If you want to print on paper that is not one of the standard sizes, you can 
+define your own paper size. However, some printers do not support this 
+option. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To define your own paper size}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, open the Paper Size list. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+Select the User Defined Size setting. 
+\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+(This setting does not appear if your printer does not support 
+user-defined paper sizes.) 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the User Defined Size dialog box, select the unit of measurement 
+(millimeters or inches) that you want to use for specifying the paper 
+dimensions. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+In the Width box, type a value for the paper width. In the Length box, 
+type a value for the paper length. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+6
+\tab
+In the printer setup dialog box, choose the OK button. 
+\par
+\pard\s12\li660\sb60\sa60\fi-540\tx660\fs20\ri180
+Note:
+\tab
+With some Windows applications, you cannot define a paper size by 
+using the application's print setup feature. In this case, you must use the 
+Printers option in Control Panel or the Printer Setup command in Print 
+Manager to change the paper dimensions. If you select User Defined Size 
+while using the application, your document will print with paper 
+dimensions you specified when using the printer setup dialog box in Control Panel 
+or Print Manager. 
+\par
+\pard\f2\fs20
+\page
+${\footnote Specifying the Print Orientation}
+#{\footnote orientation_how_sp}
+K{\footnote page orientation, specifying}
+K{\footnote portrait orientation;landscape orientation}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Specifying the Print Orientation}\par
+\pard\s255\li120\sa60\fs20\ri180
+You can specify the orientation (Portrait or Landscape) that you want to use 
+for printing your documents. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To specify print orientation}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+In the printer setup dialog box, select the Portrait or Landscape 
+option. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the printer setup dialog box, choose the Help button or press 
+{\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote Specifying the Amount of Virtual Printer Memory}
+#{\footnote memory_how_sp}
+K{\footnote printer memory, specifying the amount;virtual memory, setting}
+K{\footnote memory options, setting}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Specifying the Amount of Virtual Printer Memory}\par
+\pard\s255\li120\sa60\fs20\ri180
+You can change the amount of {\ul virtual memory}{\v GLS_VIRTUAL_PRINTER_MEMORY@glossary.hlp} 
+your printer has available for storing fonts. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To adjust the amount of virtual memory}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Memory area of the Advanced Options dialog box, type the amount 
+of virtual memory you want to use in the Virtual Memory (KB) box. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+6
+\tab
+In the Options dialog box, choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Advanced Options dialog box, choose the Help button or 
+press {\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote Specifying Printing Resolution}
+#{\footnote resolution_how_sp}
+K{\footnote print resolution, specifying; graphics, printing resolution}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Specifying Printing Resolution}\par
+\pard\s255\li120\sa60\fs20\ri180
+You can specify the resolution (measured in dots per inch, or DPI) at which 
+you want to print graphic images. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To specify the printing resolution}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Advanced Options dialog box, open the Resolution (DPI) list and 
+select the resolution you want to use. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+6
+\tab
+In the Options dialog box, choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Advanced Options dialog box, choose the Help button or 
+press {\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote Specifying the Number of Copies}
+#{\footnote copies_how_sp}
+K{\footnote printing multiple copies; copies, printing more than one}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Specifying the Number of Copies}\par
+\pard\s255\li120\sa60\fs20\ri180
+You can print more than one copy of your documents at a time by using the 
+Copies option. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To specify the number of copies you want to print}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+In the Copies box in the printer setup dialog box, type the number of 
+copies you want to print. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the printer setup 
+dialog box, choose the Help button or press {\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote Sending Fonts When Printing Each Page}
+#{\footnote sendfonts_how_ps}
+K{\footnote downloading fonts;fonts, downloading per page;per-page font downloading}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Sending Fonts When Printing Each Page}\par
+\pard\s255\li120\sa60\fs20\ri180
+If you are printing large documents that contain many TrueType or soft 
+fonts, you can clear printer memory and resend the fonts to the printer 
+after printing each page. This ensures that there is enough memory 
+available to print your document. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To resend fonts after printing each page}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Memory area of the Advanced Options dialog box, select the Clear 
+Memory Per Page check box. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+6
+\tab
+In the Options dialog box, choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Advanced Options dialog box, choose the Help button or 
+press {\fs16 F1} while using the dialog box. 
+\par
+\s6\li120\sb180\sa30\fs20
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Specifying the Amount of Virtual Printer Memory}{\v memory_how_sp} 
+\par
+\pard
+\page
+${\footnote Specifying the Format for Sending TrueType Fonts to Your Printer}
+#{\footnote convert_how_ps}
+K{\footnote TrueType fonts, downloading as bitmaps}
+K{\footnote downloading TrueType fonts as bitmaps}
+K{\footnote TrueType fonts, downloading as Adobe Type 1}
+K{\footnote downloading TrueType fonts as Adobe Type 1}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Specifying the Format for Sending TrueType Fonts to Your Printer}\par
+\pard\s255\li120\sa60\fs20\ri180
+If you are using TrueType fonts in your documents and your printer supports 
+{\ul downloaded fonts}{\v GLS_DOWNLOADED_FONTS@glossary.hlp}, you can specify the format for 
+printing TrueType fonts. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To specify how to send TrueType fonts}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the TrueType Fonts area of the Advanced Options dialog box, open the 
+Send To Printer As list and select the method you want to use. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+6
+\tab
+In the Options dialog box, choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Advanced Options dialog box, choose the Help button or 
+press {\fs16 F1} while using the dialog box. 
+\par
+\s6\li120\sb180\sa30\fs20
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Printing with Printer Fonts in Place of TrueType Fonts}{\v subtrue_how_ps} 
+\par
+\pard
+\page
+${\footnote Printing with Printer Fonts in Place of TrueType Fonts}
+#{\footnote subtrue_how_ps}
+K{\footnote TrueType fonts, using printer fonts in place of}
+K{\footnote substituting TrueType fonts; TrueType fonts, substituting}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Printing with Printer Fonts in Place of TrueType Fonts}\par
+\pard\s255\li120\sa60\fs20\ri180
+TrueType fonts are treated as {\ul downloaded fonts}{\v GLS_DOWNLOADED_FONTS@glossary.hlp} by the 
+PostScript driver. If you are using a printer that does not support 
+downloaded fonts, you will have to use {\ul printer fonts}{\v GLS_PRINTER_FONTS@glossary.hlp} to 
+print any TrueType fonts that are in your documents. There are two ways you 
+can do this: You can have the PostScript driver print with the printer 
+fonts that most closely match the TrueType fonts in your document, or you 
+can use the substitution table. The substitution table enables you to 
+individually select the printer fonts you want to use for the TrueType fonts 
+in your document. 
+\par
+\s255\li120\fs20
+If your printer supports downloaded fonts, you can still use printer fonts 
+in place of TrueType fonts to speed up printing and use less printer 
+memory. 
+\par
+\s255\li120\fs20
+For instructions on how to use printer fonts, select the method you want to 
+use. 
+\par
+\s9\li400\fi-280\tx400\fs20
+\{bmc bullet.bmp\}
+\tab
+{\uldb Using the Closest Matching Printer Fonts}{\v matchfont_how_ps} 
+\par
+\s9\li400\fi-280\tx400\fs20
+\{bmc bullet.bmp\}
+\tab
+{\uldb Using the Substitution Table}{\v substitution_how_sp} 
+\par
+\pard
+\page
+${\footnote Using the Closest Matching Printer Fonts}
+#{\footnote matchfont_how_ps}
+K{\footnote TrueType fonts; printing using printer fonts}
+K{\footnote printer fonts, using in place of TrueType}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Using the Closest Matching Printer Fonts}\par
+\pard\s255\li120\sa60\fs20\ri180
+You can print all the TrueType fonts in your 
+documents by using the closest matching {\ul printer fonts}{\v GLS_PRINTER_FONTS@glossary.hlp}. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To print TrueType fonts by using the closest matching printer fonts}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Advanced Options dialog box, select the Use Printer Fonts For All 
+TrueType Fonts check box. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Advanced Options dialog box, choose the Help button or 
+press {\fs16 F1} while using the dialog box. 
+\par
+\s6\li120\sb180\sa30\fs20
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Using the Substitution Table}{\v substitution_how_sp} 
+\par
+\pard
+\page
+${\footnote Using the Substitution Table}
+#{\footnote substitution_how_sp}
+K{\footnote substitution table, using;printer fonts, selecting}
+K{\footnote substituting TrueType fonts with printer fonts}
+K{\footnote printer fonts, substituting TrueType fonts}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Using the Substitution Table}\par
+\pard\s255\li120\sa60\fs20\ri180
+You can edit the Substitution Table to specify which printer fonts you want 
+to print in place of the TrueType fonts in your documents. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To specify which printer fonts to use}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Advanced Options dialog box, choose the Edit Substitution Table 
+button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+In the Substitution dialog box, select the TrueType font you want to 
+replace from the For TrueType Font list. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+From the Use Printer Font list, select the printer font you want to use 
+instead of the selected TrueType font. 
+\par
+\s7\li400\fi-280\tx400\fs20
+6
+\tab
+Repeat steps 4 and 5 until you have selected a printer font to use in 
+place of all the TrueType fonts in your document. 
+\par
+\s7\li400\fi-280\tx400\fs20
+7
+\tab
+Choose the OK button. 
+\par
+\pard\s15\li120\sb120\sa30\fs20\ri180
+{\b To print TrueType fonts using the printer fonts you specified}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the Advanced Options dialog box, select the Use Substitution Table 
+check box. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+Choose the OK button. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+4
+\tab
+In the Options dialog box, choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For more information about the Advanced Options dialog box, choose the Help 
+button or press {\fs16 F1} while using the dialog boxes. 
+\par
+\s6\li120\sb180\sa30\fs20
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Using the Closest Matching Printer Fonts}{\v matchfont_how_ps} 
+\par
+{\uldb Specify the Format for Sending TrueType Fonts to Your Printer}{\v convert_how_ps} 
+\par
+\pard
+\page
+${\footnote Printing Graphics in Color}
+#{\footnote color_how_ps}
+K{\footnote graphics, printing in color;color, printing;black and white, printing}
+K{\footnote graphics, printing in black and white}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Printing Graphics in Color}\par
+\pard\s255\li120\sa60\fs20\ri180
+You can print graphic images in color, if your printer supports color 
+printing. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To print in color}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, select the Color check box. If your printer 
+doesn't support color, this option is dimmed. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+Specify any other options you want. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+4
+\tab
+Choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+If you do not select the Color check box, color graphics will print in 
+gray scales. If you are losing detail in light-colored areas, you can try 
+printing color graphics in black and white only. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To print in black and white only}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Graphics area in the Advanced Options dialog box, select the All 
+Colors To Black check box. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+4
+\tab
+Choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For more information, choose the Help button or press {\fs16 F1} while using the 
+Options or Advanced Options dialog box. 
+\par
+\page
+${\footnote Printing Documents That Conform to Adobe Standards}
+#{\footnote conform_how_ps}
+K{\footnote Adobe DSC standards, conforming;conforming to Adobe DSC}
+K{\footnote documents, printing to conform to Adobe DSC}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Printing Documents That Conform to Adobe Standards}\par
+\pard\s255\li120\sa60\fs20\ri180
+If you want to use your document in another application that supports the 
+Adobe Document Structuring Conventions (DSC), you can create a printed file 
+that conforms to these conventions. This option is also useful if you want 
+to share the printed file with others, or if you want to use a printing 
+service to print the file. 
+\par
+\s255\li120\fs20
+To print your document to a file, you must select the Print To File option 
+(if your application supports it), or you must select FILE as the port your 
+printer is connected to. 
+\par
+\s15\li120\sb120\sa30\fs20
+{\b To create a conforming printed file}\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+1
+\tab
+In the printer setup dialog box, choose the Options button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+2
+\tab
+In the Options dialog box, choose the Advanced button. 
+\par
+\s7\li400\fi-280\tx400\fs20
+3
+\tab
+In the Advanced Options dialog box, select the Conform To Adobe Document 
+Structuring Conventions check box. 
+\par
+\pard\s7\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+When you select this option, the Halftone Frequency, Halftone Angle, and 
+Clear Memory Per Page options are dimmed, indicating that you cannot 
+use them. 
+\par
+\s7\li400\fi-280\tx400\fs20
+4
+\tab
+Specify any other options you want. 
+\par
+\s7\li400\fi-280\tx400\fs20
+5
+\tab
+Choose the OK button. 
+\par
+\s8\li400\sb60\sa120\fi-280\tx400\fs20
+6
+\tab
+In the Options dialog box, choose the OK button. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+For help with the Advanced Options dialog box, choose the Help button 
+or press {\fs16 F1} while using the dialog box. 
+\par
+\page
+${\footnote PostScript Setup}
+#{\footnote IDH_DLG_PRINTERSET}
+\s254\li120\sb280\sa120\sl-320\fs24
+{\b Postscript Setup}\par
+\pard\s255\li120\sa60\fs20\ri180
+Use this dialog box to set printing options for your PostScript printer. The 
+settings you select become the default settings. 
+\par
+\s255\li120\fs20
+Choose one of the following buttons for more information about the dialog 
+box. The settings that you can select for each option vary, depending on the 
+printer you are using. For information about which settings to use, see your 
+printer manual. 
+\par
+\pard\sb120\s16\sa60\fs20\fi-2095\li2215\tx2215
+{\ul \{bmc moreinfo.bmp\} Paper Source}{\v %FN_SETUP_PAPER_SOURCE}
+\tab
+{\ul \{bmc moreinfo.bmp\} Paper Size}{\v %FN_SETUP_PAPER_SIZE} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-2095\li2215\tx2215
+{\ul \{bmc moreinfo.bmp\} Orientation}{\v %FN_SETUP_ORIENTATION}
+\tab
+{\ul \{bmc moreinfo.bmp\} Copies}{\v %FN_SETUP_COPIES} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-2095\li2215\tx2215
+{\ul \{bmc moreinfo.bmp\} Options Button}{\v %FN_SETUP_OPTIONS_BUTTON}
+\tab
+{\ul \{bmc moreinfo.bmp\} About Button}{\v %FN_SETUP_ABOUT_BUTTON} 
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Specifying the Paper Size}{\v papersize_how_ps} 
+\par
+{\uldb Specifying the Paper Source}{\v papersource_how_ps} 
+\par
+{\uldb Specifying the Print Orientation}{\v orientation_how_sp} 
+\par
+{\uldb Specifying the Number of Copies}{\v copies_how_sp} 
+\par
+\pard
+\page
+${\footnote Options}
+#{\footnote IDH_DLG_MORE}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Options}\par
+\pard\s255\li120\sa60\fs20\ri180
+Use this dialog box to set additional printing options, such as the printing 
+area, the amount by which to reduce or enlarge your documents, and whether 
+to create an {\ul Encapsulated PostScript}{\v GLS_ENCAPSULATED_POSTSCRIPT@glossary.hlp} (EPS) 
+file. 
+\par
+\s255\li120\fs20
+Choose one of the following buttons for more information about the dialog 
+box: 
+\par
+\pard\sb120\s16\sa60\fs20\fi-2444\li2564\tx2564
+{\ul \{bmc moreinfo.bmp\} Scaling}{\v %FN_OPTIONS_SCALING}
+\tab
+{\ul \{bmc moreinfo.bmp\} Print To: Printer}{\v %FN_OPTIONS_PRINTTO_PRINTER} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-2444\li2564\tx2564
+{\ul \{bmc moreinfo.bmp\} Print To: EPS File}{\v %FN_OPTIONS_PRINTTO_EPS}
+\tab
+{\ul \{bmc moreinfo.bmp\} Margins}{\v %FN_OPTIONS_MARGINS} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-2444\li2564\tx2564
+{\ul \{bmc moreinfo.bmp\} Color}{\v %FN_OPTIONS_USE_COLOR}
+\tab
+{\ul \{bmc moreinfo.bmp\} Send Header With Each Job}{\v %FN_OPTIONS_SENDWITHJOB} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-2444\li2564\tx2564
+{\ul \{bmc moreinfo.bmp\} Send Header Button}{\v %FN_OPTIONS_HEADER_BUTTON}
+\tab
+{\ul \{bmc moreinfo.bmp\} Advanced Button}{\v %FN_OPTIONS_ADVANCED_BUTTON} 
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Creating Encapsulated PostScript Files}{\v eps_how_ps} 
+\par
+{\uldb Printing Graphics in Color}{\v color_how_ps} 
+\par
+{\uldb Reducing or Enlarging Documents}{\v reducelarge_how_ps} 
+\par
+{\uldb Sending Header Information to the Printer}{\v header_how_ps} 
+\par
+{\uldb Specifying the Printing Area}{\v printarea_how_ps} 
+\par
+\pard
+\page
+${\footnote Options}
+#{\footnote IDH_DLG_MORE_DUPLEX}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Options}\par
+\pard\s255\li120\sa60\fs20\ri180
+Use this dialog box to set additional printing options, such as the printing 
+area, double-sided printing options, the amount by which to reduce or 
+enlarge your documents, and whether to create an 
+{\ul Encapsulated PostScript}{\v GLS_ENCAPSULATED_POSTSCRIPT@glossary.hlp} (EPS) file. 
+\par
+\s255\li120\fs20
+Choose one of the following buttons for more information about the dialog 
+box: 
+\par
+\pard\sb120\s16\sa60\fs20\fi-3229\li3349\tx3349
+{\ul \{bmc moreinfo.bmp\} Scaling}{\v %FN_OPTIONS_SCALING}
+\tab
+{\ul \{bmc moreinfo.bmp\} Print To: Printer}{\v %FN_OPTIONS_PRINTTO_PRINTER} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-3229\li3349\tx3349
+{\ul \{bmc moreinfo.bmp\} Print To: EPS File}{\v %FN_OPTIONS_PRINTTO_EPS}
+\tab
+{\ul \{bmc moreinfo.bmp\} Margins}{\v %FN_OPTIONS_MARGINS} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-3229\li3349\tx3349
+{\ul \{bmc moreinfo.bmp\} Duplex Printing: None}{\v %FN_OPTIONS_DUPLEX_PRINTING_NONE}
+\tab
+{\ul \{bmc moreinfo.bmp\} Duplex Printing: Long Edge}{\v %FN_OPTIONS_DUPLEX_PRINTING_LONG} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-3229\li3349\tx3349
+{\ul \{bmc moreinfo.bmp\} Duplex Printing: Short Edge}{\v %FN_OPTIONS_DUPLEX_PRINTING_SHORT}
+\tab
+{\ul \{bmc moreinfo.bmp\} Color}{\v %FN_OPTIONS_USE_COLOR} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-3229\li3349\tx3349
+{\ul \{bmc moreinfo.bmp\} Send Header With Each Job}{\v %FN_OPTIONS_SENDWITHJOB}
+\tab
+{\ul \{bmc moreinfo.bmp\} Send Header Button}{\v %FN_OPTIONS_HEADER_BUTTON} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-3229\li3349\tx3349
+{\ul \{bmc moreinfo.bmp\} Advanced Button}{\v %FN_OPTIONS_ADVANCED_BUTTON}
+\tab
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Creating Encapsulated PostScript Files}{\v eps_how_ps} 
+\par
+{\uldb Printing Graphics in Color}{\v color_how_ps} 
+\par
+{\uldb Printing on Both Sides of the Paper}{\v duplex_how_ps} 
+\par
+{\uldb Reducing or Enlarging Documents}{\v reducelarge_how_ps} 
+\par
+{\uldb Sending Header Information to the Printer}{\v header_how_ps} 
+\par
+{\uldb Specifying the Printing Area}{\v printarea_how_ps} 
+\par
+\pard
+\page
+${\footnote Send Header}
+#{\footnote IDH_DLG_HEADER}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Send Header}\par
+\pard\s255\li120\sa60\fs20\ri180
+Use this dialog box to create a header file or to send header information 
+directly to your printer. Header information contains PostScript 
+instructions that must be sent to your printer so that your documents print 
+correctly. 
+\par
+\s255\li120\fs20
+Choose one of the following buttons for more information about the dialog 
+box: 
+\par
+\pard\sb120\s16\sa60\fs20\fi-2217\li2337\tx2337
+{\ul \{bmc moreinfo.bmp\} Printer}{\v %FN_HEADER_PRINTER}
+\tab
+\par
+\pard\s16\sa60\fs20\ri180\fi-2217\li2337\tx2337
+{\ul \{bmc moreinfo.bmp\} File}{\v %FN_HEADER_FILE}
+\tab
+\par
+\pard\s16\sa60\fs20\ri180\fi-2217\li2337\tx2337
+{\ul \{bmc moreinfo.bmp\} Send Now Button}{\v %FN_HEADER_SEND_NOW}
+\tab
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Sending Header Information to the Printer}{\v header_how_ps} 
+\par
+\pard
+\page
+${\footnote Advanced Options}
+#{\footnote IDH_DLG_ADVANCEDOPT}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Advanced Options}\par
+\pard\s255\li120\sa60\fs20\ri180
+Use this dialog box to specify advanced font and printing options for your 
+PostScript printer. 
+\par
+\s255\li120\fs20
+Choose one of the following dialog-box areas for more information about the 
+options in that area: 
+\par
+\pard\sb120\s16\sa60\fs20\fi-1827\li1947\tx1947
+\{bmc bullet.bmp\} {\uldb TrueType Fonts}{\v ADVANCEDOPT_TRUETYPE}
+\tab
+\{bmc bullet.bmp\} {\uldb Conform To Adobe DSC}{\v ADVANCEDOPT_CONFORM} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-1827\li1947\tx1947
+\{bmc bullet.bmp\} {\uldb Memory}{\v ADVANCEDOPT_MEMORY}
+\tab
+\{bmc bullet.bmp\} {\uldb Print PostScript Error Information}{\v ADVANCEDOPT_ERROR_HANDLER} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-1827\li1947\tx1947
+\{bmc bullet.bmp\} {\uldb Graphics}{\v ADVANCEDOPT_GRAPHICS}
+\tab
+\{bmc bullet.bmp\} {\uldb Defaults Button}{\v ADVANCEDOPT_DEFAULTS} 
+\par
+\pard
+\page
+${\footnote TrueType Fonts}
+#{\footnote ADVANCEDOPT_TRUETYPE}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b TrueType Fonts}\par
+\pard\s255\li120\sa60\fs20\ri180
+Use the options in this area to specify how TrueType fonts are printed 
+in your documents. 
+\par
+\s255\li120\fs20
+Choose one of the following buttons for more information about the TrueType 
+options: 
+\par
+\pard\sb120\s16\sa60\fs20\fi-4457\li4577\tx4577
+{\ul \{bmc moreinfo.bmp\} Send To Printer As}{\v %FN_ADVANCED_DOWNLOAD}
+\tab
+\par
+\pard\s16\sa60\fs20\ri180\fi-4457\li4577\tx4577
+{\ul \{bmc moreinfo.bmp\} Use Printer Fonts For All TrueType Fonts}{\v %FN_ADVANCED_PRINTER_FONTS}
+\tab
+\par
+\pard\s16\sa60\fs20\ri180\fi-4457\li4577\tx4577
+{\ul \{bmc moreinfo.bmp\} Use Substitution Table}{\v %FN_ADVANCED_SUB_TRUETYPE}
+\tab
+\par
+\pard\s16\sa60\fs20\ri180\fi-4457\li4577\tx4577
+{\ul \{bmc moreinfo.bmp\} Edit Substitution Table Button}{\v %FN_ADVANCED_SUBSTITUTION}
+\tab
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Printing with Printer Fonts in Place of TrueType Fonts}{\v subtrue_how_ps} 
+\par
+{\uldb Specifying the Format for Sending TrueType Fonts to Your Printer}{\v convert_how_ps} 
+\par
+{\uldb Using the Closest Matching Printer Fonts}{\v matchfont_how_ps} 
+\par
+{\uldb Using the Substitution Table}{\v substitution_how_sp} 
+\par
+\pard
+\page
+${\footnote Memory}
+#{\footnote ADVANCEDOPT_MEMORY}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Memory}\par
+\pard\s255\li120\sa60\fs20\ri180
+Use the options in this area to specify how much printer memory is available 
+for printing your documents and how printer memory is reset. 
+\par
+\s255\li120\fs20
+Choose one of the following buttons for more information about the Memory 
+options: 
+\par
+\pard\sb120\s16\sa60\fs20\fi-2687\li2807\tx2807
+{\ul \{bmc moreinfo.bmp\} Virtual Memory (KB)}{\v %FN_ADVANCED_PRINTERVM}
+\tab
+\par
+\pard\s16\sa60\fs20\ri180\fi-2687\li2807\tx2807
+{\ul \{bmc moreinfo.bmp\} Clear Memory Per Page}{\v %FN_ADVANCED_PER_PAGE_FONT}
+\tab
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Sending Fonts When Printing Each Page}{\v sendfonts_how_ps} 
+\par
+{\uldb Specifying the Amount of Virtual Printer Memory}{\v memory_how_sp} 
+\par
+\pard
+\page
+${\footnote Graphics}
+#{\footnote ADVANCEDOPT_GRAPHICS}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Graphics}\par
+\pard\s255\li120\sa60\fs20\ri180
+Use the options in this area to specify how graphic images print 
+in your documents. 
+\par
+\s255\li120\fs20
+Choose one of the following buttons for more information about the Graphics 
+options: 
+\par
+\pard\sb120\s16\sa60\fs20\fi-2763\li2883\tx2883
+{\ul \{bmc moreinfo.bmp\} Resolution (DPI)}{\v %FN_ADVANCED_RESOLUTION}
+\tab
+{\ul \{bmc moreinfo.bmp\} Halftone Frequency}{\v %FN_ADVANCED_HALFREQUEN} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-2763\li2883\tx2883
+{\ul \{bmc moreinfo.bmp\} Halftone Angle}{\v %FN_ADVANCED_HALFANGLE}
+\tab
+{\ul \{bmc moreinfo.bmp\} Negative Image}{\v %FN_ADVANCED_NEGIMAGE} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-2763\li2883\tx2883
+{\ul \{bmc moreinfo.bmp\} All Colors to Black}{\v %FN_ADVANCED_COLORS_TOBLACK}
+\tab
+{\ul \{bmc moreinfo.bmp\} Mirror}{\v %FN_ADVANCED_MIRROR} 
+\par
+\pard\s16\sa60\fs20\ri180\fi-2763\li2883\tx2883
+{\ul \{bmc moreinfo.bmp\} Compress Bitmaps}{\v %FN_ADVANCED_COMPRESS_BITMAPS}
+\tab
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Compressing Graphics}{\v compress_how_ps} 
+\par
+{\uldb Printing Graphics in Color}{\v color_how_ps} 
+\par
+{\uldb Printing Negative or Mirror Images of Your Documents}{\v negmir_how_ps} 
+\par
+{\uldb Specifying Halftoning Options}{\v halftone_how_ps} 
+\par
+{\uldb Specifying Printing Resolution}{\v resolution_how_sp} 
+\par
+\pard
+\page
+${\footnote Conform to Adobe Document Structuring Conventions}
+#{\footnote ADVANCEDOPT_CONFORM}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Conform to Adobe Document Structuring Conventions}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this check box to create a file that you can use with an 
+application that supports the Adobe Document Structuring Conventions 
+(DSC). 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+This option is also useful if you want to share the file with 
+others or if you want to use a printing service to print the file. 
+\par
+\pard\s255\li120\sa60\fs20\ri180
+When you select this option, the Halftone Frequency, Halftone Angle, and 
+Clear Memory Per Page options are dimmed, indicating that you cannot use 
+them. Clearing this check box may speed up printing and enable you to use 
+these options in addition to those supported by the Document Structuring 
+Conventions. 
+\par
+\s255\li120\fs20
+To send your printed document to a file, you must specify FILE as the 
+printer port in the Connect dialog box. You can also select the 
+Print To File option if your application supports it. 
+\par
+\pard\s12\li660\sb60\sa60\fi-540\tx660\fs20\ri180
+Note:
+\tab
+You do not need to select this option if you are creating EPS files. 
+\par
+\pard\f2\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Printing Documents That Conform to Adobe Standards}{\v conform_how_ps} 
+\par
+\pard
+\page
+${\footnote Print PostScript Error Information}
+#{\footnote ADVANCEDOPT_ERROR_HANDLER}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Print PostScript Error Information}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this check box if you want to print information about any 
+PostScript errors that are encountered while printing your documents. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+You can refer to this information if you need to contact product 
+support. It assists a technician in accurately determining what 
+caused the error and gives guidelines for correcting it. 
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Printing PostScript Error Information}{\v diaginfo_how_ps} 
+\par
+\pard
+\page
+${\footnote Defaults Button}
+#{\footnote ADVANCEDOPT_DEFAULTS}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Defaults Button}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Choose this button to reset the values for Virtual Memory (KB), 
+Resolution, Halftone Frequency, and Halftone Angle to the values 
+recommended by the printer manufacturer. 
+\par
+\pard
+\page
+${\footnote Substitution}
+#{\footnote IDH_DLG_SUBSTITUTION}
+K{\footnote Substitution dialog box}
+\s254\li120\sb280\sa120\sl-320\fs24\ri180
+{\b Substitution}\par
+\pard\s255\li120\sa60\fs20\ri180
+Use this dialog box to select the printer fonts to use for 
+printing TrueType fonts in your documents. The selections you make only 
+affect the fonts that are printed. The fonts that appear on the screen do 
+not change; the original TrueType fonts are still used to display TrueType 
+text on the screen. 
+\par
+\s255\li120\fs20
+The substitution table takes effect only if the Use Substitution Table check 
+box in the Advanced Options dialog box is selected. 
+\par
+\s255\li120\fs20
+Choose one of the following buttons for more information about the dialog 
+box: 
+\par
+\pard\sb120\s16\sa60\fs20\fi-2339\li2459\tx2459
+{\ul \{bmc moreinfo.bmp\} For TrueType Font}{\v %FN_SUBSTITUTION_FOR_TRUETYPE}
+\tab
+\par
+\pard\s16\sa60\fs20\ri180\fi-2339\li2459\tx2459
+{\ul \{bmc moreinfo.bmp\} Use Printer Font}{\v %FN_SUBSTITUTION_USE_PRINTER}
+\tab
+\par
+\pard\s6\li120\sb180\sa30\fs20\ri180
+See Also
+\par
+\pard\s5\li400\sa40\fi-280\tx400\fs20\ri180
+{\uldb Using the Substitution Table}{\v substitution_how_sp} 
+\par
+\pard
+\page
+#{\footnote FN_SETUP_PAPER_SOURCE}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Paper Source}\par
+\pard\s4\li120\sa120\fs20\ri240
+Different printer models support different paper sources, such as Upper 
+Tray, Envelope Feed, and Manual Feed. 
+\par
+\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Open the list and select the paper source you want to use. 
+\par
+\pard
+\page
+#{\footnote FN_SETUP_PAPER_SIZE}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Paper Size}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Open the list and select the size of paper or envelope you want to print 
+on. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+Sizes that are measured in inches are standard sizes for office and legal 
+use in the United States. Sizes that are measured in millimeters are 
+standard sizes for use in other countries. 
+\par
+\s4\li120\fs20
+The default paper size depends on the country that is currently selected in 
+the International dialog box in Control Panel. If United States is selected, 
+the default paper size for most printers is letter-size (8.5-by-11 inches). 
+If a European country is selected, the default paper size is A4. 
+\par
+\page
+#{\footnote FN_SETUP_ORIENTATION}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Orientation}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select the page orientation, Portrait or Landscape, that you want to use 
+for printing your documents. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+With Portrait, the page is taller than it is wide when you view the printed 
+document upright. With Landscape, the page is wider than it is tall when 
+you view the printed document upright. 
+\par
+\page
+#{\footnote FN_SETUP_COPIES}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Copies}\par
+\pard\s10\li400\sb60\sa120\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Type the number of copies you want to print. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+The Copies option in this dialog box is independent of the Copies option 
+that may be available in the Print dialog box of your Windows application. 
+Usually, the Copies option in the application's Print dialog box overrides 
+this option. 
+\par
+\s4\li120\fs20
+Generally, specifying the number of copies with this option prints 
+uncollated documents faster. Specifying the number of copies from your 
+Windows application may slow down printing but enables you to collate the 
+documents if your application supports this feature. 
+\par
+\page
+#{\footnote FN_SETUP_OPTIONS_BUTTON}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Options Button}\par
+\pard\s10\li400\sb60\sa120\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Choose this button to display the Options dialog box. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+The Options dialog box contains additional printer options. 
+\par
+\page
+#{\footnote FN_SETUP_ABOUT_BUTTON}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b About Button}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Choose this button to display copyright information about the PostScript 
+printer driver. 
+\par
+\pard
+\page
+#{\footnote FN_OPTIONS_SCALING}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Scaling}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+In the Scaling box, type a value (as a percentage) for scaling that is 
+under 100 to reduce or over 100 to enlarge your document. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+For example, if you type {\b 50}, the document will print at half its 
+original size. If you type {\b 200}, the document will print at twice its 
+original size. If you type {\b 100}, the document will print at its 
+original size. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+The page area used for printing remains the same, regardless of the scaling 
+value. With reduced scaling, more information fits on the page. With 
+enlarged scaling, less information fits on the page. The total number of 
+printed pages depends on the size of the document and the amount of scaling 
+you specify. 
+\par
+\s4\li120\fs20
+Some Windows applications also include a scaling option. In this case, you 
+might want to experiment to determine whether the scaling option in this 
+dialog box or the one in the application works the best. Using the two 
+options simultaneously may produce unexpected results. 
+\par
+\page
+#{\footnote FN_OPTIONS_USE_COLOR}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Color}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+To print graphics in color, select the Color check box. To 
+print with gray scales, clear the Color check box. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+If the printer you are using does not support color, this option is dimmed. 
+\par
+\page
+#{\footnote FN_OPTIONS_PRINTTO_PRINTER}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Print To: Printer}\par
+\pard\s10\li400\sb60\sa120\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select the Printer option button to print directly to your printer. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+If you want to create an Encapsulated PostScript file, use the Encapsulated 
+PostScript File option. 
+\par
+\page
+#{\footnote FN_OPTIONS_PRINTTO_EPS}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Print To: EPS}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select the Encapsulated PostScript File option to create an EPS file. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+Type the drive, directory, and filename for the location of the file in 
+the File box. If you do not do this, you can provide a filename 
+when you print your document. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+You cannot print EPS files directly to your printer. You must import them 
+from a Windows or non-Windows graphics application that supports EPS 
+files. See your application's documentation to determine whether 
+your application supports this feature. 
+\par
+\s4\li120\fs20
+If your application supports importing EPS files but does not define space 
+on the page for an EPS file, the file will fill an entire page, even if the 
+document or image is smaller. 
+\par
+\s4\li120\fs20
+Also, creating EPS files is not the same as printing to a file. If you want 
+to print to a file, do not select this option. Select the Printer option, 
+and make sure that you have selected FILE from the Ports list in the Connect 
+dialog box. 
+\par
+\s4\li120\fs20
+This option stays active only during the current Windows session. The next 
+time you start Windows, the Printer option will be selected. 
+\par
+\page
+#{\footnote FN_OPTIONS_MARGINS}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Margins}\par
+\pard\s4\li120\sa120\fs20\ri240
+Use this option to specify the printing area on the page. 
+\par
+\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select None to set the printing area to the size of the paper. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+Select Default to set the margins to the area in which the printer can 
+print. The printing area is usually about one-quarter inch in from each 
+side of the paper. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+If you set the margins in an application, they are usually measured from 
+within the printing area. If you select the None option, the application 
+will measure the margins starting at the edge of the paper, if the 
+application recognizes this option. 
+\par
+\s4\li120\fs20
+If you do not want to set margins in your applications, keep in mind that 
+laser printers cannot print to the edges of the paper. If you are 
+using a laser printer, it is recommended that you select the Default 
+option. 
+\par
+\page
+#{\footnote FN_OPTIONS_DUPLEX_PRINTING_NONE}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Duplex Printing: None}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select None to print on only one side of the paper. 
+\par
+\pard
+\page
+#{\footnote FN_OPTIONS_DUPLEX_PRINTING_LONG}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Duplex Printing: Long Edge}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select Long Edge to print on both sides of the paper, using the longest 
+edge to turn the paper over. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+For example, turning over an 8.5-by-11-inch sheet of paper by using the 
+long edge results in a printed page that reads like a book. 
+\par
+\pard\s12\li660\sb60\sa60\fi-540\tx660\fs20\ri180
+Note:
+\tab
+The orientation setting (Portrait or Landscape) has no effect on this 
+option. If you select Landscape, the printer will still turn the paper 
+over by using the long edge. 
+\par
+\pard\f2\fs20
+\page
+#{\footnote FN_OPTIONS_DUPLEX_PRINTING_SHORT}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Duplex Printing: Short Edge}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select Short Edge to print on both sides of the paper, using the 
+shortest edge to turn the paper over. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+For example, turning over an 8.5-by-11-inch sheet of paper by using the 
+short edge results in a printed page that reads by flipping it over from 
+bottom to top. 
+\par
+\pard\s12\li660\sb60\sa60\fi-540\tx660\fs20\ri180
+Note:
+\tab
+The orientation setting (Portrait or Landscape) has no effect on this option. 
+If you select Landscape, the printer will still turn the paper over by using 
+the short edge. 
+\par
+\pard\f2\fs20
+\page
+#{\footnote FN_OPTIONS_SENDWITHJOB}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Send Header With Each Job}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this check box to send header information to the printer each 
+time you print a document. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+This option is sufficient for most types of printing and is especially 
+recommended if you are printing to a shared network printer or to a file on 
+a disk. 
+\par
+\page
+#{\footnote FN_OPTIONS_HEADER_BUTTON}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Send Header Button}\par
+\pard\s10\li400\sb60\sa120\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Choose this button to display the Send Header dialog box. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+The Send Header dialog box contains options that you can use to specify 
+where to send header information: directly to your printer or to a file. 
+\par
+\page
+#{\footnote FN_OPTIONS_ADVANCED_BUTTON}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Advanced Button}\par
+\pard\s10\li400\sb60\sa120\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Choose this button to display the Advanced Options dialog box. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+The Advanced Options dialog box contains advanced printing options. 
+\par
+\page
+#{\footnote FN_HEADER_PRINTER}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Printer}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this option to specify that you want to send header information 
+directly to your printer. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+The header information is not actually sent to your printer until you choose 
+the Send Now button. If you want to send header information with each 
+document you print, select the Send With Each Job check box in the Options 
+dialog box. If you want to send the header information only once to your 
+printer, make sure that the Send With Each Job check box is cleared. If you 
+turn your printer off, you will need to resend the header information to 
+your printer the next time you print. 
+\par
+\page
+#{\footnote FN_HEADER_FILE}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b File}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this option to create a header file. In the Name box, type the 
+drive, directory, and filename for where you want to store the header 
+information. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+Once you have created a header file, you need to copy it to the port your 
+printer is connected to each time you turn on your printer. You can do this 
+by using the MS-DOS {\b copy} command. After you have copied the header file to 
+the printer port, make sure the Send With Each Job check box in the 
+Options dialog box is cleared. 
+\par
+\page
+#{\footnote FN_HEADER_SEND_NOW}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Send Now Button}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this button to send the header information to your printer or to 
+the file you specified in the Name box. 
+\par
+\pard
+\page
+#{\footnote FN_ADVANCED_PRINTERVM}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Virtual Memory (KB)}\par
+\pard\s4\li120\sa120\fs20\ri240
+Windows uses the value for this option when printing documents that include 
+TrueType and soft fonts to determine how font information is sent to your 
+printer. 
+\par
+\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Type a value in this box to specify how much virtual printer memory you 
+want to use. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+You can find out how much virtual memory your printer has 
+and the recommended value for this option by printing the TESTPS.TXT 
+file. This file is located in your Windows SYSTEM directory. For 
+example, if your printer is connected to LPT1, type: 
+\par
+\pard\s10\li400\sb60\sa120\fi-280\tx400\fs20\ri180
+\tab
+{\b copy c:\\windows\\system\\testps.txt lpt1} 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+The default value is recommended by the printer manufacturer and should work 
+in most cases. If you add more memory to your printer, you can increase this 
+value. If your document contains several different fonts and is not printing 
+correctly, try lowering this value. Lowering the value clears the 
+printer's memory more often, deleting any unnecessary font information. 
+\par
+\page
+#{\footnote FN_ADVANCED_SUB_TRUETYPE}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Use Substitution Table}\par
+\pard\s4\li120\sa120\fs20\ri240
+If your printer does not support downloaded fonts, you must either select 
+this option or the Use Printer Fonts For All TrueType Fonts option. 
+\par
+\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this check box if you want to print your documents with printer 
+fonts (fonts stored in the printer's read-only memory) that you 
+specify. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+You specify the printer fonts to use in place of the TrueType fonts by 
+completing the Substitution Table in the Substitution dialog box. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+If your printer supports downloaded fonts, you can still select this option 
+to speed up printing and use less printer memory when printing documents 
+that contain many TrueType fonts. In this case, TrueType fonts that do not 
+have a substitution entry specified in the Substitution Table will be sent 
+to the printer by the method you select in the Send To Printer As list. 
+\par
+\page
+#{\footnote FN_ADVANCED_PRINTER_FONTS}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Use Printer Fonts For All TrueType Fonts}\par
+\pard\s4\li120\sa120\fs20\ri240
+If your printer does not support downloaded fonts, you must either select 
+this option or the Use Substitution Table option. 
+\par
+\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this check box if you want to print with the 
+closest matching printer fonts (fonts that reside in the printer's 
+read-only memory) in place of the TrueType fonts in your documents. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+The PostScript driver determines which printer fonts most closely match the 
+TrueType fonts in your documents. If you want to select specific 
+printer fonts to print in place of TrueType fonts, you need to edit the 
+Substitution Table and then select the Use Substitution Table check box. 
+\par
+\page
+#{\footnote FN_ADVANCED_PER_PAGE_FONT}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Clear Memory Per Page}\par
+\pard\s4\li120\sa120\fs20\ri240
+Use this option to clear printer memory and resend fonts to the printer 
+after printing each page. 
+\par
+\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this check box if your document contains a large number of 
+TrueType or soft fonts. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+Selecting this option may slow down printing but ensures that large 
+documents with a large number of TrueType or soft fonts will print correctly 
+(providing that the amount of memory needed to print a page does not exceed 
+the amount of available printer memory). 
+\par
+\s4\li120\fs20
+If you have accurately specified the amount of memory your printer has in 
+the Virtual Memory (KB) box, you do not need to select this option. The PostScript 
+printer driver automatically clears the fonts from your printer's memory 
+when memory space is low. 
+\par
+\page
+#{\footnote FN_ADVANCED_DOWNLOAD}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Send To Printer As}\par
+\pard\s4\li120\sa120\fs20\ri240
+Use this option to specify the format for printing TrueType fonts. 
+\par
+\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select Bitmap (Type 3) to print all TrueType fonts as bitmaps. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select Adobe Type 1 to print smaller TrueType fonts as bitmaps and 
+larger TrueType fonts as Adobe Type 1 outline fonts. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+This option requires less memory and reduces printing time when printing 
+documents that contain TrueType fonts in large point sizes. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select Native TrueType to send all TrueType fonts to your printer the 
+first time a TrueType font is encountered in your document. This is the 
+recommended way to print TrueType fonts. 
+\par
+\pard\s12\li660\sb60\sa60\fi-540\tx660\fs20\ri180
+Note:
+\tab
+Not all printers support all options. Before selecting an option, make sure 
+that your printer supports it. Also, some printers do not support downloaded 
+fonts. If you are using such a printer and your document contains TrueType 
+fonts, you need to use printer fonts in place of TrueType fonts. 
+For more information, see your printer manual or consult your printer 
+dealer. 
+\par
+\pard\f2\fs20
+\page
+#{\footnote FN_ADVANCED_RESOLUTION}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Resolution (DPI)}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Open the list and select the resolution you want to use for printing 
+graphics. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+Generally, the higher-resolution settings produce higher-quality 
+graphics; however, your documents may take longer to print. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+The resolution you select, combined with the values you specify for Halftone 
+Frequency and Halftone Angle, determine the overall print quality of graphic 
+images. You might need to experiment with different values for these options 
+to achieve the results you want. 
+\par
+\page
+#{\footnote FN_ADVANCED_HALFREQUEN}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Halftone Frequency}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Type the number of lines per inch that you want to use for halftone 
+screens. The default value should work in most cases. 
+\par
+\pard
+\page
+#{\footnote FN_ADVANCED_HALFANGLE}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Halftone Angle}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Type a value for the angle of the pattern that you want 
+to use for halftone screens. The default value should 
+work in most cases. 
+\par
+\pard
+\page
+#{\footnote FN_ADVANCED_NEGIMAGE}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Negative Image}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this check box to print your documents with inverted gray 
+scales. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+When this option is selected, black images print in white, white images 
+print in black, and dark gray images print in light gray. 
+\par
+\page
+#{\footnote FN_ADVANCED_COLORS_TOBLACK}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b All Colors to Black}\par
+\pard\s4\li120\sa120\fs20\ri240
+This option is useful if you are losing detail in printed graphic images 
+that include light-colored areas. 
+\par
+\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this check box to print color images in black and white only. 
+\par
+\pard
+\page
+#{\footnote FN_ADVANCED_MIRROR}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Mirror}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this check box to print a mirror image of your document. 
+\par
+\pard
+\page
+#{\footnote FN_ADVANCED_COMPRESS_BITMAPS}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Compress Bitmaps}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select this check box if you want to compress graphics before sending 
+your document to the printer. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+Selecting this check box frees up your application for other tasks, but 
+your documents may take longer to print. To print your documents faster, 
+clear this check box. 
+\par
+\pard
+\page
+#{\footnote FN_ADVANCED_SUBSTITUTION}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Edit Substitution Table}\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Choose this button to display the Substitution dialog box in which you 
+specify the printer fonts that you want to use for printing TrueType 
+fonts in your documents. 
+\par
+\pard
+\page
+#{\footnote FN_SUBSTITUTION_FOR_TRUETYPE}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b For TrueType Font}\par
+\pard\s4\li120\sa120\fs20\ri240
+This area lists all of the TrueType fonts installed on your system. 
+\par
+\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select the TrueType font you want to replace with a printer font when 
+printing your document. 
+\par
+\pard\s4\li120\sa120\fs20\ri240
+The selection cursor in the Use Printer Font list moves to the printer font 
+that will print instead of the TrueType font. If a printer font has not been 
+specified, Download As Soft Font is selected. 
+\par
+\page
+#{\footnote FN_SUBSTITUTION_USE_PRINTER}
+\s3\li120\sb60\sa60\fs20\ri180
+{\b Use Printer Font}\par
+\pard\s4\li120\sa120\fs20\ri240
+This area lists the printer fonts you can print in place of the TrueType 
+fonts in your document. 
+\par
+\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\{bmc doit.bmp\}
+\tab
+Select the printer font you want to print in place of the selected 
+TrueType font. 
+\par
+\pard\s9\li400\sa60\fi-280\tx400\fs20\ri180
+\tab
+If you select Download As Soft Font, the PostScript driver prints 
+the selected TrueType fonts by the method you specified in the Send 
+To Printer As list in the Advanced Options dialog box (provided that your 
+printers supports downloaded fonts). 
+\par
+\pard
+}

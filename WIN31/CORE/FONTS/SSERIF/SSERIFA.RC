@@ -1,0 +1,10 @@
+/* Version Stamping */
+#include "sserifa.rcv"
+
+1  FONT helva06.fnt
+2  FONT helva07.fnt
+3  FONT helva08.fnt
+
+66 FONT helva09.fnt
+67 FONT helva12.fnt
+68 FONT helva16.fnt

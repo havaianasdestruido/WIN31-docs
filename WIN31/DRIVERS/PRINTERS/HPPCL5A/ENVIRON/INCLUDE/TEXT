@@ -1,0 +1,18 @@
+TC_NONE         equ 0000000000000000B   ; Text not supported
+TC_OP_CHARACTER equ 0000000000000001B   ; Can do OutputPrecision    CHARACTER
+TC_OP_STROKE    equ 0000000000000010B   ; Can do OutputPrecision    STROKE
+TC_CP_STROKE    equ 0000000000000100B   ; Can do ClipPrecision      STROKE
+TC_CR_90        equ 0000000000001000B   ; Can do CharRotAbility     90
+TC_CR_ANY       equ 0000000000010000B   ; Can do CharRotAbility     ANY
+TC_SF_X_YINDEP  equ 0000000000100000B   ; Can do ScaleFreedom       X_YINDEPENDENT
+TC_SA_DOUBLE    equ 0000000001000000B   ; Can do ScaleAbility       DOUBLE
+TC_SA_INTEGER   equ 0000000010000000B   ; Can do ScaleAbility       INTEGER
+TC_SA_CONTIN    equ 0000000100000000B   ; Can do ScaleAbility       CONTINUOUS
+TC_EA_DOUBLE    equ 0000001000000000B   ; Can do EmboldenAbility    DOUBLE
+TC_IA_ABLE      equ 0000010000000000B   ; Can do ItalisizeAbility   ABLE
+TC_UA_ABLE      equ 0000100000000000B   ; Can do UnderlineAbility   ABLE
+TC_SO_ABLE      equ 0001000000000000B   ; Can do StrikeOutAbility   ABLE
+TC_RA_ABLE      equ 0010000000000000B   ; Can do RasterFontAble     ABLE
+TC_VA_ABLE      equ 0100000000000000B   ; Can do VectorFontAble     ABLE
+TC_RESERVED     equ 1000000000000000B   ; Reserved. Must be returned zero.
+

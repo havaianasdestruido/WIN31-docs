@@ -1,0 +1,17 @@
+/********************************************************************/
+/*        COURE.RCV                                                 */
+/*        Version control data generated from layouts.dat           */
+/********************************************************************/
+#include <version.h>
+
+
+#define VER_FILETYPE			VFT_FONT
+#define VER_FILESUBTYPE			VFT2_FONT_RASTER
+#define VER_FILEDESCRIPTION_STR 	"Courier font 10,12,15 (VGA resolution)"
+#define VER_INTERNALNAME_STR		"COURE"
+#define VER_LEGALCOPYRIGHT_YEARS	"1991-1992"
+#define VER_ORIGINALFILENAME_STR	"COURE.FON"
+
+
+
+#include <common.ver>

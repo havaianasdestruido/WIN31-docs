@@ -1,0 +1,12 @@
+ole:    client server
+
+client:
+        cd client
+        $(MAKE) RETAIL=1
+        cd ..
+
+server:
+        cd server
+        $(MAKE) RETAIL=1
+        cd ..
+

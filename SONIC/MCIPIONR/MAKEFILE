@@ -1,0 +1,132 @@
+#
+# Copyright (C) Microsoft Corporation 1990.  All Rights reserved.
+#
+# goal		Create executables (default).
+# clean		Remove all files created by any goal.
+# docs		Create internal and external docfmt files.
+# idocs		Create internal docfmt files.
+# ddkdocs	Create ddk docfmt files.
+#
+# DEBUG		=YES	Create debug version and define "DEBUG" (default).
+#		=NO	Create non-debug version.
+
+NAME	=mcipionr
+EXT	=drv
+OBJS	=libinit.obj mcipionr.obj piondrvr.obj pioncnfg.obj
+LIBS	=libw sdllcew mmsystem
+
+!if "$(DEBUG)" == "NO"
+DEF	=
+CLOPT	=-Oxws $(DEF)
+MASMOPT	=-Zi
+LINKOPT	=
+ROPT	=
+!else
+DEF	=-DDEBUG
+CLOPT	=-Zi -Oxws $(DEF)
+MASMOPT	=-Zi -DDEBUG
+LINKOPT	=/CO/LI
+ROPT	=-dDEBUG -v
+!endif
+
+!if "$(STRICT)" == "YES"
+TYPES	=-DSTRICT
+!else
+TYPES	=
+!endif
+
+CC	=cl -c -nologo -W3 -Asnw -G2s -Zp $(TYPES) $(CLOPT)
+ASM	=masm -Mx -t -D?QUIET $(MASMOPT)
+LINK	=link /NOPACK/NOD/NOE/MAP $(LINKOPT)
+
+!IFNDEF LANG
+goal:	..\bin\$(NAME).sym ..\bin\$(NAME).$(EXT)
+!ELSE
+goal:	$(NAME).$(LANG)
+!ENDIF
+	@echo ***** finished making $(NAME) *****
+
+clean:
+	-@del $(NAME).$(EXT)
+	-@del $(NAME).res
+	-@del *.sym
+	-@del *.map
+	-@del *.obj
+	-@del *.rc
+	-@del *.dlg
+	-@del *.rcv
+
+libinit.obj:	$$(@B).asm
+	@echo $(@B).asm
+	@$(ASM) -DSEGNAME=_TEXT $*,$@;
+
+mcipionr.obj:	$$(@B).c $(NAME).h
+	@$(CC) -NT _TEXT $*.c
+
+piondrvr.obj:	$$(@B).c pioncnfg.h $(NAME).h
+	@$(CC) -NT _TEXT $*.c
+
+pioncnfg.obj:	$$(@B).c $$(@B).h $(NAME).h
+	@$(CC) -NT CONFIG_TEXT $*.c
+
+$(NAME).$(EXT) $(NAME).map:	\
+		$(OBJS) \
+		$(NAME).def \
+		$(NAME).res
+	@$(LINK) @<<
+$(OBJS),
+$(NAME).$(EXT),
+$(NAME),
+$(LIBS),
+$(NAME).def
+<<
+	@rc -t $*.res $*.$(EXT)
+!if "$(DEBUG)" != "NO"
+	@cvpack -p $*.$(EXT)
+!endif
+
+..\bin\$(NAME).$(EXT):	$$(@F)
+	@copy $(@F) $@
+
+..\bin\$(NAME).sym:	$$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+$(NAME).sym:	$$(@B).map
+	@mapsym /n $*.map
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR	=.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\$(NAME)
+EXE_DIR	=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc:	$(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).rc
+
+pioncnfg.dlg:	$(RES_DIR)\$$(@F) 
+	@copy $(RES_DIR)\$@
+
+$(NAME).rcv:	$(RES_DIR)\$$(@F) ..\rinc\mmsysver.h
+	@copy $(RES_DIR)\$@
+	@touch $@
+
+$(NAME).res:	$(NAME).rc $(NAME).h $(NAME).rcv pioncnfg.h pioncnfg.dlg
+	@rc $(ROPT) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.dlg
+	-@del *.res
+
+$(NAME).$(LANG):	iclean $(NAME).res
+	@copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+	@rc $(ROPT) -t $(NAME).res $(NAME).$(LANG)

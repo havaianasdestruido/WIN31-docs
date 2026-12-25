@@ -1,0 +1,62 @@
+#include "..\epson\paper.h"
+
+
+GRAPHRESET    reset = { '\033', 'K', 0};
+
+#define LINESP_CHAR     'A' /* line space control character -- (ESC) J n cause
+                               line spacing to be set to n/96 inches */
+#define DELY_LENGTH	4
+
+/* escape sequence to move by cnt pixels vertically */
+DELY dely = { '\033', LINESP_CHAR, '\0', LF_CHAR, DELY_LENGTH, 1};
+
+ESCAPECODE escapecode =
+        {
+            {   ""     ,    0   },  /* italic_on;   */
+            {   ""     ,    0   },  /* italic_off;  */
+	    {	"\033E",    2	},  /* bold_on	    */
+	    {	"\033F",    2	},  /* bold_off     */
+            {   "\033-1",   3   },  /* underl_on;   */
+            {   "\033-0",   3   },  /* underl_off;  */
+            {   "\015",     1   },  /* cr;          */
+            {   "\017",     1   },  /* compress_on; */
+	    {	"",	    0	},  /* pica_on;     */
+	    {	"\22",	    1	},  /* elite_on;    */
+        };
+
+DEVICEHDR land_device =
+        {
+                DEV_LAND,
+                {
+                0,
+                PG_DOWN/MAXBAND,
+                PG_ACROSS,
+                PG_DOWN/MAXBAND/8,
+                1,
+                1,
+                0,
+                PG_DOWN/MAXBAND/8*PG_ACROSS,
+                0,0,0,0,0,0
+                },
+                &PaperFormat[MAXPAPERFORMAT],
+                0,0,0,0,0,0,0,0,0,0
+        };
+
+DEVICEHDR port_device =
+        {
+                DEV_PORT,
+                {
+                0,
+                PG_ACROSS,
+                PG_DOWN/MAXBAND,
+                PG_ACROSS/8,
+                1,
+                1,
+                0,
+                PG_DOWN/MAXBAND/8*PG_ACROSS,
+                0,0,0,0,0,0
+                },
+                PaperFormat,
+                0,0,0,0,0,0,0,0,0,0
+        };
+

@@ -1,0 +1,10 @@
+/* Version Stamping */
+#include "serifd.rcv"
+
+51 FONT tmsrd08.fnt
+52 FONT tmsrd10.fnt
+53 FONT tmsrd12.fnt
+
+63 FONT tmsrd14.fnt
+64 FONT tmsrd18.fnt
+65 FONT tmsrd24.fnt

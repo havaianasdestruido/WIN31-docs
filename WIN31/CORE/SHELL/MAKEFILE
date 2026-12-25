@@ -1,0 +1,41 @@
+all:    progman winfile taskman control cpl printman scrnsave
+
+control:  library
+        cd control
+        $(MAKE)
+        cd ..
+
+cpl:  library
+        cd cpl
+        $(MAKE)
+        cd ..
+
+printman: library
+        cd printman
+        $(MAKE)
+        cd ..
+
+progman:  library
+        cd progman
+        $(MAKE)
+        cd ..
+
+scrnsave:
+        cd scrnsave
+        $(MAKE)
+        cd ..
+
+winfile:  library
+        cd winfile
+        $(MAKE)
+        cd ..
+
+taskman:
+        cd taskman
+        $(MAKE)
+        cd ..
+
+library:
+        cd library
+        $(MAKE)
+        cd ..

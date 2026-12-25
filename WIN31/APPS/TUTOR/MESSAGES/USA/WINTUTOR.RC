@@ -1,0 +1,33 @@
+#include <windows.h>
+#include "defines.h"
+#include "busybox.h"
+
+#include "wintutor.rcv"
+
+ID_TUTOR_ICON		ICON	wintutor.ico
+ID_PROGMAN_ICON 	ICON	progman.ico
+ID_GROUP_ICON		ICON	group.ico
+
+ID_CALC_ICON		ICON	CALC.ICO
+ID_CLOCK_ICON		ICON	CLOCK.ICO
+ID_CALENDAR_ICON	ICON	CALENDAR.ICO
+ID_WRITE_ICON		ICON	WRIT.ICO
+
+IDBMP_LTGRAY		BITMAP	ltgray.bmp
+IDBMP_BLKBRUSH		BITMAP	blkbrush.bmp
+IDBMP_DYELLOW		BITMAP	dyellow.bmp
+IDBMP_DGRAY		BITMAP	dgray.bmp
+
+IDCUR_CLICKED		CURSOR	curclick.cur
+IDCUR_MOU_POINTER	CURSOR	fakemou.cur
+IDCUR_TOP_SIZE		CURSOR	topsize.cur
+IDCUR_SIDE_SIZE 	CURSOR	sidesize.cur
+
+#include "strtable.rc"
+
+#include "dialogs.h"
+#include "dialogs.dlg"
+
+#ifdef PRIVATE
+#include "private.dlg"
+#endif

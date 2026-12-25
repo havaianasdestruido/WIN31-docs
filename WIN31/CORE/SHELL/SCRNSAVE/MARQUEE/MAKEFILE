@@ -1,0 +1,90 @@
+!ifndef DEBUG
+CLOPT  =-Ox
+MASMOPT=
+LINKOPT=
+RCOPT  =
+!else
+CLOPT  =-Ox -Zi -DDEBUG
+MASMOPT=-Zi -t -D?QUIET
+LINKOPT=/NOPACK/CO/LI
+RCOPT  =-DDEBUG
+!endif
+
+CC  = cl -c -W3 -Asnw -G2sw -nologo -I..\common $(CLOPT)
+ASM = masm -Mx $(MASMOPT)
+LINK= link /NOD/NOE/MAP/ALIGN:16 $(LINKOPT)
+RC  = rc -I..\common $(RCOPT)
+
+.c.obj:
+    $(CC) $*.c
+
+.asm.obj:
+    $(ASM) $*;
+
+LIBS = libw snocrt slibcew commdlg ..\common\scrnsave
+
+#international mods
+#note INTL_SRC, and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\shell\scrnsave
+EXE_DIR=$(INTL_EXE)
+!ENDIF                             z
+
+
+!IFNDEF LANG
+goal: ssmarque.scr
+!ELSE
+goal: ssmarque.$(LANG)
+!ENDIF
+
+#
+#   Link the DLL, NOTE LibInit.asm *must* be first
+#
+ssmarque.exe: marquee.obj marquee.res marquee.def marquee.h \
+	      makefile ..\common\scrnsave.lib
+	$(LINK) marquee, ssmarque, ssmarque, $(LIBS), marquee.def
+	$(RC) marquee.res ssmarque.exe
+!ifdef DEBUG
+	cvpack -p ssmarque.exe
+!endif
+	mapsym ssmarque
+
+!IFNDEF LANG
+marquee.rc:  $(RES_DIR)\marquee.rc
+	copy $(RES_DIR)\marquee.rc
+
+ssmarque.rcv:  $(RES_DIR)\ssmarque.rcv
+	copy $(RES_DIR)\ssmarque.rcv
+
+marquee.dlg: $(RES_DIR)\marquee.dlg
+	copy $(RES_DIR)\marquee.dlg
+
+..\common\scrnsave.dlg:  ..\common\messages\usa\scrnsave.dlg
+	copy ..\common\messages\usa\scrnsave.dlg ..\common\scrnsave.dlg
+
+..\common\strings.rc:  ..\common\messages\usa\strings.rc
+	copy ..\common\messages\usa\strings.rc ..\common\strings.rc
+
+marquee.res:  marquee.rc ssmarque.rcv marquee.dlg marquee.h \
+	     ..\common\scrnsave.dlg ..\common\strings.rc
+	$(RC) -r marquee.rc
+!ELSE
+marquee.res: iclean
+	copy $(RES_DIR)\marquee.res
+!ENDIF
+
+iclean:
+	del *.rc
+	del *.dlg
+	del *.res
+	del ..\common\scrnsave.dlg
+	del ..\common\strings.rc
+
+ssmarque.scr:  ssmarque.EXE
+	copy ssmarque.EXE ssmarque.SCR
+
+ssmarque.$(LANG): marquee.res
+	copy $(EXE_DIR)\ssmarque.scr ssmarque.$(LANG)
+	$(RC) marquee.res ssmarque.$(LANG)

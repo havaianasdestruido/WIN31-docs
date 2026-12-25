@@ -1,0 +1,24 @@
+CFLAGS = -c -AS -Gsw -Od -W2 -Zipe -DDEBUG
+AFLAGS = /Zi /DmemS=1 /DDEBUG
+LFLAGS = /ALIGN:16/CO
+
+vff.exe: vff.obj vff.def ..\ver.lib
+	link $(LFLAGS) @<<
+		vff
+		vff.exe
+		vff.map/map,
+		..\VER.LIB snocrt.LIB LIBW.LIB/NOE/NOD
+		vff.def
+
+<<
+	rc vff.exe
+
+.c.obj:
+	cl $(CFLAGS) $*.c
+
+.asm.obj:
+	masm $(AFLAGS) $*.asm;
+
+.rc.res:
+	rc -r $*.rc
+

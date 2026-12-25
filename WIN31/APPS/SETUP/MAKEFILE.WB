@@ -1,0 +1,77 @@
+MAKE = XMSMAKE
+#
+# build BOUND final setup.exe
+#
+
+!ifndef WINBALL
+#############################################
+#
+# The Following is the normal Win 3.1 Build
+#
+#############################################
+!ifdef DEBUG
+OD  = DEBUG
+DEF = DEBUG=1
+!else
+OD  = RETAIL
+DEF =
+!endif
+WB  =
+!else
+#############################################
+#
+# The following is the WinBall Build
+#
+#############################################
+!ifdef DEBUG
+OD  = WBDEBUG
+DEF = DEBUG=1
+!else
+OD  = WBRETAIL
+DEF =
+!endif
+WB  = /f makefile.wb WINBALL=1
+!endif
+
+!ifdef DBCS
+DBCS_SW = DBCS=1
+!else
+DBCS_SW = 
+!endif
+
+!IFNDEF LANG
+goal: checkdir $(OD)\setup.exe
+!ELSE
+goal: checkdir $(OD)\setup.$(LANG)
+!ENDIF
+
+checkdir:
+   if not exist $(OD)\nul md $(OD)
+
+common:
+        cd common
+        $(MAKE) $(DEF) $(WB) $(DBCS_SW)
+        cd ..
+
+dos:    common
+        cd dos
+        $(MAKE) $(DEF) $(WB) $(DBCS_SW)
+        cd ..
+
+win:    common dos
+        cd win
+        $(MAKE) $(DEF) $(WB) $(DBCS_SW)
+        cd ..
+
+moricons:
+        cd moricons
+        $(MAKE)
+        cd ..
+
+
+$(OD)\setup.exe: common dos win moricons
+	copy win\$(OD)\winsetup.exe $(OD)\setup.exe
+
+$(OD)\setup.$(LANG): common dos win moricons
+	copy win\$(OD)\winsetup.$(LANG) $(OD)\setup.$(LANG)
+	del dos\$(OD)\dossetup.exe

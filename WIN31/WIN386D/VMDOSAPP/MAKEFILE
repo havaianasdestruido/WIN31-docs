@@ -1,0 +1,209 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VMDOSAPP
+#
+#==============================================================================
+
+# International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\win386\vmdosapp
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+ROOT	= ..
+
+
+#
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#	just make allobj
+#
+!IFDEF	MAKEDOC
+winall: doc msg
+!ELSE
+!IFNDEF LANG
+winall: winoa386.mod
+!ELSE
+winall: winoa386.$(LANG)
+!ENDIF
+!ENDIF
+
+LOCALINCS     = -I.\ -I$(ROOT)\vxd\shell
+RCINC	      = -X -I$(ROOT)\include
+
+GRABDIR       = .\grabber
+
+include ..\makeflag.mk
+include ..\win386.mk
+
+#	Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+#	Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#	Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#	Defines for C Compiler
+C	= $(TOOLS)\cl
+CFLAGS = -c -AS -G2sw -Oas -W2 -Zpe
+CINC	= -X $(INC)
+
+.c.obj:
+	$(C) $(CFLAGS) $(CINC) $*.c
+
+#International mods
+!IFNDEF LANG
+winoldap.rc: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+winoldap.rcv: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+fontdlg.dlg: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+winoldap.res: winoldap.rc winoldap.rcv menu.h winoldap.ico \
+	$(ROOT)\include\style.h fontdlg.h dialogs.h fontdlg.dlg \
+	$(ROOT)\include\version.h $(ROOT)\include\ver.h \
+	$(ROOT)\include\common.ver
+	$(RCOMP) $(RCINC) /r $*.rc
+!ELSE
+winoldap.res: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+!ENDIF
+
+winoa386.mod: allobjs winoldap.res winoldap.def winoldap.lnk \
+	      $(GRABDIR)\grabber.lib $(ROOT)\lib\libw.lib \
+!ifdef DBCS
+	      $(ROOT)\lib\winnls.lib \
+!endif
+	      $(ROOT)\lib\snocrt.lib
+!ifdef DBCS
+	sed "s/^grabber/\.\.\\lib\\winnls\.lib grabber/" winoldap.lnk > $(DBCS).lnk
+	$(WINLINK) @$(DBCS).lnk
+!else
+	$(WINLINK) @winoldap.lnk
+!endif
+	$(MKSYM) winoldap
+	copy winoldap.sym winoa386.sym
+	del  winoldap.sym
+	$(RCOMP) /31 winoldap.res winoa386.mod
+
+# International mods
+iclean:
+    del *.rc
+    del *.dlg
+    del *.res
+
+winoa386.$(LANG): iclean winoldap.res
+    copy $(EXE_DIR)\winoa386.mod winoa386.$(LANG)
+    $(RCOMP) /31 winoldap.res winoa386.$(LANG)
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+fontdlg.obj fontdlg.lst: fontdlg.c fontdlg.h dialogs.h ..\include/windows.h
+
+ttycdata.obj ttycdata.lst: ttycdata.asm ..\include/vmda.inc \
+	 ..\include/vddgrb.inc ..\include/windows.inc \
+	 ..\vxd\shell/wshelloc.inc ..\include/wcmacros.inc tty.inc \
+	 statusfl.inc
+
+ttyclip.obj ttyclip.lst: ttyclip.asm ..\include/vkdpaste.inc \
+	 ..\include/vmda.inc ..\include/vddgrb.inc ..\vxd\shell/wshelloc.inc \
+	 ..\include/windows.inc ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttydata.obj ttydata.lst: ttydata.asm pifoff.inc grabpnt.inc selectio.inc \
+	 ..\include/vmda.inc ..\include/vddgrb.inc ..\vxd\shell/wshelloc.inc \
+	 ..\include/windows.inc ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttydde.obj ttydde.lst: ttydde.asm ..\include/dde.inc pifoff.inc \
+	 ..\include/windows.inc ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttydlg.obj ttydlg.lst: ttydlg.asm pifoff.inc spsize.inc ..\include/vmda.inc \
+	 ..\include/vddgrb.inc ..\vxd\shell/wshelloc.inc \
+	 ..\include/windows.inc ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttyexec.obj ttyexec.lst: ttyexec.asm ..\include/vmda.inc ..\include/vddgrb.inc \
+	 ..\vxd\shell/wshelloc.inc pifoff.inc pdb.inc ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttyinit.obj ttyinit.lst: ttyinit.asm ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttymem.obj ttymem.lst: ttymem.asm ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttymenu.obj ttymenu.lst: ttymenu.asm ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttymisc.obj ttymisc.lst: ttymisc.asm ..\include/vmda.inc ..\include/vddgrb.inc \
+	 ..\vxd\shell/wshelloc.inc ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttymsg.obj ttymsg.lst: ttymsg.asm grabpnt.inc selectio.inc pifoff.inc \
+	 spsize.inc ..\include/vmda.inc ..\include/vddgrb.inc \
+	 ..\vxd\shell/wshelloc.inc ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttymsg2.obj ttymsg2.lst: ttymsg2.asm ..\include/shellfsc.inc grabpnt.inc \
+	 selectio.inc spsize.inc ..\include/vmda.inc ..\include/vddgrb.inc \
+	 ..\vxd\shell/wshelloc.inc ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttyoem.obj ttyoem.lst: ttyoem.asm ..\include/vkdpaste.inc \
+	 ..\include/int2fapi.inc spsize.inc ..\vxd\shell/shhotkey.inc \
+	 ..\include/vmda.inc ..\include/vddgrb.inc ..\vxd\shell/wshelloc.inc \
+	 oem.inc ..\include/vkoem.inc ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttyparse.obj ttyparse.lst: ttyparse.asm ..\include/vmda.inc \
+	 ..\include/vddgrb.inc pifoff.inc pdb.inc ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttypif.obj ttypif.lst: ttypif.asm ..\include/vmda.inc ..\include/vddgrb.inc \
+	 ..\vxd\shell/wshelloc.inc pifoff.inc ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttysel.obj ttysel.lst: ttysel.asm grabpnt.inc selectio.inc ..\include/vmda.inc \
+	 ..\include/vddgrb.inc ..\vxd\shell/wshelloc.inc ..\include/vkoem.inc \
+	 ..\include/windows.inc ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttysmsg.obj ttysmsg.lst: ttysmsg.asm spsize.inc ..\include/vkdpaste.inc \
+	 ..\include/vkoem.inc ..\include/windows.inc ..\include/wcmacros.inc \
+	 tty.inc statusfl.inc
+
+ttytask.obj ttytask.lst: ttytask.asm ..\include/vmda.inc ..\include/vddgrb.inc \
+	 ..\vxd\shell/wshelloc.inc spsize.inc ..\include/windows.inc \
+	 ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttywin.obj ttywin.lst: ttywin.asm grabpnt.inc selectio.inc \
+	 ..\include/int2fapi.inc ..\include/vmda.inc ..\include/vddgrb.inc \
+	 ..\vxd\shell/wshelloc.inc pdb.inc pifoff.inc ..\include/dde.inc \
+	 ..\include/windows.inc ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttywnd.obj ttywnd.lst: ttywnd.asm ..\include/shellfsc.inc ..\include/vmda.inc \
+	 ..\include/vddgrb.inc ..\vxd\shell/wshelloc.inc ..\include/dde.inc \
+	 ..\include/windows.inc ..\include/wcmacros.inc tty.inc statusfl.inc
+
+ttyyield.obj ttyyield.lst: ttyyield.asm ..\include/vmda.inc \
+	 ..\include/vddgrb.inc ..\vxd\shell/wshelloc.inc ..\include/dde.inc \
+	 ..\include/windows.inc ..\include/wcmacros.inc tty.inc statusfl.inc
+
+OBJS = fontdlg.obj    ttydde.obj   ttymem.obj   ttymsg2.obj  ttysel.obj   ttywnd.obj   \
+ttycdata.obj ttydlg.obj   ttymenu.obj  ttyoem.obj   ttysmsg.obj  ttyyield.obj \
+ttyclip.obj  ttyexec.obj  ttymisc.obj  ttyparse.obj ttytask.obj  \
+ttydata.obj  ttyinit.obj  ttymsg.obj   ttypif.obj   ttywin.obj   \
+  
+allobjs: $(OBJS) 

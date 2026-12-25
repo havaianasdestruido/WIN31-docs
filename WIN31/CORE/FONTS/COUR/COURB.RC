@@ -1,0 +1,6 @@
+/* Version Stamping */
+#include "courb.rcv"
+
+13 FONT courb10.fnt
+14 FONT courb12.fnt
+15 FONT courb15.fnt

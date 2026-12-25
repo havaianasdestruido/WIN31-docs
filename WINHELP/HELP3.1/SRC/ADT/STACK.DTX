@@ -1,0 +1,37 @@
+_subsystem( stack )
+
+Design document for Stack Module
+
+
+Definition of module:
+
+This module implements a general purpose stack ADT, with some
+peculiarities that exist because it was built for history and back.
+
+Besides the standard stack operations, it supports access by index.
+Also, pushing onto a full stack causes the oldest element on the stack
+to be lost.
+
+The size of the stack is fixed at creation time.  The size of the stack
+elements is set at create time.
+
+The stack is implemented as an array of fixed size elements.  If you
+need to store variable sized objects in the stack, your elements will
+have to contain pointers or handles.
+
+One of the parameters to the creation function is a callback function
+that is called when an element is discarded from the stack.
+
+This module probably should be renamed Circular List.
+
+
+Owner:    John Schwabacher
+
+Status:   Not released
+
+Files:
+   src\adt\stack.c inc\stack.h
+   src\adt\stackdrv.c - test driver for DOS
+
+
+The stack module is used in History and Back (both in WINAPP).

@@ -1,0 +1,5 @@
+data init inquire enable disable
+kbdmouse.drv/align:16
+kbdmouse.map/map
+libw/NOD
+kbdmouse.def

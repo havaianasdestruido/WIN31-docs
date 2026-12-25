@@ -1,0 +1,18 @@
+#
+# MAKE WINPROJ TOOLS
+#
+
+
+.SUFFIXES: .exe .c
+
+macsync.exe:
+      cl -c -nologo -AL -Ot -Gs -Zipe -F 4000 $*.c
+      link /CO/NOD /ST:0x4000 @<<
+$*.obj
+macsync.exe
+nul
+llibcep os2 doscalls
+nul
+<<
+      markexe windowcompat macsync.exe
+      cp macsync.exe $(THCTOOLS)\binp\macsync.exe

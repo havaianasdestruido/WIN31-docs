@@ -1,0 +1,305 @@
+    The debugging version of Win386.EXE supports a number of extended debugging
+commands that help in debugging device drivers.  All extended commands can be
+invoked at the command prompt in WDEB386.  Each start with a "." and are thus
+called "DOT" commands.
+
+    ?	Displays the complete list of Win386 supported DOT commands.
+
+	.B <baud rate> [<port addr>] - set COM baud rate/port addr (1 = COM1,
+				       2 = COM2)
+	.REBOOT - reboots machine
+
+	.VM [#] ------ Displays complete VM status
+	.VC [#] ------ Displays the current VMs control block
+	.VH ---------- Displays the current VM handle
+	.VR [#] ------ Displays the registers of the current VM (Prot mode only)
+	.VS [#] ------ Displays the current VM's virtual mode stack (Prot mode only)
+	.VL ---------- Displays a list of all valid VM handles
+	.T  ---------- Toggles the trace switch
+	.S  [#] ------ Displays short logged exceptions starting at #, if specified
+	.SL [#] ------ Displays long logged exceptions just #, if specified
+	.LQ ---------- Display queue outs from most recent
+	.DS ---------- Dumps the protected mode stack with labels
+	.MH [handle] - Displays Heap information
+	.MM [handle] - Displays Memory information
+	.MV ---------- Displays VM Memory information
+	.MS PFTaddr -- Display PFT info
+	.MF ---------- Display Free List
+	.MI ---------- Display Instance data info
+	.ML LinAddr -- Display Page table info for given linear address
+	.MP PhysAddr - Display ALL Linear addrs that map the given PhysAddr
+	.VMM --------- Menu VMM state information
+	.<dev_name> -- Display device specific info
+
+    .VM Displays complete VM status; including handle, client pointer, status,
+	client registers, next or faulting instruction and 64 words of client
+	stack.	This command is useful to see where the VM was/is trying to
+	execute.  It is then possible to set a break point at the client's
+	CS:IP if it is necessary to step through a few instructions to determine
+	what the client is trying to do.  This command accepts an optional
+	parameter that can be the VM handle or VM id of the VM whose status
+	should be displayed.
+
+    .VC Displays the standard fields from the current VM's control block
+	(does not include device allocated fields.)  This information is useful
+	to determine the current state of the VM as the Windows/386 VMM
+	sees it.  It accepts the same optional parameter as ".VM".
+
+    .VH Displays the current VM handle.  Useful for determining which VM is
+	currently executing.  It is also possible to look at device allocated
+	fields of the VM's control block, if the offset to the first field is
+	known, by adding the offset to the handle when dumping memory.
+
+    .VR If Ring 0 code was executing at the time that the debugger took control,
+	then is command displays the client registers of the current VM.  If the
+	client was executing, then the debugger is showing the current registers,
+	and this command will just display a warning message.  This command
+	shows just the register display portion of the ".VM" command.  It
+	accepts the same optional parameter as ".VM".
+
+    .VS Displays the 64 words from the current VM's client stack.  It is just
+	the stack portion of the ".VM" command and has the same restriction as
+	".VR" (above) that the debugger could not have been entered from the
+	client.  It accepts the same optional parameter as ".VM".
+
+    .VL Displays a list of all valid VM handles currently in use.  The list
+	shows the assigned scheduler priority and the execution status of each
+	VM.
+
+    .T	At start time the debugging VMM does not performing any fault
+	logging, but when this command is invoked, then the message
+	"start tracing" is displayed, at which point debugging code in the
+	VMM starts logging each fault/exception that occurs.  The logging
+	includes the current registers, whether executing V86 client, PM client
+	or VMM/VxD code, system time, fault #, etc.  Both the fault entry into
+	the VMM and the exit from the VMM are logged.  The logged
+	information can be viewed with the ".S" commands.  invoking ".T" a
+	second time displays the message "stop tracing", at which point the
+	logging will stop, but any previously logged information can still
+	be viewed.  So, ".T" toggles the logging state between logging and not
+	logging.  Each time that logging is started, the current log is lost,
+	so it is only possible to view the most recently logged session.  The
+	logging is done into a circular queue, so it will start overwritting
+	at some point, but the queue is defined large enough to give a good
+	view into the types of faults that are occuring.
+
+	This command is very useful for determining problems that are related
+	to fault processing and sequencing, such as virtually handling I/O
+	instructions being executed by the client.  It is also useful for when
+	the Windows/386 wants to blow-up; it may be possible to determine what
+	happened just prior to the crash to find out what was at fault.  It is
+	often helpful to turn on procedure call tracing also.  Refer to the
+	".VMM" command for details on call tracing.
+
+	The debugging macro Queue_Out, logs messages into a separate circular
+	queue.	Each message is associated to a fault log item
+
+    .S	Displays a condensed version of logged exceptions (logging is enabled
+	with the ".T" command described above.)  Each fault log entry is
+	assigned a index, so the condensed view of a fault shows the log
+	entry index, the fault #, the current VM handle at the time of the
+	fault, the critical section claim count, the execution mode, the
+	instruction pointer and possibly the decoded instruction.  The ".SL"
+	command described below displays a complete dump to each logged entry,
+	but takes much more screen space, so this command is used more often
+	to get a quick look at the sequence of faults, and the ".SL" command
+	is used when a more in-depth view is necessary, or when it is necessary
+	to know what other registers were at the time of the fault.
+
+	The execution mode is identified as:  VMM for the Virtual Machine
+	Manager or device driver (RING 0) code, V86 for virtual 8086 mode code
+	and PM for protected mode application (RING 1) code.  The log dump
+	starts from the most recently logged fault and proceeds backwards to
+	the oldest fault.  The exit state is identified with a fault # of
+	"OUT".	Only general protection faults from V86 or PM mode show a
+	decoded instruction.  Decoded INT and I/O instructions will also show
+	AX and possibly DX values in the following form:
+
+		INT	2A	00008102	(this example show EAX)
+		OUT	20,AL	20		(here AL is shown)
+		OUT	DX,AL	0020 20 	(here DX and AL are shown)
+		IN	AL,DX	0020		(here DX is shown)
+
+	".S" accepts an optional parameter that is the fault entry index.  If
+	this parameter exists, then the log is searched for the specified
+	entry.	If the entry is found, then the list starts from that entry
+	and proceeded backwards to the oldest entry; if the entry is not found
+	then a warning message is displayed and the list starts from the most
+	resent.
+
+	The macro Queue_Out queues messages to a separate circular queue.  Each
+	message is linked to the current fault entry index, so the ".S" can
+	show the queued messages interspersed with the fault information.  This
+	allows fault handlers to show information about how they handled the
+	fault so that the list displayed by the ".S" command is a fairly
+	complete execution history, which is particularly useful when debugging
+	devices that are trying to virtualize I/O so that they simulate actual
+	hardware, such as the PIC, DMA and video.
+
+	".S" always disables logging before it displays anything, so no more
+	logging will be performed until ".T" is invoked again.
+
+    .SL ".SL" like ".S" (above) displays information about logged exceptions,
+	enabled with the ".T" command.	".SL" displays all of the registers at
+	the time the entry was logged and also shows the system time of the
+	entry.	".S" shows a condensed view and is used more often because
+	more faults can be viewed at the same time and because most of the
+	registers are of little importance to the fault.
+
+	".SL" also takes an optional parameter that specifies the entry index
+	to view.  If the entry is found in the log queue, then both the
+	condensed and the full dump is displayed for that 1 entry.  If the entry
+	is not found, then a warning message is displayed.  This is the most
+	common way to use this command, because it give the programmer the
+	ability to look at the registers for just the entries that are the most
+	interesting.
+
+	".SL" also disables logging before it displays anything, so no more
+	logging will be performed until ".T" is invoked again.
+
+    .LQ Displays the queue of messages queued with the macro Queue_Out.
+	Normally the queued messages are viewed with the ".S" command so it
+	is possible to see the messages interspersed with the fault information
+	to get a better idea of the execution sequence, but occasionally it
+	is nice to be able to look at the messages quickly to determine if
+	the desired one ever occured.  This list also displays the fault entry
+	index of when each were logged, so it is possible to search for a
+	desired message and then use the ".S" command and specify the identified
+	index as a list starting point.
+
+    .DS Dumps the VMM stack.  Is shows the stack pointer value, the DWORD
+	contents and tries to display a code label that is near to each DWORD
+	value.	The label dump is sometimes useful for determining what chain
+	of procedures have been executed to get to the current point, but it
+	sometimes displays labels for DWORD values that really don't apply
+	(i.e. 80000028 might display VMM_TEXT:DEBUG_ValidateLinear, when the
+	value may really be from pushing the segment value 28, because pushing
+	a segment value just decrements ESP and doesn't force a zero word for
+	the high word.)  So, this command can be useful, but requires some
+	programmer interpretation to identify the correct stack trace.
+
+    .MH Displays heap information.  This is mostly for debugging the VMM's
+	memory manager, but may be useful for looking at heap allocations that
+	a device driver makes.	This command accepts an optional parameter that
+	specifies the heap allocation handle whose inforation should be dumped.
+
+    .MM Displays memory information.  Used in debugging the VMM's memory manager.
+	The first portion displayes information about the amount of memory
+	available in the system, how much heap memory is available, how many
+	pages are free, how many are locked and how big a VM's control block is.
+	The second portion displays a list of all memory handles that have been
+	allocated through the memory manager service "PageAllocate".  This
+	command also takes an optional parameter which specifies the memory
+	handle whose information should be dumped.
+
+    .MV Displays memory handle information for the memory handles that are
+	allocated to the current VM.  Used in debugging the VMM's memory manager.
+	Also dumps out the list of routines that have used the global
+	_Assign_Device_v86_Pages service.
+
+    .MS Used only for VMM memory manager debugging.
+
+    .MF Displays the list of free pages as a list of page numbers.
+
+    .MI Display Instance Data information.  The first section lists which pages
+	of V86 memory contain instance data.  The second section lists the
+	regions of instance data.  A typical entry looks like:
+
+	    VMAddr 00000413, Lead Byt 01, Algn Byt 29
+
+	This means that the instance region starts at 413h in V86 memory, that
+	1 byte exists before a DWORD boundary and 29h bytes exist after a
+	DWORD boundary, for a total region length of 2Ah bytes.  This command
+	is useful for determining if a device has claimed instance data
+	properly, or to just see what data is currently instanced.
+
+    .ML Display page table info for a given linear address.
+
+    .MP Display ALL Linear addresses that map the given PhysAddr.  This command
+	requires a physical address, so page A0h would be address A0000.
+
+ .<device_name> This class of commands call the named device to have it
+		display any debugging information that its programmer felt
+		was necessary to help debug that device.  When a programmer
+		invokes one of these commands, then the VMM determines which
+		device is indicated and makes a "Debug_Query" control call to
+		the device's control routine.  It is then up to the device to
+		handle the call and display debugging information, if desired.
+		Examples of debugging devices which support the command:
+
+		    .VPICD displays information about the physical and each
+			   VM's virtual PIC state
+		    .VKD   displays information about the physical and each
+			   VM's virtual keyboard state
+		    .VDMAD displays information about the physical and each
+			   VM's virtual DMA state
+
+
+   .VMM This is one of the Dot-Device commands.  It displays a menu of other
+	commands that the VMM supports.  They are:
+
+	[A] System time
+		Displays the current system time.
+
+	[B] Time-slice information
+		Displays information about all VM's that are being scheduled.
+
+	[C] Dyna-link service profile information
+		Displays a list of all services (in VMM and all devices)
+		that shows the number of times the service has been called,
+		the service number, routine address, and routine name.	This
+		information is a pseudo profile of which services are used
+		frequently and thus should be tuned for speed.
+
+	[D] I/O port trap information
+		Displays information about I/O emulation handling.  The first
+		section displays general information about the hash table used
+		to dispatch trapped I/O instructions.  The second section lists
+		each I/O port trapped, number of times trapped, percentage of
+		total number if I/O traps, current trapping state, hash
+		function result, table index, offset from ideal table index,
+		and handler routine name.  This information is useful for
+		determining which ports are trapped frequently and thus need
+		to be tuned for speed.
+
+	[E] Reset I/O profile counts
+		Reset the trap counts on all I/O ports.  Useful for isolating
+		the profile information to a particular section of execution,
+		such as reading from a floppy drive, etc.
+
+	[F] Turn procedure call trace logging on/off
+		Toggles the state of call tracing.  When on, each debugging
+		code created by the BeginProc macro performs a Queue_Out of
+		the routine name each time it is entered.  Thus when ".S" is
+		invoked to dump a fault log, the log will be interspersed with
+		messages stating each routine name as it is called and who
+		called it, so it is possible to get a complete execution log.
+
+	[G] V86 interrupt hook information
+		Displays the V86 interrupt table; showing the current vector
+		assignment and which VMM/device driver routines have hooked
+		the interrupt, if any.	This command gives a look at which
+		interrupts are looked at by the different device drivers, etc.
+
+	[H] PM interrupt hook information
+		This command is similar to "G" above, but show the logical PM
+		interrupt table.  It shows current vector assignments and
+		routine names that are hooked into the interrupt chains.
+
+	[I] Display event lists
+		This command displays the list of current global events, and
+		then of list of local events for each VM.
+
+	[J] Display device list
+		This command displays the list of loaded devices along with
+		the information from each Device Descriptor Block.
+
+	[K] Display V86 break points
+		This command displays a list of all V86 break points that are
+		currently allocated.  This list shows that CS:IP of the break
+		point, the Ring 0 callback address/label and the reference data.
+
+	[L] Display PM break points
+		This command displays a list of all PM break points that are
+		currently allocated.  This list shows that CS:IP of the break
+		point, the Ring 0 callback address/label and the reference data.

@@ -1,0 +1,4 @@
+26c26
+< #define OLE_VERSION 0x0A01L
+---
+> #define OLE_VERSION 0x1001L

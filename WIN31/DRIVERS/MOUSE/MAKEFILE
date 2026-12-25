@@ -1,0 +1,37 @@
+mice:   MSMOUSE      NOMOUSE      801        \
+        HPMOUSE      ATTMOUSE     AMSTRAD    lmouse
+
+msmouse:
+        cd msmouse
+        $(MAKE)
+        cd ..
+
+nomouse:
+        cd nomouse
+        $(MAKE)
+        cd ..
+
+801:
+        cd 801
+        $(MAKE)
+        cd ..
+
+hpmouse:
+        cd hpmouse
+        $(MAKE)
+        cd ..
+
+attmouse:
+        cd attmouse
+        $(MAKE)
+        cd ..
+
+amstrad:
+        cd amstrad
+        $(MAKE)
+        cd ..
+
+lmouse:
+        cd lmouse
+        $(MAKE)
+        cd ..

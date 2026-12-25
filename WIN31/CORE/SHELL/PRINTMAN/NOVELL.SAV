@@ -1,0 +1,48 @@
+#include "spool.h"
+#define     BANNER 0x80
+
+PASCAL novcall(char, PSTR, PSTR);
+
+typedef struct {
+    unsigned len;
+    char func;
+    char base;
+    char length;
+    char path[ NAME_LEN ];
+} PR3PKT;
+
+PR3PKT pkt3;
+char   reply;
+
+struct pkt {
+    unsigned len;
+    char func;
+    char flags;
+    char tabsize;
+    char targetprinter;
+    char copies;
+    char formtype;
+    char pathspec[ 15 ];
+} banner =
+    {   sizeof( struct pkt ) - 2,
+        2,                              /* function */
+        0x20 | 0x40 | BANNER,
+        8,
+        0,
+        1,                              /* one copy */
+        0,
+        "x"
+    };
+
+novspool(file)
+PSTR file;
+{
+
+    pkt3.len = sizeof( pkt3 ) - 2;
+    pkt3.func = 3;
+    pkt3.base = 0;
+    pkt3.length = lstrlen( file );
+    lstrcpy((LPSTR)pkt3.path, (LPSTR)file);
+    novcall( 0xE0, (PSTR) &banner,  (PSTR) &reply );
+    novcall( 0xE0, (PSTR) &pkt3, (PSTR) &reply );
+}

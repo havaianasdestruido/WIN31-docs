@@ -1,0 +1,33 @@
+LIBRARY citoh
+DESCRIPTION 'DDRV C-Itoh 8510: 133,96,72; 75,72,96:CITOH 96 X 72 DPI'
+
+EXETYPE WINDOWS
+
+CODE MOVEABLE DISCARDABLE PRELOAD LOADONCALL
+DATA FIXED SINGLE PRELOAD
+
+SEGMENTS
+    _TEXT       MOVEABLE DISCARDABLE LOADONCALL
+    _CHAR       MOVEABLE DISCARDABLE LOADONCALL
+
+EXPORTS
+    Bitblt              @1
+    ColorInfo           @2
+    Control             @3
+    Disable             @4
+    Enable              @5
+    EnumDFonts          @6
+    EnumObj             @7
+    Output              @8
+    Pixel               @9
+    RealizeObject       @10
+    StrBlt              @11
+    ScanLR              @12
+    DeviceMode		@13
+
+    ExtDeviceMode	@90
+    DeviceCapabilities	@91
+
+    DevModeDlgProc	@100
+    AboutDlgProc	@101
+    WEP 		@102

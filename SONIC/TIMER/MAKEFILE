@@ -1,0 +1,140 @@
+#
+#	constructs L1TIMER device driver as a DLL
+#
+
+NAME	=timer
+EXT	=drv
+OBJS	=libinit.obj $(NAME).obj local.obj startend.obj api.obj vxd_if.obj math.obj
+LIBS	=libw mmsystem
+
+!if "$(DEBUG)"  == "NO"
+MASMOPT =
+LINKOPT =
+RCOPT   = 
+!else
+MASMOPT = -Zi -t -DDEBUG
+LINKOPT = /LI/NOPACK
+RCOPT   = -DDEBUG -v
+!endif
+
+DEF	=
+RC	=rc
+ASM	=masm -Mx -D?QUIET $(MASMOPT) $(DEF)
+LINK	=link /NOD/NOE/MAP/AL:16$(LINKOPT)
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(ASM) $*;
+
+!IFNDEF LANG
+goal:	..\bin\$(NAME).sym ..\bin\$(NAME).$(EXT)
+!ELSE
+goal:  $(NAME).$(LANG)
+!ENDIF
+	@echo ***** finished making $(NAME) *****
+
+clean:
+	-@del $(NAME).$(EXT)
+	-@del $(NAME).res
+	-@del *.sym
+	-@del *.map
+	-@del *.obj
+	-@del *.rc
+	-@del *.rcv
+# Autodoc
+	-@del *.ex
+	-@del *.doc
+	-@del *.xxx
+	-@del *.log
+
+$(NAME).$(EXT) $(NAME).map: $(OBJS) $(NAME).def $(NAME).res
+	$(LINK) @<<
+$(OBJS),
+$(NAME).$(EXT),
+$(NAME),
+$(LIBS),
+$(NAME).def
+<<
+	$(RC) -t $(RCOPT) $(NAME).res $(NAME).$(EXT)
+
+..\bin\$(NAME).$(EXT):	$$(@F)
+	@copy $(@F) $@
+
+..\bin\$(NAME).sym:	$$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+$(NAME).sym:	$$(@B).map
+	@mapsym /n $*.map
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR	=.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\$(NAME)
+EXE_DIR	=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc:	$(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).rc
+
+$(NAME).rcv:	$(RES_DIR)\$$(@F) ..\rinc\mmsysver.h
+	@copy $(RES_DIR)\$@
+	@touch $@
+
+$(NAME).res:	$(NAME).rc $(NAME).rcv
+	@rc $(RCOPT) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.res
+
+$(NAME).$(LANG):	iclean $(NAME).res
+	@copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+	@rc $(RCOPT) -t $(NAME).res $(NAME).$(LANG)
+
+# Autodoc
+
+docs:
+        extract -o $(NAME).ex *.asm *.c ..\rinc\mmddk.h
+        docfmt -x EXTERNAL -rd -o $(NAME).doc $(NAME).ex
+        del $(NAME).ex
+        del doc*.xxx
+
+idocs:
+        extract -o $(NAME).ex *.asm *.c ..\rinc\mmddk.h
+        docfmt -x INTERNAL -x EXTERNAL -rd -o $(NAME).doc $(NAME).ex
+        del $(NAME).ex
+        del doc*.xxx
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+# START Dependencies 
+api.obj: api.asm timer.inc
+
+libinit.obj: libinit.asm timer.inc 
+
+local.obj: local.asm timer.inc
+
+startend.obj: startend.asm timer.inc
+
+timer.obj: timer.asm timer.inc
+
+vxd_if.obj: vxd_if.asm 
+
+# END Dependencies 
+

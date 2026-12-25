@@ -1,0 +1,73 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR SPART
+#
+#==============================================================================
+
+!ifdef DEBUG
+
+DEF  = -DDEBUG
+CC   = cl -c -W2 -AS -Gsw -Zdip -Od -I. $(DEF) -G2
+LINK = link /NOE/CO/LI/MAP/NOD/AL:16
+
+!else
+
+DEF  = 
+CC   = cl -c -W2 -AS -Gsw -Zdp -Oas -I. $(DEF) -G2
+LINK = link /NOE/NOD/MAP/LI/AL:16
+
+!endif
+
+C    = $(CC) -NT _$(SEG) $*.c
+BASM = masm -Mx -Zi $(DEF)
+ASM  = $(BASM) -DSEGNAME=$(SEG) $*.asm ;
+RC   = rc
+
+
+LIBS = slibcew libw
+OBJS = sp.obj spmes.obj spoemc.obj spart.obj spoem.obj spoemmes.obj cparrow.obj wsstart.obj partchk.obj
+
+.c.obj:
+        $(CC)
+
+.asm.obj:
+	$(ASM)
+
+goal: swapfile.exe swapfile.sym
+
+wsstart.asm:  ..\win\wsstart.asm
+        copy ..\win\wsstart.asm
+
+
+swapfile.exe swapfile.map: $(OBJS) swapfile.res spart.def
+	$(LINK) @<<
+	$(OBJS),
+	swapfile,
+	swapfile,
+	$(LIBS),
+	spart.def
+<<
+        $(RC) swapfile.res
+!ifdef DEBUG
+    	cvpack -p swapfile.exe
+!endif
+
+swapfile.sym: swapfile.map
+	mapsym swapfile.map
+
+swapfile.res: spart.rc spart.dlg spart.ico
+	$(RC) -fo swapfile.res -r spart.rc 
+
+SEG = TEXT
+
+sp.obj		: ; $(ASM)
+spmes.obj	: ; $(ASM)
+spoem.obj	: ; $(ASM)
+spoemmes.obj	: ; $(ASM)
+wsstart.obj     : ; $(ASM)
+spart.obj 	: ; $(C)
+spoemc.obj	: ; $(C)
+cparrow.obj     : ; $(C)
+partchk.obj     : ; $(ASM)
+
+

@@ -1,0 +1,5 @@
+epson control reset physical devmode stubs realize chphys data init
+ti850.exe/ALIGN:16
+ti850.map/map
+sdllcew libw user gdi /NOD
+ti850.def

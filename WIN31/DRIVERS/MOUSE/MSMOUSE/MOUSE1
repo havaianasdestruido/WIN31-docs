@@ -1,0 +1,33 @@
+AFLAGS=-v -ML
+
+.asm.obj:
+        $(AS) $(AFLAGS) $*,$@;
+
+
+# Build modes. OFFICIAL is set only by the official builder
+#              FINAL is set only for the final ship version.
+!ifdef OFFICIAL
+RCOFF=-DOFFICIAL
+!endif
+!ifdef FINAL
+RCFINAL=-DFINAL
+!endif
+
+
+mscmouse.drv:	mouse1.def mouse.obj ser8250.obj detect.obj int33h.obj mouse1.res
+      link4 @mouse1.lnk
+      rc mouse1.res mouse.drv
+      del mscmouse.drv
+      ren mouse.drv mscmouse.drv
+
+mouse.obj:	mouse.asm mouse.inc
+
+ser8250.obj:	ser8250.asm mouse.inc ins8250.inc
+
+int33h.obj:	int33h.asm mouse.inc
+
+detect.obj:	detect.asm mouse.inc
+
+mouse1.res:	mouse1.rc
+        rc $(RCOFF) $(RCFINAL) -r mouse1.rc
+

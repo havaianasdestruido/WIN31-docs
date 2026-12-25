@@ -1,0 +1,98 @@
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\winoldap\setup
+!ENDIF
+
+.asm.obj:
+    masm $(asmswitch);
+
+!IFNDEF LANG
+wincoms: win.cnf wincom.vga wincom.ega wincom.cga wincom.hrc wincom.mno
+!ELSE
+wincnf: win.$(LANG)
+!ENDIF
+
+egalogo.lgo cgalogo.lgo vgalogo.lgo herclogo.lgo egamono.lgo: logo\*.asm logo\*.inc
+        cd logo
+        $(MAKE) $(DEF)
+        cd ..
+
+vgalogo.rle cgalogo.rle egalogo.rle herclogo.rle egamono.rle:  logo\*.rle
+        cd logo
+        $(MAKE) $(DEF)
+        cd ..
+
+cgalogo.lgd: logo\*.asm
+        cd logo
+        $(MAKE) $(DEF)
+        cd ..
+
+win.obj: win.asm alloc.asm userpro.asm misc.asm switch.asm switch.inc \
+	$(RES_DIR)\win.inc $(RES_DIR)\user.inc $(RES_DIR)\user1.inc \
+	$(RES_DIR)\user2.inc
+	masm -I. -I$(RES_DIR) win;
+logo.obj:
+	masm -I. logo;	
+romwin.obj: win.asm alloc.asm userpro.asm misc.asm switch.asm switch.inc \
+	$(RES_DIR)\win.inc $(RES_DIR)\user.inc $(RES_DIR)\user1.inc \
+	$(RES_DIR)\user2.inc
+	masm -I. -I$(RES_DIR) -DROM win,romwin;
+
+minwin.obj: win.asm alloc.asm userpro.asm misc.asm switch.asm switch.inc  \
+	$(RES_DIR)\win.inc $(RES_DIR)\user.inc $(RES_DIR)\user1.inc \
+	$(RES_DIR)\user2.inc
+	masm -I. -I$(RES_DIR) -DROM -DMINOLDAP	win,minwin;
+	
+
+win.cnf: win.obj logo.obj limpat.obj
+        link $(linkswitch) win.obj limpat.obj logo.obj;
+        exe2bin win.exe win.cnf
+        del win.exe
+###        mapsym win
+
+romwin.cnf: romwin.obj logo.obj limpat.obj
+	link $(linkswitch) romwin.obj limpat.obj logo.obj, romwin, romwin/map;
+	exe2bin romwin.exe romwin.cnf
+	mapsym romwin
+	del romwin.exe
+
+minwin.cnf: minwin.obj logo.obj limpat.obj
+	link $(linkswitch) minwin.obj logo.obj limpat.obj, minwin, minwin/map;
+	exe2bin minwin.exe minwin.cnf
+	mapsym minwin
+	del minwin.exe
+#
+# Create win.com files for each of the display types.
+#
+
+wincom.vga: win.cnf vgalogo.lgo vgalogo.rle
+        copy /b win.cnf + vgalogo.lgo + vgalogo.rle wincom.vga                
+        copy wincom.vga win.com
+
+wincom.cga: win.cnf cgalogo.lgo cgalogo.rle
+        copy /b win.cnf + cgalogo.lgo + cgalogo.rle wincom.cga
+
+wincom.ega: win.cnf egalogo.lgo egalogo.rle
+        copy /b win.cnf + egalogo.lgo + egalogo.rle wincom.ega
+
+wincom.hrc: win.cnf herclogo.lgo herclogo.rle
+        copy /b win.cnf + herclogo.lgo + herclogo.rle wincom.hrc
+
+wincom.mno: win.cnf egamono.lgo egamono.rle
+        copy /b win.cnf + egamono.lgo + egamono.rle wincom.mno
+
+romwin.com: romwin.cnf vgalogo.lgo vgalogo.rle
+	copy /b romwin.cnf + vgalogo.lgo + vgalogo.rle romwin.com
+
+minwin.com: minwin.cnf vgalogo.lgo vgalogo.rle
+	copy /b minwin.cnf + vgalogo.lgo + vgalogo.rle minwin.com
+
+iclean:
+   del win.obj
+
+win.$(LANG): iclean win.obj logo.obj limpat.obj
+	link $(linkswitch) win.obj limpat.obj logo.obj;
+	exe2bin win.exe win.$(LANG)
+	del win.exe
+	del win.obj

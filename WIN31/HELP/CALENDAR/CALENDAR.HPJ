@@ -1,0 +1,20 @@
+[options]
+CONTENTS=hlpidx_idx_caln
+TITLE=Calendar Help
+compress=TRUE
+
+[files]
+calendar.rtf
+
+[map]
+k_key_caln      0x001E
+c_cmd_caln      0x0020
+ht_how_caln     0x0021
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

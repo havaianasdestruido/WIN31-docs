@@ -1,0 +1,88 @@
+short pcsbtab[] = {
+0x120f, 0xe0f, 0x1214, 0x140e, 0x1b0f, 0x1b47, 0x1248,
+0x471b, 0x481b, 0xe0f, 0x471b, 0x481b, 0x1214, 0x1b0e, 0x1b47,
+0x1448, 0x4d1b, 0x501b, 0x4d1b, 0x140e, 0x501b, 0x4d1b, 0x471b,
+0x481b, 0x501b, 0x4d1b, 0x1b0e, 0x1b47, 0x1448, 0x501b, 0x701b,
+0x1b31, 0x3070, 0x701b, 0xe31, 0x1b14, 0x3070, 0x401b, 0x431b,
+0x4a1b, 0x591b, 0x451b, 0x461b, 0x341b, 0x351b, 0x4b1b, 0x4b1b,
+0x531b, 0x1b30, 0x1b54, 0x3153, 0x541b, 0x0, 0x0, 0x0,
+0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, };
+
+/* array of constants for different paper formats */
+/* in the order letter, fanfold, dina4, letter(landscape), fanfold(land), dina4(land) */
+PAPERFORMAT PaperFormat[] = {
+/* code, X size,         Y size,         X offset,      Y offset,       Form Length,    Physical Y offset*/
+{LETTER, HPAGESIZE,      VPAGESIZE,      HOFFSET,       VOFFSET,        VPAGESIZE,      VOFFSET - RIBBON_OFFSET,        },
+{DINA4,  DINA4_HPAGESIZE,DINA4_VPAGESIZE,DINA4_HOFFSET, DINA4_VOFFSET,  DINA4_VPAGESIZE,DINA4_VOFFSET - RIBBON_OFFSET,  },
+{FANFOLD,FANF_HPAGESIZE, FANF_VPAGESIZE, FANF_HOFFSET,  FANF_VOFFSET,   FANF_VPAGESIZE, FANF_VOFFSET - RIBBON_OFFSET,   },
+{LETTER, VPAGESIZE,      HPAGESIZE,      VOFFSET,       HOFFSET,        VPAGESIZE,      VOFFSET - RIBBON_OFFSET,        },
+{DINA4,  DINA4_VPAGESIZE,DINA4_HPAGESIZE,DINA4_VOFFSET, DINA4_HOFFSET,  DINA4_VPAGESIZE,DINA4_VOFFSET - RIBBON_OFFSET,  },
+{FANFOLD,FANF_VPAGESIZE, FANF_HPAGESIZE, FANF_VOFFSET,  FANF_HOFFSET,   FANF_VPAGESIZE, FANF_VOFFSET - RIBBON_OFFSET,   },
+};
+
+GRAPHRESET    reset = { '\033', 'E', '\033', 'S','\0','\0','\0','\0','\0'};
+    /* back in Elite mode */
+
+
+/* NOTE: DELY structure is different for CITOH printers */
+/* escape sequence to move by cnt pixels vertically */
+#define LINESP_CHAR 'T'
+DELY dely = { '\033', LINESP_CHAR, '0','0', 10, 5, 2};
+
+ESCAPECODE escapecode =
+        {
+            {   "",                     0   },  /* italic_on;   */
+            {   "",                     0   },  /* italic_off;  */
+            {   "\033!",                2   },  /* bold_on      */
+            {   "\033\"",               2   },  /* bold_off     */
+            {   "\033X",                2   },  /* underl_on;   */
+            {   "\033Y",                2   },  /* underl_off;  */
+            {   "\015",	                1   },  /* cr;          */
+            {   "\033E",                2   },  /* compress_on; */
+            {   "\033E",                2   },  /* pica_on;     */
+            {   "\033E",                2   },  /* elite_on;    */
+        };
+
+DEVICEHDR land_device =
+        {
+                DEV_LAND,
+                {
+                0,
+                PG_DOWN/MAXBAND,
+                PG_ACROSS,
+                PG_DOWN/MAXBAND/8,
+                1,
+                1,
+                0,
+                PG_DOWN/MAXBAND/8*PG_ACROSS,
+                0,0,0,0,0,0
+                },
+                &PaperFormat[MAXPAPERFORMAT],
+                0,0,0,0,0,0,0,0,0,0
+        };
+
+DEVICEHDR port_device =
+        {
+                DEV_PORT,
+                {
+                0,
+                PG_ACROSS,
+                PG_DOWN/MAXBAND,
+                PG_ACROSS/8,
+                1,
+                1,
+                0,
+                PG_DOWN/MAXBAND/8*PG_ACROSS,
+                0,0,0,0,0,0
+                },
+                PaperFormat,
+                0,0,0,0,0,0,0,0,0,0
+        };
+
+COUNTRYESCAPE countryesc = {'\033','7','n','c','\033','7','\0'};
+
+DEVICESPEC DeviceSpec[SPECIALDEVICECNT] =
+    {
+        {"C-Itoh 8510A", LOSES_FF },	/* ??????? */
+    };
+

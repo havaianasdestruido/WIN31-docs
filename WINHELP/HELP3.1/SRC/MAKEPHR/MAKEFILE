@@ -1,0 +1,119 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Makephr Utility
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#		     New makefile stuff 27-Feb-1990 LeoN
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: makephr.def
+!ENDIF
+
+# MAKEPHROBJ_OS2 - object files which make up the os2 btree
+#
+MAKEPHROBJ_OS2 =   $(OS2LIBDIR)\makephr.obj\
+		   $(OS2LIBDIR)\phrase.obj\
+		   $(OS2LIBDIR)\club.obj\
+		   $(OS2LIBDIR)\backend.obj\
+		   $(OS2LIBDIR)\slice.obj
+
+!IFDEF PROJECT
+# targets
+#
+makephr.def:	makephr
+
+makephr:  makephr.os2
+
+makephr.os2:  environ $(OS2LIBDIR)\makephr.lib
+
+
+$(OS2LIBDIR)\makephr.lib: $(MAKEPHROBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+!ENDIF
+
+# object file dependencies & non-standard build commands
+#
+$(MAKEPHROBJ_OS2):	 $(MAKEPHR)\_makephr.h
+$(OS2LIBDIR)\club.obj:	 $(MAKEPHR)\phrase.h
+$(OS2LIBDIR)\phrase.obj: $(MAKEPHR)\phrase.h
+
+# inference rules
+#
+{$(MAKEPHR)}.c{$(OS2LIBDIR)}.obj:
+	cd $(MAKEPHR)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+!IFDEF CLEAN
+# cleaning target
+#
+makephr.def:	makephr.cln
+
+makephr.cln:
+    -$(COMSPEC) /c <<mkpclean.$(BAT)
+del $(OS2LIBDIR)\makephr.lib
+del $(MAKEPHROBJ_OS2: =^
+del )
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+# This tool builds, but does not run. 25-May-1990 leon
+#
+makephr.def:	makephr.tls
+
+makephr.tls: $(BINDIR)\makephrp.exe
+
+$(BINDIR)\makephrp.exe: $(OS2LIBDIR)\phrmain.obj $(OS2LIBDIR)\makephr.lib $(OS2LIBDIR)\megasort.lib $(OS2LIBDIR)\os2layer.lib
+	$(LINK) @<<
+$(OS2LIBDIR)\phrmain.obj
+$(BINDIR)\makephrp.exe
+nul
+llibcep/nod os2.lib $(OS2LIBDIR)\makephr.lib $(OS2LIBDIR)\megasort.lib $(OS2LIBDIR)\os2layer.lib
+nul
+<<
+	bind $(BINDIR)\makephrp.exe
+	markexe windowcompat $(BINDIR)\makephrp.exe
+
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+makephr.def:	makephr.tst
+
+makephr.tst:
+	@echo makephr: currently no makephr tests
+!ENDIF

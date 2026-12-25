@@ -1,0 +1,17 @@
+;
+;	-	-	-	-	-	-	-	-	-
+;
+;	Trashed:	AX, CX, DI, SI, FLAGS.
+;
+;	Must preserve:	DX, BX.
+;
+COMPARE	MACRO
+	mov	cx, -1
+	repne	scasb		; compute length of "dst"
+	not	cx		; CX = strlen(dst)+1
+	sub	di, cx		; restore ES:DI = dst
+	repe	cmpsb		; compare while equal, at most length of "dst"
+ENDM
+;
+;	-	-	-	-	-	-	-	-	-
+;

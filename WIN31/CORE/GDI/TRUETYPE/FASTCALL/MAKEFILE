@@ -1,0 +1,9 @@
+goal:   fcall.reg
+
+fcall.reg:      fcall.asm
+        awk "/PROC/,/Line/ {print $0}" < fcall.asm > fcall.reg
+
+fcall.asm:      fcall.c
+        cl -c -Gs -Fa fcall.c
+        del fcall.obj
+

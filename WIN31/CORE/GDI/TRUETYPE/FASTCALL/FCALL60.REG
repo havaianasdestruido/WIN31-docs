@@ -1,0 +1,116 @@
+_main	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	di
+	push	si
+; Line 14
+@fi	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	ax
+	push	di
+	push	si
+;	register ax = a
+; Line 18
+@fii	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	dx
+	push	ax
+	push	di
+	push	si
+;	register ax = a
+;	register dx = b
+; Line 23
+@fl	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	dx
+	push	ax
+	push	di
+	push	si
+;	register dx:ax = l
+; Line 28
+@fiii	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	bx
+	push	dx
+	push	ax
+	push	di
+	push	si
+;	register ax = a
+;	register dx = b
+;	register bx = c
+; Line 33
+@fil	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	ax
+	push	di
+	push	si
+;	register ax = a
+;	l = 4
+; Line 38
+@fli	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	bx
+	push	dx
+	push	ax
+	push	di
+	push	si
+;	register dx:ax = l
+;	register bx = a
+; Line 43
+@ff	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	di
+	push	si
+;	a = 4
+; Line 48
+@ffss	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	dx
+	push	ax
+	push	di
+	push	si
+;	a = 4
+;	register ax = b
+;	register dx = c
+; Line 53
+@fsfs	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	dx
+	push	ax
+	push	di
+	push	si
+;	register ax = a
+;	b = 4
+;	register dx = c
+; Line 58
+@ffs	PROC NEAR
+	push	bp
+	mov	bp,sp
+	sub	sp,0
+	push	dx
+	push	ax
+	push	di
+	push	si
+;	register ax = a
+;	register dx = b
+;	c = 4
+; Line 63

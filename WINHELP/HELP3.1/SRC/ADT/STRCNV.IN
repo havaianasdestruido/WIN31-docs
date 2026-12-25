@@ -1,0 +1,96 @@
+Octal test 1
+07
+Octal test 2
+077
+Octal test 3
+001
+Hex test 1
+0xA
+Hex test 2
+0xF
+Hex test 3
+0XAAF
+Decimal test 1
+7
+Decimal test 2
+77
+Limit (Decimal 16 bits) 1
+-32767
+Limit (Decimal 16 bits) 2
+-32768
+Limit (Decimal 16 bits) 3
+-32769
+Limit (Decimal 16 bits) 4
+32767
+Limit (Decimal 16 bits) 5
+32768
+Limit (Decimal 16 bits) 6
+65535
+Limit (Decimal 16 bits) 7
+65536
+Limit (Decimal 16 bits) 8
+-1
+Limit (Decimal 32 bits) 1
+-2147483647
+Limit (Decimal 32 bits) 2
+-2147483648
+Limit (Decimal 32 bits) 3
+-2147483649
+Limit (Decimal 32 bits) 4
+2147483647
+Limit (Decimal 32 bits) 5
+2147483648
+Limit (Decimal 32 bits) 6
+4294967295
+Limit (Decimal 32 bits) 7
+4294967296
+Limit (Decimal 32 bits) 1
+-2147483647
+Limit (Decimal 32 bits) 2
+-2147483648
+Limit (Decimal 32 bits) 3
+-2147483649
+Limit (Decimal 32 bits) 4
+2147483647
+Limit (Decimal 32 bits) 5
+2147483648
+Limit (Decimal 32 bits) 6
+4294967295
+Limit (Decimal 32 bits) 7
+4294967296
+Error 1 (Empty string)
+
+Error 2 (Bad character)
+/
+Error 3 (Bad character)
+:
+Error 4 (Bad character)
+@
+Error 5 (Bad character)
+[
+Error 6 (Bad character)
+{
+Error 7 (Bad character)
+Ž
+Error 8 (Bad character)
+A
+Error 9 (Bad character)
+a
+Error 10 (Bad characters)
+!#$%&
+Error 11 (Octal out of range)
+078
+Error 12 (Octal out of range)
+01A
+Error 13 (Octal out of range)
+04a
+Error 14 (Octal out of range)
+01/
+Error 11 (Hex out of range)
+0xG
+Error 12 (Hex out of range)
+0x/
+Error 13 (Hex out of range)
+0xg
+Quitting
+q

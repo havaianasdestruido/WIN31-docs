@@ -1,0 +1,108 @@
+#-------------------------------------------------------------
+# 
+# MINI-DRIVER Make file template
+#
+# The follwing entries should updated
+#-------------------------------------------------------------
+#
+#-------------------------------------------------------------
+# Enter the DRV file name (without extention) after DRVNAME =
+#-------------------------------------------------------------
+# DRIVER NAME
+DRVNAME = CANON330
+
+#-------------------------------------------------------------
+# Enter the names of all of the version resource files
+# (with extensions) after RCV =
+#-------------------------------------------------------------
+RCV =   $(DRVNAME).RCV
+
+#-------------------------------------------------------------
+# Enter the names of all of the resident font file names
+# (with extentions) after FONTS =
+#-------------------------------------------------------------
+FONTS=   COUR10.PFM \
+	 COUR12.PFM \
+	 COUR15.PFM \
+	 COUR17.PFM \
+	 COUR20.PFM \
+	 COURPS.PFM \
+	 GOTH10.PFM \
+	 GOTH12.PFM \
+	 GOTH15.PFM \
+	 GOTH17.PFM \
+	 GOTH20.PFM \
+	 GOTHPS.PFM \
+	 PRES10.PFM \
+	 PRES12.PFM \
+	 PRES15.PFM \
+	 PRES17.PFM \
+	 PRES20.PFM \
+	 PRESPS.PFM \
+	 PRES05.PFM \
+	 PRES06.PFM \
+	 COUR05.PFM \
+	 COUR06.PFM \
+	 GOTH05.PFM \
+	 GOTH06.PFM \
+	 SCRP10.PFM \
+	 SCRP12.PFM \
+	 SCRP15.PFM \
+	 SCRP17.PFM \
+	 SCRP20.PFM \
+	 PROMPS.PFM \
+	 OLDW10.PFM \
+	 OLDW12.PFM \
+	 OLDW15.PFM \
+	 OLDW17.PFM \
+	 OLDW20.PFM \
+	 BOLDPS.PFM \
+	 PSYM10.PFM \
+	 PSYM12.PFM \
+	 PSYM15.PFM \
+	 PSYM17.PFM \
+	 PSYM20.PFM \
+	 THESPS.PFM \
+	 OCRA10.PFM \
+	 OCRB10.PFM \
+	 ESSAPS.PFM \
+	 PRET10.PFM \
+	 PRET12.PFM \
+	 PRET15.PFM \
+	 PRET20.PFM \
+	 PRET17.PFM \
+	 ORAT10.PFM \
+	 ORAT12.PFM \
+	 ORAT15.PFM \
+	 ORAT17.PFM \
+	 ORAT20.PFM \
+	 GSYM20.PFM \
+	 GSYM10.PFM \
+	 GSYM12.PFM \
+	 GSYM15.PFM \
+	 GSYM17.PFM \
+
+	
+
+
+#**********************************************************************
+# Do not edit below this line
+#**********************************************************************
+
+all: $(DRVNAME).DRV
+$(DRVNAME).res:    $(DRVNAME).rc $(DRVNAME).GPC $(FONTS) $(RCV)
+    rc -r $(DRVNAME).RC
+
+minidriv.obj:    ..\minidriv.c
+    cl -u -c -Asnw -PLM -Gsw -Oas -Zpe -I. ..\minidriv.c
+
+$(DRVNAME).obj:     $(DRVNAME).c
+    cl -u -c -Asnw -PLM -Gsw -Oas -Zpe -I. $(DRVNAME).c
+
+$(DRVNAME).exe:    $(DRVNAME).obj $(DRVNAME).def minidriv.obj
+    link @$(DRVNAME).lnk
+    mapsym $(DRVNAME)
+
+$(DRVNAME).drv:     $(DRVNAME).res $(DRVNAME).exe
+    rc -30 -v $(DRVNAME)
+    copy $(DRVNAME).exe $(DRVNAME).drv

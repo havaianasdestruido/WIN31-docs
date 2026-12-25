@@ -1,0 +1,92 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR HERC GRABBER
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+#
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#	just make allobj
+#
+!IFDEF	MAKEDOC
+graball:    doc msg
+!ELSE
+graball:    herc.3gr
+!ENDIF
+
+OLDAP	      = ..
+
+GRABVER       = EGA
+
+# Warning level 2 (the default) just generates lots of useless warnings
+# about mismatches between operand and segment sizes, so let's scale it back
+
+WARNINGLEVEL  = 1
+
+LOCALINCS     = -I. -I$(OLDAP)
+RCINC	      = -X -I$(ROOT)\include
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+#	Definitions for grabber DEF file
+GRABDEF = grabber.def
+!ifdef	DBCS
+GRABDEF = d_grab.def
+!endif
+#	Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+WLINKFL = /MAP
+WLIBID	= $(ROOT)\lib
+
+#	Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#	Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#	Definitions for .LIB generation
+IMPLIB = $(TOOLS)\implib
+
+grbherc.res: grbherc.rc .\grabber.rcv ..\..\include\version.h \
+	    ..\..\include\ver.h ..\..\include\common.ver
+	$(RCOMP) $(RCINC) /r $*.rc
+
+
+HERC.3gr herc.3gr: herc.obj hercpnt.obj hercutil.obj $(GRABDEF) \
+	 grbherc.res $(WLIBID)\libw.lib
+	$(WINLINK) herc.obj hercpnt.obj hercutil.obj$(WLINKFL),herc.3gr,herc.map,$(WLIBID)\libw /NOD,$(GRABDEF)
+	$(RCOMP) /31 grbherc.res herc.3gr
+	command /c copy herc.map grabber.map
+	$(MKSYM) grabber
+	command /c copy grabber.sym herc.sym
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+
+herc.obj herc.lst: herc.asm ../statusfl.inc herc.inc \
+	 ..\..\include/vmdaherc.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+
+hercpnt.obj hercpnt.lst: hercpnt.asm ../statusfl.inc herc.inc \
+	 ..\..\include/vmdaherc.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+hercutil.obj hercutil.lst: hercutil.asm ../statusfl.inc herc.inc \
+	 ..\..\include/vmdaherc.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+OBJS =	herc.obj hercpnt.obj hercutil.obj
+
+allobjs: $(OBJS) 

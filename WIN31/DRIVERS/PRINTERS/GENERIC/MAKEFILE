@@ -1,0 +1,22 @@
+generic:  unidrv dmcolor minidriv
+
+unidrv:
+        cd unidrv
+        $(MAKE)
+        cd ..
+
+unitool:
+        cd unitool\src
+        $(MAKE)
+        cd ..\..
+
+dmcolor:
+        cd unidrv\color
+        $(MAKE)
+        cd ..\..
+
+minidriv:
+        cd minidriv
+        $(MAKE)
+        cd ..
+

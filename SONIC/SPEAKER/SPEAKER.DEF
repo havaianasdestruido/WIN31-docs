@@ -1,0 +1,30 @@
+LIBRARY     SPEAKER
+
+DESCRIPTION 'wave:Sound Driver for PC-Speaker'
+
+EXETYPE     WINDOWS
+
+STUB        'WINSTUB.EXE'
+
+CODE        MOVEABLE DISCARDABLE PRELOAD
+DATA        MOVEABLE SINGLE PRELOAD
+
+HEAPSIZE    128
+
+IMPORTS
+            mmDefDriverProc = MMSYSTEM.1104
+
+EXPORTS     
+            WEP
+            DriverProc          @100
+            wodMessage          @101
+
+;           PlayWave            @1
+;           SetMultiplier       @2
+;           GetMultiplier       @3
+;           SetCPUSpeed         @4
+;           GetCPUSpeed         @5
+;           LoadWaveFile        @7
+;           PlayWaveFile        @8
+;           DiscardWaveFile     @9
+;           PlayWaveResource    @10

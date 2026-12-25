@@ -1,0 +1,7 @@
+/* Version Stamping */
+#include "arialb.rcv"
+
+12 FONT arialb08.fnt
+13 FONT arialb10.fnt
+14 FONT arib08bd.fnt
+15 FONT arib10bd.fnt

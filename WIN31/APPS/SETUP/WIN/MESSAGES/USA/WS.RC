@@ -1,0 +1,1371 @@
+
+/* Version Stamping */
+#include "setup.rcv"
+
+#include "windows.h"
+#include "wsrc.h"
+#include "pro.h"
+#include "sudefs.h"
+#include "sbutton.h"
+#include "dateh.h"
+#include "wsindex.h"
+#include "helpcon.h"
+
+#define BMP BITMAP MOVEABLE DISCARDABLE LOADONCALL
+#define ICO ICON   MOVEABLE DISCARDABLE LOADONCALL
+
+#ifdef WINBALL
+#include "wbres.rc"
+#endif
+
+#ifdef WIN2
+    #define dib     bmp
+    #define ic3     ico
+#endif
+
+IDI_SETUP   ICO setup.ico
+printer     ICO printer.ico
+disk        ICO disks04.ico
+harddrive   ICO drive01.ico
+tutor       ICO tutor.ico
+//disk        ICO bmp\floppy.ic3
+
+ID_LOGO     BMP bmp\mssetup.dib      // "Windows Setup"
+#ifdef DEBUG
+ID_TILE     BMP bmp\tile.dib
+#endif
+
+// the new stuff
+
+// use EGA bitmaps as default (lowest res)
+sdos        BMP bmp\ega\EXITDOS.bmp
+reboot      BMP bmp\ega\REBOOT.bmp
+swin        BMP bmp\ega\RESRTWIN.bmp
+
+sdos640x480        BMP bmp\vga\EXITDOS.bmp
+reboot640x480      BMP bmp\vga\REBOOT.bmp
+swin640x480        BMP bmp\vga\RESRTWIN.bmp
+
+sdos1024x768        BMP bmp\8514\EXITDOS.bmp
+reboot1024x768      BMP bmp\8514\REBOOT.bmp
+swin1024x768        BMP bmp\8514\RESRTWIN.bmp
+
+#ifdef DEBUG
+
+ID_MENU menu
+BEGIN
+    POPUP "!"
+   BEGIN
+	    MENUITEM "Debug"            , MENU_DEBUG
+	    MENUITEM "FirstTime"        , MENU_FIRSTTIME
+	    MENUITEM "Fake Copy"        , MENU_DONTCOPY
+	    MENUITEM "386 setup"        , MENU_386
+	    MENUITEM "Net setup"        , MENU_NET
+	    POPUP    "BackDrop"
+	    BEGIN
+		MENUITEM "Solid"        , MENU_SOLID
+		MENUITEM "Wash"         , MENU_WASH
+		MENUITEM "Tiled"        , MENU_TILED
+	    end
+       MENUITEM SEPARATOR
+	    MENUITEM "About..."         , MENU_ABOUT
+	    MENUITEM "Exit"             , MENU_EXIT
+   end
+end
+#endif
+
+
+/*------------------------------ maintain mode stuff ----------------------*/
+
+ID_MAINTAIN MENU
+BEGIN
+    POPUP "&Options"
+   BEGIN
+       MENUITEM "&Change System Settings...",         MENU_CHANGE
+       MENUITEM "&Set Up Applications...",            MENU_INSTALL
+       MENUITEM "&Add/Remove Windows Components...",  MENU_ADD_REMOVE
+       MENUITEM SEPARATOR
+	    MENUITEM "E&xit",            MENU_EXIT
+   END
+
+    POPUP "&Help"
+   BEGIN
+       MENUITEM "&Contents",                    MENU_HELPINDEX
+       MENUITEM "&Search for Help On...",       MENU_HELPSEARCH
+       MENUITEM "&How to Use Help",             MENU_HELPONHELP
+#if 0
+       MENUITEM SEPARATOR
+       MENUITEM "&Online Documents...",   MENU_HELPONLINE
+#endif
+       MENUITEM SEPARATOR
+       MENUITEM "&About Setup...",              MENU_ABOUT
+   END
+END
+
+DLG_MAINTAIN DIALOG LOADONCALL MOVEABLE DISCARDABLE 3, 15, 220, 46
+FONT 8 "Helv"
+CAPTION "dialog.caption"
+STYLE WS_CAPTION | WS_DLGFRAME | WS_POPUP | WS_SYSMENU | WS_MINIMIZEBOX
+MENU ID_MAINTAIN
+BEGIN
+    CONTROL "Display:", ID_NULL, "static", SS_LEFT | WS_CHILD, 10, 4, 50, 8
+    CONTROL "", ID_DISPLAY, "static", SS_NOPREFIX | SS_LEFT | WS_CHILD, 65, 4, 150, 8
+    CONTROL "Keyboard:", ID_NULL, "static", SS_LEFT | WS_CHILD, 10, 14, 50, 8
+    CONTROL "", ID_KEYBOARD,"static", SS_NOPREFIX | SS_LEFT | WS_CHILD, 65, 14, 150, 8
+    CONTROL "Mouse:", ID_NULL, "static", SS_LEFT | WS_CHILD, 10, 24, 50, 8
+    CONTROL "", ID_MOUSE,   "static", SS_NOPREFIX | SS_LEFT | WS_CHILD, 65, 24, 150, 8
+    CONTROL "Network:", ID_NULL, "static", SS_LEFT | WS_CHILD, 10, 34, 50, 8
+    CONTROL "", ID_NETWORK, "static", SS_NOPREFIX | SS_LEFT | WS_CHILD, 65, 34, 150, 8
+END
+
+DLG_CHANGESET DIALOG LOADONCALL MOVEABLE DISCARDABLE 44, 30, 250, 95
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Change System Settings"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_CHANGESET)
+    LTEXT           "&Display:", ID_NULL, 10, 7, 40, 10
+    COMBOBOX        ID_DISPLAY, 55, 5, 190, 66, CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Keyboard:", ID_NULL, 10, 22, 40, 10
+    COMBOBOX        ID_KEYBOARD, 55, 20, 190, 66, CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Mouse:", ID_NULL, 10, 37, 40, 10
+    COMBOBOX        ID_MOUSE, 55, 35, 190, 66, CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Network:", ID_NULL, 10, 52, 40, 10
+    COMBOBOX        ID_NETWORK, 55, 50, 190, 66, CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK", ID_OK, 66, 70, 50, 16
+    PUSHBUTTON      "Cancel", ID_CANCEL, 128, 70, 50, 16
+    PUSHBUTTON      "&Help", ID_HELP, 190, 70, 50, 16
+END
+
+DLG_GETOEMPATH DIALOG LOADONCALL MOVEABLE DISCARDABLE 46, 24, 204, 78
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+BEGIN
+    ICON            "Disk", ID_NULL, 6,4, 16,16
+    LTEXT           "",ID_STATUS1, 30, 4, 172, 8, NOT WS_GROUP
+    LTEXT           "hardware manufacturer. If the files can be found at a different location, for example, on another drive, type a new path to the files below.", 
+		    ID_NULL, 30, 12, 172, 26, NOT WS_GROUP
+    EDITTEXT        ID_EDIT1, 8, 44, 188, 12, ES_UPPERCASE
+    DEFPUSHBUTTON   "OK", ID_OK, 116, 62, 32, 12
+    PUSHBUTTON      "Cancel", ID_CANCEL, 160, 62, 32, 12
+END
+
+DLG_GETOEMDRV DIALOG LOADONCALL MOVEABLE DISCARDABLE 48, 44, 223, 90
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Change System Settings"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_GETOEMDRV)
+    LTEXT           "", ID_STATUS1, 7, 6, 209, 17, NOT WS_GROUP
+    LISTBOX         ID_LB_OEM, 8, 26, 204, 41, LBS_SORT | WS_VSCROLL
+    DEFPUSHBUTTON   "OK", ID_OK, 70, 72, 38, 12
+    PUSHBUTTON      "Cancel", ID_CANCEL, 122, 72, 38, 12
+    PUSHBUTTON      "&Help", ID_HELP, 174, 72, 38, 12
+END
+
+DLG_CONFLICT DIALOG LOADONCALL MOVEABLE DISCARDABLE 52, 38, 190, 66
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Change System Settings"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_OLDNEW_DRIVER)
+    ICON            32514, ID_NULL, 8, 14, 16, 21
+    LTEXT           "", ID_STATUS1, 36, 8, 136, 32, SS_NOPREFIX
+    DEFPUSHBUTTON   "Cu&rrent", ID_NO, 6, 50, 38, 14, WS_GROUP
+    PUSHBUTTON      "&New", ID_YES, 52, 50, 38, 14, WS_GROUP
+    PUSHBUTTON      "Cancel", ID_CANCEL, 98, 50, 38, 14, WS_GROUP
+    PUSHBUTTON      "&Help", ID_HELP, 146, 50, 38, 14, WS_GROUP
+END
+
+DLG_CONFIRM DIALOG LOADONCALL MOVEABLE DISCARDABLE 72, 48, 220, 74
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Confirm Option Delete"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_CONFIRM)
+    DEFPUSHBUTTON   "&No", ID_NO, 114, 56, 40, 14
+    PUSHBUTTON      "&Yes", ID_YES, 12, 56, 40, 14
+    PUSHBUTTON      "Yes to &All", ID_YES_ALL, 62, 56, 40, 14
+    PUSHBUTTON      "Cancel", ID_CANCEL, 166, 56, 40, 14
+    ICON            32516, ID_NULL, 10, 8, 18, 20
+    LTEXT           "Do you want to delete ", ID_STATUS1, 38, 16, 180, 24
+END
+
+
+DLG_CUSTOMIZE DIALOG 17,20, 312,200
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_CUSTOMIZE_FILES)
+
+    LISTBOX         ID_LB_UNINSTALLED, 1,1, 10,8, WS_VSCROLL | NOT WS_TABSTOP | 
+		    NOT WS_GROUP | NOT WS_VISIBLE
+    LISTBOX         ID_LB_INSTALLED, 1,1, 10,8, WS_VSCROLL | NOT WS_TABSTOP | 
+		    NOT WS_GROUP | NOT WS_VISIBLE
+    LTEXT           "", ID_REQUIRED_KB, 1,1,  36,8, NOT WS_VISIBLE
+
+    LTEXT           "To install files, select files on the left, then choose Add.",
+		    ID_NULL, 8,8, 270,8
+    LTEXT           "To remove files, select files on the right, then choose Remove.",
+		    ID_NULL, 8,20, 270,8
+    LTEXT           "When finished selecting, choose OK.", 
+		    ID_NULL, 8,32, 270,8
+
+    DEFPUSHBUTTON   "OK",     ID_OK,    250, 8, 54,14, WS_GROUP
+    PUSHBUTTON      "Cancel", ID_CANCEL,250,26, 54,14
+    PUSHBUTTON      "&Help",   ID_HELP,  250,44, 54,14
+
+    ICON            "disk", ID_NULL, 12,66, 18,20
+    LTEXT           "Do &not install these files:",
+		    ID_NOT_INSTALL, 38,66, 50,16
+    LISTBOX         ID_LB_UNINSTALL_VIEW, 8,90, 120,68, LBS_SORT | LBS_NOTIFY
+		    LBS_MULTIPLESEL | WS_VSCROLL | WS_TABSTOP | WS_GROUP
+
+    RTEXT           "0", ID_U_NUMSELECTED,         4,162, 10,8
+    RTEXT           "file(s) selected:", ID_NULL, 18,162, 50,8
+    RTEXT           "0", ID_U_SELECTEDKB,         68,162, 36,8
+    LTEXT           "Bytes", ID_NULL,            108,162, 25,8
+
+    ICON            "harddrive", ID_NULL, 188,66, 18,20
+    LTEXT           "&Install these files on the hard disk:",
+		    ID_DO_INSTALL, 214,66, 60,16
+    LISTBOX         ID_LB_INSTALLED_VIEW, 184,90, 120,68, LBS_SORT | LBS_NOTIFY
+		    LBS_MULTIPLESEL | WS_VSCROLL | WS_TABSTOP
+    RTEXT           "0", ID_I_NUMSELECTED,        180,162, 10,8
+    RTEXT           "file(s) selected:", ID_NULL, 194,162, 50,8
+    RTEXT           "0", ID_I_SELECTEDKB,         244,162, 36,8
+    LTEXT           "Bytes", ID_NULL,             284,162, 25,8
+
+    PUSHBUTTON      "   &Add   -->",ID_ADD,    132,96,  48,14, WS_GROUP
+    PUSHBUTTON      " &Remove  <--",ID_REMOVE, 132,114, 48,14
+    PUSHBUTTON      " A&dd All -->",ID_ADD_ALL,132,132, 48,14
+
+    RTEXT           "Total Disk Space Required:", ID_NULL, 144,178, 100,8
+    RTEXT           "", ID_REQUIRED_KB_VIEW,               244,178,  36,8
+    LTEXT           "Bytes", ID_NULL,                      284,178,  25,8
+END
+
+
+DLG_ADD_REMOVE DIALOG 49,18, 290,220
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_ADDREMOVE_FIRSTTIME)
+    ICON            IDI_SETUP, ID_NULL, 8,8, 16,17
+    LTEXT           "The following optional groups of files (components) can be installed on your system.", 
+		    ID_NULL, 36,8, 190,16
+    LTEXT           "To remove a component, clear its checkbox.", 
+		    ID_NULL, 36,28, 190,8
+    LTEXT           "To install a component, check its checkbox.", 
+		    ID_NULL, 36,40, 190,8
+    LTEXT           "To remove or install specific files within a component, choose Files... for that component.", 
+		    ID_NULL, 36,52, 190,16
+
+    DEFPUSHBUTTON   "C&ontinue",  ID_OK,     235,8,  50,15, WS_GROUP
+    PUSHBUTTON      "&Help",      ID_HELP,   235,27, 50,15, NOT WS_TABSTOP
+    PUSHBUTTON      "E&xit Setup",ID_EXIT,   235,46, 50,15, NOT WS_TABSTOP
+
+    LTEXT           "Component", ID_NULL, 25,90, 46,8
+    CONTROL         "", ID_NULL, "Static", SS_BLACKRECT,  25,99, 46,1
+    CONTROL         "Readme &Files",      ID_README,      "button", 
+		    BS_3STATE | WS_TABSTOP | WS_GROUP, 26,105,  75,10 
+    CONTROL         "&Accessories",       ID_ACCESSORIES, "button", 
+		    BS_3STATE, 26,119, 75,10 
+    CONTROL         "&Games",             ID_GAMES,       "button", 
+		    BS_3STATE, 26,133, 75,10 
+    CONTROL         "Screen &Savers",     ID_SAVERS,      "button", 
+		    BS_3STATE, 26,147, 75,10 
+    CONTROL         "&Wallpapers, Misc.", ID_WALLPAPER,   "button", 
+		    BS_3STATE, 26,161, 75,10 
+
+    LTEXT           "Bytes Used", ID_NULL, 109,90, 46,8
+    CONTROL         "", ID_NULL, "Static", SS_BLACKRECT, 109,99, 46,1
+    RTEXT           "", ID_README_KB,      110,106, 40,8
+    RTEXT           "", ID_ACCESSORIES_KB, 110,120, 40,8
+    RTEXT           "", ID_GAMES_KB,       110,134, 40,8
+    RTEXT           "", ID_SAVERS_KB,      110,148, 40,8
+    RTEXT           "", ID_WALLPAPER_KB,   110,162, 40,8
+    CONTROL         "", ID_NULL, "Static", SS_BLACKRECT, 109,175, 46,1
+
+    LTEXT           "Add/Remove Individual Files...", ID_NULL, 171,82, 58,16
+    CONTROL         "", ID_NULL, "Static", SS_BLACKRECT, 171,99, 58,1
+    PUSHBUTTON      "Files...", ID_CUSTOM_README,     181,104, 34,12
+    PUSHBUTTON      "Files...", ID_CUSTOM_ACCESSORIES,181,118, 34,12, NOT WS_TABSTOP
+    PUSHBUTTON      "Files...", ID_CUSTOM_GAMES,      181,132, 34,12, NOT WS_TABSTOP
+    PUSHBUTTON      "Files...", ID_CUSTOM_SAVERS,     181,146, 34,12, NOT WS_TABSTOP
+    PUSHBUTTON      "Files...", ID_CUSTOM_WALLPAPER,  181,160, 34,12, NOT WS_TABSTOP
+
+    RTEXT           "Total Disk Space Required:", ID_NULL, 8,184, 100,8
+    RTEXT           "", ID_REQUIRED_KB,                  110,184,  40,8
+    LTEXT           "Bytes", ID_NULL,                    159,184,  24,8
+
+    RTEXT           "Disk Space Available:", ID_NULL, 8,198, 100,8
+    RTEXT           "", ID_AVAILABLE_KB,            110,198,  40,8
+    LTEXT           "Bytes", ID_NULL,               159,198,  24,8
+END
+
+
+DLG_ADD_REMOVE_MAINT DIALOG 49,18, 290,232
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_ADDREMOVE_MAINT)
+    ICON            IDI_SETUP, ID_NULL, 8,8, 16,17
+    LTEXT           "The following optional groups of files (components) are installed on your system.", 
+		    ID_CUSTOMIZE_MSG, 36,8, 190,16
+    LTEXT           "To remove a component, clear its checkbox.", 
+		    ID_NULL, 36,28, 190,8
+    LTEXT           "To install a component, check its checkbox.", 
+		    ID_NULL, 36,40, 190,8
+    LTEXT           "To remove or install specific files within a component, choose Files... for that component.", 
+		    ID_NULL, 36,52, 190,16
+
+    DEFPUSHBUTTON   "OK",  ID_OK,     235,8,  50,15, WS_GROUP
+    PUSHBUTTON      "Cancel",    ID_CANCEL, 235,27, 50,15, NOT WS_TABSTOP
+    PUSHBUTTON      "&Help",      ID_HELP,   235,46, 50,15, NOT WS_TABSTOP
+
+    LTEXT           "Component", ID_NULL, 40,90, 70,8
+    CONTROL         "", ID_NULL, "Static", SS_BLACKRECT,  40,99, 70,1
+    CONTROL         "Readme &Files",      ID_README,      "button", 
+		    BS_3STATE | WS_TABSTOP | WS_GROUP, 41,105,  75,10 
+    CONTROL         "&Accessories",       ID_ACCESSORIES, "button", 
+		    BS_3STATE, 41,119, 75,10 
+    CONTROL         "&Games",             ID_GAMES,       "button", 
+		    BS_3STATE, 41,133, 75,10 
+    CONTROL         "Screen &Savers",     ID_SAVERS,      "button", 
+		    BS_3STATE, 41,147, 75,10 
+    CONTROL         "&Wallpapers, Misc.", ID_WALLPAPER,   "button", 
+		    BS_3STATE, 41,161, 75,10 
+
+    LTEXT           "Bytes Used", ID_NULL, 124,90, 46,8
+    CONTROL         "", ID_NULL, "Static", SS_BLACKRECT, 124,99, 46,1
+    RTEXT           "", ID_README_KB,      125,106, 40,8
+    RTEXT           "", ID_ACCESSORIES_KB, 125,120, 40,8
+    RTEXT           "", ID_GAMES_KB,       125,134, 40,8
+    RTEXT           "", ID_SAVERS_KB,      125,148, 40,8
+    RTEXT           "", ID_WALLPAPER_KB,   125,162, 40,8
+
+    LTEXT           "Add/Remove Individual Files...", ID_NULL, 186,82, 58,16
+    CONTROL         "", ID_NULL, "Static", SS_BLACKRECT, 186,99, 58,1
+    PUSHBUTTON      "Files...", ID_CUSTOM_README,     196,104, 34,12
+    PUSHBUTTON      "Files...", ID_CUSTOM_ACCESSORIES,196,118, 34,12, NOT WS_TABSTOP
+    PUSHBUTTON      "Files...", ID_CUSTOM_GAMES,      196,132, 34,12, NOT WS_TABSTOP
+    PUSHBUTTON      "Files...", ID_CUSTOM_SAVERS,     196,146, 34,12, NOT WS_TABSTOP
+    PUSHBUTTON      "Files...", ID_CUSTOM_WALLPAPER,  196,160, 34,12, NOT WS_TABSTOP
+
+    RTEXT           "Disk Space Currently Used by Components:", 
+                    ID_NULL, 20,184, 180,8
+    RTEXT           "", ID_CURR_USED_KB,205,184,  40,8
+    LTEXT           "Bytes", ID_NULL,   250,184,  24,8
+
+    RTEXT           "", ID_STATUS0,       8,198, 192,8
+    RTEXT           "", ID_REQUIRED_KB, 205,198,  40,8
+    LTEXT           "Bytes", ID_NULL,   250,198,  24,8
+
+    RTEXT           "Total Available Disk Space:", 
+                    ID_NULL, 20,212, 180,8
+    RTEXT           "", ID_AVAILABLE_KB,205,212,  40,8
+    LTEXT           "Bytes", ID_NULL,   250,212,  24,8
+END
+
+
+DLG_OPTIONS DIALOG 70, 60, 280, 137
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_WINSETUP)
+    ICON            IDI_SETUP, ID_NULL, 4,4, 18,20
+    LTEXT           "Setup will perform each optional task shown below with an \x22X\x22 in its check box.",
+		    ID_NULL, 33,13, 195,20, NOT WS_GROUP
+    LTEXT           "To perform the selected tasks, choose Continue or press ENTER.",
+		    ID_NULL, 33,33, 195,20, NOT WS_GROUP
+    LTEXT           "To change a selection, clear or select its check box, and then choose Continue or press ENTER.",
+		    ID_NULL, 33,53, 195,20, NOT WS_GROUP
+    LTEXT           "(To set up all components, clear this check box.)",
+		    ID_NULL, 52,88, 174,10, NOT WS_GROUP
+    CHECKBOX        "Set Up Only &Windows Components You Select",
+		    ID_CUSTOMIZE_OPT, 
+		    44,77,  184,10, BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP
+    CHECKBOX        "Set Up &Printers",
+		    ID_PRINTERS_OPT,
+		    44,100, 184,10, BS_AUTOCHECKBOX | WS_TABSTOP
+    CHECKBOX        "Set Up &Applications Already on Hard Disk(s)", 
+		    ID_APPS_OPT,
+		    44,115, 184,10, BS_AUTOCHECKBOX | WS_TABSTOP
+    DEFPUSHBUTTON   "C&ontinue",   ID_OK,  232,  10, 44,16, WS_GROUP
+    PUSHBUTTON      "&Help",       ID_HELP,232,  92, 44,16,
+    PUSHBUTTON      "E&xit Setup", ID_EXIT,232, 112, 44,16,
+END
+
+DLG_ABOUT DIALOG LOADONCALL MOVEABLE DISCARDABLE 23, 17, 160, 76
+FONT 8 "Helv"
+CAPTION "About Setup"
+STYLE WS_BORDER | WS_CAPTION | DS_MODALFRAME | WS_SYSMENU | WS_POPUP
+BEGIN
+    CONTROL "[6,5+~W)$=3r~J/::~R=09%r~Q539~[/299", ID_EDIT, "static", SS_LEFT | WS_GROUP | WS_CHILD, 0, -10,  144, 8
+    CONTROL "Microsoft Windows", ID_TEXT, "static", SS_CENTER | WS_GROUP | WS_CHILD, 0, 5,  159, 8
+    CONTROL "Setup", ID_TEXT, "static", SS_CENTER | WS_GROUP | WS_CHILD, 0, 15,  159, 8
+    CONTROL "Version 3.1",    -1, "static", SS_CENTER | WS_GROUP | WS_CHILD, 0, 34, 159, 8
+    CONTROL "Copyright © 1985-1992 Microsoft Corp.", -1, "static", SS_CENTER | WS_GROUP | WS_CHILD, 0, 47, 159, 9
+    CONTROL IDI_SETUP, -1, "static", SS_ICON | WS_CHILD, 3, 15, 16, 17
+    CONTROL "OK", ID_OK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 64, 59, 32, 14
+END
+
+DLG_PRINTERS DIALOG LOADONCALL MOVEABLE DISCARDABLE 23, 17, 160, 63
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_BORDER
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+BEGIN
+    DEFPUSHBUTTON   "&Yes", ID_OK,     30, 44, 32, 14
+    PUSHBUTTON      "&No",  ID_CANCEL, 94, 44, 32, 14
+    ICON            "printer", ID_NULL, 6,6, 18,20
+    LTEXT           "Would you like to install printer drivers now?", ID_NULL, 38, 14, 110, 20
+END
+
+DLG_CONFIGSYS DIALOG LOADONCALL MOVEABLE DISCARDABLE 44, 22, 255, 96
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_CONFIGSYS)
+    LTEXT           "", ID_STATUS1, 10, 5, 180, 35, NOT WS_GROUP
+    LTEXT           "Setup can:", ID_NULL, 10, 44, 120, 8, NOT WS_GROUP
+    DEFPUSHBUTTON   "C&ontinue", ID_OK, 198, 6, 50, 16, WS_GROUP
+    PUSHBUTTON      "&Help", ID_HELP, 198, 26, 50, 16, WS_GROUP
+    PUSHBUTTON      "E&xit Setup", ID_EXIT, 198, 46, 50, 16, WS_GROUP
+    RADIOBUTTON     "make all modifications for you", ID_MODIFY, 20, 54, 170, 10, WS_GROUP | WS_TABSTOP
+    RADIOBUTTON     "let you review and edit changes, before modifications are made", ID_REVIEW, 20, 66, 232, 10
+    RADIOBUTTON     "let you make the modifications later", ID_NOMODIFY, 20, 78, 170, 10
+END
+
+DLG_FORCEDALTWRITE DIALOG LOADONCALL MOVEABLE DISCARDABLE 21,28, 280,194
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+BEGIN
+    LTEXT           "Setup did not modify your %s for one of the following reasons:", 
+                    ID_STATUS0,  8,8,  264,16
+    LTEXT           "Your system startup drive has been modified by a disk-compression utility.",
+                    ID_NULL,    16,28, 264,16
+    LTEXT           "The drive on which you are setting up Windows is not a local fixed disk or has been modified by a disk-compression utility.", 
+                    ID_NULL,    16,44, 264,24
+    LTEXT           "Your CONFIG.SYS file contains references to block device drivers.", 
+                    ID_NULL,    16,68, 264,16
+    LTEXT           "Setup was unable to copy the neccessary device-driver file(s) to your hard disk.", 
+                    ID_NULL,    16,84, 264,16
+    LTEXT           "", 
+                    ID_STATUS1,  8,104, 264,32
+    LTEXT           "You will need to make the proposed changes to your %s yourself after setting up Windows. See the SETUP.TXT file on Windows Disk 1 for more information.",
+                    ID_STATUS2, 8,140, 264,24
+    PUSHBUTTON      "OK", ID_OK, 115,172, 50,14
+END
+
+
+DLG_INSERTDISK DIALOG LOADONCALL MOVEABLE DISCARDABLE 60,34, 215,103
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Windows Setup"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    ICON            "Disk", ID_NULL, 5,7, 18,21
+    LTEXT           "", ID_TEXT, 30,7, 180,16, NOT WS_GROUP
+    LTEXT           "If the files on this disk can be found at a different location, for example, on another drive, type a new path to the file below.", 
+		    ID_NULL, 30,27, 180,32
+    EDITTEXT        ID_EDIT, 10,63, 195,12, ES_UPPERCASE | ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", ID_OK, 25,83, 45,14
+    PUSHBUTTON      "Cancel", ID_CANCEL, 85,83, 45,14
+    PUSHBUTTON      "E&xit Setup", ID_EXIT, 145,83, 45,14
+END
+
+DLG_EXPRESSINSERTDISK DIALOG 76,28, 193,108
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_EXPRESS_INSERTDISK)
+    ICON            "disk", ID_NULL, 10,10, 18,20
+    CTEXT           "Please Insert the disk labeled", ID_NULL, 40,12, 143,8
+    CTEXT           "", ID_STATUS0, 40,26, 143,8, SS_NOPREFIX
+    CTEXT           "", ID_STATUS1, 40,40, 143,8, SS_NOPREFIX
+    LTEXT           "Press ENTER or choose Continue when ready.", 
+		    ID_NULL,        10,62, 171,8
+    PUSHBUTTON      "C&ontinue", ID_OK,  16,85, 47,14
+    PUSHBUTTON      "E&xit",   ID_EXIT,  73,85, 47,14
+    PUSHBUTTON      "&Help",   ID_HELP, 130,85, 47,14
+END
+
+DLG_COPYERROR DIALOG 79, 58, 189, 60
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "File Copy Error"
+FONT 8, "Helv"
+BEGIN
+    CTEXT           "",ID_STATUS1, 1, 5, 187, 34, NOT WS_GROUP
+    DEFPUSHBUTTON   "&Retry", ID_RETRY,  36,  43, 36, 14
+    PUSHBUTTON      "&Skip",  ID_IGNORE, 75,  43, 36, 14
+    PUSHBUTTON      "E&xit",  ID_EXIT,  114, 43, 36, 14
+END
+
+DLG_EXITMAINT DIALOG LOADONCALL MOVEABLE DISCARDABLE 46,22, 212,92
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "dialog.exit"
+FONT 8, "Helv"
+BEGIN
+    ICON          IDI_SETUP, ID_NULL, 8,8, 20,23
+    LTEXT         "You need to restart Windows so that the changes you made will take effect. Do not press CTRL+ALT+DEL to restart Windows -- This will result in data loss.",
+                  ID_NULL, 36,8,  170,32
+    CTEXT         "Restart Windows now?",                              
+                  ID_NULL, 8,48, 194,8
+    DEFPUSHBUTTON "&Restart Windows", ID_SWIN,  28,69, 71,14
+    PUSHBUTTON    "&Continue",        ID_OK,   113,69, 71,14
+END
+
+DLG_EXITRESTART DIALOG LOADONCALL MOVEABLE DISCARDABLE 46,22, 212,119
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "dialog.exit"
+FONT 8, "Helv"
+BEGIN
+    LTEXT      "Windows 3.1 is now set up.", ID_NULL, 8,8, 186,8
+    LTEXT      "Remove any floppy disks from your drives.", 
+               ID_NULL, 8,20, 186,8
+    LTEXT      "To begin using Windows, choose Restart Windows. To return to the MS-DOS prompt, choose Return to MS-DOS.",
+               ID_NULL, 8,32, 186,24
+    CTEXT      "Restart &Windows", ID_NULL, 31,102, 67,8
+    CONTROL    "#swin", ID_SWIN, "sbutton", BS_DEFPUSHBUTTON | WS_TABSTOP, 50,70, 30,30
+    CTEXT      "Return to MS-&DOS", ID_NULL,  114,102, 67,8
+    CONTROL    "#sdos", ID_SDOS, "sbutton", WS_TABSTOP, 132,70, 30,30
+END
+
+DLG_EXITONLY DIALOG LOADONCALL MOVEABLE DISCARDABLE 46,22, 212,119
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "dialog.exit"
+FONT 8, "Helv"
+BEGIN
+   LTEXT    "Windows 3.1 is now set up.", ID_NULL, 8,8, 186,8
+   LTEXT    "Remove any floppy disks from your drives.", 
+            ID_NULL, 8,20, 186,8
+   LTEXT    "You need to incorporate the proposed changes into your CONFIG.SYS, and then restart your computer. Then type WIN at the MS-DOS prompt to start Windows.",
+            ID_NULL, 8,32, 186,24
+   CTEXT    "Return to MS-&DOS", ID_NULL,  72,102, 67,8
+   CONTROL  "#sdos", ID_SDOS, "sbutton", WS_TABSTOP, 91,70, 30,30
+END
+
+DLG_EXITREBOOTRESTART DIALOG LOADONCALL MOVEABLE DISCARDABLE 11, 28, 212, 140
+FONT 8 "Helv"
+CAPTION "dialog.exit"
+STYLE WS_CAPTION | DS_MODALFRAME | WS_POPUP
+BEGIN
+   LTEXT    "Windows 3.1 is now set up.",
+            ID_NULL, 8,8, 186,8
+   LTEXT    "Remove any floppy disks from your drives.",
+            ID_NULL, 8,20, 186,8
+   LTEXT    "You need to restart your computer so that all installed options can take effect.",
+            ID_NULL, 8,32, 186,16
+   LTEXT    "After restarting, type WIN at the MS-DOS prompt to start Windows.",
+            ID_NULL, 8,52, 186,16
+   CTEXT    "&Reboot", ID_NULL, 3,119, 67,8
+   CONTROL  "#reboot", ID_REBOOT, "sbutton", WS_TABSTOP | BS_DEFPUSHBUTTON, 22,87, 30,30
+   CTEXT    "Restart &Windows", ID_NULL, 72,119, 67,8
+   CONTROL  "#swin", ID_SWIN, "sbutton", WS_TABSTOP, 91,87, 30,30
+   CTEXT    "Return to MS-&DOS", ID_NULL, 141,119, 67,8
+   CONTROL  "#sdos", ID_SDOS, "sbutton", WS_TABSTOP, 160,87, 30,30
+END
+
+DLG_EXITREBOOT DIALOG LOADONCALL MOVEABLE DISCARDABLE 11,28, 212,140
+FONT 8 "Helv"
+CAPTION "dialog.exit"
+STYLE WS_CAPTION | DS_MODALFRAME | WS_POPUP
+BEGIN
+   LTEXT    "Windows 3.1 is now set up.",
+            ID_NULL, 8,8, 186,8
+   LTEXT    "Remove any floppy disks from your drives.",
+            ID_NULL, 8,20, 186,8
+   LTEXT    "You need to restart your computer so that all installed options can take effect.",
+            ID_NULL, 8,32, 186,16
+   LTEXT    "After restarting, type WIN at the MS-DOS prompt to start Windows.",
+            ID_NULL, 8,52, 186,16
+   CTEXT    "&Reboot", ID_NULL, 31,119, 67,8
+   CONTROL  "#reboot", ID_REBOOT, "sbutton", WS_TABSTOP | BS_DEFPUSHBUTTON, 50,87, 30,30
+   CTEXT    "Return to MS-&DOS", ID_NULL, 114,119, 67,8
+   CONTROL  "#sdos", ID_SDOS, "sbutton", WS_TABSTOP, 132,87, 30,30
+END
+
+
+DLG_EXITRESTARTNET DIALOG LOADONCALL MOVEABLE DISCARDABLE 11,28, 212,142
+FONT 8 "Helv"
+CAPTION "dialog.exit"
+STYLE WS_CAPTION | DS_MODALFRAME | WS_POPUP
+BEGIN
+   LTEXT    "Windows 3.1 is now set up.",
+            ID_NULL, 8,8, 186,8
+   LTEXT    "You need to restart your computer so that all installed options can take effect.",
+            ID_NULL, 8,20, 186,16
+   LTEXT    "After quiting Windows, follow your standard network procedure for restarting.",
+            ID_NULL, 8,40, 186,16
+   LTEXT    "After restarting, type WIN at the MS-DOS prompt to start Windows.",
+            ID_NULL, 8,60, 186,16
+   CTEXT    "Restart &Windows", ID_NULL, 31,123, 67,10
+   CONTROL  "#swin", ID_SWIN, "sbutton", BS_DEFPUSHBUTTON | WS_TABSTOP, 50,91, 30,30
+   CTEXT    "Return to MS-&DOS", ID_NULL, 114,123, 67,10
+   CONTROL  "#sdos", ID_SDOS, "sbutton", WS_TABSTOP, 132,91, 30,30
+END
+
+
+DLG_EXITONLYNET DIALOG LOADONCALL MOVEABLE DISCARDABLE 11,28, 212,142
+FONT 8 "Helv"
+CAPTION "dialog.exit"
+STYLE WS_CAPTION | DS_MODALFRAME | WS_POPUP
+BEGIN
+   LTEXT    "Windows 3.1 is now set up.",
+            ID_NULL, 8,8, 186,8
+   LTEXT    "You need to restart your computer so that all installed options can take effect.",
+            ID_NULL, 8,20, 186,16
+   LTEXT    "After quiting Windows, follow your standard network procedure for restarting.",
+            ID_NULL, 8,40, 186,16
+   LTEXT    "After restarting, type WIN at the MS-DOS prompt to start Windows.",
+            ID_NULL, 8,60, 186,16
+   CTEXT    "Return to MS-&DOS", ID_NULL, 72,123, 67,10
+   CONTROL  "#sdos", ID_SDOS, "sbutton", WS_TABSTOP, 91,91, 30,30
+END
+
+
+DLG_APPSEARCH DIALOG LOADONCALL MOVEABLE DISCARDABLE 43,37, 220,110
+FONT 8, "Helv"
+CAPTION "dialog.caption"
+STYLE DS_MODALFRAME | WS_POPUP | WS_BORDER | WS_CAPTION | WS_SYSMENU
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_SEARCHDISKS_APPS)
+    LTEXT           "Setup can search your hard disk(s) for applications and then set them up to run with Windows.  Select the place(s) you want Setup to search.  Then choose Search Now or press ENTER.",
+                    -1, 8,8, 204,32, SS_NOPREFIX
+    LTEXT           "Setup will search:", -1, 8,44, 98,8
+    LISTBOX         ID_LB_DISKS, 8,56, 120,50, 
+                    LBS_MULTIPLESEL | LBS_NOTIFY | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "&Search Now", ID_OK, 149,48, 50,14, WS_TABSTOP
+    PUSHBUTTON      "Cancel", ID_CANCEL, 149,68, 50,14, WS_TABSTOP
+    PUSHBUTTON      "&Help",     ID_HELP, 149,88, 50,14, WS_TABSTOP
+END
+
+DLG_SELECTAPPS DIALOG 56, 58, 305, 122
+STYLE WS_BORDER | WS_CAPTION | DS_MODALFRAME | WS_SYSMENU | WS_POPUP
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT  (HELP_SELECTAPPS)
+    LTEXT        "", ID_STATUS1, 5, 95, 139, 10, SS_NOPREFIX | NOT WS_GROUP
+    LTEXT        "", ID_STATUS2, 5, 105, 139, 10, SS_NOPREFIX | NOT WS_GROUP
+    LTEXT        "Applications &found on hard disk(s):", ID_NULL, 6, 8, 133, 10, NOT WS_GROUP
+    LISTBOX      ID_LB_FOUND, 6, 20, 120, 72, LBS_SORT | LBS_MULTIPLESEL | LBS_OWNERDRAWFIXED | WS_VSCROLL | WS_TABSTOP
+    LTEXT        "&Set up for use with Windows:", ID_NULL, 176, 8, 117, 10, NOT WS_GROUP
+    LISTBOX      ID_LB_USE, 176, 20, 120, 72, LBS_SORT | LBS_MULTIPLESEL | LBS_OWNERDRAWFIXED | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON   "&Add ->",    ID_ADD,     130, 33, 42, 15
+    PUSHBUTTON   "<- &Remove", ID_REMOVE,  130, 51, 42, 15
+    PUSHBUTTON   "A&dd All",   ID_ADD_ALL, 130, 69, 42, 15, WS_GROUP
+    PUSHBUTTON   "&Help",      ID_HELP,    259, 99, 36, 15
+    PUSHBUTTON   "Cancel",     ID_CANCEL,   209, 99, 36, 15
+    PUSHBUTTON   "OK",         ID_OK,      159, 99, 36, 15
+END
+
+DLG_SETUP_APPS_OPTS DIALOG LOADONCALL MOVEABLE DISCARDABLE 46, 24, 220, 100
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_APPS)
+    LTEXT           "Setup can either search for applications to set up for use", ID_NULL, 8, 8, 212, 8, NOT WS_GROUP
+    LTEXT           "with Windows, or ask you to specify an application to set up.", ID_NULL, 8, 16, 212, 8, NOT WS_GROUP
+    LTEXT           "Setup will:", ID_NULL, 8, 32, 44, 8, NOT WS_GROUP
+    RADIOBUTTON     "Search for applications.", ID_SEARCH, 16, 44, 127, 12, WS_TABSTOP
+    RADIOBUTTON     "Ask you to specify an application.", ID_SPECIFY, 16, 56, 133, 12, WS_TABSTOP
+    DEFPUSHBUTTON   "OK", ID_OK, 26, 78, 45, 14
+    PUSHBUTTON      "Cancel", ID_CANCEL, 88, 78, 45, 14
+    PUSHBUTTON      "&Help", ID_HELP, 152, 78, 45, 14
+END
+
+DLG_SPECIFY_APP_NAME DIALOG 36, 20, 220, 88
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_SPECIFY_APPNAME)
+    LTEXT           "Application Path and Filename:", ID_NULL, 8, 8, 130, 8, NOT WS_GROUP
+    EDITTEXT        ID_EDIT, 8, 20, 140, 12, ES_UPPERCASE | ES_AUTOHSCROLL | ES_OEMCONVERT
+    LTEXT           "&Add to Program Group:", ID_NULL, 8, 36, 130, 8, NOT WS_GROUP
+    COMBOBOX        ID_PMGROUP, 8, 48, 140, 40, CBS_DROPDOWNLIST | CBS_OEMCONVERT | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK", ID_OK, 163, 6, 45, 14
+    PUSHBUTTON      "Cancel", ID_CANCEL, 163, 24, 45, 14
+    PUSHBUTTON      "&Browse...", ID_BROWSE, 163, 48, 45, 14
+    PUSHBUTTON      "&Help", ID_HELP, 162, 70, 45, 14
+END
+
+DLG_APP_CONFLICT DIALOG LOADONCALL MOVEABLE DISCARDABLE  38,18, 220,120
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_CHOOSE_APPNAME)
+    LTEXT           "Setup needs to know the application name for:", 
+		    ID_NULL, 8,8, 204,8, NOT WS_GROUP
+    LTEXT           "", ID_STATUS0, 8,20, 204,8, SS_NOPREFIX | NOT WS_GROUP
+    LTEXT           "&Select the application name from the following list, and choose OK, or press ENTER to continue.",
+		    ID_NULL, 8,32, 204,16, NOT WS_GROUP
+    LISTBOX         ID_APPLIST, 8,52, 204,41, WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK",     ID_OK,     22,100, 45,14
+    PUSHBUTTON      "Cancel", ID_CANCEL, 86,100, 45,14
+    PUSHBUTTON      "&Help",   ID_HELP,  152,100, 45,14
+END
+
+DLG_EXPRESS_PRINTER DIALOG LOADONCALL MOVEABLE DISCARDABLE 43,37, 230,160
+CAPTION "Printer Installation"
+FONT 8, "Helv"
+STYLE WS_BORDER | WS_CAPTION | WS_SYSMENU | DS_MODALFRAME | WS_POPUP
+CLASS CLS_MYDLGS
+BEGIN
+   HELPCONTEXT    (HELP_EXPRESS_PRINTER) 
+   LTEXT          "Select a printer from the following list.  Press the UP and DOWN Arrow keys to move the highlight and scroll through the list.", 
+		  ID_STATUS0, 8,8,  214,24, SS_NOPREFIX
+   LTEXT          "From the following list, select the port that your printer is connected to.  Press the UP and DOWN Arrow keys to move the highlight and scroll through the list.",
+		  ID_STATUS1, 8,8,  214,24, SS_NOPREFIX
+   LTEXT          "Then press ENTER to install the printer.", 
+		  ID_STATUS2, 8,36, 214,8, SS_NOPREFIX
+   LTEXT          "Then press ENTER to specify the port.", 
+		  ID_STATUS3, 8,36, 214,8, SS_NOPREFIX
+   CONTROL        "", ID_NULL, "static", SS_BLACKFRAME, 8,48, 214,92
+   LISTBOX        ID_LB_PORTS, 16,56, 137,68,
+		  LBS_NOTIFY | WS_VSCROLL | WS_TABSTOP
+   LISTBOX        ID_LB_PRINTERS, 16,56, 137,68,
+		  LBS_NOTIFY | WS_VSCROLL | WS_TABSTOP
+   LTEXT          "To see more printers, use the UP and DOWN Arrow keys.", 
+		  ID_STATUS4,     16,128, 200,8
+   LTEXT          "To see more ports, use the UP and DOWN Arrow keys.", 
+		  ID_STATUS5,     16,128, 200,8
+   DEFPUSHBUTTON  "&Install",    ID_OK,     162,56,  50,14
+   PUSHBUTTON     "Cancel",     ID_CANCEL, 162,73,  50,14
+   PUSHBUTTON     "&Help",       ID_HELP,   162,93,  50,14
+   PUSHBUTTON     "E&xit Setup", ID_EXIT,   162,110, 50,14
+   LTEXT          "Selected printer:", ID_CUR_PRINTER, 8,146, 185,8, 
+		  SS_NOPREFIX
+END
+
+DLG_STATUS_PRINTER DIALOG 94, 84, 214, 40
+STYLE WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | DS_MODALFRAME | DS_SETFONT
+FONT 8, "Helv"
+BEGIN
+    ICON            "printer", ID_STATUS_ICON, 8, 8, 18, 20, WS_GROUP
+    LTEXT           "",ID_STATUS1, 32, 8, 178, 24
+END
+
+DLG_STATUS_COPY DIALOG 94, 84, 250, 72
+STYLE WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | DS_MODALFRAME | DS_SETFONT
+FONT 8, "Helv"
+BEGIN
+    ICON            IDI_SETUP, ID_STATUS_ICON, 8, 8, 18, 20, WS_GROUP
+    LTEXT           "",ID_STATUS1, 34, 8, 210, 78
+END
+
+/* Version conflict dialog is used whenever installed file doesn't match 
+ * new file.
+ * Nb : pushbuttons IDs are consiously mixed because we want to use ENTER
+ *      for cancelling overwriting and ESC for overwriting .
+ */
+
+DLG_VERCONFLICT  DIALOG 102,20, 220,215
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Version Conflict"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_FILEVERSION_CONFLICT)
+    LTEXT           "The following file conflicts with the version already on your system:", 
+                    ID_NULL, 8,8, 200,16
+    RTEXT           "File:", ID_NULL, 14,36, 42,8
+    LTEXT           "", ID_FILENAME, 60,36, 104,8
+    RTEXT           "Description:", ID_NULL, 14,48, 42,8
+    LTEXT           "", ID_DESCOLD, 60,48, 104,8
+    CONTROL         "", ID_NULL, "Static", SS_BLACKFRAME, 11, 32, 198, 28
+
+    LTEXT           "", ID_ERRORREASON, 14,68, 192,88
+
+    CTEXT           "Do you want to replace the file that is already on your system?",
+                    ID_NULL, 25,168, 170,16
+    DEFPUSHBUTTON   "&No",   ID_NO,    140,188, 40,14, WS_GROUP
+    PUSHBUTTON      "&Yes",  ID_CANCEL, 38,188, 40,14
+    PUSHBUTTON      "&Help", ID_HELP,   89,188, 40,14
+    CONTROL         "", ID_NULL, "Static", SS_BLACKFRAME, 23,164, 174,42
+END
+
+DLG_APP_S_OPTIMIZE DIALOG LOADONCALL MOVEABLE DISCARDABLE 11,28, 220,131
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_SELECTPIF)
+    LTEXT           "Setup has more than one way it can configure the application below.",
+		    ID_NULL, 10,12, 181,16
+    LTEXT           "Select the configuration that best suits your purposes and choose OK or press ENTER.",
+		    ID_NULL, 10,32, 181,16
+    LISTBOX         ID_APPLIST, 8,60, 204,41, LBS_MULTIPLESEL | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK",     ID_OK,     22,109, 45,14
+    PUSHBUTTON      "Cancel", ID_CANCEL, 86,109, 45,14
+    PUSHBUTTON      "&Help",   ID_HELP,  150,109, 45,14
+END
+
+DLG_APP_M_OPTIMIZE DIALOG LOADONCALL MOVEABLE DISCARDABLE 36,20, 220,131
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_SELECTPIFS)
+    LTEXT           "Setup has more than one way it can configure the application below.",
+		    ID_NULL, 10,12, 181,16
+    LTEXT           "Select the configuration(s) that best suit your purposes and choose OK or press ENTER.",
+		    ID_NULL, 10,32, 181,16
+    LISTBOX         ID_APPLIST, 8,60, 204,41, LBS_MULTIPLESEL | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK",     ID_OK,     22,109, 45,14
+    PUSHBUTTON      "Cancel", ID_CANCEL, 86,109, 45,14
+    PUSHBUTTON      "&Help",   ID_HELP,  150,109, 45,14
+END
+
+DLG_DUPLICATE_PIFS DIALOG 16,46, 307,188
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_DUPLICATE_PIFS)
+    ICON            IDI_SETUP, ID_NULL, 8,8, 18,20
+    LTEXT           "A Program Information File (PIF) for %s already exists (%s). (The existing PIF may provide Windows with special instructions about running %s.)", 
+		    ID_STATUS0, 36,8,  258,24
+    LTEXT           "To preserve the existing PIF and set up an additional PIF for %s, choose Create. This also creates a new Program Manager icon for %s so you can run %s using the new PIF.", 
+		    ID_STATUS1, 36,44, 201,40
+    LTEXT           "To replace %s with a new PIF, choose Replace. This creates a new Program Manager icon for %s and any existing Program Manager icons that refer to %s will use this new PIF.", 
+		    ID_STATUS2, 36,88, 201,40
+    LTEXT           "To preserve the existing PIF without creating a new Program Manager icon, choose Cancel.", 
+		    ID_NULL,    36,132, 201,16
+    DEFPUSHBUTTON   "&Create", ID_CREATE_PIF,  251,50,  51,14
+    PUSHBUTTON      "&Replace",ID_REPLACE_PIF, 251,94,  51,14
+    PUSHBUTTON      "C&ancel", ID_CANCEL,      251,138, 51,14
+    PUSHBUTTON      "&Help",   ID_HELP,        251,166, 51,14
+END  
+
+DLG_PROGRESS DIALOG 55, 37, 196, 92
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    CONTROL         "", ID_BAR    , "pro",   WS_CHILD,             , 8, 55, 180, 15
+    CONTROL         "", ID_STATUS1 ,"static",SS_NOPREFIX | SS_SIMPLE | WS_CHILD,  3, 5, 190, 10 
+    CONTROL         "", ID_STATUS2 ,"static",SS_NOPREFIX | SS_SIMPLE | WS_CHILD,  3, 16, 190, 10
+    CONTROL         "", ID_STATUS3 ,"static",SS_NOPREFIX | SS_SIMPLE | WS_CHILD,  3, 27, 190, 10
+    CONTROL         "", ID_STATUS4 ,"static",SS_NOPREFIX | SS_SIMPLE | WS_CHILD,  3, 38, 190, 11
+    PUSHBUTTON      "E&xit Setup", ID_EXIT,                              74, 76, 48, 13
+END
+
+DLG_PROGRESS_GENERIC  DIALOG 55, 37, 196, 92
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Windows Setup"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    CONTROL         "", ID_BAR    , "pro",   WS_CHILD,             , 8, 55, 180, 15
+    CONTROL         "", ID_STATUS1, "static",SS_NOPREFIX | SS_SIMPLE | WS_CHILD, 3, 5, 190, 10
+    CONTROL         "", ID_STATUS2, "static",SS_NOPREFIX | SS_SIMPLE | WS_CHILD,3, 16, 190, 10
+    CONTROL         "", ID_STATUS3, "static",SS_NOPREFIX | SS_SIMPLE | WS_CHILD,3, 27, 190, 10
+    CONTROL         "", ID_STATUS4, "static",SS_NOPREFIX | SS_SIMPLE | WS_CHILD,3, 38, 190, 11
+    PUSHBUTTON      "", ID_CANCEL,                                       54, 76, 90, 13
+END
+
+DLG_SYSEDIT DIALOG LOADONCALL MOVEABLE DISCARDABLE 44, 20, 270, 170
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_SYSEDIT)
+    DEFPUSHBUTTON   "C&ontinue", ID_OK, 215, 16, 50, 16
+    PUSHBUTTON      "Cancel", ID_CANCEL, 215, 35, 50, 16
+    PUSHBUTTON      "&Help", ID_HELP, 218, 126, 50, 16
+    PUSHBUTTON      "E&xit Setup", ID_EXIT, 218, 146, 50, 16
+    EDITTEXT        ID_EDIT1, 4, 34, 206, 56, ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_OEMCONVERT | WS_VSCROLL | WS_HSCROLL
+    EDITTEXT        ID_EDIT2, 4, 108, 206, 56, ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_OEMCONVERT | WS_VSCROLL | WS_HSCROLL | ES_READONLY
+    LTEXT           "", ID_STATUS1, 8, 6, 204, 25, NOT WS_GROUP
+    LTEXT           "", ID_STATUS2, 4, 94, 207, 10, NOT WS_GROUP
+END
+
+DLG_SYSBACKEDIT DIALOG LOADONCALL MOVEABLE DISCARDABLE 11,11, 200,82
+FONT 8 "Helv"
+CAPTION "dialog.caption"
+STYLE WS_BORDER | WS_CAPTION | DS_MODALFRAME | WS_SYSMENU | WS_POPUP
+CLASS CLS_MYDLGS
+BEGIN
+   HELPCONTEXT    (HELP_SYSBACKEDIT)
+   LTEXT          "Setup can save the changes it would make to your %s file in the following backup file:",
+		  ID_STATUS0, 6,6, 190,24
+   EDITTEXT       ID_EDIT, 6,35, 160,12, 
+		  ES_AUTOHSCROLL | ES_UPPERCASE | ES_OEMCONVERT | ES_LEFT | WS_TABSTOP
+   DEFPUSHBUTTON  "&Save",       ID_OK,      15,60, 50,16
+   PUSHBUTTON     "&Don't Save", ID_IGNORE,  75,60, 50,16
+   PUSHBUTTON     "Cancel",     ID_CANCEL, 135,60, 55,16
+END
+
+DLG_USER_INFO DIALOG LOADONCALL MOVEABLE DISCARDABLE 48,20, 180,144
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_COMPANYNAME)
+    LTEXT           "Please type your full name in the box below.  You may also specify the name of your company if Windows will be used for business purposes.",
+		    ID_NULL, 8,8,  164,24
+    LTEXT           "Then choose Continue or press ENTER.",
+		    ID_NULL, 8,36, 164,8
+    LTEXT           "The information you enter will be used by Setup for subsequent installations of Windows.", 
+		    ID_NULL, 8,48, 164,16
+    RTEXT           "Name:", ID_NULL, 8,74,  35,8
+    EDITTEXT        ID_EDIT1, 50,72, 122,12, ES_AUTOHSCROLL
+    RTEXT           "Company:", ID_NULL, 8,94, 35,8
+    EDITTEXT        ID_EDIT2, 50,92, 122,12, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "C&ontinue",   ID_OK,      6,121, 50,14
+    PUSHBUTTON      "E&xit Setup", ID_CANCEL, 64,121, 50,14
+    PUSHBUTTON      "&Help",       ID_HELP,  122,121, 50,14
+END
+
+DLG_USR_INF_VERIFY DIALOG LOADONCALL MOVEABLE DISCARDABLE 44,20, 236,86
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_VERIFY_CONAME)
+    LTEXT           "Please verify that the information you typed is correct. If you would like to change the name or the company choose Change. Otherwise, choose Continue.", 
+		    ID_NULL, 8,8, 220,24
+    RTEXT           "Name:", ID_NULL, 8,36, 35,8, NOT WS_GROUP
+    LTEXT           "", ID_EDIT1, 48,36, 180,8, SS_NOPREFIX | NOT WS_GROUP
+    RTEXT           "Company:", ID_NULL, 8,50, 35,8, NOT WS_GROUP
+    LTEXT           "", ID_EDIT2, 48,50, 180,8, SS_NOPREFIX | NOT WS_GROUP
+    DEFPUSHBUTTON   "C&ontinue",   ID_OK,     10,66, 48,14
+    PUSHBUTTON      "&Change",     ID_EDIT,   66,66, 48,14
+    PUSHBUTTON      "E&xit Setup", ID_CANCEL,122,66, 48,14
+    PUSHBUTTON      "&Help",       ID_HELP,  178,66, 48,14
+END
+
+DLG_USER_NAME DIALOG LOADONCALL MOVEABLE DISCARDABLE 44,22, 182,114
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_USERNAME)
+    LTEXT           "Please type your full name in the box below.",
+		    ID_NULL, 7,10, 164,12
+    LTEXT           "Then choose Continue or press ENTER.", 
+		    ID_NULL, 7,22, 164,11
+    LTEXT           "The information you enter will be used by Setup for subsequent installations of Windows.",
+		    ID_NULL, 7,34, 164,22
+    LTEXT           "Name:", ID_NULL, 8,68, 30,8
+    EDITTEXT        ID_EDIT1, 40,66, 136,12, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "C&ontinue",   ID_OK,      8,92, 50,14
+    PUSHBUTTON      "E&xit Setup", ID_CANCEL, 66,92, 50,14
+    PUSHBUTTON      "&Help",       ID_HELP,  124,92, 50,14
+END
+
+DLG_USR_NAME_VERIFY DIALOG LOADONCALL MOVEABLE DISCARDABLE 44,22, 236,76
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_VERIFY_USERNAME)
+    LTEXT           "Please verify that the name you typed is correct. If you would like to change it, choose Change. Otherwise choose Continue.", 
+		    ID_NULL, 8,8, 220,24
+    LTEXT           "Name:", ID_NULL, 8,36, 30,8, NOT WS_GROUP
+    LTEXT           "", ID_EDIT1, 40,36, 184,8, SS_NOPREFIX | NOT WS_GROUP
+    DEFPUSHBUTTON   "C&ontinue",   ID_OK,     10,56, 48,14
+    PUSHBUTTON      "&Change",     ID_EDIT,   66,56, 48,14
+    PUSHBUTTON      "E&xit Setup", ID_CANCEL,122,56, 48,14
+    PUSHBUTTON      "&Help",       ID_HELP,  178,56, 48,14
+END
+
+DLG_COPY_WARN DIALOG LOADONCALL MOVEABLE DISCARDABLE 54,24, 230,152
+STYLE DS_SYSMODAL | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+BEGIN
+   ICON           IDI_SETUP, ID_NULL, 8,8, 1,1
+   LTEXT          "Microsoft Windows has already been installed using these disks by:",
+                            ID_STATUS0, 36,12,186,48, SS_NOPREFIX
+   LTEXT          "TESTMDW", ID_STATUS1, 64,52, 160,8, SS_NOPREFIX
+   LTEXT          "TESTMDWx", ID_STATUS2, 64,60, 160,8, SS_NOPREFIX
+   LTEXT          "You can continue to install Windows, but you should be aware that this computer program is protected by copyright law and international treaties.", 
+                            ID_NULL, 36,76, 186,32
+   LTEXT           "Unauthorized reproduction or distribution is prohibited.",
+                            ID_NULL, 36,108, 186,16
+   DEFPUSHBUTTON  "C&ontinue",   ID_OK,      45,132, 50,14
+   PUSHBUTTON     "E&xit Setup", ID_CANCEL, 135,132, 50,14
+END
+
+DLG_TUTOR DIALOG LOADONCALL MOVEABLE DISCARDABLE 92,33, 242,90
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "dialog.caption"
+FONT 8, "Helv"
+CLASS CLS_MYDLGS
+BEGIN
+    HELPCONTEXT     (HELP_TUTOR)
+    ICON            "tutor", ID_NULL, 11,10, 18,20
+    LTEXT           "Setup can now run a short tutorial on how to use Windows and the mouse.", 
+		    ID_NULL, 46,12, 112,24
+    LTEXT           "You will also be able to run the tutorial after Windows has been set up.", 
+		    ID_NULL, 46,40, 112,24
+    DEFPUSHBUTTON   "&Run Tutorial",  ID_OK,     181,10, 53,14
+    PUSHBUTTON      "&Skip Tutorial", ID_CANCEL, 181,26, 53,14
+    PUSHBUTTON      "&Help",          ID_HELP,   181,50, 53,14
+    PUSHBUTTON      "E&xit Setup",    ID_EXIT,   181,66, 53,14
+END
+
+DLG_SWINST DIALOG LOADONCALL MOVEABLE DISCARDABLE 1,1,245,80
+STYLE DS_MODALFRAME | WS_POPUP
+FONT 8, "Helv"
+BEGIN
+    ICON	    IDI_SETUP, 100, 10,10,1,1
+    LTEXT           "Setup will create a swap file with the above settings. Windows uses the swap file to temporarily store information that was taking up space in memory.",
+		    1, 35,10,200,30
+    LTEXT           "- To change any settings, choose Change.",
+		    2, 55,40,200,10
+    LTEXT           "- To accept these settings, choose Continue.",
+		    3, 55,50,200,10
+    LTEXT           "- For more information, choose Help."
+		    4, 55,60,200,10
+END
+
+
+/*
+ *  random strings used in the code
+ */
+STRINGTABLE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+   IDS_SETUP              ,"setup.exe"
+   IDS_MAINGRP            ,"Main"
+   IDS_APPNAME            ,"WinSetup"
+   IDS_PLEASE_INSERT      ,"Please insert the "
+   IDS_COPYING            ,"Copying %s"
+   IDS_FILE               ,"File: %s"
+   IDS_COPYWOAFONTS       ,"Windowed MS-DOS Application Fonts"
+   IDS_CONTINUOUSSCALING  ,"CONTINUOUSSCALING"
+   IDS_WAITCOPY           ,"Setup is copying files..."
+   IDS_WAITCOPYFONT       ,"Setup is installing fonts..."
+   IDS_OPTIONAL           ,"Optional Windows components"
+   IDS_INSTRUCTIONS       ,"Instructions"
+   IDS_CONFIG_EDIT        ,"Please review the proposed changes to %s and make any additional changes in the top box. To save the modified file, choose Continue or press ENTER."
+   IDS_AUTO1              ,"AUTOEXEC.BAT"
+   IDS_AUTO2              ,"Current AUTOEXEC.BAT"
+   IDS_CONFIG1            ,"CONFIG.SYS"
+   IDS_CONFIG2            ,"Current CONFIG.SYS"
+   IDS_EXITNOTSETUP       ,"Windows is not correctly set up. Are you sure you want to quit Setup?"
+   IDS_EXITASKEXIT        ,"Are you sure you want to quit Setup?"
+   IDS_EXITCAP            ,"Quit Windows Setup"
+   IDS_NOINF              ,"Cannot find the SETUP.INF file necessary to run Setup. Be sure that the file is in a directory on the default path."
+   IDS_NOPRTINF           ,"Cannot find the PRTUPD.INF file necessary to upgrade Windows 3.0 printer drivers. Be sure that the file is in a directory on the default path."
+   IDS_FAILEDSETUP        ,"This version of Windows is not completely set up. Quit Setup now and then run Setup again."
+
+/* Config.sys and autoexec.bat editing strings. */
+
+   IDS_BOOT_UPDATED       ,"Your %s has been updated. "
+   IDS_BOOT_BACKUP        ,"The old version of your %s has been saved as %s. "
+   IDS_BOOT_READONLY      ,"Setup was unable to update your %s file. "
+   IDS_BOOT_RENAMED       ,"The updated version of your %s file has been saved as %s. "
+   IDS_BOOT_NEW           ,"A %s file has been created in the root directory of your system startup drive. "
+   IDS_NEEDCHANGE         ,"To set up Windows correctly, Setup needs to modify your %s. Select the method you want, and then choose Continue or press ENTER."
+   IDS_NEEDCHANGEBOTH     ,"CONFIG.SYS and AUTOEXEC.BAT files"
+   IDS_NEEDCHANGEAUTO     ,"AUTOEXEC.BAT file"
+   IDS_NEEDCHANGECONFIG   ,"CONFIG.SYS file"
+   IDS_MC_INVALID_PATH    ,"The path you have specified does not exist or is read-only. Please type a valid path."
+   IDS_MC_FILEREADONLY    ,"The file you have specified is read-only. Please specify another file."
+   IDS_MC_FILEEXISTS      ,"The file you have specifed already exists. Do you want to overwrite it?"
+   IDS_MC_COULDNTWRITE    ,"Setup could not write to the file you specified. Please type another filename."
+
+   IDS_DISPLAY            ,"display"
+   IDS_HELPNOTFOUND       ,"Help file is not available."
+   IDS_NOINFMEM           ,"Insufficient memory to run Setup; quit one or more Windows applications to increase available memory, and then run Setup again."
+   IDS_NOPRTINFMEM        ,"Insufficient memory to upgrade Windows 3.0 printer drivers. Choose OK to continue Setup. You can update printer drivers later from Windows, using Control Panel or Print Manager."
+
+   IDS_1ST_TIME_BUTTON    ,"E&xit Setup"
+   IDS_MAINT_BUTTON       ,"Cancel"
+
+   IDS_FOUNDAPP           ,"Found Application: %s"
+   IDS_BUILDPMG           ,"Adding item(s) to Program Manager Group..."
+   IDS_WRITEPIF           ,"Writing Program Information File for: %s"
+
+   IDS_OTHER_DISK         ,"Other %s (Requires disk from OEM)..."
+   IDS_INSERT_OEM         ,"Insert disk with %s driver provided by the"
+   IDS_CHOOSE_OEM         ,"Choose a %s driver from the list."
+   IDS_CONFLICT           ,"A driver for this %s is already on the system. Do you want to use the currently installed driver or install a new driver?"
+
+   IDS_WAITCOPYTTFONT     ,"Setup is installing TrueType fonts..."
+
+   IDS_BOOTNOTGOOD        ,"Setup cannot find or cannot update your system files on drive %c:. If you started your system from a floppy disk, be sure to remove write-protection from your system startup (boot) disk. "
+   IDS_BOOTNOTGOOD2       ,"Then insert the disk into drive A and choose Retry.\nTo copy system files to your Windows directory, choose Cancel."
+
+   IDS_INI_CORRUPT_BASE   ,"Setup Error #14: The initialization file, SETUP.INI, is damaged. If you continue Setup, you may encounter problems later when running Windows. You should quit Setup and"
+   IDS_INI_MISSING_BASE   ,"Setup Error #13: The initialization file, SETUP.INI, is missing. Setup cannot continue. Quit Setup and"
+   IDS_CANT_OPEN_SI_BASE  ,"Setup Error #16: Setup is unable to open SETUP.INI. Set cannot continue. Quit Setup and"
+   IDS_PSS_TAIL           ," call product support for assistance. Tell the technician the error number of this message."
+
+
+   IDS_CORRUPT_INF1       ,"Setup Error #15: The information file, SETUP.INF, is damaged. Setup cannot continue. If you are attempting to install Windows, call product support for assistance, and "
+   IDS_CORRUPT_INF2       ,"give them the error number of this message. If performing system maintenance, quit Setup, copy SETUP.INF to your system from Windows disk #1, and start Setup again."
+
+   IDS_NAME_NULL          ,"Setup cannot continue until you type your Name."
+   IDS_ERROR_MUNGING      ,"Setup is unable to personalize your files; however, Setup will continue."
+   IDS_WRITE_PROTECT      ,"Setup is unable to write to SETUP.INI. Please remove write-protection and choose Retry, or choose Cancel to quit Setup."
+
+   IDS_NOAPPINF_BASE      ,"Setup cannot find APPS.INF, so it cannot set up applications."
+   IDS_CANTOPENAPPINF_BASE ,"Setup cannot open APPS.INF, so it cannot set up applications."
+   IDS_CANTOPENAPPINF1    ,"Setup cannot open APPS.INF, so it cannot set up default PIFs."
+   IDS_NOAPPINF1          ,"Setup cannot find APPS.INF, so it cannot set up default PIFs."
+   IDS_NOAPPINF_TAIL      ," You can copy and expand APPS.INF from your Windows 3.1 disks. See your Windows 3.1 documentation for information about copying Windows files directly to your computer."
+
+   IDS_APPSU_NODISK_FT1   ,"Your hard disk does not have enough space to set up applications. You can setup up applications after installing Windows: Delete some files "
+   IDS_APPSU_NODISK_FT2   ,"from your hard disk, and then run Setup from Windows and choose the Set Up Applications option.  (Approximately 2K of space is required "
+   IDS_APPSU_NODISK_FT3   ,"to set up each application.)  Choose OK to complete Setup now."
+   IDS_APPSU_NODISK_MM1   ,"Your hard disk does not have enough space to set up applications. Delete some files from your hard disk.  Then run "
+   IDS_APPSU_NODISK_MM2   ,"Setup again.  (Approximately 2K of space is required to set up each application.)"
+   IDS_APPSU_2MANY_1      ,"Your hard disk has enough space available to set up a maximum of %d applications.  You have requested to set up more than this number.  "
+   IDS_APPSU_2MANY_2      ,"Choose OK to return to the previous screen.  Then select fewer applications, or choose Cancel if you decide not to set up any applications."
+   IDS_APPSU_NOMEM_FT1    ,"Your system currently does not have enough memory available to finish setting up all selected applications. (Applications that have "
+   IDS_APPSU_NOMEM_FT2    ,"been successfully set up will appear as icons in the Program Manager Applications group after you start Windows.)\n\n"
+   IDS_APPSU_NOMEM_FT3    ,"After setting up Windows, you can set up more applications: Run Setup from Windows and choose the Set Up Applications option.  "
+   IDS_APPSU_NOMEM_FT4    ,"Choose OK to continue setting up Windows now."
+   IDS_APPSU_NOMEM_MM1    ,"Your system currently does not have enough memory available to finish setting up all selected applications.  (Applications that have "
+   IDS_APPSU_NOMEM_MM2    ,"been successfully set up will appear as icons in the Applications group (or the group you specified) in Program Manager."
+   IDS_APPLICATIONS       ,"Applications"
+   IDS_NONEOFABOVE        ,"None of the above"
+   IDS_SEARCHINGPATH      ,"Searching PATH"
+   IDS_SEARCHINGDISK      ,"Searching "
+   IDS_SEARCHPATH         ,"Path"
+   IDS_ADDAPPLICATION     ,"Adding Application: %ls"
+   IDS_DONTRECOGNIZEAPP   ,"Setup can't set up this application. Use Program Manager to set up this application."
+   IDS_DIDNTFINDAPPS      ,"Setup did not find any applications it could set up for use with Windows."
+   IDS_APPINCOMPLETEPATH  ,"You must specify the complete path of the application."
+   IDS_APPNOTEXIST        ,"Setup cannot find this application. Be sure you have typed the correct path and filename."
+   IDS_PROGMANFAIL        ,"Your system does not have enough memory available to set up applications. Quit Setup, quit any unnecessary programs you are running, and then run Setup again."
+   IDS_CREATEGROUPFAIL    ,"Program Manager cannot create a new program group, so Setup cannot set up your remaining applications. Quit Setup, quit any unnecessary programs to increase available memory, and then run Setup again."
+   IDS_UNKNOWN            ,"(Unknown)"
+   IDS_IN_USE             ,"Cannot delete %s. File in use by Windows."
+   IDS_DEFAULT_CAPTION    ,"Windows Setup"
+   IDS_CONFIRM            ,"You have asked to delete the Windows component file: %s\n\nDo you want to delete the file?"
+
+   IDS_COMMDLG_ERR_BASE   ,"Setup is unable to load COMMDLG.DLL. You will not be able to use the Browse option. You can copy and expand COMMDLG.DLL from"
+   IDS_INVALID_INF_BASE   ,"The SETUP.INF file on your system is not valid for use with this version of Setup. If you continue Setup, you may encounter problems. You should quit Setup and replace SETUP.INF with the version on"
+   IDS_EXPAND_TAIL        ," your Windows 3.1 disks. See Windows 3.1 documentation  for information about copying Windows files directly to your computer."
+
+   IDS_NOPRINTER          ,"No Printer Attached"
+   IDS_CURRENT_PRINTER    ,"Selected Printer: "
+
+   IDS_LOCAL_DRIVE        ,"(Local Drive)"
+   IDS_UNKNOWN_DRIVE      ,"(Unknown Drive)"
+   IDS_HELP_ERROR         ,"Online Help is not available. Choose OK to continue."
+
+   IDS_PIFEXISTS          ,"The Program Information File (PIF), %s already exists. Do you want to replace it?"
+   IDS_COULDNOT_READ_PIF  ,"Setup cannot open %s, the proposed Program Information File (PIF) for %s.  Setup will set up %s for use with Windows, and create a new PIF, %s."
+   IDS_COULDNOT_DELETE_PIF,"Setup cannot replace %s, the existing Program Information File (PIF) for %s.  You may not have write permission for this file.  Setup will set up %s for use with Windows and create a new PIF, %s."
+
+   IDS_CANCELSEARCH       ,"&Cancel Search"
+   IDS_CANCELINST         ,"&Cancel Installation"
+
+   IDS_DISKSPACE_FREED    ,"Disk Space Freed by Current Selection:"
+   IDS_DISKSPACE_EXTRA    ,"Additional Space Needed by Current Selection:"
+
+   IDS_VER_VER            ,"The new version of the file ( %s ) you are trying to install is older than the currently installed\nversion ( %s )."
+   IDS_VER_LANG           ,"The new version of the file is in a different language, than the currently installed version."
+   IDS_VER_CHARNOTDISP    ,"The new version of the file uses a character set that cannot be displayed by this version of Windows."
+   IDS_VER_TYPE           ,"The new version of the file is a different file type from the currently installed version."
+
+   IDS_CANTUPGFROMWIN     ,"You are attempting to set up Windows 3.1 from within Windows. Quit Windows and type 'setup' at the MS-DOS command prompt."
+   IDS_VER_UNKNOWN        ," Unknown file %s version mismatch."
+   IDS_INTO_DRIVE         ,"into Drive %s:"
+   IDS_WINCOM_BUILD_ERR   ,"Setup is unable to build WIN.COM due to:\n %s"
+   IDS_MAINT_COPY_ERR1    ,
+"Setup was unable to copy all files necessary to install the driver you selected. The file may be write-protected or in use by Windows. Quit Setup and remove any write protection for the file(s). "
+   IDS_MAINT_COPY_ERR2    ,
+"If the file is in use, quit Windows and run Setup by typing 'setup' at the MS-DOS prompt."
+
+   IDS_NET_FILE_MISSING   ,
+"The file %s, needed to install this driver, is not available on the network. Your system does not have permission to copy the file to the network. See your system administrator for assistance.\n\n"
+   IDS_NET_FILE_MISSING2  ,
+"To continue installing the driver, choose OK.\nTo quit driver installation, choose Cancel."
+
+   IDS_USE_DOS_MAINT,
+"Setup is unable to install the file %s, because the file is currently in use by Windows. To upgrade the driver and related files you have selected, quit Windows and then run Setup by typing 'setup' at the MS-DOS prompt."
+
+   IDS_INF_OPEN_FAILURE   ,"Setup cannot find OEMSETUP.INF\n\nPlease type a new path to the OEMSETUP.INF file."
+   IDS_INF_LOAD_FAILURE   ,"Setup cannot load OEMSETUP.INF\n\nClose one or more Windows applications to increase available memory and try again."
+
+   IDS_LOTSAPRINTERS      ,"Set Up Additional &Printers"
+   IDS_PATH_TOO_LONG1     ,"Setup did not add the Windows directory to the PATH line in your AUTOEXEC.BAT file because the PATH line would be longer than 127 characters."
+   IDS_PATH_TOO_LONG2     ,"\n\nAfter setup, please delete unnecessary PATH information and then add the Windows directory."
+   IDS_FONT_RENAME_FAILED1,"Setup was unable to recover your previously installed fonts. Upon completion of setup, you may recover your previously installed fonts by merging "
+   IDS_FONT_RENAME_FAILED2,"the contents of the [fonts] and [wt4gpi8s56bz] sections in the win.ini file into a single [fonts] section."
+
+   IDS_QMAXERROR	  ,
+"Setup is unable to update your 386-Max or Blue Max configuration information file. You need to edit the file and include the line 'LOAD = WINDOWS.LOD' at the start of the file."
+
+// Network warning messages.
+   IDS_NETWARNHEAD1       ,"The network software on your system is not fully compatible with Windows version 3.1. Windows will run, but some Windows features will not work correctly. "
+   IDS_NETWARNTAIL1       ,"After using Windows Setup, see NETWORKS.WRI for important information about using Windows with your network. (Use Windows Write to view NETWORKS.WRI.)"
+
+   IDS_NETWARNHEAD2       ,"The version of network software on your system will work with Windows version 3.1; however, there are known problems which you might encounter. Your network vendor may have an upgraded version of network software,"
+   IDS_NETWARNTAIL2       ," designed to correct these problems and take full advantage of Windows 3.1 features.\n\n After using Windows Setup, see NETWORKS.WRI for important information about using Windows with your network."
+
+   IDS_NETWARNHEAD3       ,"The network software on your system will work correctly with Windows version 3.1. However, your network vendor has new software available that contains Windows 3.1 enhancements and additional network functionality. "
+   IDS_NETWARNTAIL3       ,"After using Windows Setup, see NETWORKS.WRI for instructions on how to obtain and install the new software, and for other information about using Windows with your network."
+
+
+/*  !!! NON-TRANSLATABLE !!! */
+
+   IDS_PORTS              ,"ports"
+   IDS_PRINTER_SECT       ,"io.device"
+
+   IDS_NETWORK            ,NETWORK_SECT
+   IDS_MOUSE              ,MOUSE_SECT
+   IDS_BOOT               ,BOOT_SECT_INI
+   IDS_KEYTYPE            ,"keyboard.types"
+   IDS_386SECTION         ,"386enh"
+   IDS_PARSLEY            ,"boot.description"
+   IDS_DISPLAYINF         ,"displayinf"
+   IDS_SHELL              ,"shell"
+   IDS_GRABBER386         ,"386grabber"
+   IDS_GRABBER286         ,"286grabber"
+   IDS_NETWORKDRV         ,"network.drv"
+   IDS_WIN386             ,".win386"
+   IDS_NET                ,".net"
+   IDS_DEVICES            ,"devices"
+   IDS_386EBIOS           ,"ebios"
+   IDS_CONTROLCLS         ,"CtlPanelClass"
+   IDS_CONTROLEXE         ,"control.exe /setup"
+   IDS_HELPFILE           ,"setup.help"
+   IDS_386DISPLAY         ,"display"
+   IDS_386MOUSE           ,"mouse"
+   IDS_386KEYBOARD        ,"keyboard"
+   IDS_PROGMAN_GROUP      ,"progman.groups"
+   IDS_NEW_GROUP          ,"new.groups"
+   IDS_TTFONTS            ,"ttfonts"
+   IDS_OLDFONTS           ,"wt4gpi8s56bz"
+   IDS_DISKS              ,"disks"
+   IDS_OEMDISKS           ,"oemdisks"
+   IDS_PIF                ,"pif"
+   IDS_PIFCONFLICT        ,"conflict"
+   IDS_PIFOPTIMIZE        ,"optimize"
+   IDS_WINCOPY            ,"win.copy"
+   IDS_WINDEVICES         ,"win.devices"
+   IDS_FONTS              ,"fonts"
+   IDS_SYMBOL_TTF         ,"Symbol (TrueType)"
+   IDS_SYSFONTS           ,"sysfonts"
+   IDS_OEMFONTS           ,"oemfonts"
+   IDS_FIXEDFONTS         ,"fixedfonts"
+   IDS_SYSFONT_PROF       ,"fonts.fon"
+   IDS_OEMFONT_PROF       ,"oemfonts.fon"
+   IDS_FIXFONT_PROF       ,"fixedfon.fon"
+   IDS_PRTPORTS           ,"PrinterPorts"
+   IDS_RESTORE_SECT       ,"ini.upd.patches"
+   IDS_ASPECT             ,"aspect"
+   IDS_SMALL              ,"Small Fonts ("
+   IDS_INF_VERSION_SECT   ,"data.version"
+
+/*  These strings are for displaying the "status/instruction box" during copy time and
+ *  printer upgrade time. The actual strings live in setup.inf.
+ */
+
+   IDS_STATUS_PRNWAIT     ,"printwait"
+   IDS_STATUS_COPYWAIT    ,"copywait"
+
+/*
+ *  These strings are used to construct the file section names that are in setup.inf.
+ */
+
+   IDS_WIN                ,"win."
+   IDS_APPS               ,"apps"
+   IDS_GAMES              ,"games"
+   IDS_SCRS               ,"scrs"
+   IDS_BMPS               ,"bmps"
+   IDS_README             ,"readme"
+   IDS_DEPENDENTS         ,"dependents"
+   IDS_SIZE_PROFILE       ,"diskspace"
+   IDS_TRANSLATE_SECTION  ,"translate"
+   IDS_TRANSLATE_WINDISK  ,"WinDiskName"
+   IDS_UPDATESECTION      ,"Update.Files"
+   IDS_UPDATE_DEPENDENTS  ,"Update.Dependents"
+
+   IDS_APPLICATION_INF    ,"apps.inf"
+   IDS_WINMATIC_AIF       ,"winmatic.shh"
+   IDS_CONTROL_INF        ,"control.inf"
+   IDS_DONTFINDAPPS       ,"dontfind"
+   IDS_DEFDRIVE           ,"A:\\"
+   IDS_OLDWINVER          ,"winver"
+   IDS_NEWWINVER          ,"winver.exe"
+   IDS_WINCNF             ,"1:win.cnf"
+   IDS_CONTROLSRC         ,"control.src"
+   IDS_CONTROLINI         ,"control.ini"
+   IDS_WINCOM             ,"win.com"
+   IDS_TEMP_WINCOM        ,"w8d4op2t.a4g"
+   IDS_BOOTLOG            ,"bootlog.txt"
+
+   /* Auto-Install File strings */
+   IDS_USERINFO           ,"userinfo"
+   IDS_PARTIAL            ,"dontinstall"
+   IDS_ACCESSORIES        ,"accessories"
+   IDS_READMES            ,"readmes"
+   IDS_SCREENSAVERS       ,"screensavers"
+   IDS_BITMAPS            ,"bitmaps"
+   IDS_OPTIONS            ,"options"
+   IDS_SETUPAPPS          ,"setupapps"
+   IDS_AUTOSETUPAPPS      ,"autosetupapps"
+   IDS_TUTORIAL           ,"tutorial"
+   IDS_PRINTERS           ,"printers"
+   IDS_PRINTER            ,"printer"
+   IDS_SAVE               ,"save" 
+   IDS_DONTSAVE           ,"dontsave"
+   IDS_RESTART            ,"restart"
+   IDS_REBOOT             ,"reboot"
+   IDS_EXIT               ,"exit"
+END
+
+/*
+ *  DOS error names
+ */
+STRINGTABLE
+BEGIN
+    IDS_ERROR                       ,"File copying : %s MS-DOS Error #%d"
+    IDS_ERROR + ERROR_FILENOTFOUND  ,"File not found. Unable to copy file"
+    IDS_ERROR + ERROR_PATHNOTFOUND  ,"Path not found. Unable to copy file"
+    IDS_ERROR + ERROR_NOFILEHANDLES ,"Too many open files"
+    IDS_ERROR + ERROR_ACCESSDENIED  ,"Access denied. Unable to copy file"
+    IDS_ERROR + ERROR_CANTREADFILE  ,"Unable to read file"
+    IDS_ERROR + ERROR_NOMEMORY      ,"Insufficient memory"
+    IDS_ERROR + ERROR_DISKINVALID   ,"Disk drive invalid"
+    IDS_ERROR + ERROR_WRITEPROT     ,"Write error: %s\n The file is write protected.\nError Code #%d"
+    IDS_ERROR + ERROR_SHARE         ,"Network error. Unable to copy file"
+    IDS_ERROR + ERROR_OUTOFSPACE    ,"Insufficient disk space; quit Setup and delete files to increase available disk space.\n"
+    IDS_ERROR + ERROR_BUFTOOSMALL   ,"Out of buffer memory. Unable to expand file."
+    IDS_ERROR + ERROR_FILEINUSE     ,"File %s open/creation access denied.\nThis file may be in use by another application or is in use by the operating system."
+    IDS_ERROR + ERROR_UNKNOWN       ,"Unknown install error during copying. File : %s "
+END

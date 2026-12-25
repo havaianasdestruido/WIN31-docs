@@ -1,0 +1,542 @@
+
+Changes made by LINSH at19:34:00 27 Aug 1985
+----------ibmgrx.rc
+    DEFPUSHBUTTON"Ok",       IDOK,       10, 32, 32, 14, TABGRP
+    PUSHBUTTON   "Cancel",   IDCANCEL,   45, 32, 32, 14, TABGRP
+END
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.rc
+    DEFPUSHBUTTON"OK",       IDOK,       10, 32, 30, 13, TABGRP
+    PUSHBUTTON   "Cancel",   IDCANCEL,   45, 32, 30, 13, TABGRP
+END
+
+Changes made by JOHNK at14:59:04 29 Aug 1985
+----------ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics, IBM Proprinter, Okidata 192, Okidata 193:167,120,72;60,72,120:IBM graphics 120 X 72 DPI'
+
+
+----------s:\windows\oem\raster\ibmgrx\ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics, IBM Proprinter, Okidata 192:167,120,72;60,72,120:IBM graphics 120 X 72 DPI'
+
+
+-----------------------------------------------
+
+Changes made by LINSH at14:28:42  5 Sep 1985
+----------generic.h
+#define DEVICENAME  "ibmgrx.exe"
+
+#define MODULENAME "ibmgrx"
+
+
+----------d:\windows\oem\raster\ibmgrx\generic.h
+#define DEVICENAME  "epson.exe"
+
+#define MODULENAME "epson"
+
+
+-----------------------------------------------
+
+Changes made by LINSH at11:38:02 10 Sep 1985
+----------ibmgrx.
+    command /c copy ibmgrx.exe ibmgrx.drv
+    command /c del ibmgrx.exe
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.
+    cp ibmgrx.exe ibmgrx.drv
+    rm ibmgrx.exe
+
+Changes made by LINSH at11:38:02 10 Sep 1985
+----------generic.h
+#define DEVICENAME  "ibmgrx.drv"
+
+
+----------d:\windows\oem\raster\ibmgrx\generic.h
+#define DEVICENAME  "ibmgrx.exe"
+
+
+-----------------------------------------------
+
+----------generic.h
+/* in _TEXT */
+
+----------d:\windows\oem\raster\ibmgrx\generic.h
+#define MS_FLAG 1
+#define PRINTER_TYPE 1
+#define RESET_B
+#define RESET_E_M 0
+#define FORMLEN_F
+#define FORMLEN_F_M 0
+#define LINESP_F
+#define LINESP_F_M 1
+#define CHARSP_F
+#define CHARSP_F_M 3
+#define BOLD_B
+#define BOLD_B_M 0
+#define BOLD_E
+#define ITALLIC_B
+#define ITALLIC_B_M 3       /* ibmgrx cannot do italic */
+#define ITALLIC_E
+#define UNDERL_B
+#define UNDERL_B_M 3
+#define STRIKEOUT_B_M 2
+#define DUNDERL_B
+#define DUNDERL_B_M 3
+#define SUPERS_B
+#define SUPERS_B_M 0
+#define SUPERS_E
+#define SUBS_B
+#define SUBS_B_M 0
+#define SUBS_E
+
+
+/* in _TEXT */
+
+-----------------------------------------------
+
+Changes made by LINSH at12:19:50 12 Sep 1985
+----------ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics,Epson MX-80,IBM Proprinter, Okidata 192, Okidata 193:167,120,72;60,72,120:IBM graphics 120 X 72 DPI'
+
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics, IBM Proprinter, Okidata 192, Okidata 193:167,120,72;60,72,120:IBM graphics 120 X 72 DPI'
+
+
+-----------------------------------------------
+
+Changes made by LINSH at14:38:02 25 Sep 1985
+----------generic.h
+near PASCAL char_out(LPDEVICE, char, unsigned short, short);
+near PASCAL long_write(LPDEVICE, LPCD *, char);
+
+----------d:\windows\oem\raster\ibmgrx\generic.h
+near PASCAL char_out(LPDEVICE, char, short, short);
+near PASCAL long_write(LPDEVICE, LPCD *, char);
+
+-----------------------------------------------
+
+Changes made by LINSH at14:38:02 25 Sep 1985
+----------ibmgrx.lnk
+ibmgrx.exe/ALIGN:16
+ibmgrx.map/map
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.lnk
+ibmgrx.exe
+ibmgrx.map/map
+
+-----------------------------------------------
+
+Changes made by LINSH at17:35:28 26 Sep 1985
+----------ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics,Epson MX-80,IBM Proprinter, Okidata 92/93/192/193 (IBM):167,120,72;60,72,120:IBM graphics 120 X 72 DPI'
+
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics,Epson MX-80,IBM Proprinter, Okidata 192, Okidata 193:167,120,72;60,72,120:IBM graphics 120 X 72 DPI'
+
+
+-----------------------------------------------
+
+Changes made by LINSH at17:35:28 26 Sep 1985
+----------ibmgrx.rc
+dtMODE DIALOG 20, 20,  140,  50
+    STYLE   WS_POPUP | WS_DLGFRAME
+    CAPTION ": Output Mode"
+BEGIN
+    GROUPBOX,    "Orientation", -1,       8,  5, 70, 37, WS_GROUP
+    RADIOBUTTON  "Portrait", PORTRAIT,   13, 18, 58, 10, WS_GROUP
+    RADIOBUTTON  "Landscape",LANDSCAPE,  13, 28, 58, 10
+
+    DEFPUSHBUTTON"Ok",       IDOK,       90, 10, 32, 14, TABGRP
+    PUSHBUTTON   "Cancel",   IDCANCEL,   90, 30, 32, 14, TABGRP
+END
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.rc
+dtMODE DIALOG 20, 20,  130,  50
+    STYLE   WS_POPUP | WS_DLGFRAME
+    CAPTION "IBM Graphics: Output Mode"
+BEGIN
+    RADIOBUTTON  "Portrait", PORTRAIT,   10,  5, 60, 10, TABGRP
+    RADIOBUTTON  "Landscape",LANDSCAPE,  10, 17, 60, 10
+
+    DEFPUSHBUTTON"Ok",       IDOK,       10, 32, 32, 14, TABGRP
+    PUSHBUTTON   "Cancel",   IDCANCEL,   45, 32, 32, 14, TABGRP
+END
+
+Changes made by LINSH at17:35:28 26 Sep 1985
+----------generic.h
+near PASCAL char_out(LPDEVICE, unsigned char, unsigned short, short);
+near PASCAL myFree(LPDEVICE, short);
+near PASCAL myAlloc(LPDEVICE, short);
+
+----------d:\windows\oem\raster\ibmgrx\generic.h
+near PASCAL char_out(LPDEVICE, char, unsigned short, short);
+near PASCAL long_write(LPDEVICE, LPCD *, char);
+near PASCAL myFree(LPDEVICE, short);
+near PASCAL myAlloc(LPDEVICE, short);
+
+Changes made by JOHNK at15:46:56  1 Oct 1985
+----------ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics,Epson MX-80,IBM Proprinter,Okidata 92/93 (IBM),Okidata 192/193 (IBM):167,120,72;60,72,120:IBM Grx 120 X 72 DPI'
+
+
+----------s:\windows\oem\raster\ibmgrx\ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics,Epson MX-80,IBM Proprinter, Okidata 92/93/192/193 (IBM):167,120,72;60,72,120:IBM graphics 120 X 72 DPI'
+
+
+-----------------------------------------------
+
+Changes made by LINSH at17:27:42  4 Oct 1985
+----------ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics,Epson MX-80,IBM Proprinter,Okidata 92/93 (IBM),Okidata 192/193 (IBM):167,120,72;60,72,120:IBM'
+
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics,Epson MX-80,IBM Proprinter,Okidata 92/93 (IBM),Okidata 192/193 (IBM):167,120,72;60,72,120:IBM Grx 120 X 72 DPI'
+
+
+-----------------------------------------------
+
+Changes made by LINSH at17:27:42  4 Oct 1985
+----------ibmgrx.rc
+dtMODE DIALOG 20, 20,  160,  50
+    STYLE   WS_POPUP | WS_DLGFRAME
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.rc
+dtMODE DIALOG 20, 20,  140,  50
+    STYLE   WS_POPUP | WS_DLGFRAME
+
+-----------------------------------------------
+
+----------ibmgrx.rc
+    GROUPBOX,    "Orientation", -1,      10,  5, 70, 37, WS_GROUP
+    RADIOBUTTON  "Portrait", PORTRAIT,   15, 18, 58, 10, WS_GROUP
+    RADIOBUTTON  "Landscape",LANDSCAPE,  15, 28, 58, 10
+
+    DEFPUSHBUTTON"Ok",       IDOK,      100, 10, 32, 14, TABGRP
+    PUSHBUTTON   "Cancel",   IDCANCEL,  100, 30, 32, 14, TABGRP
+END
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.rc
+    GROUPBOX,    "Orientation", -1,       8,  5, 70, 37, WS_GROUP
+    RADIOBUTTON  "Portrait", PORTRAIT,   13, 18, 58, 10, WS_GROUP
+    RADIOBUTTON  "Landscape",LANDSCAPE,  13, 28, 58, 10
+
+    DEFPUSHBUTTON"Ok",       IDOK,       90, 10, 32, 14, TABGRP
+    PUSHBUTTON   "Cancel",   IDCANCEL,   90, 30, 32, 14, TABGRP
+END
+
+Changes made by LINSH at20:51:20  8 Oct 1985
+----------control.dat
+#define PCSDMAX 82;
+
+----------d:\windows\oem\raster\ibmgrx\control.dat
+short pcdtab[] = {
+0x20, 0x400, 0x24, 0x0, 0x24, 0x200, 0x7f00, 0x26,
+0x0, 0x26, 0x201, 0x5500, 0x28, 0x0, 0x28, 0x3,
+0x0, 0x28, 0x0, 0x28, 0x0, 0x28, 0x0, 0x28,
+0x0, 0x28, 0x0, 0x28, 0x0, 0x28, 0x0, 0x28,
+0x0, 0x28, 0x0,
+0x28, 0x200, 0x2a, 0x200, 0x2c, 0x200, 0x2e, 0x200,
+0x30, 0x203, 0x0, 0x32, 0x0, 0x32, 0x2, 0x0,
+0x32, 0x0, 0x32, 0x203, 0x0, 0x34, 0x0, 0x34,
+0x300, 0x0, 0x37, 0x200, 0x39, 0x300, 0x0, 0x3c,
+0x200, };
+
+#define PCSDMAX 82;
+
+-----------------------------------------------
+
+----------control.dat
+0x920f, 0xe0f,
+0x1214, 0x140e, 0x1b0f, 0x1b47, 0x1248, 0x471b, 0x481b, 0xe0f,
+
+----------d:\windows\oem\raster\ibmgrx\control.dat
+0x120f, 0xe0f,
+0x1214, 0x140e, 0x1b0f, 0x1b47, 0x1248, 0x471b, 0x481b, 0xe0f,
+
+-----------------------------------------------
+
+Changes made by LINSH at14:07:44 12 Oct 1985
+----------generic.h
+near PASCAL char_out(LPDEVICE, unsigned char, short, short);
+near PASCAL myFree(LPDEVICE, short);
+near PASCAL myAlloc(LPDEVICE, short);
+
+----------d:\windows\oem\raster\ibmgrx\generic.h
+near PASCAL char_out(LPDEVICE, unsigned char, unsigned short, short);
+near PASCAL myFree(LPDEVICE, short);
+near PASCAL myAlloc(LPDEVICE, short);
+
+Changes made by LINSH at15:08:04 18 Oct 1985
+----------generic.h
+
+#define IBMEXCEPTIONS   3
+typedef struct
+{
+        PSTR DeviceName;
+        unsigned short flag;
+} DEVICESPEC;
+
+----------d:\windows\oem\raster\ibmgrx\generic.h
+
+Changes made by LINSH at23:44:38 22 Oct 1985
+----------ibmgrx.
+ibmgrx.drv:  ibmgrx.res ibmgrx.lnk ibmgrx.def epson.obj devmode.obj \
+                physical.obj stubs.obj control.obj reset.obj realize.obj \
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.
+ibmgrx.exe:  ibmgrx.res ibmgrx.lnk ibmgrx.def epson.obj devmode.obj \
+                physical.obj stubs.obj control.obj reset.obj realize.obj \
+
+-----------------------------------------------
+
+----------ibmgrx.
+    command /c copy ibmgrx.exe ibmgrx.drv
+    command /c del ibmgrx.exe
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.
+
+ibmgrx.drv:  ibmgrx.exe
+    command /c copy ibmgrx.exe ibmgrx.drv
+    command /c del ibmgrx.exe
+
+Changes made by LINSH at23:44:38 22 Oct 1985
+----------ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics,Epson MX-80 Graftrax+,IBM Proprinter,Okidata 92/93 (IBM),Okidata 192/193 (IBM):167,120,72;60,72,120:'
+
+
+----------d:\windows\oem\raster\ibmgrx\ibmgrx.def
+DESCRIPTION 'DDRV IBM Graphics,Epson MX-80,IBM Proprinter,Okidata 92/93 (IBM),Okidata 192/193 (IBM):167,120,72;60,72,120:IBM'
+
+
+-----------------------------------------------
+
+Changes made by LINSH at10:26:22 10 Dec 1985
+Changes made by LINSH at10:26:22 10 Dec 1985
+Changes made by LINSH at10:26:22 10 Dec 1985
+Changes made by LINSH at10:26:22 10 Dec 1985
+Changes made by LINSH at16:33:32 13 Dec 198525c25
+< chphys.obj:   ..\epson\chphys.c  trans.h  control.dat
+---
+> chphys.obj:     ..\epson\chphys.c
+29c29
+< ibmgrx.exe:  ibmgrx.lnk ibmgrx.def epson.obj devmode.obj \
+---
+> ibmgrx.drv:  ibmgrx.res ibmgrx.lnk ibmgrx.def epson.obj devmode.obj \
+36,39c36
+< 
+< ibmgrx.drv:  ibmgrx.res
+<     rc ibmgrx.res
+<     command /c copy ibmgrx.exe ibmgrx.drv
+---
+>     command /c del ibmgrx.exe
+
+Changes made by LINSH at16:33:32 13 Dec 198510c10
+< dtMODE DIALOG 48, 48, 170, 68
+---
+> dtMODE DIALOG 20, 20,  160,  50
+13,17c13,16
+< Begin
+<     GROUPBOX        "Paper Format" , -1,     8, 10, 70, 44, WS_GROUP
+<     RADIOBUTTON     "Letter",   LETTER,     13, 21, 64, 10, WS_GROUP
+<     RADIOBUTTON     "DIN A4",   DINA4,      13, 31, 64, 10
+<     RADIOBUTTON     "Fanfold",  FANFOLD,    13, 41, 64, 10
+---
+> BEGIN
+>     GROUPBOX,    "Orientation", -1,      10,  5, 70, 37, WS_GROUP
+>     RADIOBUTTON  "Portrait", PORTRAIT,   15, 18, 58, 10, WS_GROUP
+>     RADIOBUTTON  "Landscape",LANDSCAPE,  15, 28, 58, 10
+19,25c18,20
+<     GROUPBOX        "Orientation", -1,      90,  3, 72, 34, WS_GROUP
+<     RADIOBUTTON     "Portrait", PORTRAIT,   95, 14, 58, 10, WS_GROUP
+<     RADIOBUTTON     "Landscape",LANDSCAPE,  95, 24, 58, 10
+< 
+<     DEFPUSHBUTTON   "Ok",       IDOK,       90,  46, 32, 14, TABGRP
+<     PUSHBUTTON      "Cancel",   IDCANCEL,  130,  46, 32, 14, TABGRP
+< End
+---
+>     DEFPUSHBUTTON"Ok",       IDOK,      100, 10, 32, 14, TABGRP
+>     PUSHBUTTON   "Cancel",   IDCANCEL,  100, 30, 32, 14, TABGRP
+> END
+
+Changes made by LINSH at16:33:32 13 Dec 198556,57d55
+< 
+< extern PAPERFORMAT PaperFormat[];
+
+Changes made by LINSH at16:33:32 13 Dec 19854c4
+< 0x120f, 0xe0f,
+---
+> 0x920f, 0xe0f,
+11,21c11,12
+< /* array of constants for different paper formats */
+< /* in the order letter, fanfold, dina4, letter(landscape), fanfold(land), dina4(land) */
+< PAPERFORMAT PaperFormat[] = {
+< /* code, X size,         Y size,         X offset,      Y offset,       Form Length,    Physical Y offset*/
+< {LETTER, HPAGESIZE,      VPAGESIZE,      HOFFSET,       VOFFSET,        VPAGESIZE,      VOFFSET - RIBBON_OFFSET,        },
+< {DINA4,  DINA4_HPAGESIZE,DINA4_VPAGESIZE,DINA4_HOFFSET, DINA4_VOFFSET,  DINA4_VPAGESIZE,DINA4_VOFFSET - RIBBON_OFFSET,  },
+< {FANFOLD,FANF_HPAGESIZE, FANF_VPAGESIZE, FANF_HOFFSET,  FANF_VOFFSET,   FANF_VPAGESIZE, FANF_VOFFSET - RIBBON_OFFSET,   },
+< {LETTER, VPAGESIZE,      HPAGESIZE,      VOFFSET,       HOFFSET,        VPAGESIZE,      VOFFSET - RIBBON_OFFSET,        },
+< {DINA4,  DINA4_VPAGESIZE,DINA4_HPAGESIZE,DINA4_VOFFSET, DINA4_HOFFSET,  DINA4_VPAGESIZE,DINA4_VOFFSET - RIBBON_OFFSET,  },
+< {FANFOLD,FANF_VPAGESIZE, FANF_HPAGESIZE, FANF_VOFFSET,  FANF_HOFFSET,   FANF_VPAGESIZE, FANF_VOFFSET - RIBBON_OFFSET,   },
+< };
+---
+> short ctttab[] = {
+> 0x400, 0x24, 0x0, 0x24, 0x200, 0x7f00, };
+
+Changes made by LINSH at16:33:32 13 Dec 19851,5c1,2
+< ÿÿ  ^   €  H x          	 0   ÿ   A   N                     IBM Graphics Pica Compressed ÿÿ  S   €  H x          	 0   ÿ   A   N                       IBM Graphics Pica ÿÿ  g   €  H x          	 0   ÿ   A   N                    IBM Graphics Pica Expanded Compressed ÿÿ  \   €  H x          	 0   ÿ   A   N                     IBM Graphics Pica Expanded ÿ DTMODE 0ðù     À€	0 0 ª D   : Output Mode  
+<  F , ÿÿ P€Paper Format    @ 
+<    P€Letter    @ 
+<     P€DIN A4   ) @ 
+<     P€Fanfold  Z  H " ÿÿ P€Orientation  _  : 
+---
+> ÿÿ  ^   €  H x          	 0   ~   A   N                     IBM Graphics Pica Compressed ÿÿ  S   €  H x          	 0   ~   A   N                       IBM Graphics Pica ÿÿ  g   €  H x          	 0   ~   A   N                    IBM Graphics Pica Expanded Compressed ÿÿ  \   €  H x          	 0   ~   A   N                     IBM Graphics Pica Expanded ÿ DTMODE 0ð–     À€    2   : Output Mode 
+>   F % ÿÿ P€Orientation    : 
+7c4,5
+<   P€Portrait  _  : 
+---
+>   P€Portrait    : 
+>     P€Landscape  d 
+
+Changes made by LINSH at16:43:42 16 Dec 19855c5
+<     masm300 -I. -I\windows\oem -I\lib  ..\epson\epson.asm
+---
+>     masm300 -I\windows\oem -I\lib  ..\epson\epson.asm
+8c8
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I\windows\oem -I..\epson -NT _TEXT ..\reset.c
+---
+>     cc -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _TEXT ..\reset.c
+11c11
+<     cc -u -d -c -D IBM -Asnw -PLM -Gsw -Oas -Zpe -I. -I\windows\oem -NT _TEXT ..\epson\physical.c
+---
+>     cc -d -c -D IBM -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -NT _TEXT ..\epson\physical.c
+14c14
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I\windows\oem -NT _TEXT ..\stubs.c
+---
+>     cc -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -NT _TEXT ..\stubs.c
+17c17
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I\lib -NT _TEXT -I..\epson ..\epson\devmode.c
+---
+>     cc -d -c -Asnw -PLM -Gsw -Oas -Zpe -I\lib -NT _TEXT -I..\epson ..\epson\devmode.c
+20c20
+<     cc -u -d -c -D IBM -Asnw -PLM -Gsw -Oas -Zpe -I. -I\windows\oem -NT _TEXT ..\epson\control.c
+---
+>     cc -d -c -D IBM -Asnw -PLM -Gsw -Oas -Zpe -I\windows\oem -NT _TEXT ..\epson\control.c
+23c23
+<     cc -u -d -c -Alnw -PLM -Gsw -Oas -Zpe -I. -I\windows\oem -I..\epson -NT _CHAR ..\realize.c
+---
+>     cc -d -c -Alnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _CHAR ..\realize.c
+26c26
+<     cc -u -d -c -Alnw -PLM -Gsw -Oas -Zpe -I. -I\windows\oem -I..\epson -NT _CHAR ..\epson\chphys.c
+---
+>     cc -d -c -Alnw -PLM -Gsw -Oas -Zpe -I\windows\oem -I..\epson -NT _CHAR ..\epson\chphys.c
+
+Changes made by LINSH at16:43:42 16 Dec 1985
+Changes made by LINSH at16:43:42 16 Dec 1985
+Changes made by LINSH at14:30:06 28 Dec 19854,5c4,5
+< epson.obj:   ..\epson\epson.asm ..\epson\epson.inc
+<     masm300 -I. -I\windows\oem -I..\epson -I\lib  ..\epson\epson.asm
+---
+> epson.obj:   ..\epson\epson.asm  epson.inc
+>     masm300 -I. -I\windows\oem -I\lib  ..\epson\epson.asm
+25c25
+< chphys.obj:   ..\epson\chphys.c
+---
+> chphys.obj:   ..\epson\chphys.c  trans.h  control.dat
+28,29d27
+< data.obj: ..\epson\data.c trans.dat  control.dat
+<     cc -u -d -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I\windows\oem -I..\epson -NT _CHAR ..\epson\data.c
+33c31
+<                 chphys.obj data.obj
+---
+>                 chphys.obj
+
+Changes made by LINSH at14:30:06 28 Dec 19852c2
+< DESCRIPTION 'DDRV IBM Graphics,IBM Proprinter,Okidata 92/93 (IBM),Okidata 192/193 (IBM):167,120,72;60,72,120:'
+---
+> DESCRIPTION 'DDRV IBM Graphics,Epson MX-80 Graftrax+,IBM Proprinter,Okidata 92/93 (IBM),Okidata 192/193 (IBM):167,120,72;60,72,120:'
+
+Changes made by LINSH at14:30:06 28 Dec 198549a50
+> #define IBMEXCEPTIONS   3
+56d56
+< extern short pcsbtab[];
+58,60d57
+< extern BYTE Trans[];
+< extern ESCAPECODE escapecode;
+< extern DEVICESPEC DeviceSpec[];
+
+Changes made by LINSH at14:30:06 28 Dec 198522,88d21
+< 
+< GRAPHRESET    reset = { '\033', 'L' };
+< 
+< /* escape sequence to move by cnt pixels vertically */
+< #define LINESP_CHAR     'J'
+< #define DELY_LENGTH     3
+< 
+< DELY dely = { '\033', LINESP_CHAR, '\0', '\012', DELY_LENGTH, 3};
+< 
+< ESCAPECODE escapecode =
+<         {
+<             {   ""     ,    0   },  /* italic_on;   */
+<             {   ""     ,    0   },  /* italic_off;  */
+<             {   "\033G",    2   },  /* bold_on      */
+<             {   "\033H",    2   },  /* bold_off     */
+<             {   "\033-1",   3   },  /* underl_on;   */
+<             {   "\033-0",   3   },  /* underl_off;  */
+<             {   "\015",     1   },  /* cr;          */
+<             {   "\017",     1   },  /* compress_on; */
+<             {   "\022",     1   },  /* pica_on;     */
+<             {   "",         0   },  /* elite_on;    */
+<         };
+< 
+< DEVICEHDR land_device =
+<         {
+<                 DEV_LAND,
+<                 {
+<                 0,
+<                 PG_DOWN/MAXBAND,
+<                 PG_ACROSS,
+<                 PG_DOWN/MAXBAND/8,
+<                 1,
+<                 1,
+<                 0,
+<                 PG_DOWN/MAXBAND/8*PG_ACROSS,
+<                 0,0,0,0,0,0
+<                 },
+<                 &PaperFormat[MAXPAPERFORMAT],
+<                 0,0,0,0,0,0,0,0,0,0
+<         };
+< 
+< DEVICEHDR port_device =
+<         {
+<                 DEV_PORT,
+<                 {
+<                 0,
+<                 PG_ACROSS,
+<                 PG_DOWN/MAXBAND,
+<                 PG_ACROSS/8,
+<                 1,
+<                 1,
+<                 0,
+<                 PG_DOWN/MAXBAND/8*PG_ACROSS,
+<                 0,0,0,0,0,0
+<                 },
+<                 PaperFormat,
+<                 0,0,0,0,0,0,0,0,0,0
+<         };
+< 
+< 
+< #define SPECIALDEVICECNT 2
+< 
+< DEVICESPEC DeviceSpec[SPECIALDEVICECNT] =
+<     {
+<         {"IBM Graphics",   WRONG_LINESP},
+<         {"IBM Proprinter", LOSES_FF},
+<     };
+
+Changes made by LINSH at14:30:06 28 Dec 1985
+Changes made by LINSH at14:30:06 28 Dec 19851c1
+< epson control reset physical devmode stubs realize chphys data
+---
+> epson control reset physical devmode stubs realize chphys

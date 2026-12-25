@@ -1,0 +1,121 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR EGA GRABBER
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+#
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#	just make allobj
+#
+!IFDEF	MAKEDOC
+graball:    doc msg
+!ELSE
+graball:    ega.3gr
+!ENDIF
+
+OLDAP	      = ..
+
+GRABVER       = EGA
+
+# Warning level 2 (the default) just generates lots of useless warnings
+# about mismatches between operand and segment sizes, so let's scale it back
+
+WARNINGLEVEL  = 1
+
+LOCALINCS     = -I. -I$(OLDAP)
+RCINC	      = -X -I$(ROOT)\include
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+#	Definitions for grabber DEF file
+GRABDEF = grabber.def
+!ifdef	DBCS
+GRABDEF = d_grab.def
+!endif
+#	Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+WLINKFL = /MAP
+WLIBID	= $(ROOT)\lib
+
+#	Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#	Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#	Definitions for .LIB generation
+IMPLIB = $(TOOLS)\implib
+
+grbega.res: grbega.rc .\grabber.rcv ..\..\include\version.h \
+	    ..\..\include\ver.h ..\..\include\common.ver
+	$(RCOMP) $(RCINC) /r $*.rc
+
+EGA.3gr ega.3gr: ega.obj egagrfx.obj egatext.obj egautil.obj egasel.obj \
+	egagrab.obj egamisc.obj $(GRABDEF) \
+	grbega.res $(WLIBID)\libw.lib
+	$(WINLINK) @<<
+        ega.obj egagrfx.obj egatext.obj egautil.obj egasel.obj egagrab.obj egamisc.obj$(WLINKFL)
+	ega.3gr
+        ega.map
+	$(WLIBID)\libw /NOD
+	$(GRABDEF)
+<<
+	$(RCOMP) /31 grbega.res ega.3gr
+	command /c copy ega.map grabber.map
+	$(MKSYM) grabber
+	command /c copy grabber.sym ega.sym
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+
+ega.obj ega.lst: ega.asm ../statusfl.inc ega.inc ..\..\include/vmdaega.inc \
+	 grabmac.inc ../grabpnt.inc ../selectio.inc ..\..\include/int2fapi.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+egagrab.obj egagrab.lst: egagrab.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+
+egagrfx.obj egagrfx.lst: egagrfx.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+egamisc.obj egamisc.lst: egamisc.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+
+egasel.obj egasel.lst: egasel.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+
+egatext.obj egatext.lst: egatext.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+egautil.obj egautil.lst: egautil.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+OBJS = ega.obj egagrab.obj egagrfx.obj egamisc.obj egasel.obj egatext.obj \
+       egautil.obj
+
+allobjs: $(OBJS) 

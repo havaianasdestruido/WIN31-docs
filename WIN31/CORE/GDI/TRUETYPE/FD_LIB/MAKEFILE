@@ -1,0 +1,94 @@
+DLIB=..\lib
+O=OBJ16
+C=OBJ16L
+P=OBJ32
+W=OBJW
+INCLUDE=..\h
+LIB=..\LIB
+
+CV=/CO
+
+goal: win
+
+all: init16 init32 clean 16bit 32bit win
+
+lib: 16bit 32bit win
+
+init16:
+  -md    obj16  #>nul 2> nul
+  -md    obj16L #>nul 2> nul
+  -md    objw   #>nul 2> nul
+
+init32:
+  -md	 obj32 >nul 2> nul
+
+clean:
+  -echo y | del objw
+  -echo y | del obj16
+  -echo y | del obj16L
+  -echo y | del obj32
+  -del $(DLIB)\fd286.lib
+  -del $(DLIB)\fd286L.lib
+  -del $(DLIB)\fdwin.lib
+  -del $(DLIB)\fd386.lib
+
+16bit: $(DLIB)\fd286.lib $(DLIB)\fd286L.lib
+
+32bit: $(DLIB)\fd386.lib
+
+win: $(DLIB)\fdwin.lib
+
+#
+#   16 bit code
+#
+
+$O\malloc.obj: malloc.c
+  cl -c -G2sr -Oxazi -Fo$O\$(*F).obj -Zepi $(*F).c
+
+{}.asm{$O}.obj:
+  ml -c -DmemS=1 -DNO_FRAC32 -I..\inc -Fo $O\ $<
+
+$(DLIB)\fd286.lib: $O\math32.obj $O\math16.obj $O\malloc.obj $O\setjmp.obj
+  lib $@ $(?:OBJ16\=-+OBJ16\);
+
+#
+#   16 bit code large model for debugging purpose
+#
+
+$C\malloc.obj: malloc.c
+  cl -AL -c -G2sr -Oxazi -Fo$C\$(*F).obj -Zepi $(*F).c
+
+{}.asm{$C}.obj:
+  ml -c -DmemL=1 -DNO_FRAC32 -I..\inc -Fo $C\ $<
+
+$(DLIB)\fd286L.lib: $C\math32.obj $C\math16.obj $C\malloc.obj $C\setjmp.obj
+  lib $@ $(?:OBJ16L\=-+OBJ16L\);
+
+#
+#   Windows
+#
+
+$W\malloc.obj: malloc.c
+  cl -Fa$W\$(*F).as1 -c -G2sr -Oxazi -Zep -DWINDOWS -NT_TEXT_T2 $(*F).c
+  sed -f ..\src\data_seg.sed $W\$(*F).as1 >$W\$(*F).asm
+  masm $W\$(*F).asm,$W\$(*F).obj;
+  del $W\$(*F).as?
+
+{}.asm{$W}.obj:
+  ml -c -DmemS=1 -DWINDOWS -DNO_FRAC32 -I..\inc -Fo $W\ $<
+
+$(DLIB)\fdwin.lib: $W\math32.obj $W\math16.obj $W\malloc.obj $W\setjmp.obj
+  lib $@ $(?:OBJW\=-+OBJW\);
+
+#
+#   32 bit code
+#
+
+{}.c{$P}.obj :
+  cl386 -c -Gs -Oxi -Zep -I386 -Fo$P\ $<
+
+{}.asm{$P}.obj:
+  masm -I..\inc -DM_I386 $<,$P\;
+
+$(DLIB)\fd386.lib: $P\math32.obj $P\malloc.obj $P\setjmp.obj
+  lib $@ $(?:OBJ32\=-+OBJ32\);

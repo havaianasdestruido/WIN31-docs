@@ -1,0 +1,45 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VMD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = MSCVMD
+VERSION     = 3.1
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+int33.obj int33.lst: int33.asm ..\..\dosinc/arena.asm \
+	 ..\..\include/v86mmgr.inc ..\..\include/int2fapi.inc \
+	 ..\..\include/dosmgr.inc ..\..\include/vmd.inc ..\..\include/vdd.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+vmd.obj vmd.lst: vmd.asm ..\..\include/vmd.inc ..\..\include/vcd.inc \
+	 ..\..\include/vpicd.inc ..\..\include/debug.inc ..\..\include/vmm.inc
+
+vmdmsg.obj vmdmsg.lst: vmdmsg.asm ..\..\include/vmm.inc
+
+
+OBJS =  int33.obj vmd.obj vmdmsg.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\MSCVMD.386: MSCVMD.def version   $(OBJS)
+        $(LINK) @<<
+int33.obj+vmd.obj+vmdmsg.obj
+$(ROOT)\MSCVMD.386 $(LFLAGS)
+MSCVMD.map
+
+MSCVMD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\MSCVMD.386

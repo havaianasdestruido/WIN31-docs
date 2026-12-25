@@ -1,0 +1,14 @@
+hpmouse:  hpmouse.drv
+
+hpmouse.obj: hpmouse.asm mouse.inc lowlevel.inc
+    masm -I\lib  hpmouse.asm,hpmouse;
+    
+mouse.obj: mouse.asm mouse.inc	       
+    masm -I\lib -DHPHIL  mouse,mouse;           
+	    
+hpmouse.drv: mouse.obj hpmouse.obj hpmouse.def hpmouse.lnk
+    link @hpmouse.lnk
+    rc -v hpmouse.drv
+    mapsym mouse
+    copy mouse.sym hpmouse.sym
+	   

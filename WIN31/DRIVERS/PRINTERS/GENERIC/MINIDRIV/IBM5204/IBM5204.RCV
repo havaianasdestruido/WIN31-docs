@@ -1,0 +1,17 @@
+/********************************************************************/
+/*        IBM5204.RCV                                                 */
+/*        Version control data generated from layouts.dat           */
+/********************************************************************/
+#include <version.h>
+
+
+#define VER_FILETYPE			VFT_DRV
+#define VER_FILESUBTYPE			VFT2_DRV_PRINTER
+#define VER_FILEDESCRIPTION_STR		"IBM Quickwriter 5204 printer driver"
+#define VER_INTERNALNAME_STR		"IBM5204"
+#define VER_LEGALCOPYRIGHT_YEARS	"1991-1992"
+#define VER_ORIGINALFILENAME_STR	"IBM5204.DRV"
+
+
+
+#include <common.ver>

@@ -1,0 +1,20 @@
+[config]
+BrowseButtons()
+[options]
+CONTENTS=hlpidx_idx_rev
+TITLE=Reversi Help
+compress=TRUE
+
+[files]
+reversi.rtf
+
+[map]
+k_key_rev   0x001E
+c_cmd_rev   0x0020
+pg_how_rev  0x0021
+rg_rul_rev  0x0022
+
+[bitmaps]
+\USER31\ONLINE\bmp\bullet.bmp
+\USER31\ONLINE\bmp\doit.bmp
+

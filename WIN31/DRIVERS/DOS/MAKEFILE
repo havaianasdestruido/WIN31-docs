@@ -1,0 +1,6 @@
+dos:  bambi 
+
+bambi:
+        cd bambi
+        $(MAKE)
+        cd ..

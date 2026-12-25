@@ -1,0 +1,14 @@
+/********************************************************************/
+/*        WINOLDAP.RCV                                                 */
+/*        Version control data generated from layouts.dat           */
+/********************************************************************/
+#include <version.h>
+
+#define VER_FILETYPE			VFT_APP
+#define VER_FILESUBTYPE			VFT_UNKNOWN
+#define VER_FILEDESCRIPTION_STR 	"Non-Windows application component for 386 enhanced mode"
+#define VER_INTERNALNAME_STR		"WINOLDAP"
+#define VER_LEGALCOPYRIGHT_YEARS	"1991-1992"
+#define VER_ORIGINALFILENAME_STR	"WINOA386.MOD"
+
+#include <common.ver>

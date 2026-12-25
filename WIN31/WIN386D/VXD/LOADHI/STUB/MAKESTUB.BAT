@@ -1,0 +1,11 @@
+..\tools\masm5 -I. %1 lhitst;
+IF ERRORLEVEL == 1 GOTO ERROR
+..\tools\link5 lhitst;
+IF NOT ERRORLEVEL == 1 GOTO END
+:ERROR
+ECHO ERROR BUILDING FASTDISK STUB
+Del LHITST.EXE
+GOTO Quit
+:END
+Copy LHITST.EXE ..
+:Quit

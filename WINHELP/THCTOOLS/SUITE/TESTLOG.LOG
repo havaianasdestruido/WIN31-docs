@@ -1,0 +1,139 @@
+
+*************** TESTING WINHELP ***************
+
+HStartApp                 winhelp.exe -t
+VStartApp                 winhelp.exe -t
+VCaptionExists	          Windows Help
+VDeleteFile               C:\WINDOWS\*.bmk deleted.
+VDeleteFile               C:\WINDOWS\*.ann NOT deleted.
+VIsMenuItemGrayed         &Edit &Annotate... 
+FIsMenuItemGrayed         &Edit &Annotate... 
+VType                     {esc 3}
+VIsMenuItemGrayed         Book&mark &Define... 
+FIsMenuItemGrayed         Book&mark &Define... 
+VType                     {esc 3}
+VIsMenuItemGrayed         &File &Print Topic 
+FIsMenuItemGrayed         &File &Print Topic 
+VType                     {esc 3}
+VIsMenuItemGrayed         &Edit &Copy... 
+FIsMenuItemGrayed         &Edit &Copy... 
+VType                     {esc 3}
+-------------------------------------------------------
+Open 3.0 help file
+VSelectMenuItem           &File &Open... 
+FMenuItemExists           &File &Open... 
+VType                     {esc 3}
+VType                     D:\SRC\THCTOOLS\SUITE\calc.hlp
+VClickButton              OK
+VCaptionExists	          Calculator Help - CALC.HLP
+VButtonNotEnabled	  Back
+FButtonEnabled            Back
+VIsMenuItemNotGrayed      Edit Annotate... 
+FIsMenuItemGrayed         Edit Annotate... 
+VType                     {esc 3}
+VIsMenuItemNotGrayed      Bookmark Define... 
+FIsMenuItemGrayed         Bookmark Define... 
+VType                     {esc 3}
+VIsMenuItemNotGrayed      File Print Topic 
+FIsMenuItemGrayed         File Print Topic 
+VType                     {esc 3}
+VIsMenuItemNotGrayed      Edit Copy... 
+FIsMenuItemGrayed         Edit Copy... 
+VType                     {esc 3}
+NavigateTopic
+VType                     ^{end}
+VType                     ^{home}
+VType                     {pgdn}
+VType                     ^{home}
+VZoomWindow
+VZoomWindow
+VMoveActiveWindow          10  10 ABSOLUTE
+VSizeActiveWindow          200  200 ABSOLUTE
+NavigateTopic
+VType                     ^{end}
+VType                     ^{home}
+VType                     {pgdn}
+VType                     {pgdn}
+VType                     {pgdn}
+VType                     {pgdn}
+VType                     {pgdn}
+VType                     {pgdn}
+VType                     {pgdn}
+VType                     {pgdn}
+VType                     ^{home}
+-------------------------------------------------------
+Search stuff
+VClickButton              &Search
+VType                     Commands
+VClickButton              &Show Topics
+VClickButton              &Go To
+WH_VVerifyTopic           Calculator Commands
+VType                     %M
+VType                     D
+VType                     {ESC}
+-------------------------------------------------------
+Bookmark stuff
+VSelectMenuItem           Book&mark &Define... 
+FMenuItemExists           Book&mark &Define... 
+VType                     {esc 3}
+VCaptionExists	          Bookmark Define
+VType                     Bookmark in calc.hlp
+VClickButton              OK
+VClickButton              &Contents
+WH_VVerifyTopic           Calculator Help Index
+VType                     %M
+VType                     D
+VType                     {ESC}
+VSelectMenuItem           Book&mark &1 Bookmark in calc.hlp 
+FMenuItemExists           Book&mark &1 Bookmark in calc.hlp 
+VType                     {esc 3}
+WH_VVerifyTopic           Calculator Commands
+VType                     %M
+VType                     D
+VType                     {ESC}
+VSelectMenuItem           Book&mark &Define... 
+FMenuItemExists           Book&mark &Define... 
+VType                     {esc 3}
+VType                     {tab}{up}
+VClickButton              &Delete
+VClickButton              Cancel
+VMenuItemNotExists          Book&mark &1 Bookmark in calc.hlp 
+FMenuItemExists           Book&mark &1 Bookmark in calc.hlp 
+VType                     {esc 3}
+-------------------------------------------------------
+Back stuff
+VClickButton              &Back
+WH_VVerifyTopic           Calculator Help Index
+VType                     %M
+VType                     D
+VType                     {ESC}
+VClickButton              &Back
+VClickButton              &Back
+VButtonNotEnabled	  Back
+FButtonEnabled            Back
+-------------------------------------------------------
+History stuff
+VSelectMenuItem           &File &Open... 
+FMenuItemExists           &File &Open... 
+VType                     {esc 3}
+VType                     D:\SRC\THCTOOLS\SUITE\calendar.hlp
+VClickButton              OK
+WH_VVerifyTopic           Calendar Help Index
+VType                     %M
+VType                     D
+VType                     {ESC}
+VSelectMenuItem           Book&mark &Define... 
+FMenuItemExists           Book&mark &Define... 
+VType                     {esc 3}
+VCaptionExists	          Bookmark Define
+VType                     Bookmark in calendar.hlp
+VClickButton              OK
+VClickButton              His&tory
+VType                     {enter}
+WH_VVerifyTopic           Calculator Help Index
+VType                     %M
+VType                     D
+Dialog up: History
+***************** FAILURE ******************
+We are in topic  not in Calculator Help Index  Ending script
+********************************************

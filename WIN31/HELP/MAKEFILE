@@ -1,0 +1,540 @@
+MIGDRIVE=D:
+!IFNDEF PROJDRIVE
+PROJDRIVE=D:
+!ENDIF
+
+hc=hc -n
+
+help:  printman.hlp winfile.hlp progman.hlp write.hlp \
+unidrv.hlp notepad.hlp cardfile.hlp calendar.hlp calc.hlp regedit.hlp \
+pscript.hlp recorder.hlp terminal.hlp clipbrd.hlp pbrush.hlp \
+packager.hlp sol.hlp pifedit.hlp tty.hlp \
+glossary.hlp setup.hlp winhelp.hlp winmine.hlp charmap.hlp finstall.hlp \
+hppcl5a.hlp hppcl5op.hlp mplayer.hlp soundrec.hlp regeditv.hlp power.hlp \
+sl.hlp control.hlp apps.hlp
+
+####################################################### Control Panel help
+control.hlp:  control\control.rtf control\control.hpj
+        $(hc) control\control.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout control.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\control.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout control.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\control.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Print Manager help
+printman.hlp:  printman\printman.rtf printman\printman.hpj
+        $(hc) printman\printman.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout printman.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\printman.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout printman.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\printman.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### File Manager help
+winfile.hlp:  winfile\winfile.rtf winfile\winfile.hpj
+        $(hc) winfile\winfile.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout winfile.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\winfile.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout winfile.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\winfile.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Program Manager help
+progman.hlp:  progman\progman.rtf progman\progman.hpj
+        $(hc) progman\progman.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout progman.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\progman.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout progman.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\progman.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Write help
+write.hlp:  write\write.rtf write\write.hpj
+        $(hc) write\write.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout write.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\write.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout write.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\write.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Unidriver help
+unidrv.hlp:  pdriver\unidrv.rtf pdriver\unidrv.hpj
+        $(hc) pdriver\unidrv.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout unidrv.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\unidrv.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout unidrv.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\unidrv.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Notepad help
+notepad.hlp:  notepad\notepad.rtf notepad\notepad.hpj
+        $(hc) notepad\notepad.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout notepad.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\notepad.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout notepad.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\notepad.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Cardfile help
+cardfile.hlp:  cardfile\cardfile.rtf cardfile\cardfile.hpj
+        $(hc) cardfile\cardfile.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout cardfile.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\cardfile.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout cardfile.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\cardfile.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Calendar help
+calendar.hlp:  calendar\calendar.rtf calendar\calendar.hpj
+        $(hc) calendar\calendar.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout calendar.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\calendar.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout calendar.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\calendar.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Calculator help
+calc.hlp:  calc\calc.rtf calc\calc.hpj
+        $(hc) calc\calc.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout calc.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\calc.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout calc.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\calc.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### File Associations Ed
+regedit.hlp:  regedit\regedit.rtf regedit\regedit.hpj
+        $(hc) regedit\regedit.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout regedit.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\regedit.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout regedit.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\regedit.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Postscript driver help
+pscript.hlp:  pdriver\pscript.rtf pdriver\pscript.hpj
+        $(hc) pdriver\pscript.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout pscript.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\pscript.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout pscript.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\pscript.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Recorder help
+recorder.hlp:  recorder\recorder.rtf recorder\recorder.hpj
+        $(hc) recorder\recorder.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout recorder.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\recorder.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout recorder.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\recorder.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Terminal help
+terminal.hlp:  terminal\terminal.rtf terminal\terminal.hpj
+        $(hc) terminal\terminal.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout terminal.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\terminal.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout terminal.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\terminal.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Clipboard help
+clipbrd.hlp:  clipbrd\clipbrd.rtf clipbrd\clipbrd.hpj
+        $(hc) clipbrd\clipbrd.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout clipbrd.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\clipbrd.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout clipbrd.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\clipbrd.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Paintbrush help
+pbrush.hlp:  pbrush\pbrush.rtf pbrush\pbrush.hpj
+        $(hc) pbrush\pbrush.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout pbrush.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\pbrush.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout pbrush.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\pbrush.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Packager help
+packager.hlp:  packager\packager.rtf packager\packager.hpj
+        $(hc) packager\packager.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout packager.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\packager.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout packager.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\packager.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Reversi help
+reversi.hlp:  reversi\reversi.rtf reversi\reversi.hpj
+        $(hc) reversi\reversi.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout reversi.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\reversi.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout reversi.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\reversi.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Solitaire help
+sol.hlp:  sol\sol.rtf sol\sol.hpj
+        $(hc) sol\sol.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout sol.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\sol.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout sol.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\sol.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Pif Editor help
+pifedit.hlp:  pifedit\pifedit.rtf pifedit\pifedit.hpj
+        $(hc) pifedit\pifedit.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout pifedit.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\pifedit.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout pifedit.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\pifedit.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### TTY driver help
+tty.hlp:  pdriver\tty.rtf pdriver\tty.hpj
+        $(hc) pdriver\tty.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout tty.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\tty.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout tty.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\tty.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+
+####################################################### Font Installer help
+finstall.hlp:  pdriver\finstall.rtf pdriver\finstall.hpj
+        $(hc) pdriver\finstall.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout finstall.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\finstall.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout finstall.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\finstall.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Font Installer help
+hppcl5a.hlp:  pdriver\hppcl5a.rtf pdriver\hppcl5a.hpj
+        $(hc) pdriver\hppcl5a.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout hppcl5a.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\hppcl5a.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout hppcl5a.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\hppcl5a.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Font Installer help
+hppcl5op.hlp:  pdriver\hppcl5op.rtf pdriver\hppcl5op.hpj
+        $(hc) pdriver\hppcl5op.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout hppcl5op.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\hppcl5op.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout hppcl5op.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\hppcl5op.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Glossary file
+glossary.hlp:  glossary\glossary.rtf glossary\glossary.hpj
+        $(hc) glossary\glossary.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout glossary.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\glossary.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout glossary.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\glossary.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Setup help
+setup.hlp:  setup\setup.rtf setup\setup.hpj
+        $(hc) setup\setup.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout setup.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\setup.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout setup.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\setup.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Using help
+winhelp.hlp:  winhelp\winhelp.rtf winhelp\winhelp.hpj
+        $(hc) winhelp\winhelp.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout winhelp.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\winhelp.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout winhelp.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\winhelp.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Minesweeper Help
+winmine.hlp:  winmine\winmine.rtf winmine\winmine.hpj
+        $(hc) winmine\winmine.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout winmine.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\winmine.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout winmine.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\winmine.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Special Character
+charmap.hlp:  charmap\charmap.rtf charmap\charmap.hpj
+        $(hc) charmap\charmap.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout charmap.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\charmap.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout charmap.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\charmap.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Midi Player help
+mplayer.hlp:  mplayer\mplayer.rtf mplayer\mplayer.hpj
+        $(hc) mplayer\mplayer.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout mplayer.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\mplayer.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout mplayer.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\mplayer.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Sound Recorder help
+soundrec.hlp:  soundrec\soundrec.rtf soundrec\soundrec.hpj
+        $(hc) soundrec\soundrec.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout soundrec.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\soundrec.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout soundrec.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\soundrec.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### regedit /v
+regeditv.hlp:  regeditv\regeditv.rtf regeditv\regeditv.hpj
+        $(hc) regeditv\regeditv.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout regeditv.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\regeditv.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout regeditv.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\regeditv.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Power Management
+power.hlp:  power\power.rtf power\power.hpj
+        $(hc) power\power.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout power.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\power.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout power.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\power.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### Power Management
+sl.hlp:  sl\sl.rtf sl\sl.hpj
+        $(hc) sl\sl.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout sl.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\sl.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout sl.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\sl.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif
+
+####################################################### App Compatiblity
+apps.hlp:  apps\apps.rtf apps\apps.hpj
+        $(hc) apps\apps.hpj
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout apps.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\apps.hlp
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout apps.hlp
+        -bldcopy $(PROJDRIVE)\win31\help\apps.hlp
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\help
+!endif

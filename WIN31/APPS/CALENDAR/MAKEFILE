@@ -1,0 +1,142 @@
+# International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG ar external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ifdef DBCS
+RES_DIR=.\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\calendar
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!ifdef OS2
+
+CFLAGS=-DOS2 -G2
+RCFLAGS=-dOS2
+!else
+
+CFLAGS=
+
+!ifdef CVW
+CFLAGS1=-c -AM -G2sw -Od -FPa -Zipe $(CFLAGS)
+LFLAGS=/CO
+!else
+
+LFLAGS=
+CFLAGS1=-c -AM -G2sw -Oas -FPa -Zpe $(CFLAGS)
+!endif
+
+RCFLAGS=
+!endif
+
+CFLAGS2=-NT _CAL2
+
+# Inference rules
+
+.asm.obj:
+        masm $*.asm;
+
+.c.obj:
+	cl $(CFLAGS1) $(CFLAGS2) $*.c
+
+!IFNDEF LANG
+target:  calendar.exe
+!ELSE
+target: calendar.$(LANG)
+!ENDIF
+
+
+# Files required
+# International mods
+!IFNDEF LANG
+calendar.rc: $(RES_DIR)\calendar.rc
+    copy $(RES_DIR)\calendar.rc
+
+calendar.dlg: $(RES_DIR)\calendar.dlg
+    copy $(RES_DIR)\calendar.dlg
+
+calendar.rcv: $(RES_DIR)\calendar.rcv
+    copy $(RES_DIR)\calendar.rcv
+
+calendar.res: calendar.rc calendar.rcv calendar.dlg cal.h declare.h
+	rc $(RCFLAGS) -r $*.rc
+!ELSE
+calendar.res: $(RES_DIR)\calendar.res
+    copy $(RES_DIR)\calendar.res
+!ENDIF
+
+# cdlgopen.obj: cdlgopen.c cal.h declare.h
+
+caldata.obj: caldata.c cal.h declare.h
+
+caldata2.obj: caldata2.c cal.h declare.h
+
+cal2.obj: cal2.c cal.h declare.h
+
+calcolor.obj: calcolor.c cal.h declare.h
+
+calmonth.obj: calmonth.c cal.h declare.h
+
+calmon2.obj: calmon2.c cal.h declare.h
+
+calday.obj: calday.c cal.h declare.h
+
+calday2.obj: calday2.c cal.h declare.h
+
+caltqr.obj: caltqr.c cal.h declare.h
+
+calrem.obj: calrem.c cal.h declare.h
+
+calcmd.obj: calcmd.c cal.h declare.h
+
+calcmd2.obj: calcmd2.c cal.h declare.h
+
+calmark.obj: calmark.c cal.h declare.h
+
+caltdd.obj: caltdd.c cal.h declare.h
+
+calfile.obj: calfile.c cal.h declare.h
+
+calfile2.obj: calfile2.c cal.h declare.h
+
+calalarm.obj: calalarm.c cal.h declare.h
+
+calspecl.obj: calspecl.c cal.h declare.h
+
+#put this in default segment to use C lib stuff.
+calprint.obj: calprint.c cal.h declare.h
+    cl $(CFLAGS1) $*.c
+
+callib.obj: callib.asm
+
+caldt.obj: caldt.asm
+
+#calframe.obj: calframe.asm
+
+calmain.obj: calmain.c cal.h declare.h
+	cl $(CFLAGS1) -DDOTIMER $*.c
+
+cal.obj: cal.c cal.h declare.h
+	cl $(CFLAGS1) $(CFLAGS2) -DDOTIMER $*.c
+
+calinit.obj: calinit.c cal.h declare.h
+	cl $(CFLAGS1) $(CFLAGS2) -DDOTIMER $*.c
+
+calendar.exe: calmain.obj cal.obj caldata.obj caldata2.obj \
+	calcolor.obj calmonth.obj calmon2.obj calday.obj calday2.obj \
+	calrem.obj calcmd.obj calcmd2.obj calmark.obj caltdd.obj calfile.obj \
+	calfile2.obj calalarm.obj calspecl.obj calprint.obj calinit.obj \
+	caldt.obj callib.obj caltqr.obj cal2.obj calendar.lnk calendar.res
+    link $(LFLAGS) @calendar.lnk
+    rc calendar.res
+    mapsym calendar
+
+iclean:
+    del *.res
+    del *.rc
+    del *.dlg
+
+calendar.$(LANG): iclean calendar.res
+    copy $(EXE_DIR)\calendar.exe calendar.$(LANG)
+    rc calendar.res calendar.$(LANG)

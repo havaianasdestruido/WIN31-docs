@@ -1,0 +1,64 @@
+obj\BITBLT.OBJ +
+obj\LLEVBLIT.OBJ +
+obj\VRAMVRAM.OBJ +
+obj\BRUSH.OBJ +
+obj\CHARWDTH.OBJ +
+obj\COLORINF.OBJ +
+obj\COLOUR.OBJ +
+obj\CONTROL.OBJ +
+obj\DIBENTRY.OBJ +
+obj\DIBFRAME.OBJ +
+obj\DIBSTUFF.OBJ +
+obj\DIBSTUF4.OBJ +
+obj\DITHER.OBJ +
+obj\DITHERS.OBJ +
+obj\ENUM.OBJ +
+obj\GETFONT.OBJ +
+obj\OUTPUT.OBJ +
+obj\OUTPUT4.OBJ +
+obj\OUTPUT8.OBJ +
+obj\POLYLINE.OBJ +
+obj\SCANLINE.OBJ +
+obj\RECTNGLE.OBJ +
+obj\PIXEL.OBJ +
+obj\ROBJECT.OBJ +
+obj\SAVESCRN.OBJ +
+obj\SCANLR.OBJ +
+obj\SPRITE.OBJ +
+obj\STREXT.OBJ +
+obj\STRBLT.OBJ +
+obj\STRPREP.OBJ +
+obj\STRMEM.OBJ +
+obj\STUBS.OBJ +
+obj\SSWITCH.OBJ +
+obj\TBINIT.OBJ +
+obj\TEXTOUT.OBJ +
+obj\HWSETUP.OBJ +
+obj\HWCRTC.OBJ +
+obj\HWCOPY.OBJ +
+obj\RLD.OBJ +
+obj\DIBTOSCR.OBJ +
+obj\XDATA.OBJ +
+obj\DMQSDATA.OBJ +
+obj\DMQSINIT.OBJ +
+obj\FILE.OBJ +
+obj\MEMORY.OBJ +
+obj\MESSAGE.OBJ +
+obj\STRING.OBJ +
+obj\VGA.OBJ +
+monotext\obj\pstrmem.OBJ +
+monotext\obj\pbldstr.OBJ +
+monotext\obj\psmartpr.OBJ +
+monotext\obj\chkstk.OBJ +
+monoout\obj\xcolor +
+monoout\obj\xdrwmode +
+monoout\obj\xrobject +
+monoout\obj\xchkstk +
+monoout\obj\xhdither +
+monoout\obj\xoutput +
+monoout\obj\xbitblt,
+driver31\xga.drv,
+driver31\display.map /map,
+lib\Swinlibc.lib,
+xga31.def;
+

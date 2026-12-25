@@ -1,0 +1,6 @@
+lmemcpy+lmemset+_opend+_readd+_delete+sfinstal+sfadd+sfdir+sferase+sflb+sfpfm+
+_mkdir+_gtfree+sfadd2+sfcopy+sfutils+sfutils2+fntutils+utils+dlgutils+sfedit+transtbl
+sfinst.exe/align:16
+sfinst.map/map
+swinlibc slibw libh /nod
+sfinst.def

@@ -1,0 +1,77 @@
+target:  toshiba.drv
+
+.c.fnt:
+	cl -c -Zep $*.c
+	link ctofnt $*,,,slibce;
+	ctofnt
+	del $*.obj
+	del ctofnt.exe
+
+ctofnt.obj: ctofnt.c
+	cl -c -Zep ctofnt.c
+
+cour5.fnt: cour5.c ctofnt.obj
+
+cour10.fnt: cour10.c ctofnt.obj
+
+elite5.fnt: elite5.c ctofnt.obj
+
+elite10.fnt: elite10.c ctofnt.obj
+
+ps5.fnt:    ps5.c ctofnt.obj
+
+ps10.fnt:    ps10.c ctofnt.obj
+
+
+toshiba.res:	   toshiba.rc cour10.fnt cour5.fnt elite10.fnt elite5.fnt \
+		    ps5.fnt ps10.fnt
+    rc -r -e toshiba.rc
+
+epson.obj:   ..\epson\epson.asm  ..\epson\epson.inc
+    command /c copy ..\epson\epson.asm
+    command /c copy ..\epson\epson.inc
+    masm -DR180x180 -DWIDE_PG_SUPPORT epson.asm;
+
+mbits.obj:   mbits.asm
+    masm mbits.asm;
+
+numconv.obj:  numconv.asm
+    masm numconv.asm;
+
+init.obj: ..\epson\init.asm
+    masm ..\epson\init.asm, .\init.obj;
+
+reset.obj:   reset.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _TEXT reset.c
+
+physical.obj:	 physical.c ..\epson\physical.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT physical.c
+
+stubs.obj:     ..\stubs.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\stubs.c
+
+devmode.obj:    ..\epson\devmode.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _CHAR ..\epson\devmode.c
+
+control.obj:	..\epson\control.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\epson\control.c
+
+realize.obj:  realize.c fonts.h
+    cl -u -nologo -c -Alnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _CHAR realize.c
+
+chphys.obj:	chphys.c ..\epson\chphys.c
+    cl -u -nologo -c -Alnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR chphys.c
+
+data.obj: ..\epson\data.c trans.dat  control.dat paper.h
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR ..\epson\data.c
+
+toshiba.exe:   toshiba.lnk toshiba.def epson.obj devmode.obj \
+                physical.obj stubs.obj control.obj reset.obj realize.obj \
+		chphys.obj data.obj mbits.obj numconv.obj init.obj
+    link @toshiba.lnk
+    mapsym toshiba
+
+toshiba.drv:   toshiba.exe toshiba.res
+    rc -e toshiba.res
+    if exist toshiba.drv del toshiba.drv
+    ren toshiba.exe toshiba.drv

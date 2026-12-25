@@ -1,0 +1,27 @@
+
+AdapterId 0EF7Fh
+
+AdapterName  "IBM Display Adapter 8514/A"
+
+NumBytes 1
+
+FixedResources
+                     pos[0]=XXXXXXXXb
+                     pos[1]=00000000b
+                     pos[2]=00000000b
+                     pos[3]=00000000b
+
+nameditem
+        Prompt  "Configuration not alterable"
+          Choice "Installed"
+            pos[0]=XXXXXXXXb
+            mem 0c6800h-0c7fffh 0ca000h-0ca7ffh
+
+        Help
+
+"The configuration of this adapter can not be altered.
+If a CONFLICT occurs with this adapter, alter the
+MEMORY LOCATION of other adapters until the conflict is
+resolved."
+
+

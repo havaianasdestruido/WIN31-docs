@@ -1,0 +1,56 @@
+target:  citoh.drv
+
+.c.fnt: 
+	cl -c -Zlep $*.c
+	link ctofnt $*,,,slibce;
+	ctofnt
+	del $*.obj
+	del ctofnt.exe
+
+ctofnt.obj: ..\ctofnt.c
+	cl -c -Zep -DLINT_ARGS ..\ctofnt.c 
+
+elite12.fnt: elite12.c ctofnt.obj
+
+citoh.res:  citoh.rc  elite12.fnt ..\epson\printer.rc
+    rc -r -e -I..\epson citoh.rc
+
+epson.obj:   ..\epson\epson.asm ..\epson\epson.inc
+    masm -DR96x72 -I..\epson ..\epson\epson.asm;
+
+reset.obj:      ..\reset.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _TEXT ..\reset.c
+
+physical.obj:     ..\epson\physical.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -DCITOH -I. -NT _TEXT ..\epson\physical.c
+
+stubs.obj:     ..\stubs.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\stubs.c
+
+devmode.obj:    ..\epson\devmode.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _CHAR ..\epson\devmode.c
+
+control.obj:    ..\epson\control.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\epson\control.c
+
+realize.obj:  ..\realize.c
+    cl -u -nologo -c -Alnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _CHAR ..\realize.c
+
+chphys.obj:   ..\epson\chphys.c
+    cl -u -nologo -c -Alnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR ..\epson\chphys.c
+
+data.obj: ..\epson\data.c trans.dat  control.dat
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR ..\epson\data.c
+
+init.obj: ..\epson\init.asm
+    masm -w2 ..\epson\init.asm;
+
+citoh.exe:  citoh.lnk citoh.def epson.obj devmode.obj \
+                physical.obj stubs.obj control.obj reset.obj realize.obj \
+		chphys.obj data.obj init.obj
+    link @citoh.lnk
+    mapsym citoh
+
+citoh.drv:  citoh.res citoh.exe
+    command /c copy citoh.exe citoh.drv
+    rc -e citoh.res citoh.drv

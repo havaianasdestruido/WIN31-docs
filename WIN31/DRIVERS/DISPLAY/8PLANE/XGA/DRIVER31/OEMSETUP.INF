@@ -1,0 +1,107 @@
+;==============================================================================
+;
+; NAME: OEMSETUP.INF (WINDOWS Level 3.1)
+;
+; DESCRIPTION: Device Driver Setup file for installation of the XGA Display
+;              Device Driver for WINDOWS Level 3.1. This file is utilised
+;              by the SETUP tool found in WINDOWS.
+;
+; CHANGE HISTORY:
+;
+;    09/24/91 <KJE> - Creation.
+;
+;==============================================================================
+[disks]
+1 =..\WINV3,  "Microsoft Windows Configuration File Directory",       "CONFIG"
+X =..\WINV3,  "IBM PS/2 XGA DOS Display Drivers Level 3.0 Directory", "XGA 3.0"
+Y =..\WINV31, "IBM PS/2 XGA DOS Display Drivers Level 3.1 Directory", "XGA 3.1"
+
+[display]
+;==============================================================================
+; The string following the driver description specifies the screen
+; resolution. It is used ONLY to match the system and OEM character sets
+; with the display selection.
+;==============================================================================
+;PROF  = <DRIVER>,  <DESCRIPTION OF DRIVER>,             <RESOLUTION>,  <286 GRABBER>,  <LOGO CODE>,   <VDD>,        <386GRABR>,, <LOGO DATA>,   <EXECUTION SECTION>
+;----    ---------  -----------------------------------  -------------  --------------  -------------  ------------  ----------   -------------  -------------------
+xgalo  = Y:xgafx6.drv, "IBM XGA (Low Res) 1.10.6 Beta Level",  "100,96,96",   X:vgacolor.gr2, Y:vgalogo.lgo, X:xgavddf2.386, X:8514.gr3,, Y:vgalogo.rle, XGA_LO_RES
+xgahi  = Y:xgafx6.drv, "IBM XGA (High Res) 1.10.6 Beta Level", "100,120,120", X:vgacolor.gr2, Y:vgalogo.lgo, X:xgavddf2.386, X:8514.gr3,, Y:vgalogo.rle, XGA_HI_RES
+xgahia = Y:xgafx6.drv, "IBM XGA (IBM 8515) 1.10.6 Beta Level", "100,130,130", X:vgacolor.gr2, Y:vgalogo.lgo, X:xgavddf2.386, X:8514.gr3,, Y:vgalogo.rle, XGA_HI_RES
+
+; copy these fonts depending on the 386 grabber being used
+
+[8514.GR3]
+X:CGA40WOA.FON,X:CGA40850.FON
+X:CGA80WOA.FON,X:CGA80850.FON
+X:EGA40WOA.FON,X:EGA40850.FON
+X:EGA80WOA.FON,X:EGA80850.FON
+
+;==============================================================================
+; Below are the Sections to be executed based on the type of
+; XGA setup selected from the SETUP selection menu. These sections
+; are executed based on which profile line was invoked via setup.
+; These profile lines have been defined above and the parameters
+; which match the below section are labeled <EXECUTION SECTION>.
+;
+; The format of the below XGA modes sections abide by the following
+; syntax:
+;
+; <x:File>, <Destination>, <INI File>, <Section>, <OldLine>, <NewLine>
+;
+; x:File       = File on setup disk x: to be copied to destination.
+; Destination  = 0: for Windows root directory, 0:SYSTEM for Windows system directory.
+; INI File     = .INI to be modified OR created.
+; Section      = Section of INI File to be modified OR created.
+; OldLine      = Old text line to be removed from Section of INI File.
+; NewLine      = New text line to be written to Section of INI File.
+;==============================================================================
+
+[XGA_LO_RES]
+,,SYSTEM.INI, XGA_DISPLAY, "XGA_Resolution", "XGA_Resolution=1"
+
+
+[XGA_HI_RES]
+,,SYSTEM.INI, XGA_DISPLAY, "XGA_Resolution", "XGA_Resolution=2"
+
+;==============================================================================
+; Font Installation Section
+;==============================================================================
+[sysfonts]
+X:vgasys.fon, "VGA (640x480) resolution System Font",     "100,96,96"
+X:8514sys.fon,"8514/a (1024x768) resolution System Font", "100,120,120"
+X:8515sys.fon,"IBM 8515 proportional System Font",        "100,130,130"
+
+[fixedfonts]
+X:vgafix.fon, "VGA (640x480) resolution Fixed System Font",     "100,96,96"
+X:8514fix.fon,"8514/a (1024x768) resolution Fixed System Font", "100,120,120"
+X:8515fix.fon,"IBM 8515 fixed System Font",                     "100,130,130"
+
+[oemfonts]
+X:vgaoem.fon, "VGA (640x480) resolution Terminal Font (USA/Europe)",   "100,96,96",  1
+X:8514oem.fon,"8514 (1024x768) resolution Terminal Font (USA/Europe)", "100,120,120",1
+X:8515oem.fon,"IBM 8515 Terminal Font (USA/Europe)",                   "100,130,130",1
+
+;==============================================================================
+; Install only the fonts that apply to the resolution selected on the display
+; menu.
+;==============================================================================
+[fonts]
+X:HELVE.FON, "Helv 8,10,12,14,18,24 (VGA)   ", "100,96,96"
+X:HELVF.FON, "Helv 8,10,12,14,18,24 (8514/A)", "100,120,120"
+X:HELVF.FON, "Helv 8,10,12,14,18,24 (8515)  ", "100,130,130"
+
+X:COURE.FON, "Courier 10,12,15 (VGA)   ", "100,96,96"
+X:COURF.FON, "Courier 10,12,15 (8514/A)", "100,120,120"
+X:COURF.FON, "Courier 10,12,15 (8515)  ", "100,130,130"
+
+X:TMSRE.FON, "Tms Rmn 8,10,12,14,18,24 (VGA)   ", "100,96,96"
+X:TMSRF.FON, "Tms Rmn 8,10,12,14,18,24 (8514/A)", "100,120,120"
+X:TMSRF.FON, "Tms Rmn 8,10,12,14,18,24 (8515)  ", "100,130,130"
+
+X:SYMBOLE.FON, "Symbol 8,10,12,14,18,24 (VGA)   ", "100,96,96"
+X:SYMBOLF.FON, "Symbol 8,10,12,14,18,24 (8514/A)", "100,120,120"
+X:SYMBOLF.FON, "Symbol 8,10,12,14,18,24 (8515)  ", "100,130,130"
+
+X:ROMAN.FON,  "Roman (All res) ", "CONTINUOUSSCALING"
+X:SCRIPT.FON, "Script (All res)", "CONTINUOUSSCALING"
+X:MODERN.FON, "Modern (All res)", "CONTINUOUSSCALING"

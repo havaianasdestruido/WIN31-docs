@@ -1,0 +1,129 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VGA30 GRABBER
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+#
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#	just make allobj
+#
+!IFDEF	MAKEDOC
+graball:    doc msg
+!ELSE
+graball:    vga30.3gr
+!ENDIF
+
+OLDAP	      = ..
+
+GRABVER       = EGA
+
+# Warning level 2 (the default) just generates lots of useless warnings
+# about mismatches between operand and segment sizes, so let's scale it back
+
+WARNINGLEVEL  = 1
+
+LOCALINCS     = -I. -I$(OLDAP)
+RCINC	      = -X -I$(ROOT)\include
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+#	Definitions for grabber DEF file
+GRABDEF = grabber.def
+!ifdef	DBCS
+GRABDEF = d_grab.def
+!endif
+#	Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+WLINKFL = /MAP
+WLIBID	= $(ROOT)\lib
+
+#	Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#	Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#	Definitions for .LIB generation
+IMPLIB = $(TOOLS)\implib
+
+grbv30.res: grbv30.rc .\grabber.rcv ..\..\include\version.h \
+	    ..\..\include\ver.h ..\..\include\common.ver
+	$(RCOMP) $(RCINC) /r $*.rc
+
+VGA30.3gr vga30.3gr: vga.obj vgagrfx.obj vgatext.obj vgautil.obj vgasel.obj \
+	vgagrab.obj vgamisc.obj $(GRABDEF) \
+	grbv30.res $(WLIBID)\libw.lib
+	$(WINLINK) @<<
+        vga.obj vgagrfx.obj vgatext.obj vgautil.obj vgasel.obj vgagrab.obj vgamisc.obj$(WLINKFL)
+	vga30.3gr
+	vga30.map
+	$(WLIBID)\libw /NOD
+	$(GRABDEF)
+<<
+	$(RCOMP) /31 grbv30.res vga30.3gr
+	command /c copy vga30.map grabber.map
+	$(MKSYM) grabber
+	command /c copy grabber.sym vga30.sym
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+
+vga.obj vga.lst: ega.asm ../statusfl.inc ega.inc ..\..\include/vmdaega.inc \
+	 grabmac.inc ../grabpnt.inc ../selectio.inc ..\..\include/int2fapi.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA $(AFLAGS) $(LOCALFLAGS) ega.asm,vga.obj;
+
+vgagrab.obj vgagrab.lst: egagrab.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA $(AFLAGS) $(LOCALFLAGS) egagrab.asm,vgagrab.obj;
+
+vgagrfx.obj vgagrfx.lst: egagrfx.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA $(AFLAGS) $(LOCALFLAGS) egagrfx.asm,vgagrfx.obj;
+
+vgamisc.obj vgamisc.lst: egamisc.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA $(AFLAGS) $(LOCALFLAGS) egamisc.asm,vgamisc.obj;
+
+vgasel.obj vgasel.lst: egasel.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA $(AFLAGS) $(LOCALFLAGS) egasel.asm,vgasel.obj;
+
+vgatext.obj vgatext.lst: egatext.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA $(AFLAGS) $(LOCALFLAGS) egatext.asm,vgatext.obj;
+
+vgautil.obj vgautil.lst: egautil.asm ../statusfl.inc ega.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DVGA $(AFLAGS) $(LOCALFLAGS) egautil.asm,vgautil.obj;
+
+OBJS =	vga.obj vgagrab.obj vgagrfx.obj vgamisc.obj vgasel.obj vgatext.obj \
+	vgautil.obj
+
+allobjs: $(OBJS) 

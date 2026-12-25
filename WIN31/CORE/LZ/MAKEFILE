@@ -1,0 +1,21 @@
+####################################################################
+# build Lempel-Ziv compression/decompression libraries and programs
+####################################################################
+
+target: libs dos lzexpand
+
+libs:
+   cd libs
+   $(MAKE) $(DEF)
+   cd ..
+
+dos: libs
+   cd dos
+   $(MAKE) $(DEF)
+   cd ..
+
+lzexpand: libs
+   cd lzexpand
+   $(MAKE) $(DEF)
+   cd ..
+

@@ -1,0 +1,84 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VDMAD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+# international mode
+LANGFILE = vdmadmsg.asm
+LANGBIN = vdmadmsg.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vxd\vdmad
+!ENDIF
+
+DEVICE	    = VDMAD
+VERSION     = 2.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+# international mode
+
+$(INTL_BIN)\VDMAD.386: iclean $(LANGBIN) VDMAD.def version $(OBJS)
+	$(LINK) @<<
+dmaeisa.obj+vdmad.obj+vdmadapi.obj+vdmadio.obj+vdmadmsg.obj+vdmadps2.obj
+$(INTL_BIN)\VDMAD.386 $(LFLAGS)
+VDMAD.map
+
+VDMAD.def
+<<
+	$(TOOLS)\addhdr $(INTL_BIN)\VDMAD.386
+	if exist $(LANGFILE) erase $(LANGFILE)
+
+iclean:
+	if exist $(LANGFILE) erase $(LANGFILE)
+	if exist $(LANGBIN) erase $(LANGBIN)
+
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+dmaeisa.obj dmaeisa.lst: dmaeisa.asm ..\..\include/debug.inc dmasys.inc \
+	 ..\..\include/vdmad.inc ..\..\include/vmm.inc
+
+vdmad.obj vdmad.lst: vdmad.asm ..\..\include/sysinfo.inc ..\..\include/vkd.inc \
+	 ..\..\include/vkdpaste.inc ..\..\include/debug.inc dmasys.inc \
+	 ..\..\include/vdmad.inc ..\..\include/vpicd.inc ..\..\include/vmm.inc
+
+vdmadapi.obj vdmadapi.lst: vdmadapi.asm dmasys.inc ..\..\include/vdmad.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+vdmadio.obj vdmadio.lst: vdmadio.asm ..\..\include/debug.inc dmasys.inc \
+	 ..\..\include/vdmad.inc ..\..\include/vmm.inc
+
+vdmadmsg.obj vdmadmsg.lst: vdmadmsg.asm ..\..\include/vmm.inc
+
+vdmadps2.obj vdmadps2.lst: vdmadps2.asm ..\..\include/debug.inc dmasys.inc \
+	 ..\..\include/vdmad.inc ..\..\include/vmm.inc
+
+OBJS =  dmaeisa.obj vdmad.obj vdmadapi.obj vdmadio.obj vdmadmsg.obj vdmadps2.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VDMAD.386: VDMAD.def version   $(OBJS)
+        $(LINK) @<<
+dmaeisa.obj+vdmad.obj+vdmadapi.obj+vdmadio.obj+vdmadmsg.obj+vdmadps2.obj
+$(ROOT)\VDMAD.386 $(LFLAGS)
+VDMAD.map
+
+VDMAD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VDMAD.386

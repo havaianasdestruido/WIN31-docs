@@ -1,0 +1,116 @@
+# Makefile for Notepad
+# International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!IFDEF DBCS
+RES_DIR=.\messages\$(DBCS)
+!ENDIF
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\notepad
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+# Definitions
+
+!ifdef DEBUG
+CVW=CVW
+!endif
+!ifdef OS2                                    # flags under OS/2
+CFLAGS=-c -AS -PLM -G2sw -Oas -Zpe -DOS2
+RCFLAGS=-DOS2
+!else                                         # flags under windows
+!ifdef CVW                                    # compile & link with DEBUG info
+CFLAGS=-c -AS -PLM -G2sw -Od -W3 -Zipe
+LFLAGS=/CO
+!else                                         # compile & link without debug info
+CFLAGS=-c -AS -PLM -G2sw -Oas -W3 -Zpe
+LFLAGS=
+!endif
+RCFLAGS=
+!endif
+
+# Inference rules
+
+
+.c.obj:
+    cl $(CFLAGS) $*.c
+
+.asm.obj:
+    masm $*.asm;
+
+#INTL mods
+!IFNDEF LANG
+target:  notepad.exe
+!ELSE
+target: notepad.$(LANG)
+!ENDIF
+
+# Files required
+
+#INTL mods
+!IFNDEF LANG
+notepad.rc: $(RES_DIR)\notepad.rc
+    copy $(RES_DIR)\notepad.rc
+
+notepad.rcv: $(RES_DIR)\notepad.rcv
+    copy $(RES_DIR)\notepad.rcv
+
+notepad.dlg: $(RES_DIR)\notepad.dlg
+    copy $(RES_DIR)\notepad.dlg
+
+notepad.res:    notepad.rc notepad.rcv notepad.ico notepad.h notepad.dlg
+    rc $(RCFLAGS) -r $*.rc
+!ELSE
+notepad.res: $(RES_DIR)\notepad.res
+    copy $(RES_DIR)\notepad.res
+!ENDIF
+
+notepad.obj: notepad.c notepad.h
+
+npprint.obj: npprint.c notepad.h
+    cl $(CFLAGS) -NT _TEXT npprint.c
+
+npinit.obj: npinit.c notepad.h
+    cl $(CFLAGS) -NT _NPINIT npinit.c
+
+npdate.obj: npdate.c notepad.h
+    cl $(CFLAGS) -NT _NPDATE npdate.c
+
+npfile.obj: npfile.c notepad.h
+    cl $(CFLAGS) -NT _npfile npfile.c
+
+npmisc.obj: npmisc.c notepad.h
+    cl $(CFLAGS) -NT _npmisc npmisc.c
+
+lstrfns.obj:..\common\lstrfns.c ..\common\lstrfns.h 
+    cl $(CFLAGS) -NT _npmisc -DSTR -DDBCS -DCMP -DINSENS ..\common\lstrfns.c
+
+doscall.obj: doscall.asm
+
+notepad.exe: notepad.res notepad.obj npinit.obj npprint.obj \
+             npdate.obj npfile.obj npmisc.obj lstrfns.obj \
+             doscall.obj notepad.def 
+    link $(LFLAGS) @<<
+notepad npinit npprint npdate npfile npmisc lstrfns+
+doscall  
+notepad.exe/al:16
+notepad.map/map
+libw commdlg slibcaw shell /NOE/NOD
+notepad.def
+<<
+    mapsym notepad
+    rc $(RCFLAGS) notepad.res
+
+!   ifdef OS2
+    exehdr /newfiles notepad.exe
+!   endif
+
+iclean:
+    del *.rc
+    del *.dlg
+    del *.res
+
+notepad.$(LANG) : iclean notepad.res
+    copy $(EXE_DIR)\notepad.exe notepad.$(LANG)
+    rc $(RCFLAGS) notepad.res notepad.$(LANG)

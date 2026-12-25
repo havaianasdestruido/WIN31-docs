@@ -1,0 +1,65 @@
+target:  thinkjet.drv
+
+.c.fnt:
+	cl -c -Zlep $*.c
+	link ctofnt $*,,,slibce;
+	ctofnt
+	del $*.obj
+	del ctofnt.exe
+
+ctofnt.obj: ctofnt.c
+	cl -c -Zlep ctofnt.c
+
+elite6.fnt: elite6.c ctofnt.obj
+
+elite11.fnt: elite11.c ctofnt.obj
+
+elite12.fnt: elite12.c ctofnt.obj
+
+elite21.fnt: elite21.c ctofnt.obj
+
+thinkjet.res:	thinkjet.rc ..\epson\printer.rc \
+		elite6.fnt  elite11.fnt \
+		elite12.fnt elite21.fnt
+    rc -r -e -I..\epson thinkjet.rc
+
+epson.obj:   ..\epson\epson.asm epson.inc
+    command /c copy ..\epson\epson.asm
+    masm -DR96X96 -I. epson.asm;
+
+reset.obj:   ..\reset.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _TEXT ..\reset.c
+
+physical.obj:	  physical.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT physical.c
+
+stubs.obj:     ..\stubs.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\stubs.c
+
+devmode.obj:    ..\epson\devmode.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -I..\epson -NT _CHAR ..\epson\devmode.c
+
+control.obj:    ..\epson\control.c
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _TEXT ..\epson\control.c
+
+realize.obj:  ..\realize.c fonts.h
+    cl -u -nologo -c -Alnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR ..\realize.c
+
+chphys.obj:   chphys.c
+    cl -u -nologo -c -Alnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR chphys.c
+
+data.obj: ..\epson\data.c trans.dat  control.dat
+    cl -u -nologo -c -Asnw -PLM -Gsw -Oas -Zpe -I. -NT _CHAR ..\epson\data.c
+
+init.obj: ..\epson\init.asm
+    masm -w2 ..\epson\init;
+
+thinkjet.exe:	thinkjet.lnk thinkjet.def epson.obj devmode.obj \
+                physical.obj stubs.obj control.obj reset.obj realize.obj \
+		chphys.obj data.obj init.obj
+	link @thinkjet.lnk
+	mapsym thinkjet
+
+thinkjet.drv:   thinkjet.exe thinkjet.res
+	rc thinkjet.res
+	command /c copy thinkjet.exe thinkjet.drv

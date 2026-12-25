@@ -1,0 +1,421 @@
+// Control file for new file format.
+
+#args		// Command line arguments.  
+
+	// Flags: -f Read Bit Flags. -v Output verbose. -p Structres are Packed.
+	// 		-a Use Ascii File Tables.asc.
+	-FVP -Atables.asc
+
+#include	// File to search for defines, typedefs and structures.
+
+	minidriv.h
+	windows.h
+
+
+#define		// Search for and read in these as defines.
+
+	FATAL		1
+	NON_FATAL	0
+
+
+	MAXHE	
+
+	NOOCD
+
+	DC_CT_PLANE
+
+	MD_OI_MAX
+
+	MD_I_MAX 
+
+	DC_TC_MAX
+
+	RES_OCD_MAX
+
+	FS_OCD_MAX
+
+	FC_ORGW_MAX
+
+	DLI_OCD_MAX
+	CMP_OCD_MAX  
+	RF_OCD_MAX  
+	PC_OCD_MAX 
+	CM_OCD_MAX
+
+	PF_ROTATE_RASTER
+
+	RES_CUR_X_POS_ORG
+	RES_CUR_Y_POS_AUTO      
+
+
+#typedef	// Resolve these typedefines.
+
+	BYTE		// From Windows.h
+	WORD		// From Windows.h
+	DWORD		// From Windows.h
+	OCD
+	LOCD
+	OOCD
+
+#struct		// Search for and read in these structures.
+
+	RECT		// From Windows.h
+	POINT		// From Windows.h
+	DATAHDR
+	HEADERENTRY
+	MODELDATA
+	RESOLUTION	
+	PAPERSIZE	
+	PAPERSOURCE	
+	PAPERDEST
+	TEXTQUALITY
+	FONTSIMULATION
+	DOWNLOADINFO
+	DEVCOLOR
+	FONTCART
+	COMPRESSMODE
+	RECTFILL	
+	PAGECONTROL
+	CURSORMOVE
+	CD 
+	EXTCD
+
+
+#flags		// Search for and read in these as defines.
+			//   But make them dependent on the define listed.
+
+	MAXHE:
+		HE_MODELDATA	
+		HE_RESOLUTION	
+		HE_PAPERSIZE	
+		HE_PAPERQUALITY	
+		HE_PAPERSOURCE	
+		HE_PAPERDEST	
+		HE_TEXTQUAL	
+		HE_COMPRESSION	
+		HE_PAGECONTROL	
+		HE_CURSORMOVE 	
+		HE_FONTSIM	
+		HE_COLOR	
+		HE_RECTFILL	
+		HE_DOWNLOADINFO        
+		HE_FONTCART        
+		HE_RESERVED1 	
+
+	MD_OI_MAX:
+		MD_OI_RESERVED                 
+		MD_OI_RESOLUTION               
+		MD_OI_PAPERSIZE                
+		MD_OI_PAPERQUALITY             
+		MD_OI_PAPERSOURCE              
+		MD_OI_PAPERDEST                
+		MD_OI_TEXTQUAL                 
+		MD_OI_COMPRESSION              
+		MD_OI_FONTCART
+		MD_OI_MEMCONFIG                
+
+	MD_I_MAX:
+		MD_I_PAGECONTROL               
+		MD_I_CURSORMOVE                
+		MD_I_FONTSIM                   
+		MD_I_COLOR                     
+		MD_I_RECTFILL                  
+		MD_I_DOWNLOADINFO              
+
+	DC_TC_MAX:
+		DC_TC_BLACK
+		DC_TC_RED
+		DC_TC_GREEN
+		DC_TC_BLUE
+		DC_TC_YELLOW
+		DC_TC_MAGENTA
+		DC_TC_CYAN
+		DC_TC_WHITE
+
+	RES_OCD_MAX:
+		RES_OCD_SELECTRES       
+		RES_OCD_BEGINGRAPHICS  
+		RES_OCD_ENDGRAPHICS   
+		RES_OCD_SENDBLOCK    
+		RES_OCD_ENDBLOCK    
+
+	FC_ORGW_MAX:
+		FC_ORGW_PORT       
+		FC_ORGW_LAND
+
+	PC_OCD_MAX:
+		PC_OCD_BEGIN_DOC      
+		PC_OCD_BEGIN_PAGE     
+		PC_OCD_DUPLEX_ON      
+		PC_OCD_ENDDOC         
+		PC_OCD_ENDPAGE        
+		PC_OCD_DUPLEX_OFF     
+		PC_OCD_ABORT          
+		PC_OCD_PORTRAIT       
+		PC_OCD_LANDSCAPE      
+		PC_OCD_MULT_COPIES    
+		PC_OCD_DUPLEX_VERT    
+		PC_OCD_DUPLEX_HORZ    
+		PC_OCD_SET_COLORMODE      
+		PC_OCD_RESERVED1      
+
+	CM_OCD_MAX:
+		CM_OCD_XM_ABS     
+		CM_OCD_XM_REL    
+		CM_OCD_XM_RELLEFT
+		CM_OCD_YM_ABS   
+		CM_OCD_YM_REL  
+		CM_OCD_YM_RELUP 
+		CM_OCD_YM_LINESPACING
+		CM_OCD_XY_REL       
+		CM_OCD_XY_ABS      
+		CM_OCD_CR         
+		CM_OCD_LF        
+		CM_OCD_FF       
+		CM_OCD_BS      
+		CM_OCD_UNI_DIR
+		CM_OCD_UNI_DIR_OFF
+		CM_OCD_PUSH_POS
+		CM_OCD_POP_POS
+
+	 FS_OCD_MAX:
+		 FS_OCD_BOLD_ON
+		 FS_OCD_BOLD_OFF
+		 FS_OCD_ITALIC_ON
+		 FS_OCD_ITALIC_OFF
+		 FS_OCD_UNDERLINE_ON
+		 FS_OCD_UNDERLINE_OFF
+		 FS_OCD_DOUBLEUNDERLINE_ON
+		 FS_OCD_DOUBLEUNDERLINE_OFF
+		 FS_OCD_STRIKETHRU_ON
+		 FS_OCD_STRIKETHRU_OFF
+		 FS_OCD_SET_UNDERLINE_POS
+		 FS_OCD_SET_UNDERLINE_HEIGHT
+		 FS_OCD_PROPSPACE_ON
+		 FS_OCD_PROPSPACE_OFF
+		 FS_OCD_SETPITCH
+		 FS_OCD_RESETPITCH
+
+
+
+
+#action		// Flag these types or elements as needing special action.
+
+	// These flags may seem silly but they are the name used in the rghe
+	// 		array in DATAHDR.
+	MODELDATA:
+		HDR_HE_MODELDATA
+
+	RESOLUTION:
+		HDR_HE_RESOLUTION
+
+	PAPERSIZE:
+		HDR_HE_PAPERSIZE
+
+	PAPERSOURCE:
+		HDR_HE_PAPERSOURCE
+
+	PAPERDEST:
+		HDR_HE_PAPERDEST
+
+	TEXTQUALITY:
+		HDR_HE_TEXTQUAL
+
+	COMPRESSMODE:
+		HDR_HE_COMPRESSION
+
+	FONTCART:
+		HDR_HE_FONTCART
+
+	PAGECONTROL:
+		HDR_HE_PAGECONTROL
+
+	CURSORMOVE:
+		HDR_HE_CURSORMOVE
+
+	FONTSIMULATION:
+		HDR_HE_FONTSIM
+
+	DEVCOLOR:
+		HDR_HE_COLOR
+
+	RECTFILL:
+		HDR_HE_RECTFILL
+
+	DOWNLOADINFO:
+		HDR_HE_DOWNLOADINFO
+
+	MODELDATA.rgoi [MD_OI_RESERVED]:
+		ACT_NULL_TERM_LIST
+
+	MODELDATA.rgoi [MD_OI_RESOLUTION]:
+		ACT_NULL_TERM_LIST
+
+	MODELDATA.rgoi [MD_OI_PAPERSIZE]:
+		ACT_NULL_TERM_LIST
+
+	MODELDATA.rgoi [MD_OI_PAPERQUALITY]:
+		ACT_NULL_TERM_LIST
+
+	MODELDATA.rgoi [MD_OI_PAPERSOURCE]:
+		ACT_NULL_TERM_LIST
+
+	MODELDATA.rgoi [MD_OI_PAPERDEST]:
+		ACT_NULL_TERM_LIST
+
+	MODELDATA.rgoi [MD_OI_TEXTQUAL]:
+		ACT_NULL_TERM_LIST
+
+	MODELDATA.rgoi [MD_OI_COMPRESSION]:
+		ACT_NULL_TERM_LIST
+
+	MODELDATA.rgoi [MD_OI_FONTCART]:
+		ACT_NULL_TERM_LIST
+
+	MODELDATA.rgoi [MD_OI_MEMCONFIG]:
+		ACT_NULL_TERM_LIST
+
+	(type)OCD:
+		ACT_OCD_TYPE
+
+	FONTCART.orgw[FC_ORGW_PORT]:
+		ACT_FONT_PORT
+
+	PAGECONTROL.orgwOrder:
+		ACT_NULL_TERM_LIST
+
+	FONTCART.orgw[FC_ORGW_LAND]:
+		ACT_NULL_TERM_LIST
+
+	DEVCOLOR.orgwTextColor:
+		ACT_ORG_TEXT_COLOR
+
+	DEVCOLOR.Raster.ColorPlane.orgwPlaneColors:
+		ACT_ORG_PLANE_COLOR
+
+	DEVCOLOR.Raster.ColorPlane.ocdPlaneColor:
+		ACT_OCD_TYPE
+
+
+#variable		// Initialize these values as variables for use in #control.
+
+	NUM_COMMAND
+	NUM_METHOD
+	DATA_SIZE
+	COUNT
+	HEAP_OFFSET
+	HEAP_SIZE
+
+
+
+#control	// Execute these commands.
+
+	MarkPosition (DATAHDR, "Header", 1);
+
+	MarkPosition (MODELDATA, "ModelData",
+			Header.rghe [HE_MODELDATA].sCount);
+
+	MarkPosition (RESOLUTION, "Resolution",
+			Header.rghe [HE_RESOLUTION].sCount);
+
+	MarkPosition (PAPERSIZE, "PaperSize",
+			Header.rghe [HE_PAPERSIZE].sCount);
+
+	SetValue (_OFFSET, NULL, _OFFSET + (Header.rghe [HE_PAPERQUALITY].sCount *
+			Header.rghe [HE_PAPERQUALITY].sLength));
+
+	MarkPosition (PAPERSOURCE, "PaperSource",
+			Header.rghe [HE_PAPERSOURCE].sCount);
+
+	MarkPosition (PAPERDEST, "PaperDest", Header.rghe [HE_PAPERDEST].sCount);
+
+	MarkPosition (TEXTQUALITY, "TextQuality", Header.rghe[HE_TEXTQUAL].sCount);
+
+	MarkPosition (COMPRESSMODE, "CompressMode",
+			Header.rghe [HE_COMPRESSION].sCount);
+
+	MarkPosition (FONTCART, "FontCart", Header.rghe [HE_FONTCART].sCount);
+
+	MarkPosition (PAGECONTROL, "PageControl",
+			Header.rghe [HE_PAGECONTROL].sCount);
+
+	MarkPosition (CURSORMOVE, "CursorMove", Header.rghe[HE_CURSORMOVE].sCount);
+
+	MarkPosition (FONTSIMULATION, "FontSim", Header.rghe [HE_FONTSIM].sCount);
+
+	MarkPosition (DEVCOLOR, "ColorInfo", Header.rghe [HE_COLOR].sCount);
+
+	MarkPosition (RECTFILL, "RectFill", Header.rghe [HE_RECTFILL].sCount);
+
+	MarkPosition (DOWNLOADINFO, "DownLoadInfo",
+			Header.rghe [HE_DOWNLOADINFO].sCount);
+
+	SetValue (_OFFSET, NULL, _OFFSET + (Header.rghe [HE_RESERVED1].sCount *
+			Header.rghe [HE_RESERVED1].sLength));
+
+	if (_OFFSET % 16)
+		{
+		SetValue (HEAP_OFFSET, NULL, _OFFSET + (16 - (_OFFSET % 16)));
+		}
+	else
+		{
+		SetValue (HEAP_OFFSET, NULL, _OFFSET);
+		}
+
+	// Warn the user if the heap offse is incorrect.
+	if (HEAP_OFFSET != Header.loHeap) {
+		// This should be a fatal error but if not then change to NON_FATAL.
+		WarnUser (NULL, "Offset To Heap Data Is Incorrect.", FATAL);
+	}
+
+	// Reset the offset back to the beginning of the binary data.
+	SetValue (_OFFSET, NULL, 0);
+
+	// Actually output the structures to the ascii file.
+	WriteStruct (DATAHDR, "Header", 1);
+
+	WriteStruct (MODELDATA, "ModelData",
+			Header.rghe [HE_MODELDATA].sCount);
+
+	WriteStruct (RESOLUTION, "Resolution",
+			Header.rghe [HE_RESOLUTION].sCount);
+
+	WriteStruct (PAPERSIZE, "PaperSize",
+			Header.rghe [HE_PAPERSIZE].sCount);
+
+	FlushData (NULL, "PAPERQUALITY_DATA", Header.rghe[HE_PAPERQUALITY].sCount *
+			Header.rghe [HE_PAPERQUALITY].sLength);
+
+	WriteStruct (PAPERSOURCE, "PaperSource",
+			Header.rghe [HE_PAPERSOURCE].sCount);
+
+	WriteStruct (PAPERDEST, "PaperDest", Header.rghe [HE_PAPERDEST].sCount);
+
+	WriteStruct (TEXTQUALITY, "TextQuality", Header.rghe [HE_TEXTQUAL].sCount);
+
+	WriteStruct (COMPRESSMODE, "CompressMode",
+			Header.rghe [HE_COMPRESSION].sCount);
+
+	WriteStruct (FONTCART, "FontCart", Header.rghe [HE_FONTCART].sCount);
+
+	WriteStruct (PAGECONTROL, "PageControl",
+			Header.rghe [HE_PAGECONTROL].sCount);
+
+	WriteStruct (CURSORMOVE, "CursorMove", Header.rghe[HE_CURSORMOVE].sCount);
+
+	WriteStruct (FONTSIMULATION, "FontSim", Header.rghe [HE_FONTSIM].sCount);
+
+	WriteStruct (DEVCOLOR, "ColorInfo", Header.rghe [HE_COLOR].sCount);
+
+	WriteStruct (RECTFILL, "RectFill", Header.rghe [HE_RECTFILL].sCount);
+
+	WriteStruct (DOWNLOADINFO, "DownLoadInfo",
+			Header.rghe [HE_DOWNLOADINFO].sCount);
+
+	FlushData (NULL, "RESERVED_DATA", Header.rghe [HE_RESERVED1].sCount *
+			Header.rghe [HE_RESERVED1].sLength);
+
+	// If this next line is uncommented then the heap data will be output.
+	//FlushData (NULL, "HEAP_DATA", NULL);
+
+#end

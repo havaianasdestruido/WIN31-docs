@@ -1,0 +1,260 @@
+.SUFFIXES:  .ppd .wpd
+
+.ppd.wpd:
+        mkprn $* /v/s
+
+
+ALLFILES=\
+u9415470.wpd apple230.wpd apple380.wpd apple422.wpd aps08522.wpd \
+aps12522.wpd aps26522.wpd aps80522.wpd ast__470.wpd cg94_493.wpd \
+clb8_514.wpd clb8r514.wpd clb8t514.wpd datap462.wpd dp_us470.wpd \
+f71rx503.wpd hpiid522.wpd hpiii522.wpd hpiip522.wpd ibm17521.wpd \
+ibm20470.wpd ibm30505.wpd ibm39521.wpd l100_425.wpd l200_471.wpd \
+l200_493.wpd l300_471.wpd l300_493.wpd l500_493.wpd lwnt_470.wpd \
+lwntx470.wpd mono_522.wpd n2090522.wpd n2290520.wpd n890_470.wpd \
+n890x505.wpd n2990523.wpd o5241503.wpd ol840518.wpd px.wpd       \
+q2200510.wpd q2210510.wpd q2220510.wpd q810t517.wpd q820_517.wpd \
+q820t517.wpd qcs10503.wpd qcs23503.wpd qms81470.wpd qms8_461.wpd \
+qms8p461.wpd qmscs494.wpd qmsj_461.wpd qmsjp461.wpd qume_470.wpd \
+r6000505.wpd s5232503.wpd scg20522.wpd ti08_450.wpd ti15_470.wpd \
+tim17521.wpd tim35521.wpd u9415470.wpd v5334522.wpd vt42p522.wpd \
+vt43p522.wpd vt530522.wpd vt550522.wpd vt60p480.wpd vt60w480.wpd \
+epl75523.wpd hp_3d522.wpd hpeli523.wpd mt_ti101.wpd p4455514.wpd \
+ncm40519.wpd ncm80519.wpd seiko_04.wpd seiko_14.wpd hp_3p522.wpd \
+hermes_1.wpd hermes_2.wpd oliveti1.wpd oliveti2.wpd triumph1.wpd \
+triumph2.wpd phiipx.wpd   phiipxi.wpd  phiiipxi.wpd tkphzr31.wpd \
+tkphzr21.wpd dec1150.wpd  dec2150.wpd  dec2250.wpd  dec3250.wpd  \
+deccolor.wpd declps20.wpd l200230&.wpd l330_52&.wpd l530_52&.wpd \
+l630_52&.wpd
+
+
+
+build:          tools                                           \
+                epl75523.wpd    n890_470.wpd    n2990523.wpd    \
+                n890x505.wpd    n2090522.wpd    n2290520.wpd    \
+                hpiid522.wpd    hpiii522.wpd    hpiip522.wpd    \
+                ibm17521.wpd    ibm39521.wpd    ol840518.wpd    \
+                q2200510.wpd    q820_517.wpd    tim17521.wpd    \
+                tim35521.wpd    u9415470.wpd    hp_3d522.wpd    \
+                hpeli523.wpd    mt_ti101.wpd    p4455514.wpd    \
+                ncm40519.wpd    ncm80519.wpd    seiko_04.wpd    \
+                seiko_14.wpd    40291730.wpd    40293930.wpd    \
+                hermes_1.wpd    hermes_2.wpd    oliveti1.wpd    \
+                oliveti2.wpd    triumph1.wpd    triumph2.wpd    \
+                hp_3p522.wpd    o5241503.wpd    o5242503.wpd    \
+                phiipx.wpd      tkphzr31.wpd    tkphzr21.wpd    \
+                dec1150.wpd     dec2150.wpd     dec2250.wpd     \
+                dec3250.wpd     deccolor.wpd    declps20.wpd    \
+                declps20.wpd    l200230&.wpd    l330_52&.wpd    \
+                l530_52&.wpd    l630_52&.wpd
+
+tools:
+        copy ..\pstt\utils\*.exe
+        copy ..\pstt\res\afmtopfm.dat
+        copy ..\pstt\res\*.pfm
+
+u9415470.wpd:  u9415470.ppd
+
+apple230.wpd:  apple230.ppd
+
+apple380.wpd:  apple380.ppd
+
+apple422.wpd:  apple422.ppd
+
+aps08522.wpd:  aps08522.ppd
+
+aps12522.wpd:  aps12522.ppd
+
+aps26522.wpd:  aps26522.ppd
+
+aps80522.wpd:  aps80522.ppd
+
+ast__470.wpd:  ast__470.ppd
+
+cg94_493.wpd:  cg94_493.ppd
+
+clb8_514.wpd:  clb8_514.ppd
+
+clb8r514.wpd:  clb8r514.ppd
+
+clb8t514.wpd:  clb8t514.ppd
+
+datap462.wpd:  datap462.ppd
+
+dp_us470.wpd:  dp_us470.ppd
+
+f71rx503.wpd:  f71rx503.ppd
+
+hpiid522.wpd:  hpiid522.ppd
+
+hpiii522.wpd:  hpiii522.ppd
+
+hpiip522.wpd:  hpiip522.ppd
+
+ibm17521.wpd:  ibm17521.ppd
+
+ibm20470.wpd:  ibm20470.ppd
+
+ibm30505.wpd:  ibm30505.ppd
+
+ibm39521.wpd:  ibm39521.ppd
+
+l100_425.wpd:  l100_425.ppd
+
+l200_471.wpd:  l200_471.ppd
+
+l200_493.wpd:  l200_493.ppd
+
+l300_471.wpd:  l300_471.ppd
+
+l300_493.wpd:  l300_493.ppd
+
+l500_493.wpd:  l500_493.ppd
+
+lwnt_470.wpd:  lwnt_470.ppd
+
+lwntx470.wpd:  lwntx470.ppd
+
+mono_522.wpd:  mono_522.ppd
+
+n2090522.wpd:  n2090522.ppd
+
+n2290520.wpd:  n2290520.ppd
+
+n890_470.wpd:  n890_470.ppd
+
+n890x505.wpd:  n890x505.ppd
+
+n2990523.wpd:  n2990523.ppd
+
+o5241503.wpd:  o5241503.ppd
+
+o5242503.wpd:  o5242503.ppd
+
+ol840518.wpd:  ol840518.ppd
+
+px.wpd:  px.ppd
+
+q2200510.wpd:  q2200510.ppd
+
+q2210510.wpd:  q2210510.ppd
+
+q2220510.wpd:  q2220510.ppd
+
+q810t517.wpd:  q810t517.ppd
+
+q820_517.wpd:  q820_517.ppd
+
+q820t517.wpd:  q820t517.ppd
+
+qcs10503.wpd:  qcs10503.ppd
+
+qcs23503.wpd:  qcs23503.ppd
+
+qms81470.wpd:  qms81470.ppd
+
+qms8_461.wpd:  qms8_461.ppd
+
+qms8p461.wpd:  qms8p461.ppd
+
+qmscs494.wpd:  qmscs494.ppd
+
+qmsj_461.wpd:  qmsj_461.ppd
+
+qmsjp461.wpd:  qmsjp461.ppd
+
+qume_470.wpd:  qume_470.ppd
+
+r6000505.wpd:  r6000505.ppd
+
+s5232503.wpd:  s5232503.ppd
+
+scg20522.wpd:  scg20522.ppd
+
+ti08_450.wpd:  ti08_450.ppd
+
+ti15_470.wpd:  ti15_470.ppd
+
+tim17521.wpd:  tim17521.ppd
+
+tim35521.wpd:  tim35521.ppd
+
+u9415470.wpd:  u9415470.ppd
+
+v5334522.wpd:  v5334522.ppd
+
+vt42p522.wpd:  vt42p522.ppd
+
+vt43p522.wpd:  vt43p522.ppd
+
+vt530522.wpd:  vt530522.ppd
+
+vt550522.wpd:  vt550522.ppd
+
+vt60p480.wpd:  vt60p480.ppd
+
+vt60w480.wpd:  vt60w480.ppd
+
+epl75523.wpd:  epl75523.ppd
+
+hp_3d522.wpd:  hp_3d522.ppd
+
+hpeli523.wpd:  hpeli523.ppd
+
+p4455514.wpd:  p4455514.ppd
+
+ncm40519.wpd:  ncm40519.ppd
+
+ncm80519.wpd:  ncm40519.ppd
+
+seiko_04.wpd:  seiko_04.ppd
+
+seiko_14.wpd:  seiko_14.ppd
+
+40291730.wpd:  40291730.ppd
+
+40293930.wpd:  40293930.ppd
+
+hp_3p522.wpd:  hp_3p522.ppd
+
+hermes_1.wpd:  hermes_1.ppd
+
+hermes_2.wpd:  hermes_2.ppd
+
+oliveti1.wpd:  oliveti1.ppd
+
+oliveti2.wpd:  oliveti2.ppd
+
+triumph1.wpd:  triumph1.ppd
+
+triumph2.wpd:  triumph2.ppd
+
+phiipx.wpd:    phiipx.ppd
+
+phiipxi.wpd:   phiipxi.ppd
+
+phiiipxi.wpd:  phiiipxi.ppd
+
+tkphzr31.wpd:  tkphzr31.ppd
+
+tkphzr21.wpd:  tkphzr21.ppd
+
+dec1150.wpd: dec1150.ppd
+
+dec2150.wpd: dec2150.ppd
+
+dec2250.wpd: dec2250.ppd
+
+dec3250.wpd: dec3250.ppd
+
+deccolor.wpd: deccolor.ppd
+
+declps20.wpd: declps20.ppd
+
+l200230&.wpd: l200230&.ppd
+
+l330_52&.wpd: l330_52&.ppd
+
+l530_52&.wpd: l530_52&.ppd
+
+l630_52&.wpd: l630_52&.ppd

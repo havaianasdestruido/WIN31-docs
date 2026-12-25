@@ -1,0 +1,168 @@
+#include "style.h"
+#include "woaids.inc"
+
+#include "winoldap.rcv"
+
+/* specify the name of the file which has the old app icon */
+
+1 ICON WINOLDAP.ICO
+
+/*---------------------------------------------------------------------------;
+; define a dialog box for input of parameters at run time.                   ;
+;---------------------------------------------------------------------------*/
+
+1 DIALOG 55, 100, 206, 48
+STYLE  WS_POPUP | DS_MODALFRAME | DS_SYSMODAL | WS_SYSMENU | WS_CAPTION | WS_VISIBLE
+CAPTION ""
+BEGIN
+    RTEXT       "Parameters",  20,  4,  8,  40,  8
+    EDITTEXT                   10, 48,  6, 154, 12
+    DEFPUSHBUTTON  "OK"     ,  01, 87, 24,  32, 14
+END
+
+/*---------------------------------------------------------------------------;
+; Have the display message strings saved here.                               ;
+;---------------------------------------------------------------------------*/
+
+STRINGTABLE PRELOAD DISCARDABLE
+     
+BEGIN
+
+IDS_NO_MEMORY,
+         "Insufficient memory to run the application.\n\n\
+         Quit one or more Windows applications to increase available memory, and try again."
+
+IDS_LOW_MEMORY,     
+         "Insufficient memory to run the application.\n\n\
+         Check the memory requirements in the program information file (PIF) and change if necessary."
+
+IDS_COMM_NOLOAD,
+        "Another application is using the communication port. Characters may be lost if you decide to start your application now.\n\
+	 Do you want to start your application?"
+
+IDS_RELOCATE,
+        "Cannot run the application.\n\
+        Quit one or more Windows applications to increase available memory, and try again."
+
+IDS_NO_XMS_DRV,     
+        "The HIMEM.SYS file is not loaded.\n\
+        Quit Windows, change the CONFIG.SYS file to load HIMEM.SYS, and then restart your computer."
+
+IDS_LOW_XMS_MEM,    
+        "Insufficient extended memory to run the application.\n\
+        Check the memory requirements in the program information file (PIF) and change if necessary."
+  
+IDS_WND_SWAP_OUT,
+	"Insufficient disk space on drive\n\
+	X                                 \n\
+        Desired disk space:               \n\
+        Delete one or more files to increase available disk space."
+
+IDS_GRABBER_LOAD,
+        "Cannot find the file WINOLDAP.GRB.\n\
+        Make sure that the file is in the path defined by '286grabber=' value in SYSTEM.INI."
+
+IDS_APP_SWAP_IN,
+        "Cannot resume running the application.\n\
+        Restart the application."
+
+IDS_LIST_SWAP,
+        "Cannot find information needed to run Windows applications.\n\
+        Restart Windows."
+
+IDS_EXEC_FAIL_02,
+        "Cannot find the specified file.\n\
+        Make sure that the path and filename are correct."
+
+IDS_EXEC_FAIL_03,
+        "The path you specified does not exist.\n\
+        Make sure that the path is correct."
+
+IDS_EXEC_FAIL_05,
+        "The executable file cannot be accessed.\n\
+        Make sure that the file attributes are correct."
+
+IDS_EXEC_FAIL_08,   
+        "Insufficient memory to run the application.\n\
+        Quit one or more Windows applications to increase available memory, and try again."
+
+IDS_EXEC_FAIL_0A,
+	"Cannot run the application."
+
+IDS_EXEC_FAIL_0B,
+	"Cannot run the application."
+
+IDS_EXEC_FAIL_XX,
+	"Cannot run the application."
+
+IDS_COMM_NO_RESTART,
+        "Another application is using the communication ports. Characters may be lost if you decide to restart your application now.\n\
+	 Do you want to restart your application?"
+
+IDS_CLIPBOARD,
+        "Cannot copy to the Clipboard.\n\
+        Another application is using the Clipboard. Wait until it is done before copying."
+
+IDS_PASTE_ERR_2,   
+        "Cannot paste from the Clipboard.\n\
+        You can paste only text from the Clipboard."
+
+IDS_PASTE_ERR_3, 
+        "Cannot paste.\n\
+        Quit one or more Windows applications to increase available memory, and try again."
+
+IDS_PASTE_ERR_4,
+        "Cannot paste.\n\
+        Delete one or more files to increase available disk space, and try again."
+
+IDS_PASTE_IN_MENU   
+	"&Paste"
+
+IDS_OLDAPP_EXIT_1   
+        "Application still active.\n\
+        Quit the application before quitting Windows."
+
+IDS_OLDAPP_EXIT_2
+        "Application still active.
+\r\rTo quit the application, choose OK."
+
+IDS_WINOLDAP_ACTIVE
+	"Cannot run a non-Windows application from the second instance of Windows;\n\
+	 exit this instance of Windows and run your application from the original instance."
+
+IDS_BAD_INIT_DIR
+        "Start-up directory not found.\n\
+         Check the application's program information file (PIF) to ensure the directory is correctly specified."
+
+IDS_SWITCHING   /* do not have a text more than 63 characters here */
+	"Switching..."
+
+IDS_ANY_LOW_MEM
+	"Insufficient memory."
+
+IDS_FILE_NOT_FOUND
+        "Cannot find the specified file.\n\
+        Make sure the path and filename are correct."
+
+IDS_NO_SWITCHER
+        "Standard-mode switcher is not running. Cannot start application."
+
+IDS_NO_FREE_ENTRY
+        "Too many non-Windows applications. Cannot start application."
+
+IDS_SWITCH_DISBLD1
+        "The switch has been prevented.\n\
+         Cannot start application."
+
+IDS_SWITCH_DISBLD2
+        "The switch has been prevented.\n\
+         Cannot switch to application."
+
+IDS_ASYNC_PENDING
+	"The switch has been prevented\n\
+	 because of network activity."
+
+IDS_MORE_WIN_APPS
+	 "More Windows Applications"	; /* maximum length=30 */
+
+END

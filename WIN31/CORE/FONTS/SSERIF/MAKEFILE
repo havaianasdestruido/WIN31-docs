@@ -1,0 +1,49 @@
+all:  SSerifa.fon SSerifb.fon SSerife.fon SSeriff.fon
+
+### CGA SSerif
+SSerifa.fon:  HELVA06.FNT HELVA07.FNT HELVA08.FNT \
+            HELVA09.FNT HELVA12.FNT HELVA16.FNT \
+            sserifa.rc sserifa.rcv
+        ..\link4 @SSerifa.lnk
+        rc -k SSerifa.rc SSerifa.fon
+        del SSerifa.res
+
+### EGA SSerif
+SSerifB.fon:  HELVB08.FNT HELVB10.FNT HELVB12.FNT \
+            HELVB14.FNT HELVB18.FNT HELVB24.FNT \
+            sserifb.rc sserifb.rcv
+        ..\link4 @SSerifB.lnk
+        rc -k SSerifB.rc SSerifB.fon
+        del SSerifB.res
+
+### Oki SSerif
+SSerifC.fon:  HELVC08.FNT HELVC10.FNT HELVC12.FNT \
+            HELVC14.FNT HELVC18.FNT HELVC24.FNT \
+            sserifc.rc sserifc.rcv
+        ..\link4 @SSerifC.lnk
+        rc -k SSerifC.rc SSerifC.fon
+        del SSerifC.res
+
+### Epson Helv
+SSerifD.fon:  HELVD08.FNT HELVD10.FNT HELVD12.FNT \
+            HELVD14.FNT HELVD18.FNT HELVD24.FNT \
+            sserifd.rc sserifd.rcv
+        ..\link4 @SSerifD.lnk
+        rc -k SSerifD.rc SSerifD.fon
+        del SSerifD.res
+
+### VGA SSerif
+SSerifE.fon:  HELVE08.FNT HELVE10.FNT HELVE12.FNT \
+            HELVE14.FNT HELVE18.FNT HELVE24.FNT \
+            sserife.rc sserife.rcv
+        ..\link4 @SSerifE.lnk
+        rc -k SSerifE.rc SSerifE.fon
+        del SSerifE.res
+
+### 8514 SSerif
+SSerifF.fon:  HELVF08.FNT HELVF10.FNT HELVF12.FNT \
+            HELVF14.FNT HELVF18.FNT HELVF24.FNT \
+            sseriff.rc sseriff.rcv
+        ..\link4 @SSerifF.lnk
+        rc -k SSerifF.rc SSerifF.fon
+        del SSerifF.res

@@ -1,0 +1,93 @@
+10/18/90
+
+This is a pre-alpha release of generic library and HP Deskjet Minidriver.
+The mini driver contains one courier 10 cpi font to show that this
+driver can mix hardware and software fonts on the same page.
+
+To install, please add the following line to your setup.inf file under the
+[io.device] section:
+
+5:HPDSKJET.DRV,"HP DeskJet","100,300,300"
+
+If you have questions please contact me at 882-8080.
+
+Lin Shaw
+
+***********************************************************
+5/2/91 FINAL changes/fixes  -ericbi
+
+The DRIVERINFO.wPrivateData field is read bu UNIDRV to produce some
+of the font permuations available w/ the Deskjet.  This is done to
+port functionality from the 3.0 Deskjet driver to the 3.1 Deskjet
+minidriver.  Once the Font Installer has been changed to create
+seprate PFM files for each available permutation, this code should
+be removed from UNIDRV & the minidriver will need explict PFM files
+for each available permutation.   The Permuation flags are defined
+as follows:
+
+
+#define HALF_PITCH	0x01 \\ .5 pitch (wider) font available
+#define DOUBLE_PITCH	0x02 \\ 2x pitch (thinner) font available
+#define HALF_HEIGHT	0x04 \\ 1/2 point size of this font available
+#define MAKE_BOLD	0x08 \\ algorithmic bold available 
+
+For proportional fonts w/ 1/2 high permutations, both the HALF_HEIGHT &
+DOUBLE_PITCH flags should be set for UNIDRV to calculate character
+width data correctly.
+
+Bits 5 & 6 determine the width to be added to the base font (ie. the PFM
+w/o any permutations) as follows:
+
+0x00  no width added 
+0x10  1 dot added to each char width
+0x20  2 dots "                   "
+0x30  3 dots "                   "
+
+Bits 7 & 8 determine the width to be added to the 1/2 height font (ie.
+the PFM WITH permutations) as follows:
+
+0x00  no width added 
+0x40  1 dot added to each char width
+0x80  2 dots "                   "
+0xC0  3 dots "                   "
+
+For all of the above flags, if any flags are set, UNIDRV will append
+the stroke weight (0b or 3b) and point size (#V) to the end of the font
+select command in DRIVERINFO based on the PFMHEADER values.  If no
+permutaions are described by DRIVERINFO.wPrivateData (ie = 0), the font
+select command in the PFM file should contain all parameters needed
+(ie UNIDRV will not append anything).
+
+KNOWN PROBLEMS
+==============
+
+On some of the DJ 500 specfic fonts (CG Times internal & the Global Text,
+Garramond Collection, Brush, & Dom Casual cartridges), the algorithmic
+permuations (bold & 1/2 high fonts) may not have correct character widths
+due to way in which the printer inconsistently generates the permuations.
+However, the margin of error should be no more than 1 or 2 dots at worst.
+
+OTHER ISSUES
+============
+The "text quality" attribute in the minidriver currently uses both
+the *Font* Quality selection HP command (ESC (s#Q  ), where 0=draft/
+1=nlq & 2=LQ **AND** a Raster graphic quailty command (ESC *r#Q)
+that can control raster quality.
+
+For both, Draft & nlq are functionally the same, but for different printers.
+Original DJ documents having draft & LQ, the 500 & DJ+ have NLQ & LQ.
+Font Quailty doesn't effect graphics & vice versa, but text/graphics print
+using 50% less ink when NLQ or Draft is used.  The DJ software development
+uide suggests the driver allow text quality, but leave it to the user to
+use the control panel for graphics quality.  The 3.0 driver doesn't allow
+this to be configured at all.
+
+Several fonts do not scale to half point size properly.  The DeskJet 500's
+CG Times, and the Garamond cartridge Garamond pfms now have seperate
+PFMs for their half point sizes.  One anomaly is the space character
+(character 32 and 160).  While the other characters have widths that
+can be mapped correctly, the space character seems to have a
+fractional width for several of these half point size fonts.  Changing
+the char width by 1 unit (finest resolution possible) results in the
+space being slightly too small or slightly too large.
+

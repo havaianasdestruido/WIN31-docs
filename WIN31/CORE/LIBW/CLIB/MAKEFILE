@@ -1,0 +1,130 @@
+# ********************************************
+# build file for the c6 runtime libraries - LR
+# ********************************************
+
+# ***************************************************
+# Static model-dependent C libraries (emulator)
+#
+# note: The built ?libcew.lib libraries should go under
+# \\windev\pre!src\dev\sdklibw
+# ***************************************************
+
+library:  slibcew.lib mlibcew.lib clibcew.lib llibcew.lib       \
+          slibcaw.lib mlibcaw.lib clibcaw.lib llibcaw.lib       \
+          sdllcew.lib mdllcew.lib cdllcew.lib ldllcew.lib       \
+          sdllcaw.lib mdllcaw.lib cdllcaw.lib ldllcaw.lib
+
+
+slibcew.lib: slibcw.lib libh.lib slibfpw.lib
+    lib slibcew.lib +slibcw.lib+libh.lib+slibfpw.lib;
+
+mlibcew.lib: mlibcw.lib libh.lib mlibfpw.lib
+   lib mlibcew.lib +mlibcw.lib+libh.lib+mlibfpw.lib;
+
+clibcew.lib: clibcw.lib libh.lib clibfpw.lib
+   lib clibcew.lib +clibcw.lib+libh.lib+clibfpw.lib;
+
+llibcew.lib: llibcw.lib libh.lib llibfpw.lib
+   lib llibcew.lib +llibcw.lib+libh.lib+llibfpw.lib;
+
+# ****************************************************
+# Static C model-dependent libraries (alt. math)
+#
+# note: The built ?libcaw.lib libraries should go under
+# \\windev\pre!src\dev\sdklibw
+# ****************************************************
+slibcaw.lib: slibcw.lib libh.lib slibfaw.lib
+    lib slibcaw.lib +slibcw.lib+libh.lib+slibfaw.lib;
+
+mlibcaw.lib: mlibcw.lib libh.lib mlibfaw.lib
+    lib mlibcaw.lib +mlibcw.lib+libh.lib+mlibfaw.lib;
+
+clibcaw.lib: clibcw.lib libh.lib clibfaw.lib
+    lib clibcaw.lib +clibcw.lib+libh.lib+clibfaw.lib;
+
+llibcaw.lib: llibcw.lib libh.lib llibfaw.lib
+    lib llibcaw.lib +llibcw.lib+libh.lib+llibfaw.lib;
+
+# ****************************************************
+# Model-dependent DLL Win/C libraries (emulator)
+#
+# note: The built ?dllcew.lib libraries should go under
+# \\windev\pre!src\dev\sdklibw
+# ****************************************************
+#
+# Copy Windows lib to temp lib and
+# remove exe-specific modules in Windows lib
+stmpcew.lib : wincdll.bld
+    copy slibcew.lib stmpcew.lib > NUL
+    lib stmpcew.lib @wincdll.bld > NUL
+
+# Create DLL lib
+sdllcew.lib : sdllcw0.lib stmpcew.lib
+    lib sdllcew.lib+sdllcw0.lib+stmpcew.lib;
+    del stmpcew.lib
+
+mtmpcew.lib : wincdll.bld
+    copy mlibcew.lib mtmpcew.lib > NUL
+    lib mtmpcew.lib @wincdll.bld > NUL
+
+mdllcew.lib : mdllcw0.lib mtmpcew.lib
+    lib mdllcew.lib+mdllcw0.lib+mtmpcew.lib;
+    del mtmpcew.lib
+
+ctmpcew.lib : wincdll.bld
+    copy clibcew.lib ctmpcew.lib > NUL
+    lib ctmpcew.lib @wincdll.bld > NUL
+
+cdllcew.lib : cdllcw0.lib ctmpcew.lib
+    lib cdllcew.lib+cdllcw0.lib+ctmpcew.lib;
+    del ctmpcew.lib
+
+ltmpcew.lib : wincdll.bld
+    copy llibcew.lib ltmpcew.lib > NUL
+    lib ltmpcew.lib @wincdll.bld > NUL
+
+ldllcew.lib : ldllcw0.lib ltmpcew.lib
+    lib ldllcew.lib+ldllcw0.lib+ltmpcew.lib;
+    del ltmpcew.lib
+
+# *****************************************************
+# Model-dependent DLL Win/C libraries (alt. math)
+#
+# note: The built ?dllcaw.lib libraries should go under
+# \\windev\pre!src\dev\sdklibw
+# *****************************************************
+#
+# Copy Windows lib to temp lib and
+# remove exe-specific modules in Windows lib
+stmpcaw.lib : wincdll.bld
+    copy slibcaw.lib stmpcaw.lib > NUL
+    lib stmpcaw.lib @wincdll.bld > NUL
+
+# Create DLL lib
+sdllcaw.lib : sdllcw0.lib stmpcaw.lib
+    lib sdllcaw.lib+sdllcw0.lib+stmpcaw.lib;
+    del stmpcaw.lib
+
+mtmpcaw.lib : wincdll.bld
+    copy mlibcaw.lib mtmpcaw.lib > NUL
+    lib mtmpcaw.lib @wincdll.bld > NUL
+
+mdllcaw.lib : mdllcw0.lib mtmpcaw.lib
+    lib mdllcaw.lib+mdllcw0.lib+mtmpcaw.lib;
+    del mtmpcaw.lib
+
+ctmpcaw.lib : wincdll.bld
+    copy clibcaw.lib ctmpcaw.lib > NUL
+    lib ctmpcaw.lib @wincdll.bld > NUL
+
+cdllcaw.lib : cdllcw0.lib ctmpcaw.lib
+    lib cdllcaw.lib+cdllcw0.lib+ctmpcaw.lib;
+    del ctmpcaw.lib
+
+ltmpcaw.lib : wincdll.bld
+    copy llibcaw.lib ltmpcaw.lib > NUL
+    lib ltmpcaw.lib @wincdll.bld > NUL
+
+ldllcaw.lib : ldllcw0.lib ltmpcaw.lib
+    lib ldllcaw.lib+ldllcw0.lib+ltmpcaw.lib;
+    del ltmpcaw.lib

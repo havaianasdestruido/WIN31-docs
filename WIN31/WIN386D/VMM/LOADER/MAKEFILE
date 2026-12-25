@@ -1,0 +1,94 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR LOADER
+#
+#==============================================================================
+
+ROOT	= ..\..
+REALMODE= TRUE
+
+# international mode
+LANGFILE = loadmsg.asm
+LANGBIN = loadmsg.obj
+INTL_BIN = $(ROOT)\INTL
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vmm\loader
+!ENDIF
+
+!IFDEF	      MAKEDOC
+all:  doc msg
+!ELSE
+
+# international mode
+!IFNDEF LANG
+all: version loader.exe loader.sym
+!ELSE
+all: version $(INTL_BIN)\loader.exe
+!ENDIF
+!ENDIF
+
+WARNINGLEVEL = 1
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+loader.exe: allobjs loader.lnk
+	$(TOOLS)\link5 @loader.lnk
+
+loader.map: loader.exe
+
+loader.sym: loader.map
+	$(TOOLS)\mapsym loader.map
+	copy loader.sym $(ROOT)
+
+# international mode
+
+$(INTL_BIN)\loader.exe: iclean $(LANGBIN) allobjs loader.lnk
+			$(TOOLS)\link5 @loader.lnk
+			copy loader.exe $(INTL_BIN)\loader.exe
+			erase loader.exe
+			if exist $(LANGFILE) erase $(LANGFILE)
+
+iclean:
+	if exist $(LANGFILE) erase $(LANGFILE)
+	if exist $(LANGBIN) erase $(LANGBIN)
+
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+fixmmgr.obj fixmmgr.lst: fixmmgr.asm ..\..\dosinc/arena.asm \
+	 ..\..\include/int2fapi.inc ldebug.inc ..\..\include/loader.inc \
+	 realseg.inc
+
+ini.obj ini.lst: ini.asm ldebug.inc ..\..\include/loader.inc realseg.inc \
+	 ..\..\include/dbcs.inc
+
+load.obj load.lst: load.asm ..\..\include/smartdrv.inc ldebug.inc \
+	 ..\..\include/int2fapi.inc ..\..\dosinc/arena.asm ldxms.inc \
+	 ..\..\include/xms.inc realseg.inc desc.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc ..\..\include/dbcs.inc
+
+loadexe.obj loadexe.lst: loadexe.asm ldebug.inc wdeb386.inc exew386.inc \
+	 exe386.inc ldxms.inc ..\..\include/xms.inc ..\..\include/loader.inc \
+	 realseg.inc ..\..\include/vmm.inc
+
+loadmsg.obj loadmsg.lst: loadmsg.asm realseg.inc ..\..\include/vmm.inc
+
+pagedir.obj pagedir.lst: pagedir.asm ldebug.inc ..\..\include/loader.inc \
+	 realseg.inc ..\..\include/vmm.inc
+
+
+OBJS = fixmmgr.obj ini.obj     load.obj    loadexe.obj loadmsg.obj pagedir.obj \
+  
+allobjs: $(OBJS) 

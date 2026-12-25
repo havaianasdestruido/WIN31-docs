@@ -1,0 +1,21 @@
+!IFDEF ROM
+t2:  src
+    copy src\rom\t2_win.lib
+!ELSE
+t2:  src
+!IFDEF RETAIL
+    copy src\w\t2_win.lib
+!ELSE
+    copy src\d\t2_win.lib t2_wind.lib
+!ENDIF
+!ENDIF
+
+fd_lib:
+    cd fd_lib
+    $(MAKE)
+    cd ..
+
+src:  fd_lib
+    cd src
+    $(MAKE)
+    cd..

@@ -1,0 +1,50 @@
+DLGINCLUDE RCDATA DISCARDABLE
+BEGIN
+    "SLDLG.H\0"
+END
+
+SLOPTIONS DIALOG 55, 46, 198, 168
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "SL Enhanced Options"
+FONT 8, "Helv"
+BEGIN
+    PUSHBUTTON      "OK", IDOK, 155, 5, 40, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 155, 23, 40, 14
+    PUSHBUTTON      "&Help", IDHELP, 155, 41, 40, 14
+    LTEXT           "", IDD_SLLOGO, 111, 12, 36, 38
+    GROUPBOX        "&CPU Speed", IDD_CPUBOX, 3, 3, 97, 53
+    COMBOBOX        IDD_CPUSPEED, 7, 25, 88, 57, CBS_DROPDOWNLIST | 
+                    WS_VSCROLL | WS_TABSTOP
+    GROUPBOX        "Manual Suspend", IDD_MANUALSUSPENDBOX, 3, 60, 97, 48
+    CONTROL         "&Immediately", IDD_SUSPENDIMM, "Button", 
+                    BS_AUTORADIOBUTTON, 8, 77, 87, 10
+    CONTROL         "&Delayed Until Idle", IDD_SUSPENDDELAY, "Button", 
+                    BS_AUTORADIOBUTTON, 8, 92, 88, 10
+    GROUPBOX        "Auto Suspend", IDD_AUTOSUSPENDBOX, 3, 112, 97, 51
+    CONTROL         "&After", IDD_AUTOSUSPEND, "Button", BS_AUTOCHECKBOX | 
+                    WS_TABSTOP, 8, 124, 32, 12
+    EDITTEXT        IDD_AUTOSUSTIMER, 41, 125, 17, 13
+    CONTROL         "", IDD_APOTBTN, "ArrowButton", 0x0008, 58, 125, 8, 13
+    LTEXT           "Minutes", IDD_MINUTESSTR, 69, 128, 26, 8
+    CONTROL         "Delayed &Until Idle", IDD_AUTOSUSDELAY, "Button", 
+                    BS_AUTOCHECKBOX | WS_TABSTOP, 8, 145, 86, 10
+    GROUPBOX        "Resume", IDD_RSMBOX, 106, 60, 89, 103
+    CONTROL         "On &Modem Ring", IDD_MODEMRING, "Button", 
+                    BS_AUTOCHECKBOX | WS_TABSTOP, 113, 76, 66, 10
+    CONTROL         "On Date/&Time", IDD_ONDATETIME, "Button", 
+                    BS_AUTOCHECKBOX | WS_TABSTOP, 113, 92, 58, 10
+    GROUPBOX        "Date", IDD_DATEBOX, 125, 104, 63, 24
+    EDITTEXT        IDD_MONTH, 132, 115, 9, 10, NOT WS_BORDER
+    LTEXT           "/", 211, 142, 115, 5, 8
+    EDITTEXT        IDD_DAY, 148, 115, 9, 10, NOT WS_BORDER
+    LTEXT           "/", 213, 157, 115, 4, 8
+    EDITTEXT        IDD_YEAR, 163, 115, 9, 10, NOT WS_BORDER
+    CONTROL         "", IDD_DATEBTN, "ArrowButton", 0x0008, 176, 112, 8, 13
+    GROUPBOX        "Time", IDD_TIMEBOX, 125, 132, 63, 24
+    EDITTEXT        IDD_HOUR, 132, 144, 9, 10, NOT WS_BORDER
+    LTEXT           ":", 216, 142, 144, 5, 8
+    EDITTEXT        IDD_MINUTE, 148, 144, 9, 10, NOT WS_BORDER
+    LTEXT           ":", 218, 157, 144, 4, 10
+    EDITTEXT        IDD_SECOND, 163, 144, 9, 10, NOT WS_BORDER
+    CONTROL         "", IDD_TIMEBTN, "ArrowButton", 0x0008, 176, 140, 8, 13
+END

@@ -1,0 +1,12 @@
+target:  cliptest.exe
+
+cliptest.res: cliptest.rc cliptest.ico cliptest.h
+    rc -r cliptest.rc
+
+cliptest.obj: cliptest.c cliptest.h
+    cl -d -c -i winapp -u -Asnw -G2sw -Os -Zpe cliptest.c
+
+cliptest.exe: cliptest.def cliptest.obj cliptest.res
+    link cliptest, cliptest, cliptest/map, libw slibcew, cliptest.def
+    mapsym cliptest
+    rc cliptest.res

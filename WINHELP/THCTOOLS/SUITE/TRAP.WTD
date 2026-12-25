@@ -1,0 +1,14 @@
+TRAP UAETrap FROM "wattdrvr.exe"
+
+	VLogFailure "UAE UAE UAE UAE UAE UAE"
+
+	'this will reboot windows.
+	'x% = ExitWindows(66, 0)
+END TRAP
+
+
+TRAP CWTrap FROM "cwtrap.dll"
+
+    VLogFailure "Assertion: "
+
+END TRAP

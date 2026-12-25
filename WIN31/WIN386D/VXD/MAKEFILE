@@ -1,0 +1,36 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VKD
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+DEVICE	= VCD
+VERSION = 3.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vcd.obj vcd.lst: vcd.asm ..\..\include/debug.inc ..\..\include/vpicd.inc \
+	 ..\..\include/vmm.inc ..\..\include/w386mult.inc \
+	 ..\..\include/heap.inc ..\..\include/page.inc
+
+OBJS =  vcd.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VCD.386: VCD.def version $(OBJS)
+        $(LINK) @<<
+vcd.obj
+$(ROOT)\VCD.386 $(LFLAGS)
+VCD.map
+
+VCD.def
+<<

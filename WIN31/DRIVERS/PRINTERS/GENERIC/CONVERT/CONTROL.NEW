@@ -1,0 +1,984 @@
+#args
+
+	-FVP -Atables.asc
+
+#define
+
+	oldDMBIN_AUTO	    7
+
+	// Old.h defines
+	oldMAXHE
+	oldHE_PRNDATA
+	oldHE_BANDDATA
+	oldHE_COMMAND
+	oldHE_METHOD
+	oldHE_PAPERSIZE
+	oldHE_PAPERHEIGHT
+	oldHE_PAPERSOURCE
+	oldHE_PAPERDEST
+	oldHE_TEXTQUAL
+	oldHE_VECTOR
+	oldHE_FONT	
+	oldHE_COLOR
+
+	oldCMD_BEGIN_DOC		 
+	oldCMD_BEGIN_PAGE		 
+	oldCMD_ENDDOC		 
+	oldCMD_ENDPAGE		 
+	oldCMD_ERR_RESET		 
+
+	oldCMD_PORTRAIT		 
+	oldCMD_LANDSCAPE		 
+	oldCMD_COPY_NO		 
+	oldCMD_UNI_DIR		 
+	oldCMD_UNI_DIR_OFF                         
+	oldCMD_DUPLEX_ON		 
+	oldCMD_DUPLEX_OFF		 
+	oldCMD_DUPLEX_VERT                         
+	oldCMD_DUPLEX_HORZ                         
+
+	oldCMD_ABS_X
+	oldCMD_REL_XRIGHT		 
+	oldCMD_REL_XLEFT		 
+	oldCMD_ABS_Y		 
+	oldCMD_REL_Y_DOWN		 
+	oldCMD_REL_Y_UP		 
+	oldCMD_XY_ABS		 
+	oldCMD_CR			 
+	oldCMD_LF			 
+	oldCMD_SETLINESPACING	 
+	oldCMD_FF			 
+
+	oldCMD_UNDER_ON            
+	oldCMD_UNDER_OFF            
+	oldCMD_BOLD_ON              
+	oldCMD_BOLD_OFF             
+	oldCMD_ITALIC_ON            
+	oldCMD_ITALIC_OFF           
+	oldCMD_PITCH_RESET          
+	oldCMD_SEL_FONT             
+	oldCMD_PS_ON                
+	oldCMD_PS_OFF               
+	oldCMD_FONT_WIDE            
+	oldCMD_FONT_HIGH            
+	oldCMD_SOFT_NAME            
+	oldCMD_SET_FNT_ID           
+	oldCMD_CHAR_EXTRA           
+	oldCMD_TEXT_COLOR           
+
+	oldCMD_ENTER_GRX             
+	oldCMD_EXIT_GRX             
+	oldCMD_DPR_SIZE             
+	oldCMD_DPR_STYLE            
+	oldCMD_DPR_PAT              
+	oldCMD_GRX_COLOR            
+
+
+	oldFN_BITBLT		
+	oldFN_COLORINFO		
+	oldFN_CONTROL		
+	oldFN_DISABLE		
+	oldFN_ENABLE		
+	oldFN_ENUMDFONTS		
+	oldFN_ENUMOBJ		
+	oldFN_OUTPUT		
+	oldFN_PIXEL		
+	oldFN_REALIZEOBJECT	
+	oldFN_STRBLT		
+	oldFN_SCANLR		
+	oldFN_DEVICEMODE		
+	oldFN_EXTDEVICEMODE	
+	oldFN_DEVICECAPABILITIES	
+	oldFN_EXTTEXTOUT		
+	oldFN_GETCHARWIDTH 	
+
+	oldFN_INITDOC		
+	oldFN_INITPAGE		
+	oldFN_ENDDOC		
+	oldFN_ENDPAGE		
+	oldFN_CHANNEL		
+	oldFN_XMOVETO		
+	oldFN_DELTAX		
+	oldFN_YMOVETO		
+	oldFN_XYMOVETO		
+
+	oldFNF_XM_PP		
+	oldFNF_XM_CR		
+	oldFNF_XM_FAVOR_ABS	
+	oldFNF_XM_REL_RIGHT	
+	oldFNF_XM_REL_LEFT 	
+
+	oldFNF_YM_PP		
+	oldFNF_YM_CR		
+	oldFNF_YM_LINESPACING	
+
+	oldFN_BUILDFONTTABLE	
+	oldFN_ISFONTAVAILABLE	
+	oldFN_GETPAPERFORMAT	
+
+	oldFN_CHSTRBLT		
+	oldFN_CHSETUP		
+	oldFN_CHAROUT		
+	oldFN_SETSTYLE		
+	oldFN_SETCHAREXTRA 	
+	oldFN_TEXTXYADJUST 	
+	oldFN_SELECTFONT		
+	oldFN_CHLINEOUT		
+	oldFN_SCALE		
+	oldFN_SCALEWIDTHS		
+	oldFN_DOWNLOADFONT 	
+
+	oldFNF_TA_ASCENT		
+	oldFNF_TA_DESCENT		
+
+	oldFN_SETCOLOR		
+	oldFN_RESERVED		
+
+	oldFNF_BO_CURSOR_READY
+
+	oldFNF_DM_RT
+
+	oldPS_NOAUTO
+
+	oldDM_BIN_AUTO
+
+	// New.h defines
+	MAXHE	
+
+	NOOCD
+
+	DC_CT_PLANE
+
+	MD_OI_MAX
+
+	MD_I_MAX 
+
+	DC_TC_MAX
+
+	RES_OCD_MAX
+
+	FS_OCD_MAX
+
+	FC_ORGW_MAX
+
+	DLI_OCD_MAX
+	CMP_OCD_MAX  
+	RF_OCD_MAX  
+	PC_OCD_MAX 
+	CM_OCD_MAX
+
+	PF_ROTATE_RASTER
+
+	RES_CUR_X_POS_ORG
+	RES_CUR_Y_POS_AUTO      
+
+	PSRC_EJECTFF
+
+
+#variable
+
+	NUM_COMMAND
+	NUM_METHOD
+	DATA_SIZE
+	TOTAL
+	COUNT
+	MAIN_SIZE
+	HEAP_TOP
+	COLOR_DATA
+
+#flags
+
+	MAXHE:
+		HE_MODELDATA	
+		HE_RESOLUTION	
+		HE_PAPERSIZE	
+		HE_PAPERQUALITY	
+		HE_PAPERSOURCE	
+		HE_PAPERDEST	
+		HE_TEXTQUAL	
+		HE_COMPRESSION	
+		HE_PAGECONTROL	
+		HE_CURSORMOVE 	
+		HE_FONTSIM	
+		HE_COLOR	
+		HE_RECTFILL	
+		HE_DOWNLOADINFO        
+		HE_FONTCART        
+		HE_RESERVED1 	
+
+	MD_OI_MAX:
+		MD_OI_RESERVED                 
+		MD_OI_RESOLUTION               
+		MD_OI_PAPERSIZE                
+		MD_OI_PAPERQUALITY             
+		MD_OI_PAPERSOURCE              
+		MD_OI_PAPERDEST                
+		MD_OI_TEXTQUAL                 
+		MD_OI_COMPRESSION              
+		MD_OI_FONTCART
+		MD_OI_MEMCONFIG                
+
+	MD_I_MAX:
+		MD_I_PAGECONTROL               
+		MD_I_CURSORMOVE                
+		MD_I_FONTSIM                   
+		MD_I_COLOR                     
+		MD_I_RECTFILL                  
+		MD_I_DOWNLOADINFO              
+
+	DC_TC_MAX:
+		DC_TC_BLACK
+		DC_TC_RED
+		DC_TC_GREEN
+		DC_TC_BLUE
+		DC_TC_YELLOW
+		DC_TC_MAGENTA
+		DC_TC_CYAN
+		DC_TC_WHITE
+
+	RES_OCD_MAX:
+		RES_OCD_SELECTRES       
+		RES_OCD_BEGINGRAPHICS  
+		RES_OCD_ENDGRAPHICS   
+		RES_OCD_SENDBLOCK    
+		RES_OCD_ENDBLOCK    
+
+	FC_ORGW_MAX:
+		FC_ORGW_PORT      
+		FC_ORGW_LAND     
+
+	PC_OCD_MAX:
+		PC_OCD_BEGIN_DOC      
+		PC_OCD_BEGIN_PAGE     
+		PC_OCD_DUPLEX_ON      
+		PC_OCD_ENDDOC         
+		PC_OCD_ENDPAGE        
+		PC_OCD_DUPLEX_OFF     
+		PC_OCD_ABORT          
+		PC_OCD_PORTRAIT       
+		PC_OCD_LANDSCAPE      
+		PC_OCD_MULT_COPIES    
+		PC_OCD_DUPLEX_VERT    
+		PC_OCD_DUPLEX_HORZ    
+		PC_OCD_SET_COLORMODE      
+		PC_OCD_RESERVED1      
+
+	CM_OCD_MAX:
+		CM_OCD_XM_ABS     
+		CM_OCD_XM_REL    
+		CM_OCD_XM_RELLEFT
+		CM_OCD_YM_ABS   
+		CM_OCD_YM_REL  
+		CM_OCD_YM_RELUP 
+		CM_OCD_YM_LINESPACING
+		CM_OCD_XY_REL       
+		CM_OCD_XY_ABS      
+		CM_OCD_CR         
+		CM_OCD_LF        
+		CM_OCD_FF       
+		CM_OCD_BS      
+		CM_OCD_UNI_DIR
+		CM_OCD_UNI_DIR_OFF
+		CM_OCD_PUSH_POS
+		CM_OCD_POP_POS
+
+	 FS_OCD_MAX:
+		 FS_OCD_BOLD_ON
+		 FS_OCD_BOLD_OFF
+		 FS_OCD_ITALIC_ON
+		 FS_OCD_ITALIC_OFF
+		 FS_OCD_UNDERLINE_ON
+		 FS_OCD_UNDERLINE_OFF
+		 FS_OCD_DOUBLEUNDERLINE_ON
+		 FS_OCD_DOUBLEUNDERLINE_OFF
+		 FS_OCD_STRIKETHRU_ON
+		 FS_OCD_STRIKETHRU_OFF
+		 FS_OCD_SET_UNDERLINE_POS
+		 FS_OCD_SET_UNDERLINE_HEIGHT
+		 FS_OCD_PROPSPACE_ON
+		 FS_OCD_PROPSPACE_OFF
+		 FS_OCD_SETPITCH
+		 FS_OCD_RESETPITCH
+
+
+#typedef
+
+	BYTE		// From Windows.h
+	WORD		// From Windows.h
+	DWORD		// From Windows.h
+	OCD
+	LOCD
+	OOCD
+
+#struct
+
+	oldDATAHDR
+	oldHEADERENTRY
+	oldPRNDATA
+	oldBANDDATA
+	oldIDTOOCD
+	oldPAPERSIZE
+	oldPAPERSOURCE
+	oldCOLORINFO
+	RECT
+	POINT
+	typedef struct
+		{
+		OCD ocdOffset [NUM_COMMAND];
+		} COMMAND;
+	struct METHOD
+		{
+		WORD fFunction [NUM_METHOD];
+		};
+	struct DATA
+		{
+		BYTE bDataArray [DATA_SIZE];
+		};
+
+	DATAHDR
+	HEADERENTRY
+	MODELDATA
+
+	RESOLUTION	
+	PAPERSIZE	
+	PAPERSOURCE	
+	PAPERDEST
+	TEXTQUALITY
+	FONTSIMULATION
+	DOWNLOADINFO
+	DEVCOLOR
+	FONTCART
+	COMPRESSMODE
+	RECTFILL	
+	PAGECONTROL
+	CURSORMOVE
+
+
+
+
+#include
+
+	old.h
+	minidriv.h
+	windows.h
+
+#control
+
+	MarkPosition (oldDATAHDR, "oldHeader", 1);
+
+	MarkPosition (oldPRNDATA, "oldPrnData",
+			oldHeader.rghe[oldHE_PRNDATA].sCount);
+
+	MarkPosition (oldBANDDATA, "oldBandData",
+			oldHeader.rghe[oldHE_BANDDATA].sCount);
+
+	SetValue (NUM_COMMAND, NULL, oldHeader.rghe[oldHE_COMMAND].sLength / 2);
+	MarkPosition (tagCOMMAND, "oldCommand",
+			oldHeader.rghe[oldHE_COMMAND].sCount);
+
+	SetValue (NUM_METHOD, NULL, oldHeader.rghe[oldHE_METHOD].sLength / 2);
+	MarkPosition (METHOD, "oldMethod", oldHeader.rghe[oldHE_METHOD].sCount);
+
+	MarkPosition (oldPAPERSIZE, "oldPaperSize",
+			oldHeader.rghe[oldHE_PAPERSIZE].sCount);
+
+	MarkPosition(oldPAPERSIZE,"oldPaperHeight",
+			oldHeader.rghe[oldHE_PAPERHEIGHT].sCount);
+
+	MarkPosition (oldPAPERSOURCE, "oldPaperSource",
+			oldHeader.rghe[oldHE_PAPERSOURCE].sCount);
+
+	MarkPosition (oldIDTOOCD, "oldPaperDest",
+			oldHeader.rghe[oldHE_PAPERDEST].sCount);
+
+	MarkPosition (oldIDTOOCD, "oldTextQual",
+			oldHeader.rghe[oldHE_TEXTQUAL].sCount);
+
+	SetValue (DATA_SIZE, NULL, oldHeader.rghe[oldHE_FONT].sLength);
+	MarkPosition (DATA, "oldFont", oldHeader.rghe[oldHE_FONT].sCount);
+
+	MarkPosition (oldCOLORINFO, "oldColorInfo",
+			oldHeader.rghe[oldHE_COLOR].sCount);
+
+
+	// Reset offset and start prototype of new structure.
+
+	SetValue (_OFFSET, NULL, 0);
+
+	MarkPosition (DATAHDR, "Header", 1);
+
+	// Use data from oldHeader because it is not in Header yet.
+	MarkPosition (MODELDATA, "ModelData",
+			oldHeader.rghe[oldHE_PRNDATA].sCount);
+
+	MarkPosition (RESOLUTION, "Resolution",
+			oldHeader.rghe[oldHE_BANDDATA].sCount);
+
+	MarkPosition (PAPERSIZE, "PaperSize",
+			oldHeader.rghe[oldHE_PAPERSIZE].sCount);
+
+	MarkPosition (PAPERSOURCE, "PaperSource",
+			oldHeader.rghe[oldHE_PAPERSOURCE].sCount);
+
+	MarkPosition (PAPERDEST, "PaperDest",
+			oldHeader.rghe[oldHE_PAPERDEST].sCount);
+
+	MarkPosition (TEXTQUALITY, "TextQual",
+			oldHeader.rghe[oldHE_TEXTQUAL].sCount);
+
+	MarkPosition (FONTCART, "FontCart", 
+			oldHeader.rghe[oldHE_PRNDATA].sCount);
+
+	MarkPosition (PAGECONTROL, "PageControl", 1);
+
+	MarkPosition (CURSORMOVE, "CursorMove", 1);
+
+	MarkPosition (FONTSIMULATION, "FontSim", 1);
+
+	MarkPosition (DEVCOLOR, "ColorInfo",
+			oldHeader.rghe[oldHE_COLOR].sCount);
+
+	if (_OFFSET % 16)
+		{
+		SetValue (MAIN_SIZE, NULL, _OFFSET + (16 - (_OFFSET % 16)));
+		}
+	else
+		{
+		SetValue (MAIN_SIZE, NULL, _OFFSET);
+		}
+
+
+
+	// Allocate memory to hold new structures.  _OFFSET is now size buffer
+	// should be.
+
+	AllocNewBinary (NULL, "NewBinary", MAIN_SIZE);
+
+	LoadDataFile (HeapData, "command.dat", NULL);
+
+	SetValue (HEAP_TOP, NULL, _LENGTH);
+
+
+
+	//-----------------------------------------------------------------------//
+	// Conversion Starts Here.
+	//-----------------------------------------------------------------------//
+
+	// Set the destination of all operations to be in the new buffer.
+	SetDestBuffer (NULL, "NewBinary", NULL);
+
+	// Set the source of all operations to be the default buffer.
+	SetSourceBuffer (NULL, "_DEFAULT", NULL);
+
+					// --------- DATAHDR ---------- //
+	// Set all of the values of the new header.  We use SetValue because there
+	// is only one and it has changed too much for ReplaceStruct to be useful.
+	SetValue (Header.sMagic, NULL, 0x7f00);
+
+	SetValue (Header.sMaxHE, NULL, 0x000F);
+
+	SetValue (Header.loHeap, NULL, MAIN_SIZE);
+
+	// Could be done with AssignElement but SetValue is faster if there is 1.
+	SetValue (Header.ptMaster.x, NULL, oldHeader.sXMaster);
+
+	SetValue (Header.ptMaster.y, NULL, oldHeader.sYMaster);
+
+	SetValue (Header.rghe [HE_MODELDATA].sOffset, NULL, ModelData);
+	SetValue (Header.rghe [HE_MODELDATA].sLength, NULL, MODELDATA);
+	SetValue (Header.rghe [HE_MODELDATA].sCount, NULL,
+			oldHeader.rghe [oldHE_PRNDATA].sCount);
+
+	SetValue (Header.rghe [HE_RESOLUTION].sOffset, NULL, Resolution);
+	SetValue (Header.rghe [HE_RESOLUTION].sLength, NULL, RESOLUTION);
+	SetValue (Header.rghe [HE_RESOLUTION].sCount, NULL,
+			oldHeader.rghe [oldHE_BANDDATA].sCount);
+
+	SetValue (Header.rghe [HE_PAPERSIZE].sOffset, NULL, PaperSize);
+	SetValue (Header.rghe [HE_PAPERSIZE].sLength, NULL, PAPERSIZE);
+	SetValue (Header.rghe [HE_PAPERSIZE].sCount, NULL,
+			oldHeader.rghe [oldHE_PAPERSIZE].sCount);
+
+	SetValue (Header.rghe [HE_PAPERSOURCE].sOffset, NULL, PaperSource);
+	SetValue (Header.rghe [HE_PAPERSOURCE].sLength, NULL, PAPERSOURCE);
+	SetValue (Header.rghe [HE_PAPERSOURCE].sCount, NULL,
+			oldHeader.rghe [oldHE_PAPERSOURCE].sCount);
+
+	SetValue (Header.rghe [HE_PAPERDEST].sOffset, NULL, PaperDest);
+	SetValue (Header.rghe [HE_PAPERDEST].sLength, NULL, PAPERDEST);
+	SetValue (Header.rghe [HE_PAPERDEST].sCount, NULL,
+			oldHeader.rghe [oldHE_PAPERDEST].sCount);
+
+	SetValue (Header.rghe [HE_TEXTQUAL].sOffset, NULL, TextQual);
+	SetValue (Header.rghe [HE_TEXTQUAL].sLength, NULL, TEXTQUALITY);
+	SetValue (Header.rghe [HE_TEXTQUAL].sCount, NULL,
+			oldHeader.rghe [oldHE_TEXTQUAL].sCount);
+
+	SetValue (Header.rghe [HE_COMPRESSION].sLength, NULL, COMPRESSMODE);
+
+	SetValue (Header.rghe [HE_FONTCART].sOffset, NULL, FontCart);
+	SetValue (Header.rghe [HE_FONTCART].sLength, NULL, FONTCART);
+	SetValue (Header.rghe [HE_FONTCART].sCount, NULL, 
+			oldHeader.rghe [oldHE_PRNDATA].sCount);
+
+	SetValue (Header.rghe [HE_PAGECONTROL].sOffset, NULL, PageControl);
+	SetValue (Header.rghe [HE_PAGECONTROL].sLength, NULL, PAGECONTROL);
+	SetValue (Header.rghe [HE_PAGECONTROL].sCount, NULL, 1);
+
+	SetValue (Header.rghe [HE_CURSORMOVE].sOffset, NULL, CursorMove);
+	SetValue (Header.rghe [HE_CURSORMOVE].sLength, NULL, CURSORMOVE);
+	SetValue (Header.rghe [HE_CURSORMOVE].sCount, NULL, 1);
+
+	SetValue (Header.rghe [HE_FONTSIM].sOffset, NULL, FontSim);
+	SetValue (Header.rghe [HE_FONTSIM].sLength, NULL, FONTSIMULATION);
+	SetValue (Header.rghe [HE_FONTSIM].sCount, NULL, 1);
+
+	SetValue (Header.rghe [HE_COLOR].sOffset, NULL, ColorInfo);
+	SetValue (Header.rghe [HE_COLOR].sLength, NULL, DEVCOLOR);
+	SetValue (Header.rghe [HE_COLOR].sCount, NULL,
+			oldHeader.rghe [oldHE_COLOR].sCount);
+
+	SetValue (Header.rghe [HE_RECTFILL].sLength, NULL, RECTFILL);
+
+	SetValue (Header.rghe [HE_DOWNLOADINFO].sLength, NULL, DOWNLOADINFO);
+
+
+
+					// --------- MODELDATA ---------- //
+	// Convert Old PRNDATA to New MODELDATA.  There may be multiple PRNDATA
+	// structures so use ReplaceStruct and AssignElement instead of SetValue.
+
+	ReplaceStruct (ModelData, NULL, oldPrnData);
+
+	SetValue (COUNT, NULL, oldHeader.rghe [oldHE_PRNDATA].sCount);
+	while (COUNT)
+		{
+		// Decrement counter.
+		SetValue (COUNT, NULL, COUNT - 1);
+
+		if (oldBandData.fDump & oldFNF_DM_RT)
+			{
+			SetValue (ModelData [COUNT].fGeneral, NULL, PF_ROTATE_RASTER | 
+					oldPrnData [COUNT].fGeneral);
+			}
+		SetValue (ModelData [COUNT].sMaxPhysWidth, NULL,
+				oldPrnData [COUNT].sMaxWidth +
+				oldPrnData [COUNT].u1.sLeftMargin +
+				oldPrnData [COUNT].u2.sRightMargin);
+
+		}
+
+	AssignElement (ModelData.sLeftMargin, NULL, oldPrnData.u1.sLeftMargin);
+
+	AssignElement (ModelData.ptMax.x, NULL, oldPrnData.sMaxWidth);
+	AssignElement (ModelData.ptMax.y, NULL, oldPrnData.sMaxLength);
+	AssignElement (ModelData.ptMin.x, NULL, oldPrnData.sMinWidth);
+	AssignElement (ModelData.ptMin.y, NULL, oldPrnData.sMinLength);
+	AssignElement (ModelData.ptDefaultFont.x, NULL, oldPrnData.sDefaultWidth);
+	AssignElement (ModelData.ptDefaultFont.y, NULL, oldPrnData.sDefaultHeight);
+
+	AssignElement (ModelData.sDefaultCTT, NULL, oldPrnData.iTransTab);
+
+	AssignElement (ModelData.sIDS, NULL, oldPrnData.iIDS);
+
+	AssignElement (ModelData.rgoi [MD_OI_RESERVED], NULL,
+			oldPrnData.oiPaperDest);
+	AssignElement (ModelData.rgoi [MD_OI_COMPRESSION], NULL,
+			oldPrnData.oiPaperDest);
+	AssignElement (ModelData.rgoi [MD_OI_RESOLUTION], NULL,
+			oldPrnData.oiResolution);
+	AssignElement (ModelData.rgoi [MD_OI_PAPERSIZE], NULL,
+			oldPrnData.oiPaperSize);
+	AssignElement (ModelData.rgoi [MD_OI_PAPERQUALITY], NULL,
+			oldPrnData.oiPaperDest);
+	AssignElement (ModelData.rgoi [MD_OI_PAPERSOURCE], NULL,
+			oldPrnData.oiPaperSource);
+	AssignElement (ModelData.rgoi [MD_OI_PAPERDEST], NULL,
+			oldPrnData.oiPaperDest);
+	AssignElement (ModelData.rgoi [MD_OI_TEXTQUAL], NULL,
+			oldPrnData.oiTextQuality);
+
+	SetValue (TOTAL, NULL, oldHeader.rghe [oldHE_PRNDATA].sCount);
+	SetValue (COUNT, NULL, 0);
+
+	while (COUNT < TOTAL)
+		{
+		SetValue (ModelData [COUNT].rgoi [MD_OI_FONTCART], NULL, HEAP_TOP);
+
+		SetValue (COUNT, NULL, COUNT + 1);
+		SetValue (HEAP_TOP, NULL, HEAP_TOP + 4);
+		}
+
+	AssignElement (ModelData.rgoi [MD_OI_MEMCONFIG], NULL,
+			oldPrnData.oiPaperDest);
+
+	AssignElement (ModelData.rgi [MD_I_COLOR], NULL,
+			oldPrnData.sColorInfo);
+
+	SetValue (ModelData.sMaxFontsPage, NULL, -1);
+
+	SetValue (ModelData.rgi [MD_I_PAGECONTROL], NULL, 0);
+	SetValue (ModelData.rgi [MD_I_CURSORMOVE], NULL, 0);
+	SetValue (ModelData.rgi [MD_I_FONTSIM], NULL, 0);
+	SetValue (ModelData.rgi [MD_I_RECTFILL], NULL, -1);
+	SetValue (ModelData.rgi [MD_I_DOWNLOADINFO], NULL, -1);
+
+					// --------- RESOLUTION ---------- //
+
+	// Get all of the direct matches from the old structure.
+	ReplaceStruct (Resolution, NULL, oldBandData);
+
+	AssignElement (Resolution.ptTextScale.x, NULL, oldBandData.sXTextScale);
+	AssignElement (Resolution.ptTextScale.y, NULL, oldBandData.sYTextScale);
+
+	AssignElement (Resolution.ptScaleFac.x, NULL, oldBandData.sXScaleFac);
+	AssignElement (Resolution.ptScaleFac.y, NULL, oldBandData.sYScaleFac);
+
+	AssignElement (Resolution.sSpotDiameter, NULL, oldBandData.sGamma);
+
+	// Use COUNT as a counter and loop through the number of resolution 
+	// structures present.  Each time set fCursor to the proper value.
+
+	SetValue (COUNT, NULL, oldHeader.rghe [oldHE_BANDDATA].sCount);
+	while (COUNT)
+		{
+		// Decrement counter.
+		SetValue (COUNT, NULL, COUNT - 1);
+
+		// Take care of block out change.
+		if (oldBandData [COUNT].fBlockOut & oldFNF_BO_CURSOR_READY)
+			{
+			SetValue (Resolution [COUNT].fCursor, NULL, RES_CUR_X_POS_ORG |
+					RES_CUR_Y_POS_AUTO);
+			}
+
+		// Remap sDitherBrush to bit flags.
+		if (oldBandData [COUNT].sDitherBrush == 0)
+			{
+			SetValue (Resolution [COUNT].fDitherBrush, NULL, 1);
+			}
+		else if (oldBandData [COUNT].sDitherBrush == 1)
+			{
+			SetValue (Resolution [COUNT].fDitherBrush, NULL, 2);
+			}
+		else if (oldBandData [COUNT].sDitherBrush == 2)
+			{
+			SetValue (Resolution [COUNT].fDitherBrush, NULL, 4);
+			}
+		}
+
+	AssignElement (Resolution.rgocd [RES_OCD_SELECTRES], NULL,
+			oldBandData.ocdSelect);
+
+	SetValue (Resolution.rgocd [RES_OCD_BEGINGRAPHICS], NULL,
+			oldCommand.ocdOffset [oldCMD_ENTER_GRX]);
+
+	SetValue (Resolution.rgocd [RES_OCD_ENDGRAPHICS], NULL,
+			oldCommand.ocdOffset [oldCMD_EXIT_GRX]);
+
+	AssignElement (Resolution.rgocd [RES_OCD_SENDBLOCK], NULL, 
+			oldBandData.ocdSendData);
+	SetValue (Resolution.rgocd [RES_OCD_ENDBLOCK], NULL, NOOCD);
+
+
+
+					// --------- PAPERSIZE ---------- //
+
+	ReplaceStruct (PaperSize, NULL, oldPaperSize);
+
+	AssignElement (PaperSize.ptSize.x, NULL, oldPaperSize.sXSize);
+	AssignElement (PaperSize.ptSize.y, NULL, oldPaperSize.sYSize);
+
+	SetValue (COUNT, NULL, oldHeader.rghe [oldHE_PAPERSIZE].sCount);
+	while (COUNT)
+		{
+		// Decrement counter.
+		SetValue (COUNT, NULL, COUNT - 1);
+
+		// Take care of block out change.
+		if (oldPaperSize.fGeneral & oldPS_NOAUTO)
+			{
+			SetValue (PaperSize.fPaperType, NULL, 2);
+			}
+		else
+			{
+			SetValue (PaperSize.fPaperType, NULL, 1);
+			}
+		}
+
+
+
+					// --------- PAPERSOURCE ---------- //
+
+	ReplaceStruct (PaperSource, NULL, oldPaperSource);
+
+	SetValue (PaperSource.fPaperType, NULL, 1);
+
+	SetValue (COUNT, NULL, oldHeader.rghe [oldHE_PAPERSOURCE].sCount);
+	while (COUNT)
+		{
+		// Decrement counter.
+		SetValue (COUNT, NULL, COUNT - 1);
+
+		// Take care of block out change.
+		if (PaperSource [COUNT].sPaperSourceID == oldDMBIN_AUTO)
+			{
+			SetValue (PaperSource [COUNT].fGeneral, NULL, PSRC_EJECTFF);
+			}
+		}
+
+
+					// --------- PAPERDEST ---------- //
+
+	ReplaceStruct (PaperDest, NULL, oldPaperDest);
+
+
+					// --------- TEXTQUAL ---------- //
+
+	ReplaceStruct (TextQual, NULL, oldTextQual);
+
+
+					// --------- FONTCART ---------- //
+
+	SetValue (FontCart.sCartNameID, NULL, -1);
+
+	AssignElement (FontCart.orgw[FC_ORGW_PORT], NULL, oldPrnData.oiResFonts);
+
+	SetValue (FontCart.orgw[FC_ORGW_LAND], NULL, oldPrnData.oiPaperDest);
+
+
+					// --------- PAGECONTROL ---------- //
+
+	SetValue (PageControl.orgwOrder, NULL, HEAP_TOP);
+
+	SetValue (PageControl.rgocd [PC_OCD_BEGIN_DOC], NULL,
+			oldCommand.ocdOffset [oldCMD_BEGIN_DOC]);
+	SetValue (PageControl.rgocd [PC_OCD_BEGIN_PAGE], NULL,
+			oldCommand.ocdOffset [oldCMD_BEGIN_PAGE]);
+	SetValue (PageControl.rgocd [PC_OCD_DUPLEX_ON], NULL,
+			oldCommand.ocdOffset [oldCMD_DUPLEX_ON]);
+	SetValue (PageControl.rgocd [PC_OCD_ENDDOC], NULL,
+			oldCommand.ocdOffset [oldCMD_ENDDOC]);
+	SetValue (PageControl.rgocd [PC_OCD_ENDPAGE], NULL,
+			oldCommand.ocdOffset [oldCMD_ENDPAGE]);
+	SetValue (PageControl.rgocd [PC_OCD_DUPLEX_OFF], NULL,
+			oldCommand.ocdOffset [oldCMD_DUPLEX_OFF]);
+	SetValue (PageControl.rgocd [PC_OCD_ABORT], NULL,
+			oldCommand.ocdOffset [oldCMD_ERR_RESET]);
+	SetValue (PageControl.rgocd [PC_OCD_PORTRAIT], NULL,
+			oldCommand.ocdOffset [oldCMD_PORTRAIT]);
+	SetValue (PageControl.rgocd [PC_OCD_LANDSCAPE], NULL,
+			oldCommand.ocdOffset [oldCMD_LANDSCAPE]);
+	SetValue (PageControl.rgocd [PC_OCD_MULT_COPIES], NULL,
+			oldCommand.ocdOffset [oldCMD_COPY_NO]);
+	SetValue (PageControl.rgocd [PC_OCD_DUPLEX_VERT], NULL,
+			oldCommand.ocdOffset [oldCMD_DUPLEX_VERT]);
+	SetValue (PageControl.rgocd [PC_OCD_DUPLEX_HORZ], NULL,
+			oldCommand.ocdOffset [oldCMD_DUPLEX_HORZ]);
+	SetValue (PageControl.rgocd [PC_OCD_SET_COLORMODE], NULL, NOOCD);
+	SetValue (PageControl.rgocd [PC_OCD_RESERVED1], NULL, NOOCD);
+
+					// --------- CURSORMOVE ---------- //
+
+	SetValue (CursorMove.fXMove, NULL, oldMethod.fFunction [oldFN_XMOVETO]);
+	SetValue (CursorMove.fYMove, NULL, oldMethod.fFunction [oldFN_YMOVETO]);
+
+	SetValue (CursorMove.rgocd [CM_OCD_XM_ABS], NULL,
+			oldCommand.ocdOffset [oldCMD_ABS_X]);
+	SetValue (CursorMove.rgocd [CM_OCD_XM_REL], NULL,
+			oldCommand.ocdOffset [oldCMD_REL_XRIGHT]);
+	SetValue (CursorMove.rgocd [CM_OCD_XM_RELLEFT], NULL,
+			oldCommand.ocdOffset [oldCMD_REL_XLEFT]);
+	SetValue (CursorMove.rgocd [CM_OCD_YM_ABS], NULL,
+			oldCommand.ocdOffset [oldCMD_ABS_Y]);
+	SetValue (CursorMove.rgocd [CM_OCD_YM_REL], NULL,
+			oldCommand.ocdOffset [oldCMD_REL_Y_DOWN]);
+	SetValue (CursorMove.rgocd [CM_OCD_YM_RELUP], NULL,
+			oldCommand.ocdOffset [oldCMD_REL_Y_UP]);
+	SetValue (CursorMove.rgocd [CM_OCD_YM_LINESPACING], NULL,
+			oldCommand.ocdOffset [oldCMD_SETLINESPACING]);
+	SetValue (CursorMove.rgocd [CM_OCD_XY_REL], NULL, NOOCD);
+	SetValue (CursorMove.rgocd [CM_OCD_XY_ABS], NULL, NOOCD);
+
+	SetValue (CursorMove.rgocd [CM_OCD_CR], NULL,
+			oldCommand.ocdOffset [oldCMD_CR]);
+	SetValue (CursorMove.rgocd [CM_OCD_LF], NULL,
+			oldCommand.ocdOffset [oldCMD_LF]);
+	SetValue (CursorMove.rgocd [CM_OCD_FF], NULL,
+			oldCommand.ocdOffset [oldCMD_FF]);
+	SetValue (CursorMove.rgocd [CM_OCD_BS], NULL, NOOCD);
+
+	SetValue (CursorMove.rgocd [CM_OCD_UNI_DIR], NULL,
+			oldCommand.ocdOffset [oldCMD_UNI_DIR]);
+	SetValue (CursorMove.rgocd [CM_OCD_UNI_DIR_OFF], NULL,
+			oldCommand.ocdOffset [oldCMD_UNI_DIR_OFF]);
+	SetValue (CursorMove.rgocd [CM_OCD_PUSH_POS], NULL, NOOCD);
+	SetValue (CursorMove.rgocd [CM_OCD_POP_POS], NULL, NOOCD);
+
+
+
+					// --------- FONTSIM ---------- //
+
+	SetValue (FontSim.rgocd [FS_OCD_BOLD_ON], NULL,
+			oldCommand.ocdOffset [oldCMD_BOLD_ON]);
+	SetValue (FontSim.rgocd [FS_OCD_BOLD_OFF], NULL,
+			oldCommand.ocdOffset [oldCMD_BOLD_OFF]);
+	SetValue (FontSim.rgocd [FS_OCD_ITALIC_ON], NULL,
+			oldCommand.ocdOffset [oldCMD_ITALIC_ON]);
+	SetValue (FontSim.rgocd [FS_OCD_ITALIC_OFF], NULL,
+			oldCommand.ocdOffset [oldCMD_ITALIC_OFF]);
+	SetValue (FontSim.rgocd [FS_OCD_UNDERLINE_ON], NULL,
+			oldCommand.ocdOffset [oldCMD_UNDER_ON]);
+	SetValue (FontSim.rgocd [FS_OCD_UNDERLINE_OFF], NULL,
+			oldCommand.ocdOffset [oldCMD_UNDER_OFF]);
+	SetValue (FontSim.rgocd [FS_OCD_DOUBLEUNDERLINE_ON], NULL, NOOCD);
+
+	SetValue (FontSim.rgocd [FS_OCD_DOUBLEUNDERLINE_OFF], NULL, NOOCD);
+
+	SetValue (FontSim.rgocd [FS_OCD_STRIKETHRU_ON], NULL, NOOCD);
+
+	SetValue (FontSim.rgocd [FS_OCD_STRIKETHRU_OFF], NULL, NOOCD);
+
+	SetValue (FontSim.rgocd [FS_OCD_SET_UNDERLINE_POS], NULL, NOOCD);
+
+	SetValue (FontSim.rgocd [FS_OCD_SET_UNDERLINE_HEIGHT], NULL, NOOCD);
+
+	SetValue (FontSim.rgocd [FS_OCD_PROPSPACE_ON], NULL,
+			oldCommand.ocdOffset [oldCMD_PS_ON]);
+	SetValue (FontSim.rgocd [FS_OCD_PROPSPACE_OFF], NULL,
+			oldCommand.ocdOffset [oldCMD_PS_OFF]);
+	SetValue (FontSim.rgocd [FS_OCD_SETPITCH], NULL,
+			oldCommand.ocdOffset [oldCMD_SEL_FONT]);
+	SetValue (FontSim.rgocd [FS_OCD_RESETPITCH], NULL,
+			oldCommand.ocdOffset [oldCMD_PITCH_RESET]);
+
+
+					// --------- DEVCOLOR ---------- //
+
+
+	SetValue (ColorInfo.fType, NULL, DC_CT_PLANE);
+
+	SetValue (ColorInfo.orgwTextColor, NULL, HEAP_TOP + 24);
+
+	SetValue (ColorInfo.ocdTextColor, NULL, 
+			oldCommand.ocdOffset [oldCMD_TEXT_COLOR]);
+
+	SetValue (ColorInfo.Raster.ColorPlane.wPlane, NULL, 4);
+
+	AssignElement (ColorInfo.Raster.ColorPlane.orgwPlaneColors, NULL,
+			oldColorInfo.owSelect);
+
+	SetValue (ColorInfo.Raster.ColorPlane.ocdPlaneColor, NULL,
+			oldCommand.ocdOffset [oldCMD_GRX_COLOR]);
+
+	SetValue (COLOR_DATA, NULL, oldColorInfo.owSelect);
+
+
+
+				// --------- Write Structures ---------- //
+
+	// Conversion Finished. Now write to file in proper order.
+	// Set default for all data to be read from new buffer.
+
+	SetSourceBuffer (NULL, "NewBinary", NULL);
+
+	SetValue (_OFFSET, NULL, 0);
+
+	WriteStruct (DATAHDR, "Header", 1);
+
+	// Use data from oldHeader because it is not in Header yet.
+	WriteStruct (MODELDATA, "ModelData", Header.rghe [HE_MODELDATA].sCount);
+
+	WriteStruct (RESOLUTION, "Resolution", Header.rghe [HE_RESOLUTION].sCount);
+
+	WriteStruct (PAPERSIZE, "PaperSize", Header.rghe [HE_PAPERSIZE].sCount);
+
+	WriteStruct (PAPERSOURCE, "PaperSource",
+			Header.rghe [HE_PAPERSOURCE].sCount);
+
+	WriteStruct (PAPERDEST, "PaperDest", Header.rghe [HE_PAPERDEST].sCount);
+
+	WriteStruct (TEXTQUALITY, "TextQuality", Header.rghe [HE_TEXTQUAL].sCount);
+
+	WriteStruct (FONTCART, "FontCart", Header.rghe[HE_FONTCART].sCount);
+
+	WriteStruct (PAGECONTROL, "PageControl", 1);
+
+	WriteStruct (CURSORMOVE, "CursorMove", 1);
+
+	WriteStruct (FONTSIMULATION, "FontSim", 1);
+
+	WriteStruct (DEVCOLOR, "ColorInfo", Header.rghe [HE_COLOR].sCount);
+
+//	FlushData (NULL, NULL, NULL);
+
+	if (_OFFSET % 16)
+		{
+		WriteData (0, "ALIGNMENT_DATA", 16 - (_OFFSET % 16));
+		}
+
+	SetSourceBuffer (NULL, "HeapData", NULL);
+
+	SetValue (_OFFSET, NULL, 0);
+
+	FlushData (NULL, "HEAP_DATA", NULL);
+
+	SetSourceBuffer (NULL, "NewBinary", NULL);
+	SetValue (TOTAL, NULL, Header.rghe [HE_FONTCART].sCount);
+	SetSourceBuffer (NULL, "HeapData", NULL);
+	SetValue (COUNT, NULL, 0);
+
+	while (COUNT < TOTAL)
+		{
+		SetValue (COUNT, NULL, COUNT + 1);
+
+		WriteData (COUNT, "OI_FONTCART", 1);
+		WriteData (0, NULL, 3);
+		}
+
+	WriteData (1, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 1);
+	WriteData (2, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 1);
+	WriteData (3, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 1);
+	WriteData (4, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 1);
+	WriteData (5, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 1);
+	WriteData (6, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 1);
+	WriteData (7, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 1);
+	WriteData (8, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 1);
+	WriteData (9, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 1);
+	WriteData (10, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 1);
+	WriteData (11, "PAGE_ORDER", 1);
+	WriteData (0, "PAGE_ORDER", 3);
+
+	SetValue (_OFFSET, NULL, COLOR_DATA);
+	FlushData (0, "CMYK_DATA", 2);
+
+	WriteData (-1, "CMYK_DATA", 2);
+	WriteData (-1, "CMYK_DATA", 2);
+
+	SetValue (_OFFSET, NULL, COLOR_DATA + 2);
+	FlushData (0, "CMYK_DATA", 2);
+
+	WriteData (-1, "CMYK_DATA", 2);
+	WriteData (-1, "CMYK_DATA", 2);
+
+	SetValue (_OFFSET, NULL, COLOR_DATA + 4);
+	FlushData (0, "CMYK_DATA", 2);
+
+	SetValue (_OFFSET, NULL, COLOR_DATA + 6);
+	FlushData (0, "CMYK_DATA", 2);
+
+	WriteData (-1, "CMYK_DATA", 2);
+
+	WriteData (0, "CMYK_DATA", 2);
+
+#end

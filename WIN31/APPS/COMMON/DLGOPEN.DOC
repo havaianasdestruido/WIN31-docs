@@ -1,0 +1,61 @@
+1.  DlgOpen -
+
+int far DlgOpen(hInstance, hwndParent, idDlgIn, idEditIn, idListboxIn, idPathIn,
+                szExtIn, cbFileNameMaxIn, szFileNameIn, pofOpenIn, pfp)
+HANDLE  hInstance;
+HWND    hwndParent;
+int     idDlgIn, idEditIn, idListboxIn, idPathIn;
+char    *szExtIn;
+int     cbFileNameMaxIn;
+char    *szFileNameIn;
+POFSTRUCT pofOpenIn;
+int     *pfp;
+      This routine displays a standard dialog box for opening files.  Allow
+      user to interact with the dialog box, changes directories as necessary
+      and tries to open file if user
+      selects one.  Automatically append extension to filename if necessary.
+      The open dialog box contains an edit field, listbox, static field,
+      and OK and CANCEL buttons.
+
+      This routine correctly parses filenames containing KANJI characters.
+
+      Input -   hInstance if app module instance handle.
+                hwndParent is window handle of parent window
+                idDlgIn is dialog id
+                idEditIn is id of edit field
+                idListboxIn is id of listbox
+                idPathIn is id of static field which gets path name
+                szExtIn is pointer to zero terminated string containing
+                        default extension to be added to filenames.
+                cbFileNameMaxIn is number of bytes in edit field buffer.
+
+      Output - *pfp gets value of file handle if file is opened.
+                    or -1 if file could not be opened.
+               *pofOpenIn is initialized with file info by OpenFile()
+               *szFileNameIn gets name of selected file (fully qualified)
+               Any leading blanks are removed from sszFileName.
+               Trailing blanks are replaced with a 0 terminator.
+
+      Returns -     -1 if user enters illegal file name and presses ok
+                     0 if user presses cancel
+                     1 if user enters legal filename and presses ok
+
+      Note - in order to use this routine, the application must
+      export DlgfnOpen().  Also, an app that uses these routines must
+      be running ss=ds, since they use near pointers into stack.
+
+
+2.  DlgCheckFileName
+
+BOOL    far DlgCheckFileName(pch);
+char   *szFileName;
+
+    Input - pch points to zero terminated filename string.
+
+    returns
+            TRUE if pch points to a valid filename
+            FALSE otherwise.
+
+    This routine just calls OpenFile() with the OF_PARSE option, but
+    does not require the extra arguments that OpenFile does.  Could
+    save some bytes if you call it from 3 different places.

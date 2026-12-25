@@ -1,0 +1,211 @@
+		    HARDWARE DETECTION IN 3.1 SETUP
+
+DISPLAYS:
+---------
+
+Detected:
+
+   8514/a
+   CGA
+   COMPAQ Advanced VGA 640x480 256 colors
+   Compaq Portable Plasma
+   EGA
+   EGA black and white (286 only)
+   EGA Monochrome (286 only)
+   Hercules Monochrome
+   IBM MCGA (286 only)
+   Olivetti/AT&T Monochrome or PVC Display
+   TIGA (Large fonts)
+   VGA
+   VGA with Monochrome display
+   Video Seven  640x480, 256 colors (512K)
+
+Must be selected:
+
+   8514/a (Small fonts)
+   Olivetti OEC Color Display or AT&T VDC750
+   QuadVGA, ATI VIP VGA, 82C441 VGAs
+   TIGA (Small fonts)
+   Super VGA 800x600
+   Video Seven  720x512, 256 colors (512K)
+   Video Seven  800x600, 256 colors (1Mb)
+   Video Seven 1024x768, 256 colors (1Mb)
+
+Notes:
+
+   - When Compaq AGB, Chip Tech, or Tseng Labs are detected the VGA
+     driver is used.
+
+   - When XGA is detected ( on MCA ) we use the VGA driver.
+
+   - When HP Multimode is detected the CGA driver is used.
+
+
+
+KEYBOARDS:
+----------
+
+Detected:
+
+   All AT type keyboards (84 - 86 keys)
+   AT&T '302' keyboard
+   Enhanced 101 or 102 key US and Non US keyboards
+   Hewlett-Packard Vectra keyboard (DIN)
+   Olivetti 101/102 A keyboard
+   Olivetti 83 key keyboard
+   Olivetti 86 Key keyboard
+   Olivetti M24 102 key keyboard
+   PC-XT 83 key keyboard
+   PC/XT - Type keyboard (84 keys)
+
+Must be selected:
+
+   AT&T '301' keyboard              
+
+Notes:
+
+   - Some enhanced keyboards are sometimes detected as 84 key or 86
+     key keyboards.  There are a few random machines which have an
+     enhanced keyboard but do not have the enhanced keyboard bit set
+     in the ROM BIOS Data area (40:96).  I have seen one such
+     machine.  Setup currently looks for the Enhanced Keyboard bit to
+     be set in the cases where an 84 or 86 key keyboard is detected
+     and in such cases (where the bit is set), setup states that it
+     has detected an enhanced keyboard.
+
+
+MICE:
+-----
+
+Detected:
+
+   Logitech
+   Microsoft or IBM PS/2
+
+Must be selected:
+
+   HP Mouse (HP-HIL)
+   Mouse Systems
+   Mouse Systems 3 button serial mouse on COM2
+   Olivetti/AT&T Keyboard Mouse
+
+Notes:
+
+   - HP mouse is selected as default if we do not detect a mouse on
+     HP machine.
+
+   - Mouse Systems 3 button serial mouse on COM2 cannot be detected
+     (as told by Mouse Systems).
+
+   - We have code (rather lengthy) for detecting other Mouse Systems
+     Mice.  I estimate 2 days to implement.
+
+   - Some logitech mice are detected as MS mice, this is because they
+     are for all intents and purposes identical to MS mice.  There
+     are some versions of Logitech mice that are currently not being
+     detected. I estimate 1 day to fix.
+
+
+NETWORKS:
+---------
+
+Detected:
+
+   Banyan VINES 4.0
+   LAN Manager 2.0 Enhanced (or 100% compatible)
+   Microsoft Network (or 100% compatible)
+   Novell NetWare
+   IBM PC LAN Program
+
+Must be selected:
+
+   3Com 3+Open LAN Manager (XNS only)
+   3Com 3+Share
+   LAN Manager Basic (or 100% compatible)
+
+Notes:
+
+   - Setup detects the presence of a 10-Net network but states that
+     it is an MS Network since it is fully compatible with the ms-net
+     driver.
+
+   - The current Novell Netware detection code will detect the
+     presence of any version of the Netware which is present.  Novell
+     has supplied us with version extraction code which I will
+     implement in setup. (1/2 day)
+
+   - We detect the presence of some Arcnet cards that are reset by
+     our 8514 detection and COM4 serial mouse detection.  When the
+     Arcnet card is detected we forego the 8514 and COM4 serial mouse
+     detection.
+
+   - Setup detects the presence of two IBM machines (Ascot, and
+     PS/1) which,  when detected cause the detection of Microsoft
+     Networks (ms-net and lanman) to be bypassed since that detection
+     code would cause a hang on these machines as they do not respond
+     correctly to the int 2f calls made during ms-net and lanman
+     detection.
+
+MACHINES:
+---------
+
+Detected:
+
+   AST: all 80386 and 80486 based machines  ROM BIOS: "AST RESEARCH"
+   AT&T PC                                  ROM BIOS: "OLI"
+   Everex Step 386/25 (or Compatible)       ROM BIOS: "(C)1987AMI"
+   Hewlett-Packard: all machines            ROM BIOS: "HP"
+   IBM PS/2 Model 70P                       Int 15, C0h Test
+   IBM PS/2 Model L40sx                     Int 15, C0h Test
+   NCR PC386SX                              ROM BIOS: "NCR"
+   NEC PowerMate SX Plus                    ROM BIOS: 04h, 02h
+   Toshiba 1200XE                           ROM BIOS: "T1200XE"
+   Toshiba 1600                             ROM BIOS: "T1600"
+   Toshiba 5200                             ROM BIOS: "T5200"
+   Zenith: all 80386 based machines         ROM BIOS: "ZDS CORP"
+
+Must be selected:
+
+   NEC ProSpeed 386
+
+Notes:
+
+   - MS-DOS or PC-DOS System is not selected. If none of the above
+     machines are detected we assume we have a fully compatible
+     Windows Machine.
+
+   - The above machines are detected because of some specific
+     hardware or software incompatibility that we fix with a SYSTEM.INI
+     entry.  Most of them fall into the class of machines that have
+     ROM without a valid signature or EBIOS support without the
+     INT 15h BIOS call support.  The Everex machine needs some
+     special 8042 (keyboard processor) support.  The NEC machine
+     needs "VirtualHDIRQ=NO".  The PS/2 model l40sx needs a larger
+     default DMA buffer size.  The HP machines have special, non
+     standard EBIOS support.  The PS/2 model 70P's display detects
+     as a VGA mono but works better with the VGA driver so setup uses 
+     its inf file detect override capability to use VGA settings instead 
+     of VGA mono.  The AT&T machines whose displays detect as EGA do
+     not work with the EGA driver.  Since they only work with the 
+     AT&T monochrome or PVC display driver, we use setup's detection
+     override capabilty to use the proper driver.  The Toshiba 1200XE
+     and 1600 require a special HIMEM.SYS switch with setup provides.
+
+   - The NEC Prospeed 386 is a Laptop computer whose display is
+     detected as something other than an EGA, which is the display 
+     driver that we need to use with it.
+
+   - The NCR PC386SX test (looking for "NCR" at a given location in
+     the ROM BIOS) has resulted in an NCR 486/MC being wrongly
+     identified.  This is not surprising.  We need to determine if
+     the NCR 486/MC requires the same system settings as the NCR 
+     PC386SX and if so, change the description string in the inf
+     file.  If not, we need a more specific test for the NCR PC386SX.
+
+
+OTHER DETECTION ISSUES:
+
+   - What are we going to do about all the various flavors of Basic
+     redirectors?  The IBM Dos Lan Requester (DLR) is another Basic
+     Redirector that I remember seeing in the 3.1 spec.  Do we want
+     to support DLR? Does it require a separate entry in the inf file?

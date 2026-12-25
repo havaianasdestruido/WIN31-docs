@@ -1,0 +1,133 @@
+#  MAKEFILE
+#	Builds the Version Stamping DLL or LIB or both (use 'ALL' target)
+#	First one (ver.dll, ver.lib) in makefile gets built
+#
+
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\sdk\ver
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+#Enable Win32S support
+WIN32S = 1
+
+DOBJDIR = .\DLL
+LOBJDIR = .\LIB$(MODEL)
+
+SRCDIR  = .
+
+!IFDEF WIN32S
+DWIN32S = -DWIN32S
+W32SYS = w32sysh
+!ELSE
+DWIN32S =
+W32SYS =
+!ENDIF
+
+# Non-debug flags
+DCFLAGS = -c -A$(MODEL)w -Gsw -Oas -W3 -Zpe -NT _TEXT -DROM
+LCFLAGS = -c -A$(MODEL)  -Gs  -Oas -W3 -Zpe -DLIB
+DAFLAGS = /Dmem$(MODEL)=1
+LAFLAGS = /Dmem$(MODEL)=1 /DLIB
+DLFLAGS = /ALIGN:16
+
+!IFDEF CVW
+# Extra Debug flags
+DCFLAGS = $(DCFLAGS) -Zi -DDEBUG
+LCFLAGS = $(LCFLAGS) -Zi -DDEBUG
+DAFLAGS = $(DAFLAGS) /Zi /DDEBUG
+LAFLAGS = $(LAFLAGS) /Zi /DDEBUG
+DLFLAGS = $(DLFLAGS) /CO
+!ENDIF
+
+DOBJ1	= $(DOBJDIR)\dllentry.obj $(DOBJDIR)\ver.obj $(DOBJDIR)\fileres.obj
+DOBJ2	= $(DOBJDIR)\filever.obj $(DOBJDIR)\instfile.obj $(DOBJDIR)\ifhelp.obj 
+
+LOBJS 	= $(LOBJDIR)\fileres.obj $(LOBJDIR)\file.obj \
+	  $(LOBJDIR)\filever.obj $(LOBJDIR)\instfile.obj $(LOBJDIR)\ifhelp.obj
+
+!IFDEF LANG
+target: ver.$(LANG)
+!ENDIF
+
+!IFDEF MODEL
+VER$(MODEL).LIB:  $(LOBJS)
+	lib VER$(MODEL).LIB -+$(LOBJDIR)\fileres -+$(LOBJDIR)\file \
+-+$(LOBJDIR)\filever -+$(LOBJDIR)\instfile -+$(LOBJDIR)\ifhelp;
+
+# inference rules for LIB build
+{$(SRCDIR)}.c{$(LOBJDIR)}.obj:
+	cl $(LCFLAGS) $(DWIN32S) /Fo$*.obj $<
+
+{$(SRCDIR)}.asm{$(LOBJDIR)}.obj:
+	masm $(LAFLAGS) $<, $*.obj;
+
+$(LOBJDIR)\ifhelp.obj:	findfile.c
+
+!ELSE
+
+ver.dll: $(DOBJ1) $(DOBJ2) ver.def ver.res
+	link $(DLFLAGS) @<<
+		$(DOBJ1) +
+		$(DOBJ2)
+		ver.dll
+		$(DOBJDIR)\ver.map/map
+		SNOCRTD.LIB SDLLCEW.LIB LZEXPAND.LIB LIBW.LIB $(W32SYS)/NOE/NOD
+		ver.def
+<<
+	mapsym $(DOBJDIR)\ver.map
+	mkpublic ver.def stripped.def
+	implib ver.lib stripped.def
+	rc -30 ver.res ver.dll
+
+# inference rules for DLL build
+MODEL = M
+{$(SRCDIR)}.c{$(DOBJDIR)}.obj:
+	cl $(DCFLAGS) $(DWIN32S) /Fo$*.obj $<
+
+{$(SRCDIR)}.asm{$(DOBJDIR)}.obj:
+	masm $(DAFLAGS) $<, $*.obj;
+
+$(DOBJDIR)\ifhelp.obj:	findfile.c
+
+ver.res:    $(RES_DIR)\ver.rc
+    rc -r -Fover.res $(RES_DIR)\ver.rc
+
+!ENDIF
+
+# Use pseudotarget ALL to build DLL and LIB
+ALL:	dll ccc sss mmm lll
+
+dll:
+	nmake
+
+ccc:
+	nmake MODEL=C
+
+sss:
+	nmake MODEL=S
+
+mmm:
+	nmake MODEL=M
+
+lll:
+	nmake MODEL=L
+
+clean:
+	del dll\*.obj
+	del libc\*.obj
+	del libs\*.obj
+	del libm\*.obj
+	del libl\*.obj
+	del ver*.lib
+	del dll\ver.map
+	del ver.sym
+
+iclean:
+    del ver.$(LANG)
+
+ver.$(LANG): iclean
+    copy $(EXE_DIR)\ver.dll ver.$(LANG)
+    rc -30 $(RES_DIR)\ver.res ver.$(LANG)

@@ -1,0 +1,21 @@
+LIBRARY MOUSE
+
+DESCRIPTION 'HP-HIL devices including HP mice, tablets and touch screens'
+EXETYPE WINDOWS
+
+CODE PRELOAD FIXED
+DATA PRELOAD FIXED SINGLE
+	     
+SEGMENTS
+     _INIT PRELOAD FIXED DISCARDABLE
+
+EXPORTS
+    Inquire    	@1
+    Enable     	@2
+    Disable    	@3
+    GetVector	@4
+
+IMPORTS
+    CreateSystemTimer 	= 	SYSTEM.2
+    KillSystemTimer   	= 	SYSTEM.3
+    WINFLAGS		=       KERNEL.178

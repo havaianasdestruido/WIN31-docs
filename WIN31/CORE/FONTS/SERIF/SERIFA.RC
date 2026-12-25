@@ -1,0 +1,10 @@
+/* Version Stamping */
+#include "serifa.rcv"
+
+41 FONT tmsra06.fnt
+42 FONT tmsra07.fnt
+43 FONT tmsra08.fnt
+
+72 FONT tmsra09.fnt
+73 FONT tmsra12.fnt
+74 FONT tmsra16.fnt

@@ -1,0 +1,31 @@
+##################################################
+#                                                #
+#    Language Dependent Driver.  Windows 3.0     #
+#                                                #
+#    Copyright (C) Microsoft Corp. 1989          #
+#                                                #
+##################################################
+
+
+
+all:  langspa.dll langeng.dll langdut.dll langsca.dll langger.dll langfrn.dll
+
+
+
+langspa.dll :   langspa.tbl lang.asm lang.def
+		$(MAKE) -f lang.mak LAN=spa "LANFLAG=-DSPECIALCHR -DEXPAND1 -DCOMPRESS1
+
+langeng.dll :   langeng.tbl lang.asm lang.def
+		$(MAKE) -f lang.mak LAN=eng "LANFLAG=-DSPECIALCHR -DEXPAND1
+
+langdut.dll :   langdut.tbl lang.asm lang.def
+                $(MAKE) -f lang.mak LAN=dut "LANFLAG=-DSPECIALCHR -DEXPAND1
+
+langsca.dll :	langsca.tbl lang.asm lang.def
+		$(MAKE) -f lang.mak LAN=sca "LANFLAG=-DSPECIALCHR -DEXPAND1
+
+langger.dll :   langger.tbl lang.asm lang.def
+                $(MAKE) -f lang.mak LAN=ger "LANFLAG=-DSPECIALCHR -DEXPAND1
+
+langfrn.dll :   langfrn.tbl lang.asm lang.def
+                $(MAKE) -f lang.mak LAN=frn "LANFLAG=-DSPECIALCHR -DEXPAND1

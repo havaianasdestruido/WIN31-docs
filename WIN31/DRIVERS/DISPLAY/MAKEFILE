@@ -1,0 +1,62 @@
+display:  8plane 4plane 1plane
+
+8plane:
+        set T_INC=$(MASM)
+        cd 8plane
+        $(MAKE)
+        cd ..
+        set MASM=$(T_INC)
+        set T_INC=
+
+4plane:
+        cd 4plane
+        $(MAKE)
+        cd ..
+
+1plane:
+        set T_INC=$(MASM)
+        cd 1plane\bw\ega\egahibw
+            del ..\..\..\*.obj
+            del ..\..\*.obj
+            del ..\*.obj
+            del ..\..\..\rc-med\display.rcv
+            del ..\..\..\rc-med\*.res
+        $(MAKE)
+        cd ..\egamono
+            del ..\..\..\*.obj
+            del ..\..\*.obj
+            del ..\*.obj
+            del ..\..\..\rc-med\display.rcv
+            del ..\..\..\rc-med\*.res
+        $(MAKE)
+        cd ..\vgamono
+            del ..\..\..\*.obj
+            del ..\..\*.obj
+            del ..\*.obj
+            del ..\..\..\rc-high\display.rcv
+            del ..\..\..\rc-high\*.res
+        $(MAKE)
+        cd ..\..\cgaherc\hercules
+            del ..\..\..\*.obj
+            del ..\..\*.obj
+            del ..\*.obj
+            del ..\..\..\rc-med\display.rcv
+            del ..\..\..\rc-med\*.res
+        $(MAKE)
+        cd ..\olibw
+            del ..\..\..\*.obj
+            del ..\..\*.obj
+            del ..\*.obj
+            del ..\..\..\rc-med\display.rcv
+            del ..\..\..\rc-med\*.res
+        $(MAKE)
+        cd ..\plasma
+            del ..\..\..\*.obj
+            del ..\..\*.obj
+            del ..\*.obj
+            del ..\..\..\rc-high\display.rcv
+            del ..\..\..\rc-high\*.res
+        $(MAKE)
+        cd ..\..\..\..
+        set MASM=$(T_INC)
+        set T_INC=

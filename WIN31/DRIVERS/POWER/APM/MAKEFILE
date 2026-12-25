@@ -1,0 +1,64 @@
+#
+#
+# (C) Copyright Intel Corporation. 1991-92
+#
+# Makefile for Windows 3.1 POWER installable driver
+#
+#
+
+NAME=      power
+#Debug=    -DDEBUG
+#IdleBeep=  /DIDLEBEEPS
+
+CFLAGS=    -c -Gw -ASw -DWIN31 $(Debug)
+CFLAGS2=    -c -GW -ASw -Gs -DWIN31 $(Debug)
+MASMFLAGS= $(IdleBeep)
+LINKOPTS=  /NOD /align:16
+LIBS=      sdllcew libw
+OBJS=      $(NAME).obj pwr.obj powercpl.obj battlow.obj powerini.obj\
+		 pwrpoll.obj
+
+# Build modes. OFFICIAL is set only by the official builder
+#              FINAL is set only for the final ship version.
+!ifdef OFFICIAL
+RCOFF=-DOFFICIAL
+!endif
+!ifdef FINAL
+RCFINAL=-DFINAL
+!endif
+
+goal:	$(NAME).drv
+
+$(NAME).drv: $(OBJS) $(NAME).def $(NAME).res
+	link	@power.lnk
+#	link $(LINKOPTS) libentry  $(OBJS), $(NAME).drv, \
+#		 NUL, $(LIBS), $(NAME).def ;
+        rc $(NAME).res $(NAME).drv
+
+$(NAME).obj: $(NAME).c $(NAME).h pwrvar.h
+	cl $(CFLAGS) $(NAME).c
+
+powercpl.obj: powercpl.c power.h pwrdlg.h
+	cl $(CFLAGS) /Gs -NT_UITEXT powercpl.c
+
+battlow.obj: battlow.c power.h
+	cl $(CFLAGS) /Gs -NT_UITEXT battlow.c
+
+powerini.obj: powerini.c power.h
+	cl $(CFLAGS2) -NT_INIT powerini.c
+
+pwrpoll.obj: pwrpoll.c power.h
+	cl $(CFLAGS) /Gs -NT_POLL pwrpoll.c
+
+pwr.obj: pwr.asm $(NAME).inc
+	masm $(MASMFLAGS) pwr.asm;
+
+$(NAME).res: $(NAME).rc $(NAME).dlg battplug.ico batt.ico plug.ico
+        rc $(RCOFF) $(RCFINAL) -r $(NAME).rc
+
+clean:
+	del	$(NAME).res
+	del 	$(NAME).drv
+	del	*.obj
+	del	*.map
+	del	*.sym

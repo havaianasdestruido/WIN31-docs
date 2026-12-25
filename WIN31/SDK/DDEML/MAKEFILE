@@ -1,0 +1,106 @@
+#===================================================================
+#
+#   DDE manager DLL make file
+#
+#===================================================================
+# International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\sdk\ddeml
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!IFDEF DBG
+
+EXTRAS=-DDEBUG -Zi -Ocilgtn
+CVLINK=/CO
+ASM=masm -Zi -DDEBUG
+O=DEBUG
+
+!IF ($(DBG) > 1)
+EXTRAS=-DWATCHHEAPS -DDEBUG -Zi -Od
+!ENDIF
+
+
+!ELSE
+
+EXTRAS=-Ocilgtn
+CVLINK=
+ASM=masm
+O=RETAIL
+
+!ENDIF
+
+CC  = cl $(EXTRAS) -W3 -c -u -ASw -G2swc -Zep -Fo$*.obj
+
+OBJ1 = $(O)\ddeml.obj $(O)\dmgdb.obj $(O)\dmghsz.obj $(O)\dmgmon.obj $(O)\heapwach.obj $(O)\stdptcl.obj
+OBJ2 = $(O)\dmgwndp.obj $(O)\dmgdde.obj $(O)\dmgq.obj $(O)\dmgmem.obj $(O)\hdata.obj $(O)\stdinit.obj
+ASMOBJ = $(O)\libentry.obj $(O)\dmgutil.obj
+
+#===================================================================
+#
+# Dependencies
+#
+#===================================================================
+
+!IFNDEF LANG
+all: $(O)\ddeml.dll ddeml.lib
+    echo -------- $(O) BUILD COMPLETE --------
+!ELSE
+all: ddeml.$(LANG)
+    echo -------- IPG BUILD COMPLETE --------
+!ENDIF
+
+$(OBJ1) $(OBJ2): $(@B).c ddemlp.h
+    $(CC) $(@B).c
+
+$(ASMOBJ): $(@B).asm
+    $(ASM) $(@B).asm, $*.obj;
+
+ddeml.lib: ddeml.def
+    mkpublic ddeml.def stripped.def
+    implib ddeml.lib stripped.def
+
+!IFNDEF LANG
+ddeml.rc: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+ddeml.rcv: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+ddeml.dlg: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+ddeml.res: ddeml.rc ddemlp.h  ddeml.rcv ddeml.dlg
+	rc -r ddeml
+!ELSE
+ddeml.res: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+!ENDIF
+
+$(O)\ddeml.dll: $(OBJ1) $(OBJ2) $(ASMOBJ) ddeml.def ddeml.res
+	link @<<
+	$(OBJ1) +
+	$(OBJ2) +
+	$(ASMOBJ)
+	$(O)\ddeml.dll /FAR $(CVLINK)
+	$(O)\ddeml/map
+	libw.lib sdllcew.lib /nod /noe
+	ddeml.def
+<<
+	mapsym $(O)\ddeml
+	copy ddeml.sym $(O)
+	del ddeml.sym
+	rc -30 ddeml.res $(O)\ddeml.dll
+	convdll $(O)\ddeml.dll
+
+iclean:
+    del *.rc
+    del *.res
+
+ddeml.$(LANG): iclean ddeml.res
+    copy $(EXE_DIR)\ddeml.dll ddeml.$(LANG)
+    rc -30 ddeml.res ddeml.$(LANG)
+

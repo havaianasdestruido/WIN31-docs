@@ -1,0 +1,54 @@
+#
+#	Microsoft Confidential
+#	Copyright (C) Microsoft Corporation 1991
+#	All Rights Reserved.
+#
+!IFNDEF LANG
+RES_DIR=..\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\drivers\dos\bambi
+!ENDIF
+
+LINK= link
+NAME= safedsk
+LIBRARY= 
+OBJ = $(NAME).obj resbuf.obj transbuf.obj dtext.obj ..\hwdt.obj badpart.obj
+ASM = masm
+
+!IFNDEF LANG
+goal: $(NAME).exe
+!ELSE
+goal: $(NAME).$(LANG)
+!ENDIF
+
+.asm.obj:
+	$(ASM) $*.asm,$*.obj,$*.lst ;
+
+dtext.asm: $(RES_DIR)\dtext.asm
+    copy  $(RES_DIR)\dtext.asm
+
+
+#
+#   Make will have succeeded if make finishes with this file existing:
+#
+#
+$(NAME).exe: $(OBJ)
+	$(LINK) @<<
+	$(OBJ),
+	$(NAME), $(NAME),$(LIBRARY);
+<<
+#$(NAME).com: $(NAME).exe
+#	exe2bin $(NAME).exe $(NAME).com
+#	copy $(NAME).com $(NAME).sys
+
+iclean:
+    del dtext.asm
+    del dtext.obj
+
+$(NAME).$(LANG): iclean $(OBJ)
+	$(LINK) @<<
+	$(OBJ),
+	$(NAME), $(NAME),$(LIBRARY);
+<<
+    del *.exe
+    del dtext.asm

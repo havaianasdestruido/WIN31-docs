@@ -1,0 +1,8 @@
+# Insert
+# Find a file (using FindFile) and insert it in the target
+
+set theFile `findfile "{1}"`
+if {theFile}
+  catenate {theFile} >> {Target}.¤
+end
+

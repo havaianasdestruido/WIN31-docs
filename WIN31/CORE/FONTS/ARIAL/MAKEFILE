@@ -1,0 +1,8 @@
+all:  arialb.fon
+
+### EGA arialier
+arialb.fon:   arialb08.FNT arialb10.FNT arib08bd.fnt arib10bd.fnt \
+              arialb.rc arialb.rcv
+        ..\link4 @arialb.lnk
+        rc -k arialb.rc arialb.fon
+        del arialb.res  

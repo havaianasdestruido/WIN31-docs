@@ -1,0 +1,2 @@
+ECHO DOCUMENTATION FOR %3 >> %2
+%1\GetDoc %3 >> %2

@@ -1,0 +1,20 @@
+The following items are required to create a driver with this source code:
+
+Hard disk
+Windows Software Development Toolkit 1.03
+Microsoft C Compiler 4.0
+Microsoft Macro Assembler 3.0 or later
+
+The compiler and SDK should be set up according to the directions in their
+manuals. The libraries and header files should be in \LIB. The small
+libraries are used.
+
+The directories PRINTER and PRINTER\GTEST should be coppied from this
+disk to the hard disk.
+
+From PRINTER\GTEST type:
+
+MAKE GTEST
+
+All the source code will be compiled or assembled and linked, and the new 
+file GTEST.DRV will be automatically copied to \WINDOWS.

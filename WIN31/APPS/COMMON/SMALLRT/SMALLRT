@@ -1,0 +1,58 @@
+#########################################################################
+#									#
+# Makefile for making Windows-callable long helper functions and small	#
+# startup code, to get rid of the c-runtimes.				#
+#									#
+#########################################################################
+
+ASM=masm
+INC=version.inc mm.inc header.inc
+
+ASMFLAGS=-Dmem_L
+
+OBJS=ldiv.obj lmul.obj llrot.obj lrem.obj lshl.obj uldiv.obj ulrem.obj\
+    ulshr.obj nocrt.obj
+
+
+#####################################################
+#						    #
+# Dependancies and rules for making local objects   #
+#						    #
+#####################################################
+
+ldiv.obj: ldiv.asm   $(INC)
+	$(ASM) $(ASMFLAGS) ldiv.asm, ldiv.obj;
+
+lmul.obj: lmul.asm   $(INC)
+	$(ASM) $(ASMFLAGS) lmul.asm, lmul.obj;
+
+llrot.obj: llrot.asm $(INC)
+	$(ASM) $(ASMFLAGS) llrot.asm,llrot.obj;
+
+lrrot.obj: lrrot.asm $(INC)
+	$(ASM) $(ASMFLAGS) lrrot.asm,lrrot.obj;
+
+lrem.obj: lrem.asm   $(INC)
+	$(ASM) $(ASMFLAGS) lrem.asm, lrem.obj;
+
+lshl.obj: lshl.asm   $(INC)
+	$(ASM) $(ASMFLAGS) lshl.asm, lshl.obj;
+
+lshr.obj: lshr.asm   $(INC)
+	$(ASM) $(ASMFLAGS) lshr.asm, lshr.obj;
+
+uldiv.obj: uldiv.asm $(INC)
+	$(ASM) $(ASMFLAGS) uldiv.asm,uldiv.obj;
+
+ulrem.obj: ulrem.asm $(INC)
+	$(ASM) $(ASMFLAGS) ulrem.asm,ulrem.obj;
+
+ulshr.obj: ulshr.asm $(INC)
+	$(ASM) $(ASMFLAGS) ulshr.asm,ulshr.obj;
+
+nocrt.obj: nocrt.asm
+	$(ASM) nocrt;
+
+smallrt.lib: $(OBJS) smallrt.bld
+    del smallrt.lib
+    lib @smallrt.bld

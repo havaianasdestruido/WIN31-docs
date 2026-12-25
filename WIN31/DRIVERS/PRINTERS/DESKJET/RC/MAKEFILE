@@ -1,0 +1,128 @@
+#
+#    $Revision:   1.2  $
+#    $Author:   steved  $
+#    $Date:   26 Sep 1989 14:35:06  $
+#
+#
+#.IGNORE
+
+#DRIVE=v:\deskjet
+
+COMPILER=cl -I..\inc 
+
+LIBRARIAN=lib
+
+GET_OPTS=-t -q
+
+INC_LOC=..\inc\\
+
+SRC_LOC=
+
+#VCS_SRC=$(DRIVE)\RC\VCS\\
+
+#VCS_INC=$(DRIVE)\INC\VCS\\
+
+#.LOGFILE .fnv(.fnt)
+#.LOGFILE .rcv(.rc)
+#.LOGFILE .h_v(.h)
+
+#.fnv.fnt:
+#	=get $(GET_OPTS) $@
+
+#.rcv.rc:
+#	=get $(GET_OPTS) $@
+
+#.h_v.h:
+#	=get $(GET_OPTS) $[r,$@].h_v(..\ink)
+
+#.PATH.fnv = $(VCS_SRC)
+#.PATH.rcv = $(VCS_SRC)
+#.PATH.h_v = $(VCS_INC)
+#
+#.PATH.fnt = $(SRC_LOC)
+#.PATH.rc  = $(SRC_LOC)
+#.PATH.h   = $(INC_LOC)
+#
+SOURCES= deskjet.rc makeres.c
+
+OBJECTS= makeres.exe deskjet.res
+
+srcbuild: $(OBJECTS)
+	date > $(SRC_LOC)srcbuild < $(INC_LOC)dateans
+	time >> $(SRC_LOC)srcbuild < $(INC_LOC)dateans
+
+makeres.exe: makeres.c ..\inc\printer.h ..\inc\hppcl.h ..\inc\pfm.h ..\inc\device.h ..\inc\trans.h
+	$(COMPILER) -W2 -DWINDOWS_30 $(SRC_LOC)makeres.c slibcec.lib
+	makeres
+deskjet.res: \
+!ifdef foo
+CO120IPP.FNT \
+CO120R6P.FNT \
+CO120RPP.FNT \
+PE100IPP.FNT \
+PE100RPP.FNT \
+PE070RPP.FNT \
+LG120IPP.FNT \
+LG120RPP.FNT \
+LG095RPP.FNT \
+TR080IVP.FNT \
+TR080RVP.FNT \
+TR100IVP.FNT \
+TR100RVP.FNT \
+TR120IVP.FNT \
+TR120RVP.FNT \
+TR140IVP.FNT \
+TR140RVP.FNT \
+HV080IVP.FNT \
+HV080RVP.FNT \
+HV100IVP.FNT \
+HV100RVP.FNT \
+HV120IVP.FNT \
+HV120RVP.FNT \
+HV140IVP.FNT \
+HV140RVP.FNT \
+PR140RPB.FNT \
+PR160RPB.FNT \
+PR180RPB.FNT \
+LG140RPN.FNT \
+TR080IPP.FNT \
+TR080RPP.FNT \
+TR100IPP.FNT \
+TR100RPP.FNT \
+TR120IPP.FNT \
+TR120RPP.FNT \
+TR140IPP.FNT \
+TR140RPP.FNT \
+HV080IPP.FNT \
+HV080RPP.FNT \
+HV100IPP.FNT \
+HV100RPP.FNT \
+HV120IPP.FNT \
+HV120RPP.FNT \
+HV140IPP.FNT \
+HV140RPP.FNT \
+TR080RMP.FNT \
+TR100RMP.FNT \
+TR100IMP.FNT \
+TR120RMP.FNT \
+TR120IMP.FNT \
+TR140RMP.FNT \
+HV080RMP.FNT \
+HV100RMP.FNT \
+HV100IMP.FNT \
+HV120RMP.FNT \
+HV120IMP.FNT \
+HV140RMP.FNT \
+TR300RMP.FNT \
+HV300RMP.FNT \
+!endif
+deskjet.rc \
+makeres.exe \
+..\inc\resource.h \
+..\inc\debug.h \
+..\inc\strings.h \
+..\inc\version.h
+	rc -I..\inc -R -DWINDOWS_30 deskjet.rc
+	copy deskjet.res ..\deskjet.res
+
+

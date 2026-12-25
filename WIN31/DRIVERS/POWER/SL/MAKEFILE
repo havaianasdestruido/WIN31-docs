@@ -1,0 +1,48 @@
+#
+# Makefile for SL Enhanced Options DLL
+#
+# (C) Copyright	Intel Corporation	1991-1992
+#
+#
+
+NAME=      sl
+#Debug=     -DDEBUG
+
+CFLAGS=    -c -Gw -ASw -DWIN31 $(Debug)
+MASMFLAGS= 
+LINKOPTS=  /NOD /align:16
+LIBS=      sdllcew libw
+OBJS=      $(NAME).obj bioscall.obj
+
+# Build modes. OFFICIAL is set only by the official builder
+#              FINAL is set only for the final ship version.
+!ifdef OFFICIAL
+RCOFF=-DOFFICIAL
+!endif
+!ifdef FINAL
+RCFINAL=-DFINAL
+!endif
+
+goal:	$(NAME).dll
+
+$(NAME).dll: $(OBJS) $(NAME).def $(NAME).res
+	link $(LINKOPTS) libentry $(OBJS), $(NAME).dll, NUL, $(LIBS),\
+		$(NAME).def
+        rc $(NAME).res $(NAME).dll
+#	copy $(NAME).dll \windows\system
+
+$(NAME).obj: $(NAME).c $(NAME).h sldlg.h
+	cl $(CFLAGS) $(NAME).c
+
+$(NAME).res: $(NAME).rc $(NAME).dlg slplug.ico sllogo.ico sllogo.bmp arrow.bmp
+        rc $(RCOFF) $(RCFINAL) -r $(NAME).rc
+
+bioscall.obj: bioscall.asm sl.inc
+	masm $(MASMFLAGS) bioscall.asm;
+
+#clean:
+#	del	sl.dll
+#	del	*.obj
+#	del	*.map
+#	del	*.sym
+#	del	*.res

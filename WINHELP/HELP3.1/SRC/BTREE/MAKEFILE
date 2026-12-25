@@ -1,0 +1,157 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989-1990.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Btree Package
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#		     26-Feb-1990 modifed for new makefile setup
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: btree.def
+!endif
+
+# BTOBJ_WIN - object files which make up the windows btree
+# BTOBJ_OS2 - object files which make up the os2 btree
+#
+BTOBJ_WIN   = $(WINLIBDIR)\btree.obj\
+	      $(WINLIBDIR)\btlookup.obj\
+	      $(WINLIBDIR)\btinsert.obj\
+	      $(WINLIBDIR)\btdelete.obj\
+	      $(WINLIBDIR)\btktlong.obj\
+	      $(WINLIBDIR)\btktsz.obj\
+	      $(WINLIBDIR)\btkey.obj\
+	      $(WINLIBDIR)\btktszi.obj\
+	      $(WINLIBDIR)\btktszis.obj\
+	      $(WINLIBDIR)\btmaprd.obj\
+	      $(WINLIBDIR)\btmapwr.obj\
+	      $(WINLIBDIR)\btfill.obj
+
+BTOBJ_OS2   = $(BTOBJ_WIN:winlib=os2lib)
+
+BTOBJ_MAC   = $(BTOBJ_WIN:winlib=maclib)
+
+!IFDEF PROJECT
+# targets
+#
+btree.def:  btree
+
+!IF !$(MAC)
+# win and os/2 setup
+btree:	btree.win btree.os2
+!ELSE
+# mac setup
+btree:	btree.mac
+!ENDIF
+
+btree.win:	environ $(WINLIBDIR)\btree.lib
+btree.os2:	environ $(OS2LIBDIR)\btree.lib
+btree.mac:	environ $(MACLIBDIR)\btree.lib
+
+!ENDIF
+
+
+$(WINLIBDIR)\btree.lib: $(BTOBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(OS2LIBDIR)\btree.lib: $(BTOBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\btree.lib:: $(BTOBJ_MAC)
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(BTREEmac) >> $(HELPDIR)\makefile.lst
+
+$(MACLIBDIR)\btree.lib:: $(BTREE)\btpriv.h
+        ! echo $? >> $(HELPDIR)\copy.lst
+
+# object file dependencies & non-standard build commands
+#
+$(BTOBJ_WIN): $(BTREE)\btpriv.h h_btree.win h_mem.win h_assert.win
+$(BTOBJ_OS2): $(BTREE)\btpriv.h h_btree.os2 h_mem.os2 h_assert.os2
+$(BTOBJ_MAC): $(BTREE)\btpriv.h h_btree.mac h_mem.mac h_assert.mac
+
+# inference rules
+#
+{$(BTREE)}.c{$(WINLIBDIR)}.obj:
+	cd $(BTREE)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(BTREE)}.c{$(OS2LIBDIR)}.obj:
+	cd $(BTREE)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+{$(BTREE)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(BTREEmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+!IFDEF CLEAN
+# cleaning target
+#
+btree.def:  btree.cln
+
+btree.cln:
+    -$(COMSPEC) /c <<btreecln.$(BAT)
+del $(WINLIBDIR)\btree.lib
+del $(BTOBJ_WIN: =^
+del )
+del $(OS2LIBDIR)\btree.lib
+del $(BTOBJ_OS2: =^
+del )
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+btree.def:  btree.tls
+
+btree.tls:
+	@echo btree: currently no btree tools
+
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+btree.def:  btree.tst
+
+btree.tst:
+        @echo btree: currently no btree tests
+
+!ENDIF

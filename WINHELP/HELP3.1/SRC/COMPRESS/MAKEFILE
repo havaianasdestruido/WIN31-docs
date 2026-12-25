@@ -1,0 +1,155 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Text Compression
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#		     Changed to new makefile setup 27-Feb-1990 LeoN
+# 25-Jan-1991 DavidFe   Added Mac build targets
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: compress.def
+!ENDIF
+
+!IFDEF PROJECT
+# targets
+#
+compress.def:	compress
+
+!IF !$(MAC)
+# win and os2 setup
+compress: compress.win compress.os2
+!ELSE
+# mac setup
+compress: compress.mac
+!ENDIF
+
+compress.win: environ $(WINLIBDIR)\compress.lib
+compress.os2: environ $(OS2LIBDIR)\compress.lib
+compress.mac: environ $(MACLIBDIR)\compress.lib
+
+$(WINLIBDIR)\compress.lib:	$(WINLIBDIR)\compress.obj
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(OS2LIBDIR)\compress.lib:	$(OS2LIBDIR)\compress.obj
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\compress.lib:: $(MACLIBDIR)\compress.obj
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(COMPRESSmac) >> $(HELPDIR)\makefile.lst
+
+$(MACLIBDIR)\compress.lib:: $(COMPRESS)\_compres.h
+        ! echo $? >> $(HELPDIR)\copy.lst
+
+# object file dependencies & non-standard build commands
+#
+$(WINLIBDIR)\compress.obj:  h_llfile.win h_cmpres.win $(COMPRESS)\_compres.h
+$(OS2LIBDIR)\compress.obj:  h_llfile.os2 h_cmpres.os2 $(COMPRESS)\_compres.h
+$(MACLIBDIR)\compress.obj:  h_llfile.mac h_cmpres.mac $(COMPRESS)\_compres.h
+!ENDIF
+
+# inference rules
+#
+{$(COMPRESS)}.c{$(WINLIBDIR)}.obj:
+	cd $(COMPRESS)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(COMPRESS)}.c{$(OS2LIBDIR)}.obj:
+	cd $(COMPRESS)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+{$(COMPRESS)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(COMPRESSmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+!IFDEF CLEAN
+# cleaning target
+#
+compress.def:	compress.cln
+
+compress.cln:
+    -del $(WINLIBDIR)\compress.lib
+    -del $(OS2LIBDIR)\compress.lib
+    -del $(WINLIBDIR)\compress.obj
+    -del $(OS2LIBDIR)\compress.obj
+    -del $(COMPRESS)\test.exe
+    -del $(OS2LIBDIR)\test.obj
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+# WARNING: this test is broken!!!
+# according to larrypo, as told to leon on 25-May-1990
+#
+compress.def:	compress.tls
+
+!IF 1
+compress.tls:
+	echo compress: tools disabled
+
+!ELSE
+compress.tls:	$(COMPRESS)\test.exe
+
+$(COMPRESS)\test.exe:	$(OS2LIBDIR)\test.obj \
+			$(OS2LIBDIR)\compress.obj\
+			$(OS2LIBDIR)\llayer.lib \
+			$(OS2LIBDIR)\lbtree.lib \
+			$(OS2LIBDIR)\megasort.lib \
+			$(OS2LIBDIR)\makephr.lib \
+			$(OS2LIBDIR)\lfs.lib
+	$(LINK) @<<
+$(OS2LIBDIR)\test.obj $(OS2LIBDIR)\compress.obj
+$(COMPRESS)\test.exe
+nul
+/NOD:llibce llibcep +
+$(OS2LIBDIR)\llayer.lib $(OS2LIBDIR)\lbtree.lib $(OS2LIBDIR)\megasort.lib $(OS2LIBDIR)\makephr.lib $(OS2LIBDIR)\lfs.lib os2.lib
+nul
+<<
+!ENDIF
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+compress.def:	compress.tst
+
+compress.tst:
+	@echo compress: currently no compress tests
+!ENDIF

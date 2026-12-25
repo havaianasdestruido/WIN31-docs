@@ -1,0 +1,47 @@
+mmgr\MEM_INIT.OBJ +
+mmgr\MEM_info.OBJ +
+mmgr\MEM_map.OBJ +
+mmgr\MEM_lock.OBJ +
+mmgr\MEM_heap.OBJ +
+mmgr\MEM_pte.OBJ +
+mmgr\MEM_allo.OBJ +
+mmgr\MEM_vm.OBJ +
+mmgr\INSTINIT.OBJ +
+mmgr\INSTSWAP.OBJ +
+mmgr\msysallo.obj +
+mmgr\mdebug.obj +
+mmgr\mem_phr.obj +
+debug\DEBUGIO.OBJ +
+debug\DEBLINK.OBJ +
+debug\DEBUGTR.OBJ +
+debug\DEBQUEUE.OBJ +
+debug\PMINFO.OBJ +
+debug\VMINFO.OBJ +
+debug\VALIDATE.OBJ +
+ENTER.OBJ +
+VMTRAP.OBJ +
+DYNALINK.OBJ +
+VMMVER.OBJ +
+NESTEXEC.OBJ +
+VMMUTIL.OBJ +
+TIMEOUT.OBJ +
+PFAULT.OBJ +
+GPFAULT.OBJ +
+VMIO.OBJ +
+SCHEDULE.OBJ +
+TIMESLIC.OBJ +
+TSDEBUG.OBJ +
+VMINT.OBJ +
+EXIT.OBJ +
+FATALERR.OBJ +
+VMMMSG.OBJ +
+INITINFO.OBJ +
+SYSCTRL.OBJ +
+LIST.OBJ +
+EVENT.OBJ +
+INT2FAPI.OBJ +
+INT31.OBJ
+..\vmm.386
+vmm.map
+
+vmm.def

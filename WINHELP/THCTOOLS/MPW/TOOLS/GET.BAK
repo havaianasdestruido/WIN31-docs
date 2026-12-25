@@ -1,0 +1,44 @@
+sc copy -r ":::mpw:tools:AboutBox" AboutBox.r
+sc copy ":::mpw:tools:Asm" Asm.d
+sc copy -r ":::mpw:tools:Asm" Asm.r
+sc copy -r ":::mpw:tools:Backup" Backup.r
+sc copy -r ":::mpw:tools:C" C.r
+sc copy -r ":::mpw:tools:Canon" Canon.r
+sc copy -l ":::mpw:tools:Canon.Dict" CanonDct.d
+sc copy -l ":::mpw:tools:CCvtMxL.Dict" CCvtMxL.d
+sc copy -l ":::mpw:tools:CCvtUMx.Dict" CCvtUMx.d
+sc copy -r ":::mpw:tools:Choose" Choose.r
+sc copy -r ":::mpw:tools:Commando" Commando.r
+sc copy -r ":::mpw:tools:Compare" Compare.r
+sc copy -r ":::mpw:tools:Count" Count.r
+sc copy -r ":::mpw:tools:DeRez" DeRez.r
+sc copy ":::mpw:tools:DumpCode" DumpCode.d
+sc copy -r ":::mpw:tools:DumpCode" DumpCode.r
+sc copy -r ":::mpw:tools:DumpFile" DumpFile.r
+sc copy ":::mpw:tools:DumpObj" DumpObj.d
+sc copy -r ":::mpw:tools:DumpObj" DumpObj.r
+sc copy -r ":::mpw:tools:Entab" Entab.r
+sc copy -r ":::mpw:tools:FileDiv" FileDiv.r
+sc copy -r ":::mpw:tools:GetErrorText" GetErr.r
+sc copy -r ":::mpw:tools:GetFileName" GetFile.r
+sc copy -r ":::mpw:tools:GetListItem" GetList.r
+sc copy ":::mpw:tools:Lib" Lib.d
+sc copy -r ":::mpw:tools:Lib" Lib.r
+sc copy ":::mpw:tools:Link" Link.d
+sc copy -r ":::mpw:tools:Link" Link.r
+sc copy ":::mpw:tools:Make" Make.d
+sc copy -r ":::mpw:tools:Make" Make.r
+sc copy -r ":::mpw:tools:MakeErrorFile" MakeErr.r
+sc copy -r ":::mpw:tools:MatchIt" MatchIt.r
+sc copy -r ":::mpw:tools:PerformReport" Perform.r
+sc copy -r ":::mpw:tools:Print" Print.r
+sc copy -r ":::mpw:tools:ProcNames" ProcName.r
+sc copy -r ":::mpw:tools:ResEqual" ResEqual.r
+sc copy -r ":::mpw:tools:Rez" Rez.r
+sc copy -r ":::mpw:tools:RezDet" RezDet.r
+sc copy -r ":::mpw:tools:Search" Search.r
+sc copy -r ":::mpw:tools:SetPrivilege" SetPriv.r
+sc copy -r ":::mpw:tools:SetVersion" SetVers.r
+sc copy -r ":::mpw:tools:Sort" Sort.r
+sc copy -r ":::mpw:tools:Translate" Trans.r
+sc copy -r ":::mpw:tools:WhereIs" WhereIs.r

@@ -1,0 +1,47 @@
+/* (C) Copyright Microsoft Corporation 1991.  All Rights Reserved */
+/*
+ * cpl.rc
+ *
+ */
+
+#include <windows.h>
+#include "cpl_defs.h"
+
+#include "messages\usa\cpl.rcv"
+
+MMCPL ACCELERATORS PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    VK_F1, MENU_F1, VIRTKEY
+END
+
+MMCPL  ICON cpl.ico
+
+MMCPL  MENU PRELOAD MOVEABLE DISCARDABLE
+{
+    POPUP "&Settings"
+    {
+            MENUITEM SEPARATOR
+            MENUITEM "E&xit",               MENU_EXIT
+    }
+
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Contents",                   MENU_INDHELP
+        MENUITEM "&Search for Help On...",      MENU_SCHHELP
+        MENUITEM "&How to Use Help",            MENU_USEHELP
+        MENUITEM SEPARATOR
+        MENUITEM "&About Control Panel...",     MENU_ABOUT
+    END
+}
+
+STRINGTABLE PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+	/* Strings that are loaded at init time
+	 */
+	INITS+0, "Control Panel"
+	INITS+1, "Loading "
+	INITS+2, "Not enough memory available for this task.\n\nQuit one or more applications to increase available memory, and then try again."
+	INITS+3, "Cannot find the Control Panel components (files with .CPL extension).\n\n Verify that they are installed in your Windows SYSTEM directory."
+
+	CONTROLABOUT, "Control Panel"
+END

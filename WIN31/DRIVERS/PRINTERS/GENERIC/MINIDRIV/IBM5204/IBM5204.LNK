@@ -1,0 +1,5 @@
+minidriv IBM5204
+IBM5204.exe/ALIGN:16
+IBM5204.map/map
+slibcew libw /NOD
+IBM5204.def

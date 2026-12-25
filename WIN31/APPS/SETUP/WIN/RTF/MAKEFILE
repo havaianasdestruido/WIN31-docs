@@ -1,0 +1,59 @@
+SEG = RTF
+
+CC   = cl -c -W2 -AM -Gsw -G2 -Zip -Oas $(DEF) -NT $(SEG) -I..
+CCS  = cl -c -W2 -Asnw -Gsw -G2 -Zip -Oas $(DEF) -NT $(SEG) -I..
+ASM = masm -Mx -Zi
+LINK= link /NOE/CO/LI/MAP
+NAME=qa
+#DEF=-DDEBUG
+DEF=
+
+OBJ = $(NAME).obj
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(ASM) $*;
+
+goal: rtf.lib $(NAME).exe copy
+
+rtf.obj:  rtf.c
+	$(CCS) $*.c
+
+rtf.lib: rtf.obj
+	del rtf.lib
+	lib rtf.lib +rtf.obj ;
+
+$(NAME).exe $(NAME).map: $(OBJ) $(NAME).res $(NAME).def rtf.lib
+	$(LINK) $(OBJ), $(NAME), $(NAME),libw wpf dlgopen rtf, $(NAME).def
+        rc2 $(NAME).res
+	cvpack -p $(NAME).exe
+	mapsym $(NAME).map
+
+$(NAME).res: $(NAME).rc $(NAME).ico
+        rc -r $(NAME).rc
+
+copy:
+	copy rtf.lib ..\lib
+	copy rtf.h ..\inc
+
+clean:
+	del rtf.lib
+	del $(NAME).exe
+	del *.res
+	del *.obj
+	del *.map
+	del *.sym
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  
+

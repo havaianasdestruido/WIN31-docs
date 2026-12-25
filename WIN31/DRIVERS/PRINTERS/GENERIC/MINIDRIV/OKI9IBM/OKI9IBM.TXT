@@ -1,0 +1,423 @@
+
+
+Okidata Printer Driver Notes for Okidata 
+Microline 192/193 and Microline 320/321 Printers. (IBM emulation)
+
+
+Okidata Microline 192/193
+
+MASTER UNITS
+X     720
+Y      216
+
+The X value was chosen because 720 is compatible with the units in the
+font files that were provided from the previous driver.
+The Y value is the smallest possible movement of the line feed.
+
+MODEL DATA
+
+Both printers function identically.  The only difference is that the 192
+can only take 10" wide paper (7200 MU) while the 193 can take 16" wide paper.
+(11520 MU)
+
+The printers can only be fed by a tractor feed.
+
+The printable regions are as follows:
+                         192                            193
+Left Margin		0.00"   (0.00 MU)	0.00"   (0.00 MU)
+Right Margin		8.00"   (5760 MU)	13.6"   (9792 MU)
+Top Margin		0.00"   (0.00 MU)	0.00"   (0.00 MU)
+Bottom Margin	     0.00"   (0.00 MU)	0.00"   (0.00 MU)
+
+The following values were also input into the data fields:
+                   192    193
+SLeftMargin          0      0
+MaxPhysWidth      7200  11520
+MaxFontsPerPage     -1     -1
+sCartSlots           0      0
+sDefaultCTT         -1     -1
+DefFontWidth        72     72
+DefFontHeight       30     30
+
+rgi values
+               192 193
+Page Control     0   0
+Cursor Move      1   1
+Font Simulation1 1
+Rect Fill       -1  -1
+Down Load Info  -1  -1
+
+Capability Bit Fields  (Apply to both models)
+The following capability bit field flags were checked.  Since the models
+function identically, these flags apply to both printers:
+
+fGeneral
+MD_SERIAL
+MD_NO_ADJACENT
+
+fText
+TC_OP_CHARACTER
+TC_EA_DOUBLE
+TC_IA_ABLE
+TC_UA_ABLE
+TC_SO_ABLE
+TC_RA_ABLE
+
+fCurves    N/A
+fLines     N/A
+fPoly      N/A
+fClip      N/A
+fRaster    N/A
+fLText     N/A
+
+The following were also included in the model data:
+
+Resolutions:
+The printer supports bit map graphics.  Graphics are available in the
+following XY resolutions:
+60 x 72
+120 x 144
+240 x 72
+240 x 216
+
+The 240 x 216 resolution was selected because it is the smallest XY
+movement available to the printer.  All of these resolutions are
+called by single device commands.
+
+Paper Sizes:
+Letter 8.5" x 11"
+Legal *.5" x 14"
+A4
+B5
+User Defined
+
+Text Quality
+The NLQ and Draft quality text selections available in the original
+driver were deleted because the text quality command must be sent
+with the font selection command.  UNIDRV is not set up to do this.
+As a result, all fonts are set at NLQ text.
+
+Paper Sources.
+The only supported method of paper feed on these printers is the
+Tractor Feed
+
+Device Supported Fonts are as follows:
+Courier 10 CPI 10 pt.
+Courier 12 CPI 10 pt.
+Courier 17 CPI 10 pt.
+Courier 5 CPI 10 pt.
+Courier 6 CPI 10 pt.
+
+RESOLUTIONS
+
+Four resolutions were selected. (See above on model data)  These
+resolutions were selected because they are directly supported by
+the printer using single enabling commands.
+
+All resolutions except 240 x 216 use 8 pins/pass and 8 pins total.
+The 240 x 216 resolution uses 24 pins per pass 3 passes are required
+to complete a single line.
+
+For dithering, the low resolution mode does not enable the clustering
+method.  It was felt that this resolution was too coarse to utilize
+this method properly.
+
+For all four resolutions, the following fBlockOut bitflags were set.
+
+RES_BO_TRAILING BLANKS
+RES_BO_ENCLOSED BLANKS
+RES_BO_LEADING BLANKS
+RES_BO_UNIDIR
+
+
+TEXT QUALITY
+The NLQ and Draft quality text selections available in the original driver
+were deleted because the text quality command must be sent with the font
+selection command.  UNIDRV is not set up to do this.  As a result, all
+fonts are set at NLQ text.
+
+
+PAGE CONTROL
+The following priority was provided for page control commands:
+1.  BEGIN DOC
+2.  RESOLUTION
+3.  TEXT QUALITY
+4.  PAPER SIZE
+5.  BEGIN PAGE
+6.  PAPER SOURCE
+
+The rest of the items were given a randomly selected priority because they
+were not supported on these printers.
+
+The BEGIN DOC command is a long sequence that essentially sets the printer
+into a given mode that is easy to reference.  The translation of the
+command is:  Reset, CR, Set to 10 CPI, Set Unidirectional printing on,
+Set to IBM Char Set II, Begin Variable Line Spacing, Set Text to NLQ
+Courier, Shutoff Double Wide Printing.  (It is recognized that this
+is a long sequence and probably an overkill, but since it is only
+sent once at the beginning of every document, it won't affect performance.
+Besides, it works!
+
+CURSOR MOVE
+
+
+For Y movement, the printer uses a relative Y movement (ESC J)
+The ESC J command generates a CR within the printer firmware that is not
+visible to Unidrv.  For this reason, the CM_YM_CR bit flag is set in the
+fYMove screen.  What this does is cause the printer to do two CR's for
+every Y move (ESC J)  This causes a little more overhead, but it was
+the only way for Unidrv to know that there was a CR going to the printer
+since the CR generated by the firmware is invisible.
+
+FONT SIMULATION
+
+The printer has commands for Bolface, Italics, Underline and
+Strikethrough.  To do Boldface and Italics, the printer must be in the
+Utility quality text mode.  For this reason, an ESC I 1 command would
+have to be sent before sending the Boldface and Italics commands.
+The ESC I 1 sets the printer to Utility text mode.  All fonts are
+then reset to NLQ mode afterwards.  There is no Utility mode available
+for general text.
+
+There is no way to do proportional spacing for the 192/193 models using
+software commands.  Proportional spaced text can be generated by
+changing the settings on the printer control panel.
+
+Device Supported Fonts are as follows:
+Courier 10 CPI 10 pt.
+Courier 12 CPI 10 pt.
+Courier 17 CPI 10 pt.
+Courier 5 CPI 10 pt.
+Courier 6 CPI 10 pt.
+
+To utilize the device fonts listed above, the printer must be configured
+with the following settings:
+
+EMPHSZD               Y
+ENHNCD                Y
+PROP SPC              N
+AUTO LF               N
+
+The printer is set to support the IBM Codepage 437 character set.
+
+
+DEV COLOR
+RECT FILL
+DOWN LOAD INFO
+The Okidata ML 192/193 printers do not support these features.
+
+
+
+Okidata Microline 320/321
+
+MASTER UNITS
+X     720
+Y     216
+
+The X value was chosen because 720 is compatible with the units in the
+font files that were provided from the previous driver.  The Y value
+is the smallest possible movement of the line feed.
+
+MODEL DATA
+
+Both printers function identically.  The only difference is that the 320 can
+only take 10" wide paper (7200 MU) while the 321 can take 16" wide paper.
+(11520 MU)
+
+The printers can be fed by either a tractor feed or cut sheet feeder.
+When the cut sheet feeder is used, an unprintable region of 1/8" is
+introduced on the left hand margin of the page.
+
+The printable regions are as follows:
+                                     320               321
+Left Margin		0.00"   (0.00 MU)	0.00"   (0.00 MU)
+Right Margin		8.00"   (5760 MU)	13.6"   (9792 MU)
+Top Margin		0.00"   (0.00 MU)	0.00"   (0.00 MU)
+Bottom Margin	      0.00"   (0.00 MU)	0.00"   (0.00 MU)
+
+The following values were also input into the data fields:
+                        320        321
+SLeftMargin		 0		 0
+MaxPhysWidth	    7200		11520
+MaxFontsPerPage	-1		-1
+sCartSlots		 0		 0
+sDefaultCTT		-1		-1
+DefFontWidth		72		72
+DefFontHeight		30		30
+
+rgi values
+		           320         321
+Page Control		0		0
+Cursor Move		1		1
+Font Simulation	1		1
+Rect Fill	    	     -1	     -1
+Down Load Info	     -1	     -1
+
+Capability Bit Fields  (Apply to both models)
+The following capability bit field flags were checked.  Since the models
+function identically, these flags apply to both printers:
+
+fGeneral
+MD_SERIAL
+MD_NO_ADJACENT
+
+fText
+TC_OP_CHARACTER
+TC_EA_DOUBLE
+TC_IA_ABLE
+TC_UA_ABLE
+TC_SO_ABLE
+TC_RA_ABLE
+
+fCurves       N/A
+fLines        N/A
+fPoly         N/A
+fClip         N/A
+fRaster       N/A
+fLText        N/A
+
+The following were also included in the model data:
+
+Resolutions:
+The printer supports bit map graphics.  Graphics are available in the
+following XY resolutions:
+60 x 72
+120 x 144
+240 x 216
+
+The 240 x 216 resolution was selected because it is the smallest XY
+movement available to the printer.  All of these resolutions are
+called by single device commands.
+
+Paper Sizes:
+Letter 8.5" x 11"
+Legal 8.5" x 14"
+A4
+B5
+Envelope
+User Defined
+
+Text Quality
+The NLQ and Draft quality text selections available in the original
+driver were deleted because the text quality command must be sent
+with the font selection command.  UNIDRV is not set up to do this.
+As a result, all fonts are set at NLQ text.
+
+Paper Sources.
+Paper can be fed through either the tractor feed or the cut sheet feeder.
+Envelopes can only be fed through the cut sheet feeder.
+
+Device Supported Fonts are as follows:
+Courier 10 CPI 10 pt.
+Courier 12 CPI 10 pt.
+Courier 17 CPI 10 pt.
+Courier 5CPI 10 pt.
+Courier 6 CPI 10 pt.
+Courier PS 10 pt.
+Sans Serif 10 CPI 10 pt.
+Sans Serif 12 CPI 10 pt.
+Sans Serif 17 CPI 10 pt.
+Sans Serif 5 CPI 10 pt.
+Sans Serif 6 CPI 10 pt.
+Sans Serif PS 10 pt.
+
+Some of these fonts are identical although they have different names.
+This was done to provide backwards compatibility with the 3.0 driver.
+
+RESOLUTIONS
+
+Three resolutions were selected. (See above on model data)  These
+resolutions were selected because they are directly supported by
+the printer using single enabling commands.
+
+All resolutions except 240 x 216 use 8 pins/pass and 8 pins total.
+The 240 x 216 resolution uses 24 pins per pass because 3 passes are
+required to complete a single line.
+
+For dithering, the low resolution mode does not enable the clustering
+method.  It was felt that this resolution was too coarse to utilize
+this method properly.
+
+For all three resolutions, the following fBlockOut bitflags were set.
+
+RES_BO_LEADING BLANKS
+RES_BO_TRAILING BLANKS
+RES_BO_ENCLOSED BLANKS
+RES_BO_UNIDIR
+
+
+TEXT QUALITY
+The NLQ and Draft quality text selections available in the original
+driver were deleted because the text quality command must be sent
+with the font selection command.  UNIDRV is not set up to do this.
+As a result, all fonts are set at NLQ text.
+
+PAGE CONTROL
+The following priority was provided for page control commands:
+1.  BEGIN DOC
+2.  RESOLUTION
+3.  TEXT QUALITY
+4.  PAPER SIZE
+5.  BEGIN PAGE
+6.  PAPER SOURCE
+
+The rest of the items were given a randomly selected priority because
+they were not supported on these printers.
+
+The BEGIN DOC command is a long sequence that essentially sets the
+printer into a given mode that is easy to reference.  The translation
+of the command is:
+Reset, CR, Set to 10 CPI, Set Unidirectional printing on,
+Set to IBM Char Set II, Begin Variable Line Spacing,
+Set Text to NLQ Courier, Shutoff Double Wide Printing.
+(It is recognized that this is a long sequence and probably an overkill,
+but since it is only sent once at the beginning of every document,
+it won't affect performance.  Besides, it works!)
+
+CURSOR MOVE
+
+
+For Y movement, the printer uses a relative Y movement (ESC J)
+This command sends a character (n) between 0 and 255 telling the
+printer carriage to move n/216".  The printer firmware also generates
+a CR with every linefeed command.  As a result the CM_YM_CR bitflag is
+set to make sure that UNIDRV knows where the cursor is after every
+line feed.
+
+
+FONT SIMULATION
+
+The printer has commands for Bolface, Italics, Underline and Strikethrough.  
+
+Device Supported Fonts are as follows:
+Courier 10 CPI 10 pt.
+Courier 12 CPI 10 pt.
+Courier 17 CPI 10 pt.
+Courier 5CPI 10 pt.
+Courier 6 CPI 10 pt.
+Courier PS 10 pt.
+Sans Serif 10 CPI 10 pt.
+Sans Serif 12 CPI 10 pt.
+Sans Serif 17 CPI 10 pt.
+Sans Serif 5 CPI 10 pt.
+Sans Serif 6 CPI 10 pt.
+Sans Serif PS 10 pt.
+
+For the proportional fonts, the metric values in the Font Width info
+screen do not match the values given in the manual.  It was found that
+the manual gives incorrect values.  The actual values were found by
+trial and error.  The values were adjusted and a proportional test was
+run.  This sequence was repeated until the correct values were found
+for each character.
+
+The printer is set to support the IBM Codepage 437 character set.
+
+
+DEV COLOR
+RECT FILL
+DOWN LOAD INFO
+The Okidata ML 321/320 printers do not support these features.
+
+
+
+

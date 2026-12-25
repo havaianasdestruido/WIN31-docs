@@ -1,0 +1,249 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for FileSystem Manager
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#      Mar 28 89    w-philip  copied to Nav directory & fiddled
+#      Apr 10 89    w-philip  Added BS.OBJ to target & added dependencies
+#      01-Mar-1990  leon      New makefile system
+#      07/06/90     w-bethf  Added system.c to nav subsystem
+#      07/25/90     RobertBu Created explicit compile line for binddrv.exe to
+#                     get BINDDRV defined when building for test driver.
+#      12/03/90     LeoN  Add dependancy
+#      12/18/90     RobertBu  Added COMMANDS.C file to build
+#      01/25/91     DavidFe   Added Mac build targets
+#      02/05/91     RobertBu  Added HDESET, HDEGET, and JUMP to makefile.
+#
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: nav.def
+!ENDIF
+
+# NAVOBJ_WIN - object files which make up the windows navigator
+#
+NAVOBJ_WIN  = $(WINLIBDIR)\binding.obj\
+	      $(WINLIBDIR)\routines.obj\
+	      $(WINLIBDIR)\nav.obj\
+	      $(WINLIBDIR)\navsup.obj\
+	      $(WINLIBDIR)\jump.obj\
+	      $(WINLIBDIR)\hdeget.obj\
+	      $(WINLIBDIR)\hdeset.obj\
+	      $(WINLIBDIR)\commands.obj\
+	      $(WINLIBDIR)\navsrch.obj\
+        $(WINLIBDIR)\push.obj\
+	      $(WINLIBDIR)\system.obj
+
+NAVOBJ_OS2  = $(OS2LIBDIR)\binding.obj\
+        $(OS2LIBDIR)\routines.obj\
+        $(OS2LIBDIR)\push.obj\
+        $(OS2LIBDIR)\chkmacro.obj
+
+NAVOBJ_MAC  = $(NAVOBJ_WIN:winlib=maclib)
+
+!IFDEF PROJECT
+# targets
+#
+nav.def: nav
+
+!IF !$(MAC)
+#win and os2 setup
+nav:  nav.win nav.os2
+!ELSE
+# mac setup
+nav:  mav.mac
+!ENDIF
+
+nav.win:  environ $(WINLIBDIR)\nav.lib
+nav.os2:  environ $(OS2LIBDIR)\nav.lib
+nav.mac:  environ $(MACLIBDIR)\nav.lib
+
+$(WINLIBDIR)\nav.lib:	$(NAVOBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(OS2LIBDIR)\nav.lib:	$(NAVOBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\nav.lib:: $(NAVOBJ_MAC)
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(NAVmac) >> $(HELPDIR)\makefile.lst
+
+$(MACLIBDIR)\nav.lib:: $(NAV)\routines.h $(NAV)\push.h
+        ! echo $? >> $(HELPDIR)\copy.lst
+
+
+# object file dependencies & non-standard build commands
+#
+$(WINLIBDIR)\nav.obj:	  h_anno.win h_nav.win h_assert.win h_scroll.win \
+                        h_sgl.win
+
+$(WINLIBDIR)\navsup.obj:  h_anno.win h_nav.win h_assert.win h_genmsg.win \
+                          h_rawhid.win h_cmdobj.win $(NAV)\navpriv.h \
+                          h_de.win
+
+
+$(WINLIBDIR)\jump.obj:    h_addrss.win h_assert.win h_back h_btree.win \
+                          h_dll.win h_genmsg.win h_de.win h_rawhid.win \
+                          $(NAV)\navpriv.h
+
+$(WINLIBDIR)\hdeget.obj:  h_assert.win h_nav.win h_de.win h_rawhid.win \
+                          $(NAV)\navpriv.h
+
+$(WINLIBDIR)\hdeset.obj:  h_assert.win h_nav.win h_genmsg.win h_de.win \
+                          h_bitmap.win h_scroll.win $(NAV)\navpriv.h
+
+$(WINLIBDIR)\commands.obj: h_nav.win h_assert.win h_genmsg.win \
+                           h_api h_windb h_ll h_de.win
+
+$(WINLIBDIR)\navsrch.obj: h_nav.win h_assert.win
+$(WINLIBDIR)\binding.obj: h_str.win h_assert.win h_ll h_nav.win \
+                          $(NAV)\routines.h $(NAV)\push.h
+$(WINLIBDIR)\routines.obj: h_de.win h_msclyr.win h_dll.win h_cbt.win \
+                          h_button.win $(NAV)\routines.h h_bind.win \
+                          h_nav.win
+$(WINLIBDIR)\system.obj: h_de.win h_nav.win
+
+$(MACLIBDIR)\nav.obj:     h_anno.mac h_nav.mac h_assert.mac h_scroll.mac \
+                        h_sgl.mac
+
+$(MACLIBDIR)\navsup.obj:  h_anno.win h_nav.win h_assert.win h_genmsg.win \
+                          h_rawhid.win h_cmdobj.win $(NAV)\navpriv.h \
+                          h_de.win
+
+
+$(MACLIBDIR)\jump.obj:    h_addrss.mac h_assert.mac h_back h_btree.mac \
+                          h_dll.mac h_genmsg.mac h_de.mac h_rawhid.mac \
+                          $(NAV)\navpriv.h
+
+$(MACLIBDIR)\hdeget.obj:  h_assert.mac h_nav.mac h_de.mac h_rawhid.mac \
+                          $(NAV)\navpriv.h
+
+$(MACLIBDIR)\hdeset.obj:  h_assert.mac h_nav.mac h_genmsg.mac h_de.mac \
+                          h_bitmap.mac h_scroll.mac $(NAV)\navpriv.h
+
+$(MACLIBDIR)\commands.obj: h_nav.mac h_assert.mac h_genmsg.mac \
+                           h_api h_windb h_ll h_de.mac
+
+!ENDIF
+
+# inference rules
+#
+{$(NAV)}.c{$(WINLIBDIR)}.obj:
+	cd $(NAV)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(NAV)}.asm{$(WINLIBDIR)}.obj:
+	cd $(NAV)
+	$(ASM) $(AFLAGS) $(<F),$@;
+
+{$(NAV)}.c{$(OS2LIBDIR)}.obj:
+	cd $(NAV)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+{$(NAV)}.asm{$(OS2LIBDIR)}.obj:
+	cd $(NAV)
+	$(ASM) $(AFLAGS) $(<F),$@;
+
+{$(NAV)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(NAVmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+!IFDEF CLEAN
+# cleaning target
+#
+nav.def:    nav.cln
+
+nav.cln:
+    -$(COMSPEC) /c <<navclean.$(BAT)
+del $(NAVOBJ_WIN: =^
+del )
+del $(NAVOBJ_OS2: =^
+del )
+del $(WINLIBDIR)\nav.lib
+del $(OS2LIBDIR)\nav.lib
+del $(BINDIR)\binddrv.exe
+del $(OS2LIBDIR)\binddrv.obj
+del $(OS2LIBDIR)\bindingt.obj
+del $(OS2LIBDIR)\routinex.obj
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+nav.def:  nav.tls
+
+nav.tls:  $(BINDIR)\binddrv.exe
+
+$(OS2LIBDIR)\bindingt.obj:  $(NAV)\binding.c
+  $(CC) $(CFLAGS_OS2) -DBINDDRV -Fo$(OS2LIBDIR)\bindingt $(BROWSE_OS2)  $(NAV)\binding.c
+
+$(OS2LIBDIR)\routinex.obj:  $(NAV)\routines.c
+  $(CC) $(CFLAGS_OS2) -DBINDDRV -Fo$(OS2LIBDIR)\routinex $(BROWSE_OS2)  $(NAV)\routines.c
+
+$(OS2LIBDIR)\binddrv.obj:  $(NAV)\binddrv.c
+  $(CC) $(CFLAGS_OS2) -DBINDDRV -Fo$(OS2LIBDIR)\binddrv $(BROWSE_OS2)  $(NAV)\binddrv.c
+
+$(BINDIR)\binddrv.exe:	$(OS2LIBDIR)\bindingt.obj $(OS2LIBDIR)\push.obj \
+      $(OS2LIBDIR)\binddrv.obj $(OS2LIBDIR)\routinex.obj \
+			$(OS2LIBDIR)\os2layer.lib $(OS2LIBDIR)\adt.lib
+  $(LINK) $(LFLAGS) /NOD @<<
+$(OS2LIBDIR)\bindingt.obj +
+$(OS2LIBDIR)\push.obj +
+$(OS2LIBDIR)\routinex.obj +
+$(OS2LIBDIR)\binddrv.obj
+$(BINDIR)\binddrv.exe
+nul
+$(OS2LIBDIR)\adt $(OS2LIBDIR)\os2layer llibcep os2
+nul
+<<
+  $(BIND) $(BINDIR)\binddrv.exe
+  $(MARKEXE) windowcompat $(BINDIR)\binddrv.exe
+
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+nav.def:    nav.tst
+
+nav.tst:
+        @echo No NAV tests.
+!ENDIF

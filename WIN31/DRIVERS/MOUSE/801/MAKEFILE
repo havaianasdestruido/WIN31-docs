@@ -1,0 +1,73 @@
+#   Microsoft Mouse Driver
+#
+#   Requirements:
+#
+#	MASM 4.01 or greater with the environment variable INCLUDE set to
+#	the directories containing CMACROS.INC, and WINDEFS.INC.
+#
+#	MASM 4.00 or greater with the ASM inference definition changed to
+#	include the directories containing CMACROS.INC, and WINDEFS.INC.
+
+
+#   Options:
+#
+#	The command line may define options to MASM by defining the OPT
+#	macro.	By defining the OPT parameter in the make file, any
+#	possible interaction with an environment definition is avoided.
+
+OPT=				    #NOP the options feature
+
+.SUFFIXES:	.h .inc
+
+
+#   Define the default assemble command.  This command could actually
+#   be overridden from the command line, but shouldn't be.
+
+ASM = masm -T -ML $(OPT)
+
+#   Define the default inference rules
+
+.asm.obj:
+	$(ASM) $*,$@;
+
+OBJS=	mouse.obj ser8250.obj inport.obj bus8255.obj ps2.obj int33h.obj \
+	interupt.obj function.obj init.obj crvnames.obj applet.obj \
+	power.obj
+
+default:	mouse.drv
+
+mouse:		mouse.drv
+
+all:		mouse.drv
+
+mouse.drv:	$(OBJS) mouse.def mouse.lnk mouse.res
+	link @mouse.lnk
+	rc mouse.res mouse.drv
+	mapsym mouse
+
+mouse.res:      mouse.rc mouse.rcv
+	rc -r mouse.rc
+
+mouse.obj:	mouse.asm mouse.inc
+
+bus8255.obj:	bus8255.asm mouse.inc
+
+ser8250.obj:	ser8250.asm mouse.inc ins8250.inc
+
+inport.obj:	inport.asm mouse.inc inport.inc
+
+ps2.obj:	ps2.asm mouse.inc
+
+int33h.obj:	int33h.asm mouse.inc
+
+interupt.obj: interupt.asm mouse.inc
+
+function.obj: function.asm mouse.inc
+
+init.obj:	init.asm init.inc mouse.inc windefs.inc
+
+crvnames.obj: crvnames.asm mouse.inc
+
+applet.obj:	applet.asm applet.inc mouse.inc init.inc windefs.inc
+
+power.obj:	power.asm

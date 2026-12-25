@@ -1,0 +1,90 @@
+CalcMonoLineIncrement	macro	xOrgReg,BytesPerLineReg,xOrgByteOffsetReg
+;
+;Entry:
+;	xOrgReg has the X origin of the BLT.
+;	BytesPerLineReg has the nbr of bytes per line in bitmap.
+;	xOrgByteOffsetReg has the starting byte of the DstxOrg.
+;	xExt is the length of the line to BLT as passed in the BITBLT
+;	stack frame.
+;
+;Exit:
+;	xOrgByteOffsetReg contains the line increment.
+;	xOrgReg contains the ending X coordinate of the BLT.
+;
+	add	xOrgReg,xExt		;get ending X-coordinate
+	dec	xOrgReg 		;
+	push	xOrgReg 		;save this for exit
+	shr	xOrgReg,3		;get byte containing ending-X
+	sub	BytesPerLineReg,xOrgReg
+	dec	BytesPerLineReg 	;for 	movsb's increment
+	add	xOrgByteOffsetReg,BytesPerLineReg
+					;now xOrgByteOffsetReg returns
+					;line increment
+	pop	xOrgReg 		;restore saved ending-X
+endm
+;
+;
+Calc4PlaneLineIncrement macro	xOrgReg,BytesPerLineReg,xOrgByteOffsetReg
+;
+;Entry:
+;	xOrgReg has the X origin of the BLT.
+;	BytesPerLineReg has the nbr of bytes per line in bitmap.
+;	xOrgByteOffsetReg has the starting byte of the DstxOrg.
+;	xExt is the length of the line to BLT as passed in the BITBLT
+;	stack frame.
+;
+	add	xOrgReg,xExt		;get ending X-coordinate
+	dec	xOrgReg 		;
+	shr	xOrgReg,1		;get byte containing ending-X
+	sub	BytesPerLineReg,xOrgReg ;now BytesPerLineReg has nbr of bytes
+					;from end of line to end of bitmap
+	add	xOrgByteOffsetReg,BytesPerLineReg
+					;now xOrgByteOffsetReg returns
+					;line increment
+endm
+;
+;
+ConvertGSPFunction	macro
+local	CGFExit
+;
+;This macro converts a GSP function into a consecutively numbered function
+;that we can lookup in a table.  Possible values passed in AL are:
+;
+;	Input (in AL)	Actual Raster Op	Output (in AL)
+;	  0		Replace mode		  0
+;	  1		AND mode		  1
+;	  8		OR mode 		  2
+;	 10		XOR mode		  3
+;
+	mov	ah,al				;copy this for work space
+	and	al,03h				;mask only 1's & 2's bit
+	and	ah,08h				;mask only 8's bit
+	jz	CGFExit 			;if no 8's bit, we're done
+	shr	al,1				;make 2's bit --> 1's bit
+	shr	ah,2				;make 8's bit --> 2's bit
+	or	al,ah				;now AL has correct function
+;
+CGFExit:
+endm
+;
+;
+Compile 	macro	Fragment
+;
+;This macro, given a named code fragment, compiles it into the BLT logic
+;and updates the BLTLength variable.
+;
+	mov	si,CodeOFFSET Fragment
+	mov	cx,Fragment&Len
+	rep		movsb
+endm
+;
+;
+GetLEN		macro	Fragment
+;
+;This macro simply computes the length of a code fragment.
+;
+Fragment&Len	equ	$-offset Fragment
+public	Fragment&Len
+endm
+;
+;

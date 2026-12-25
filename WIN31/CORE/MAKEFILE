@@ -1,0 +1,866 @@
+MIGDRIVE=d:
+!IFNDEF DRIVE
+PROJDRIVE=d:
+!ENDIF
+
+core:   dosx  fonts gdi kernel language lz              \
+        shell system toolhelp user winoldap grabbers
+
+############################################## DOSX
+
+dosx:
+        cd dosx
+        $(MAKE)
+	$(MAKE) SRC=".." DEST="retail" OPTIONS=""
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout dosx.exe dosx.sym
+            -bldcopy $(PROJDRIVE)\win31\core\dosx\dosx.exe
+            -bldcopy $(PROJDRIVE)\win31\core\dosx\dosx.sym
+        cd retail
+        -bldout dosx.exe dosx.sym
+            -bldcopy $(PROJDRIVE)\win31\core\dosx\retail\dosx.exe
+            -bldcopy $(PROJDRIVE)\win31\core\dosx\retail\dosx.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\dosx.exe debug\dosx.exe
+        -bldout symbols\nodebug\dosx.sym symbols\debug\dosx.sym
+            -bldcopy $(PROJDRIVE)\win31\core\dosx\retail\dosx.exe               nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\dosx\retail\dosx.sym               symbols\nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\dosx\dosx.exe                      debug
+            -bldcopy $(PROJDRIVE)\win31\core\dosx\dosx.sym                      symbols\debug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+############################################## FONTS
+
+fonts:
+        cd fonts
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout 8514sys.fon cgasys.fon egasys.fon vgasys.fon
+        -bldout 8514fix.fon cgafix.fon egafix.fon vgafix.fon
+        -bldout 8514oem.fon cgaoem.fon egaoem.fon vgaoem.fon
+        -bldout vga850.fon vga860.fon vga861.fon vga863.fon vga865.fon
+        -bldout coura.fon courb.fon coure.fon courf.fon
+        -bldout sserifa.fon sserifb.fon sserife.fon sseriff.fon
+        -bldout serifa.fon serifb.fon serife.fon seriff.fon
+        -bldout symbola.fon symbolb.fon symbole.fon symbolf.fon
+        -bldout modern.fon script.fon roman.fon
+        -bldout smallb.fon smalle.fon smallf.fon
+        -bldout arial.ttf ariali.ttf arialbi.ttf arialbd.ttf
+        -bldout cour.ttf courbd.ttf couri.ttf courbi.ttf
+        -bldout times.ttf timesi.ttf timesbi.ttf timesbd.ttf
+        -bldout symbol.ttf wingding.ttf
+        -bldout timesb.fon arialb.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\system\8514\8514sys.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\system\cga\cgasys.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\system\ega\egasys.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\system\vga\vgasys.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\8514\8514fix.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\cga\cgafix.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\ega\egafix.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vgafix.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\8514\8514oem.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\cga\cgaoem.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\ega\egaoem.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vgaoem.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vga850.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vga860.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vga861.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vga863.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vga865.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\cour\cour?.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\sserif\sserif?.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\serif\serif?.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\vector\modern.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\vector\script.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\vector\roman.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\symbol\symbola.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\symbol\symbolb.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\symbol\symbole.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\symbol\symbolf.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\preview\ega\smallb.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\preview\vga\smalle.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\preview\8514\smallf.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\arial.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\ariali.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\arialbi.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\arialbd.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\cour.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\courbd.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\couri.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\courbi.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\times.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\timesi.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\timesbi.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\timesbd.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\symbol.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\wingding.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\times\timesb.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\arial\arialb.fon
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout 8514sys.fon cgasys.fon egasys.fon vgasys.fon
+        -bldout 8514fix.fon cgafix.fon egafix.fon vgafix.fon
+        -bldout 8514oem.fon cgaoem.fon egaoem.fon vgaoem.fon
+        -bldout vga850.fon vga860.fon vga861.fon vga863.fon vga865.fon
+        -bldout coura.fon courb.fon coure.fon courf.fon
+        -bldout sserifa.fon sserifb.fon sserife.fon sseriff.fon
+        -bldout serifa.fon serifb.fon serife.fon seriff.fon
+        -bldout symbola.fon symbolb.fon symbole.fon symbolf.fon
+        -bldout modern.fon script.fon roman.fon
+        -bldout smallb.fon smalle.fon smallf.fon
+        -bldout arial.ttf ariali.ttf arialbi.ttf arialbd.ttf
+        -bldout cour.ttf courbd.ttf couri.ttf courbi.ttf
+        -bldout times.ttf timesi.ttf timesbi.ttf timesbd.ttf
+        -bldout symbol.ttf wingding.ttf
+        -bldout timesb.fon arialb.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\system\8514\8514sys.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\system\cga\cgasys.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\system\ega\egasys.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\system\vga\vgasys.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\8514\8514fix.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\cga\cgafix.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\ega\egafix.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vgafix.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\8514\8514oem.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\cga\cgaoem.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\ega\egaoem.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vgaoem.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vga850.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vga860.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vga861.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vga863.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\fixed\vga\vga865.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\cour\cour?.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\sserif\sserif?.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\serif\serif?.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\vector\modern.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\vector\script.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\vector\roman.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\symbol\symbola.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\symbol\symbolb.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\symbol\symbole.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\symbol\symbolf.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\preview\ega\smallb.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\preview\vga\smalle.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\preview\8514\smallf.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\arial.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\ariali.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\arialbd.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\arialbi.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\cour.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\courbd.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\couri.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\courbi.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\times.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\timesi.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\timesbd.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\timesbi.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\symbol.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\truetype\wingding.ttf
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\times\timesb.fon
+            -bldcopy $(PROJDRIVE)\win31\core\fonts\arial\arialb.fon
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+##############################################  GDI
+
+gdi:
+        cd gdi
+        $(MAKE) MAP=map/li/warnfixup
+        $(MAKE) RETAIL=1 MAP=map/li/warnfixup
+# build DEBUG version of GDI.EXE with CVW information...
+        cd debug
+!ifdef DBCS
+#temporary hack for DBCS alpha build
+	sed "s/gdi.exe/foo.exe/" ..\d_gdi.lnk > temp0001
+!else
+        sed "s/gdi.exe/foo.exe/" ..\gdi.lnk > temp0001
+!endif
+        sed "s/warnfixup/warnfixup\/CO/" temp0001 > cvwgdi.lnk
+        link /CO @cvwgdi.lnk
+        rc ..\gdi.res foo.exe
+        -bldcopy foo.exe gdi.cvw
+        del foo.exe
+        del cvwgdi.lnk
+        del temp0001
+        -cvfilter gdi.cvw foo $(PROJDRIVE)\win31\dev\tools\public.fns
+        -bldcopy foo gdi.cvw
+        del foo
+        cd ..\..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout gdi.exe gdi.sym gdif.sym
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\debug\gdi.exe
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\debug\gdi.sym
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\debug\gdif.sym
+        cd retail
+        -bldout gdi.exe gdi.sym gdif.sym
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\retail\gdi.exe
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\retail\gdi.sym
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\retail\gdif.sym
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout gdi.exe
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\retail\gdi.exe
+        cd ..\debug
+        -bldout gdi.exe
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\debug\gdi.exe
+        cd ..
+        -bldout symbols\nodebug\gdi.sym symbols\nodebug\gdif.sym
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\retail\gdi.sym                 symbols\nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\retail\gdif.sym                symbols\nodebug
+        -bldout symbols\debug\gdi.sym symbols\debug\gdif.sym
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\debug\gdi.sym                  symbols\debug
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\debug\gdif.sym                 symbols\debug
+        -bldout debug\cvw\gdi.exe
+            -bldcopy $(PROJDRIVE)\win31\core\gdi\debug\gdi.cvw                  debug\cvw\gdi.exe
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+            
+!endif
+
+############################################## INCLUDE
+
+inc:
+        cd inc
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\inc
+        -bldout cmacros.inc dde.h gdidefs.inc newexe.inc printer.h print.h
+        -bldout spool.h style.h windefs.inc windows.h windowsx.h prd.inc lzexpand.h lzdos.h
+        -bldout winexp.h winkern.inc drivinit.h custcntl.h tdb.inc winnet.h mmsystem.h mmsystem.inc
+        -bldout testing.h windows.inc shellapi.h version.h ver.h toolhelp.h cpl.h
+        -bldout toolhelp.inc convdll.inc dbcs.h dbcs.c wfext.h penwin.h w32sys.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\CMACROS.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\DDE.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\GDIDEFS.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\NEWEXE.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\PRD.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\PRINTER.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\PRINT.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\SPOOL.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\STYLE.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\WINDEFS.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\WINDOWS.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\WINDOWSX.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\WINDOWS.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\WINEXP.h
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\WINKERN.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\drivinit.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\custcntl.h
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\tdb.inc
+            -bldcopy $(PROJDRIVE)\win31\core\inc\winnet.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\testing.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\shellapi.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\version.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\ver.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\lzexpand.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\lzdos.h
+            -bldcopy $(PROJDRIVE)\win31\core\debug\toolhelp\toolhelp.h
+            -bldcopy $(PROJDRIVE)\win31\core\debug\toolhelp\toolhelp.inc
+            -bldcopy $(PROJDRIVE)\win31\core\inc\convdll.inc
+            -bldcopy $(PROJDRIVE)\win31\core\inc\dbcs.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\dbcs.c
+            -bldcopy $(PROJDRIVE)\win31\core\shell\winfile\wfext.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\penwin.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\cpl.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\w32sys.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\mmsystem.inc
+            -bldcopy $(PROJDRIVE)\win31\core\inc\mmsystem.h
+        cd sdk
+        -bldout cmacros.inc custcntl.h dde.h windows.h windowsx.h windows.inc drivinit.h
+        -bldout shellapi.h cpl.h wfext.h penwin.h mmsystem.h mmsystem.inc
+            mkpublic $(PROJDRIVE)\win31\core\inc\cmacros.inc cmacros.inc
+            mkpublic $(PROJDRIVE)\win31\core\inc\custcntl.h  custcntl.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\dde.h       dde.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\windows.h   windows.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\windowsx.h   windowsx.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\windows.inc windows.inc
+            mkpublic $(PROJDRIVE)\win31\core\inc\drivinit.h  drivinit.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\shellapi.h  shellapi.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\cpl.h       cpl.h
+            mkpublic $(PROJDRIVE)\win31\core\shell\winfile\wfext.h wfext.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\penwin.h    penwin.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\mmsystem.h  mmsystem.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\mmsystem.inc mmsystem.inc
+        cd $(MIGDRIVE)\win31\build\include
+        -bldout cmacros.inc dde.h gdidefs.inc newexe.inc printer.h print.h cpl.h
+        -bldout spool.h style.h windefs.inc windows.h windowsx.h prd.inc lzexpand.h lzdos.h
+        -bldout winexp.h winkern.inc drivinit.h custcntl.h tdb.inc winnet.h
+        -bldout testing.h windows.inc shellapi.h version.h ver.h toolhelp.h 
+        -bldout toolhelp.inc convdll.inc wfext.h penwin.h mmsystem.h mmsystem.inc
+            -bldcopy $(PROJDRIVE)\win31\core\inc\CMACROS.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\DDE.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\GDIDEFS.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\NEWEXE.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\PRD.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\PRINTER.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\PRINT.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\cpl.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\SPOOL.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\STYLE.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\WINDEFS.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\WINDOWS.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\WINDOWSX.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\WINDOWS.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\WINEXP.h
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\WINKERN.INC
+            -bldcopy $(PROJDRIVE)\win31\core\inc\drivinit.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\custcntl.h
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\tdb.inc
+            -bldcopy $(PROJDRIVE)\win31\core\inc\winnet.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\testing.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\shellapi.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\version.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\ver.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\lzexpand.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\lzdos.h
+            -bldcopy $(PROJDRIVE)\win31\core\debug\toolhelp\toolhelp.h
+            -bldcopy $(PROJDRIVE)\win31\core\debug\toolhelp\toolhelp.inc
+            -bldcopy $(PROJDRIVE)\win31\core\inc\convdll.inc
+            -bldcopy $(PROJDRIVE)\win31\core\shell\winfile\wfext.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\penwin.h
+            -bldcopy $(PROJDRIVE)\win31\core\inc\mmsystem.inc
+            -bldcopy $(PROJDRIVE)\win31\core\inc\mmsystem.h
+        cd sdk
+        -bldout cmacros.inc custcntl.h dde.h windows.h windowsx.h windows.inc drivinit.h
+        -bldout shellapi.h cpl.h wfext.h penwin.h mmsystem.h mmsystem.inc
+            mkpublic $(PROJDRIVE)\win31\core\inc\cmacros.inc cmacros.inc
+            mkpublic $(PROJDRIVE)\win31\core\inc\custcntl.h  custcntl.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\dde.h       dde.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\windows.h   windows.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\windowsx.h   windowsx.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\windows.inc windows.inc
+            mkpublic $(PROJDRIVE)\win31\core\inc\drivinit.h  drivinit.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\shellapi.h  shellapi.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\cpl.h       cpl.h
+            mkpublic $(PROJDRIVE)\win31\core\shell\winfile\wfext.h wfext.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\penwin.h    penwin.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\mmsystem.h  mmsystem.h
+            mkpublic $(PROJDRIVE)\win31\core\inc\mmsystem.inc mmsystem.inc
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+############################################## KERNEL
+
+kernel:
+	cd kernel
+	$(MAKE) >>z.msg  286P=1 DEST=DEBUG2  A1FLAGS="-DWINDEBUG -DPROTECTMODE" 	CFLAGS=-DWINDEBUG BREAK=
+        mv        z.msg              DEBUG2
+        $(MAKE) >>z.msg  286P=1 DEST=RETAIL2 A1FLAGS="-DPROTECTMODE"                    CFLAGS=           BREAK=
+        mv        z.msg              RETAIL2
+        $(MAKE) >>z.msg  386P=1 DEST=DEBUG3  A1FLAGS="-DWINDEBUG -DPROTECTMODE -DPM386" CFLAGS="-DWINDEBUG -DPM386" BREAK=
+        mv        z.msg              DEBUG3
+        $(MAKE) >>z.msg  386P=1 DEST=RETAIL3 A1FLAGS="-DPROTECTMODE -DPM386"            CFLAGS=-DPM386    BREAK=
+	mv	  z.msg 	     RETAIL3
+# BUILD DEBUG kernels with CVW information...
+# KRNL286.EXE:
+        cd debug2
+        sed "s/kernel.exe/foo.exe/" ..\krnl286.lnk > temp001
+        sed "s/\/NOD/\/NOD\/CO/" temp001 > kcvw.lnk
+	link @kcvw.lnk, ..\kernel.def
+	..\fixexe foo.exe
+        -bldcopy foo.exe krnl286.cvw
+        del foo.exe
+        del kcvw.lnk
+        del temp001
+        -cvfilter krnl286.cvw foo $(PROJDRIVE)\win31\dev\tools\public.fns
+        -bldcopy foo krnl286.cvw
+        del foo
+        cd ..
+# KRNL386.EXE:
+        cd debug3
+        sed "s/kernel.exe/foo.exe/" ..\krnl386.lnk > temp001
+        sed "s/\/NOD/\/NOD\/CO/" temp001 > kcvw.lnk
+	link @kcvw.lnk,..\kernel.def
+	..\fixexe foo.exe
+        -bldcopy foo.exe krnl386.cvw
+        del foo.exe
+        del kcvw.lnk
+        del temp001
+        -cvfilter krnl386.cvw foo $(PROJDRIVE)\win31\dev\tools\public.fns
+        -bldcopy foo krnl386.cvw
+        del foo
+        cd ..\..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout krnl286.exe krnl286.sym krnl286f.sym
+        -bldout krnl386.exe krnl386.sym krnl386f.sym
+
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug2\krnl286.exe
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug2\krnl286.sym
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug2\krnl286f.sym
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug3\krnl386.exe
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug3\krnl386.sym
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug3\krnl386f.sym
+        cd retail
+        -bldout krnl286.exe krnl286.sym krnl286f.sym
+	-bldout krnl386.exe krnl386.sym krnl386f.sym
+
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail2\krnl286.exe
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail2\krnl286.sym
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail2\krnl286f.sym
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail3\krnl386.exe
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail3\krnl386.sym
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail3\krnl386f.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\krnl286.exe symbols\nodebug\krnl286.sym symbols\nodebug\krnl286f.sym
+	-bldout nodebug\krnl386.exe symbols\nodebug\krnl386.sym symbols\nodebug\krnl386f.sym
+
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail2\krnl286.exe         nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail2\krnl286.sym         symbols\nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail2\krnl286f.sym        symbols\nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail3\krnl386.exe         nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail3\krnl386.sym         symbols\nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\retail3\krnl386f.sym        symbols\nodebug
+        -bldout debug\krnl286.exe symbols\debug\krnl286.sym symbols\debug\krnl286f.sym
+        -bldout debug\krnl386.exe symbols\debug\krnl386.sym symbols\debug\krnl386f.sym
+
+
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug2\krnl286.exe          debug
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug2\krnl286.sym          symbols\debug
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug2\krnl286f.sym         symbols\debug
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug3\krnl386.exe          debug
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug3\krnl386.sym          symbols\debug
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug3\krnl386f.sym         symbols\debug
+        -bldout debug\cvw\krnl286.exe debug\cvw\krnl386.exe
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug2\krnl286.cvw          debug\cvw\krnl286.exe
+            -bldcopy $(PROJDRIVE)\win31\core\kernel\debug3\krnl386.cvw          debug\cvw\krnl386.exe
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif        
+
+############################################## LANGUAGE
+
+language:
+        cd language
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout langspa.dll langeng.dll langdut.dll langsca.dll langger.dll langfrn.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langspa.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langeng.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langdut.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langsca.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langger.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langfrn.dll
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout langspa.dll langeng.dll langdut.dll langsca.dll langger.dll langfrn.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langspa.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langeng.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langdut.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langsca.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langger.dll
+            -bldcopy $(PROJDRIVE)\win31\core\language\langfrn.dll
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+############################################## LIBW
+
+libw:
+        cd libw
+        $(MAKE)
+        cd clib
+        $(MAKE)
+        cd ..\..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\lib
+        -bldout libw.lib kernel.lib user.lib gdi.lib dllw.lib
+        -bldout libentry.obj shell.lib wlostart.obj penwin.lib
+        -bldout slibcew.lib mlibcew.lib clibcew.lib llibcew.lib
+        -bldout slibcaw.lib mlibcaw.lib clibcaw.lib llibcaw.lib
+        -bldout sdllcew.lib mdllcew.lib cdllcew.lib ldllcew.lib
+        -bldout sdllcaw.lib mdllcaw.lib cdllcaw.lib ldllcaw.lib
+        -bldout ?nocrt?.lib winnls.lib mmsystem.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\libw.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\shell.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\kernel.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\user.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\gdi.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\dllw.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\libentry.obj
+            -bldcopy $(PROJDRIVE)\win31\core\libw\wlostart.obj
+            -bldcopy $(PROJDRIVE)\win31\core\libw\penwin.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\winnls.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\mmsystem.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\clib\?libcew.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\clib\?libcaw.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\clib\?dllcew.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\clib\?dllcaw.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\clib\?nocrt?.lib
+        cd sdk
+        -bldout libw.lib shell.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\sdklibw.lib   libw.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\sdkshell.lib  shell.lib
+        cd $(MIGDRIVE)\win31\build\lib
+        -bldout libw.lib kernel.lib user.lib gdi.lib dllw.lib
+        -bldout libentry.obj shell.lib wlostart.obj penwin.lib winnls.lib
+        -bldout slibcew.lib mlibcew.lib clibcew.lib llibcew.lib
+        -bldout slibcaw.lib mlibcaw.lib clibcaw.lib llibcaw.lib
+        -bldout sdllcew.lib mdllcew.lib cdllcew.lib ldllcew.lib
+        -bldout sdllcaw.lib mdllcaw.lib cdllcaw.lib ldllcaw.lib
+        -bldout ?nocrt?.lib mmsystem.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\libw.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\shell.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\kernel.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\user.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\gdi.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\dllw.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\libentry.obj
+            -bldcopy $(PROJDRIVE)\win31\core\libw\wlostart.obj
+            -bldcopy $(PROJDRIVE)\win31\core\libw\penwin.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\mmsystem.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\winnls.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\clib\?libcew.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\clib\?libcaw.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\clib\?dllcew.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\clib\?dllcaw.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\clib\?nocrt?.lib
+        cd sdk
+        -bldout libw.lib shell.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\sdklibw.lib   libw.lib
+            -bldcopy $(PROJDRIVE)\win31\core\libw\sdkshell.lib  shell.lib
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+############################################## SHELL
+
+shell:
+        cd shell
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\inc
+        -out scrnsave.h
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\common\scrnsave.h
+        cd $(MIGDRIVE)\win31\dev\lib
+        -out scrnsave.lib
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\common\scrnsave.lib
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout progman.exe progman.sym winfile.exe winfile.sym
+        -bldout taskman.exe taskman.sym shell.dll shell.sym
+        -bldout control.exe control.sym main.cpl main.sym 
+        -bldout ssstars.scr ssmyst.scr ssmarque.scr scrnsave.scr ssflywin.scr
+        -bldout printman.exe printman.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\printman\printman.exe
+            -bldcopy $(PROJDRIVE)\win31\core\shell\printman\printman.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\progman\progman.exe
+            -bldcopy $(PROJDRIVE)\win31\core\shell\progman\progman.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\winfile\lfn\winfile.exe
+            -bldcopy $(PROJDRIVE)\win31\core\shell\winfile\lfn\winfile.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\taskman\taskman.exe
+            -bldcopy $(PROJDRIVE)\win31\core\shell\taskman\taskman.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\library\shell.dll
+            -bldcopy $(PROJDRIVE)\win31\core\shell\library\shell.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\control\main.cpl
+            -bldcopy $(PROJDRIVE)\win31\core\shell\control\main.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\cpl\control.exe
+            -bldcopy $(PROJDRIVE)\win31\core\shell\cpl\control.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\stars\ssstars.scr
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\mystify\ssmyst.scr
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\marquee\ssmarque.scr
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\default\scrnsave.scr
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\flywin\ssflywin.scr
+        cd $(MIGDRIVE)\win31\build\include
+        -out scrnsave.h
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\common\scrnsave.h
+        cd $(MIGDRIVE)\win31\build\lib
+        -out scrnsave.lib
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\common\scrnsave.lib
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout progman.exe winfile.exe taskman.exe   
+        -bldout control.exe shell.dll printman.exe  main.cpl
+        -bldout ssstars.scr ssmyst.scr ssmarque.scr scrnsave.scr ssflywin.scr
+            -bldcopy $(PROJDRIVE)\win31\core\shell\printman\printman.exe
+            -bldcopy $(PROJDRIVE)\win31\core\shell\progman\progman.exe
+            -bldcopy $(PROJDRIVE)\win31\core\shell\winfile\lfn\winfile.exe
+            -bldcopy $(PROJDRIVE)\win31\core\shell\taskman\taskman.exe
+            -bldcopy $(PROJDRIVE)\win31\core\shell\library\shell.dll
+            -bldcopy $(PROJDRIVE)\win31\core\shell\control\main.cpl
+            -bldcopy $(PROJDRIVE)\win31\core\shell\cpl\control.exe
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\stars\ssstars.scr
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\mystify\ssmyst.scr
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\marquee\ssmarque.scr
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\default\scrnsave.scr
+            -bldcopy $(PROJDRIVE)\win31\core\shell\scrnsave\flywin\ssflywin.scr
+        cd ..\symbols\nodebug
+        -bldout progman.sym winfile.sym taskman.sym 
+        -bldout main.sym control.sym shell.sym printman.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\printman\printman.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\progman\progman.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\winfile\lfn\winfile.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\taskman\taskman.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\library\shell.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\control\main.sym
+            -bldcopy $(PROJDRIVE)\win31\core\shell\cpl\control.sym
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+############################################## SYSTEM
+
+system:
+        cd system
+        $(MAKE) -f system
+        $(MAKE) -f hpsystem
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout system.drv system.sym hpsystem.drv hpsystem.sym
+            -bldcopy $(PROJDRIVE)\win31\core\system\system.drv
+            -bldcopy $(PROJDRIVE)\win31\core\system\system.sym
+            -bldcopy $(PROJDRIVE)\win31\core\system\hpsystem.drv
+            -bldcopy $(PROJDRIVE)\win31\core\system\hpsystem.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\system.drv nodebug\hpsystem.drv
+        -bldout symbols\nodebug\system.sym symbols\nodebug\hpsystem.sym
+            -bldcopy $(PROJDRIVE)\win31\core\system\system.drv                  nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\system\system.sym                  symbols\nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\system\hpsystem.drv                nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\system\hpsystem.sym                symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+############################################## USER
+
+user:
+        cd user
+        $(MAKE)
+        $(MAKE) RETAIL=1
+# build DEBUG version of USER.EXE with CVW information:
+        cd DEBUG
+        sed "s/user.exe/foo.exe/" user.lnk > temp0001
+        sed "s/warnfixup/warnfixup\/CO/" temp0001 > cvwuser.lnk
+        link @cvwuser.lnk
+        rc -31 ..\user.res foo.exe
+        -bldcopy foo.exe user.cvw
+        del foo.exe
+        del cvwuser.lnk
+        del temp0001
+        -cvfilter user.cvw foo $(PROJDRIVE)\win31\dev\tools\public.fns
+        -bldcopy foo user.cvw
+        del foo
+        cd ..
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout user.exe user.sym userf.sym
+            -bldcopy $(PROJDRIVE)\win31\core\user\debug\user.exe
+            -bldcopy $(PROJDRIVE)\win31\core\user\debug\user.sym
+            -bldcopy $(PROJDRIVE)\win31\core\user\debug\userf.sym
+        cd retail
+        -bldout user.exe user.sym userf.sym
+            -bldcopy $(PROJDRIVE)\win31\core\user\retail\user.exe
+            -bldcopy $(PROJDRIVE)\win31\core\user\retail\user.sym
+            -bldcopy $(PROJDRIVE)\win31\core\user\retail\userf.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout debug\user.exe symbols\debug\user.sym symbols\debug\userf.sym
+            -bldcopy $(PROJDRIVE)\win31\core\user\debug\user.exe                debug
+            -bldcopy $(PROJDRIVE)\win31\core\user\debug\user.sym                symbols\debug
+            -bldcopy $(PROJDRIVE)\win31\core\user\debug\userf.sym               symbols\debug
+        -bldout nodebug\user.exe
+        -bldout symbols\nodebug\user.sym symbols\nodebug\userf.sym
+            -bldcopy $(PROJDRIVE)\win31\core\user\retail\user.exe               nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\user\retail\user.sym               symbols\nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\user\retail\userf.sym              symbols\nodebug
+        -bldout debug\cvw\user.exe
+            -bldcopy $(PROJDRIVE)\win31\core\user\debug\user.cvw                debug\cvw\user.exe
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+############################################## WINOLDAP
+
+winoldap:
+        cd winoldap\woa286rm
+        $(MAKE) -f winnewap
+#        cd ..\woa286pm
+#        $(MAKE) -f winnewap
+        cd ..\swapper
+        $(MAKE) -f winoldap
+        $(MAKE)
+        cd ..\setup
+        $(MAKE)
+        cd ..\..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout cgalogo.rle egamono.rle herclogo.rle egalogo.rle vgalogo.rle
+        -bldout cgalogo.lgo egamono.lgo herclogo.lgo egalogo.lgo vgalogo.lgo
+        -bldout win.cnf
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\win.cnf
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\logo\cgalogo.rle
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\logo\egamono.rle
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\logo\herclogo.rle
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\logo\egalogo.rle
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\logo\vgalogo.rle
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\cgalogo.lgo
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\egamono.lgo
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\herclogo.lgo
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\egalogo.lgo
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\vgalogo.lgo
+        -bldout winoldap.mod winoldap.sym 
+#       -bldout winoa286.mod winoa286.sym
+        -bldout dswap.exe dswap.sym wswap.exe wswap.sym
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\woa286rm\winoldap.mod
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\woa286rm\winoldap.sym
+#           -bldcopy $(PROJDRIVE)\win31\core\winoldap\woa286pm\winoa286.mod
+#           -bldcopy $(PROJDRIVE)\win31\core\winoldap\woa286pm\winoa286.sym
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\swapper\dswap.exe
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\swapper\dswap.sym
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\swapper\wswap.exe
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\swapper\wswap.sym
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout cgalogo.rle egamono.rle herclogo.rle egalogo.rle vgalogo.rle
+        -bldout cgalogo.lgo egamono.lgo herclogo.lgo egalogo.lgo vgalogo.lgo
+        -bldout win.cnf dswap.exe winoldap.mod wswap.exe
+#       -bldout winoa286.mod 
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\win.cnf
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\logo\cgalogo.rle
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\logo\egamono.rle
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\logo\herclogo.rle
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\logo\egalogo.rle
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\logo\vgalogo.rle
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\cgalogo.lgo
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\egamono.lgo
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\herclogo.lgo
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\egalogo.lgo
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\setup\vgalogo.lgo
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\woa286rm\winoldap.mod
+#           -bldcopy $(PROJDRIVE)\win31\core\winoldap\woa286pm\winoa286.mod
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\swapper\dswap.exe
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\swapper\wswap.exe
+        cd ..\symbols\nodebug
+        -bldout winoldap.sym wswap.sym dswap.sym 
+#       -bldout winoa286.sym 
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\woa286rm\winoldap.sym
+#           -bldcopy $(PROJDRIVE)\win31\core\winoldap\woa286pm\winoa286.sym
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\swapper\wswap.sym
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\swapper\dswap.sym
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+############################################## GRABBERS
+
+grabbers:
+        cd winoldap\grabbers
+        $(MAKE)
+        cd ..\..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout cga.2gr hercules.2gr egacolor.2gr egamono.2gr
+        -bldout oligrab.2gr vgacolor.2gr vgamono.2gr 
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\cgaherc\cga\cga.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\cgaherc\hercules\hercules.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\ega\egacolor\egacolor.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\ega\egamono\egamono.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\olivetti\oligrab\oligrab.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\vga\vgacolor\vgacolor.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\vga\vgamono\vgamono.2gr
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout cga.2gr hercules.2gr egacolor.2gr egamono.2gr
+        -bldout oligrab.2gr vgacolor.2gr vgamono.2gr 
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\cgaherc\cga\cga.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\cgaherc\hercules\hercules.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\ega\egacolor\egacolor.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\ega\egamono\egamono.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\olivetti\oligrab\oligrab.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\vga\vgacolor\vgacolor.2gr
+            -bldcopy $(PROJDRIVE)\win31\core\winoldap\grabbers\vga\vgamono\vgamono.2gr
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+############################################## TOOLHELP
+
+toolhelp:
+        cd debug\toolhelp
+        $(MAKE)
+        cd ..\..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout toolhelp.dll toolhelp.sym
+            -bldcopy $(PROJDRIVE)\win31\core\debug\toolhelp\toolhelp.dll
+            -bldcopy $(PROJDRIVE)\win31\core\debug\toolhelp\toolhelp.sym
+        cd ..\lib
+        -bldout toolhelp.lib
+            -bldcopy $(PROJDRIVE)\win31\core\debug\toolhelp\toolhelp.lib
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\toolhelp.dll lib\toolhelp.lib symbols\nodebug\toolhelp.sym
+            -bldcopy $(PROJDRIVE)\win31\core\debug\toolhelp\toolhelp.dll        nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\debug\toolhelp\toolhelp.sym        symbols\nodebug
+            -bldcopy $(PROJDRIVE)\win31\core\debug\toolhelp\toolhelp.lib        lib
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+
+############################################## LZ
+
+lz:
+        cd lz
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout lzexpand.dll lzexpand.sym expand.exe
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpand.dll
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpand.sym
+            -bldcopy $(PROJDRIVE)\win31\core\lz\dos\expand.exe
+        cd ..\lib
+        -bldout lzexpand.lib lzexpc.lib lzexpl.lib lzexpm.lib lzexps.lib 
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpand.lib
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpc.lib
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpl.lib
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpm.lib
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexps.lib
+        cd ..\tools
+        -bldout compress.exe expand.exe
+            -bldcopy $(PROJDRIVE)\win31\core\lz\dos\compress.exe
+            -bldcopy $(PROJDRIVE)\win31\core\lz\dos\expand.exe
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout lzexpand.dll expand.exe
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpand.dll
+            -bldcopy $(PROJDRIVE)\win31\core\lz\dos\expand.exe
+        cd ..\symbols\nodebug
+        -bldout lzexpand.sym
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpand.sym
+        cd ..\..\lib
+        -bldout lzexpand.lib lzexpc.lib lzexpl.lib lzexpm.lib lzexps.lib 
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpand.lib
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpc.lib
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpl.lib
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexpm.lib
+            -bldcopy $(PROJDRIVE)\win31\core\lz\lzexpand\lzexps.lib
+        cd ..\tools\nodebug
+        -bldout expand.exe compress.exe
+            -bldcopy $(PROJDRIVE)\win31\core\lz\dos\compress.exe
+            -bldcopy $(PROJDRIVE)\win31\core\lz\dos\expand.exe
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\core
+!endif
+            

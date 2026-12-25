@@ -1,0 +1,10 @@
+winnewap.obj	+
+newwlist.obj	+
+newfile.obj	+
+newpaste.obj	+
+newpif.obj	+
+newutils.obj
+winoldap.mod 
+winnewap.map /map
+libw slibcew/NOD
+..\winoldap.def

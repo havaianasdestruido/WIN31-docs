@@ -1,0 +1,129 @@
+NAME	=snd
+EXT	=cpl
+OBJ	=libinit.obj init.obj snd.obj dos.obj
+LIBS	=sdllcew libw mmsystem
+
+!if "$(DEBUG)" == "NO"
+DEF=
+LOPT=
+COPT=-Oxws
+MOPT=
+!else
+DEF=-DDEBUG
+LOPT=/CO
+COPT=-Zi -Oxws
+MOPT=-Zi
+!endif
+
+!if "$(STRICT)" == "YES"
+TYPES	=-DSTRICT
+!else
+TYPES	=
+!endif
+
+CC      =cl -c -nologo -W3 -AMnw -G2s -Zp $(TYPES) $(COPT) $(DEF)
+ASM     =masm -t -Mx -D?QUIET $(MOPT) $(DEF)
+LINK    =link $(LOPT)/NOD/NOE/NOPACK/LI/MAP/ALIGN:16
+
+#  Libary name
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(ASM) $*;
+
+!IFNDEF LANG
+goal:	..\..\bin\$(NAME).sym ..\..\bin\$(NAME).$(EXT)
+!ELSE
+goal:	$(NAME).$(LANG)
+!ENDIF
+	@echo ***** finished making $(NAME) *****
+
+clean:
+	-@del $(NAME).$(EXT)
+	-@del $(NAME).res
+	-@del *.sym
+	-@del *.map
+	-@del *.obj
+	-@del *.rc
+	-@del *.rcv
+
+$(NAME).$(EXT) $(NAME).map: $(OBJ) $(NAME).def $(NAME).res
+	@$(LINK) @<<
+$(OBJ),
+$(NAME).$(EXT),
+$(NAME),
+$(LIBS),
+$(NAME).def
+<<
+	@rc -t $*.res $*.$(EXT)
+!if "$(DEBUG)" != "NO"
+	@cvpack -p $(NAME).$(EXT)
+!endif
+
+..\..\bin\$(NAME).$(EXT):	$$(@F)
+	@copy $(@F) $@
+
+..\..\bin\$(NAME).sym:	$$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+$(NAME).sym:	$$(@B).map
+	@mapsym /n $*.map
+
+libinit.obj: libinit.asm
+        $(ASM) -DSEGNAME=_INIT $*;
+
+dos.obj: dos.asm
+        $(ASM) -DSEGNAME=_TEXT $*;
+
+init.obj: init.c $(NAME).h
+	$(CC) -NT _INIT $*.c
+
+$(NAME).obj: $(NAME).c $(NAME).h
+	$(CC) -NT _TEXT $*.c
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR	=.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\cpl\sound
+EXE_DIR	=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc:	$(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).rc
+
+$(NAME).rcv:	$(RES_DIR)\$$(@F) ..\..\rinc\mmsysver.h
+	@copy $(RES_DIR)\$@
+	@touch $@
+
+$(NAME).res:	$(NAME).rc $(NAME).h $(NAME).rcv $(NAME).ico
+	@rc $(DEF) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.dlg
+	-@del *.res
+
+$(NAME).$(LANG):	iclean $(NAME).res
+	@copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+	@rc $(DEF) -t $(NAME).res $(NAME).$(LANG)
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  

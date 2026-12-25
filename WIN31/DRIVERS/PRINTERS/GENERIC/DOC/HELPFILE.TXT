@@ -1,0 +1,675 @@
+You should have a document which briefly explains the meaning of each
+field, what values should be entered and suggested defaults.
+
+These are questions you could answer off the top of your head, but would
+save people like me hours of frustration.
+
+Heres a crude example for some of the entries in the *.PFM  file
+I could not figure out several entries and left them as questions.
+The answers to the questions could be added to your document.
+
+My explainations are probably inaccurate and not sufficiently general,
+but its all the more reason for having documentation.
+
+------------------------------------------------------------------------
+
+This document is intended to simplify the creation of minidrivers
+using Unitool.  For each field presented in Unitool
+this document briefly describes what should be entered, 
+the consequence of entering certain values
+and offers suggested default values.  More information
+about the various fields and about minidriver creation may be found 
+in the documents cited.
+
+
+FONT  FILE:
+
+Reference: Windows SDK ref Vol 2, pg 7-59.  TEXTMETRIC  struct.
+
+First determine an optimal line spacing for this font, (in lpi)
+this value is independent of any hardware line spacing your
+printer provides.  For a typical sized font 6 lines per inch (lpi) is
+appropriate.  This value will be used to determine other parameters.
+
+Type: set to 128 to specify this is a hardware font.
+/* This bit in the dfType field signals that the font is device realized. */
+#define PF_DEVICE_REALIZED  0x80
+
+Points: optimal line spacing in units of 1/72 inch
+        formula: (points = lpi/72)
+
+VertRes:  smallest unit of printer movement in units/inch
+        example a 300 dpi printer has VertRes = HorzRes = 300.
+
+HorizRes: see VertRes
+
+(all other font metrics parameters will be specified in these units
+unless stated otherwise)
+
+Ascent: height of letter 'I' in VertRes units.
+
+InternalLeading: leading (vertical space) contained within the font in
+        VertRes units.  Assume zero and adjust by experimenting.
+        The values for InternalLeading and ExternalLeading should
+        be related by the following formula:
+        
+        VertRes / lpi = PixelHeight + InternalLeading + ExternalLeading
+
+        If the proper value of InternalLeading is selected, 
+        this should produce printing with the specified line spacing.
+
+ExternalLeading: see InternalLeading
+
+Italic, Underline, StrikeOut: if this font is availible without these
+   extra attributes, set these flags to zero, otherwise if this
+   is a dedicated font in which one or more of these attributes
+   cannot be turned off, set the appropriate flag using a value of 1.
+
+Weight: if the font is a not specifically a boldface type, assign 
+        Weight = 400 (normal weight). (a font which can have bolding 
+        turned on or off is considered a normal weight font.)
+        A light font may have a Weight = 300.
+        A dedicated bold font should be assigned a Weight = 600.
+        
+CharSet: use 0 to specify ANSI set.  This should always be the case
+        unless a Double Byte character set is used.
+
+PixelWidth: for fixed pitch raster fonts, PixelWidth = HorizRes / cpi
+                for variable pitch fonts, set = 0.
+
+        (note: pitch  means width of a font character)
+
+PixelHeight: = Ascent + Descent. (expressed in VertRes units)
+
+Pitch and Family: press H button and make the appropriate selection
+        (which automatically sets numerical value)
+
+AvgWidth, MaxWidth: equals PixWidth for fixed width font.
+
+FirstChar, LastChar:  to enable support for the ANSI character set,
+        specify FirstChar = 32 and LastChar = 255.
+        Regardless of the character set supported by your printer.
+        For printers without the ANSI character set, the driver will 
+        need to build a translation table to map from OEM character set 
+        to ANSI.
+
+DefaultChar: use the value corresponding to the 'period' character (46).
+
+Breakchar: value of word_break char (character used to delimit words)
+        relative to FirstChar.  
+        Thus if FirstChar = 32 , a BreakChar value of zero specifies
+        the 'space' char.
+
+WidthBytes:  Just set to zero.
+
+DeviceName: leave blank
+
+FaceName: Pica for 10 cpi and Elite for 12 cpi fonts.  
+        Check your manual for what name you want to use.
+
+
+
+FontFile-DriverInfo menu:
+
+Reference:  Generic Printer Characterization Spec. DRIVERINFO  struct.
+
+Font Select Command:
+
+Font UnSelect Command:
+
+FontID: set = 0 for minidriver.
+
+YAdjust: 0 if the baseline of this font lines up with the 
+        reference font. or identically zero if you choose this
+        to be the reference font.  Otherwise experiment with value
+        until baselines of all fonts printed on the same line
+        are the same.
+
+YMoved: probably = -YAdjust. (in master units)
+
+iTransTab:  Not fully supported Yet.   See Translation Table for more info.
+
+------- Translation Table ---------
+
+A translation Table is required to translate the Native windows
+character set - ANSI,  to the printers OEM character set.
+Genlib provides translation tables for several commonly used
+printer character sets.  Minidrivers may contain their own Translation
+Tables for uncommon character sets.
+
+the choice of translation table is
+determined by both the TransTab setting
+of the individual font as specified in the 
+Driver Info menu of the PFM file
+and by the TransTab setting in the Model Data 
+section of the Minidriver.
+If both are set to zero, no translation 
+occurs.  If one is non zero, the translation 
+determined by the non zero TransTab setting
+is used.  If both TransTab settings are 
+non zero, the setting in the PFM file takes
+precedence.  Negative values of TransTab 
+cause the Translation Table defined in the
+minidrivers resource file with the value |TransTab|
+to be used.  Positive values cause the Table in 
+the resource file of the generic library with this
+value to be used.
+
+In the future there should be a list
+specifying the Printer's character set and a suggested value
+for TransTab.  For now set TransTab = 0.
+-----------------------------------
+
+
+
+FontFile-DriverInfo-fCaps menu:
+
+does the printer have a command sequence to italicize, boldface, etc
+this font?
+
+  DF_NOITALIC: Check if this font does NOT support italics
+  DF_NOUNDER:  Check if this font does NOT support underlining
+  DF_XM_CR:  If selected, the driver will assume the printer's
+        current X position becomes undefined after printing
+        any character.  And as a result, it registers the X position
+        by sending a CR and absolute X position command before
+        printing any character.  (this causes printing to become
+        very inefficient!)
+  DF_NO_BOLD:  Check if this font does NOT support bolding
+  DF_NO_DOUBLE_UNDER:  Check if this font does NOT support double underlining
+  DF_NO_STRIKETHRU:  Check if this font does NOT support strikethru
+  DF_BKSP_OK: does a backspace character cause the printhead to 
+                backup one character?
+
+
+TABLE  FILE:
+
+Table File-Master Units:
+  Xdpi: smallest unit of printer movement in units/inch
+        example a 300 dpi printer has Xdpi = Ydpi = 300.
+
+  Ydpi: see Xdpi
+
+  (warning messages may appear when changing these values.
+        respond by clicking OK until messages stop)
+
+Table File-Model Data:
+  Name of Model:  example: HP Thinkjet
+
+  Page Size Limits:
+        Max Width: max width of printable region
+        Max Height:  max height of printable region
+           Set = -1 for tractor feed
+           If your printer supports both cut sheets and tractor feed,
+                set = -1.
+        Min Width:  Physical Width of narrowest paper printer can use.
+        Min Height: Physical Height of shortest paper printer can use.
+
+
+  sLeftMargin: size of min unprintable LeftMargin in master units.
+
+  sMaxPhysWidth:  Physical Width of widest paper printer can use.
+
+  sMaxFontsPage:  -1 for unlimited fonts per page
+
+  sCartSlots:  Number of Cartridge slots.
+
+  sDefaultCTT:  Default Character Translation Table.  See section on
+        translation tables.
+
+
+  Def. Font Width: = Xdpi / 10  (specify this font size regardless
+                                whether the printer supports it or not)
+  Def. Font Height: = Ydpi / 6
+
+
+Capability Bitfields:  (double click on each item to enter submenu)
+  fGeneral:
+        MD_SERIAL: text is output FIFO.
+        MD_PARAMETERIZE: support HPPCL parameterized escape seq?
+        MD_ROTATE_FONTS: set if printer can 
+        MD_COPIES:  printer can produce multiple copies.
+        MD_DUPLEX:  supports double sided printing
+        MD_NO_ADJACENT:  set if printer CANNOT fire adjacent pins
+        MD_ROTATE_RASTER: DO NOT set if printer can produce
+                both landscape and portrait output given the
+                same byte stream of graphics data.
+        MD_ALIGN_BASELINE: if a Y-Pos command of 0 positions the 
+                line of print on the top of the page, CLEAR this flag.
+                If the printhead must be moved down by the height of the
+                font to print at the top of the page, SET this flag.
+        MD_FONT_MEMCONFIG: printer memory cannot be used for bitmap
+                graphics.  Downloadable Fonts only.
+        MD_TEXT_ONLY:  for printers without graphics eg: daisy wheel
+
+  if your driver supports the following capabilities with additional
+        code, the appropriate capability should be checked.
+  if you do not include such support code, clear all of the fields.
+  Even if you check certain attributes, there is no certainty that
+  Genlib will actually read any of your responses.
+
+  fCurves:  
+  fLines:
+  fPolygonals:
+  fClip:
+  fRaster:
+
+  Flags describing hardware font capabilites:
+  fText: in portrait mode
+  fLtext: in landscape mode
+        TC_OP_CHARACTER:  can the printer print one character at a time?
+                if this bit is not SET, nothing will ever get printed.
+        TC_OP_STROKE:  can the printer print a hardware font
+                one stroke at a time?  (no current printers have this)
+        TC_CP_STROKE:  answer same as for TC_OP_STROKE.
+
+        TC_CR_90:  can printer produce fonts oriented in all 4
+                directions?  (MD_ROTATE_FONTS asks if printer can
+                produce fonts in both Portrait and Landscape orientations)
+        TC_CR_ANY: Can fonts be oriented at arbitrary angles?
+
+        TC_SF_X_YINDEP:  if printer can do scaling, can the X and X
+                scale factors be set independently?
+        TC_SA_DOUBLE:  can the printer scale fonts by a factor of 2?
+        TC_SA_INTEGER:  can the printer scale fonts by an integer factor?
+        TC_SA_CONTIN:  can the printer scale fonts by a NonInteger factor?
+
+        These attributes are also requested in Font Metrics - Driver Info 
+                menu.  Genlib will attempt to use one of the following
+                attributes only if it is specified here AND it is not
+                excluded in the Driver Info selection.
+
+        TC_EA_DOUBLE:  can Boldface
+        TC_IA_ABLE:     can Italicize
+        TC_UA_ABLE:     can underline
+        TC_SO_ABLE:     can strikeout
+        TC_RA_ABLE:     can print Raster Fonts
+        TC_VA_ABLE:     can print Vector Fonts
+
+
+At this point press [OK] to return to blank screen
+
+and click Menu Item "Table File".
+
+Click on Resolution.
+
+Display Format: this determines what format the resolution is presented
+        to the user in the print manager and the Control Panel dialog 
+        boxes.  the X value is always presented first.
+
+Scale Factors: Enter these in DPI not in the format described in
+        the GPC.
+
+these two parameters define how the graphics data 
+  is formatted.  If one byte of data results in a single row
+  of dots, set both = 1.  If one byte of data produces 8 rows
+  with one dot per row, set both equal to 8.  If interlacing
+  is used set sNPins = 2 * sPinsPerPass.
+
+        sNPins:  
+        sPinsPerPass:
+
+sTextYOffset:
+
+Mechanical Data Compression:
+  Instead of sending 100 bytes of null data, another way to
+  produce 800 white pixels would be to send an X movement
+  command telling the printhead to advance 800 pixels.
+  This is referred to as Mechanical Data Compression and
+  can be used regardless if your printer supports Data Compression
+  Formats like TIFF.
+
+  As a general rule printers with moveable printheads like
+  dot matrix or inkjet printers benefit from Mechanical Data Compression
+  whereas  Laser printers do not.
+
+  In the fBlockOut menu SET the three flags:
+        RES_BO_LEADING_BLNKS
+        RES_BO_TRAILING_BLNKS
+        RES_BO_ENCLOSED_BLNKS
+  for printers with moveable printheads
+
+  and CLEAR them for laser printers.
+  There may be exceptions, but this is generally a good choice.
+
+There is some overhead involved performing the Mechcanical Data
+Compression.  This next parameter lets you specify how large
+the blank space should be before invoking the Data Compression.
+
+sMinBlankSkip:  select a value which is about 2 times the
+        number of bytes it takes to issue commands to exit
+        graphics mode, issue the X movement command and re-enter
+        graphics mode.
+
+sSpotDiameter:  only integer currently supported.
+
+
+
+The GPC spec under RESOLUTION structure  provides enough
+information to enable you to fill out the remaining fields.
+(or you may cut and paste the text right here!)
+
+
+SelectResolution:
+
+BeginGraphics:
+
+
+TABLE FILE - PAPER  SIZE:
+
+
+Determine the Paper Sizes that your
+minidriver shall support.
+
+You may define several fixed paper sizes and
+one User Defined  paper size.
+The user defined paper size allows the user to specify an
+   arbitrary paper size within the limits set in Model Data.
+
+Unitool has predefined several commonly used paper sizes
+and  the UserDefined size.
+
+To create definitions for other paper sizes click on 
+        [Driver Defined]
+        enter the name you wish to use to refer to the size.
+        enter the Physical width and height in Master units.
+
+        Click on [Add New]  and  [OK]
+
+        The scrolling list contains names of all predefined sizes
+        and Driver Defined sizes.  Clicking on a Driver Defined size
+        and then [Edit] allows you to edit the definition.
+
+
+fGeneral flags:
+   PS_ROTATE:  present dimensions of paper to application in reverse order.
+                swapping X and Y dimensions.  This option permits
+                applications which cannot recognize new paper sizes,
+                to print envelopes horizontally, even if the envelope
+                was defined to be vertical.  If you set this bit,
+                you will probably need to set PS_SUGGEST_LNDSCP.
+   PS_SUGGEST_LNDSCP:   note that although the application always expects
+        a text line to be printed parallel to the X axis, 
+        In reality, in the printers default mode, the text output 
+        by the printer may be oriented parallel to either axis.
+        To ensure that the text is output parallel to the X axis, this flag
+        may need to be set.
+   PS_CENTER:  ignore
+   PS_EJECTFF:  leave unchecked unless printer refuses to advance to
+        the next page.
+
+fPaperType:  see GPC. basically, check the ONE box which is most
+        appropriate.
+
+Unprintable Regions:  Specify the width of each margin in Master Units
+        Eg: if the margins are 1 inch on all sides, all four numbers will
+        be identical.
+        -1 specifies the paper size has no effect on the
+        size of the unprintable margins.  See GPC - "Calculating
+        Printable Regions" for formula used to calculate contributions 
+        to the margin size from various sources.
+
+Cursor Origin:  (portrait and landscape mode)
+        sets position of Cursor cooridinate origin relative
+        to physical page coordinate origin.  Leave at (0, 0) 
+        unless you have specific reasons.  
+
+TABLE FILE - PAPER SOURCES:
+
+Paper Source: give each paper source a descriptive name.
+  a set of predefined names has been supplied.  Checking the
+  box next to the name enables that paper source.  
+  Use [Previous] and [Next] to move to different names.
+  Use [Driver defined]  to define additional names.
+
+
+[driver defined]: click here to define a new paper source.
+  just fill in the name of the paper source press
+  [add new]  and  [OK].
+
+fGeneral flags:
+   PS_EJECTFF:  see corresponding flag under PaperSizes.
+
+fPaperType:  see GPC. basically, check all boxes which apply.
+
+Unprintable Regions: specify size of region in master units.
+
+
+
+TABLE FILE - PAPER DESTINATIONS:
+   use [driver Defined] to create a name for
+        this paper destination   
+        followed by [Add New]  and  [OK]
+
+   check the box to enable this paper destination
+        and  enter the command used to select this destination.
+
+Bugs:  no Paper Destinations can be added.
+
+
+TABLE FILE - TEXT QUALITY:
+
+name: give each TEXT QUALITY  a descriptive name.
+  a set of predefined names has been supplied.  Checking the
+  box next to the name enables that Text Quality.
+  Use [Previous] and [Next] to move to different names.
+  Use [Driver defined]  to define additional names.
+
+
+[driver defined]: click here to define a new Text Quality.
+  just fill in the name of the Text Quality, press
+  [add new]  and  [OK].
+
+fGeneral flags:
+   Do nothing here.
+
+Bugs:  no Driver Defined  Text Qualities can be added.
+
+
+TABLE  FILE - COMPRESSION TYPE:
+        Fully self explainatory.
+
+
+TABLE  FILE - FontCartridges:
+   used to enumerate the Non-resident fonts supplied with
+   external font cartridges.
+
+   Unitool obtains a list of fonts from the list supplied in
+   the RC file.  So you must have previously created the font files
+   and declared them in the RC file.  See 'Mini-Driver Creation Notes'.
+
+A description of the commands is in the GPC spec under the corresponding
+headings: ie Pagecontrol, Cursormove, Fontsimulation, etc.   
+
+TABLE  FILE - PAGECONTROL 
+   Max Num of Copies:
+   Determine the order in which commands should be sent to the printer.
+        use -1 to indicate unused command.
+        number the command order consecutively from 1 to n.
+
+   The add, next and previous keys allow you to define several command
+        sets for several different but somewhat related printers.
+
+   The model data fields allow you to select the command set used.
+
+
+Unincorporated Answers:
+
+RES_DM_LEFT_BOUND:  set this bit if the printer can print graphics
+  starting at the current cursor position.  Some printers insist
+  on always beginning a scanline from the leftmost position.
+
+ vertical duplex binding: double sided printing by flipping the page
+        end over end.
+ horizontal duplex binding: double sided printing by flipping the page
+        as you would a book.
+
+  Commands: if you dont have such a command, leave it blank.
+  If a command requires two parameters like an XY movement,
+  it is assumed that the X parameter is given first.  The same
+  command descriptor applies to both.  This is some what flakey as
+  it is rare for the X limits to be the same as the Y limits.
+
+  
+rgoi arrays:
+  
+
+
+Specifying printer control sequences: (is the syntax exactly as
+        that used by printf()?  for example  \033 is escape?
+        any deviations should be noted.
+
+        and in printf any %d has a corresponding variable.  Where is
+        this variable or value specified?
+
+        I don't know what command CM_OCD_XM_RELLEFT is.)
+       
+-------------------------------------------------------------------
+
+other communications:
+
+Peter, please add this to your document.
+
+| >2) Is there a way to add text to a resolution? I have two commands which
+| >        do a certain resolution. One of them is faster (by way of skipping
+| >        every other dot). Can I have two entries in the resolution table
+| >        where one has the words HIGH SPEED after it or do I need to     
+| >        choose which command to implement?
+| 
+| When you say 'add text', I am assuming you mean displaying a string
+| that says "X x Y DPI (HIGH SPEED)".  Since skipping every other dot
+| is effectivly cutting your 'real' (ie how many dots really go on the page)
+| resolution in half, I'd probably recommend only supporting modes
+| that do print consecutive dots.  If you must support one that doesn't,
+| there is a bit in fBlockOut that must be set to incicate this.
+| (RES_BO_NO_ADJACENT)
+
+Valorie is correct in that you can have two separate resolutions structures
+in the resolution tables. - One that has the string %d X %d (Draft)
+and another says %d X %d (Proof).  Each will have different commands.
+Neither should have the RES_BO_NO_ADJACENT bit set.
+
+RES_BO_NO_ADJACENT is used when the hardware cannot physically print
+every dot and the driver must turn off every other dot manually to
+avoid over-heating the print head.  For this kind of printer there is
+usually only one command and there is no choice.  Notice that it still
+has the higher resolution, but no consecutive dots are printed.
+
+Lin
+
+| >From ericbi Tue Nov 13 09:08:24 1990
+| To: valorieo
+| Cc: ericbi terryt
+| Subject: Re: novice questions #1
+| Date: Tue Nov 13 09:06:37 1990
+| 
+| >1) What is the relationship between Master Units and the units used in
+| >        fields like resolution? I know that Master Units are the
+| >        LCD, but how do I convert from what the manual says is dpi
+| >        and what the Master Units are? Are the Master Units units/inch (UPI)
+| >        and my conversion just (DPI/UPI)*measurement?
+| 
+| For RESOLUTION, you just enter the DPI values in the editboxes, gentool
+| does the conversion for you.  It will warn you if it can't convert the DPI
+| to be expressed in terms of master units.  For other commands (ie the
+| EXTCD portion) in the "Units (/)" box, enter whatever the MU must be
+| divided by to get units for that command.  Example: MU = 1/720", command
+| needs 1/120", Units (/) = 6 (720/6 = 120).
+| 
+| >
+| >2) Is there a way to add text to a resolution? I have two commands which
+| >        do a certain resolution. One of them is faster (by way of skipping
+| >        every other dot). Can I have two entries in the resolution table
+| >        where one has the words HIGH SPEED after it or do I need to     
+| >        choose which command to implement?
+| 
+| When you say 'add text', I am assuming you mean displaying a string
+| that says "X x Y DPI (HIGH SPEED)".  Since skipping every other dot
+| is effectivly cutting your 'real' (ie how many dots really go on the page)
+| resolution in half, I'd probably recommend only supporting modes
+| that do print consecutive dots.  If you must support one that doesn't,
+| there is a bit in fBlockOut that must be set to incicate this.
+| (RES_BO_NO_ADJACENT)
+| 
+| >
+| >3) Why do I clear to select fonts for my driver or is it that I select fonts
+| >        to clear them for my driver or is it... For Unitool, would it be
+| >        possible to make it "select fonts you wish active for this model"?
+| >
+| 
+| Confusing UI (terry already pointed this out), where they are 'white'
+| (not selected) they are enabled (supported by the printer).  Where they
+| are black/selected, they are disabled.  This will cleared up in the next
+| unitool revision.
+| 
+| Hope that helps,
+| -eric
+| 
+
+####################################################### 52
+From lins Wed Nov 14 09:44:29 1990
+To: terryt valorieo
+Cc: ericbi lins peterwo zhanw
+Subject: RE: Novice Questions #2
+Date: Wed Nov 14 09:38:15 1990
+
+
+You should not be using gentool to do new developments.  I hope
+you are asking these questions because you are trying to bring
+an old driver over from genlib format to unidrv format.
+
+| Here is the next list. All these questions apply to resolutions under
+| Gentool, not Unitool.
+| 
+| 1) What is Gamma and why does it change? How do I know when to change it?
+
+That is the problem with the old GPC spec.  Gamma is how much to
+lighten the ink.  Due to different dithering algorithm, gamma number
+changes.  In Unitool you only have to enter the spot diamenter and unidrv
+will calculate the gamma factor for you.  Spot diameter is dependent
+dependent on the resolution but independent of dithering method.
+
+| 2) How do I know when to change dithering? Is there some list somewhere
+|         that lists what number goes with which type of dithering
+|         (i.e. what number is equivilent to UniTool's RES_DB_DISPERSED,
+|         RES_DB_CLUSTERED and RES_DB_RANDOM)?
+
+Alway check RES_DB_DISPERSED.  Check RES_DB_CLUSTERED only if you
+are 180DPI or better in resolution.
+
+| 3) What does FNF_DM_RT map to in the UniTool spec? I've got the others
+|         figured out and the lone UniTool item left is RES_DM_CALLBACK
+|         but I don't understand what RT stands for to map to CALLBACK.
+Never check RES_DM_CALLBACK.  It is for future compatibility.  It is
+not supported in unidrv.  i.e. we do not support call back dump methods.
+FNF_DM_RT corresponds to MD_ROTATE_RASTER in the model data section.
+
+| 3a) Under UniTool, how do I know that I should use the driver to implement
+|         dump? Do I check off the RES_DM_CALLBACK whenever I am implementing
+|         any resolution so that windows can always download bitmaps?
+
+No.  Never check RES_DM_CALLBACK.  How do you expect to download bitmap
+by checking this bit?
+
+This has nothing to do with downloading bitmap.  I don't understand
+your question.
+
+| 4) How do I find the number that goes into the IDS string ID? It's the
+|         same for all resolutions in the starm9 driver; is that just
+|         a default?
+This goes away in unitool.  You don't have to worry about assinging
+IDS numbers.
+
+In gentool it corresponds to the string id in your rc file.
+In Resolution data it is the formatting string.  Since most formatting
+strings are the same for the same minidriver it is the same id.
+If you want to display too different strings like %d x %d (Proof)
+v.s. %d x %d (Draft) then they would have two different string id values.
+
+Again, do not use gentool - start using unitool.
+
+
+Lin
+
+
+

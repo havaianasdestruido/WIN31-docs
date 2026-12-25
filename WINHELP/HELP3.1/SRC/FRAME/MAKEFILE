@@ -1,0 +1,190 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989-1990.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for FileSystem Manager
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#		     Updated to new makefile system 26-Feb-1990 LeoN
+# 25-Jun-1990 RussPJ  Everything depends on environ to get
+#                     those common includes.
+# 25-Jan-1991 DavidFe   Added Mac build targets
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: frame.def
+!ENDIF
+
+# FRAMEOBJ_WIN - object files which make up the windows frame
+# FRAMEOBJ_OS2 - object files which make up the os2 frame
+#
+FRAMEOBJ_WIN	= $(WINLIBDIR)\frbitmap.obj\
+		  $(WINLIBDIR)\frcheck.obj\
+		  $(WINLIBDIR)\frcomm.obj\
+		  $(WINLIBDIR)\frconv.obj\
+		  $(WINLIBDIR)\frextern.obj\
+		  $(WINLIBDIR)\frexport.obj\
+		  $(WINLIBDIR)\frfc.obj\
+		  $(WINLIBDIR)\frhot.obj\
+		  $(WINLIBDIR)\frlayout.obj\
+		  $(WINLIBDIR)\frlist.obj\
+		  $(WINLIBDIR)\frmisc.obj\
+                  $(WINLIBDIR)\frob.obj\
+                  $(WINLIBDIR)\frpal.obj\
+		  $(WINLIBDIR)\frparagp.obj\
+                  $(WINLIBDIR)\frsrch.obj\
+                  $(WINLIBDIR)\frawhide.obj\
+      $(WINLIBDIR)\frcr.obj\
+		  $(WINLIBDIR)\frwin.obj
+
+FRAMEOBJ_OS2    = $(OS2LIBDIR)\frconv.obj $(OS2LIBDIR)\frcheck.obj $(OS2LIBDIR)\frcr.obj
+
+FRAMEOBJ_MAC    = $(FRAMEOBJ_WIN:winlib=maclib)
+
+!IFDEF PROJECT
+# targets
+#
+frame.def:  frame
+
+!IF !$(MAC)
+# win and os2 setup
+frame:  frame.win frame.os2
+!ELSE
+# mac setup
+frame:  frame.mac
+!ENDIF
+
+frame.win:  environ $(WINLIBDIR)\frame.lib
+frame.os2:  environ $(OS2LIBDIR)\frame.lib
+frame.mac:  environ $(MACLIBDIR)\frame.lib
+
+$(WINLIBDIR)\frame.lib: $(FRAMEOBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(OS2LIBDIR)\frame.lib: $(FRAMEOBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\frame.lib:: $(FRAMEOBJ_MAC)
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(FRAMEmac) >> $(HELPDIR)\makefile.lst
+
+$(MACLIBDIR)\frame.lib:: $(FRAME)\frbitmap.h $(FRAME)\frcomm.h \
+                         $(FRAME)\frexport.h $(FRAME)\frextern.h \
+                         $(FRAME)\frfc.h     $(FRAME)\frlayout.h \
+                         $(FRAME)\frmisc.h   $(FRAME)\frob.h \
+                         $(FRAME)\frparagp.h $(FRAME)\frtypes.h \
+                         $(FRAME)\frawhide.h $(FRAME)\frbitmap.h \
+                         $(FRAME)\frsrch.h \
+                         $(FRAME)\frpal.h \
+                         $(FRAME)\frwin.h \
+                         $(FRAME)\frhot.h
+        ! echo $? >> $(HELPDIR)\copy.lst
+
+# object file dependencies & non-standard build commands
+#
+$(FRAMEOBJ_WIN):    h_anno.win h_assert.win h_bitmap.win h_cursor.win \
+		    h_de.win h_fcm.win h_font.win h_frame.win h_frchck.win \
+		    h_frconv.win h_list.win h_llfile.win h_mem.win h_nav.win \
+		    h_objcts.win h_rc.win h_sgl.win h_txtout.win \
+		    $(FRAME)\frbitmap.h $(FRAME)\frcomm.h \
+		    $(FRAME)\frexport.h $(FRAME)\frextern.h $(FRAME)\frfc.h \
+		    $(FRAME)\frlayout.h $(FRAME)\frmisc.h $(FRAME)\frob.h \
+        $(FRAME)\frparagp.h $(FRAME)\frtypes.h $(FRAME)\frawhide.h
+
+$(FRAMEOBJ_OS2):    h_assert.os2 h_de.os2 h_frchck.os2 h_frconv.os2 \
+		    h_mem.os2 h_objcts.os2
+
+$(FRAMEOBJ_MAC):    h_anno.mac h_assert.mac h_bitmap.mac h_cursor.mac \
+                    h_de.mac h_fcm.mac h_font.mac h_frame.mac h_frchck.mac \
+                    h_frconv.mac h_list.mac h_llfile.mac h_mem.mac h_nav.mac \
+                    h_objcts.mac h_rc.mac h_sgl.mac h_txtout.mac \
+		    $(FRAME)\frbitmap.h $(FRAME)\frcomm.h \
+		    $(FRAME)\frexport.h $(FRAME)\frextern.h $(FRAME)\frfc.h \
+		    $(FRAME)\frlayout.h $(FRAME)\frmisc.h $(FRAME)\frob.h \
+        $(FRAME)\frparagp.h $(FRAME)\frtypes.h $(FRAME)\frawhide.h
+
+!ENDIF
+
+# inference rules
+#
+{$(FRAME)}.c{$(WINLIBDIR)}.obj:
+	cd $(FRAME)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(FRAME)}.c{$(OS2LIBDIR)}.obj:
+	cd $(FRAME)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+{$(FRAME)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(FRAMEmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+
+!IFDEF CLEAN
+# cleaning target
+#
+frame.def:  frame.cln
+
+frame.cln:
+    -$(COMSPEC) /c <<frmclean.$(BAT)
+del $(FRAMEOBJ_WIN: =^
+del )
+del $(FRAMEOBJ_OS2: =^
+del )
+del $(WINLIBDIR)\frame.lib
+del $(OS2LIBDIR)\frame.lib
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+frame.def:  frame.tls
+
+frame.tls:
+	@echo frame: no frame tools
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+frame.def:  frame.tst
+
+frame.tst:
+	@echo frame: currently no frame tests
+!ENDIF

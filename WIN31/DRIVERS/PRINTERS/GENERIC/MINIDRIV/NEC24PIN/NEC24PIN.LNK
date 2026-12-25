@@ -1,0 +1,5 @@
+minidriv NEC24PIN
+nec24pin.exe/ALIGN:16
+nec24pin.map/map
+slibcew libw /NOD
+NEC24PIN.def

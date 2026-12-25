@@ -1,0 +1,20 @@
+NAME	QA
+
+DESCRIPTION 'Template Microsoft Windows Application'
+
+STUB	'WINSTUB.EXE'
+EXETYPE WINDOWS
+
+CODE	MOVEABLE
+DATA	MOVEABLE MULTIPLE
+
+HEAPSIZE  1024
+STACKSIZE 4096
+
+EXPORTS
+   AppWndProc	@2
+   AppAbout	@3
+   fnTextDlg	@4
+   DlgfnOpen	@9
+
+   rtfWndProc

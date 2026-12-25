@@ -1,0 +1,66 @@
+# sample make file for building EGA grabber for Windows/386
+
+# comment this definition out with a "#", if building a non-debugging version
+Debug=-DDEBUG
+
+.asm.obj:
+	masm5 -w2 -Mx -t $(Debug) -I. -I..\include -p .\$*.asm;
+
+grabber.lib: grabber.def
+	implib grabber.lib grabber.def
+
+grabber.res: grabber.rc
+	rc /r $*.rc
+
+ega.obj: ega.asm  ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc ..\include\int2fapi.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+egagrab.obj: egagrab.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc ..\include\int2fapi.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+egagrfx.obj: egagrfx.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+egamisc.obj: egamisc.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc ..\include\int2fapi.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+egasel.obj: egasel.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc ..\include\int2fapi.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+egatext.obj: egatext.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+egautil.obj: egautil.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+ega.gr3: ega.obj egagrfx.obj egatext.obj egautil.obj egasel.obj \
+	egagrab.obj egamisc.obj grabber.def grabber.res
+	link4 ega.obj egagrfx.obj egatext.obj egautil.obj egasel.obj \
+	egagrab.obj egamisc.obj/MAP,ega.gr3,ega.map,slibw /NOD,grabber.def
+	rc grabber.res ega.gr3
+	copy ega.map grabber.map
+	mapsym grabber
+	copy grabber.sym ega.sym
+	del grabber.map
+	del grabber.sym

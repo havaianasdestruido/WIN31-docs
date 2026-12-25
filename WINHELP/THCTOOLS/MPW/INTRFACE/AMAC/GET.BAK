@@ -1,0 +1,4 @@
+sc copy -l ":::mpw:interfaces:astructmacs:FlowCtlMacs.a" FlowCtl.a
+sc copy -l ":::mpw:interfaces:astructmacs:ProgStrucMacs.a" ProgStrc.a
+sc copy -l ":::mpw:interfaces:astructmacs:Sample.a" Sample.a
+sc copy -l ":::mpw:interfaces:astructmacs:Sample.r" Sample.r

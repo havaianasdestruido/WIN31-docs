@@ -1,0 +1,139 @@
+#include <mindrvrc.h>
+#include "nec24pin.rcv"
+
+1      RC_TABLES   PRELOAD MOVEABLE         NEC24PIN.GPC
+
+1      RC_FONT     LOADONCALL DISCARDABLE  S1_ITLBP.PFM
+2      RC_FONT     LOADONCALL DISCARDABLE  S2_ITLBP.PFM
+3      RC_FONT     LOADONCALL DISCARDABLE  S1_COU15.PFM
+4      RC_FONT     LOADONCALL DISCARDABLE  S2_COU15.PFM
+5      RC_FONT     LOADONCALL DISCARDABLE  S1_CO10L.PFM
+6      RC_FONT     LOADONCALL DISCARDABLE  S2_CO10L.PFM
+7      RC_FONT     LOADONCALL DISCARDABLE  S1_CO12L.PFM
+8      RC_FONT     LOADONCALL DISCARDABLE  S2_CO12L.PFM
+9      RC_FONT     LOADONCALL DISCARDABLE  S1_HEL10.PFM
+10     RC_FONT     LOADONCALL DISCARDABLE  S2_HEL10.PFM
+11     RC_FONT     LOADONCALL DISCARDABLE  S1_HEL18.PFM
+12     RC_FONT     LOADONCALL DISCARDABLE  S2_HEL24.PFM
+13     RC_FONT     LOADONCALL DISCARDABLE  S3_HELAS.PFM
+14     RC_FONT     LOADONCALL DISCARDABLE  S1_HMATH.PFM
+15     RC_FONT     LOADONCALL DISCARDABLE  S2_HMATH.PFM
+16     RC_FONT     LOADONCALL DISCARDABLE  S1_BK10.PFM
+17     RC_FONT     LOADONCALL DISCARDABLE  S2_BK18.PFM
+18     RC_FONT     LOADONCALL DISCARDABLE  S3_BK24.PFM
+19     RC_FONT     LOADONCALL DISCARDABLE  S1_SOU10.PFM
+20     RC_FONT     LOADONCALL DISCARDABLE  S2_SOU10.PFM
+21     RC_FONT     LOADONCALL DISCARDABLE  S3_LGO5.PFM
+22     RC_FONT     LOADONCALL DISCARDABLE  S1_LGO10.PFM
+23     RC_FONT     LOADONCALL DISCARDABLE  S1_LGO12.PFM
+24     RC_FONT     LOADONCALL DISCARDABLE  S2_LGO12.PFM
+25     RC_FONT     LOADONCALL DISCARDABLE  S1_LGO15.PFM
+26     RC_FONT     LOADONCALL DISCARDABLE  S2_LGO15.PFM
+27     RC_FONT     LOADONCALL DISCARDABLE  S1_OCRA.PFM
+28     RC_FONT     LOADONCALL DISCARDABLE  S2_OCRA.PFM
+29     RC_FONT     LOADONCALL DISCARDABLE  S1_OCRB.PFM
+30     RC_FONT     LOADONCALL DISCARDABLE  S2_OCRB.PFM
+31     RC_FONT     LOADONCALL DISCARDABLE  S1_BAR10.PFM
+32     RC_FONT     LOADONCALL DISCARDABLE  S2_BAR10.PFM
+33     RC_FONT     LOADONCALL DISCARDABLE  S1_PE12.PFM
+34     RC_FONT     LOADONCALL DISCARDABLE  S2_PE12.PFM
+35     RC_FONT     LOADONCALL DISCARDABLE  S1_PE12W.PFM
+36     RC_FONT     LOADONCALL DISCARDABLE  S2_PE12W.PFM
+37     RC_FONT     LOADONCALL DISCARDABLE  S2_PIC10.PFM
+38     RC_FONT     LOADONCALL DISCARDABLE  S1_PIC10.PFM
+39     RC_FONT     LOADONCALL DISCARDABLE  S1_SFOC.PFM
+40     RC_FONT     LOADONCALL DISCARDABLE  S2_SFOC.PFM
+41     RC_FONT     LOADONCALL DISCARDABLE  S1_TIM10.PFM
+42     RC_FONT     LOADONCALL DISCARDABLE  S2_TIM10.PFM
+43     RC_FONT     LOADONCALL DISCARDABLE  S1_TIM18.PFM
+44     RC_FONT     LOADONCALL DISCARDABLE  S2_TIM24.PFM
+45     RC_FONT     LOADONCALL DISCARDABLE  S1_TIMAS.PFM
+46     RC_FONT     LOADONCALL DISCARDABLE  S1_TMATH.PFM
+47     RC_FONT     LOADONCALL DISCARDABLE  S2_TMATH.PFM
+48     RC_FONT     LOADONCALL DISCARDABLE  S1_UEBAR.PFM
+49     RC_FONT     LOADONCALL DISCARDABLE  S2_UEBAR.PFM
+50     RC_FONT     LOADONCALL DISCARDABLE  COUR6.PFM
+51     RC_FONT     LOADONCALL DISCARDABLE  COUR10.PFM
+52     RC_FONT     LOADONCALL DISCARDABLE  COUR12.PFM
+53     RC_FONT     LOADONCALL DISCARDABLE  COUR5.PFM
+54     RC_FONT     LOADONCALL DISCARDABLE  COUR7.PFM
+55     RC_FONT     LOADONCALL DISCARDABLE  COUR8.PFM
+56     RC_FONT     LOADONCALL DISCARDABLE  BPS10.PFM
+57     RC_FONT     LOADONCALL DISCARDABLE  COUR15.PFM
+58     RC_FONT     LOADONCALL DISCARDABLE  COUR17.PFM
+59     RC_FONT     LOADONCALL DISCARDABLE  COUR20.PFM
+60     RC_FONT     LOADONCALL DISCARDABLE  BPSE10.PFM
+61     RC_FONT     LOADONCALL DISCARDABLE  HELV10.PFM
+62     RC_FONT     LOADONCALL DISCARDABLE  SOUV10.PFM
+63     RC_FONT     LOADONCALL DISCARDABLE  PE12WP.PFM
+64     RC_FONT     LOADONCALL DISCARDABLE  TIM10.PFM
+65     RC_FONT     LOADONCALL DISCARDABLE  S3_BAR10.PFM
+66     RC_FONT     LOADONCALL DISCARDABLE  S4_UEBAR.PFM
+67     RC_FONT     LOADONCALL DISCARDABLE  S4_HMATH.PFM
+68     RC_FONT     LOADONCALL DISCARDABLE  SFOC10.PFM
+69     RC_FONT     LOADONCALL DISCARDABLE  OCRB10.PFM
+
+1      RC_TRANSTAB LOADONCALL MOVEABLE      NEC24XTA.CTT
+
+STRINGTABLE
+
+BEGIN
+       1                  "NEC Pinwriter P2200"
+       2                  "NEC Pinwriter CP6"
+       3                  "NEC Pinwriter CP7"
+       4                  "NEC Pinwriter P5200"
+       5                  "NEC Pinwriter P5300"
+       6                  "NEC Pinwriter P5XL"
+       7                  "NEC Pinwriter P9XL"
+       8                  "NEC Pinwriter P6"
+       9                  "NEC Pinwriter P7"
+       257                "%d x %d"
+       258                "Cut Sheet Feeder:Bin 1"
+       259                "Cut Sheet Feeder:Bin 2"
+       260                "S1:Bold Italic PS"
+       261                "S1:Letter Gothic 10/12/5 Pitch"
+       262                "S1:TIMES 18/24 Point"
+       263                "S1:Times Greek/Tech Math 10 PI"
+       264                "S2:Times Greek/Tech Math 10 PI"
+       265                "S1:UPC/EAN Bar Codes"
+       266                "S2:UPC/EAN Bar Codes"
+       267                "S2:Bold Italic PS"
+       268                "S1:Times 10 Point"
+       269                "S2:Times 10 Point"
+       270                "S1:Prestige Pica 10"
+       271                "S2:Prestige Pica 10"
+       272                "S1:Helvette 10 Point"
+       273                "S2:Helvette 10 Point"
+       274                "S1:Courier 15"
+       275                "S2:Courier 15"
+       276                "S1:Courier Light 10"
+       277                "S2:Courier Light 10"
+       278                "S2:Courier Light 12"
+       279                "S1:Courier Light 12"
+       280                "S1:Helvette Greek/Tech Math 10 PI"
+       281                "S2:Helvette Greek/Tech Math 10 PI"
+       282                "S1:ITC Souvenir 10"
+       283                "S2:ITC Souvenir 10"
+       284                "S1:Letter Gothic 12"
+       285                "S2:Letter Gothic 12"
+       286                "S1:Letter Gothic 15"
+       287                "S2:Letter Gothic 15"
+       288                "S1:OCR A"
+       289                "S2:OCR A"
+       290                "S1:OCR B"
+       291                "S2:OCR B"
+       292                "S1:OCR A/Bar Code 39"
+       293                "S2:OCR A/Bar Code 39"
+       294                "S1:Prestige Elite 12"
+       295                "S2:Prestige Elite 12"
+       296                "S1:Prestige Elite 12 WP"
+       297                "S2:Prestige Elite 12 WP"
+       298                "S1:Super Focus 10"
+       299                "S2:Super Focus 10"
+       300                "S1:Helvette 18/24 Point"
+       301                "S1:ITC Bookman 10/18/24 Point"
+       302                "S1:Bold Italic PS/Prestige Pica 10 Pitch"
+       303                "S1:Super Focus 10 Pitch/Let Gothic 15 Pit"
+       304                "S1:OCR-A/OCR-B/Bar Code 39/UPC-EAN"
+       305                "S1:Times/Helvette ASCII/Greek-Tech Math"
+END

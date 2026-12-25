@@ -1,0 +1,345 @@
+#include "spooler.h"
+#include "windows.h"
+#include "messages\usa\spooler.rcv"
+
+stringtable
+begin
+
+/***** SHOULD NOT BE LOCALIZED *****/
+
+	IDS_CLASS,      "PrintManager"
+
+	IDS_SECTION     "windows"
+	IDS_SPOOLER     "spooler"
+	IDS_PRIO        "priority"
+
+		/* name of the file port.  Don't change without changing
+		 * GDI-spool.c and WIN.INI[ports] to use the same file port
+		 */
+	IDS_FILEPORT    "file"
+
+		/* ORDER DEPENDANT */
+	IDS_YES         "yes"
+	IDS_NO          "no"
+
+		/* ORDER DEPENDANT */
+	IDS_PHIGH       "high"
+	IDS_PMEDIUM     "medium"
+	IDS_PLOW        "low"
+
+	IDS_ALERT       "inactivealert"
+	IDS_ALERTALWAYS "always"
+	IDS_ALERTFLASH  "flash"
+	IDS_ALERTIGNORE "ignore"
+
+#ifdef SWITCHBOX
+	IDS_WARN_SWITCH "WarnSwitch"
+#endif
+
+	IDS_DISPSIZE    "DisplaySize"
+	IDS_DISPTIME    "DisplayTime"
+
+	IDS_NETSPOOL    "netspool"
+	IDS_NETUPDATE   "netupdate"
+
+	IDS_WINDOWS     "windows"
+	IDS_DEVICES     "devices"
+	IDS_PORTS       "ports"
+	IDS_INTL        "intl"
+	IDS_WINDOW      "window"
+#ifdef JUMBO
+	IDS_QPKEYPREFIX "qp."
+#endif
+
+/***** STRINGS THAT MAY NEED TO BE LOCALIZED BELOW *****/
+
+	IDS_NAME,        "Print Manager"
+
+	IDS_NOPRINTER,   "There are no printers installed.\n\nUse Control Panel to install printers."
+	IDS_TERMINATE,   "Do you want to quit printing the document %1?"
+	IDS_TERMALL,     "Closing Print Manager will cancel all pending print jobs."
+	IDS_TEMPFILE,    "Cannot read the TEMP file created by Print Manager.\n\nThis file may be corrupted. Try reprinting the document."
+
+	IDS_MAXJOB,      "Cannot spool more than 100 jobs per port. Wait for another document to finish printing or cancel a job in the print queue."
+        // Take care, this one is almost at the maximum length.
+        IDS_COMMERROR,   "Print Manager cannot print to %1. The port settings may not match those required by your printer. Cancel the print job, or choose the Printers option in Control Panel or the Printer Setup command in Print Manager to specify the correct port settings."
+	IDS_OOP,         "The printer on %1 is out of paper or is not connected to your computer. Check the printer cable or network connection to make sure the printer is connected, or refresh the paper supply. Then resume the print queue."
+	IDS_DNS,         "The printer on %1 is offline or not selected. Make sure the printer is online or selected, and then resume the print queue."
+	IDS_TXTIMEOUT,   "The printer on %1 is not responding.\n\nCheck the printer or increase the Transmission Retry value in the Printers Connect dialog box, and then resume the print queue."
+	IDS_TOOMANYPORTS,"Windows does not support more than 16 ports. Use Notepad to edit the WIN.INI file and remove the unused ports from the [ports] section."
+	IDS_OUTOFDISK,	 "Not enough disk space to print %1. Delete any unwanted files from your disk, and then try printing the document again."
+	// IDS_OUTOFMEMORY, "Insufficient memory to print;\n\nclose idle applications and resume the print queue."
+	IDS_NOSPOOLER,	 "Print Manager has been disabled.\n\nChoose the Printers option in Control Panel to re-enable the Print Manager."
+        // This won't get formatted properly, take care to put in lots of "newlines".
+	IDS_RESOOM,      "Print Manager is out of memory. Quit any applications that you\nare not currently using, and then resume the print queue."
+#ifdef JUMBO
+	IDS_ALERTQPINITFAIL "The queue processor for port %1 could not be loaded."
+	IDS_QPTERMALL,	 "The printer is still recieving data, closing Print Manager will cancel this."
+#endif
+
+	COMM_OPEN,	 "%1 is being used by another application.\n\nWhen the application is finished with the port, resume the print queue."
+	COMM_SETTING,	 "The port settings on %1 do not match those required by your printer. Choose the Printers option in Control Panel or the Printer Setup command in Print Manager to specify the correct port settings."
+	COMM_HARDWARE,	 "%1 is not present on your computer. Choose the Printers option in Control Panel or the Printer Setup command in Print Manager to assign an installed port to you printer."
+	COMM_INVALIDPORT,"%1 is not a valid port. Choose the Connect button in the Printers dialog box to assign a valid port to your printer."
+
+	/* status strings */
+	IDS_SERVERPAUSE "Paused"
+	IDS_SERVEREOF   "Idle"
+	IDS_SERVERTEXT  "Printing"
+	IDS_SERVERSTALL "STALLED"
+	IDS_SERVERDIALOG "Waiting for Alert Response"
+	IDS_SERVERNETERR "NETWORK ERROR"
+	IDS_SERVERWAITING "Waiting for other queue"
+
+	/* main window button titles.
+	 * note that the keyboard interface is hard coded in order to 
+	 * simplify treatment of the ribbon buttons.
+	 */
+	IDS_PAUSEBTN    "&Pause"
+	IDS_RESUMEBTN   "&Resume"
+	IDS_ABORTBTN    "&Delete"
+    // These are the accelerators for the above stings - they should match
+    // the "underline" characters ie the ones with the &'s before them.
+    IDS_PAUSEACCELCHAR "P"
+    IDS_RESUMEACCELCHAR "R"
+    IDS_ABORTACCELCHAR "D"
+
+	/* string used to parse the intl section for time settings.  Note 
+	 * that US settings are the default. ORDER DEPENDANT.
+	 */
+	IDS_TIMEFORMAT  "intl@idate@0@itime@0@s1159@AM@s2359@PM@sDate@-@sTime@:"
+
+		/* format of server lines.  %1 replaced by printer name,
+		 * %2 by port, and %3 by the queue status
+		 */
+	IDS_SERVERFMT   "%1 on %2 [%3]"
+
+		/* status of jobs.  %1 replaced by percent complete,
+		 * and %2 by size of job
+		 */
+	IDS_SIZEFMT1    "%1%% of %2K"
+	IDS_SIZEFMT2    "%2K"
+
+	/* format strings for time and date conversion.  This is already
+	 * sensitive to the [intl] section.  NOTE: string id's are
+	 * somewhat order sensitive.
+	 */
+	IDS_MDY         " %1%4%2%4%3"
+	IDS_DMY         " %2%4%1%4%3"
+	IDS_YMD         " %3%4%1%4%2"
+	IDS_TIME24      "%1%2%3"
+	IDS_TIME24A     "%1%20%3"
+	IDS_TIME12      "%1%2%3 %4"
+	IDS_TIME12A     "%1%20%3 %4"
+	IDS_TIME12B     "12%2%3 %4"
+	IDS_TIME12C     "12%20%3 %4"
+
+	IDS_LISTTITLE   "%1 on %2"
+	IDS_LISTLINE    "%1\011%2 -\011%3K\011"     /* \011 is \t tab */
+
+	IDS_LOCALCOMMENT    "The %1 on %2 (Local) is %3"
+	IDS_REMOTECOMMENT   "The %1 on %4 (%2) is %3"
+	IDS_LOCALPRINTING   "%1 current on local %3 (%2)"
+	IDS_LOCALWAITING    "%1 waiting on local %3 (%2)"
+	IDS_REMOTESPOOLING  "Sending %1 to queue %4 via %3 (%2)"
+	IDS_REMOTEWAITING   "%1 waiting for queue %4 via %3 (%2)"
+
+	IDS_NETQUEUEEMPTY   "No jobs queued to network spooler"
+
+        IDS_WHOLEQUEUEDELETED "A port with jobs queued was removed (or the\nprinter assigned to the port was changed). These\njobs could not be printed and have been deleted."
+
+	/* internal errors, user should never see these but they are here in
+	 * case we do get an unexpected error return value
+	 */
+	IDS_NETERROR        "Net: No Error! (Internal Error)"
+	NET_MORE            "Net: More data (Internal Error)"
+	NET_POINTER         "Net: Pointer error (Internal Error)"
+	NET_VALUE           "Net: Value error (Internal Error)"
+	NET_BADCANCEL       "Net: Bad Cancel (Internal)"
+	NET_JOBID           "Net: Bad Job ID (Internal)"
+	NET_BFH             "Net: Bad file handle (Internal error)"
+	NET_COPIES          "Net: Can't set copies (Internal error)"
+	IDS_NETERROR+0x31   "Net: Open files still exist (Internal error)"
+	IDS_NETERROR+0x46   "Net: Queue already locked (Internal error)"
+
+	IDS_NETERROR+0x30   "Net: Not connected (Internal error)"
+	IDS_NETERROR+0x32   "Net: Bad network name (Internal error)"
+
+	/* user may encounter these
+	 */
+	NET_WINDOWS	    "Not enough memory or other system resource.\n\nQuit any applications you are not using, and then try again."
+	NET_OOM 	    "Not enough memory.\n\nQuit any applications you are not using, and then try again."
+
+	NET_NOTSUPP	    "The network does not support this function."
+
+        // These errors appear in the status box - there is only two lines though.
+	NET_ERROR	    "A general network error has occurred. \nTry again."
+	NET_PASSWORD	    "The password for the network is incorrect.\n\nUse the Networks option in Control Panel to specify the correct password."
+	NET_ACCESS	    "Access to the network printer is denied."
+
+	NET_BADUSER	"The network username is incorrect.\n\nUse the Networks option in Control Panel to specify the correct username."
+	NET_NOTRUNNING	"The network is not running or is not installed correctly. Check the network installation or start the network, and then try again."
+	NET_JNF		"The specified job is not in the network queue. The job may have finished printing or may have been removed by an administrator."
+	NET_JNH		"The specified job has not been queued. There may be an error in the network. Check the network server for a listing of the print queue."
+	NET_BUSY	"The network is too busy.\n\nTry again later."
+	NET_BADQ	"The print queue does not exist. The print queue may have been removed by an administrator."
+
+
+	IDS_QSTAT           "Active"        /* order dependant! */
+	IDS_QSTAT+1         "Paused"
+	IDS_QSTAT+2         "ERROR"
+	IDS_QSTAT+3         "Pending"
+	IDS_QSTAT+4         "Problem"
+
+	IDS_REMOTEJOB       "Job %4 (%1) %2 on %3"
+	IDS_REMJOBSTATUS+0  "is queued"             /* order dependant! */
+	IDS_REMJOBSTATUS+1  "is paused"
+	IDS_REMJOBSTATUS+2  "is spooling"
+	IDS_REMJOBSTATUS+3  "is printing"
+
+	IDS_NOHELPTITLE     "Print Manager Help"
+	IDS_NOHELPMSG       "Windows Help for Print Manager is not installed.\n\nEnsure that the Help application and the Print Manager Help file are installed correctly."
+
+	IDS_TITLEFMT        "\t%.100s"
+	IDS_PARMFMT         "\tParameters: %.100s"
+	IDS_NOTITLE         "(no title)"
+
+#ifdef SWITCHBOX
+        IDS_SWITCHWARN      "The printer '%1' is on a shared port.\n\nMake sure the port is assigned to this printer." 
+#endif
+
+end
+
+1L ICON PRELOAD    printman.ico
+
+#ifdef PRINT_ADMIN              /* strings for net-mode code */
+
+stringtable
+begin
+	/*  For formatting job count in queue display  */
+	IDS_A_ONEJOB            "1 job"
+	IDS_A_NJOBS             "%1 jobs"
+end
+
+#endif /* PRINT_ADMIN */
+
+IDB_PAUSECGA        bitmap  cgahand.bmp
+IDB_PAUSEEGA        bitmap  egahand.bmp
+IDB_PAUSEVGA        bitmap  vgahand.bmp
+IDB_PAUSE8514       bitmap  highhand.bmp
+IDB_PAUSEHUGE       bitmap  bighand.bmp
+
+IDB_PRINTCGA        bitmap  cgaprtr.bmp
+IDB_PRINTEGA        bitmap  egaprtr.bmp
+IDB_PRINTVGA        bitmap  vgaprtr.bmp
+IDB_PRINT8514       bitmap  highprtr.bmp
+IDB_PRINTHUGE       bitmap  bigprtr.bmp
+
+SPACCELS    ACCELERATORS    PRELOAD
+BEGIN
+    VK_F5,      UPDATE,         VIRTKEY
+END
+
+1L MENU PRELOAD
+begin
+    POPUP "&View"
+	begin
+	MENUITEM  "&Time/Date Sent",    SHOW_TIME
+	MENUITEM  "&Print File Size",   SHOW_SIZE
+	MENUITEM  SEPARATOR
+	MENUITEM  "&Refresh\tF5",               UPDATE
+	MENUITEM  SEPARATOR
+	MENUITEM  "&Selected Net Queue...",SHOW_QUEUE
+	MENUITEM  "&Other Net Queue...",SHOW_OTHER
+	MENUITEM  SEPARATOR
+	MENUITEM  "E&xit",              EXIT
+	end
+
+    POPUP "&Options"
+	begin
+	MENUITEM  "&Low Priority",      PRIORITY+2
+	MENUITEM  "&Medium Priority",   PRIORITY+1
+	MENUITEM  "&High Priority",     PRIORITY+0
+	MENUITEM  SEPARATOR
+	MENUITEM  "&Alert Always"       ALERT_ALWAYS
+	MENUITEM  "&Flash if Inactive"  ALERT_FLASH
+	MENUITEM  "&Ignore if Inactive" ALERT_IGNORE
+	MENUITEM  SEPARATOR
+#ifdef SWITCHBOX
+	MENUITEM  "&Warn Port Switch"    WARN_SWITCH
+	MENUITEM  SEPARATOR
+#endif
+	MENUITEM  "&Network Settings..."                NETWORK
+	MENUITEM  "Network &Connections..."     NETWK_CONNECTIONS
+	MENUITEM  SEPARATOR
+	MENUITEM  "&Printer Setup...",  PRT_SETUP
+#ifdef JUMBO
+        MENUITEM  "&Queue Processor...",  IDM_QP_SETUP
+#endif
+	end
+
+    POPUP "&Help"
+	begin
+	MENUITEM "&Contents",                   HELP_NDEX
+	MENUITEM "&Search for Help On...",      HELP_SEARCH
+	MENUITEM "&How to Use Help"             HELP_HELP
+	MENUITEM SEPARATOR
+	MENUITEM "&About Print Manager...",     ABOUT
+	end
+
+end
+
+
+#if 0
+
+SP_ABOUT dialog 12, 18, 199, 85
+CAPTION "About Print Manager"
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_DLGFRAME | WS_POPUP | WS_SYSMENU
+FONT 8 "MS Sans Serif"
+BEGIN
+	   CONTROL "Microsoft Windows", -1, "static", SS_CENTER | WS_GROUP | WS_CHILD, 0, 5, 197, 8
+	   CONTROL "Print Manager", -1, "static", SS_CENTER | WS_GROUP | WS_CHILD, 0, 16, 197, 8
+	   CONTROL "Version 3.0", -1, "static", SS_CENTER | WS_GROUP | WS_CHILD, 0, 34, 197, 8
+	   CONTROL "Copyright \251 1985-1990 Microsoft Corp.", -1, "static", SS_CENTER | WS_GROUP | WS_CHILD, 0, 47, 197, 9
+	   CONTROL "OK", IDCANCEL, "button", BS_DEFPUSHBUTTON | WS_GROUP | WS_TABSTOP | WS_CHILD, 79, 62, 38, 14
+	   CONTROL 1, -1, "static", SS_ICON | WS_GROUP | WS_CHILD, 30, 11, 16, 26
+END
+
+#endif
+
+SHOW_QUEUE dialog 30, 20, 254, 101
+CAPTION "<device> on <queue>"
+FONT 8 "MS Sans Serif"
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_DLGFRAME | WS_POPUP | WS_SYSMENU
+BEGIN
+	CONTROL "", IDD_LIST, "listbox", LBS_USETABSTOPS | LBS_NOTIFY | WS_BORDER | WS_VSCROLL | WS_CHILD, 3, 3, 200, 95
+	CONTROL "Close", IDOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 208, 6, 40, 14
+	CONTROL "&Help", IDD_HELP, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD | WS_GROUP, 208, 26, 40, 14
+END
+
+
+SHOW_OTHER dialog 30, 20, 206, 136
+CAPTION "Other Net Queue"
+FONT 8 "MS Sans Serif"
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_DLGFRAME | WS_POPUP | WS_SYSMENU
+BEGIN
+   CONTROL "&Network Queue:", 104, "static", SS_RIGHT | WS_CHILD, 5, 103, 60, 10
+   CONTROL "", IDD_QUEUE, "edit", ES_LEFT | ES_AUTOHSCROLL | WS_BORDER | WS_TABSTOP | WS_CHILD, 74, 102, 129, 12
+   CONTROL "&View", IDOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 45, 118, 35, 14
+   CONTROL "&Help", IDD_HELP, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD | WS_GROUP, 85, 118, 35, 14
+   CONTROL "Close", IDCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 125 , 118, 35, 14
+   CONTROL "", IDD_LIST, "listbox", LBS_USETABSTOPS | LBS_NOTIFY | WS_BORDER | WS_VSCROLL | WS_CHILD, 3, 3, 200, 95
+END
+
+
+NETWORK dialog 90, 70, 150, 63
+CAPTION "Network Options"
+FONT 8 "MS Sans Serif"
+STYLE WS_BORDER | DS_MODALFRAME | WS_CAPTION | WS_DLGFRAME | WS_POPUP | WS_SYSMENU
+BEGIN
+	CONTROL "&Update Network Display", IDD_NETUPDATE, "button", BS_CHECKBOX | WS_TABSTOP | WS_CHILD, 5, 10, 99, 10
+	CONTROL "&Print Net Jobs Direct", IDD_NETSPOOL, "button", BS_CHECKBOX | WS_TABSTOP | WS_CHILD, 5, 22, 99, 10
+	CONTROL "OK", 1, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD | WS_GROUP, 105, 6, 40, 14
+	CONTROL "Cancel", 2, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD | WS_GROUP, 105 23, 40, 14
+	CONTROL "&Help", IDD_HELP, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD | WS_GROUP, 105, 43, 40, 14
+END

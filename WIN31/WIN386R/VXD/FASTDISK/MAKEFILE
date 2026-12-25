@@ -1,0 +1,55 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VHD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	 = FASTDISK
+DDB_NAME = VHD
+VERSION  = 3.00
+STUB	  = STUB\FDDOSDEV.EXE
+
+total:	stub\fddosdev.exe all
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+stub\fddosdev.obj: $(ROOT)\include\Int2FAPI.Inc stub\fddosdev.asm
+	cd stub
+	masm5 -I..\$(ROOT)\include fddosdev;
+	cd ..
+
+stub\fddosdev.exe: stub\fddosdev.obj
+	cd stub
+	link fddosdev;
+	cd ..
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+fastdisk.obj fastdisk.lst: fastdisk.asm fastdisk.inc ..\..\include/vhd.inc \
+	 ..\..\include/debug.inc ..\..\include/vtd.inc ..\..\include/vpicd.inc \
+	 ..\..\include/vmm.inc
+
+int13.obj int13.lst: int13.asm fastdisk.inc ..\..\include/vhd.inc \
+	 ..\..\include/debug.inc ..\..\include/vtd.inc ..\..\include/vpicd.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  fastdisk.obj int13.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\FASTDISK.386: FASTDISK.def version  STUB\FDDOSDEV.EXE $(OBJS)
+        $(LINK) @<<
+fastdisk.obj+int13.obj
+$(ROOT)\FASTDISK.386 $(LFLAGS)
+FASTDISK.map
+
+FASTDISK.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\FASTDISK.386

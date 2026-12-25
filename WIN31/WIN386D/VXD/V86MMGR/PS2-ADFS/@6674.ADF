@@ -1,0 +1,11 @@
+AdapterID 06674h
+
+AdapterName "DayStar LocalTalk/MCA AppleTalk Adapter - DayStar Digital"
+
+NumBytes 4
+
+fixedresources
+	pos[0]=xxxx1001b
+	pos[1]=01000000b
+	pos[2]=00000011b
+	pos[3]=XXXX1010b

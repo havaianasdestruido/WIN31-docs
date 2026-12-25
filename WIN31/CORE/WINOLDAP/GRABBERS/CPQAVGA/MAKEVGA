@@ -1,0 +1,72 @@
+# sample make file for building VGA grabber for Windows/386
+
+# comment this definition out with a "#", if building a non-debugging version
+Debug=-DDEBUG
+
+all: grabber.lib grabber.res vga.gr3
+
+grabber.lib: grabber.def
+	implib grabber.lib grabber.def
+
+grabber.res: grabber.rc
+	rc /r $*.rc
+
+vga.obj: ega.asm  ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc ..\include\int2fapi.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+	masm5 -w2 -Mx -t $(Debug) -DVGA -I. -I..\include -p ega.asm, vga.obj;
+
+vgagrab.obj: egagrab.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc ..\include\int2fapi.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+	masm5 -w2 -Mx -t $(Debug) -DVGA -I. -I..\include -p egagrab.asm, vgagrab.obj;
+
+vgagrfx.obj: egagrfx.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+	masm5 -w2 -Mx -t $(Debug) -DVGA -I. -I..\include -p egagrfx.asm, vgagrfx.obj;
+
+vgamisc.obj: egamisc.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc ..\include\int2fapi.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+	masm5 -w2 -Mx -t $(Debug) -DVGA -I. -I..\include -p egamisc.asm, vgamisc.obj;
+
+vgasel.obj: egasel.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc ..\include\int2fapi.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+	masm5 -w2 -Mx -t $(Debug) -DVGA -I. -I..\include -p egasel.asm, vgasel.obj;
+
+vgatext.obj: egatext.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+	masm5 -w2 -Mx -t $(Debug) -DVGA -I. -I..\include -p egatext.asm, vgatext.obj;
+
+vgautil.obj: egautil.asm ega.inc grabmac.inc ..\include\vmdaega.inc \
+	 grabpnt.inc ..\include\statusfl.inc \
+	 ..\include\selectio.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+	masm5 -w2 -Mx -t $(Debug) -DVGA -I. -I..\include -p egautil.asm, vgautil.obj;
+
+vga.gr3: vga.obj vgagrfx.obj vgatext.obj vgautil.obj vgasel.obj \
+	vgagrab.obj vgamisc.obj grabber.def grabber.res
+	link4 vga.obj vgagrfx.obj vgatext.obj vgautil.obj vgasel.obj \
+	vgagrab.obj vgamisc.obj/MAP,vga.gr3,vga.map,slibw /NOD,grabber.def
+	rc grabber.res vga.gr3
+	copy vga.map grabber.map
+	mapsym grabber
+	copy grabber.sym vga.sym
+	del grabber.map
+	del grabber.sym

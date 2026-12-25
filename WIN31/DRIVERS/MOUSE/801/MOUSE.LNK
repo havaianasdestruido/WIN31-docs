@@ -1,0 +1,8 @@
+mouse interupt ser8250 +
+inport bus8255 ps2 +
+int33h function crvnames +
+init applet power
+mouse.drv
+mouse/map/al:16
+kernel system /NOD
+mouse.def

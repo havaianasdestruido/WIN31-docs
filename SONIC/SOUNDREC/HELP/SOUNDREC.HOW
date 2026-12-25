@@ -1,0 +1,210 @@
+{\rtf1\ansi \deff0{\fonttbl{\f0\froman Tms Rmn;}{\f1\fdecor Symbol;}{\f2\fswiss Helv;}{\f3\fswiss Chicago;}{\f4\froman New York;}{\f5\fswiss Geneva;}{\f6\fmodern Monaco;}{\f7\froman Times;}{\f8\fswiss Helvetica;}{\f9\fmodern Courier;}}
+{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;}{\stylesheet{\s242\li120\sl-240\tqc\tx4320\tqr\tx8640 \f8\fs20 
+\sbasedon0\snext0 footer;}{\s243\li120\sl-240\tqc\tx4320\tqr\tx8640 \f8\fs20 \sbasedon0\snext0 header;}{\s244\li120\sl-240 \f8\fs18\up6 \sbasedon0\snext0 footnote reference;}{\s245\li120\sl-240 \f8\fs20 \sbasedon0\snext0 footnote text;}{
+\s246\li720\sl-240 \i\f8\fs20 \sbasedon0\snext0 heading 9;}{\s247\li720\sl-240 \i\f8\fs20 \sbasedon0\snext0 heading 8;}{\s248\li720\sl-240 \i\f8\fs20 \sbasedon0\snext0 heading 7;}{\s249\li720\sl-240 \f8\fs20\ul \sbasedon0\snext0 heading 6;}{
+\s250\li720\sl-240 \b\f8\fs20 \sbasedon0\snext0 heading 5;}{\s251\li360\sl-240 \f8\ul \sbasedon0\snext0 heading 4;}{\s252\li360\sl-240 \b\f8 \sbasedon0\snext0 heading 3;}{\s253\li120\sb120\sl-240 \b\f8 \sbasedon0\snext0 heading 2;}{
+\s254\li120\sb240\sl-240 \b\f8\ul \sbasedon0\snext0 heading 1;}{\s255\li720\sl-240 \f8\fs20 \sbasedon0\snext255 Normal Indent;}{\li120\sl-240 \f8\fs20 \snext4 Normal;}{\s2\fi-240\li360\sl-240 \f8\fs20 \sbasedon0\snext2 j;}{\s3\fi-240\li520\sl-240 
+\f8\fs20 \sbasedon0\snext3 ij;}{\s4\li120\sb80\sl-240 \f8\fs20 \sbasedon0\snext4 btb;}{\s5\fi-240\li360\sl-240\tx360 \f8\fs20 \sbasedon0\snext10 ns;}{\s6\li120\sb120\sa40\sl-240 \b\f8\fs20 \sbasedon0\snext0 H;}{\s7\li120\sb120\sa20\sl-240 \f8\fs20 
+\sbasedon0\snext2 RT;}{\s8\li120\sa120\sl-280 \b\f8 \sbasedon0\snext0 TT;}{\s9\li120\sb240\sa40\sl-240 \b\f8\fs20 \sbasedon0\snext0 c;}{\s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 \sbasedon0\snext10 nsb;}{\s11\fi-1800\li1920\sb120\sa40\sl-240\brdrb
+\brdrs \brdrbtw\brdrs \tx1920 \b\f8\fs20 \sbasedon0\snext12 HC2;}{\s12\fi-1800\li1920\sb60\sl-240\tx1920 \f8\fs20 \sbasedon0\snext12 C2;}{\s13\li360\sb60\sl-240 \f8\fs20 \sbasedon0\snext13 nsor;}{\s14\li360\sb40\sl-200 \f8\fs18 \sbasedon0\snext14 nsc;}{
+\s15\li120\sb40\sl-200 \f8\fs18 \sbasedon0\snext15 ctc;}{\s16\fi-3060\li3180\sb200\tx600\tx2700\tx3180 \f8\fs20 \sbasedon14\snext16 bm10;}{\s17\li240\sb120\sa40 \f8 \sbasedon0\snext17 hs;}{\s18\li120\sb120\sl-240 \f8\fs20 \sbasedon0\snext18 bt6;}{
+\s19\li120\sb40\sa40 \f8\fs20 \sbasedon0\snext0 bm2;}{\s20\li120\sb120\sa120 \f8\fs20 \sbasedon0\snext0 bm6;}{\s21\li120\sb240\sl-240 \f8\fs20 \sbasedon0\snext21 btx;}{\s22\fi-240\li480\sb80\tx480 \f8 \sbasedon0\snext22 nscba;}{
+\s23\fi-240\li2400\sb20\sa20 \f8\fs20 \sbasedon0\snext23 ctcb;}{\s24\li1560\sb60\sl-240 \f8\fs20 \sbasedon0\snext24 msor;}{\s25\fi-240\li2400\sa20 \f8 \sbasedon0\snext25 crtj;}{\s26\fi-240\li480\tx480 \f8 \sbasedon0\snext26 nsca;}{\s27\li240\sb120\sa40 
+\f8 \sbasedon0\snext27 Hf;}{\s28\li2160\sa20 \f8 \sbasedon0\snext28 ct;}{\s29\li240\sa20 \f8 \sbasedon0\snext29 it;}{\s30\fi-1440\li1560\sb120\sl-240\tx1320\tx1560 \f8\fs20 \sbasedon0\snext30 ks;}{\s31\li1560\sb40\sl-200 \f8\fs18 \sbasedon0\snext31 msc;}{
+\s32\fi-240\li1560\sb60\sl-240\tx1560 \f8\fs20 \sbasedon0\snext32 msb;}{\s33\li480 \f8\fs20 \sbasedon0\snext33 nsct;}{\s34\fi-160\li400\sb80\sa40 \f8 \sbasedon0\snext34 nscb;}{\s35\fi-1440\li1560\sl-240\tx1320\tx1560 \f8\fs20 \sbasedon0\snext35 ms;}{
+\s36\li2160\sb160 \f8 \sbasedon0\snext36 crt;}{\s37\fi-2880\li3120\sb120\sa20\tx2880 \f8 \sbasedon0\snext37 mk;}{\s38\li3120\sb20\sa20 \f8\fs20 \sbasedon0\snext38 mkc;}{\s39\fi-240\li3120\sb120\sa20 \f8 \sbasedon0\snext39 mks;}{\s40\li3120\sb40\sa20 \f8 
+\sbasedon0\snext40 mkor;}}{\info{\author Jack Turk}{\creatim\yr1991\mo3\dy6\hr17}{\version1}{\edmins74}{\nofpages0}{\nofwords65536}{\nofchars65536}{\vern8368}}\widowctrl\ftnbj\ftnrestart \sectd \linex0\colsx0\endnhere \pard\plain \s8\li120\sa120\sl-280 
+\b\f8 {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} IDM_PROCEDURES} ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $} Sound Recorder Procedures} +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {
+\fs18\up6 +} idx:0020} K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K} procedures;tasks;topics;contents} }Sound Recorder Procedures
+\par \pard\plain \li120\sl-240 \f8\fs20 The Procedure topics give you step-by-step instructions for using Sound Recorder. Use the {\ul scroll bar}{\v sbr_gly} to see more topics.
+\par \pard\plain \s4\li120\sb80\sl-240 \f8\fs20 To learn how to use Help, press F1 or choose Using Help from the Help menu.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 Working with Sound Files
+\par \pard\plain \s3\fi-240\li520\sl-240 \f8\fs20 {\strike Opening a Sound File}{\v OP_HOW_SR}{\fs14 
+\par }{\strike Playing a Sound File}{\v PL_HOW_SR}{\fs14 
+\par }{\strike Creating a Sound File}{\v CR_HOW_SR}{\fs14 
+\par }{\strike Recording a Sound File}{\v RD_HOW_SR}{\fs14 
+\par }{\strike Saving a Sound File}{\v SV_HOW_SR}{\fs14 
+\par }\pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 Editing Sound Files
+\par \pard\plain \s3\fi-240\li520\sl-240 \f8\fs20 {\strike Deleting Part of a Sound File}{\v DE_HOW_SR}{\fs14 
+\par }{\strike Inserting Another Sound File}{\v IN_HOW_SR}{\fs14 
+\par }{\strike Mixing In Another Sound File}{\v MX_HOW_SR}{\fs14 
+\par }{\strike Restoring a File}{\v RT_HOW_SR}{\fs14 
+\par }\pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 Creating Sound Effects
+\par \pard\plain \s3\fi-240\li520\sl-240 \f8\fs20 {\strike Making a Sound Softer or Louder}{\v SF_HOW_SR}{\fs14 
+\par }{\strike Slowing Down or Speeding Up a Sound}{\v SL_HOW_SR}{\fs14 
+\par }{\strike Adding Echo to the Sound}{\v EO_HOW_SR}{\fs14 
+\par }{\strike Reversing the Sound}{\v RG_HOW_SR}{\fs14 
+\par }\pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} OP_HOW_SR} ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $} Opening a Sound File} +{\footnote 
+\pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0005}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K} Open} }Opening a Sound File
+\par \pard\plain \li120\sl-240 \f8\fs20 You open sound files to play or edit them.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To open a sound file:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab Choose Open from the File menu.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab If the file is in the current directory, type the filename in the File Name box. Then choose OK.
+\par \pard\plain \s13\li360\sb60\sl-240 \f8\fs20 Or if the file is not in the current directory, type the complete {\ul pathname}{\v path_gly}. Then choose OK.
+\par Or to use the File Name, Drives, and Directories boxes to open the file, complete steps 3 through 6.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 3\tab Type a different {\ul extension}{\v ext_gly} in the File Name box if appropriate. Then choose OK.
+\par 4\tab To select a different drive, select the drive from the Drives {\ul drop-down list box}{\v ddb_gly}.
+\par 5\tab To select a different directory, double-click in the Directories list box to find the directory that contains the file.
+\par 6\tab Double-click the filename in the File Name box.
+\par \pard\plain \s7\li120\sb120\sa20\sl-240 \f8\fs20 Related Topics
+\par \pard\plain \s2\fi-240\li360\sl-240 \f8\fs20 {\strike Playing a Sound File}{\v PL_HOW_SR}
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} PL_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $} Playing a Sound File}}
+ {\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0010}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K} playing;stopping;fast forward;rewinding}} Playing a Sound File
+
+\par \pard\plain \li120\sl-240 \f8\fs20 After opening a sound file, you can play it.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To start playing:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 *\tab Click the \{bmc sdrecply.bmp\} Play button.
+\par \pard\plain \s14\li360\sb40\sl-200 \f8\fs18 The status bar displays the word "Playing." 
+\par Each time you click the Play button, Sound Recorder plays the file from beginning to end.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To stop playing:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 *\tab Click the \{bmc sdrecst.bmp\} Stop button.
+\par \pard\plain \s14\li360\sb40\sl-200 \f8\fs18 When playing is stopped, the status bar displays the word "Stopped." Click the Play button again to resume playing.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To move to the end of the sound file:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 *\tab Click the \{bmc sdrecfor.bmp\} Forward button.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To move to the beginning of the sound file:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 *\tab Click the \{bmc sdrecrew.bmp\} Rewind button.
+\par \pard\plain \s7\li120\sb120\sa20\sl-240 \f8\fs20 Related Topics
+\par \pard\plain \s2\fi-240\li360\sl-240 \f8\fs20 {\strike Opening a Sound File}{\v OP_HOW_SR}
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} CR_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $} Creating a Sound File}
+} {\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0015}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K} creating;file;New}} Creating a New Sound File
+\par \pard\plain \s17\li120\sa40\sl-240 \f8 {\b\fs20 To create a new sound file:
+\par }\pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab Choose New from the File menu.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Create the sound file.
+\par \pard\plain \s14\li360\sb40\sl-200 \f8\fs18 You can create the sound file in three ways: recording sound, inserting one sound file in another, and mixing one sound file with another. You can also combine all three methods.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 3\tab {\strike Save the File}{\v sv_how_sr}.
+\par \pard\plain \s7\li120\sb120\sa20\sl-240 \f8\fs20 Related Topics
+\par \pard\plain \s2\fi-240\li360\sl-240 \f8\fs20 {\strike Inserting Another Sound File}{\v IN_HOW_SR}
+\par {\strike Mixing In Another Sound File}{\v MX_HOW_SR}
+\par {\strike Recording a Sound File}{\v RD_HOW_SR}
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} RD_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $} Recording a Sound File
+}} {\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0020}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K} file;recording;New;microphone;scroll box}} Recording a Sound File
+
+\par \pard\plain \li120\sl-240 \f8\fs20 You record sound files through a microphone attached to your MPC. See your MPC manufacturer's documentation for details on configuring the microphone. 
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To record a new file:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab Choose New from the File menu.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Click the \{bmc sdrecmic.bmp\} Record button.
+\par 3\tab Speak into the microphone.
+\par \pard\plain \s14\li360\sb40\sl-200 \f8\fs18 You can record up to one minute of speech.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 4\tab When you finish, click the Stop button.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To record into an existing file:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab {\strike Open the file}{\v op_how_sr}.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Place the scroll box where you want to insert your recorded speech by using the Play and Stop buttons.
+\par \pard\plain \s13\li360\sb60\sl-240 \f8\fs20 Or, move the scroll box by dragging it, clicking the scroll arrow, or clicking the scroll bar. Clicking the scroll arrow moves the sound back or forward .
+1 second. Clicking the scroll bar moves the sound back or forward 1 second.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 3\tab Click the Record button.
+\par 4\tab Speak into the microphone.
+\par 5\tab When you finish, choose the Stop button.
+\par \pard\plain \s14\li360\sb40\sl-200 \f8\fs18 You can record a file up to 60 seconds in length.
+\par \pard\plain \s7\li120\sb120\sa20\sl-240 \f8\fs20 Related Topics
+\par \pard\plain \s2\fi-240\li360\sl-240 \f8\fs20 {\strike Playing a Sound File}{\v PL_HOW_SR}
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} SV_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $} Saving a Sound File}} 
+{\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0025}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K} Save;Save As}} Saving a Sound File
+\par \pard\plain \li120\sl-240 \f8\fs20 You can record a file up to 60 seconds in length.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To save changes to an existing file:{\plain \f8\fs20 
+\par }\pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 *\tab Choose Save from the File menu.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To save a new file or to save an existing file under an additional name:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab Choose Save As from the File menu.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab To save the file in the current directory, type the filename in the File Name box, including a filename extension if you want to specify one.
+\par \pard\plain \s13\li360\sb60\sl-240 \f8\fs20 Or to save the file in a different directory, type the complete pathname, including a filename extension if you want to specify one.
+\par Or to find a directory, choose a drive from the Drives box or double-click in the Directories list box. Then type the filename, including a filename extension if you want to specify one.
+\par If you don't specify an extension, .WAV is automatically assigned to the filename. If you specify an extension, it overrides any automatic extension.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 3\tab Choose OK.
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} DE_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $} Dele
+ting Part of a Sound File}} {\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0030}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K} file;deleting;Open;scroll box;editing}}
+ Deleting Part of a Sound File
+\par \pard\plain \li120\sl-240 \f8\fs20 You can cut the part of a sound file before or after the current playing position in the sound.
+\par \pard\plain \s4\li120\sb80\sl-240 \f8\fs20 Until you save the file, you can undo a deletion with the {\strike Revert command}{\v\fs18 RT_HOW_SR}{\fs18 .}
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To delete before the current position:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab {\strike Open the sound file}{\v op_how_sr} that you want to edit.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Place the scroll box where you want to cut sound before the current playing position by using the Play and Stop buttons.
+\par \pard\plain \s13\li360\sb60\sl-240 \f8\fs20 Or, move the scroll box by dragging it, clicking the scroll arrow, or clicking the scroll bar. Clicking the scroll arrow moves the sound back or forward .
+1 second. Clicking the scroll bar moves the sound back or forward 1 second.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 3\tab Choose the Delete Before Current Position command from the Edit menu.
+\par 4\tab Choose Yes to confirm the deletion.
+\par \pard\plain \s9\li120\sb240\sa40\sl-240 \b\f8\fs20 To delete after the current position:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab {\strike Open the sound file}{\v op_how_sr} that you want to edit.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Place the scroll box where you want to cut sound after the current playing position by using the Play and Stop buttons.
+\par \pard\plain \s13\li360\sb60\sl-240 \f8\fs20 Or, move the scroll box by dragging it, clicking the scroll arrow, or clicking the scroll bar. Clicking the scroll arrow moves the sound back or forward .
+1 second. Clicking the scroll bar moves the sound back or forward 1 second.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 3\tab Choose the Delete After Current Position command from the Edit menu.
+\par 4\tab Choose Yes to confirm the deletion.
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} IN_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $}
+ Inserting Another Sound File}} {\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0035}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K} inserting;file;scroll box;editing}}
+ Inserting Another Sound File
+\par \pard\plain \li120\sl-240 \f8\fs20 You can insert the contents of another sound file into the current sound file. The total length of the new sound file, however, must not exceed 60 seconds.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To insert a sound file into an existing file:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab Place the scroll box where you want to insert the sound file by using the Play and Stop buttons.
+\par \pard\plain \s13\li360\sb60\sl-240 \f8\fs20 Or, move the scroll box by dragging it, clicking the scroll arrow, or clicking the scroll bar. Clicking the scroll arrow moves the sound back or forward .
+1 second. Clicking the scroll bar moves the sound back or forward 1 second.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Choose the Insert File command from the Edit menu.
+\par 3\tab If the file is in the current directory, type the filename in the File Name box. Then choose OK.
+\par \pard\plain \s13\li360\sb60\sl-240 \f8\fs20 Or if the file is not in the current directory, type the complete {\ul pathname}{\v path_gly}. Then choose OK.
+\par Or to use the File Name, Drives, and Directories boxes to open the file, complete steps 3 through 6.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 4\tab Type a different extension in the File Name box if appropriate. Then choose OK.
+\par 5\tab To select a different drive, select the drive from the Drives drop-down list box.
+\par 6\tab To select a different directory, double-click in the Directories list box to find the directory that contains the file.
+\par 7\tab Double-click the filename in the File Name box.
+\par \pard\plain \s7\li120\sb120\sa20\sl-240 \f8\fs20 Related Topics
+\par \pard\plain \s2\fi-240\li360\sl-240 \f8\fs20 {\strike Mixing In Another Sound File}{\v MX_HOW_SR}
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} MX_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $}
+ Mixing In Another Sound File}} {\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0040}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K}
+ mixing;file;scroll box;Mix with File;blending;editing}} Mixing In Another Sound File
+\par \pard\plain \li120\sl-240 \f8\fs20 You can mix the contents of another sound file within the current sound file. Both sound files will blend together and play simultaneously. The total length of the new sound file, however, must not exceed 60 seconds.
+
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To mix in a sound file into an existing file:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab Place the scroll box where you want to mix the sound file using the Play and Stop buttons.
+\par \pard\plain \s13\li360\sb60\sl-240 \f8\fs20 Or, move the scroll box by dragging it, clicking the scroll arrow, or clicking the scroll bar. Clicking the scroll arrow moves the sound back or forward .
+1 second. Clicking the scroll bar moves the sound back or forward 1 second.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Choose the Mix with File command from the Edit menu.
+\par 3\tab If the file is in the current directory, type the filename in the File Name box. Then choose OK.
+\par \pard\plain \s13\li360\sb60\sl-240 \f8\fs20 Or if the file is not in the current directory, type the complete pathname. Then choose OK.
+\par Or to use the File Name, Drives, and Directories boxes to open the file, complete steps 3 through 6.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 4\tab Type a different extension in the File Name box if appropriate. Then choose OK.
+\par 5\tab To select a different drive, select the drive from the Drives drop-down list box.
+\par 6\tab To select a different directory, double-click in the Directories list box to find the directory that contains the file.
+\par 7\tab Double-click the filename in the File Name box.
+\par \pard\plain \s7\li120\sb120\sa20\sl-240 \f8\fs20 Related Topics
+\par \pard\plain \s2\fi-240\li360\sl-240 \f8\fs20 {\strike Inserting Another Sound File}{\v IN_HOW_SR}
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} RT_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $} Restoring a File}} 
+{\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0045}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K} Revert;restoring;undoing;editing}} Restoring a File
+\par \pard\plain \li120\sl-240 \f8\fs20 You can restore a file to its last saved state. After you save a sound file, you can't undo any of the changes you've made to the file.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To restore a sound file to its last saved state:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab Choose Revert from the File menu.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Choose Yes to confirm the restoration.
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} SF_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $}
+ Making a Sound Softer or Louder}} {\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0050}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K}
+ Decrease Volume;Increase Volume;volume;sound effects}} Making a Sound Softer or Louder
+\par \pard\plain \s17\li120\sa40\sl-240 \f8 {\b\fs20 To decrease the volume of a sound file:
+\par }\pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab {\strike Open the sound file}{\v op_how_sr} whose volume you want to decrease.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Choose Decrease Volume from the Effects menu.
+\par \pard\plain \s14\li360\sb60\sl-240 \f8\fs18 You can return the file to its normal volume by immediately choosing the Increase Volume command.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To increase the volume of a sound file by 25%:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab {\strike Open the sound file}{\v op_how_sr} that you want to make louder.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Choose Increase Volume from the Effects menu.
+\par \pard\plain \s14\li360\sb60\sl-240 \f8\fs18 You can return the file to its original volume by immediately choosing the Decrease Volume command.
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} SL_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $}
+ Slowing Down or Speeding Up a Sound}} {\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0055}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K}
+ speed;Decrease Speed;Increase Speed;sound effects}} Slowing Down or Speeding Up a Sound
+\par \pard\plain \s17\li120\sa40\sl-240 \f8 {\b\fs20 To decrease the speed of a sound file by 50%:
+\par }\pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab {\strike Open the sound file}{\v op_how_sr} that you want to slow down.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Choose Decrease Speed from the Effects menu.
+\par \pard\plain \s14\li360\sb60\sl-240 \f8\fs18 You can return the file to its original speed by immediately choosing the Increase Speed command.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To increase the speed of a sound file by 100%:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab {\strike Open the sound file}{\v op_how_sr} that you want to speed up.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Choose Increase Speed from the Effects menu.
+\par \pard\plain \s14\li360\sb60\sl-240 \f8\fs18 You can return the file to the original speed by immediately choosing the Decrease Speed command.
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} EO_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $}
+ Adding Echo to the Sound}} {\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0060}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K} echo;Add Echo;sound effects}}
+ Adding Echo to the Sound
+\par \pard\plain \li120\sl-240 \f8\fs20 You can add an echo to a sound file. Until you save the file, you can undo the echo with the {\strike Revert command}{\v rt_how_sr}.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To add echo to a sound file:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab {\strike Open the sound file}{\v op_how_sr} to which you want to add echo.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Choose Add Echo from the Effects menu.
+\par \pard\plain \s8\li120\sa120\sl-280 \b\f8 \page {\plain \f8\fs18\up6 #{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 #} RG_HOW_SR}} {\plain \f8\fs18\up6 ${\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 $} Reversing the Sound}} 
+{\plain \f8\fs18\up6 +{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 +} SRHOW:0065}} {\plain \f8\fs18\up6 K{\footnote \pard\plain \s245\li120\sl-240 \f8\fs20 {\fs18\up6 K}Reverse;backward;sound effects}} Reversing the Sound
+\par \pard\plain \li120\sl-240 \f8\fs20 You can reverse a sound file so that it plays backwards. You can return the file to playing in the normal direction by choosing the Reverse command again.
+\par \pard\plain \s6\li120\sb120\sa40\sl-240 \b\f8\fs20 To reverse a sound file:
+\par \pard\plain \s5\fi-240\li360\sl-240\tx360 \f8\fs20 1\tab {\strike Open the sound file}{\v op_how_sr} that you want to play in reverse.
+\par \pard\plain \s10\fi-240\li360\sb60\sl-240\tx360 \f8\fs20 2\tab Choose Reverse from the Effects menu.
+\par \page 
+\par }

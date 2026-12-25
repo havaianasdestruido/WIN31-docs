@@ -1,0 +1,13 @@
+calmain  caldt    cal      caldata  caldata2 +
+cal2     calcolor calmonth calmon2  calday +
+calday2  caltqr   calrem   calcmd   calcmd2 +
+calmark  caltdd   calfile  calfile2 calalarm +
+calspecl calprint calinit callib +
+..\common\dateasm +
+..\common\datein  ..\common\dateout +
+..\common\dateoutl ..\common\dateinit +
+..\common\datelini ..\common\resizwin
+calendar.exe/align:16/li
+calendar.map/map
+libw commdlg mlibcaw shell /NOE/NOD
+calendar.def

@@ -1,0 +1,73 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR PageFile
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+# international mode
+LANGFILE = pftext.asm
+LANGBIN = pftext.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vxd\pagefile
+!ENDIF
+
+DEVICE	    = PageFile
+VERSION     = 1.1
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+# international mode
+
+$(INTL_BIN)\pagefile.386: iclean $(LANGBIN) pagefile.def version $(OBJS)
+	$(LINK) @<<
+pagefile.obj+pftext.obj
+$(INTL_BIN)\pagefile.386 $(LFLAGS)
+pagefile.map
+
+pagefile.def
+<<
+	$(TOOLS)\addhdr $(INTL_BIN)\pagefile.386
+	if exist $(LANGFILE) erase $(LANGFILE)
+
+iclean:
+	if exist $(LANGFILE) erase $(LANGFILE)
+	if exist $(LANGBIN) erase $(LANGBIN)
+
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+pagefile.obj pagefile.lst: pagefile.asm spoem.inc spart.inc \
+	 ..\..\include/pagefile.inc ..\..\include/pdb.inc \
+	 ..\..\include/smartdrv.inc ..\..\include/shell.inc \
+	 ..\..\include/v86mmgr.inc ..\..\include/dosmgr.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+pftext.obj pftext.lst: pftext.asm ..\..\include/vmm.inc
+
+OBJS =	pagefile.obj pftext.obj
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\pagefile.386: pagefile.def version   $(OBJS)
+        $(LINK) @<<
+pagefile.obj+pftext.obj
+$(ROOT)\pagefile.386 $(LFLAGS)
+pagefile.map
+
+pagefile.def
+<<
+	$(TOOLS)\addhdr $(ROOT)\pagefile.386

@@ -1,0 +1,12 @@
+#include <windows.h>
+#include "strings.h"
+
+#include "scrnsave.rcv"
+
+iw ICON idlewild.ico
+
+STRINGTABLE
+BEGIN
+        idsAppName      "Default Screen Saver"
+        idsNoConfigure  "This screen saver has no options that you can set."
+END

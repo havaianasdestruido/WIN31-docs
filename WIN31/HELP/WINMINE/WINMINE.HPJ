@@ -1,0 +1,12 @@
+[options]
+CONTENTS=MinesIndex
+TITLE=Minesweeper Help
+compress=TRUE
+
+[files]
+winmine.rtf
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+

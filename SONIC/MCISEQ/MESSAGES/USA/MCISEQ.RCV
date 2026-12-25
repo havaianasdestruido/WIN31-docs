@@ -1,0 +1,9 @@
+#include <ver.h>
+#include <mmsysver.h>
+
+#define MMVERSIONNAME               "mciseq.drv\0"
+#define MMVERSIONDESCRIPTION        "MCI driver for MIDI sequencer\0"
+#define MMVERSIONTYPE               VFT_DRV
+#define MMVERSIONSUBTYPE            VFT2_DRV_INSTALLABLE
+
+#include <mmsysver.ver>

@@ -1,0 +1,25 @@
+final\advisor.obj	+
+final\busybox.obj	+
+final\common.obj	+
+final\cparrow.obj	+
+final\cue.obj		+
+final\dialog.obj	+
+final\drag.obj		+
+final\drawdot.obj	+
+final\drawtext.obj	+
+final\error.obj 	+
+final\global.obj	+
+final\helper.obj	+
+final\hint.obj		+
+final\init.obj		+
+final\main.obj		+
+final\navigate.obj	+
+final\screen.obj	+
+final\mutil.obj 	+
+final\wutil.obj 	+
+final\showme.obj	+
+final\timer.obj
+wintutor.exe
+NUL
+libw.lib mlibcew.lib shelp.lib /NOI /NOD /NOE
+wintutor.def

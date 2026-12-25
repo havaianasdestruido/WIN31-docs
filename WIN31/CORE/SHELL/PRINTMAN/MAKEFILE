@@ -1,0 +1,103 @@
+# International mods
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\shell\printman
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!IFDEF WINBALL
+WBFLAGS = -DWINBALL
+!ENDIF
+
+CC=cl -u -c -W3 -AS -G2sw -Oas -Zpe -PLM $(WBFLAGS) -NT
+PRINT_ADMIN=1
+
+!IFDEF JUMBO
+CC=cl -u -c -W3 -AS -G2sw -Oas -Zpe -PLM -DJUMBO -DJUMBOBLOCKS -NT
+!ENDIF
+
+!IFNDEF LANG
+target:  printman.exe
+!ELSE
+target:  printman.$(LANG)
+!ENDIF
+
+!IFNDEF LANG
+spooler.rc: $(RES_DIR)\spooler.rc
+    copy $(RES_DIR)\spooler.rc
+
+spooler.dlg: $(RES_DIR)\spooler.dlg
+    copy $(RES_DIR)\spooler.dlg
+
+!IFDEF JUMBO
+spooler.res:  spooler.rc printman.ico spooler.h
+    rc -z -r -dJUMBO spooler.rc
+!ELSE
+spooler.res:  spooler.rc printman.ico spooler.h
+    rc $(WBFLAGS) -z -r spooler.rc
+!ENDIF
+!ELSE
+spooler.res:
+    copy $(RES_DIR)\spooler.res
+!ENDIF
+
+spoolaux.obj: spoolaux.asm
+    masm spoolaux.asm;
+
+spstart.obj: spstart.asm
+    masm spstart;
+
+jcb.obj:   jcb.c spooler.h
+    $(CC) _TEXT jcb.c
+
+spoolusr.obj: spoolusr.c spooler.h
+    $(CC) _SPUSER spoolusr.c
+
+spooler.obj: spooler.c spooler.h
+    $(CC) _TEXT spooler.c
+
+spinit.obj: spinit.c spooler.h
+    $(CC) _SPINIT spinit.c
+
+spport.obj:     spport.c spooler.h
+    $(CC) _TEXT spport.c
+
+spwproc.obj: spwproc.c spooler.h
+    $(CC) _TEXT spwproc.c
+
+spnet.obj: spnet.c spooler.h
+    $(CC) _SPNET spnet.c
+
+spooladm.obj: spooladm.c spooler.h
+    $(CC) _SPADM spooladm.c
+
+!IFDEF JUMBO
+spqp.obj: spqp.c spooler.h spoolids.h spqp.h qpdll.h
+    $(CC) _SPQP spqp.c
+
+spblock.obj: spblock.c spooler.h spqp.h qpdll.h
+    $(CC) _SPQP spblock.c
+
+printman.exe: spooler.def spooler.obj jcb.obj spooler.res spoolaux.obj \
+    spport.obj spooler.lnk spinit.obj spoolusr.obj spwproc.obj \
+    spnet.obj spstart.obj spooladm.obj spqp.obj spblock.obj
+    link @spjumbo.lnk
+    mapsym printman
+    rc spooler.res printman.exe
+!ELSE
+printman.exe: spooler.def spooler.obj jcb.obj spooler.res spoolaux.obj \
+    spport.obj spooler.lnk spinit.obj spoolusr.obj spwproc.obj \
+    spnet.obj spstart.obj spooladm.obj
+    link @spooler.lnk
+    mapsym printman
+    rc $(WBFLAGS) spooler.res printman.exe
+!ENDIF
+
+# International mods
+iclean:
+    del *.res
+
+printman.$(LANG): iclean spooler.res
+    copy $(EXE_DIR)\printman.exe printman.$(LANG)
+    rc $(WBFLAGS) spooler.res printman.$(LANG)

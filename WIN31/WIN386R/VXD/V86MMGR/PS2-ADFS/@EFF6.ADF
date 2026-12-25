@@ -1,0 +1,41 @@
+AdapterID 0EFF6h
+
+AdapterName "Personal Pageprinter Adapter/A"
+
+NumBytes 2
+
+NamedItem
+
+          Prompt "Pageprinter Adapter I/O choices"
+
+          choice "Port Four"
+
+                 pos[0] = 0011xxxxb
+                 io 037ch - 037fh
+
+          choice "Port Two"
+
+                 pos[0] = 0101xxxxb
+                 io 027ch - 027fh
+
+          choice "Port Three"
+
+                 pos[0] = 1011xxxxb
+                 io 0378h - 037bh
+
+          choice "Port One"
+
+                 pos[0] = 1101xxxxb
+                 io 0278h - 027bh
+
+
+Help
+
+      "This I/O Port assignment need only be changed if it is in
+      conflict with another assignment.  Conflicting assignments
+      are marked with an asterisk.  Use the F5=Previous and the
+      F6=Next keys to change I/O assignments if you are in the
+      'Change configuration' window."
+
+
+

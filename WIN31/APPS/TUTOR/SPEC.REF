@@ -1,0 +1,247 @@
+.[Introduction and Overview].1
+
+This document describes the programming details of the Windows 3.1
+tutorial. This document exists in conjuction with the comments contained
+within the source files.
+
+.[Module layout].2
+
+The module MAIN.C contains all the window procedures, and the module
+DIALOG.C contains all the dialog procedures. These are the only modules
+compiled with the -Gw switch. The bulk of the code exists in supporting
+modules which do not require the Windows prolog/epilog code. The following
+list describes the supporting modules:
+
+.list Module Description
+PROGMAN.C
+    Contains code used to emulate the Program Manager window
+
+ADVISOR.C
+    Contains code used to create and maintain the advisor database. This
+    database contains the text and bitmaps.
+
+DRAG.C
+    Contains code used to create, maintain, and destroy all drag child
+    windows. These are the windows that are dragged together to create the
+    Program Manager window.
+
+INIT.C
+    Contains instance initialization code. All class registration is done
+    in this module.
+
+GLOBAL.C
+    Contains all global variables
+
+HELPER.C
+    General purpose helper functions, not specific to any particular window.
+
+MAIN.C
+    Contains all window procedures
+
+DIALOG.C
+    Contains all dialog procedures
+
+DRAWTEXT.C
+    Contains all code used to display text, except for the text in dialog
+    boxes.
+
+DRAWDOT.C
+    Contains all code used to process the lesson that connects the "dots"
+    (bitmaps).
+
+SCREEN.C
+    Contains all code used to process the screen-only sections, and the
+    various demos.
+
+ERROR.C
+    Contains code used to deal with user-errors. This module covers the
+    error prompts displayed, and responses to queries as the result of user
+    errors. Note that application errors are handled by the ErrorReport
+    function in the HELPER.C module.
+
+TIMER.C
+    Contains the call-back timer functions. These functions are used for
+    various animation effects.
+
+CUE.C
+    Contains all code used to draw the Cues. The text within the cue will
+    be handled by the text drawing code in DRAWTEXT.C.
+
+DEFINES.H
+    Contains all #defines used in both the Resource File (TUTOR.RC) and the
+    various modules
+
+HELP.H
+    Contains all the context string ID's for the help database where our
+    text is stored.
+
+.endlist
+
+.[Robustness].2
+
+While it is probably true that the tutorial will be virtually the only
+application running, we must be extremely careful about catching all error
+conditions. The non-final release contains a number of assertion-checking
+statements (%winassert%) to trap errors. The released version will still
+have the checks, but is geared towards telling the user how to proceed
+rather then getting information back to the developper about what happened.
+
+The code is written as if memory and resources are at a premium. Objects are
+deleted the very moment they aren't needed any more. As much as possible,
+data is pulled from the resource file or created on the fly rather then
+using static data.
+
+.[Testing].2
+
+The two high-risk areas are display incompatability, and low-memory
+conditions. The windows and text-display have to change depending on the
+resolution of the display -- this particularly needs to be checked on
+resolutions smaller than a VGA, since the Tutorial design team all have VGA
+systems. Confirmation also needs to be made that the artwork is correct for
+both color and monochrome, and for VGA and EGA systems.
+
+Low-memory conditions will be tested using the new stress tools. The
+tutorial needs to be able to run in a low-memory condition in both real mode
+and protected mode.
+
+.************************************************************************
+
+.[Implementation Details].1
+
+The following sections discuss in more detail how the code is implemented,
+starting with the process for building a final release.
+
+.* -----------------------------------------------------------------------
+
+.[General Assumptions].2
+
+It is assumed that the tutorial has taken over the entire screen, and will
+rarely (if at all) be interupted by another application. In some cases, we
+save code overhead by forcing a repaint of a large area even when only a
+smaller portion may need repainting. Since repainting should only occur when
+the tutorial invalidates a region, the hit on the system is negligible.
+
+We assume that the tutorial is practically the only application running.
+While the tutorial is fairly frugal with memory usage, it will use it when
+use of memory will increase performance. In some cases, we will generate
+bitmaps and keep the bitmaps around for the duration of a lesson rather then
+recreating a complex area each time a repaint is needed.
+
+.[Creating a final release].2
+
+To create a final release, you must define release= on the nmake line:
+
+.mono
+    nmake final= release= all
+.endmono
+
+A final release will remove all assertion checking, in most cases replacing
+it with code that tells the user what to do, but does not provide
+information that can be used to fix the problem.
+
+A non-final release should be used for BETA II and possibly BETA III.
+
+.* -----------------------------------------------------------------------
+
+.[Error Reporting].2
+
+Error reporting is made using the %wErrorReport% macro. This macro gets
+converted into a function call to %ErrorReport%. In the non-release version,
+this will also pass the filename and line number where the error occurred.
+In the non-release version, a message box with "Abort, Retry, Ignore"
+buttons. If the Abort button is chosen, the application is terminated. If
+either the Retry or Ignore button is chosen, the application will continue
+(at the user's own risk). For the release version, the user will be shown
+an appropriate message, and the application will be terminated.
+
+It is completely unacceptable for the tutorial to generate a UAE. Therefore,
+error checking on system functions is more extensive then would be required
+for a "normal" application.
+
+.* -----------------------------------------------------------------------
+
+.[Drag windows].2
+
+The various components of the Program Manager window are divided up into
+child windows. These windows have no frame or other controls. They consist
+entirely of a client area. When the window is first created, a bitmap is
+created that contains the entire drawing area of the client
+window. Repainting consists of blitting this bitmap to the window. For the
+various controls of a frame window, we grab the appropriate bitmap from the
+system (OBM_) and use that to paint the window.
+
+When a drag window gets a WM_LBUTTONDOWN message, we send the default window
+procedure a WM_SYSCOMMAND message using an undocumented value that tells the
+system that the window is being dragged. While it is unfortunate that this
+constant is not documented (and therefore could change), it saves us an
+immense amount of code to have the system handle the dragging of the child
+windows for us.
+
+A single window procedure is used for all the drag windows. When the window
+procedure needs data specific to the particular drag window, it calls the
+%GetDataIndex% function. This function takes the window handle and
+determines which window is being processed, and returns an index into the
+array of %DRAGWINDOWDATA% structures (see HEADER.H) that contains data
+specific to the window being processed.
+
+.* -----------------------------------------------------------------------
+
+.[Text retrieval from TUTOR.DAT].2
+
+With the exception of system-error messages (out-of-memory, etc.), the text
+is stored in an Advisor database. This is the engine used by QuickHelp, PWB,
+QuickC, CodeView, etc. Routines for extracting a specific topic, and the
+various callback routines required by the engine are contained in the
+ADVISOR.C module.
+
+An Advisor database normally contains both global and local context
+strings. Global context strings contain the actual text used to identify a
+topic, and in a normal viewer such as QuickHelp, the user could search for
+that specific text. However, the tutorial does not need to give the user the
+capability of searching. Therefore, when the utility REFQH is used to
+convert the MS-Tag source files, a special flag is set (-yt). This converts
+any global context strings into local context strings, and creates a HELP.H
+header file that maps the context strings into constants that can be used to
+access the local numbers. A local number is simply the position in the
+database of the topic. The first topic is number one, the second topic
+number two, etc.
+
+Once a topic has been decompressed, a single block of memory is allocated
+that is filled in with an array of PARA structures. Each paragrph in the
+topic gets a PARA structure. The structure specifies the dimensions of the
+paragraph, the type of paragraph, the font face and point size of the
+paragraph, information about font changes and hyperlinks within the
+paragraph, and the actual text stored as a single character string.
+
+.* -----------------------------------------------------------------------
+
+.[Bitmap retrieval from TUTOR.DAT].2
+
+Bitmaps are first processed by the OS/2 program BMPTOREF.EXE which converts
+them into run-length encoded strings suitable for processing by the Advisor
+help compiler. The help compiler uses a Hufman compression algorithm,
+typically getting an additional 10-15% compression (note that WinHelp only
+uses run-length encoding, so bitmaps in the advisor are smaller then they
+would be if stored in a WinHelp database).
+
+Whenever possible, bitmaps are preloaded while the user is (presumably)
+reading the text. Preloading is done after a WM_PAINT message.
+
+
+.[Text display].2
+
+Text is displayed in the client area of the main window. Various types of
+frames are drawn around the text, and shading is added to make the text look
+like it is a separate element.
+
+
+.[Tutor-created Windows].2
+
+During the mouse portion of the tutorial, the client window is hwndMaster.
+This window does its own background painting. This prevents unwanted
+redrawing of the screen while the drag windows are being created.
+
+During the windows portion of the tutorial, the client window is hwndClient,
+and an additional window (hwndButtonBar) is used for the button bar at the
+bottom of the screen. Use of the smaller window prevents child windows such
+as program manager from being dragged over the button bar.

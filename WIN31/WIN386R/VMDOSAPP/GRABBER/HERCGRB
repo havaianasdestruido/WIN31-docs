@@ -1,0 +1,37 @@
+# sample make file for building HERCULES grabber for Windows/386
+
+# comment this definition out with a "#", if building a non-debugging version
+Debug=-DDEBUG
+
+.asm.obj:
+	masm5 -w2 -Mx -t $(Debug) -I. -I..\include -p .\$*.asm;
+
+grabber.lib: grabber.def
+	implib grabber.lib grabber.def
+
+grabber.res: grabber.rc
+	rc /r $*.rc
+
+herc.obj: herc.asm ..\include\statusfl.inc herc.inc grabmac.inc \
+	 ..\include\vmdaherc.inc grabpnt.inc ..\include\selectio.inc \
+	 ..\include\int2fapi.inc ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+hercpnt.obj: hercpnt.asm ..\include\statusfl.inc herc.inc \
+	 ..\include\vmdaherc.inc grabmac.inc grabpnt.inc \
+	 ..\include\selectio.inc ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+hercutil.obj: hercutil.asm ..\include\statusfl.inc herc.inc \
+	 ..\include\vmdaherc.inc grabmac.inc grabpnt.inc \
+	 ..\include\selectio.inc ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+herc.gr3: herc.obj hercpnt.obj hercutil.obj grabber.def grabber.res
+	link4 herc.obj hercpnt.obj hercutil.obj,herc.gr3,herc.map /MAP,slibw /NOD,grabber.def
+	rc grabber.res herc.gr3
+	copy herc.map grabber.map
+	mapsym grabber
+	ren grabber.sym herc.sym
+	del grabber.map
+

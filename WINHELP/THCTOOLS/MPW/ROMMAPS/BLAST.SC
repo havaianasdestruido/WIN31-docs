@@ -1,0 +1,5 @@
+copy -l -t "TEXT" -c "MPS " MacIIci.map ":::mpw:rom maps:MacIIciROM.map"
+copy -l -t "TEXT" -c "MPS " MacII.map ":::mpw:rom maps:MacIIROM.map"
+copy -l -t "TEXT" -c "MPS " MacPlus.map ":::mpw:rom maps:MacPlusROM.map"
+copy -l -t "TEXT" -c "MPS " MacPort.map ":::mpw:rom maps:MacPortableROM.map"
+copy -l -t "TEXT" -c "MPS " MacSE.map ":::mpw:rom maps:MacSEROM.map"

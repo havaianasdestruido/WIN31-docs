@@ -1,0 +1,51 @@
+/***************************************************************************
+ *  TEST.RC
+ *
+ *		Resources for the TOOLHELP.DLL test program
+ *
+ ***************************************************************************/
+
+#include <windows.h>
+#include "..\ver.h"
+#include "testw.h"
+
+
+VS_VERSION_INFO VS_FILE_INFO
+BEGIN
+	0x0001, 0x0000,		/* Base37: 0.9 */
+	0xB63F,	0x0A73,		/* Base37: 22B.ZZZ */
+	VFF_DEBUGVERSION,	/* File Flags */
+	0,					/* High word */
+	VFT_WINDOWSAPP,		/* File Type */
+	0,					/* High word */
+	"Version Stamp API App\0", /* Product name */
+	"Microsoft\0", 		/* Company name */
+	"TESTW.EXE\0",		/* File name */
+END
+
+ID_MENU MENU
+BEGIN
+	POPUP	"&Action"
+	BEGIN
+		MENUITEM	"&File Version", IDM_TEST_1
+		MENUITEM	SEPARATOR
+		MENUITEM	"&Base37 Test", IDM_TEST_2
+		MENUITEM	SEPARATOR
+		MENUITEM	"E&xit", IDM_EXIT
+	END
+END
+
+IDD_BASE37 DIALOG 65, 30, 180, 85
+STYLE WS_BORDER | WS_CAPTION | WS_DLGFRAME | WS_SYSMENU | WS_POPUP
+CAPTION "Test Base37 Conversions"
+BEGIN
+    LTEXT "&Version Number:", IDC_TVERSION,	 		10, 12, 75, 12
+    EDITTEXT IDC_EDIT,						 		90, 10, 85, 12, WS_TABSTOP | WS_BORDER
+    DEFPUSHBUTTON "&Compute", IDC_COMPUTE,	 		25, 65, 60, 16, WS_TABSTOP | WS_DISABLED
+    PUSHBUTTON "&Done",	IDC_DONE,				   105, 65, 60, 16, WS_TABSTOP
+    LTEXT "Resulting Base37:", IDC_TRESULT,	 		10, 26, 75, 12
+    LTEXT "Reconverted Version:", IDC_TRECONVERT,	10, 40, 75, 12
+    LTEXT "", IDC_RESULT,					 		90, 26, 85, 12
+    LTEXT "", IDC_RECONVERT,				 		90, 40, 85, 12
+	CHECKBOX "Space &Padding", IDC_ZEROS 			90, 50, 85, 12, WS_TABSTOP | BS_AUTOCHECKBOX
+END

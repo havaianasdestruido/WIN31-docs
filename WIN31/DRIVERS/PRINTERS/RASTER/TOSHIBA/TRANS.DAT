@@ -1,0 +1,97 @@
+unsigned char Trans[] = {
+                    ' ' , NULL,         /*  a0  */
+                    '.' , NULL,         /*  a1  */
+                    0xb4, NULL,         /*  a2  */
+                    0xa3, NULL,         /*  a3  */
+                    '.' , NULL,         /*  a4  */
+                    0xb0, NULL,         /*  a5  */
+                    '|' , NULL,         /*  a6  */
+                    0xa9, NULL,         /*  a7  */
+                    0xbe, NULL,         /*  a8  */
+                    0xab, NULL,         /*  a9  */
+                    '_' , 'a' ,         /*  aa  */
+                    '=' , '<' ,         /*  ab  */
+                    '~' , NULL,         /*  ac  */
+                    '.' , NULL,         /*  ad  */
+                    0xaa, NULL,         /*  ae  */
+                    '-' , NULL,         /*  af  */
+                    0xa6, NULL,         /*  b0  */
+                    '_' , '+' ,         /*  b1  */
+                    '.' , NULL,         /*  b2  */
+                    '.' , NULL,         /*  b3  */
+                    0xa0, NULL,         /*  b4  */
+                    0xa5, NULL,         /*  b5  */
+                    0xaf, NULL,         /*  b6  */
+                    0xa7, NULL,         /*  b7  */
+                    ',' , NULL,         /*  b8  */
+                    '.' , NULL,         /*  b9  */
+                    '_' , 'o' ,         /*  ba  */
+                    '=' , '>' ,         /*  bb  */
+                    0xac, NULL,         /*  bc  */
+                    0xae, NULL,         /*  bd  */
+                    0xad, NULL,         /*  be  */
+                    '.' , NULL,         /*  bf  */
+                    'A' , 0xa4,         /*  c0  */
+                    'A' , 0xa0,         /*  c1  */
+                    'A' , '^' ,         /*  c2  */
+                    'A' , '~' ,         /*  c3  */
+                    0xb1, NULL,         /*  c4  */
+                    'A' , 0xa6,         /*  c5  */
+                    'A' , NULL,         /*  c6  */
+                    'C' , ',' ,         /*  c7  */
+                    'E' , 0xa4,         /*  c8  */
+                    'E' , 0xa0,         /*  c9  */
+                    'E' , '^' ,         /*  ca  */
+                    'E' , 0xbe,         /*  cb  */
+                    'I' , 0xa4,         /*  cc  */
+                    'I' , 0xa0,         /*  cd  */
+                    'I' , '^' ,         /*  ce  */
+                    'I' , 0xbe,         /*  cf  */
+                    'D' , '-' ,         /*  d0  */
+                    'N' , '~' ,         /*  d1  */
+                    'O' , 0xa4,         /*  d2  */
+                    'O' , 0xa0,         /*  d3  */
+                    'O' , '^' ,         /*  d4  */
+                    'O' , '~' ,         /*  d5  */
+                    0xb2, NULL,         /*  d6  */
+                    '.' , NULL,         /*  d7  */
+                    '0' , '/' ,         /*  d8  */
+                    'U' , 0xa4,         /*  d9  */
+                    'U' , 0xa0,         /*  da  */
+                    'U' , '^' ,         /*  db  */
+                    0xb3, NULL,         /*  dc  */  /* changed */
+                    'Y' , 0xa0,         /*  dd  */
+                    'p' , 'b' ,         /*  de  */
+                    0xb9, NULL,         /*  df  */
+                    0xa1, NULL,         /*  e0  */
+                    'a' , 0xa0,         /*  e1  */
+                    'a' , '^' ,         /*  e2  */
+                    'a' , '~' ,         /*  e3  */
+                    0xb6, NULL,         /*  e4  */
+                    'a' , 0xa6,         /*  e5  */
+                    'a' , NULL,         /*  e6  */
+                    0xa2, NULL,         /*  e7  */
+                    0xbd, NULL,         /*  e8  */
+                    0xbb, NULL,         /*  e9  */
+                    'e' , '^' ,         /*  ea  */
+                    'e' , 0xbe,         /*  eb  */
+                    'i' , 0xa4,         /*  ec  */
+                    'i' , 0xa0,         /*  ed  */
+                    'i' , '^' ,         /*  ee  */
+                    'i' , 0xbe,         /*  ef  */
+                    '.' , NULL,         /*  f0  */
+                    'n' , '~' ,         /*  f1  */
+                    'o' , 0xa4,         /*  f2  */
+                    'o' , 0xa0,         /*  f3  */
+                    'o' , '^' ,         /*  f4  */
+                    'o' , '~' ,         /*  f5  */
+                    0xb7, NULL,         /*  f6  */
+                    '.' , NULL,         /*  f7  */
+                    'o' , '/' ,         /*  f8  */
+                    0xbc, NULL,         /*  f9  */
+                    'u' , 0xa0,         /*  fa  */
+                    'u' , '^' ,         /*  fb  */
+                    0xb8, NULL,         /*  fc  */
+                    'y' , '\'',         /*  fd  */
+                    'p' , 'b' ,         /*  fe  */
+                    'y' , 0xbe };       /*  ff  */

@@ -1,0 +1,26 @@
+debug\advisor.obj	+
+debug\busybox.obj	+
+debug\common.obj	+
+debug\cparrow.obj	+
+debug\cue.obj		+
+debug\dialog.obj	+
+debug\drag.obj		+
+debug\drawdot.obj	+
+debug\drawtext.obj	+
+debug\error.obj 	+
+debug\global.obj	+
+debug\helper.obj	+
+debug\hint.obj		+
+debug\init.obj		+
+debug\main.obj		+
+debug\navigate.obj	+
+debug\screen.obj	+
+debug\mutil.obj 	+
+debug\wutil.obj 	+
+debug\showme.obj	+
+debug\xtrahelp.obj	+
+debug\timer.obj
+wintutor.exe
+NUL
+libw mlibcew shelp.lib /NOI /NOD /NOE /CO
+wintutor.def

@@ -1,0 +1,241 @@
+/* for WIN3, comment out WIN2 define
+   for WIN2, restore it */
+/* #define WIN2 1 */
+
+#include <windows.h>
+#ifdef WIN2
+#include "combo.h"
+#define NOHELP 1
+#endif
+#include "recorder.h"
+#include "msgs.h"
+
+#include "recorder.rcv"
+
+#define VK_NUMLOCK 0x90
+#define VK_SCROLLLOCK 0x91
+#define VK_COMMA 0x2c
+
+Recorder icon recorder.ico
+
+/* RKEYS DATA keys.dat */
+
+RMENU MENU
+begin
+    popup "&File"
+    begin
+	menuitem "&New", ID_NEW
+	menuitem "&Open...", ID_OPEN
+	menuitem "&Save", ID_SAVE
+	menuitem "Save &As...", ID_SAVEAS
+	menuitem "&Merge...", ID_MERGE
+	menuitem separator
+	menuitem "E&xit", ID_EXIT
+#ifdef NOHELP
+	menuitem "A&bout Recorder...", ID_ABOUT
+#endif
+    end
+    popup "&Macro"
+    begin
+	menuitem "&Run", ID_PLAYBACK
+	menuitem "Re&cord...", ID_RECORD
+	menuitem "&Delete", ID_DELETE
+	menuitem "&Properties...", ID_EDIT
+    end
+    popup "&Options"
+    begin
+	menuitem "&Control+Break Checking", ID_BREAK, CHECKED
+	menuitem "&Shortcut Keys", ID_HOTKEY, CHECKED
+	menuitem "&Minimize On Use", ID_MINIMIZE, CHECKED
+	menuitem "&Preferences...", ID_PROFILE
+    end
+#ifndef NOHELP
+    popup "&Help"
+    begin
+	menuitem "&Contents",                   ID_INDEX
+	menuitem "&Search for Help On...",      ID_SEARCH
+	menuitem "&How to Use Help",            ID_USEHELP
+	menuitem separator
+	menuitem "&About Recorder...",          ID_ABOUT
+    end
+#endif
+end
+
+Recorder ACCELERATORS
+    BEGIN
+	VK_F1, ID_INDEX, VIRTKEY
+    END
+
+stringtable
+begin
+    /* system stuff */
+    M_UNTITLED, "(Untitled)"
+    M_TEMPFILE, "reXXXXXX"
+    M_STAREXT, "*.REC"
+    M_CAPTION, "Recorder"
+    M_TEMPDIR, "TEMP"
+    M_HELPFILE, "recorder.hlp"
+
+    /* misc messages */
+    M_ERROR, "Recorder Error"
+    M_WARNING, "Recorder Warning"
+    M_BADWINVERSION, "Recorder requires Windows version 3.0 or later to run.  Upgrade your version of Windows, and then try again."
+    M_JRBREAK, "The macro recording was interrupted.\n\nDo you want to continue recording?"
+    M_NOEVENTS, "The events you carried out were ignored. Use the Preferences command to change the Record Mouse option, and then try again."
+    M_DELETEQ, "Do you want to delete the macro: %s?"
+    M_SAVECHANGES, "The macro %s has changed.\n\nDo you want to save the changes?"
+    M_JPABORT, "The macro was stopped while playing."
+    M_CLEAREDDUPHOT, "Any duplicate shortcut keys in the merged file were removed.\n\nAssign unique shortcut keys to the macros."
+    M_DUPCOMMENT, "Two or more macros have the same name.\n\nAfter the files are merged, assign a unique name or shortcut key to each macro."
+    M_WRONGSCREEN, "Mouse messages recorded on a %d by %d display may not work."
+    M_RIGHTSCREEN, "Recorded on (compatible) %d by %d display."
+    M_NOMOUSE, "Contains no mouse messages."
+    M_REPLACEFILE, "The %s file already exists.\n\nDo you want to overwrite it?"
+    M_DELETEEMPTY, "There are no macros in this file. Choose OK to delete the file. Choose Cancel to keep the original version."
+
+    /* strings used in dialog box fields */
+    M_SAMEWINDOW, "Same Application"
+    M_ANYWINDOW, "Any Application"
+    M_FAST, "Fast"
+    M_RECSPEED, "Recorded Speed"
+    M_EVERYTHING, "Everything"
+    M_CLICKDRAG, "Clicks + Drags"
+    M_NOTHING, "Ignore Mouse"
+    M_WINDOW, "Window"
+    M_SCREEN, "Screen"
+    M_DELETE, "&Delete"
+    M_DELMACRO, "Delete Macro"
+    M_SYSMODAL, "System Modal Dialog Box"
+    M_TOOLONG, "Playing a macro that is too long"
+    M_PBERECORD, "Playback error during recording"
+    M_BREAKRECORD, "Playback abort during recording"
+    M_EXTRAINFO, "Developed for Microsoft by Softbridge Ltd."
+    /* new name for merged macro */
+    M_MERGECLEARED, "Shortcut key cleared by file merge"
+
+    /* for displaying dialog/message box class names */
+    M_DLGINT, "#32770"  /* a Windows magic number - don't translate */
+    M_DLGBOX, "DialogBox"
+    M_DESKTOP, "Desktop"
+    M_WINDOWS, "WINDOWS"
+    M_WINOLDAPP, "WinOldApp"
+#ifdef WIN2
+    M_MSDOS, "MSDOS"
+    M_WIN200, "WIN200"
+    M_MSGINT, "#32771"  /* a Windows magic number - don't translate */
+    M_MSGBOX, "MessageBox"
+#endif
+
+    /* cmd line switch for hot key */
+    M_SWITCH, "-"
+    M_HOTSWITCH, "H"
+
+    /* error messages used in MessageBox'es */
+    E_NOMEM, "Not enough memory available for this operation.\n\nQuit one or more applications to increase available memory, and then try again."
+    E_CANTCREATEFILE, "Cannot create the %s file.\n\nMake sure the path and filename are correct, or if you are using a network, that you can write to it."
+    E_WRITE, "Cannot write to the %s file.\n\nDelete one or more files to increase available disk space, or save the file to a different disk."
+    E_CANTOPEN, "Cannot open the %s file.\n\nMake sure the path and filename are correct."
+    E_READ, "Cannot read the %s file. The file may be damaged. You may need to recreate it."
+    E_BADFILE, "The %s file is damaged.\n\nYou need to recreate the file."
+    E_NOTRECORDERFILE, "The %s file is not in the correct format for use with Recorder.\n\nCreate a new file or open a file that has the .REC extension."
+    E_BADVERSION, "The version of the file is incompatible with this version of Recorder.  You need to recreate the file."
+    E_TOOMANYHOT, "Recorder cannot support more shortcut keys because it has run out of memory.\n\nDelete any unused macros to increase available memory, and then try again."
+    E_BADMACRO, "The selected macro may be damaged.\n\nYou need to recreate the macro."
+    E_BADHOTKEY, "Cannot recognize the value for the Shortcut Key option.\n\nMake sure it is spelled correctly."
+    E_DUPHOTKEY, "The shortcut key is already assigned to another macro.\n\nSpecify a different shortcut key."
+    E_DUPCOMMENT, "The macro name is already being used.\n\nSpecify a different name, or assign a different shortcut key to the macro."
+    E_KEYORCOMMENT, "A shortcut key or a name for the macro is required before recording."
+    E_BADTDYN, "An incompatible version of RECORDER.DLL is on your system. Copy the version on the Windows disk to your Windows directory."
+    E_BADCMDLINE, "The '%s'command-line parameter is not recognized by Recorder."
+    M_CMDSYNTAX, "Type the command line using this format:\n\nRECORDER [-h shortcutkey] [file]."
+    E_HKNOFILE, "The file does not include the '%s' shortcut key."
+    E_NOFILENOHOT, "No macro file was specified. The '%s' shortcut key was ignored.  Open the file you want to use."
+    E_BOGUSHOTKEY, "Invalid characters used in the '%s' shortcut key. Cannot use %, *, or ^."
+    E_ERRRESOURCE, "An internal error occurred that Recorder cannot recognize.\n\nQuit Windows, reinstall Recorder, and then try again."
+    E_JRSYSMODAL, "Cannot record through a system modal dialog box.\n\nCancel the macro, and then begin again."
+    E_NOFILE, "Cannot find the %s file.\n\nMake sure the path and filename are correct."
+    E_BADFILENAME, "The specified filename is not valid.\n\Make sure the filename is no longer than 8 characters, followed by a period and an extension."
+
+    /* playback errors - NEVER take arguments */
+    E_WRONGTARGET, "Cannot play back mouse movements to the window you want."
+    E_PBWININVISIBLE, "Cannot play back to a missing window."
+    E_WINONTOP, "Cannot play back to a covered window."
+    E_NOPBWIN, "Playback window no longer exists."
+    E_TOONESTED, "Too many nested macros. The limit is five."
+    E_OUTOFBOUNDS, "Mouse pointer goes beyond the screen."
+    E_JPSYSMODAL, "Cannot play back to system modal dialog box."
+
+    /* for displaying what a hot key is */
+    M_CONTROL, "ctrl"
+    M_SHIFT, "shift"
+    M_ALT, "alt"
+
+    /* sprintf templates for macro events */
+    M_MOUSECMD, "%4.4d %s (%u,%u) %s, %ld msec"
+    M_KEYCMD, "%4.4d %s, %s, %s, %ld msec"
+
+    /* message strings for code in Edit/View listbox */
+    MSG_LDOWN, "Left Down"
+    MSG_MDOWN, "Middle Down"
+    MSG_RDOWN, "Right Down"
+    MSG_LUP, "Left Up"
+    MSG_MUP, "Middle Up"
+    MSG_RUP, "Right Up"
+    MSG_MOVE, "Move"
+    MSG_KDOWN, "Key Down"
+    MSG_KUP, "Key Up"
+    MSG_SKDOWN, "Syskey Down"
+    MSG_SKUP, "Syskey Up"
+    STR_FILTERTEXT,     "Recorder files(*.REC)#*.REC#All files(*.*)#*.*#"
+    STR_SAVEAS,         "Save As"
+    STR_MERGE,          "Merge"
+    STR_OPEN,           "Open"
+end
+
+RKEYS rcdata
+/* VK_MENU must be first special key which cannot be a hot key.
+    The terminating 0 at end of RKEYS block is necessary. */
+begin
+  "Backspace",VK_BACK,
+  "Caps Lock",VK_CAPITAL,
+  "Delete",VK_DELETE,
+  "Down",VK_DOWN,
+  "End",VK_END,
+  "Enter",VK_RETURN,
+  "Esc",VK_ESCAPE,
+  "Home",VK_HOME,
+  "Insert",VK_INSERT,
+  "Left",VK_LEFT,
+  "Num Lock",VK_NUMLOCK,
+  "Page Down",VK_NEXT,
+  "Page Up",VK_PRIOR,
+  "Right",VK_RIGHT,
+  "Scroll Lock",VK_SCROLLLOCK,
+  "Space",VK_SPACE,
+  "Tab",VK_TAB,
+  "Up",VK_UP,
+  "F1",VK_F1,
+  "F2",VK_F2,
+  "F3",VK_F3,
+  "F4",VK_F4,
+  "F5",VK_F5,
+  "F6",VK_F6,
+  "F7",VK_F7,
+  "F8",VK_F8,
+  "F9",VK_F9,
+  "F10",VK_F10,
+  "F11",VK_F11,
+  "F12",VK_F12,
+  "F13",VK_F13,
+  "F14",VK_F14,
+  "F15",VK_F15,
+  "F16",VK_F16,
+  "Alt",VK_MENU,
+  "Break",VK_CANCEL,
+  "Comma",VK_COMMA,
+  "Ctrl",VK_CONTROL,
+  "Shift",VK_SHIFT,
+  0
+end
+
+rcinclude Recorder.dlg

@@ -1,0 +1,21 @@
+NAME    SSFLYWIN
+
+DESCRIPTION 'SCRNSAVE : Flying Windows'
+
+STUB    'WINSTUB.EXE'
+EXETYPE WINDOWS
+
+CODE    PRELOAD MOVEABLE
+DATA    PRELOAD MOVEABLE MULTIPLE
+
+HEAPSIZE  4096
+STACKSIZE 4096
+
+EXPORTS
+        ScreenSaverProc                 @1
+        ScreenSaverConfigureDialog      @2
+        ArrowControlProc                @3
+        DlgChangePassword               @4
+        DlgGetPassword                  @5
+        DlgInvalidPassword              @6
+        HelpMessageFilterHookFunction   @7

@@ -1,0 +1,27 @@
+#
+#  Standard command line definitions
+#
+as=masm -R
+
+#
+#  Standard inference rules
+#
+.asm.obj:
+    $(as) $*.asm;
+
+target:  hpsystem.drv
+
+hpsystem.obj: system.asm system.inc
+    masm -R -DHPSYSTEM system,hpsystem;
+
+timer.obj: timer.asm system.inc
+
+hpsystem.res: hpsystem.rc hpsystem.rcv  
+    rc -r -v  hpsystem.rc
+
+envect.obj: envect.asm vecsys.inc
+
+hpsystem.drv: hpsystem.def hpsystem.lnk hpsystem.obj timer.obj envect.obj hpsystem.res
+    link @hpsystem.lnk
+    rc hpsystem.res hpsystem.drv
+    mapsym hpsystem

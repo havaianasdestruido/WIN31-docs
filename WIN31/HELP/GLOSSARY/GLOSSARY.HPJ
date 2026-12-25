@@ -1,0 +1,9 @@
+[WINDOWS]
+glossary="glossary", (123, 123, 400, 500),0, , (128,128,128)
+[options]
+TITLE= Help Glossary
+compress=TRUE
+
+[files]
+glossary.rtf
+

@@ -1,0 +1,20 @@
+#
+#   makefile for the Win 3.1 winfile extension
+#	note, the RC -p switch to make this a private DLL
+#
+
+CL = cl -c -Zlepi -Od -Gsw -Asnw -W2
+
+goal: ext.dll
+
+ext.obj: ext.c
+	$(CL) ext.c
+
+ext.res: ext.rc ext.h
+	rc -r ext.rc
+
+ext.dll: ext.obj ext.def ext.lnk ext.res
+	link /CO @ext.lnk
+	rc -e -p ext.res ext.dll
+	mapsym ext
+

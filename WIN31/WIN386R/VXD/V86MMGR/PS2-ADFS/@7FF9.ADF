@@ -1,0 +1,70 @@
+
+AdapterId 07FF9h
+
+AdapterName "IOMEGA PC4 Host Adapter Board"
+
+NumBytes 2
+
+
+NamedItem
+  Prompt "I/O Address Select"
+      choice "240"        pos[0]=XXXX001Xb   io 00240h-0025Fh
+      choice "340"   	  pos[0]=XXXX010Xb   io 00340h-0035Fh
+      choice "400"        pos[0]=XXXX011Xb   io 00400h-0041Fh
+      choice "420"        pos[0]=XXXX100Xb   io 00420h-0043Fh
+      choice "3240"       pos[0]=XXXX101Xb   io 03240h-0325Fh
+      choice "8240"       pos[0]=XXXX110Xb   io 08240h-0825Fh
+      choice "A240"       pos[0]=XXXX111Xb   io 0A240h-0A25Fh
+      choice "Disabled"	  pos[0]=XXXX000Xb
+  Help
+"You may set the PC4 adapter to any one of the I/O Addresses
+listed.  The first choice is recommended.  Make your selection
+by using the F5=Previous or the F6=Next keys.  If your selection
+conflicts with an I/O address already assigned in your system,
+it will be marked with an asterisk and you must select an
+alternate address."
+
+
+NamedItem
+  Prompt "DMA Level Select"
+      choice "DMA Level 5"    pos[1]=1XXX0101b   arb 5
+      choice "DMA Level 6"    pos[1]=1XXX0110b   arb 6
+      choice "DMA Level 7"    pos[1]=1XXX0111b   arb 7
+  Help
+"The PC4 supports the direct memory access (DMA) mode of data
+transfer.  Each DMA level has a corresponding priority level;
+the lower the DMA level, the higher the corresponding priority.
+You may select any one of the DMA levels listed by using the
+F5=Previous or the F6=Next keys.  We recommend you select the
+first level listed, DMA level 5.  If your selection conflicts
+with a DMA level already assigned in the system, it will be
+marked with an asterisk and you must select an alternative level."
+
+
+NamedItem
+  Prompt "Fairness"
+      choice "Fairness Enabled"    pos[1]=XXX1XXXXb
+      choice "Fairness Disabled"   pos[1]=XXX0XXXXb
+  Help
+"If 'Fairness' is enabled, the PC4 adapter will not compete for
+the channel during the next arbitration phase if it is currently
+in control of the channel.  This allows other installed adapters
+to obtain the channel in the next sequence based on each adapter's
+assigned priority level.  When 'Fairness' is disabled, the adapter
+will compete for every arbitration phase and will obtain more than
+its fair share of channel usage.  We recommend you use 'Fairness 
+Enabled' for all adapters.  Select this option using the F5=Previous
+and the F6=Next keys."
+
+
+NamedItem
+  Prompt "Preempt Count Select"
+      choice "7 Bytes"    pos[1]=X11XXXXXb
+  Help
+"When the PC4 detects that another adapter requires use of the
+channel, the Preempt Count feature is activated.  The Preempt
+Count is the maximum number of bytes to transfer before yielding
+control of the channel.  The PC4 will always transfer a maximum
+of 7 bytes before relinquishing control of the channel."
+
+

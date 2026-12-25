@@ -1,0 +1,54 @@
+Sonic Development Work for 23 - 27th
+
+
+Goal :
+
+  First delivery of sonic to windows team for Sept 27th !
+
+Build process:
+
+  1. Robwi/GShaw - Complete addition of all sonic modules to the sonic 
+     tree or identify where the module will be delivered from. 
+
+  2. GShaw - Complete addition of localization defines in all Sonic 
+     modules. 
+
+  3. GShaw - Remove any dependencies on wincom, mmdlg, and mediaman
+
+  4. Robwi/t-markc - Complete build/delivery process and trial 
+     build by mid-week
+
+  5. Windows - Create new setup.inf
+
+
+Core: 
+
+  1. Robwi - Finish mapper extraction and verification and fix
+     cache patch API.
+
+  2. GShaw - Complete sndPlaySound implementation (using drv_exitsound
+             and a timer to create the task)
+
+  3. Robwi - Re-enable windows sound APIs
+
+
+CPL:
+
+  1. Sanjaya - Continue adding context-sensitive help to the control
+             panel applets
+  
+  2. GShaw - Modifications to driver cpl to make it suitable for
+     general use 
+
+  3. Prog Mgmt - UI decisions on sound applet.
+
+
+Applets:
+
+  1. Prog Mgmt - UI decisions req'd 
+
+
+
+  
+
+

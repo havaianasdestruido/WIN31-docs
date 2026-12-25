@@ -1,0 +1,16 @@
+NAME	=netname
+EXT	=exe
+LIBS	=slibcer.lib
+
+goal:	..\bin\$(NAME).$(EXT)
+	@echo ***** finished making mmsystem *****
+
+..\bin\$(NAME).$(EXT):	$$(@F)
+	@copy $(@F) $@
+
+$(NAME).$(EXT):	$$(@B).c
+	@cl $*.c $(LIBS) /link /NOD
+
+clean:
+	-@del $(NAME).$(EXT)
+	-@del *.obj

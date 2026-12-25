@@ -1,0 +1,19 @@
+[options]
+CONTENTS=IDH_CONTENTS_POWER
+TITLE=Power Management Help
+compress=TRUE
+
+[files]
+power.rtf
+
+[map]
+IDH_DLG_POWER 1
+
+[bitmaps]
+..\bmp\moreinfo.bmp
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

@@ -1,0 +1,476 @@
+MIGDRIVE=D:
+!IFNDEF PROJDRIVE
+PROJDRIVE=D:
+!ENDIF
+
+apps:   common          calc            calendar        cardfile        \
+        clipbrd         clock           notepad         packager        \
+        pbrush          recorder        setup           sysedit         \
+        terminal        write           games           readme          \
+        tutor           charmap         wallpape
+
+############################################# COMMON
+
+common:
+        cd COMMON  
+        $(MAKE)
+        cd ..
+
+############################################# CALC
+
+calc:
+        cd CALC    
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout calc.exe calc.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\calc\calc.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\calc\calc.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\calc.exe symbols\nodebug\calc.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\calc\calc.exe                      nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\calc\calc.sym                      symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# CALENDAR
+
+calendar:  common
+        cd CALENDAR
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout calendar.exe calendar.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\calendar\calendar.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\calendar\calendar.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\calendar.exe symbols\nodebug\calendar.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\calendar\calendar.exe              nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\calendar\calendar.sym              symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# CARDFILE
+
+cardfile:
+        cd CARDFILE
+        $(MAKE)
+        $(MAKE) WLO=TRUE
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout cardfile.exe cardfile.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\cardfile\cardfile.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\cardfile\cardfile.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\cardfile.exe symbols\nodebug\cardfile.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\cardfile\cardfile.exe              nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\cardfile\cardfile.sym              symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# CLIPBRD
+
+clipbrd:
+        cd CLIPBRD
+        $(MAKE)
+        $(MAKE) -f cliptest
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout clipbrd.exe clipbrd.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\clipbrd\clipbrd.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\clipbrd\clipbrd.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\clipbrd.exe symbols\nodebug\clipbrd.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\clipbrd\clipbrd.exe                nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\clipbrd\clipbrd.sym                symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# CLOCK
+
+clock:
+        cd CLOCK   
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout clock.exe clock.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\clock\clock.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\clock\clock.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\clock.exe symbols\nodebug\clock.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\clock\clock.exe                    nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\clock\clock.sym                    symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# NOTEPAD
+
+notepad:
+        cd NOTEPAD 
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout notepad.exe notepad.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\notepad\notepad.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\notepad\notepad.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\notepad.exe symbols\nodebug\notepad.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\notepad\notepad.exe                nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\notepad\notepad.sym                symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# PBRUSH
+
+pbrush:
+        cd PBRUSH  
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout pbrush.exe pbrush.sym pbrush.dll
+            -bldcopy $(PROJDRIVE)\win31\apps\pbrush\pbrush.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\pbrush\pbrush.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\pbrush\pbrush.dll
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\pbrush.exe nodebug\pbrush.dll symbols\nodebug\pbrush.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\pbrush\pbrush.exe                  nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\pbrush\pbrush.sym                  symbols\nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\pbrush\pbrush.dll                  nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# RECORDER
+
+recorder:
+        cd RECORDER
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout recorder.exe recorder.dll
+            -bldcopy $(PROJDRIVE)\win31\apps\recorder\recorder.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\recorder\recorder.dll
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout recorder.exe recorder.dll
+            -bldcopy $(PROJDRIVE)\win31\apps\recorder\recorder.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\recorder\recorder.dll
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# SETUP
+
+setup:
+        cd SETUP   
+        $(MAKE)
+        $(MAKE) DEBUG=1
+          cd winver
+          $(MAKE)
+          cd ..
+          cd spart
+          $(MAKE)
+          cd ..
+        mkinf
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout setup.exe winver. setup.sym dossetup.sym 
+        -bldout control.src setup.ini setup.reg setup.shh
+        -bldout setup.inf control.inf apps.inf prtupd.inf win.src system.src
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\debug\setup.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\win\debug\winsetup.sym       setup.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\dos\debug\dossetup.sym       dossetup.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\winver\winver.exe            winver.
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\win.src
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\system.src
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\control.src
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\setup.ini
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\setup.shh
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\control.inf                    
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\setup.inf                    
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\apps.inf
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\prtupd.inf
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\setup.reg
+        cd retail
+        -bldout setup.exe setup.sym dossetup.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\retail\setup.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\win\retail\winsetup.sym      setup.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\dos\retail\dossetup.sym      dossetup.sym
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout setup.exe winver. win.src system.src control.src  
+        -bldout setup.inf control.inf apps.inf prtupd.inf setup.ini setup.shh setup.reg
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\retail\setup.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\winver\winver.exe            winver.
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\win.src
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\system.src
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\control.src
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\setup.ini
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\setup.shh
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\control.inf                    
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\setup.inf                    
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\apps.inf
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\prtupd.inf
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\setup.reg
+        cd $(MIGDRIVE)\win31\build\symbols\nodebug
+        -bldout setup.sym dossetup.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\win\retail\winsetup.sym      setup.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\setup\dos\retail\dossetup.sym
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# SYSEDIT
+
+sysedit:
+        cd SYSEDIT 
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout sysedit.exe sysedit.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\sysedit\sysedit.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\sysedit\sysedit.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\sysedit.exe symbols\nodebug\sysedit.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\sysedit\sysedit.exe                nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\sysedit\sysedit.sym                symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+
+############################################# CHARMAP
+
+charmap:
+        cd charmap
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout charmap.exe charmap.sym
+        -bldcopy $(PROJDRIVE)\win31\apps\charmap\charmap.exe
+        -bldcopy $(PROJDRIVE)\win31\apps\charmap\charmap.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\charmap.exe symbols\nodebug\charmap.sym
+        -bldcopy $(PROJDRIVE)\win31\apps\charmap\charmap.exe                  nodebug
+        -bldcopy $(PROJDRIVE)\win31\apps\charmap\charmap.sym                  symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+
+############################################# TERMINAL
+
+terminal:
+        cd TERMINAL
+        $(MAKE) /f terminal.mak
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout terminal.exe terminal.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\terminal\terminal.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\terminal\terminal.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\terminal.exe symbols\nodebug\terminal.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\terminal\terminal.exe              nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\terminal\terminal.sym              symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# WRITE
+
+write:
+        cd WRITE   
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout write.exe write.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\write\write.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\write\write.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout nodebug\write.exe symbols\nodebug\write.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\write\write.exe                    nodebug
+            -bldcopy $(PROJDRIVE)\win31\apps\write\write.sym                    symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# GAMES
+
+games:
+        cd games
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout sol.exe sol.sym winmine.exe winmine.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\games\sol\sol.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\games\sol\sol.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\games\winmine\winmine.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\games\winmine\winmine.sym
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout sol.exe winmine.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\games\sol\sol.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\games\winmine\winmine.exe
+        cd ..\symbols\nodebug
+        -bldout sol.sym winmine.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\games\sol\sol.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\games\winmine\winmine.sym
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# PACKAGER
+
+packager:
+        cd packager
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout packager.exe packager.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\packager\packager.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\packager\packager.sym
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout packager.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\packager\packager.exe
+        cd ..\symbols\nodebug
+        -bldout packager.sym
+            -bldcopy $(PROJDRIVE)\win31\apps\packager\packager.sym
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# README
+
+readme:
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout networks.wri printers.wri readme.wri sysini.wri winini.wri setup.txt 
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\networks.wri
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\printers.wri
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\readme.wri
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\sysini.wri
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\winini.wri
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\setup.txt
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout networks.wri printers.wri readme.wri sysini.wri winini.wri setup.txt 
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\networks.wri
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\printers.wri
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\readme.wri
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\sysini.wri
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\winini.wri
+           -bldcopy $(PROJDRIVE)\win31\apps\readme\setup.txt
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# TUTOR
+
+tutor:
+        cd tutor
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout wintutor.exe wintutor.dat
+            -bldcopy $(PROJDRIVE)\win31\apps\tutor\wintutor.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\tutor\wintutor.dat
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout wintutor.exe wintutor.dat
+            -bldcopy $(PROJDRIVE)\win31\apps\tutor\wintutor.exe
+            -bldcopy $(PROJDRIVE)\win31\apps\tutor\wintutor.dat
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif
+
+############################################# WALLPAPE
+
+wallpape:
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout 256color.bmp winlogo.bmp arcade.bmp arches.bmp argyle.bmp
+        -bldout cars.bmp castle.bmp chitz.bmp egypt.bmp flock.bmp honey.bmp
+        -bldout marble.bmp redbrick.bmp rivets.bmp  
+        -bldout squares.bmp tartan.bmp thatch.bmp zigzag.bmp leaves.bmp
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\256color.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\winlogo.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\arcade.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\arches.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\argyle.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\cars.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\castle.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\chitz.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\egypt.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\flock.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\honey.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\marble.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\redbrick.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\rivets.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\squares.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\tartan.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\thatch.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\leaves.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\zigzag.bmp               
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout 256color.bmp winlogo.bmp arcade.bmp arches.bmp argyle.bmp
+        -bldout cars.bmp castle.bmp chitz.bmp egypt.bmp flock.bmp honey.bmp
+        -bldout marble.bmp redbrick.bmp rivets.bmp   
+        -bldout squares.bmp tartan.bmp thatch.bmp zigzag.bmp leaves.bmp
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\256color.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\winlogo.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\arcade.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\arches.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\argyle.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\cars.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\castle.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\chitz.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\egypt.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\flock.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\honey.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\marble.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\redbrick.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\rivets.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\squares.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\tartan.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\thatch.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\zigzag.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\zigzag.bmp               
+           -bldcopy $(PROJDRIVE)\win31\apps\wallpape\leaves.bmp               
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\apps
+!endif

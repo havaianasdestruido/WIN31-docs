@@ -1,0 +1,15 @@
+[options]
+BMROOT=..\bmp
+TITLE=Object Packager Help
+CONTENTS=hlpidx_idx_pkr
+compress=TRUE
+
+[files]
+packager.rtf
+
+[map]
+keys_pkr        0x0100
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

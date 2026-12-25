@@ -1,0 +1,47 @@
+CC  = cl -c -W2 -AS -Gcsw -Ox -nologo -G2
+##CFLAGS = -c -G2 -Zip -AS -Ox
+ASM = masm -Mx -Zi
+LINK= link /NOE/MAP/NOD
+NAME= wambi
+LIBS = libw slibcew
+
+OBJ  = $(NAME).obj bambi_io.obj
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(ASM) $*.asm;
+
+goal: $(NAME).exe
+
+$(NAME).exe: $(OBJ)  $(NAME).res $(NAME).def ..\bambi.exe
+	$(LINK) $(OBJ), $(NAME), $(NAME),$(LIBS), $(NAME).def
+	rc $(NAME).res $(NAME).exe
+	mapsym $(NAME).map
+
+
+$(NAME).res: $(NAME).rc 
+	rc -r $(NAME).rc
+
+clean:
+	del $(NAME).exe
+	del $(NAME).dos
+	del *.res
+	del *.obj
+	del *.map
+	del *.sym
+	del *.bak
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  
+
+

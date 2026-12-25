@@ -1,0 +1,31 @@
+README FILE FOR OKI9.DRV
+
+This driver currently supports only the Okidata Microline 321 printer. This
+driver only supports the Epson mode of the printer so it is necessary for
+the user to change the menu choices on the front of the printer to reflect
+the Epson emulation, not the IBM emulation which is the factory default.
+
+The printer driver supports 3 modes currently: 60x72, 120x72 and 240x216.
+The printer supports a 9pin graphics mode but EricBi doesn't believe that
+minidriv can support that option as yet so it was not implemented.
+
+The printer driver supports 3 text modes: NLQ, memo and draft. Although
+these modes have been used somewhat, they have not been tested completely.
+
+The printer initialization string is set up to have the printer use
+IBM Character Set II as defined in the manual so there is no CTT. I have
+not verified that the characters in this set match windows. The manual makes
+no mention of codepages and I don't have a codepage reference to manually
+check that the characters match.
+
+TESTING:
+.bmp files have been tested using paintbrush. All three resolutions work 
+	correctly.
+maintest.wri was run using all three resolutions. GDI fonts need to have
+	the ratios put into the .def file still and then this test should
+	be re-run to see if that solves the run-on problems and the right
+	margin problems.
+prnproptest will be run RSN...
+AscentTest works just fine.
+Landscape is not supported on this printer so none of those tests were run.
+

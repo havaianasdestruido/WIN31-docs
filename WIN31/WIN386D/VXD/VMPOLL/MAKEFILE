@@ -1,0 +1,39 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VMPOLL
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	= VMPOLL
+VERSION = 1.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vmpoll.obj vmpoll.lst: vmpoll.asm ..\..\include/vmpoll.inc \
+	 ..\..\include/bambi.inc ..\..\include/int2fapi.inc \
+	 ..\..\include/vdd.inc ..\..\include/dosmgr.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+OBJS =  vmpoll.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VMPOLL.386: VMPOLL.def version   $(OBJS)
+        $(LINK) @<<
+vmpoll.obj
+$(ROOT)\VMPOLL.386 $(LFLAGS)
+VMPOLL.map
+
+VMPOLL.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VMPOLL.386

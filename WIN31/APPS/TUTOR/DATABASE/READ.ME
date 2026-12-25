@@ -1,0 +1,48 @@
+There are three files which contain the text used in the tutorial:
+
+    dialogs.dlg -- contains all the dialogs (there is also a dialogs.res
+        which could be used instead if you want to use the Dialog Box
+        editor).
+    strtable.rc -- contains string-table resources
+    wintutor.ref -- MSTAG file containing the bulk of the text
+
+Notes on translationg wintutor.ref:
+
+    DO NOT change the number in the second line of the file! This is a
+    version number and must match EXACTLY what is contained in the
+    tutorial itself.
+
+    Lines beginning with a period MUST be left untouched.
+
+    Lines between the tags .mono/.endmono must NOT be wrapped. It is
+    okay to change the length of these lines, but the number of lines
+    must remain the same.
+
+    The lines between .blist/.endblist start with a 'o' -- this
+    character is a placeholder only, and should not be changed. The
+    actual text starts in column 4.
+
+    General: The width of the lines is non-important as long as no line
+    exceeds 250 characters. However, indentation from the left IS
+    important, and should not be changed.
+
+Converting wintutor.ref into wintutor.dat:
+
+    Run the Windows program refqhw.exe. Click the <Rare Options...> button
+    which will bring up a Rare Options dialog box. Click the "Windows
+    tutorial" check box (lower right). Click <Okay> in the Rare Options
+    dialog box. Click the <Convert> button in the lower left corner.
+
+    You may see several warnings about lines in a mono-block being too long.
+    These warnings can be ignored. If an [error] occurs, then a tag in the
+    file (line beginning with a period) has been changed, and must be
+    restored to its original.
+
+    Go to a DOS prompt, and in the same directory as wintutor.ref, run
+    the following command line:
+
+        helpmake /e15 /a: /W250 /owintutor.dat wintutor.qhf
+
+    Additional notes: the wintutor.ref file assumes that the art files
+    used by the tutorial are in a subdirectory called [bmpref] down from
+    the directory that wintutor.ref is in.

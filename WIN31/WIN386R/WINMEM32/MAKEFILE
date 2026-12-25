@@ -1,0 +1,73 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR WINMEM32
+#
+#==============================================================================
+
+ROOT	= ..
+
+#
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#	just make allobj
+#
+!IFDEF	MAKEDOC
+winall: doc msg
+!ELSE
+winall: winmem32
+!ENDIF
+
+include ..\makeflag.mk
+include ..\win386.mk
+
+ID      = $(ROOT)\include
+
+#	Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link4
+
+WLINKFL = /MAP/align:16/warnfixup
+WLIBID	= $(ROOT)\lib
+
+#	Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#	Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#	Definitions for .LIB generation
+IMPLIB = $(TOOLS)\implib
+MKPUB  = $(TOOLS)\mkpublic
+
+winmem32: winmem32.lib winmem32.dll
+
+winmem32.lib: winmem32.def
+        $(MKPUB) winmem32.def stripped.def
+	$(IMPLIB) winmem32.lib stripped.def
+
+winmem32.res: winmem32.rc $(ID)\version.h $(ID)\ver.h $(ID)\common.ver
+	$(RCOMP) /r $*.rc
+
+winmem32.dll: winmem32.obj winmem32.def $(TOOLS)\winstub.exe \
+	      winmem32.res $(WLIBID)\libw.lib
+	$(WINLINK) @<<
+	winmem32.obj $(WLINKFL)
+	winmem32.dll
+	winmem32.map
+	$(WLIBID)\libw /NOD
+	winmem32.def
+<<
+	$(RCOMP) /30 winmem32.res winmem32.dll
+	$(MKSYM) winmem32
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+winmem32.obj winmem32.lst: winmem32.asm winmem32.inc ..\include/windows.inc \
+	 ..\include/wcmacros.inc
+
+OBJS = winmem32.obj \
+  
+allobjs: $(OBJS) 

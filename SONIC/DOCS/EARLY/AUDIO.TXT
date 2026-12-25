@@ -1,0 +1,583 @@
+Audio Support Options for Windows 
+---------------------------------
+
+API support 
+-----------
+
+All of the multimedia audio API and support for audio 
+drivers is provided by a single DLL - MMSYSTEM. MMSYSTEM
+also contains a lot of other features that probably aren't
+appropriate for base Windows 3.1. The main features of MMSYSTEM
+are:
+
+*   - digital audio primitives 
+*   - support for extended MessageBeep() and wave file playback
+    - MIDI audio primitives
+    - very high resolution timer services
+    - Joystick support
+    - device control interface
+*   - Installable driver interface (already in 3.1)
+    - helper functions for navigating our std. file format
+*   - driver helper functions for stack switching, callback 
+      help, and page locking of large buffers.
+
+* = features needed for audio support in 3.1
+
+
+
+Driver interface 
+----------------
+
+All of the multimedia drivers have the new standard installable 
+driver entry point and are loaded using the installable driver 
+interface. The driver interface code in mmsystem is nearly identical
+to the code in 3.1 and if  3.1 is present we pass-thru to the user.exe 
+APIs. MMSYSTEM also has the installable driver entry point.
+
+MMSYSTEM supports multiple audio drivers each of which may support
+multiple devices. All of the audio drivers use MMSYSTEM helper services 
+and are linked to MMSYSTEM.
+
+Options for supporting audio API in 3.1
+---------------------------------------
+
+
+There are 4 paths we can take;
+
+a. we drop the existing mmsystem.dll into windows as is.
+
+b. we separate out the audio API and driver services and provide them 
+as a separate DLL or merge them into user.exe. 
+
+c. we provide a completely new audio API. 
+
+d. systems/applications decide that ALL they want for 3.1 is an OLE
+recorder app. 
+
+If we pursue the first option, the main area of concern is 
+wasted disk and memory space and the implied commitment
+by Windows to 150 new APIs. A secondary area of concern is
+that any work items that Windows might require of us, such 
+as more complete parameter validation, would need to be made
+throughout mmsystem rather than being isolated to the audio API
+The advantages of moving all of mmsystem into Windows are 
+that any multimedia feature can be enabled simply by 
+installing the appropriate driver (all of the mm APIs fail 
+gracefully if the appropriate drivers are not present).
+
+The second option is to separate out the waveform audio support. This
+is pretty easy and has none of the disadvantages of the first option
+but since all of the existing sound apps and, more importantly, all of 
+our drivers link to mmsystem.dll they will not be usable if the
+audio support is moved to a separate DLL unless they are recompiled 
+or the new DLL is also called mmsystem. This raises obvious support and
+setup issues - the stripped mmsystem.dll should probably have stubs
+for all of the unsupported APIs at least. If this is not acceptable 
+then we may have to do this work before shipping the multimedia 
+extensions.
+
+The third option would have to be explored if the windows group 
+decides that some of our APIs are unacceptable or if the win32 
+or NT guys don't like them. 
+
+If all Windows wants is an OLE recorder and they are hyper-keen 
+on not expanding their API for 3.1, a solution might
+be to provide just sound recorder and a dedicated, stripped 
+mmsystem.dll but not expose the API. Only the driver service 
+functions would need to be documented and only in the windows 
+DDK - in order to write audio applications, ISVs would have to 
+buy the MDK. 
+
+
+Other things to think about
+---------------------------
+
+
+- Driver installation and hardware detect : windows will need to 
+modify their setup program or write a CPL applet to do this.
+
+- Code sharing and support 
+
+- Localization - mmsystem and sound recorder are not localized and
+no localization work has started
+ 
+- We currently provide a sample VxD which prevents any access to the 
+audio board from a DOS VM. I have a prototype VxD which provides 
+full contention management and allows DOS boxes to use audio but its
+much more complex and isn't code complete. This is a 1.1 item 
+presently.
+
+- We currently provide a VxD which circumvents VDMAD and allows an
+audio board to use an auto-initialized DMA transfer mode (not supported
+by VDMAD). Windows may want to standardize and expand this VxD rather
+than supporting it in its current form. This is a 1.1. item presently.
+
+Tech notes
+----------
+
+
+MMSYSTEM has about 50K of discardable code, 5K of fixed code and 
+less than 5K of fixed data. 
+
+Soundblaster driver is about 3K of fixed code and 4K of discardable 
+code and almost no data.
+
+
+MMSYSTEM extends MessageBeep() by replacing the standard sound 
+driver. The replacement driver is responsible for loading mmsystem
+at boot time and passing mmsystem enable and disable messages. We
+do not support the windows 2.1 sound APIs.
+
+
+
+
+                                                                     
+#ifndef MMNOSOUND
+/****************************************************************************
+
+             Sound support functions
+
+****************************************************************************/
+
+BOOL FAR PASCAL sndPlaySound(LPSTR lpszSoundName, WORD wFlags);
+
+// flag values for sndPlaySound()
+#define SND_SYNC            0x0000  // play synchronously (default)
+#define SND_ASYNC           0x0001  // play asynchronously
+#define SND_NODEFAULT       0x0002  // don't use default if sound not found
+#define SND_MEMORY          0x0004  // the LPSTR points to a memory file
+#define SND_LOOP            0x0008  // loop the sound, until next sndPlaySound
+#define SND_NOSTOP          0x0010  // dont stop any currently playing sound
+
+#endif          // ifndef MMNOSOUND
+
+#ifndef MMNOWAVE
+/****************************************************************************
+
+                Waveform
+
+****************************************************************************/
+
+typedef HANDLE  HWAVEIN;
+typedef HANDLE  HWAVEOUT;
+typedef HWAVEIN FAR *LPHWAVEIN;
+typedef HWAVEOUT FAR *LPHWAVEOUT;
+
+// device id for wave mapper
+#define WAVE_MAPPER     (-1)
+
+// flags for waveOutOpen and waveInOpen
+#define  WAVE_FORMAT_QUERY     0x0001
+
+/****************************************************************************
+
+    Wave error return values
+
+****************************************************************************/
+
+#define WAVERR_BADFORMAT      (WAVERR_BASE + 0)  // unsupported wave format
+#define WAVERR_STILLPLAYING   (WAVERR_BASE + 1)  // still something playing
+#define WAVERR_UNPREPARED     (WAVERR_BASE + 2)  // header hasn't been prepared
+#define WAVERR_LASTERROR      (WAVERR_BASE + 2)  // last error in range
+
+/****************************************************************************
+
+    Wave callback
+
+****************************************************************************/
+
+typedef DRVCALLBACK WAVECALLBACK;
+typedef WAVECALLBACK FAR *LPWAVECALLBACK;
+
+// wave callback messages
+#define WOM_OPEN        MM_WOM_OPEN
+#define WOM_CLOSE       MM_WOM_CLOSE
+#define WOM_DONE        MM_WOM_DONE
+
+#define WIM_OPEN        MM_WIM_OPEN
+#define WIM_CLOSE       MM_WIM_CLOSE
+#define WIM_DATA        MM_WIM_DATA
+
+/****************************************************************************
+
+    Wave data block header
+
+****************************************************************************/
+
+typedef struct wavehdr_tag {
+    LPSTR       lpData;                 // pointer to locked data buffer
+    DWORD       dwBufferLength;         // length of data buffer
+    DWORD       dwBytesRecorded;        // used for input only
+    DWORD       dwUser;                 // for client's use
+    DWORD       dwFlags;                // assorted flags (see defines)
+    DWORD       dwLoops;                // loop control counter
+    struct wavehdr_tag far *lpNext;     // reserved for driver
+    DWORD       reserved;               // reserved for driver
+} WAVEHDR;
+typedef WAVEHDR FAR *LPWAVEHDR;
+
+// equates for WAVEHDR flag bits
+#define WHDR_DONE       0x00000001  // done bit
+#define WHDR_PREPARED   0x00000002  // set if this header has been prepared
+#define WHDR_BEGINLOOP  0x00000004  // loop start block
+#define WHDR_ENDLOOP    0x00000008  // loop end block
+#define WHDR_INQUEUE    0x00000010  // reserved for driver
+
+/***************************************************************************
+
+    Wave device caps structures
+
+****************************************************************************/
+
+typedef struct waveoutcaps_tag {
+    WORD    wMid;                  // manufacturer id
+    WORD    wPid;                  // product id
+    VERSION vDriverVersion;        // version of the driver
+    char    szPname[MAXPNAMELEN];  // product name (NULL terminated string)
+    DWORD   dwFormats;             // formats supported
+    WORD    wChannels;             // number of sources supported.
+    DWORD   dwSupport;             // what functionality the driver supports
+} WAVEOUTCAPS;
+typedef WAVEOUTCAPS FAR *LPWAVEOUTCAPS;
+
+// flags for dwSupport
+#define WAVECAPS_PITCH          0x0001   // supports pitch control
+#define WAVECAPS_PLAYBACKRATE   0x0002   // supports playback rate control
+#define WAVECAPS_VOLUME         0x0004   // supports volume control
+#define WAVECAPS_LRVOLUME       0x0008   // separate left-right volume control
+
+typedef struct waveincaps_tag {
+    WORD    wMid;                    // manufacturer id
+    WORD    wPid;                    // product id
+    VERSION vDriverVersion;          // version of the driver
+    char    szPname[MAXPNAMELEN];    // product name (NULL terminated string)
+    DWORD   dwFormats;               // formats supported
+    WORD    wChannels;               // number of streams supported.
+} WAVEINCAPS;
+typedef WAVEINCAPS FAR *LPWAVEINCAPS;
+
+// defines for WAVEXXXCAPS format field
+#define WAVE_INVALIDFORMAT     0x00000000       // invalid format
+#define WAVE_FORMAT_1M08       0x00000001       // 11.025 kHz, Mono,   8-bit
+#define WAVE_FORMAT_1S08       0x00000002       // 11.025 kHz, Stereo, 8-bit
+#define WAVE_FORMAT_1M16       0x00000004       // 11.025 kHz, Mono,   16-bit
+#define WAVE_FORMAT_1S16       0x00000008       // 11.025 kHz, Stereo, 16-bit
+#define WAVE_FORMAT_2M08       0x00000010       // 22.05  kHz, Mono,   8-bit
+#define WAVE_FORMAT_2S08       0x00000020       // 22.05  kHz, Stereo, 8-bit
+#define WAVE_FORMAT_2M16       0x00000040       // 22.05  kHz, Mono,   16-bit
+#define WAVE_FORMAT_2S16       0x00000080       // 22.05  kHz, Stereo, 16-bit
+#define WAVE_FORMAT_4M08       0x00000100       // 44.1   kHz, Mono,   8-bit
+#define WAVE_FORMAT_4S08       0x00000200       // 44.1   kHz, Stereo, 8-bit
+#define WAVE_FORMAT_4M16       0x00000400       // 44.1   kHz, Mono,   16-bit
+#define WAVE_FORMAT_4S16       0x00000800       // 44.1   kHz, Stereo, 16-bit
+
+/****************************************************************************
+
+   Wave format structures
+
+****************************************************************************/
+
+// format information common to all formats
+typedef struct waveformat_tag {
+    WORD    wFormatTag;        // what format type is this?
+    WORD    nChannels;         // number of channels (i.e. mono, stereo, etc.)
+    DWORD   nSamplesPerSec;    // sample rate
+    DWORD   nAvgBytesPerSec;   // for buffer estimation
+    WORD    nBlockAlign;       // block size of data
+} WAVEFORMAT;
+typedef WAVEFORMAT NEAR *NPWAVEFORMAT;
+typedef WAVEFORMAT FAR *LPWAVEFORMAT;
+
+// defines for wFormatTag
+#define WAVE_FORMAT_PCM     1
+
+// use if wFormatTag == WAVE_FORMAT_PCM
+typedef struct pcmwaveformat_tag {
+    WAVEFORMAT  wf;
+    WORD        wBitsPerSample;
+} PCMWAVEFORMAT;
+typedef PCMWAVEFORMAT NEAR *NPPCMWAVEFORMAT;
+typedef PCMWAVEFORMAT FAR *LPPCMWAVEFORMAT;
+
+/****************************************************************************
+
+   Wave support functions
+
+****************************************************************************/
+
+WORD FAR PASCAL waveOutGetNumDevs(void);
+WORD FAR PASCAL waveOutGetDevCaps(WORD wDeviceID,
+                                        LPWAVEOUTCAPS lpCaps, WORD wSize);
+WORD FAR PASCAL waveOutGetVolume(WORD wDeviceID, LPDWORD lpdwVolume);
+WORD FAR PASCAL waveOutSetVolume(WORD wDeviceID, DWORD dwVolume);
+WORD FAR PASCAL waveOutGetErrorText(WORD wError, LPSTR lpText, WORD wSize);
+WORD FAR PASCAL waveOutOpen(LPHWAVEOUT lphWaveOut, WORD wDeviceID,
+                            LPWAVEFORMAT lpFormat, DWORD dwCallback,
+                            DWORD dwInstance, DWORD dwFlags);
+WORD FAR PASCAL waveOutClose(HWAVEOUT hWaveOut);
+WORD FAR PASCAL waveOutPrepareHeader(HWAVEOUT hWaveOut,
+                                        LPWAVEHDR lpWaveOutHdr, WORD wSize);
+WORD FAR PASCAL waveOutUnprepareHeader(HWAVEOUT hWaveOut,
+                                        LPWAVEHDR lpWaveOutHdr, WORD wSize);
+WORD FAR PASCAL waveOutWrite(HWAVEOUT hWaveOut,
+                                        LPWAVEHDR lpWaveOutHdr, WORD wSize);
+WORD FAR PASCAL waveOutPause(HWAVEOUT hWaveOut);
+WORD FAR PASCAL waveOutRestart(HWAVEOUT hWaveOut);
+WORD FAR PASCAL waveOutReset(HWAVEOUT hWaveOut);
+WORD FAR PASCAL waveOutBreakLoop(HWAVEOUT hWaveOut);
+WORD FAR PASCAL waveOutGetPosition(HWAVEOUT hWaveOut,
+                                        LPMMTIME lpInfo, WORD wSize);
+WORD FAR PASCAL waveOutGetPitch(HWAVEOUT hWaveOut, LPDWORD lpdwPitch);
+WORD FAR PASCAL waveOutSetPitch(HWAVEOUT hWaveOut, DWORD dwPitch);
+WORD FAR PASCAL waveOutGetPlaybackRate(HWAVEOUT hWaveOut, LPDWORD lpdwRate);
+WORD FAR PASCAL waveOutSetPlaybackRate(HWAVEOUT hWaveOut, DWORD dwRate);
+WORD FAR PASCAL waveOutGetID(HWAVEOUT hWaveOut, LPWORD lpwDeviceID);
+
+WORD FAR PASCAL waveInGetNumDevs(void);
+WORD FAR PASCAL waveInGetDevCaps(WORD wDeviceID,
+                                        LPWAVEINCAPS lpCaps, WORD wSize);
+WORD FAR PASCAL waveInGetErrorText(WORD wError, LPSTR lpText, WORD wSize);
+WORD FAR PASCAL waveInOpen(LPHWAVEIN lphWaveIn, WORD wDeviceID,
+                           LPWAVEFORMAT lpFormat, DWORD dwCallback,
+                           DWORD dwInstance, DWORD dwFlags);
+WORD FAR PASCAL waveInClose(HWAVEIN hWaveIn);
+WORD FAR PASCAL waveInPrepareHeader(HWAVEIN hWaveIn,
+                                        LPWAVEHDR lpWaveInHdr, WORD wSize);
+WORD FAR PASCAL waveInUnprepareHeader(HWAVEIN hWaveIn,
+                                        LPWAVEHDR lpWaveInHdr, WORD wSize);
+WORD FAR PASCAL waveInAddBuffer(HWAVEIN hWaveIn,
+                                        LPWAVEHDR lpWaveInHdr, WORD wSize);
+WORD FAR PASCAL waveInStart(HWAVEIN hWaveIn);
+WORD FAR PASCAL waveInStop(HWAVEIN hWaveIn);
+WORD FAR PASCAL waveInReset(HWAVEIN hWaveIn);
+WORD FAR PASCAL waveInGetPosition(HWAVEIN hWaveIn, LPMMTIME lpInfo, WORD wSize);
+WORD FAR PASCAL waveInGetID(HWAVEIN hWaveIn, LPWORD lpwDeviceID);
+
+#endif          // ifndef MMNOWAVE
+
+#ifndef MMNOMIDI
+/****************************************************************************
+
+                MIDI
+
+****************************************************************************/
+
+typedef HANDLE  HMIDIIN;
+typedef HANDLE  HMIDIOUT;
+typedef HMIDIIN FAR *LPHMIDIIN;
+typedef HMIDIOUT FAR *LPHMIDIOUT;
+
+// device id for mapper
+#define MIDIMAPPER     (-1)
+
+/****************************************************************************
+
+    MIDI error return values
+
+****************************************************************************/
+
+#define MIDIERR_UNPREPARED    (MIDIERR_BASE + 0)  // header hasn't been prepared
+#define MIDIERR_STILLPLAYING  (MIDIERR_BASE + 1)  // still something playing
+#define MIDIERR_NOMAP         (MIDIERR_BASE + 2)  // no current map
+#define MIDIERR_NOTREADY      (MIDIERR_BASE + 3)  // hardware is still busy
+#define MIDIERR_NODEVICE      (MIDIERR_BASE + 4)  // port no longer connected
+#define MIDIERR_LASTERROR     (MIDIERR_BASE + 4)  // last error in range
+
+/****************************************************************************
+
+    MIDI callback
+
+****************************************************************************/
+
+typedef DRVCALLBACK MIDICALLBACK;
+typedef MIDICALLBACK FAR *LPMIDICALLBACK;
+
+// callback messages
+#define MIM_OPEN        MM_MIM_OPEN
+#define MIM_CLOSE       MM_MIM_CLOSE
+#define MIM_DATA        MM_MIM_DATA
+#define MIM_LONGDATA    MM_MIM_LONGDATA
+#define MIM_ERROR       MM_MIM_ERROR
+#define MIM_LONGERROR   MM_MIM_LONGERROR
+
+#define MOM_OPEN        MM_MOM_OPEN
+#define MOM_CLOSE       MM_MOM_CLOSE
+#define MOM_DONE        MM_MOM_DONE
+
+/****************************************************************************
+
+    MIDI device caps structures
+
+*****************************************************************************/
+
+// MIDI output device caps
+typedef struct midioutcaps_tag {
+    WORD    wMid;                  // manufacturer id
+    WORD    wPid;                  // product id
+    VERSION vDriverVersion;        // version of the driver
+    char    szPname[MAXPNAMELEN];  // product name (NULL terminated string)
+    WORD    wTechnology;           // type of device
+    WORD    wVoices;               // number of voices
+    WORD    wNotes;                // max number of notes
+    WORD    wChannelMask;          // channels on port which device is attached
+    DWORD   dwSupport;             // what functionality the driver supports
+} MIDIOUTCAPS;
+typedef MIDIOUTCAPS FAR *LPMIDIOUTCAPS;
+
+// defines for MIDIOUTCAPS technology field
+#define MOD_MIDIPORT    1  // MIDI hardware port
+#define MOD_SYNTH       2  // MIDI synthesizer (unspecified type)
+#define MOD_SQSYNTH     3  // square wave synth
+#define MOD_FMSYNTH     4  // FM synth
+#define MOD_MAPPER      5  // MIDI mapper
+
+// flags for dwSupport
+#define MIDICAPS_VOLUME          0x0001  // supports volume control
+#define MIDICAPS_LRVOLUME        0x0002  // separate left-right volume control
+#define MIDICAPS_CACHE           0x0004  // supports patch cacheing
+
+// MIDI input device caps
+typedef struct midiincaps_tag {
+    WORD    wMid;                  // manufacturer id
+    WORD    wPid;                  // product id
+    VERSION vDriverVersion;        // version of the driver
+    char    szPname[MAXPNAMELEN];  // product name (NULL terminated string)
+} MIDIINCAPS;
+typedef MIDIINCAPS FAR *LPMIDIINCAPS;
+
+/****************************************************************************
+
+    MIDI data block header
+
+*****************************************************************************/
+
+typedef struct midihdr_tag {
+    LPSTR       lpData;               // pointer to locked data block
+    DWORD       dwBufferLength;       // length of data in data block
+    DWORD       dwBytesRecorded;      // used for input only
+    DWORD       dwUser;               // for client's use
+    DWORD       dwFlags;              // assorted flags (see defines)
+    struct midihdr_tag far *lpNext;   // reserved for driver
+    DWORD       reserved;             // reserved for driver
+} MIDIHDR;
+typedef MIDIHDR FAR *LPMIDIHDR;
+
+// defines for MIDIHDR flag bits
+#define MHDR_DONE       0x00000001       // done bit
+#define MHDR_PREPARED   0x00000002       // set if this header has been prepared
+#define MHDR_INQUEUE    0x00000004       // reserved for driver
+
+/****************************************************************************
+
+    MIDI patch cache arrays
+
+*****************************************************************************/
+
+typedef WORD PATCHARRAY[128];
+typedef WORD FAR *LPPATCHARRAY;
+
+typedef WORD KEYARRAY[128];
+typedef WORD FAR *LPKEYARRAY;
+
+// flags for midiOutCachePatches
+#define MIDI_CACHE_ALL      1
+#define MIDI_CACHE_BESTFIT  2
+#define MIDI_CACHE_QUERY    3
+#define MIDI_UNCACHE        4
+
+/****************************************************************************
+
+    MIDI support functions
+
+****************************************************************************/
+
+WORD FAR PASCAL midiOutGetNumDevs(void);
+WORD FAR PASCAL midiOutGetDevCaps(WORD wDeviceID,
+                                        LPMIDIOUTCAPS lpCaps, WORD wSize);
+WORD FAR PASCAL midiOutGetVolume(WORD wDeviceID, LPDWORD lpdwVolume);
+WORD FAR PASCAL midiOutSetVolume(WORD wDeviceID, DWORD dwVolume);
+WORD FAR PASCAL midiOutGetErrorText(WORD wError, LPSTR lpText, WORD wSize);
+WORD FAR PASCAL midiOutOpen(LPHMIDIOUT lphMidiOut, WORD wDeviceID,
+        DWORD dwCallback, DWORD dwInstance, DWORD dwFlags);
+WORD FAR PASCAL midiOutClose(HMIDIOUT hMidiOut);
+WORD FAR PASCAL midiOutPrepareHeader(HMIDIOUT hMidiOut,
+                                        LPMIDIHDR lpMidiOutHdr, WORD wSize);
+WORD FAR PASCAL midiOutUnprepareHeader(HMIDIOUT hMidiOut,
+                                        LPMIDIHDR lpMidiOutHdr, WORD wSize);
+WORD FAR PASCAL midiOutShortMsg(HMIDIOUT hMidiOut, DWORD dwMsg);
+WORD FAR PASCAL midiOutLongMsg(HMIDIOUT hMidiOut,
+                                        LPMIDIHDR lpMidiOutHdr, WORD wSize);
+WORD FAR PASCAL midiOutReset(HMIDIOUT hMidiOut);
+WORD FAR PASCAL midiOutCachePatches(HMIDIOUT hMidiOut, WORD wBank,
+                                  LPPATCHARRAY lpPatchArray, WORD wFlags);
+WORD FAR PASCAL midiOutCacheDrumPatches(HMIDIOUT hMidiOut, WORD wPatch,
+                                  LPKEYARRAY lpKeyArray, WORD wFlags);
+WORD FAR PASCAL midiOutGetID(HMIDIOUT hMidiOut, LPWORD lpwDeviceID);
+
+WORD FAR PASCAL midiInGetNumDevs(void);
+WORD FAR PASCAL midiInGetDevCaps(WORD wDeviceID,
+                                        LPMIDIINCAPS lpCaps, WORD wSize);
+WORD FAR PASCAL midiInGetErrorText(WORD wError, LPSTR lpText, WORD wSize);
+WORD FAR PASCAL midiInOpen(LPHMIDIIN lphMidiIn, WORD wDeviceID,
+        DWORD dwCallback, DWORD dwInstance, DWORD dwFlags);
+WORD FAR PASCAL midiInClose(HMIDIIN hMidiIn);
+WORD FAR PASCAL midiInPrepareHeader(HMIDIIN hMidiIn,
+                                        LPMIDIHDR lpMidiInHdr, WORD wSize);
+WORD FAR PASCAL midiInUnprepareHeader(HMIDIIN hMidiIn,
+                                        LPMIDIHDR lpMidiInHdr, WORD wSize);
+WORD FAR PASCAL midiInAddBuffer(HMIDIIN hMidiIn,
+                                        LPMIDIHDR lpMidiInHdr, WORD wSize);
+WORD FAR PASCAL midiInStart(HMIDIIN hMidiIn);
+WORD FAR PASCAL midiInStop(HMIDIIN hMidiIn);
+WORD FAR PASCAL midiInReset(HMIDIIN hMidiIn);
+WORD FAR PASCAL midiInGetID(HMIDIIN hMidiIn, LPWORD lpwDeviceID);
+
+#endif          // ifndef MMNOMIDI
+
+#ifndef MMNOAUX
+/****************************************************************************
+
+    auxiliary output device
+
+****************************************************************************/
+
+/***************************************************************************
+
+    aux device caps structures
+
+****************************************************************************/
+
+typedef struct auxcaps_tag {
+    WORD    wMid;                  // manufacturer id
+    WORD    wPid;                  // product id
+    VERSION vDriverVersion;        // version of the driver
+    char    szPname[MAXPNAMELEN];  // product name (NULL terminated string)
+    WORD    wTechnology;           // type of device
+    DWORD   dwSupport;             // what functionality the driver supports
+} AUXCAPS;
+typedef AUXCAPS FAR *LPAUXCAPS;
+
+// defines for AUXCAPS technology field
+#define AUXCAPS_CDAUDIO    1       // audio from internal CD-ROM drive
+#define AUXCAPS_AUXIN      2       // audio from auxiliary input jacks
+
+// flags for dwSupport
+#define AUXCAPS_VOLUME          0x0001  // supports volume control
+#define AUXCAPS_LRVOLUME        0x0002  // separate left-right volume control
+
+/****************************************************************************
+
+    aux support functions
+
+****************************************************************************/
+
+WORD FAR PASCAL auxGetNumDevs(void);
+WORD FAR PASCAL auxGetDevCaps(WORD wDeviceID, LPAUXCAPS lpCaps, WORD wSize);
+WORD FAR PASCAL auxSetVolume(WORD wDeviceID, DWORD dwVolume);
+WORD FAR PASCAL auxGetVolume(WORD wDeviceID, LPDWORD lpdwVolume);
+#endif          // ifndef MMNOAUX
+
+
+       
+        
+        

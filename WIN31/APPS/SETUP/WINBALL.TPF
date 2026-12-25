@@ -1,0 +1,49 @@
+[disks]
+    W =. ,"Microsoft Winball Disk #W",diskw
+
+[network]
+winball   = ,"Microsoft WinBall"
+
+[winball.versions]
+00031000="version 3.1 RC3",,winball31
+
+[winball31]
+driver=?:winball.drv
+sysdir=?:winball.sym
+vxd=?:vnetbios.386,?:vnetsup.386,?:vredir.386,?:vserver.386,?:vbrowse.386
+sysdir=?:vnetbios.sym,?:vnetsup.sym,?:vredir.sym,?:vserver.sym,?:vbrowse.sym
+windir=?:redirdrv.sys,?:redirdrv.sym
+sysdir=?:vnbhlp.dos,?:vnb.386,?:vnb.sym
+sysdir=?:netapi.dll,?:pmspl.dll,?:netapi.sym,?:pmspl.sym
+windir=?:netdde.exe,?:netdde.sym,?:netbios.dll,?:netbios.sym
+
+[win.shell]
+   ?:PRINTMAN.SYM
+   ?:WINFILE.SYM
+
+[win.apps]
+   ?:WINCHAT.EXE,  "Chat"                      ,#SIZECOOKIE#, winchat
+
+[win.dependents]
+winchat  = ?:WINCHAT.SYM
+
+[win.bmps]
+   ?:ringin.wav,   "Incoming Call Ring"       ,#SIZECOOKIE#
+   ?:ringout.wav,  "Outgoing Call Ring"       ,#SIZECOOKIE#
+
+; New Install
+[group4]
+"Chat",             WINCHAT.EXE,,,                             winchat
+
+; Upgrade 3.X to 3.1
+[group2]
+"Chat",             WINCHAT.EXE,,,                             winchat
+
+[ini.upd.31]
+  win.ini   , Sounds,  "RingIn="                  ,   "RingIn=ringin.wav,Chat Incoming Ring"     ,noclobber
+  win.ini   , Sounds,  "RingOut="                 ,   "RingOut=ringout.wav,Chat Outgoing Ring"   ,noclobber
+  system.ini, Network, "ComputerName="            ,   "ComputerName=***COMPUTERNAMEINCAPS***"    ,noclobber
+  system.ini, Network, "WorkGroup="               ,   "WorkGroup=***WORKGROUPINCAPS***"          ,noclobber
+  system.ini, Network, "LanRoot="                 ,   "LanRoot=***PathToLMFiles***"              ,noclobber
+  system.ini, 386Enh,  "netheapsize="             ,   "netheapsize=20"                           ,noclobber
+

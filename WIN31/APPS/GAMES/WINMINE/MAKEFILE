@@ -1,0 +1,91 @@
+#International mods
+#NOTE INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\games\winmine
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!ifdef BETA
+CFLAGS=/DBETA=$(BETA)
+!endif
+
+!ifdef DEBUG
+CFLAGS=/Zi /DBETA=$(BETA) /DDEBUG=$(DEBUG)
+LFLAGS=/CO
+!endif
+
+!ifdef CVW
+CFLAGS=/Zi /DDEBUG=$(DEBUG)
+LFLAGS=/CO
+!endif
+
+#International mods
+!IFNDEF LANG
+target: winmine.exe
+!ELSE
+target: winmine.$(LANG)
+!ENDIF
+
+winmine.exe: main.obj rtns.obj grafix.obj util.obj sound.obj pref.obj \
+             winmine.res mine.def
+	link $(LFLAGS) @mine.lnk
+	rc winmine.res
+        mapsym winmine
+
+#International mods
+iclean:
+    del *.inc
+    del *.rc
+    del *.rcv
+    del *.dlg
+    del *.res
+
+winmine.$(LANG): iclean winmine.res
+    copy $(EXE_DIR)\winmine.exe winmine.$(LANG)
+    rc winmine.res winmine.$(LANG)
+
+grafix.obj:  grafix.c grafix.h main.h rtns.h
+
+main.obj:    main.c main.h rtns.h util.h grafix.h res.h context.h
+
+pref.obj:    pref.c pref.h rtns.h res.h main.h grafix.h
+
+rtns.obj:    rtns.c rtns.h main.h util.h grafix.h sound.h pref.h
+
+sound.obj:   sound.c sound.h pref.h
+
+util.obj:    util.c util.h main.h res.h pref.h
+
+#International mods
+!IFNDEF LANG
+winmine.rcv: $(RES_DIR)\winmine.rcv
+    copy $(RES_DIR)\winmine.rcv
+
+winmine.rc: $(RES_DIR)\winmine.rc
+    copy $(RES_DIR)\winmine.rc
+
+pref.dlg: $(RES_DIR)\pref.dlg
+    copy $(RES_DIR)\pref.dlg
+
+strings.inc: $(RES_DIR)\strings.inc
+    copy $(RES_DIR)\strings.inc
+
+menu.inc: $(RES_DIR)\menu.inc
+    copy  $(RES_DIR)\menu.inc
+
+winmine.res: winmine.rc winmine.rcv res.h \
+	pref.dlg strings.inc menu.inc\
+	bmp\winmine.ico \
+	bmp\blocks.bmp    bmp\led.bmp    bmp\button.bmp \
+	bmp\blocksbw.bmp  bmp\ledbw.bmp  bmp\buttonbw.bmp
+	rc -r winmine.rc
+!ELSE
+winmine.res: $(RES_DIR)\winmine.res
+    copy $(RES_DIR)\winmine.res
+!ENDIF
+
+
+.c.obj:
+	cl $(CFLAGS) -c -AS -G2sw -W3 -Oas -Zpe $*.c

@@ -1,0 +1,37 @@
+#include <windows.h>
+#include <mmsysver.h>
+#include <cphelp.h>
+#include "snd.h"
+#include "snd.rcv"
+
+ID_ICON ICON PRELOAD MOVEABLE DISCARDABLE SND.ICO
+
+DLG_SOUND DIALOG 20, 20, 241, 105
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU | DS_NOIDLEMSG
+CAPTION "Sound"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Events:", LB_NAMESSTATIC, "static", SS_LEFT | WS_CHILD, 5, 4, 102, 10
+    CONTROL "", LB_NAMES, "listbox", LBS_DISABLENOSCROLL | LBS_NOTIFY | LBS_SORT | LBS_STANDARD | LBS_USETABSTOPS | WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD, 5, 15, 102, 70
+    CONTROL "&Files:", LB_FILESSTATIC, "static", SS_LEFT | WS_CHILD, 115, 4, 75, 10
+    CONTROL "", LB_FILES, "listbox", LBS_DISABLENOSCROLL | LBS_NOTIFY | LBS_SORT | LBS_STANDARD | LBS_USETABSTOPS | WS_BORDER | WS_VSCROLL | WS_TABSTOP | WS_CHILD, 115, 15, 75, 70
+    CONTROL "OK", IDOK, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 196, 6, 40, 14
+    CONTROL "Cancel", IDCANCEL, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 196, 23, 40, 14
+    CONTROL "&Test", ID_PLAY, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 196, 40, 40, 14
+    CONTROL "&Help", IDH_CHILD_SND, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 196, 57, 40, 14
+    CONTROL "E&nable System Sounds", ID_BEEP, "button", BS_AUTOCHECKBOX | WS_TABSTOP | WS_CHILD, 5, 89, 102, 10
+    CONTROL "", ID_DIR, "static", SS_LEFT | WS_CHILD, 115, 90, 75, 10
+END
+
+STRINGTABLE PRELOAD MOVEABLE DISCARDABLE
+    BEGIN
+        IDS_NAME , "&Sound"
+        IDS_INFO, "Assigns sounds to system events"
+	IDS_UNABLETITLE, "Sound Option"
+	IDS_UNABLEMESSAGE, "Cannot play the selected sound. Make sure:\n\n - The sound file exists and is a wave file.\n - The sound device is not already being used.\n - Enough memory is available."
+	IDS_WARNINGTITLE, "Sound Option: Sound Change Warning"
+	IDS_WARNINGMESSAGE, "Another application has also changed the sounds.\n\nDo you want to overwrite those changes?"
+	IDS_NONE, "<none>"
+	IDS_APPNAME, "Sound"
+	IDS_HELPFILE, "control.hlp"
+    END

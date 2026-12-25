@@ -1,0 +1,9 @@
+#include "printer.h"
+#include "resource.h"
+
+1      MYFONT    Pica10.fnt
+2      MYFONT	 Pica5.fnt
+
+#define DEVMODE_NO_PRINT_QUALITY 1
+
+#include "printer.rc"

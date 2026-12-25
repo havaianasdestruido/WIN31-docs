@@ -1,0 +1,159 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Zeck Utility
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#	27-Feb-90      LeoN       New makefile stuff
+#       28-Aug-90      t-SteveF   copied to this directory
+#       22-Oct-1990    LeoN       Corrected CLEAN target
+#       25-Jan-1991    DavidFe    Added Mac build targets
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: zeck.def
+!ENDIF
+
+# ZECKOBJ_OS2 - object files which make up the os2 btree
+#
+ZECKOBJ_OS2 =       $(OS2LIBDIR)\zeck2.obj \
+                    $(OS2LIBDIR)\zeckdec2.obj
+
+ZECKOBJ_WIN =       $(WINLIBDIR)\zeck2.obj \
+                    $(WINLIBDIR)\zeckdec2.obj
+
+ZECKOBJ_MAC =       $(MACLIBDIR)\zeck2.obj \
+                    $(MACLIBDIR)\zeckdec2.obj
+
+#                   $(OS2LIBDIR)\zkcomp.obj   \
+#		    $(OS2LIBDIR)\zkdeco.obj   \
+#		    $(OS2LIBDIR)\zksuppor.obj \
+#                   $(OS2LIBDIR)\zeck2.obj    \
+#                   $(OS2LIBDIR)\zeckdec2.obj
+
+!IFDEF PROJECT
+# targets
+#
+zeck.def:	zeck
+
+!IF !$(MAC)
+# win and os2 setup
+zeck:  zeck.os2 zeck.win
+!ELSE
+# mac setup
+zeck:  zeck.mac
+!ENDIF
+
+zeck.os2:  environ $(OS2LIBDIR)\zeck.lib
+zeck.win:  environ $(WINLIBDIR)\zeck.lib
+zeck.mac:  environ $(MACLIBDIR)\zeck.lib
+
+
+$(OS2LIBDIR)\zeck.lib: $(ZECKOBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(WINLIBDIR)\zeck.lib: $(ZECKOBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\zeck.lib:: $(ZECKOBJ_MAC)
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(ZECKmac) >> $(HELPDIR)\makefile.lst
+
+$(MACLIBDIR)\zeck.lib:: $(ZECK)\zeckdat.h
+        ! echo $? >> $(HELPDIR)\copy.lst
+
+
+!ENDIF
+
+# object file dependencies & non-standard build commands
+#
+#$(ZECKOBJ_OS2):	 $(ZECK)\zeck.h $(ZECK)\zeck2.h
+$(ZECKOBJ_OS2):	  h_zeck $(ZECK)\zeckdat.h h_mem.os2 h_fs.os2 h_assert.os2
+$(ZECKOBJ_WIN):	  h_zeck $(ZECK)\zeckdat.h h_mem.win h_fs.win h_assert.win
+$(ZECKOBJ_MAC):   h_zeck $(ZECK)\zeckdat.h h_mem.mac h_fs.mac h_assert.mac
+
+# inference rules
+#
+{$(ZECK)}.c{$(OS2LIBDIR)}.obj:
+	cd $(ZECK)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+{$(ZECK)}.c{$(WINLIBDIR)}.obj:
+	cd $(ZECK)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_OS2)
+
+{$(ZECK)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(ZECKmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+
+!IFDEF CLEAN
+# cleaning target
+#
+zeck.def:	zeck.cln
+
+zeck.cln:
+    -$(COMSPEC)  /c <<zeckcln.$(BAT)
+del $(OS2LIBDIR)\zeck.lib
+del $(ZECKOBJ_OS2: =^
+del )
+del $(WINLIBDIR)\zeck.lib
+del $(ZECKOBJ_WIN: =^
+del )
+exit
+<<
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+zeck.def:	zeck.tls
+
+zeck.tls:
+         @echo zeck: currently no zeck tool
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+zeck.def:	zeck.tst
+
+zeck.tst:
+	@echo zeck: currently no zeck tests
+!ENDIF

@@ -1,0 +1,501 @@
+; files for setup.inf follow,,,,,,,,,,,,,,,,,,,,,,
+; S.A. = Space allocated (file size rounded up to nearest cluster boundry).,,,,,,,,,,,,,,,,,,,,,,
+; filename, 1.44Mb, 1.44 S.A., 1.2Mb, 1.2 S.A., 720Kb, 720 S.A., 360Kb, 360 S.A.,Expanded Size,FileType,FileSubType,Scratch,Seq,3.0a Compressed size,FileDescription,InternalName,CopyrightYears,file type,external,comments,ProgMan,Extension
+;,,,,,,,,,,,,,,,,,,,,,,
+SETUP.SHH,1,6656,1,6656,1,7168,1,7168,6525,NA,,-16384,D1,0,Automated Setup template,,1991-1992,setup,,New for 3.1,AndyHi,.SHH
+SETUP.EXE,1,421888,1,421888,1,421888,1,421888,421616,VFT_APP,,0,D1,202752,Windows Setup application file,WinSetup,1991-1992,setup,,,AndyHi,.TXT
+SETUP.INF,1,58880,1,58880,1,59392,1,59392,58842,NA,,,D1,49152,Windows Setup information file,,1991-1992,setup,,,AndyHi,.INF
+XMSMMGR.EXE,1,14336,1,14336,1,14336,1,14336,14144,VFT_APP,,-6144,D1,0,Windows Setup Extended-Memory Manager,,1991-1992,setup,DOS,New for 3.1,AndyHi,.EXE
+CPWIN386.CPL,1,49152,1,49152,1,49152,1,49152,104816,VFT_APP,,,D1,0,386 enhanced mode Control Panel extension,CPWIN386,1991-1992,386 system,,New for 3.1,GregLo,.CPL
+WIN.SRC,1,2048,1,2048,1,2048,1,2048,2251,NA,,401920,D1W,1024,WIN.INI template,,1991-1992,win.main,,,AndyHi,.SRC
+SETUP.TXT,1,40960,1,40960,1,40960,1,40960,41596,VFT_APP,,0,D1W,0,Windows Readme file,,1991-1992,readme files,,,AndyHi,.TXT
+SETUP.HLP,1,34304,1,34304,1,34816,1,34816,41335,NA,,,D1W,35328,Windows Setup Help,,1991-1992,win.main,,,AndyHi,.HLP
+WINHELP.EXE,1,164352,1,164352,2,164864,1,164864,256192,VFT_APP,,-10240,D1W,100352,Windows Help Engine application file,WINHELP,1991-1992,win.main,Apps Strategy,,LisaCr,.EXE
+LZEXPAND.DLL,2,6656,1,6656,1,7168,2,7168,9936,VFT_DLL,,360448,DS,4096,Windows file expansion library,LZEXPAND,1991-1992,decompression,,,AndyHi,.DLL
+VDDVGA30.386,1,19968,1,19968,1,20480,2,20480,40945,VFT_VXD,,,DS,0,VGA virtual display device (version 3.0),VDDVGA30,1991-1992,386 VDD, ,New for 3.1,KeithLa,0.386
+XGA.DRV,1,55296,1,55296,2,55296,2,55296,139776,VFT_DRV,VFT2_DRV_DISPLAY,,DS,0,XGA display driver,DISPLAY,1991-1992,drv-display,IBM,New for 3.1,KeithLa,.DRV
+8514.DRV,1,50688,1,50688,2,51200,2,51200,92032,VFT_DRV,VFT2_DRV_DISPLAY,,DS,45056,8514/a display driver,DISPLAY,1991-1992,drv-display,,,KeithLa,.DRV,
+VGA.3GR,1,11264,1,11264,2,11264,2,11264,16384,VFT_DLL,,-143872,DS,0,VGA 386 enhanced mode display component,GRABBER,1991-1992,386 grabber,,New for 3.1,KeithLa,.3GR,
+VDDCT441.386,1,18432,1,18432,2,18432,2,18432,40007,VFT_VXD,,,DS,18432,82C441 VGA virtual display device,VDDCT441,1991-1992,386 VDD,,,KeithLa,0.386,
+EGA.3GR,1,9728,1,9728,2,10240,2,10240,14336,VFT_DLL,,-27136,DS,512,EGA 386 enhanced mode display component,GRABBER,1991-1992,386 grabber,,,KeithLa,.3GR,
+EGAFIX.FON,1,2560,1,2560,2,3072,2,3072,4240,VFT_FONT,VFT2_FONT_RASTER,6144,DS,2560,EGA (640x350) or AT&T (640x400) resolution monospaced system font,FIXFONTS,1991-1992,font-fixed,,,TimMcc,.FON,
+VDDTIGA.386,1,27648,1,27648,2,27648,2,27648,41997,VFT_VXD,,,DS,0,TIGA virtual display device,VDDVGA,1991-1992,386 VDD,TI,New for 3.1,KeithLa,0.386,VDDTIGA
+MSNET.DRV,1,5120,1,5120,2,5120,2,5120,7072,VFT_DRV,VFT2_DRV_NETWORK,,DS,4096,Generic network driver,MSNET,1991-1992,drv-net,,,GregLo,.DRV,
+VGACOLOR.2GR,2,4096,1,4096,2,4096,2,4096,4484,NA,,5632,DS,512,VGA standard mode display component,,1991-1992,286 grabber,,,KeithLa,.2GR,
+GDI.EXE,1,167936,1,167936,3,167936,2,167936,220480,VFT_DLL,,-4096,DS,92672,Windows Graphics Device Interface core component,GDI,1991-1992,win.system,,,GregLo,.EXE,
+KBDHP.DRV,1,7168,1,7168,3,7168,3,7168,8480,VFT_DRV,VFT2_DRV_KEYBOARD,,DS,6656,Windows keyboard driver for Hewlett Packard machines,KEYBOARD,1991-1992,drv-display,,,AndyHi,.DRV,
+XLAT863.BIN,2,512,1,512,3,1024,3,1024,407,NA,,0,DS,512,French-Canadian (863) code page support,,1991-1992,cp-ansi-oem table,,,GerardZ,.BIN,
+XLAT850.BIN,2,512,1,512,3,1024,3,1024,407,NA,,,DS,512,International (codepage 850) support,,1991-1992,cp-ansi-oem table,,,GerardZ,.BIN,
+APP850.FON,1,16896,1,16896,4,17408,7,17408,36672,VFT_FONT,VFT2_FONT_RASTER,,DS,0,Non-Windows application font for 386 enhanced mode (International code page 850),APP850,1991-1992,386 woa fnt,,New for 3.1,GregLo,.FON,
+SYSTEM.SRC,1,1024,2,1024,1,1024,1,1024,1009,NA,,576000,D1W,512,SYSTEM.INI template,,1991-1992,win.main,,,AndyHi,.SRC,
+WIN.CNF,1,10240,2,10240,1,10240,2,10240,16128,NA,,,DS,2560,Windows startup code,,1991-1992,logo,,,AndyHi,.CNF,
+EGA.DRV,1,43520,2,43520,1,44032,2,44032,71552,VFT_DRV,VFT2_DRV_DISPLAY,,DS,42496,EGA display driver,DISPLAY,1991-1992,drv-display,,,KeithLa,.DRV,
+VDDXGA.386,1,20480,2,20480,2,20480,2,20480,40906,VFT_VXD,,,DS,0,XGA virtual display device,VDDXGA,1991-1992,386 VDD,IBM,New for 3.1,KeithLa,0.386,
+TIGA.DRV,1,38912,2,38912,2,38912,2,38912,74352,VFT_DRV,VFT2_DRV_DISPLAY,,DS,0,TIGA display driver,DISPLAY,1991-1992,drv-display,TI,New for 3.1,KeithLa,.DRV,
+V7VDD.386,1,19456,2,19456,2,19456,2,19456,40385,VFT_VXD,,-5120,DS,0,Video Seven virtual display device,VDDVGA,1991-1992,386 VDD,Headland,,Keithla,0.386,V7VDD
+EGALOGO.LGO,1,1536,2,1536,2,2048,3,2048,1136,NA,,,DS,1536,EGA display logo screen,,1991-1992,logo,,,AndyHi,.LGO,
+MMSOUND.DRV,1,3072,2,3072,2,3072,2,3072,3440,VFT_DRV,VFT2_DRV_SOUND,39424,DS,0,MultiMedia Sound driver,MMSOUND,1991-1992,drv-sound,MMSYS,New for 3.1,ReuelR,.DRV,
+EGACOLOR.2GR,1,3072,2,3072,2,3072,2,3072,3260,NA,,,DS,3072,EGA standard mode display component,,1991-1992,286 grabber,,,KeithLa,.2GR,
+HERCULES.2GR,1,2048,2,2048,2,2048,2,2048,2155,NA,,,DS,2048,Hercules monochrome display standard mode display component,,1991-1992,286 grabber,,,AndyHi,.2GR,
+SYSTEM.DRV,1,2048,2,2048,2,2048,2,2048,2304,VFT_DRV,VFT2_DRV_SYSTEM,-172032,DS,2048,System driver,SYSTEM,1991-1992,drv-system,,,GregLo,.DRV,
+VDD8514.386,1,28160,2,28160,2,28672,2,28672,46161,VFT_VXD,,,DS,18432,8514/a virtual display device,VDD8514,1991-1992,386 VDD,,,KeithLa,0.386,
+VDDEGA.386,1,19456,2,19456,2,19456,2,19456,40584,VFT_VXD,,-51200,DS,0,EGA virtual display device,VDDEGA,1991-1992,386 VDD,,New for 3.1,KeithLa,0.386,
+COMM.DRV,1,7168,2,7168,2,7168,2,7168,9280,VFT_DRV,VFT2_DRV_COMM,,DS,5120,Communications driver,COMM,1991-1992,drv-comm,,,KeithLa,.DRV,
+8514SYS.FON,1,4096,2,4096,2,4096,2,4096,9280,VFT_FONT,VFT2_FONT_RASTER,-32256,DS,3584,8514/a (1024x768) resolution system font,FONTS,1991-1992,font-system,,,TimMcc,.FON,
+EGAOEM.FON,1,3072,2,3072,2,3072,2,3072,4176,VFT_FONT,VFT2_FONT_RASTER,,DS,3072,EGA (640x350) or AT&T (640x400) resolution terminal font,OEMFONTS,1991-1992,font-OEM,,,TimMcc,.FON,
+EGASYS.FON,1,3072,2,3072,2,3072,2,3072,5264,VFT_FONT,VFT2_FONT_RASTER,,DS,2560,EGA (640x350) or AT&T (640x400) resolution system font,FONTS,1991-1992,font-system,,,TimMcc,.FON,
+VGASYS.FON,1,3584,2,3584,2,4096,2,4096,7280,VFT_FONT,VFT2_FONT_RASTER,-15360,DS,3072,VGA (640x480) resolution system font,FONTS,1991-1992,font-system,,,TimMcc,.FON,
+KEYBOARD.DRV,2,6144,2,6144,2,6144,2,6144,7568,VFT_DRV,VFT2_DRV_KEYBOARD,,DS,6144,Windows keyboard driver,KEYBOARD,1991-1992,drv-keybd,,,AndyHi,.DRV,
+HERCLOGO.RLE,1,5120,2,5120,2,5120,3,5120,15808,NA,,-3584,DS,4608,Hercules display logo screen,,1991-1992,logo,,,AndyHi,.RLE,
+EGALOGO.RLE,1,5632,2,5632,3,6144,2,6144,17082,NA,,-9216,DS,5120,EGA display logo screen,,1991-1992,logo,,,AndyHi,.RLE,
+OLIGRAB.2GR,1,3072,2,3072,3,3072,3,3072,3714,NA,,,DS,3072,Olivetti/AT&T PVC standard mode display component,,1991-1992,286 grabber,,,KeithLa,.2GR,
+MSCVMD.386,1,3584,2,3584,3,4096,3,4096,9327,VFT_VXD,,0,DS,0,Mouse Systems virtual mouse device,VMD,1991-1992,386 VDD,MSC,New for 3.1,KeithLa,0.386,MSCVMD
+VGALOGO.LGO,2,1536,2,1536,3,2048,2,2048,1280,NA,,119808,DS,1536,VGA startup logo code,,1991-1992,386 VDD,,,KeithLa,.LGO,
+V7VGA.3GR,2,9216,2,9216,3,9216,2,9216,13824,VFT_DLL,,43520,DS,0,Video Seven 386 enhanced mode display component,GRABBER,1991-1992,386 grabber, ,,KeithLa,.3GR,
+8514FIX.FON,2,4096,2,4096,3,4096,2,4096,10976,VFT_FONT,VFT2_FONT_RASTER,,DS,3584,8514/a (1024x768) resolution monospaced system font,FIXFONTS,1991-1992,font-fixed,,,TimMcc,.FON,
+SUPERVGA.DRV,2,44544,2,44544,3,45056,2,45056,73504,VFT_DRV,VFT2_DRV_DISPLAY,,DS,0,"Super VGA display driver (800x600, 16 colors)",DISPLAY,1991-1992,drv-display,,New for 3.1,KeithLa,.DRV,
+V7VGA.DRV,2,48128,2,48128,3,48128,2,48128,99296,VFT_DRV,VFT2_DRV_DISPLAY,,DS,39936,Video Seven display driver (256 colors),DISPLAY,1991-1992,drv-display,Headland,,KeithLa,.DRV,
+VGAMONO.DRV,2,27136,2,27136,3,27648,2,27648,45024,VFT_DRV,VFT2_DRV_DISPLAY,,DS,26624,VGA monochrome display driver,DISPLAY,1991-1992,drv-display,,,KeithLa,.DRV,
+TIGAWIN.RLM,2,23552,2,23552,3,23552,2,23552,42658,NA,, ,DS,0,TIGA firmware code for Windows,,1991-1992,,TI,New for 3.1,KeithLa,.RLM,
+MOUSE.DRV,2,8192,2,8192,3,8192,2,8192,10672,VFT_DRV,VFT2_DRV_MOUSE,-891904,DS,3072,Microsoft Mouse driver,MOUSE,1991-1992,drv-mouse,SPAG,,KeithLa,.DRV,
+NOMOUSE.DRV,2,512,2,512,3,1024,2,1024,416,VFT_DRV,VFT2_DRV_MOUSE,17408,DS,512,No Mouse driver,MOUSE,1991-1992,drv-mouse,,,KeithLa,.DRV,
+VGAOEM.FON,2,3584,2,3584,3,4096,2,4096,5168,VFT_FONT,VFT2_FONT_RASTER,,DS,3072,VGA (640x480) resolution terminal font,OEMFONTS,1991-1992,font-OEM,,,TimMcc,.FON,
+VGAMONO.2GR,2,4096,2,4096,3,4096,2,4096,4472,NA,,0,DS,512,VGA monochrome standard mode display component,,1991-1992,286 grabber,,,KeithLa,.2GR,
+HERCLOGO.LGO,2,1024,2,1024,3,1024,2,1024,1008,NA,,1536,DS,1024,Hercules monochrome startup logo code,,1991-1992,logo,,,KeithLa,.LGO,
+VGAFIX.FON,2,3072,2,3072,3,3072,2,3072,5360,VFT_FONT,VFT2_FONT_RASTER,,DS,2560,VGA (640x480) resolution monospaced system font,FIXFONTS,1991-1992,font-fixed,,,TimMcc,.FON
+EGA.SYS,2,4608,2,4608,3,5120,2,5120,5039,NA,,,DS,4096,EGA MS-DOS driver,,1991-1992,drv-display,SPAG,,KeithLa,.SYS
+VGADIB.3GR,2,10752,2,10752,3,11264,2,11264,15360,VFT_DLL,,-405504,DS,0,"DIB 386 enhanced mode display component (8514/A, VGA Monochrome)",GRABBER,1991-1992,386 grabber,,New for 3.1,KeithLa,.3GR
+KRNL286.EXE,2,55808,2,55808,3,56320,4,56320,71682,VFT_DLL,,,DS,46080,Windows Kernel core component for standard mode,KERNEL,1991-1992,286 system,,,GregLo,.EXE
+DOSX.EXE,2,27648,2,27648,3,27648,6,27648,32682,NA,,0,DS,24064,Windows standard mode MS-DOS extender,,1991-1992,286 system,,,GregLo,.EXE
+CGA40850.FON,2,4096,2,4096,3,4096,7,4096,6352,VFT_FONT,VFT2_FONT_RASTER,,DS,3584,Non-Windows application font for 386 enhanced mode (International code page 850),CGA40850,1991-1992,386 woa fnt,,,GregLo,.FON
+CGA40WOA.FON,2,3584,2,3584,3,4096,7,4096,6336,VFT_FONT,VFT2_FONT_RASTER,,DS,3584,Non-Windows application font for 386 enhanced mode (USA code page 437),CGA40WOA,1991-1992,386 woa fnt,,,GregLo,.FON
+CGA80850.FON,2,3072,2,3072,3,3072,7,3072,4320,VFT_FONT,VFT2_FONT_RASTER,,DS,3072,Non-Windows application font for 386 enhanced mode (International code page 850),CGA80850,1991-1992,386 woa fnt,,,GregLo,.FON
+CGA80WOA.FON,2,3072,2,3072,3,3072,7,3072,4304,VFT_FONT,VFT2_FONT_RASTER,,DS,3072,Non-Windows application font for 386 enhanced mode (USA code page 437),CGA80WOA,1991-1992,386 woa fnt,,,GregLo,.FON
+EGA40WOA.FON,2,4096,2,4096,3,4096,7,4096,8368,VFT_FONT,VFT2_FONT_RASTER,,DS,4096,Non-Windows application font for 386 enhanced mode (USA code page 437),EGA40WOA,1991-1992,386 woa fnt,,,GregLo,.FON
+EGA80850.FON,2,3584,2,3584,3,4096,7,4096,5328,VFT_FONT,VFT2_FONT_RASTER,,DS,3072,Non-Windows application font for 386 enhanced mode (International code page 850),EGA80850,1991-1992,386 woa fnt,,,GregLo,.FON
+EGA80WOA.FON,2,3584,2,3584,3,4096,7,4096,5312,VFT_FONT,VFT2_FONT_RASTER,,DS,3072,Non-Windows application font for 386 enhanced mode (USA code page 437),EGA80WOA,1991-1992,386 woa fnt,,,GregLo,.FON
+HERC850.FON,2,3584,2,3584,3,4096,7,4096,8880,VFT_FONT,VFT2_FONT_RASTER,,DS,3584,Non-Windows application font for 386 enhanced mode (International code page 850),HERC850,1991-1992,386 woa fnt,,,GregLo,.FON
+HERCWOA.FON,2,3584,2,3584,3,4096,7,4096,8864,VFT_FONT,VFT2_FONT_RASTER,,DS,3584,Non-Windows application font for 386 enhanced mode (USA code page 437),HERCWOA,1991-1992,386 woa fnt,,,GregLo,.FON
+BLUEMAX.VXD,2,20480,2,20480,3,20480,8,20480,35189,VFT_VXD,,0,DS,0,Qualitas BlueMAX virtual device for Windows,LoadHi,1991-1992,386 VDD,Qualitas,New for 3.1,GregLo,.VXD
+CGA.2GR,2,2048,2,2048,3,2048,8,2048,2106,NA,,,DS,2048,CGA standard mode display component,,1991-1992,286 grabber,,,KeithLa,.2GR
+386MAX.VXD,2,20480,2,20480,3,20480,8,20480,35167,VFT_VXD,,,DS,0,Qualitas 386MAX virtual device for Windows,LoadHi,1991-1992,386 VDD,Qualitas,New for 3.1,GregLo,.VXD,
+EGAMONO.LGO,2,1536,2,1536,3,2048,3,2048,1104,NA,,-227840,DS,1024,EGA monochrome startup logo code,,1991-1992,logo,,,KeithLa,.LGO,
+EGAHIBW.DRV,2,27136,2,27136,3,27648,3,27648,45264,VFT_DRV,VFT2_DRV_DISPLAY,,DS,27136,EGA black & white display driver,DISPLAY,1991-1992,drv-display,,,KeithLa,.DRV,
+EGAMONO.DRV,2,27136,2,27136,3,27648,3,27648,45328,VFT_DRV,VFT2_DRV_DISPLAY,,DS,27136,EGA monochrome display driver,DISPLAY,1991-1992,drv-display,,,KeithLa,.DRV,
+PLASMA.3GR,2,6656,2,6656,3,7168,3,7168,9728,VFT_DLL,,0,DS,6144,Compaq Portable plasma 386 enhanced mode display component,GRABBER,1991-1992,386 grabber,,,KeithLa,.3GR,
+LMOUSE.COM,2,22528,2,22528,3,22528,3,22528,34658,VFT_DRV,VFT2_DRV_MOUSE,-34304,DS,0,MS-DOS Level Logitech mouse driver,MOUSE,1991-1992,drv-mouse,Logitech,New for 3.1,KeithLa,.COM,
+HPSYSTEM.DRV,2,2560,2,2560,3,3072,3,3072,2832,VFT_DRV,VFT2_DRV_SYSTEM,0,DS,2048,HP Vectra system driver for Windows,SYSTEM,1991-1992,drv-system,HP,,GregLo,.DRV,
+HERC.3GR,2,6144,2,6144,3,6144,3,6144,9216,VFT_DLL,,,DS,512,Hercules monochrome 386 enhanced mode display component,GRABBER,1991-1992,386 grabber,,,KeithLa,.3GR,
+HERCULES.DRV,3,27648,2,27648,3,27648,2,27648,47296,VFT_DRV,VFT2_DRV_DISPLAY,-806912,DS,27648,Hercules display driver,DISPLAY,1991-1992,drv-display,,,KeithLa,.DRV,
+8514OEM.FON,2,4608,2,4608,3,5120,2,5120,12288,VFT_FONT,VFT2_FONT_RASTER,-29696,DS,4096,8514/a (1024x768) resolution terminal font,OEMFONTS,1991-1992,font-OEM,,,TimMcc,.FON,
+EGAMONO.2GR,2,3072,2,3072,4,3072,3,3072,3030,NA,,-13312,DS,2560,EGA monochrome standard mode display component,,1991-1992,286 grabber,,,KeithLa,.2GR,
+DECNB.386,2,5120,2,5120,4,5120,3,5120,9375,VFT_VXD,, ,DS,0,DEC Pathworks virtual NetBios device,VNETBIOS,1991-1992,drv-net-dep,DEC,New for 3.1,GregLo,0.386,DECNB
+DECNET.386,2,6144,2,6144,4,6144,3,6144,14058,VFT_VXD,, ,DS,0,DEC Pathworks virtual network device,VDNET,1991-1992,drv-net-dep,DEC,New for 3.1,GregLo,0.386,DECNET
+VGA850.FON,2,3584,2,3584,4,4096,3,4096,5232,VFT_FONT,VFT2_FONT_RASTER,-8192,DS,3072,VGA (640x480) resolution terminal font ( International codepage 850) ,OEMFONTS,1991-1992,cp-oem font,,,GerardZ,.FON,
+PMSPL20.DLL,1,22528,2,22528,4,22528,8,22528,43328,VFT_DLL,,,DS,0,Microsoft LAN Manager Printer API library,PMSPL,1991-1992,drv-network,,New for 3.1,GregLo,.DLL,
+OLIBW.DRV,2,28160,2,28160,4,28672,3,28672,47744,VFT_DRV,VFT2_DRV_DISPLAY,,DS,27648,Olivetti/AT&T PVC display driver,OLIBW,1991-1992,drv-display,,,KeithLa,.DRV,
+PLASMA.DRV,2,27648,2,27648,4,27648,3,27648,47216,VFT_DRV,VFT2_DRV_DISPLAY,,DS,27136,Compaq Portable plasma display driver,DISPLAY,1991-1992,drv-display, ,,KeithLa,.DRV,
+NETWARE.DRV,2,59904,2,59904,4,60416,3,60416,125712,VFT_DRV,VFT2_DRV_NETWORK,,DS,24064,Novell NetWare network driver for Windows,NETWARE,1991-1992,drv-net,NOVELL,,GregLo,.DRV,
+NETAPI20.DLL,2,60416,2,60416,4,60416,3,60416,113520,VFT_DLL,,,DS,0,Microsoft LAN Manager API library,NETAPI,1991-1992,drv-network,,New for 3.1,GregLo,.DLL,
+KRNL386.EXE,2,59392,2,59392,4,59392,6,59392,75378,VFT_DLL,,,DS,46592,Windows Kernel core component for 386 enhanced mode,KERNEL,1991-1992,386 system,,,GregLo,.EXE,
+BANINST.386,2,1024,2,1024,4,1024,3,1024,4861,VFT_VXD,, ,DS,1024,Banyan VINES 4.0 instancing virtual device,BANINST,1991-1992,drv-net-dep, ,,GregLo,0.386,
+LANMAN10.386,2,2048,2,2048,4,2048,3,2048,8786,VFT_VXD,,-225792,DS,2048,Microsoft LAN Manager 1.x virtual device,LANMAN10,1991-1992,drv-net-dep,,,GregLo,0.386,
+LVMD.386,2,4096,2,4096,4,4096,3,4096,9688,VFT_VXD,,,DS,0,Logitech virtual mouse device,VMD,1991-1992,drv-mouse,Logitech,New for 3.1,KeithLa,0.386,LVMD
+VDDHERC.386,2,7168,2,7168,4,7168,3,7168,10426,VFT_VXD,,230400,DS,7168,Hercules monochrome virtual display device,VDDHERC,1991-1992,386 VDD,,,KeithLa,0.386,
+VIPX.386,2,9216,2,9216,4,9216,3,9216,19197,VFT_VXD,,,DS,5632,Novell NetWare IXP virtual device,VIPX,1991-1992,drv-net-dep,Toshiba,,GregLo,0.386,
+VNETWARE.386,2,4096,2,4096,4,4096,3,4096,10102,VFT_VXD,,,DS,3584,Novell NetWare API virtual device,VNETWARE,1991-1992,drv-net-dep,Novell,,GregLo,0.386,
+KBDBE.DLL,2,2560,2,2560,4,3072,3,3072,2449,VFT_DLL,,,DS,2048,Belgian keyboard layout library,KBDBE,1991-1992,keybd dll,,,AndyHi,.DLL,
+KBDCA.DLL,2,2560,2,2560,4,3072,3,3072,2673,VFT_DLL,,,DS,2560,French-Canadian keyboard layout library,KBDCA,1991-1992,keybd dll,,,AndyHi,.DLL,
+KBDDA.DLL,2,2048,2,2048,4,2048,3,2048,2364,VFT_DLL,,,DS,2048,Danish keyboard layout library,KBDDA,1991-1992,keybd dll,,,AndyHi,.DLL,
+KBDFC.DLL,2,2560,2,2560,4,3072,3,3072,2769,VFT_DLL,,,DS,0,Canadian multilingual keyboard layout library,KBDFC,1991-1992,keybd dll,,New for 3.1,AndyHi,.DLL,
+KBDFI.DLL,2,2560,2,2560,4,3072,3,3072,2404,VFT_DLL,,,DS,2560,Finnish keyboard layout library,KBDFI,1991-1992,keybd dll,,,AndyHi,.DLL,
+KBDFR.DLL,2,2048,2,2048,4,2048,3,2048,2353,VFT_DLL,,,DS,2048,French keyboard layout library,KBDFR,1991-1992,keybd dll,,,AndyHi,.DLL,
+KBDGR.DLL,2,2048,2,2048,4,2048,3,2048,2481,VFT_DLL,,,DS,2048,German keyboard layout library,KBDGR,1991-1992,keybd dll,,,AndyHi,.DLL
+KBDIC.DLL,2,1536,2,1536,4,2048,3,2048,1724,VFT_DLL,,,DS,1536,Icelandic keyboard layout library,KBDIC,1991-1992,keybd dll,,,AndyHi,.DLL
+KBDIT.DLL,2,2048,2,2048,4,2048,3,2048,2146,VFT_DLL,,,DS,2048,Italian keyboard layout library,KBDIT,1991-1992,keybd dll,,,AndyHi,.DLL
+KBDLA.DLL,2,2560,2,2560,4,3072,3,3072,2465,VFT_DLL,,,DS,2560,Latin-American keyboard layout library,KBDLA,1991-1992,keybd dll,,,AndyHi,.DLL
+KBDNE.DLL,2,2048,2,2048,4,2048,3,2048,2358,VFT_DLL,,,DS,2048,Dutch keyboard layout library,KBDNE,1991-1992,keybd dll,,,AndyHi,.DLL
+KBDNO.DLL,2,2560,2,2560,4,3072,3,3072,2402,VFT_DLL,,,DS,2048,Norwegian keyboard layout library,KBDNO,1991-1992,keybd dll,,,AndyHi,.DLL
+KBDPO.DLL,2,2048,2,2048,4,2048,3,2048,2352,VFT_DLL,,,DS,2048,Portuguese keyboard layout library,KBDPO,1991-1992,keybd dll,,,AndyHi,.DLL
+KBDSF.DLL,2,2048,2,2048,4,2048,3,2048,2489,VFT_DLL,,,DS,2048,Swiss-French keyboard layout library,KBDSF,1991-1992,keybd dll,,,AndyHi,.DLL
+KBDSG.DLL,2,1536,2,1536,4,2048,3,2048,1653,VFT_DLL,,,DS,1536,Swiss German keyboard layout library,KBDSG,1991-1992,keybd dll,,,AndyHi,.DLL
+KBDUK.DLL,2,1536,2,1536,4,2048,3,2048,1428,VFT_DLL,,,DS,1536,British keyboard layout library,KBDUK,1991-1992,keybd dll,,,AndyHi,.DLL
+KBDUSX.DLL,2,1536,2,1536,4,2048,3,2048,1641,VFT_DLL,,,DS,1536,US-International keyboard layout library,KBDUSX,1991-1992,keybd dll, ,,AndyHi,.DLL
+LANGDUT.DLL,2,1536,2,1536,4,2048,3,2048,3072,VFT_DLL,,,DS,1536,Dutch language driver,Language,1991-1992,drv-lang,,,GerardZ,.DLL
+LANGENG.DLL,2,1536,2,1536,4,2048,3,2048,3072,VFT_DLL,,,DS,1536,General International language driver,Language,1991-1992,drv-lang,,,GerardZ,.DLL
+LANGGER.DLL,2,1536,2,1536,4,2048,3,2048,3072,VFT_DLL,,,DS,1536,German language driver,Language,1991-1992,drv-lang,,,GerardZ,.DLL
+LANGSCA.DLL,2,1536,2,1536,4,2048,3,2048,3072,VFT_DLL,,,DS,1536,"Finnish, Icelandic, Norwegian, and Swedish language driver",Language,1991-1992,drv-lang,,,GerardZ,.DLL
+LANGSPA.DLL,2,1536,2,1536,4,2048,3,2048,3072,VFT_DLL,,,DS,1536,Spanish language driver,Language,1991-1992,drv-lang,,,GerardZ,.DLL
+VER.DLL,2,6656,2,6656,4,7168,3,7168,9008,VFT_DLL,,,DS,0,Version Resource and File Installation library,VER,1991-1992,286 system,,New for 3.1,GregLo,.DLL
+MSCMOUSE.DRV,2,3072,2,3072,4,3072,3,3072,4960,VFT_DRV,VFT2_DRV_MOUSE,,DS,0,Mouse Systems Serial/Bus mouse driver,MOUSE,1991-1992,drv-mouse,MSC,New for 3.1,KeithLa,.DRV
+PCSA.DRV,2,6656,2,6656,4,7168,3,7168,9168,VFT_DRV,VFT2_DRV_NETWORK, ,DS,0,DEC Pathworks network driver,PCSA,1991-1992,drv-net-dep,DEC,New for 3.1,GregLo,.DRV
+VGA860.FON,2,3584,2,3584,4,4096,3,4096,5184,VFT_FONT,VFT2_FONT_RASTER,,DS,3072,VGA (640x480) resolution terminal font ( Portuguese code page 860) ,OEMFONTS,1991-1992,cp-oem font,,,GerardZ,.FON
+VGA861.FON,2,3584,2,3584,4,4096,3,4096,5184,VFT_FONT,VFT2_FONT_RASTER,,DS,3072,VGA (640x480) resolution terminal font (Icelandic code page 861) ,OEMFONTS,1991-1992,cp-oem font,,,GerardZ,.FON
+LANMAN.DRV,2,26112,2,26112,4,26624,3,26624,63488,VFT_DRV,VFT2_DRV_NETWORK,,DS,23552,Microsoft LAN Manager 2.0 network driver,LANMan,1991-1992,drv-net-dep,LAN,,GregLo,.DRV
+XLAT860.BIN,2,512,2,512,4,1024,3,1024,407,NA,,-238592,DS,512,Portuguese (860) code page support,,1991-1992,cp-ansi-oem table,,,GerardZ,.BIN
+LMOUSE.DRV,2,8192,2,8192,4,8192,3,8192,12928,VFT_DRV,VFT2_DRV_MOUSE,-251392,DS,2560,Logitech mouse driver,MOUSE,1991-1992,drv-mouse,Logitech,,KeithLa,.DRV
+HPMOUSE.DRV,2,2560,2,2560,4,3072,3,3072,4896,VFT_DRV,VFT2_DRV_MOUSE,-163840,DS,3072,HP HIL mouse driver,MOUSE,1991-1992,drv-mouse,,,KeithLa,.DRV
+EGA40850.FON,2,4096,2,4096,4,4096,3,4096,8384,VFT_FONT,VFT2_FONT_RASTER,4608,DS,4096,Non-Windows application font for 386 enhanced mode (International code page 850),EGA40850,1991-1992,386 woa fnt,,,GregLo,.FON
+VDDCGA.386,2,9216,2,9216,5,9216,3,9216,15227,VFT_VXD,,0,DS,9216,CGA virtual display device,VDDCGA,1991-1992,386 VDD,,,KeithLa,0.386
+XLAT861.BIN,2,512,2,512,5,1024,3,1024,407,NA,,-26112,DS,512,Icelandic (861) code page support,,1991-1992,cp-ansi-oem table,,,GerardZ,.BIN
+SL.DLL,2,9216,2,9216,5,9216,3,9216,15600,VFT_VXD,,-2560,DS,0,Advanced Power Management SL DLL,,1991-1992,power dll,Intel,New for 3.1,KeithLa,
+POWER.HLP,2,8192,2,8192,5,8192,3,8192,13100,VFT_VXD,,0,DS,0,Advanced Power Management Power device driver help,,1991-1992,apps-help,Intel,New for 3.1,KeithLa,
+SL.HLP,2,9216,2,9216,5,9216,3,9216,15841,VFT_VXD,,0,DS,0,Advanced Power Management SL DLL help,,1991-1992,apps-help,Intel,New for 3.1,KeithLa,
+IPX.OBJ,2,15360,2,15360,4,15360,3,15360,20340,VFT_APP,,,DW,0,Novell NetWare workstation communications driver (dedicated model), ,1991-1992,drv-net-dep,Novell,New for 3.1,GregLo,.OBJ
+LSL.COM,2,6656,2,6656,4,7168,3,7168,7662,VFT_APP,,,DW,0,Novell NetWare workstation link support layer (ODI model), ,1991-1992,drv-net-dep,Novell,New for 3.1,GregLo,.OBJ
+WINPOPUP.EXE,2,15872,2,15872,5,16384,7,16384,27344,VFT_APP,,,DW,0,LAN Manager network popup utility for windows,WinPopup,1991-1992,drv-net-dep,LAN,New for 3.1,GregLo,.EXE
+USER.EXE,2,195584,3,195584,2,195584,1,195584,263984,VFT_DLL,,0,DS,163328,Windows User-interface core component,USER,1991-1992,win.system,,,GregLo,.EXE
+VGALOGO.RLE,2,9216,3,9216,3,9216,2,9216,26778,NA,,,DS,6144,VGA display logo screen,,1991-1992,logo,,,AndyHi,.RLE
+DOSAPP.FON,2,16896,3,16896,3,17408,7,17408,36656,VFT_FONT,VFT2_FONT_RASTER,-123392,DS,0,Non-Windows application font for 386 enhanced mode (USA code page 437),DOSAPP,1991-1992,386 woa fnt,,New for 3.1,GregLo,.FON
+VGA30.3GR,2,10240,3,10240,3,10240,2,10240,14848,VFT_DLL,,0,DS,8704,VGA enhanced mode display component (version 3.0),GRABBER,1991-1992,386 grabber,,,KeithLa,.3GR
+WINDOWS.LOD,2,1024,3,1024,4,1024,8,1024,1988,NA,,0,DS,0,Qualitas 386MAX/BlueMax loadable module for Windows,,1991-1992,other,Qualitas,New for 3.1,GregLo,.LOD
+VGA.DRV,2,44032,3,44032,4,44032,3,44032,73200,VFT_DRV,VFT2_DRV_DISPLAY,-239616,DS,43008,VGA display driver,DISPLAY,1991-1992,drv-display,,,KeithLa,.DRV
+HPEBIOS.386,1,2560,3,2560,4,3072,3,3072,9348,VFT_VXD,,-89088,DS,2560,EBIOS virtual device for HP machines in 386 enhanced mode,HPEBIOS,1991-1992,386 VxD,,,GregLo,0.386
+CONTROL.HLP,2,95232,3,95232,4,95232,4,95232,121672,NA,,-15872,DS,34304,Windows Control Panel Help,,1991-1992,shell-help ,,,LisaCr,.HLP
+KBDDV.DLL,2,1024,3,1024,4,1024,3,1024,1332,VFT_DLL,,,DS,1024,US-Dvorak keyboard layout library,KBDDV,1991-1992,keybd dll,,,AndyHi,.DLL
+MSC3BC2.DRV,2,3072,3,3072,4,3072,3,3072,4832,VFT_DRV,VFT2_DRV_MOUSE,,DS,0,Mouse Systems COM2/3 button mouse driver,MOUSE,1991-1992,drv-mouse,MSC,New for 3.1,KeithLa,.DRV
+VGA863.FON,2,3584,3,3584,4,4096,3,4096,5200,VFT_FONT,VFT2_FONT_RASTER,0,DS,3072,VGA (640x480) resolution terminal font (French-Canadian code page 863) ,OEMFONTS,1991-1992,cp-oem font,,,GerardZ,.FON
+VGA865.FON,2,3584,3,3584,4,4096,3,4096,5184,VFT_FONT,VFT2_FONT_RASTER,,DS,3072,"VGA (640x480) resolution terminal font (Norwegian, Danish code page 865) ",OEMFONTS,1991-1992,cp-oem font,,,GerardZ,.FON
+LANGFRN.DLL,2,1536,3,1536,4,2048,3,2048,3072,VFT_DLL,,-240640,DS,1536,French language driver,Language,1991-1992,drv-lang,,,GerardZ,.DLL
+CGALOGO.LGO,2,1024,3,1024,4,1024,3,1024,896,NA,,0,DS,1024,CGA startup logo code,,1991-1992,logo,,,KeithLa,.LGO
+EGAMONO.RLE,2,5120,3,5120,4,5120,3,5120,15966,NA,,18432,DS,4608,EGA monochrome logo screen,,1991-1992,logo,,,KeithLa,.RLE
+KBDMOUSE.DRV,2,1536,3,1536,4,2048,3,2048,1408,VFT_DRV,VFT2_DRV_MOUSE,-242688,DS,1536,Olivetti/AT&T keyboard mouse driver,MOUSE,1991-1992,drv-mouse,,,KeithLa,.DRV
+XLAT865.BIN,2,512,3,512,4,1024,3,1024,407,NA,,-272384,DS,512,Norwegian and Danish (865) code page support,,1991-1992,cp-ansi-oem table,,,GerardZ,.BIN
+KBDSW.DLL,2,2560,3,2560,4,3072,3,3072,2374,VFT_DLL,,,DS,2560,Swedish keyboard layout library,KBDSW,1991-1992,keybd dll,,,AndyHi,.DLL
+CGALOGO.RLE,2,4096,3,4096,4,4096,3,4096,11878,NA,,-216064,DS,3072,CGA display logo screen,,1991-1992,logo,,,AndyHi,.RLE
+KBDUS.DLL,2,1024,3,1024,4,1024,3,1024,1300,VFT_DLL,,-165888,DS,1024,US keyboard layout library,KBDUS,1991-1992,keybd dll,,,AndyHi,.DLL
+POWER.DRV,2,9216,3,9216,4,9216,3,9216,14736,VFT_VXD,,-38400,DS,0,Advanced Power Management  device driver,,1991-1992,drv-power,Intel,New for 3.1,KeithLa,
+VPOWERD.386,2,2560,3,2560,5,3072,3,3072,9426,VFT_VXD,,-11264,DS,0,Advanced Power Management virtual device,,1991-1992,386 VDD,Intel,New for 3.1,KeithLa,
+SETUP.INI,3,512,3,512,5,1024,2,1024,92,NA,,-9216,DS,0,Initialization file for Setup,,1991-1992,setup,,New for 3.1,AndyHi,.INI
+KBDSP.DLL,2,2560,3,2560,5,3072,3,3072,2401,VFT_DLL,,-3072,DS,2560,Spanish keyboard layout library,KBDSP,1991-1992,keybd dll,,,AndyHi,.DLL
+IPXODI.COM,2,13824,3,13824,4,14336,3,14336,20903,VFT_APP,,,DW,0,Novell NetWare workstation communications driver (ODI model), ,1991-1992,drv-net-dep,Novell,New for 3.1,GregLo,.OBJ
+LANMAN.HLP,2,14336,3,14336,4,14336,3,14336,31724,NA,,,DW,12800,Microsoft LAN Manager 2.0 network driver Help,,1991-1992,drv-net-dep,LAN,,GregLo,.HLP
+NETX.COM,2,38912,3,38912,4,38912,3,38912,52459,VFT_APP,,,DW,0,Novell NetWare workstation shell, ,1991-1992,drv-net-dep,Novell,New for 3.1,GregLo,.COM
+NETWARE.HLP,2,18432,3,18432,5,18432,3,18432,34348,NA,,,DW,13824,Novell NetWare network driver Help,,1991-1992,drv-net-dep,Novell, ,GregLo,.HLP
+WINPOPUP.HLP,2,1536,3,1536,5,2048,7,2048,2476,VFT_APP,,,DW,0,LAN Manager network popup utility for windows Help,WinPopup,1991-1992,apps-help,LAN,New for 3.1,GregLo,.HLP
+NWPOPUP.EXE,2,2048,3,2048,5,2048,3,2048,2992,VFT_APP,,,DW,2560,Novell NetWare message popup utility for Windows,NWPOPUP,1991-1992,drv-net-dep,Novell,,GregLo,.EXE
+TBMI2.COM,2,6656,3,6656,5,7168,3,7168,17999,VFT_APP,,,DW,0,Novell Netware workstation task switching support for IPX/SPX, ,1991-1992,drv-net-dep,Novell,New for 3.1,GregLo,.COM
+WINHELP.HLP,3,20480,3,20480,5,20480,1,20480,26960,NA,,,WP,24064,Windows Help Engine Help file,,1991-1992,win.main,Apps Strategy,,LisaCr,.HLP
+APPS.HLP,3,11776,3,11776,5,12288,1,12288,15930,NA,,,WP,24064,Windows Application Compatibility Help file,,1991-1992,win.main,Apps Strategy,New for 3.1,LisaCr,.HLP
+WINTUTOR.EXE,3,67072,3,67072,5,67584,1,67584,124416,VFT_APP,,,WP,0,Windows Tutorial application file,wintutor,1991-1992,apps,User Education,New for 3.1,LisaCr,.EXE
+EXPAND.EXE,3,15360,3,15360,5,15360,2,15360,15285,NA,,-371712,WP,18432,MS-DOS-based file expansion utility,EXPAND,1991-1992,other,,,AndyHi,.EXE
+RECORDER.DLL,3,8192,3,8192,5,8192,5,8192,10414,VFT_DLL,,-250880,WP,8192,Windows Recorder library,RECORDER,1991-1992,apps, ,,LisaCr,.DLL
+MSADLIB.DRV,3,10752,3,10752,5,11264,5,11264,22064,VFT_DRV,VFT2_DRV_INSTALLABLE,,WP,0,MIDI driver for Adlib compatibles,ADLIB,1991-1992,drv-sound,MMSYS,New for 3.1,ReuelR,.DRV
+SNDBLST2.DRV,3,10752,3,10752,5,11264,5,11264,14464,VFT_DRV,VFT2_DRV_INSTALLABLE,,WP,0,SoundBlaster 2.0 DSP driver,MSNDBLST,1991-1992,drv-sound,MMSYS,New for 3.1,ReuelR,.DRV
+CHARMAP.EXE,3,12288,3,12288,5,12288,5,12288,22016,VFT_APP,,-39936,WP,0,Windows Character Map application file,CharMap,1991-1992,apps,,New for 3.1,LisaCr,.EXE
+MPLAYER.HLP,3,8192,3,8192,5,8192,5,8192,12825,NA,,,WP,0,Media Player Help,,1991-1992,apps-help,MMSYS,New for 3.1,ReuelR,.HLP
+PACKAGER.HLP,3,16896,3,16896,5,17408,5,17408,21156,NA,,,WP,0,Windows Packager Help,,1991-1992,apps-help,,New for 3.1,LisaCr,.HLP
+SOUNDREC.HLP,3,10240,3,10240,5,10240,5,10240,17730,NA,,,WP,0,Sound Recorder Help,,1991-1992,apps-help,MMSYS,New for 3.1,ReuelR,.HLP
+CHORD.WAV,3,11264,3,11264,5,11264,5,11264,24982,NA,,,WP,0,Question Sound,,1991-1992,wave,MMSYS,New for 3.1,ReuelR,.WAV
+README.WRI,3,29184,3,29184,5,29696,5,29696,92928,NA,,,WP,14336,Windows Readme file,,1991-1992,readme files,,,AndyHi,.WRI
+RECORDER.HLP,4,12800,3,12800,5,13312,5,13312,18200,NA,,-736768,WP,12800,Windows Recorder Help,,1991-1992,apps-help, ,,LisaCr,.HLP
+VSBD.386,3,2560,3,2560,5,3072,5,3072,5650,VFT_VXD,,-310784,WP,0,SoundBlaster virtual device,VSBD,1991-1992,386 VDD,MMSYS,New for 3.1,ReuelR,0.386
+SNDBLST.DRV,3,10240,3,10240,5,10240,5,10240,13808,VFT_DRV,VFT2_DRV_INSTALLABLE,0,WP,0,SoundBlaster 1.5 DSP driver,MSNDBLST,1991-1992,drv-sound,MMSYS,New for 3.1,ReuelR,.DRV
+VADLIBD.386,3,2048,3,2048,5,2048,5,2048,5542,VFT_VXD,,-605184,WP,0,Virtual DMA device for Adlib ,VADLIBD,1991-1992,386 VDD,MMSYS,New for 3.1,ReuelR,0.386
+NOTEPAD.EXE,3,20480,3,20480,6,20480,5,20480,32736,VFT_APP,,-49152,WP,19968,Windows Notepad application file,Notepad,1991-1992,apps,,,LisaCr,.EXE
+RECORDER.EXE,3,24576,3,24576,6,24576,6,24576,39152,VFT_APP,,,WP,24064,Windows Recorder application file,Recmain,1991-1992,app,,,LisaCr,.EXE
+FLOCK.BMP,3,512,3,512,6,1024,6,1024,1630,NA,,-334336,WP,0,Flock wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+ARGYLE.BMP,3,512,3,512,6,1024,6,1024,630,NA,,0,WP,0,Argyle wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+WRITE.EXE,3,155136,3,155136,6,155648,5,155648,244976,VFT_APP,,82944,WP,130048,Windows Write application file,write,1991-1992,apps,,,LisaCr,.EXE
+SYSINI.WRI,3,16896,3,16896,6,17408,6,17408,52864,NA,,,WP,7680,Windows Readme file for system.ini,,1991-1992,readme files,,,AndyHi,.WRI
+NETWORKS.WRI,3,25088,3,25088,6,25600,6,25600,62336,NA,,,WP,12800,Windows Readme file for networks,,1991-1992,readme files,,,GregLo,.WRI
+PRINTERS.WRI,3,14848,3,14848,6,15360,6,15360,41984,NA,,,WP,9216,Windows Readme file for printers,,1991-1992,readme files,,,TimMcc,.WRI
+WININI.WRI,3,9728,3,9728,6,10240,6,10240,31104,NA,,,WP,9216,Windows Readme file for win.ini,,1991-1992,readme files,,,AndyHi,.WRI
+SSFLYWIN.SCR,3,9728,3,9728,6,10240,6,10240,16160,VFT_APP,,,WP,0,Flying Windows screen saver,SSFLYWIN,1991-1992,screen saver,,New for 3.1,LisaCr,.SCR
+GLOSSARY.HLP,3,37888,3,37888,6,37888,4,37888,46570,NA,,0,WP,0,Windows Help glossary,,1991-1992,core-help ,,New for 3.1,LisaCr,.HLP
+REDBRICK.BMP,4,512,3,512,6,1024,6,1024,630,NA,,-2560,WP,0,Redbrick wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+CARS.BMP,4,512,3,512,6,1024,6,1024,630,NA,,0,WP,0,Cars wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+ZIGZAG.BMP,4,512,3,512,6,1024,6,1024,630,NA,,-684544,WP,0,Zigzag wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+REGEDIT.EXE,4,20480,3,20480,7,20480,4,20480,32336,VFT_APP,,,WRS,0,Windows Registration Editor application file,REGEDIT,1991-1992,shell,,New for 3.1,LisaCr,.EXE
+WINFILE.HLP,4,57344,W,57344,8,57344,4,57344,76855,NA,,-8192,WRS,29184,Windows File Manager Help,,1991-1992,shell-help ,,,LisaCr,.HLP
+VTDAPI.386,3,2048,3,2048,5,2048,6,2048,5245,VFT_VXD,,,WSO,0,MultiMedia virtual timer device,VTDAPI,1991-1992,386 VDD,MMSYS,New for 3.1,ReuelR,0.386
+TIMER.DRV,3,3584,3,3584,5,4096,6,4096,4192,VFT_DRV,VFT2_DRV_INSTALLABLE,,WSO,0,MultiMedia timer driver,TIMER,1991-1992,drv-time,MMSYS,New for 3.1,ReuelR,.DRV
+SYMBOLF.FON,5,27648,3,27648,A,27648,7,27648,80912,VFT_FONT,VFT2_FONT_RASTER, ,WXDF,27136,"Symbol font 8,10,12,14,18,24 (8514/a resolution)",SYMBOLF,1991-1992,font,,,TimMcc,.FON
+WINTUTOR.DAT,3,52224,4,52224,5,52224,1,52224,57356,NA,,0,WP,0,Windows Tutorial data file,,1991-1992,apps-dat,User Education,New for 3.1,LisaCr,.DAT
+MORICONS.DLL,3,40448,4,40448,5,40960,1,40960,118864,VFT_DLL,,0,WP,0,Icons for NonWindows Applications,MORICONS,1991-1992,other, ,New for 3.1,NolaDr,.DLL
+CLOCK.EXE,3,10240,4,10240,5,10240,3,10240,16416,VFT_APP,,,WP,6656,Windows Clock application file,CLOCK,1991-1992,apps,,,LisaCr,.EXE
+CARDFILE.EXE,3,49152,4,49152,5,49152,5,49152,93184,VFT_APP,,,WP,32768,Windows Cardfile application file,CARDFILE,1991-1992,apps,,,LisaCr,.EXE
+PBRUSH.HLP,3,31744,4,31744,5,31744,5,31744,40269,NA,,0,WP,26624,Windows Paintbrush Help,,1991-1992,app-help,,,LisaCr,.HLP
+TADA.WAV,3,24064,4,24064,5,24576,5,24576,27804,NA,,,WP,0,Windows Start Sound,,1991-1992,wave,MMSYS,New for 3.1,ReuelR,.WAV
+CHIMES.WAV,3,10752,4,10752,5,11264,5,11264,15920,NA,,-512,WP,0,Windows Exit Sound,,1991-1992,wave,MMSYS,New for 3.1,ReuelR,.WAV
+SOUNDREC.EXE,3,31744,4,31744,5,31744,5,31744,51241,VFT_APP,,21504,WP,0,Sound Recorder application file,SoundRec,1991-1992,apps,MMSYS,New for 3.1,ReuelR,.EXE
+WINMINE.EXE,3,13824,4,13824,5,14336,6,14336,27776,VFT_APP,,,WP,0,Windows MineSweeper game,WinMine,1991-1992,apps,,New for 3.1,LisaCr,.EXE
+NOTEPAD.HLP,4,8704,4,8704,5,9216,5,9216,13894,NA,,-688640,WP,12288,Windows Notepad Help,,1991-1992,apps-help,,,LisaCr,.HLP
+MPU401.DRV,4,5632,4,5632,5,6144,5,6144,7056,VFT_DRV,VFT2_DRV_INSTALLABLE,-502272,WP,0,MIDI driver for MPU401 compatibles,MPU401,1991-1992,drv-sound,MMSYS,New for 3.1,ReuelR,.DRV
+CARDFILE.HLP,4,18944,4,18944,5,19456,6,19456,24810,NA,,140288,WP,14336,Windows Cardfile Help,,1991-1992,app-help,,,LisaCr,.HLP
+CHARMAP.HLP,4,5120,4,5120,6,5120,5,5120,10797,NA,,-487424,WP,0,Windows Character Map Help,,1991-1992,apps-help,,New for 3.1,LisaCr,.HLP
+PBRUSH.DLL,3,5120,4,5120,6,5120,5,5120,6766,VFT_DLL,,21504,WP,5120,Windows Paintbrush library,PBRUSH,1991-1992,apps,,,LisaCr,.DLL
+WRITE.HLP,3,29696,4,29696,6,29696,5,29696,36971,NA,,-90624,WP,23040,Windows Write Help,,1991-1992,app-help,,,LisaCr,.HLP
+SSMYST.SCR,3,11776,4,11776,6,12288,6,12288,19456,VFT_APP,,-364032,WP,0,Mystify screen saver,SSMYST,1991-1992,screen saver,,New for 3.1,LisaCr,.SCR
+THATCH.BMP,3,512,4,512,6,1024,6,1024,598,NA,,-3072,WP,0,Thatch wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+SCRNSAVE.SCR,3,3072,4,3072,6,3072,6,3072,5328,VFT_APP,,,WP,0,Default screen saver,SCRNSAVE,1991-1992,screen saver,,New for 3.1,LisaCr,.SCR
+SSMARQUE.SCR,3,9728,4,9728,6,10240,6,10240,16896,VFT_APP,,676352,WP,0,Marquee screen saver,SSMARQUE,1991-1992,screen saver,,New for 3.1,LisaCr,.SCR
+256COLOR.BMP,3,4608,4,4608,6,5120,6,5120,5078,NA,,,WP,0,256color wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+CALENDAR.EXE,3,38400,4,38400,6,38912,6,38912,59824,VFT_APP,,-4096,WP,39424,Windows Calendar application file,Calendar,1991-1992,apps,,,LisaCr,.EXE
+WINMINE.HLP,4,7168,4,7168,6,7168,6,7168,12754,NA,,,WP,0,Windows MineSweeper game Help,,1991-1992,app-help,,New for 3.1,LisaCr,.HLP
+SSSTARS.SCR,4,9728,4,9728,6,10240,6,10240,17536,VFT_APP,,-175616,WP,0,Stars screen saver,SSSTARS,1991-1992,screen saver,,New for 3.1,LisaCr,.SCR
+ARCHES.BMP,4,3584,4,3584,6,4096,6,4096,10358,NA,,,WP,0,Arches wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+MARBLE.BMP,4,7680,4,7680,6,8192,6,8192,27646,NA,,,WP,0,Marble wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+TARTAN.BMP,4,4608,4,4608,6,5120,6,5120,32886,NA,,,WP,0,Tartan wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+WINLOGO.BMP,4,12288,4,12288,6,12288,6,12288,38518,NA,,,WP,0,Windows Logo wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+HONEY.BMP,4,512,4,512,6,1024,6,1024,854,NA,,-648704,WP,0,Honey wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+RIVETS.BMP,4,512,4,512,6,1024,6,1024,630,NA,,0,WP,0,Rivets wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+TERMINAL.HLP,3,26112,4,26112,7,26624,5,26624,36279,NA,,-5120,WP,23552,Windows Terminal Help,,1991-1992,app-help,FutureSoft,,LisaCr,.HLP
+PACKAGER.EXE,3,40960,4,40960,7,40960,5,40960,76480,VFT_APP,, ,WP,0,Windows Packager application file,Packager,1991-1992,apps, ,New for 3.1,LisaCr,.EXE
+TERMINAL.EXE,4,84480,4,84480,7,84992,5,84992,148160,VFT_APP,,350720,WP,78336,Windows Terminal application file,Terminal,1991-1992,apps,FutureSoft,,LisaCr,.EXE
+SOL.EXE,3,62464,4,62464,7,62464,6,62464,180688,VFT_APP,,0,WP,62464,Windows Solitare game,Sol,1991-1992,apps,,,LisaCr,.EXE
+EMM386.EXE,4,53248,4,53248,6,53248,6,53248,110174,VFT_VXD,,,WRN,31232,Microsoft MS-DOS Expanded-Memory Manager 386,LoadHi,1991-1992,other.local,DOS,,GregLo,.EXE
+HIMEM.SYS,5,9728,4,9728,7,10240,3,10240,13824,NA,,-512,WRN,7168,Microsoft MS-DOS Extended-Memory Manager,,1991-1992,other.local,DOS,,GregLo,.SYS
+WINFILE.EXE,3,90112,4,90112,7,90112,4,90112,146864,VFT_APP,,,WRS,57856,Windows File Manager application file,WINFILE,1991-1992,shell,,,LisaCr,.EXE
+DRWATSON.EXE,4,18944,4,18944,7,19456,4,19456,26864,VFT_APP,,,WRS,0,Windows Fault detection utility,DRWATSON,1991-1992,diagnostic applet,,New for 3.1,LisaCr,.EXE
+CLIPBRD.EXE,5,11776,4,11776,7,12288,4,12288,18512,VFT_APP,,,WRS,12800,Windows Clipboard Viewer application file,Clipbrd,1991-1992,apps,,,LisaCr,.EXE
+CONTROL.EXE,5,10752,4,10752,7,11264,4,11264,15872,VFT_APP,,,WRS,82944,Windows Control Panel application file,CONTROL,1991-1992,shell,,,AndyHi,.EXE
+PROGMAN.EXE,4,57344,4,57344,8,57344,4,57344,115312,VFT_APP,,,WRS,26624,Windows Program Manager application file,PROGMAN,1991-1992,shell,,,LisaCr,.EXE
+PRINTMAN.HLP,W,32768,4,32768,A,32768,4,32768,40879,NA,,-63488,WRS,11776,Windows Print Manager Help,,1991-1992,shell-help,,,LisaCr,.HLP
+WINOA386.MOD,4,30720,4,30720,7,30720,4,30720,49104,VFT_APP,, ,WS3,19456,Non-Windows application component for 386 enhanced mode,WINOLDAP,1991-1992,386 system,,,GregLo,.MOD
+WIN87EM.DLL,4,9216,4,9216,6,9216,4,9216,12800,VFT_DLL,,,WSO,9216,80x87 math co-processor emulation library,WIN87EM,1991-1992,other,,,GregLo,.DLL
+MIDIMAP.DRV,4,34304,4,34304,6,34816,6,34816,52784,VFT_APP,,,WSO,0,MIDI Mapper Control Panel extension,MIDI,1991-1992,CPL-applet,MMSYS,New for 3.1,ReuelR,.DRV,
+COMMDLG.DLL,4,51200,4,51200,A,51200,4,51200,89232,VFT_DLL,,,WSO,0,Windows Common Dialogs library,COMMDLG,1991-1992,common dialogs,,New for 3.1,TimBr,.DLL,
+OLECLI.DLL,5,45568,4,45568,A,46080,3,46080,83456,VFT_DLL,,,WSO,0,Object Linking and Embedding client library,OLECLI,1991-1992,OLE,Apps Strategy,New for 3.1,TimBr,.DLL,
+MOUSEHP.COM,4,20992,4,20992,A,21504,7,21504,34061,NA,,,WSOMD,20480,HP HIL mouse driver for Microsoft MS-DOS,,1991-1992,other.local,SPAG,,KeithLa,.COM,
+MOUSE.COM,4,31744,4,31744,A,31744,4,31744,56408,NA,,,WSOMD,19456,Microsoft Mouse driver for MS-DOS,,1991-1992,other.local,SPAG,,KeithLa,.COM,
+EGYPT.BMP,3,512,5,512,6,1024,6,1024,630,NA,,-369152,WP,0,Egypt wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP,TYPE??
+CHITZ.BMP,4,3584,5,3584,6,4096,6,4096,19918,NA,,-64512,WP,0,Chitz wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP,
+SOL.HLP,3,8704,5,8704,6,9216,6,9216,13753,NA,,7680,WP,8704,Windows Solitare game Help,,1991-1992,app-help,, ,LisaCr,.HLP,
+DING.WAV,5,6144,5,6144,6,6144,5,6144,11598,NA,,461312,WP,0,Default Beep,,1991-1992,wave,MMSYS,New for 3.1,ReuelR,.WAV,
+CANYON.MID,3,17920,5,17920,7,18432,5,18432,33883,NA,,-137728,WP,0,Canyon MIDI sound,,1991-1992,midi-wave,MMSYS,New for 3.1,ReuelR,.MID,
+CALC.EXE,3,28160,5,28160,7,28672,5,28672,43072,VFT_APP,,0,WP,26112,Windows Calculator application file,Calc,1991-1992,apps,,,LisaCr,.EXE,
+CALENDAR.HLP,3,13824,5,13824,7,14336,5,14336,20656,NA,,61440,WP,15360,Windows Calendar Help,,1991-1992,app-help,,,LisaCr,.HLP,
+MPLAYER.EXE,3,21504,5,21504,7,21504,5,21504,33312,VFT_APP,,168960,WP,0,Media Player application file,MPlayer,1991-1992,apps,MMSYS,New for 3.1,ReuelR,.EXE,
+CALC.HLP,3,13312,5,13312,7,13312,5,13312,18076,NA,,,WP,11776,Windows Calculator Help,,1991-1992,app-help,,,LisaCr,.HLP,
+PBRUSH.EXE,3,102912,5,102912,7,103424,5,103424,183168,VFT_APP,,-11264,WP,87040,Windows Paintbrush application file,PBrushX,1991-1992,apps,,,LisaCr,.EXE,
+RAMDRIVE.SYS,4,4096,5,4096,7,4096,3,4096,5873,NA,,,WRN,4096,Microsoft MS-DOS RAMDrive utility,,1991-1992,other.local,DOS,,GregLo,.SYS,
+WINVER,5,2048,5,2048,7,2048,3,2048,3904,VFT_APP,,,WRN,2560,Windows-version utility,WINVER,1991-1992,other.local,,,AndyHi,.
+SMARTDRV.EXE,4,17408,5,17408,7,17408,3,17408,43609,NA,,-2048,WRN,0,Microsoft MS-DOS SmartDrive disk caching utility,,1991-1992,other.local,DOS,New for 3.1,GregLo,.EXE
+PIFEDIT.HLP,3,27136,5,27136,5,27648,5,27648,33270,NA,,,WRS,23040,Windows Program Information File Editor Help,,1991-1992,apps-help,,,AndyHi,.HLP
+PROGMAN.HLP,5,23552,5,23552,6,23552,4,23552,30911,NA,,,WRS,46080,Windows Program Manager Help,,1991-1992,shell-help ,,,LisaCr,.HLP
+PIFEDIT.EXE,5,26112,5,26112,6,26624,4,26624,55168,VFT_APP,,-314368,WRS,22528,Windows Program Information File Editor application file,PIFEDIT,1991-1992,apps,,,AndyHi,.EXE
+MSD.EXE,4,155648,5,155648,8,155648,4,155648,155543,NA,,-223232,WRS,0,Microsoft Diagnostics utility,,1991-1992,diagnostic applet,,New for 3.1,LisaCr,.EXE
+REGEDITV.HLP,5,10752,5,10752,8,11264,4,11264,15731,NA,,226816,WRS,0,Windows Registration Editor Help,,1991-1992,shell-help,,New for 3.1,LisaCr,.HLP
+DRIVERS.CPL,4,21504,5,21504,6,21504,6,21504,41440,VFT_APP,,,WSO,0,Installable Drivers Control Panel extension,DRIVERS,1991-1992,CPL-applet,MMSYS,New for 3.1,ReuelR,.CPL
+MCISEQ.DRV,4,16384,5,16384,7,16384,6,16384,25264,VFT_DRV,VFT2_DRV_INSTALLABLE,,WSO,0,MCI driver for MIDI driver,MCISEQ,1991-1992,drv-sound,MMSYS,New for 3.1,ReuelR,.DRV
+DDEML.DLL,4,22528,5,22528,8,22528,3,22528,36864,VFT_DLL,,,WSO,0,DDE Management library,DDEML,1991-1992,other,SanfordS,New for 3.1,TimBr,.DLL
+TOOLHELP.DLL,5,10752,5,10752,8,11264,6,11264,14128,VFT_DLL,,,WSO,0,Windows Tool Helper library,TOOLHELP,1991-1992,dll, ,New for 3.1,TimBr,.DLL
+SYSEDIT.EXE,5,11264,5,11264,8,11264,3,11264,18896,VFT_APP,,,WSO,10240,Windows System Editor application file,SYSEDIT,1991-1992,apps,,,LisaCr,.EXE
+OLESVR.DLL,4,14848,5,14848,8,15360,4,15360,24064,VFT_DLL,,5120,WSO,0,Object Linking and Embedding server library,OLESVR,1991-1992,OLE,,New for 3.1,TimBr,.DLL
+DSWAP.EXE,4,18944,5,18944,8,19456,3,19456,27474,VFT_APP,,,WSO,0,Task swapper for standard mode non-Windows sessions,,1991-1992,win.system,,New for 3.1,GregLo,.EXE
+SHELL.DLL,4,26112,5,26112,8,26624,4,26624,41600,VFT_DLL,,,WSO,0,Windows Shell library,SHELL,1991-1992,shell,,New for 3.1,LisaCr,.DLL
+WIN386.EXE,4,284672,5,284672,8,284672,6,284672,544789,VFT_APP,,0,WSO,241152,Windows 386 enhanced mode core components,,1991-1992,386 system,,,GregLo,.EXE
+MMSYSTEM.DLL,4,35840,5,35840,A,35840,6,35840,61648,VFT_DLL,,,WSO,0,MultiMedia System library,MMSYSTEM,1991-1992,dll,MMSYS,New for 3.1,ReuelR,.DLL
+MCICDA.DRV,4,8704,5,8704,A,9216,6,9216,13824,VFT_DRV,VFT2_DRV_INSTALLABLE,-6144,WSO,0,MCI driver for CD_ROM,MCICDA,1991-1992,drv-cdrom,MMSYS,New for 3.1,ReuelR,.DRV
+WINOLDAP.MOD,5,16896,5,16896,A,17408,4,17408,31232,VFT_APP,,,WSO,27136,Non-Windows application component for standard mode,WINOLDAP,1991-1992,other,,,GregLo,.MOD
+WSWAP.EXE,5,11776,5,11776,A,12288,4,12288,16302,VFT_APP,,,WSO,0,Task swapper for standard mode Windows session,,1991-1992,win.system,,New for 3.1,GregLo,.EXE
+MAIN.CPL,4,89600,5,89600,A,90112,6,90112,148560,VFT_APP,,,WSO,0,Main Control Panel extension,MAINCPL,1991-1992,CPL-applet,,New for 3.1,GregLo,.CPL
+MOUSEHP.SYS,4,20992,5,20992,7,21504,7,21504,33909,NA,, ,WSOMD,20480,HP HIL mouse driver for Microsoft MS-DOS,,1991-1992,other.local,SPAG,,KeithLa,.SYS
+MOUSE.SYS,4,31232,5,31232,A,31744,7,31744,55160,NA,,,WSOMD,19456,Microsoft Mouse driver for MS-DOS,,1991-1992,other.local,SPAG,,KeithLa,.SYS
+SERIFF.FON,5,27648,5,27648,7,27648,7,27648,81728,VFT_FONT,VFT2_FONT_RASTER,,WXDF,0,"MS Serif font 8,10,12,14,18,24 (8514/a resolution)",SERIFF,1991-1992,font,,New for 3.1,TimMcc,.FON
+SSERIFF.FON,5,27648,5,27648,A,27648,7,27648,89680,VFT_FONT,VFT2_FONT_RASTER,,WXDF,0,"MS San Serif font 8,10,12,14,18,24 (8514/a resolution)",SSERIFF,1991-1992,font,,New for 3.1,TimMcc,.FON
+SSERIFE.FON,5,22016,5,22016,A,22528,7,22528,64544,VFT_FONT,VFT2_FONT_RASTER,,WXDF,0,"MS Sans Serif font 8,10,12,14,18,24 (VGA resolution)",SSERIFE,1991-1992,font,,New for 3.1,TimMcc,.FON
+LEAVES.BMP,4,5120,6,5120,6,5120,6,5120,15118,NA,,-59904,WP,0,Leaves Wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+CASTLE.BMP,4,1024,6,1024,6,1024,6,1024,778,NA,,1072640,WP,0,Castle wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+SQUARES.BMP,4,512,6,512,6,1024,6,1024,630,NA,,,WP,0,Squares wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+ARCADE.BMP,4,512,6,512,7,1024,6,1024,630,NA,,-12288,WP,0,Arcade wallpaper,,1991-1992,bitmap, ,New for 3.1,LisaCr,.BMP
+CONTROL.SRC,5,1536,6,1536,9,2048,3,2048,3609,NA,,72704,WRN,0,Base version of CONTROL.INI file,,1991-1992,other.local,,New for 3.1,LisaCr,.SRC
+CLIPBRD.HLP,4,8192,6,8192,5,8192,5,8192,13071,NA,,,WRS,8192,Windows Clipboard Viewer Help,,1991-1992,app-help,,,LisaCr,.HLP
+REGEDIT.HLP,4,16384,6,16384,5,16384,4,16384,22681,NA,,594432,WRS,0,Windows Registration Editor Help,,1991-1992,shell-help,,New for 3.1,LisaCr,.HLP
+MSD.INI,5,512,6,512,5,1024,4,1024,620,NA,,,WRS,0,Microsoft Diagnostics utility initialization file,,1991-1992,diagnostic applet,,New for 3.1,LisaCr,.INI
+TASKMAN.EXE,5,2560,6,2560,5,3072,4,3072,3744,VFT_APP,,,WRS,2048,Windows Task Manager application file,TASKMAN,1991-1992,shell,, ,LisaCr,.EXE
+WIN386.PS2,5,512,6,512,6,1024,6,1024,852,NA,,,WS3,512,PS/2 BIOS data for 386 enhanced mode,,1991-1992,386 system,,,GregLo,.PS2
+APPS.INF,4,16896,6,16896,6,17408,3,17408,57475,NA,,,WSO,0,Information file for non-Windows applications,,1991-1992,apps,,New for 3.1,AndyHi,.INF
+SETUP.REG,5,1536,6,1536,6,2048,3,2048,3508,NA,,-186880,WSO,0,Registration Database template,,1991-1992,setup,,New for 3.1,AndyHi,.REG
+MCIWAVE.DRV,4,17408,6,17408,7,17408,6,17408,28160,VFT_DRV,VFT2_DRV_INSTALLABLE,,WSO,0,MCI driver for waveform audio,MCIWAVE,1991-1992,srv-sound,MMSYS,New for 3.1,ReuelR,.DRV
+SND.CPL,4,5120,6,5120,8,5120,6,5120,8192,VFT_APP,,,WSO,0,Sound Control Panel extension,SND,1991-1992,CPL-applet,MMSYS,New for 3.1,ReuelR,.CPL
+MMTASK.TSK,5,1024,6,1024,8,1024,6,1024,1104,VFT_APP,,,WSO,0,MulitMedia background task application file,MMTASK,1991-1992,,MMSYS,New for 3.1,ReuelR,.TSK
+MIDIMAP.CFG,4,7680,6,7680,A,8192,6,8192,34522,NA,,,WSO,0,MIDI Mapper Control Panel extension information file,,1991-1992,CPL-applet-cfg,MMSYS,New for 3.1,ReuelR,.CFG
+CONTROL.INF,5,21504,6,21504,A,21504,3,21504,20993,NA,,,WSO,0,Information file for Control Panel and printer installation,,1991-1992,other.local,,New for 3.1,AndyHi,.INF
+SSERIFB.FON,5,19456,6,19456,6,19456,7,19456,50608,VFT_FONT,VFT2_FONT_RASTER,,WXDF,0,"MS Sans Serif font 8,10,12,14,18,24 (EGA resolution)",SSERIFB,1991-1992,font,,New for 3.1,TimMcc,.FON
+ARIALB.FON,5,10752,6,10752,8,11264,7,11264,22144,VFT_FONT,VFT2_FONT_RASTER,,WXDF,0,"Arial font 8,10 (EGA resolution)",ARIALB,1991-1992,font,,New for 3.1,TimMcc,.FON
+MODERN.FON,5,4608,6,4608,A,5120,7,5120,8704,VFT_FONT,VFT2_FONT_VECTOR,-349184,WXDF,4608,Modern font (all resolutions),MODERN,1991-1992,font,,,TimMcc,.FON
+COURE.FON,5,8704,6,8704,A,9216,7,9216,23408,VFT_FONT,VFT2_FONT_RASTER,,WXDF,7680,"Courier font 10,12,15 (VGA resolution)",COURE,1991-1992,font,,,TimMcc,.FON
+COURF.FON,5,11264,6,11264,A,11264,7,11264,31712,VFT_FONT,VFT2_FONT_RASTER,,WXDF,10240,"Courier font 10,12,15 (8514/a resolution)",COURF,1991-1992,font,,,TimMcc,.FON
+SMALLB.FON,5,11264,6,11264,A,11264,7,11264,22016,VFT_FONT,VFT2_FONT_RASTER,,WXDF,0,Small fonts (EGA resolution),SMALLB,1991-1992,font,,New for 3.1,TimMcc,.FON
+SMALLE.FON,5,12800,6,12800,A,13312,7,13312,26112,VFT_FONT,VFT2_FONT_RASTER,-355328,WXDF,0,Small fonts (VGA resolution),SMALLE,1991-1992,font,,New for 3.1,TimMcc,.FON
+SMALLF.FON,5,10752,6,10752,A,11264,7,11264,21504,VFT_FONT,VFT2_FONT_RASTER,,WXDF,0,Small fonts (8514/a resolution),SMALLF,1991-1992,font,,New for 3.1,TimMcc,.FON
+ROMAN.FON,5,6656,6,6656,A,7168,7,7168,13312,VFT_FONT,VFT2_FONT_VECTOR,-341504,WXDF,6656,Roman font (all resolutions),ROMAN,1991-1992,font,,,TimMcc,.FON
+COURB.FON,5,8192,6,8192,A,8192,7,8192,21856,VFT_FONT,VFT2_FONT_RASTER,,WXDF,7168,"Courier font 10,12,15 (EGA resolution)",COURB,1991-1992,font,,,TimMcc,.FON
+SERIFB.FON,5,18944,6,18944,A,19456,7,19456,45536,VFT_FONT,VFT2_FONT_RASTER,,WXDF,0,"MS Serif font 8,10,12,14,18,24 (EGA resolution)",SERIFB,1991-1992,font,,New for 3.1,TimMcc,.FON
+TIMESB.FON,5,10752,6,10752,A,11264,7,11264,21088,VFT_FONT,VFT2_FONT_RASTER,,WXDF,0,"Times New Roman font 8,10 (EGA resolution)",TIMESB,1991-1992,font,,New for 3.1,TimMcc,.FON
+SERIFE.FON,5,21504,6,21504,A,21504,7,21504,57936,VFT_FONT,VFT2_FONT_RASTER,,WXDF,0,"MS Serif font 8,10,12,14,18,24 (VGA resolution)",SERIFE,1991-1992,font,,New for 3.1,TimMcc,.FON
+SYMBOLB.FON,5,19968,6,19968,A,20480,7,20480,48352,VFT_FONT,VFT2_FONT_RASTER,,WXDF,18944,"Symbol font 8,10,12,14,18,24 (EGA resolution)",SYMBOLB,1991-1992,font,,,TimMcc,.FON
+SYMBOLE.FON,5,21504,6,21504,A,21504,7,21504,56336,VFT_FONT,VFT2_FONT_RASTER,,WXDF,21504,"Symbol font 8,10,12,14,18,24 (VGA resolution)",SYMBOLE,1991-1992,font,,,TimMcc,.FON
+SCRIPT.FON,5,5632,6,5632,A,6144,7,6144,12288,VFT_FONT,VFT2_FONT_VECTOR, ,WXDF,5632,Script font (all resolutions),SCRIPT,1991-1992,font,, ,TimMcc,.FON
+ARIALBI.TTF,5,57856,6,57856,9,58368,8,58368,71880,NA,,-4096,WXTT,0,Arial Bold Italic TrueType font,ARIALBI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+COUR.TTF,5,53760,6,53760,9,54272,7,54272,72356,NA,,,WXTT,0,Courier New TrueType font,COUR,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+COURBD.TTF,5,57344,6,57344,9,57344,8,57344,78564,NA,,,WXTT,0,Courier New Bold TrueType font,COURBD,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+ARIAL.TTF,5,52736,6,52736,9,53248,8,53248,65692,NA,,,WXTT,0,Arial TrueType font,ARIAL,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+ARIALBD.TTF,5,52224,6,52224,9,52224,8,52224,66080,NA,,,WXTT,0,Arial Bold TrueType font,ARIALBD,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+WINGDING.FOT,6,512,6,512,9,1024,8,1024,1314,NA,,-101888,WXTT,0,Windows TrueType font resource for WINGDING.TTF,WINGDING,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+COURBI.FOT,6,512,6,512,9,1024,8,1024,1334,NA,,,WXTT,0,Windows TrueType font resource for COURBI.TTF,COURBI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+SYMBOL.FOT,6,512,6,512,9,1024,8,1024,1308,NA,,,WXTT,0,Windows TrueType font resource for SYMBOL.TTF,SYMBOL,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+TIMESBD.TTF,5,64000,6,64000,9,64512,8,64512,79804,NA,,,WXTT,0,Times New Roman Bold TrueType font,TIMESBD,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+TIMESBI.TTF,5,60928,6,60928,9,61440,8,61440,76452,NA,,,WXTT,0,Times New Roman Bold Italic TrueType font,TIMESBI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+ARIAL.FOT,5,512,6,512,9,1024,7,1024,1306,NA,,,WXTT,0,Windows TrueType font resource for ARIAL.TTF,ARIAL,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+COURBI.TTF,5,64512,6,64512,9,64512,8,64512,84436,NA,,,WXTT,0,Courier New Bold Italic TrueType font,COURBI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+TIMESI.TTF,5,61952,6,61952,9,62464,8,62464,78172,NA,,,WXTT,0,Times New Roman Italic TrueType font,TIMESI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+ARIALBD.FOT,5,512,6,512,9,1024,7,1024,1308,NA,,-189952,WXTT,0,Windows TrueType font resource for ARIALBD.TTF,ARIALBD,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+TIMESI.FOT,5,512,6,512,9,1024,8,1024,1332,NA,,,WXTT,0,Windows TrueType font resource for TIMESI.TTF,TIMESI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+COURI.FOT,5,512,6,512,9,1024,8,1024,1324,NA,,,WXTT,0,Windows TrueType font resource for COURI.TTF,COURI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+ARIALI.FOT,5,512,6,512,9,1024,7,1024,1312,NA,,-22528,WXTT,0,Windows TrueType font resource for ARIALI.TTF,ARIALI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+COUR.FOT,5,512,6,512,9,1024,7,1024,1318,NA,,,WXTT,0,Windows TrueType font resource for COUR.TTF,COUR,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+TIMES.TTF,5,69120,6,69120,9,69632,8,69632,83260,NA,,,WXTT,0,Times New Roman TrueType font,TIMES,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+TIMES.FOT,5,512,6,512,9,1024,8,1024,1326,NA,,,WXTT,0,Windows TrueType font resource for TIMES.TTF,TIMES,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+COURI.TTF,5,60928,6,60928,9,61440,7,61440,80588,NA,,,WXTT,0,Courier New Italic TrueType font,COURI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+TIMESBD.FOT,5,512,6,512,9,1024,8,1024,1328,NA,,,WXTT,0,Windows TrueType font resource for TIMESBD.TTF,TIMESBD,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+SYMBOL.TTF,6,50688,6,50688,9,51200,7,51200,64516,NA,,-103424,WXTT,0,Symbol TrueType font,SYMBOL,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+TIMESBI.FOT,5,512,6,512,A,1024,8,1024,1342,NA,,,WXTT,0,Windows TrueType font resource for TIMESBI.TTF,TIMESBI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+ARIALBI.FOT,5,512,6,512,A,1024,8,1024,1322,NA,,1024,WXTT,0,Windows TrueType font resource for ARIALBI.TTF,ARIALBI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+COURBD.FOT,5,512,6,512,A,1024,8,1024,1320,NA,,,WXTT,0,Windows TrueType font resource for COURBD.TTF,COURBD,1991-1992,fonts-true type,,New for 3.1,TimMcc,.FOT
+WINGDING.TTF,6,52224,6,52224,A,52224,7,52224,70608,NA,,-103424,WXTT,0,WingDings TrueType font,WINGDING,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+ARIALI.TTF,5,48128,6,48128,B,48128,7,48128,61656,NA,,,WXTT,0,Arial Italic TrueType font,ARIALI,1991-1992,fonts-true type,,New for 3.1,TimMcc,.TTF
+PRTUPD.INF,6,15872,6,15872,B,16384,8,16384,15855,NA,,-189952,WXYZ,0,Information file for printer driver updates,,1991-1992,setup,,New for 3.1,TimMcc,.INF
+PRINTMAN.EXE,W,28160,W,28160,8,28672,6,28672,43248,VFT_APP,,,WRS,20992,Windows Print Manager application file,PrintMan,1991-1992,shell,,,LisaCr,.EXE
+;, , , , , , , , , ,,,,,,,,,,,,,
+;drivers for control.inf to follow,,,,,,,,,,,, , , , ,,, , , , ,
+;, 1.44Mb, 1.44 S.A., 1.2Mb, 1.2 S.A., 720Kb, 720 S.A., 360Kb, 360 S.A.,Expanded Size,,,Scratch,Seq,3.0a Compressed size - Rounded to 512 sector size,name,InternalName,CopyrightYears,file type,external,comments,ProgMan,
+40291730.WPD,6,1536,6,1536,B,2048,8,2048,2941,NA,,,Y2,0,Windows PostScript description file for IBM LaserPrinter 4029 (17 fonts),,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+HERMES_1.WPD,6,1024,6,1024,B,1024,8,1024,1937,NA,,,Y2,0,Windows PostScript description file for Hermes H 606 PS (13 Fonts),,1991-1992,,,New for 3.1,TimMcc,.WPD
+HERMES_2.WPD,6,1536,6,1536,B,2048,8,2048,4411,NA,,,Y2,0,Windows PostScript description file for Hermes H 606 PS (35 Fonts),,1991-1992,,,New for 3.1,TimMcc,.WPD
+HPELI523.WPD,6,2048,6,2048,B,2048,8,2048,4899,NA,,,Y2,0,Windows PostScript description file for HP LaserJet IIISi PostScript,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+HPIID522.WPD,6,2048,6,2048,B,2048,8,2048,4799,NA,,,Y2,0,Windows PostScript description file for HP LaserJet IID PostScript,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+HPIII522.WPD,6,2048,6,2048,B,2048,8,2048,4725,NA,,,Y2,0,Windows PostScript description file for HP LaserJet III PostScript,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+HPIIP522.WPD,6,2048,6,2048,B,2048,8,2048,4762,NA,,,Y2,0,Windows PostScript description file for HP LaserJet IIP PostScript,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+HP_3D522.WPD,6,2048,6,2048,B,2048,8,2048,4988,NA,,,Y2,0,Windows PostScript description file for HP LaserJet IIID PostScript,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+IBM17521.WPD,6,1536,6,1536,B,2048,8,2048,2695,NA,,,Y2,0,Windows PostScript description file for IBM 4019 (17 fonts),,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+NEC24PIN.DRV,6,11264,6,11264,B,11264,9,11264,29552,VFT_DRV,VFT2_DRV_PRINTER,,Y8,23040,NEC 24-pin printer driver,NEC24PIN,1991-1992,drv-printer, ,,TimMcc,.DRV
+HPPLOT.DRV,6,35328,6,35328,B,35840,9,35840,66680,VFT_DRV,VFT2_DRV_PRINTER,4096,Y9,34304,HP Plotter printer driver,HPPLOT,1991-1992,drv-printer,HP-SanDiego,,TimMcc,.DRV
+TESTPS.TXT,6,1536,7,1536,C,2048,8,2048,2640,NA,,-16896,Y2,0,Postscript Test Text File,,1991-1992,drv-printer,,New for 3.1,TimMcc,.TXT
+40293930.WPD,6,2048,7,2048,B,2048,8,2048,5411,NA,,,Y2,0,Windows PostScript description file for IBM LaserPrinter 4029 (39 fonts),,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+EPL75523.WPD,6,2048,7,2048,B,2048,8,2048,4714,NA,,-201216,Y2,0,Windows PostScript description file for Epson EPL-7500,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+MT_TI101.WPD,6,1536,7,1536,B,2048,8,2048,4383,NA,,,Y2,0,Windows PostScript description file for Microtek TrueLaser,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+N2090522.WPD,6,1536,7,1536,B,2048,8,2048,4444,NA,,,Y2,0,Windows PostScript description file for NEC Silentwriter2 90,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+U9415470.WPD,6,1536,7,1536,B,2048,8,2048,4320,NA,,,Y2,0,Windows PostScript description file for Unisys AP9415,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+N890X505.WPD,6,1536,7,1536,B,2048,8,2048,4462,NA,,0,Y2,0,Windows PostScript description file for NEC Silentwriter LC890XL,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+N2290520.WPD,6,1536,7,1536,B,2048,8,2048,4328,NA,,-2048,Y2,0,Windows PostScript description file for NEC Silentwriter2 290,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+N890_470.WPD,6,1536,7,1536,B,2048,8,2048,4462,NA,,,Y2,0,Windows PostScript description file for NEC Silentwriter LC890,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+IBM39521.WPD,6,2048,7,2048,B,2048,8,2048,5165,NA,,0,Y2,0,Windows PostScript description file for IBM 4019 (39 fonts),,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+N2990523.WPD,6,1536,7,1536,B,2048,8,2048,4544,NA,,,Y2,0,Windows PostScript description file for NEC Silentwriter2 990,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+OL840518.WPD,6,2048,7,2048,B,2048,8,2048,4759,NA,,,Y2,0,Windows PostScript description file for Oki OL840/PS,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+Q2200510.WPD,6,2048,7,2048,B,2048,8,2048,5182,NA,,,Y2,0,Windows PostScript description file for QMS-PS 2200,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+Q820_517.WPD,6,1536,7,1536,B,2048,8,2048,4942,NA,,,Y2,0,Windows PostScript description file for QMS-PS 820,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+SEIKO_04.WPD,6,1536,7,1536,B,2048,8,2048,4612,NA,,,Y2,0,Windows PostScript description file for Seiko ColorPoint PS Model 04,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+P4455514.WPD,6,2048,7,2048,B,2048,8,2048,5134,NA,,,Y2,0,Windows PostScript description file for Panasonic KX-P4455,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+O5241503.WPD,6,1536,7,1536,B,2048,8,2048,4521,NA,,,Y2,0,Windows PostScript description file for OceColor G5241 PS,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+HP_3P522.WPD,6,2048,7,2048,B,2048,8,2048,4784,NA,,-4096,Y2,0,Windows PostScript description file for HP LaserJet IIIP PostScript,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+TRIUMPH1.WPD,6,1024,7,1024,B,1024,8,1024,1937,NA,,,Y2,0,Windows PostScript description file for Triumph Adler SDR 7706 PS (13 Fonts),,1991-1992,,,New for 3.1,TimMcc,.WPD
+O5242503.WPD,6,1536,7,1536,B,2048,8,2048,4447,NA,,,Y2,0,Windows PostScript description file for OceColor G5242 PS,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+OLIVETI2.WPD,6,1536,7,1536,B,2048,8,2048,4411,NA,,,Y2,0,Windows PostScript description file for Olivetti PG 306 PS (35 Fonts),,1991-1992,,,New for 3.1,TimMcc,.WPD
+PHIIPX.WPD,6,1536,7,1536,B,2048,8,2048,3984,NA,,,Y2,0,Windows PostScript description file for Phaser II PX,,1991-1992,,,New for 3.1,TimMcc,.WPD
+SEIKO_14.WPD,6,1536,7,1536,B,2048,8,2048,4789,NA,,,Y2,0,Windows PostScript description file for Seiko ColorPoint PS Model 14,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+TIM17521.WPD,6,1536,7,1536,B,2048,8,2048,2686,NA,,,Y2,0,Windows PostScript description file for TI microLaser PS17,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+TRIUMPH2.WPD,6,1536,7,1536,B,2048,8,2048,4411,NA,,,Y2,0,Windows PostScript description file for Triumph Adler SDR 7706 PS (35 Fonts),,1991-1992,,,New for 3.1,TimMcc,.WPD
+TIM35521.WPD,6,2048,7,2048,B,2048,8,2048,4688,NA,,-24576,Y2,0,Windows PostScript description file for TI microLaser PS35,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+TKPHZR21.WPD,6,1536,7,1536,B,2048,8,2048,5175,NA,,,Y2,0,Windows PostScript description file for Phaser II PX I,,1991-1992,,,New for 3.1,TimMcc,.WPD
+TKPHZR31.WPD,6,2048,7,2048,B,2048,8,2048,5422,NA,,,Y2,0,Windows PostScript description file for Phaser III PX I,,1991-1992,,,New for 3.1,TimMcc,.WPD
+PSCRIPT.DRV,6,135680,7,135680,B,136192,8,136192,311760,VFT_DRV,VFT2_DRV_PRINTER,,Y2,100352,Postscript printer driver,PSCRIPT,1991-1992,drv-printer,,,TimMcc,.DRV
+PSCRIPT.HLP,6,32768,7,32768,B,32768,8,32768,43793,NA,,-232448,Y2,12800,Postscript printer driver Help,,1991-1992,drv-printer-help,,,TimMcc,.HLP
+DEC1150.WPD,6,2048,7,2048,B,2048,8,2048,6006,NA,,,Y2,0,Windows PostScript description file for Digital DEClaser 1150,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+DEC2150.WPD,6,2048,7,2048,B,2048,8,2048,5900,NA,,,Y2,0,Windows PostScript description file for Digital DEClaser 2150,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+DEC2250.WPD,6,2048,7,2048,B,2048,8,2048,6434,NA,,,Y2,0,Windows PostScript description file for Digital DEClaser 2250,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+DEC3250.WPD,6,2048,7,2048,B,2048,8,2048,6580,NA,,,Y2,0,Windows PostScript description file for Digital DEClaser 3250,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+DECCOLOR.WPD,6,1536,7,1536,B,2048,8,2048,4271,NA,,,Y2,0,Windows PostScript description file for Digital ColorMate PS,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+DECLPS20.WPD,6,1536,7,1536,B,2048,8,2048,4944,NA,,,Y2,0,Windows PostScript description file for Digital LPS  Print Server,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+NCM40519.WPD,6,1024,7,1024,B,1024,8,1024,2069,NA,,,Y2,0,Windows PostScript description file for NEC Colormate PS/40,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+NCM80519.WPD,6,1536,7,1536,B,2048,8,2048,4103,NA,,,Y2,0,Windows PostScript description file for NEC Colormate PS/80,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+L200230&.WPD,6,1024,7,1024,B,1024,8,1024,1863,NA,,,Y2,0,Windows PostScript description file for Linotronic 200/230,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+L330_52&.WPD,6,1024,7,1024,B,1024,8,1024,2335,NA,,,Y2,0,Windows PostScript description file for Linotronic 330,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+L530_52&.WPD,6,1024,7,1024,B,1024,8,1024,2335,NA,,,Y2,0,Windows PostScript description file for Linotronic 530,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+OLIVETI1.WPD,6,1024,7,1024,C,1024,8,1024,1937,NA,,,Y2,0,Windows PostScript description file for Olivetti PG 306 PS (13 Fonts),,1991-1992,,,New for 3.1,TimMcc,.WPD
+L630_52&.WPD,6,1024,7,1024,C,1024,8,1024,2335,NA,,,Y2,0,Windows PostScript description file for Linotronic 630,,1991-1992,drv-printer,,New for 3.1,TimMcc,.WPD
+TTY.DRV,6,16896,7,16896,C,17408,8,17408,30496,VFT_DRV,VFT2_DRV_PRINTER,,Y3,17408,Generic / Text only printer driver,TTY,1991-1992,drv-printer,,,TimMcc,.DRV
+TTY.HLP,6,9216,7,9216,B,9216,8,9216,14666,NA,,,Y3,8704,Generic / Text only printer driver Help,,1991-1992,drv-printer-help,,,TimMcc,.HLP
+DM309.DRV,6,3584,7,3584,B,4096,A,4096,6688,VFT_DRV,VFT2_DRV_PRINTER,,Y4,0,Olivetti DM 309 printer driver,DM309,1991-1992,drv-printer,Hoolko,New for 3.1,TimMcc,.DRV
+IBM4019.DRV,6,30208,7,30208,C,30720,A,30720,68368,VFT_DRV,VFT2_DRV_PRINTER,,Y4,52224,IBM Laser Printer 4019 printer driver,IBM4019,1991-1992,drv-printer,Hoolko,,TimMcc,.DRV
+IBM5204.DRV,6,5120,7,5120,C,5120,A,5120,16304,VFT_DRV,VFT2_DRV_PRINTER,,Y4,0,IBM Quickwriter 5204 printer driver,IBM5204,1991-1992,drv-printer,,New for 3.1,TimMcc,.DRV
+LBPII.DRV,6,27136,7,27136,B,27648,A,27648,65968,VFT_DRV,VFT2_DRV_PRINTER,,Y4,0,Canon LBP-8 II,LBPII,1991-1992,drv-printer,Hoolko,New for 3.1,TimMcc,.DRV
+LBPIII.DRV,6,36864,7,36864,B,36864,A,36864,89504,VFT_DRV,VFT2_DRV_PRINTER,,Y4,512,Canon LBPIII printer driver,LBPIII,1991-1992,drv-printer,Hoolko,,TimMcc,.DRV
+PG306.DRV,6,18432,7,18432,C,18432,A,18432,43392,VFT_DRV,VFT2_DRV_PRINTER,,Y4,0,PG 306 printer driver,PG306,1991-1992,drv-printer,Hoolko,New for 3.1,TimMcc,.DRV
+SF4019.EXE,6,34304,7,34304,B,34816,A,34816,58800,VFT_APP,,,Y4,33792,Soft Font installer for IBM Laser Printer 4019,SF4019,1991-1992,drv-printer,Hoolko,,TimMcc,.EXE
+SFINST.EXE,6,35840,7,35840,B,35840,A,35840,67360,VFT_APP,,,Y4,0,Soft Font installer for PG 306 Printer,SFINST,1991-1992,drv-printer,Hoolko,New for 3.1,TimMcc,.EXE
+GENDRV.DLL,6,49664,7,49664,B,50176,A,50176,99328,VFT_DLL,,,Y4,512,Generic printer driver library,GENDRV,1991-1992,drv-printer,Hoolko, ,TimMcc,.DLL
+CAN_ADF.EXE,6,36864,7,36864,B,36864,8,36864,69232,VFT_APP,,,Y4,0,Soft Font installer for LBPIII.DRV and LBPII.DRV,CAN_ADF,1991-1992,drv-printer,Hoolko,New for 3.1,TimMcc,.EXE
+HPPCL5A.HLP,6,17408,7,17408,C,17408,9,17408,21805,NA,,,Y7,0,HP LaserJet III Series printer driver Help,,1991-1992,drv-printer-help,HP-Boise,New for 3.1,TimMcc,.HLP
+HPPCL5A.DRV,6,185344,7,185344,C,185344,9,185344,428736,VFT_DRV,VFT2_DRV_PRINTER,,Y7,77312,HP LaserJet III Series printer driver,HPPCL5A,1991-1992,drv-printer,HP-Boise,,TimMcc,.DRV
+FINSTALL.HLP,6,15872,7,15872,C,16384,9,16384,19202,NA,,,Y7,9728,Soft Font installer for HPPCL5/A printer driver Help,,1991-1992,drv-printer-help,HP-Boise,,TimMcc,.HLP
+HPPCL5OP.HLP,6,8192,7,8192,C,8192,9,8192,13195,NA,,,Y7,0,HP LaserJet III Series printer driver Help,,1991-1992,drv-printer-help,HP-Boise,New for 3.1,TimMcc,.HLP
+FINSTALL.DLL,6,110080,7,110080,B,110592,A,110592,200368,VFT_DLL,,,Y7,59392,Soft Font installer for HPPCL5/A printer driver library,FINSTALL,1991-1992,drv-printer,HP-Boise,,TimMcc,.DLL
+PAINTJET.DRV,6,3072,7,3072,C,3072,9,3072,5520,VFT_DRV,VFT2_DRV_PRINTER,,Y8,101888,HP PaintJet printer driver,PAINTJET,1991-1992,drv-printer, ,,TimMcc,.DRV
+CANON10E.DRV,6,3072,7,3072,C,3072,9,3072,6000,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Canon Bubble-Jet BJ-10e printer driver,CANON10E,1991-1992,drv-printer,,New for 3.1,TimMcc,.DRV
+CANON130.DRV,6,3072,7,3072,C,3072,9,3072,7536,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Canon Bubble-Jet BJ-130e printer driver,CANON130,1991-1992,drv-printer,,New for 3.1,TimMcc,.DRV
+CANON330.DRV,6,6144,7,6144,C,6144,9,6144,20064,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Canon Bubble-Jet BJ-300/330 printer driver,CANON330,1991-1992,drv-printer,,New for 3.1,TimMcc,.DRV
+CIT24US.DRV,6,8704,7,8704,C,9216,9,9216,30912,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Citizen 24-pin driver,CIT24US,1991-1992,drv-printer,IPG,New for 3.1,TimMcc,.DRV
+CIT9US.DRV,6,7168,7,7168,C,7168,9,7168,24800,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Citizen 9-pin driver,CIT9US,1991-1992,drv-printer,IPG,New for 3.1,TimMcc,.DRV
+CITOH.DRV,6,2560,7,2560,C,3072,9,3072,4720,VFT_DRV,VFT2_DRV_PRINTER,,Y8,11776,C-Itoh 8510 or AT&T 470/475 printer driver,CITOH,1991-1992,drv-printer, , ,TimMcc,.DRV
+DICONIX.DRV,6,2560,7,2560,C,3072,9,3072,4256,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Kodak Diconix printer driver,DICONIX,1991-1992,drv-printer, ,New for 3.1,TimMcc,.DRV
+EPSON24.DRV,6,5632,7,5632,C,6144,9,6144,14960,VFT_DRV,VFT2_DRV_PRINTER,,Y8,24064,Epson 24-pin printer driver,EPSON24,1991-1992,drv-printer,,,TimMcc,.DRV
+EPSON9.DRV,6,7168,7,7168,C,7168,9,7168,22192,VFT_DRV,VFT2_DRV_PRINTER,,Y8,23040,Epson 9-pin printer driver,EPSON9,1991-1992,drv-printer, ,,TimMcc,.DRV
+EXECJET.DRV,6,6144,7,6144,C,6144,9,6144,20240,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,IBM ExecJet printer driver,EXECJET,1991-1992,drv-printer,WPG,New for 3.1,TimMcc,.DRV
+FUJI24.DRV,6,6144,7,6144,C,6144,9,6144,17088,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Fujitsu 24-pin printer driver,FUJI24,1991-1992,drv-printer,,New for 3.1,TimMcc,.DRV
+FUJI9.DRV,6,3584,7,3584,C,4096,9,4096,8576,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Fujitsu 9-pin printer driver,FUJI9,1991-1992,drv-printer, ,New for 3.1,TimMcc,.DRV
+HPDSKJET.DRV,6,23552,7,23552,C,23552,9,23552,61856,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,HP DeskJet Series printer driver,HPDSKJET,1991-1992,drv-printer, ,New for 3.1,TimMcc,.DRV
+HPPCL.DRV,6,54272,7,54272,C,54272,9,54272,153120,VFT_DRV,VFT2_DRV_PRINTER,,Y8,97792,HP LaserJet II Series printer driver,HPPCL,1991-1992,drv-printer, ,,TimMcc,.DRV
+OKI24.DRV,6,6144,7,6144,C,6144,9,6144,20784,VFT_DRV,VFT2_DRV_PRINTER,,Y8,23040,Okidata 24-pin printer driver,OKI24,1991-1992,drv-printer,WPG,,TimMcc,.DRV
+OKI9.DRV,6,4608,7,4608,C,5120,9,5120,11072,VFT_DRV,VFT2_DRV_PRINTER,,Y8,20992,Okidata 9-pin printer driver,OKI9,1991-1992,drv-printer,WPG,,TimMcc,.DRV
+ESCP2.DRV,6,4608,7,4608,C,5120,9,5120,7904,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Epson ESCP2 dot matrix,ESCP2,1991-1992,drv-printer, ,New for 3.1,TimMcc,.DRV
+OKI9IBM.DRV,6,4096,7,4096,C,4096,9,4096,10736,VFT_DRV,VFT2_DRV_PRINTER,,Y8,20992,Okidata 9-Pin IBM Model printer driver,OKI9IBM,1991-1992,drv-printer,, ,TimMcc,.DRV
+PANSON24.DRV,6,4608,7,4608,C,5120,9,5120,14592,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Panasonic 24-pin printer driver,PANSON24,1991-1992,drv-printer,WPG,New for 3.1,TimMcc,.DRV
+PANSON9.DRV,6,5120,7,5120,C,5120,9,5120,16352,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,Panasonic 9-pin printer driver,PANSON9,1991-1992,drv-printer,WPG,New for 3.1,TimMcc,.DRV
+PROPRINT.DRV,6,3584,7,3584,C,4096,9,4096,8288,VFT_DRV,VFT2_DRV_PRINTER,,Y8,20480,IBM Proprinter series printer driver,PROPRINT,1991-1992,drv-printer, ,,TimMcc,.DRV
+PROPRN24.DRV,6,3584,7,3584,C,4096,9,4096,8032,VFT_DRV,VFT2_DRV_PRINTER,,Y8,19968,IBM Proprinter 24 pin series printer driver,PROPRN24,1991-1992,drv-printer, ,,TimMcc,.DRV
+PS1.DRV,6,4096,7,4096,C,4096,9,4096,11872,VFT_DRV,VFT2_DRV_PRINTER,,Y8,0,IBM PS/1 printer driver,PS1,1991-1992,drv-printer,,New for 3.1,TimMcc,.DRV
+THINKJET.DRV,6,2560,7,2560,C,3072,9,3072,4720,VFT_DRV,VFT2_DRV_PRINTER,,Y8,11264,HP ThinkJet (2225 C-D) printer driver,THINKJET,1991-1992,drv-printer,,,TimMcc,.DRV
+DMCOLOR.DLL,6,14848,7,14848,C,15360,9,15360,18480,VFT_DLL,,,Y8,0,Universal printer driver color printing support libary,DMCOLOR,1991-1992,drv-printer, ,New for 3.1,TimMcc,.DLL
+UNIDRV.HLP,6,23552,7,23552,C,23552,9,23552,31429,NA,,,Y8,0,Microsoft Universal printer driver Help,,1991-1992,drv-printer-help,,New for 3.1,TimMcc,.HLP
+UNIDRV.DLL,6,72704,7,72704,C,72704,9,72704,119008,VFT_DLL,,,Y8,0,Microsoft Universal printer driver library,UNIDRV,1991-1992,drv-printer,,New for 3.1,TimMcc,.DLL
+IBMCOLOR.DRV,6,12800,7,12800,C,13312,9,13312,21424,VFT_DRV,VFT2_DRV_PRINTER,,Y9,26112,IBM Color printer driver,IBMCOLOR,1991-1992,drv-printer,,,TimMcc,.DRV
+QWIII.DRV,6,5120,7,5120,C,5120,8,5120,14832,VFT_DRV,VFT2_DRV_PRINTER,,Y9,23040,IBM QuietWriter III printer driver,QWIII,1991-1992,drv-printer, ,,TimMcc,.DRV
+TI850.DRV,6,2560,7,2560,C,3072,9,3072,4352,VFT_DRV,VFT2_DRV_PRINTER,,Y9,10752,TI 850/855 printer driver,TI850,1991-1992,drv-printer,,,TimMcc,.DRV
+TOSHIBA.DRV,6,3584,7,3584,C,4096,8,4096,8000,VFT_DRV,VFT2_DRV_PRINTER,-190464,Y9,13312,Toshiba p351/1351,TOSHIBA,1991-1992,drv-printer,,,TimMcc,.DRV
+;Winball files to follow (for setup.inf),,,,,,,,,,,, , , , ,,, , , , ,
+; filename, 1.44Mb, 1.44 S.A., 1.2Mb, 1.2 S.A., 720Kb, 720 S.A., 360Kb, 360 S.A.,Expanded Size,FileType,FileSubType,Scratch,Seq,3.0a Compressed size,FileDescription,InternalName,CopyrightYears,file type,external,comments,ProgMan,Extension
+NETAPI.DLL,W,65536,W,65536,W,65536,W,65536,119808,VFT_DLL,,,,,,,1991-1992,winball,,Winball,EricR,.DLL
+NETBIOS.DLL,W,25600,W,25600,W,25600,W,25600,45728,VFT_DLL,,,,,,,1991-1992,winball,,Winball,EricR,.DLL
+NETBIOS.SYM,W,4096,W,4096,W,4096,W,4096,5028,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+NETDDE.EXE,W,79872,W,79872,W,79872,W,79872,162304,VFT_APP,,,,,,,1991-1992,winball,,Winball,EricR,.EXE
+NETDDE.SYM,W,7680,W,7680,W,8192,W,8192,11140,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+PMSPL.DLL,W,25088,W,25088,W,25600,W,25600,46592,VFT_DLL,,,,,,,1991-1992,winball,,Winball,EricR,.DLL
+REDIRDRV.SYM,W,4608,W,4608,W,5120,W,5120,1460,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+REDIRDRV.SYS,W,4608,W,4608,W,5120,W,5120,12017,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYS
+VNB.386,W,30720,W,30720,W,30720,W,30720,45227,VFT_VXD,,,,,,,1991-1992,winball,,Winball,EricR,0.386
+VNB.SYM,W,4608,W,4608,W,5120,W,5120,6772,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+VNBHLP.DOS,W,2560,W,2560,W,3072,W,3072,3577,NA,,,,,,,1991-1992,winball,,Winball,EricR,.DOS
+VNETBIOS.386,W,9216,W,9216,W,9216,W,9216,18608,VFT_VXD,,,,,,,1991-1992,winball,,Winball,EricR,0.386
+VNETBIOS.SYM,W,1536,W,1536,W,2048,W,2048,1684,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+VNETSUP.386,W,6656,W,6656,W,7168,W,7168,14092,VFT_VXD,,,,,,,1991-1992,winball,,Winball,EricR,0.386
+VNETSUP.SYM,W,1536,W,1536,W,2048,W,2048,1732,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+VREDIR.386,W,70656,W,70656,W,70656,W,70656,110477,VFT_VXD,,,,,,,1991-1992,winball,,Winball,EricR,0.386
+VREDIR.SYM,W,9216,W,9216,W,9216,W,9216,12628,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+VSERVER.386,W,36864,W,36864,W,36864,W,36864,64582,VFT_VXD,,,,,,,1991-1992,winball,,Winball,EricR,0.386
+VSERVER.SYM,W,6144,W,6144,W,6144,W,6144,8068,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+WINBALL.DRV,W,162816,W,162816,W,162816,W,162816,331568,VFT_DRV,,,,,,,1991-1992,winball,,Winball,EricR,.DRV
+WINBALL.SYM,W,30208,W,30208,W,30720,W,30720,59508,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+VBROWSE.386,W,10240,W,10240,W,10240,W,10240,19491,VFT_VXD,,,,,,,1991-1992,winball,,Winball,EricR,0.386
+VBROWSE.SYM,W,1536,W,1536,W,2048,W,2048,1860,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+WINCHAT.EXE,W,1024,W,1024,W,1024,W,1024,1024,VFT_APP,,,,,,,1991-1992,winball,,WinBall,EricR,.EXE
+WINCHAT.SYM,W,1024,W,1024,W,1024,W,1024,1024,NA,,,,,,,1991-1992,winball,,Winball,EricR,.SYM
+RINGIN.WAV,W,1024,W,1024,W,1024,W,1024,1024,NA,,,,,,,1991-1992,winball,,WinBall,EricR,.WAV
+RINGOUT.WAV,W,1024,W,1024,W,1024,W,1024,1024,NA,,,,,,,1991-1992,winball,,WinBall,EricR,.WAV
+PMSPL.SYM,W,1024,W,1024,W,1024,W,1024,1024,NA,,,,,,,1991-1992,winball,,WinBall,EricR,.SYM
+NETAPI.SYM,W,1024,W,1024,W,1024,W,1024,1024,NA,,,,,,,1991-1992,winball,,WinBall,EricR,.SYM
+PRINTMAN.SYM,W,1024,W,1024,W,1024,W,1024,1024,NA,,,,,,,1991-1992,winball,,WinBall,EricR,.SYM
+WINFILE.SYM,W,1024,W,1024,W,1024,W,1024,1024,NA,,,,,,,1991-1992,winball,,WinBall,EricR,.SYM
+,,,,,,,,,,,,,,,,,,,,,,

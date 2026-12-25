@@ -1,0 +1,134 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR SHELL devices
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = SHELLDOC.TXT
+###LOCALFLAGS = -DMSGTEST
+
+# international mode
+LANGFILE = shelltrn.asm
+LANGBIN = shelltrn.obj
+LNGFILE2 = wshmsg.asm
+LANGBIN2 = wshmsg.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vxd\shell
+!ENDIF
+
+DEVICE	= SHELL
+EXECUTABLE  = WSHELL.386
+VERSION = 1.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+# international mode
+
+$(INTL_BIN)\WSHELL.386: iclean $(LANGBIN) $(LANGBIN2) SHELL.def version $(OBJS)
+	$(LINK) @<<
+shellmsg.obj+shelltsr.obj+vmdaclip.obj+wcontend.obj+wshhtky.obj+
+shelltrn.obj+shhotkey.obj+vmdautil.obj+wshell.obj+wshmsg.obj
+$(INTL_BIN)\WSHELL.386 $(LFLAGS)
+SHELL.map
+
+SHELL.def
+<<
+	$(TOOLS)\addhdr $(INTL_BIN)\WSHELL.386
+       if exist $(LANGFILE) erase $(LANGFILE)
+       if exist $(LNGFILE2) erase $(LNGFILE2)
+
+iclean:
+       if exist $(LANGFILE) erase $(LANGFILE)
+       if exist $(LNGFILE2) erase $(LNGFILE2)
+	if exist $(LANGBIN) erase $(LANGBIN)
+	if exist $(LANGBIN2) erase $(LANGBIN2)
+
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+$(LNGFILE2): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+shellmsg.obj shellmsg.lst: shellmsg.asm ..\..\include/vsd.inc \
+	 ..\..\include/vkd.inc ..\..\include/vkdpaste.inc \
+	 ..\..\include/vdd.inc ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc ..\..\include/opttest.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+shelltrn.obj shelltrn.lst: shelltrn.asm ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+shelltsr.obj shelltsr.lst: shelltsr.asm ..\..\include/dosmgr.inc wshelloc.inc \
+	 ..\..\include/opttest.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+shhotkey.obj shhotkey.lst: shhotkey.asm ..\..\include/vkd.inc \
+	 ..\..\include/vkdpaste.inc wshelloc.inc shhotkey.inc \
+	 ..\..\include/opttest.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+vmdaclip.obj vmdaclip.lst: vmdaclip.asm ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc wshelloc.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+vmdautil.obj vmdautil.lst: vmdautil.asm shhotkey.inc ..\..\include/vsd.inc \
+	 ..\..\include/vkd.inc ..\..\include/vkdpaste.inc \
+	 ..\..\include/vdd.inc ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc wshelloc.inc ..\..\include/opttest.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+wcontend.obj wcontend.lst: wcontend.asm ..\..\include/vkd.inc \
+	 ..\..\include/vkdpaste.inc ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc wshelloc.inc ..\..\include/opttest.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+wshell.obj wshell.lst: wshell.asm ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc ..\..\include/vmpoll.inc \
+	 ..\..\include/dosmgr.inc ..\..\include/vdd.inc ..\..\include/vkd.inc \
+	 ..\..\include/vkdpaste.inc ..\..\include/v86mmgr.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc shhotkey.inc \
+	 wshelloc.inc ..\..\include/opttest.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+wshhtky.obj wshhtky.lst: wshhtky.asm ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc ..\..\include/vsd.inc \
+	 ..\..\include/vdd.inc ..\..\include/dosmgr.inc ..\..\include/vkd.inc \
+	 ..\..\include/vkdpaste.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc shhotkey.inc wshelloc.inc \
+	 ..\..\include/opttest.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+wshmsg.obj wshmsg.lst: wshmsg.asm ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  shellmsg.obj shelltsr.obj vmdaclip.obj wcontend.obj wshhtky.obj \
+        shelltrn.obj shhotkey.obj vmdautil.obj wshell.obj wshmsg.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\WSHELL.386: SHELL.def version   $(OBJS)
+        $(LINK) @<<
+shellmsg.obj+shelltsr.obj+vmdaclip.obj+wcontend.obj+wshhtky.obj+
+shelltrn.obj+shhotkey.obj+vmdautil.obj+wshell.obj+wshmsg.obj
+$(ROOT)\WSHELL.386 $(LFLAGS)
+SHELL.map
+
+SHELL.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\WSHELL.386

@@ -1,0 +1,151 @@
+#------------------------------------------------------------------------
+#
+# WinOldAp -- make file for WinOldAp
+#
+#-------------------------------------------------------------------------
+
+#
+# define alias macros for code generators
+#
+
+AS              = masm
+CC              = cl
+EXE2BIN         = exe2bin
+LINK            = link
+MAPSYM          = mapsym
+RC              = rc
+
+#
+# define flag macros
+#
+
+AFLAGS          = -DPROTECTEDMODE
+CFLAGS          = -c -AS -Gw -W2 -Oas -Zpd -PLM
+LFLAGS          =
+LFLAGS  = /F
+MFLAGS          =
+RFLAGS          = -r -I..
+LIMFLAGS        = -L
+
+#
+# define default inference rules
+#
+
+.c.obj:
+		$(CC) $(CFLAGS) $*.c
+
+.asm.obj:
+		$(AS) $(AFLAGS) $*;
+
+.obj.grb:
+		$(LINK) $(LFLAGS) $*;
+		$(EXE2BIN) $* $*.grb
+
+.rc.res:
+		$(RC) $(RFLAGS) ..\$*  $*
+
+#
+# define object-file dependencies
+#
+
+target:  winoa286.mod
+
+#woamgr.obj:     ..\woamgr.asm ..\woaerr.inc ..\woakeys.inc  ..\woaids.inc
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woapif.obj:    ..\woapif.asm
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woainit.obj:   ..\woainit.asm
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woafile.obj:   ..\woafile.asm
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woarlm.obj:    ..\woarlm.asm  ..\woakeys.inc
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woagrb.obj:    ..\woagrb.asm ..\woaerr.inc  
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woados.obj:    ..\woados.asm
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woaerr.obj:    ..\woaerr.asm ..\woaerr.inc  ..\woaids.inc  ..\woamsg1.inc
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woaswch.obj:   ..\woaswch.asm ..\woaerr.inc ..\woakeys.inc 
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woamouse.obj:  ..\woamouse.asm
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woahp.obj:     ..\woahp.asm ..\woahp.inc ..\woahpeqs.inc
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woaxms.obj:    ..\woaxms.asm
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woatsr.obj:    ..\woatsr.asm   ..\woamsg2.inc
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woautils.obj:  ..\woautils.asm
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woapmrm.obj:   ..\woapmrm.asm
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#woastk.obj:    ..\woastk.asm
+#               $(AS) $(AFLAGS) ..\$*;
+#
+#winoldap.obj:  ..\winoldap.c ..\woaerr.inc  ..\woaids.inc
+#               $(CC) $(CFLAGS) ..\$*.c
+#
+woatemp.obj:   ..\woatemp.c
+		$(CC) $(CFLAGS) ..\$*.c
+#
+#woawlist.obj:   ..\woawlist.c
+#               $(CC) $(CFLAGS) ..\$*.c
+#
+# define resource-file dependencies
+#
+
+..\winoldap.res:  ..\winoldap.rc ..\winoldap.rcv
+		$(RC) $(RFLAGS) ..\$*
+#
+##
+# link'em together
+#
+
+winoa286.mod:   woatemp.obj     \
+		..\winoldap.res
+		$(LINK) $(LFLAGS) @winoldap.lnk
+		$(MAPSYM) $(MFLAGS) winoldap
+		if exist winoa286.sym del winoa286.sym
+		ren winoldap.sym winoa286.sym
+		$(RC) $(LIMFLAGS) ..\winoldap.res winoa286.mod
+#winoldap.obj       \
+#               woamgr.obj          \
+#               woapif.obj          \
+#               woainit.obj         \
+#               woafile.obj         \
+#               woarlm.obj          \
+#               woagrb.obj          \
+#               woados.obj          \
+#               woaerr.obj          \
+#               woawlist.obj        \
+#               woaswch.obj         \
+#               woamouse.obj        \
+#               woahp.obj           \
+#               woaxms.obj          \
+#               woatsr.obj          \
+#               woautils.obj        \
+#               woapmrm.obj         \
+#               woastk.obj          \
+#               ..\winoldap.def     \
+#               winoldap.lnk        \
+#               ..\winoldap.res
+#               $(MAPSYM) $(MFLAGS) winoldap
+#                if exist winoa286.sym del winoa286.sym
+#               ren winoldap.sym winoa286.sym
+#               $(RC) $(LIMFLAGS) ..\winoldap.res winoa286.mod

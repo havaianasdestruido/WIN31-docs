@@ -1,0 +1,229 @@
+#*****************************************************************************
+#
+#   MAKEFILE FOR VTDAPI VxD
+#
+# Copyright (c) Microsoft Corp. 1989, 1990.  All rights reserved.
+#
+#  11-15-89 MHS - For DSP
+#  11-16-89 RJW - For SCSI
+#  07-02-90 RJW - For VTDAPI
+#
+#=============================================================================
+
+DEVICE	=VTDAPI
+
+!if "$(DEBUG)"  == "NO"
+DBG     = 
+!else
+# Default to debug mode unless NODEBUG is set
+DBG	= -DDEBUG
+!endif
+
+
+!IFNDEF LEVEL1
+# allow environment variable to override by default
+LEVEL1	= ..\..
+!ENDIF
+
+!IFNDEF VERSION
+# allow environment variable to override by default
+VERSION     = 3.0
+!ENDIF
+
+#*****************************************************************************
+#
+# modified from win386.mk by RAL
+
+!IFNDEF DDB_NAME
+DDB_NAME = $(DEVICE)
+!ENDIF
+
+!IFNDEF EXECUTABLE
+EXECUTABLE = $(DEVICE).386
+!ENDIF
+
+goal:	def $(LEVEL1)\bin\$(EXECUTABLE) sym incs
+
+sym:	$(LEVEL1)\bin\$(DEVICE).sym
+
+#*****************************************************************************
+#
+#   Suffixes
+#
+
+.SUFFIXES:	.lst .def .lnk .com .386 .sym .hdr .map
+
+!IFNDEF WARNINGLEVEL
+WARNINGLEVEL = 2
+!ENDIF
+
+AFLAGS	= -Mx -t $(DBG) -p
+
+# we need to use MASM 5.10B, which is a special version of MASM
+ASM	= masm5
+
+#	Definitions for 32 bit linker
+LINK	= link386
+LFLAGS	= /NOI /NOD /MAP /NOPACKCODE
+
+#	Definitions for 32 bit mapsym
+MAPSYM	= MAPSYM32
+
+#	Make a text file that contains the EXE header information.
+.386.hdr:
+	exehdr -v $< > $*.hdr
+
+#	Make the symbol file and put it into $(LEVEL1)\bin
+{.\}.map.sym:
+	$(MAPSYM) $(@B)
+	copy $(@B).sym $(LEVEL1)\bin
+	del $(@B).sym
+
+#*****************************************************************************
+#		     Rules for generating object files
+#*****************************************************************************
+
+# 	Make an OBJ file from an ASM file
+.asm.obj:
+	$(ASM) -w$(WARNINGLEVEL) $(AFLAGS) $(LOCALFLAGS) $<;
+
+#	Make an LST file from an ASM file
+.asm.lst:
+	$(ASM) -w2 -l $(AFLAGS) $(LOCALFLAGS) $<;
+#force warning level 2 when building LST files
+
+#*****************************************************************************
+
+#*****************************************************************************
+
+#	Update the makefile to contain the dependencies
+#
+# Warning: This modifies the existing makefile, so it must be
+#  	   checked out!
+depend:
+	del makefile.old
+	ren makefile makefile.old
+	sed "/^# Dependencies follow/q" makefile.old > makefile
+	includes *.asm >> makefile
+#	includes -i *.asm >> makefile
+# don't include files on INCLUDE variable by _NOT_ specifing -i
+# (different from original win386.mk)
+	ls -q *.asm > makeobj
+	sed "/^..\\dosinc/q" makefile > makefile.new
+	grep -v "^\.\." makefile.new > makefile
+	sed "s/.asm. */.obj /g" makeobj > makeobj2
+	sed "$$ !s/$$/\\/" makeobj2 > makeobj
+	sed "1 s/^/OBJS =  /" makeobj > makeobj2
+	sed "1 !s/^/        /" makeobj2 >> makefile
+	echo XX> blankln.txt
+	sed "$$ s/XX//" blankln.txt >> makefile
+	echo allobjs: $$(OBJS) >> makefile
+	sed "$$ s/XX//" blankln.txt >> makefile
+!IFDEF OTHEROBJS
+	echo $$(LEVEL1)\bin\$(EXECUTABLE): $(DEVICE).def $(LOCALLINK) $(STUB) $$(OBJS) $$(OTHEROBJS)>> makefile
+!ELSE
+	echo $$(LEVEL1)\bin\$(EXECUTABLE): $(DEVICE).def $(LOCALLINK) $(STUB) $$(OBJS)>> makefile
+!ENDIF
+	sed "s/  */+/g" makeobj > makeobj2
+	sed "s/.$$//g" makeobj2 > makeobj
+	echo $$(LINK) @XX>> makefile
+	sed "$$ s/^/        /" makefile > makefile.new
+	sed "$$ s/X/</g" makefile.new > makefile
+	copy makefile + makeobj makefile /b
+	echo $$(LEVEL1)\bin\$(EXECUTABLE) $$(LFLAGS)>> makefile
+	echo $(DEVICE).map>> makefile
+	sed "$$ s/XX//" blankln.txt >> makefile
+	echo $(DEVICE).def>> makefile
+	sed "$$ s/X/</g" blankln.txt >> makefile
+	sed "$$ s/XX/        addhdr $$(LEVEL1)\\bin\\$(EXECUTABLE)/" blankln.txt >> makefile
+	del makeobj?
+	del makefile.new
+	del blankln.txt
+
+#*****************************************************************************
+
+!IFNDEF DESCRIPTION
+!IFDEF VERSION
+DESCRIPTION = MMSys Win386 $(DEVICE) Device  (Version $(VERSION))
+!ELSE
+DESCRIPTION = MMSys Win386 $(DEVICE) Device
+!ENDIF
+!ENDIF
+
+#	Create the DEF file for our device.
+#
+def:	$(DEVICE).def
+
+$(DEVICE).def: makefile
+	echo LIBRARY	 $(DEVICE)> $(DEVICE).def
+	echo XX> blankln.txt
+	sed "$$ s/XX//" blankln.txt >> $(DEVICE).def
+	echo DESCRIPTION '$(DESCRIPTION)'>> $(DEVICE).def
+	sed "$$ s/XX//" blankln.txt >> $(DEVICE).def
+!IFDEF STUB
+	echo STUB	 '$(STUB)'>> $(DEVICE).def
+	sed "$$ s/XX//" blankln.txt >> $(DEVICE).def
+!ENDIF
+	echo PROTMODE>> $(DEVICE).def
+	echo EXETYPE	 DEV386>> $(DEVICE).def
+	sed "$$ s/XX//" blankln.txt >> $(DEVICE).def
+	echo SEGMENTS>> $(DEVICE).def
+	sed "$$ s/XX/             _LTEXT PRELOAD NONDISCARDABLE/" blankln.txt >> $(DEVICE).def
+	sed "$$ s/XX/             _LDATA PRELOAD NONDISCARDABLE/" blankln.txt >> $(DEVICE).def
+	sed "$$ s/XX/             _ITEXT CLASS 'ICODE' DISCARDABLE/" blankln.txt >> $(DEVICE).def
+	sed "$$ s/XX/             _IDATA CLASS 'ICODE' DISCARDABLE/" blankln.txt >> $(DEVICE).def
+	sed "$$ s/XX/             _TEXT  CLASS 'PCODE' NONDISCARDABLE/" blankln.txt >> $(DEVICE).def
+	sed "$$ s/XX/             _DATA  CLASS 'PCODE' NONDISCARDABLE/" blankln.txt >> $(DEVICE).def
+!IF "$(DDB_NAME)" != ""
+	sed "$$ s/XX//" blankln.txt >> $(DEVICE).def
+	echo EXPORTS>> $(DEVICE).def
+	sed "$$ s/XX/             $(DDB_NAME)_DDB  @1/" blankln.txt >> $(DEVICE).def
+!ENDIF
+	del blankln.txt
+
+#*****************************************************************************
+
+hdr:	$(DEVICE).hdr
+
+
+#	Clean the directory to prepare for a complete re-build
+#
+clean: 
+	-@del *.obj
+	-@del *.map
+	-@del *.def
+
+incs:
+      copy $(DEVICE).inc $(LEVEL1)\inc
+
+#
+# end old win386.mk	
+#*****************************************************************************
+
+#*****************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#
+# This section is automatically generated by running:
+#
+# make depend
+#
+# it must be the last section in the makefile
+#
+#******************************************************************************
+
+# Dependencies follow
+vtdapi.obj vtdapi.lst: vtdapi.asm
+
+OBJS =  vtdapi.obj 
+
+allobjs: $(OBJS) 
+
+$(LEVEL1)\bin\VTDAPI.386: VTDAPI.def   $(OBJS)
+        $(LINK) @<<
+vtdapi.obj
+$(LEVEL1)\bin\VTDAPI.386 $(LFLAGS)
+VTDAPI.map
+
+VTDAPI.def
+<<
+        addhdr $(LEVEL1)\bin\VTDAPI.386

@@ -1,0 +1,333 @@
+/*-------------------------------------------------------------------------
+| Objects.h                                                               |
+| Copyright (C) 1989 Microsoft Corporation                                |
+|                                                                         |
+| mattb 4/19/89                                                           |
+|-------------------------------------------------------------------------|
+| This file contains definitions associated with the layout objects used  |
+| in help.                                                                |
+-------------------------------------------------------------------------*/
+
+/*-------------------------------------------------------------------------
+| Objects fall in two ranges:  Uncounted objects and counted objects.     |
+| For uncounted objects, the count of object regions is contained in a    |
+| fixed array, or calculated on the fly.  (see frconv.c)                  |
+-------------------------------------------------------------------------*/
+#define bTypeParaGroup  1     /* Object type indicating paragraph group */
+#define bTypeTopic      2     /* Object type indicating topic break */
+#define bTypeBitmap     3     /* Bitmap */
+#define bTypeSbys       4     /* Side-by-side paragraphs */
+#define bTypeWindow     5     /* Windows */
+#define MAX_UNCOUNTED_OBJ_TYPE 16   /* Unused numbers are reserved for future
+                                       use.  While uncounted objects can
+                                       actually go up to 31, going past 15 will
+                                       break the file format.                 */
+
+#define bTypeParaGroupCounted  32   /* Object type indicating paragraph group */
+#define bTypeTopicCounted      33   /* Object type indicating topic break */
+#define bTypeBitmapCounted     34   /* Bitmap */
+#define bTypeSbysCounted       35   /* Side-by-side paragraphs */
+#define bTypeWindowCounted     36   /* Windows */
+#define MAX_OBJ_TYPE           36
+
+
+#define bMagicMBHD  0x11
+#define bMagicMFCP  0x22
+#define bMagicMOBJ  0x33
+#define bMagicMTOP  0x44
+#define bMagicMOPG  0x55
+#define bMagicMBMR  0x66
+#define bMagicMBHS  0x77
+#define bMagicMSBS  0x88
+#define bMagicMCOL  0x99
+
+#define cxTabsMax       32        /* Maximum number of tabs in MOPG */
+
+#define cbBLOCK_SIZE 2048               /* Size of the block in the topic   */
+                                        /*   file.                          */
+
+/* MBHD- Memory resident block header structure */
+typedef struct mbhd
+  {
+#ifdef MAGIC
+  BYTE bMagic;
+#endif /* MAGIC */
+  UINT cbUncompressed;
+  UINT ibFCPFirst;
+  long staFCPTopic;
+  long staFCPPrev;
+  long staFCPNext;
+  } MBHD, FAR *QMBHD;
+
+
+/* MFCP- Memory resident FCP header structure */
+typedef struct mfcp
+  {
+#ifdef MAGIC
+  BYTE bMagic;
+#endif /* MAGIC */
+  long lcbSizeCompressed;   /* Size of whole FC when compressed */
+  long lcbSizeText; /* Size of uncompressed text (not FC) */
+  long ldichPrevFc;         /* File offset to previous FC */
+  long ldichNextFc;         /* File offset to next FC */
+  long ldichText;           /* Memory image offset to text */
+  } MFCP, FAR *QMFCP;
+
+
+/* MOBJ- Memory resident generic object header */
+typedef struct mobj
+  {
+#ifdef MAGIC
+  BYTE bMagic;
+#endif /* MAGIC */
+  BYTE bType;
+  LONG lcbSize;
+  WORD wObjInfo;
+  } MOBJ, FAR *QMOBJ;
+
+
+/* MTOP- Memory resident topic object structure */
+  typedef struct mtopent
+    {
+#ifdef MAGIC
+    BYTE bMagic;
+#endif /* MAGIC */
+    union
+      {
+      ITO ito;                      /* for Help 3.0 files                 */
+      ADDR addr;                    /* Physical address                   */
+      } prev;
+    union
+      {
+      ITO ito;                      /* for Help 3.0 files                 */
+      ADDR addr;                    /* Physical address                   */
+      } next;
+
+    LONG lTopicNo;
+    } MTOP, FAR *QMTOP;
+
+
+/* MFTP- Disk resident topic object structure */
+  typedef struct mftpent
+    {
+    unsigned fMoreFlags:1;
+    unsigned fNextPrev:1;
+    unsigned fTopicNo:1;
+    unsigned fUnused:13;
+    } MFTP, FAR * QMFTP;
+
+
+#ifdef DEADCODE
+  typedef struct mtopent
+    {
+  #ifdef MAGIC
+    BYTE bMagic;
+  #endif /* MAGIC */
+    long lichPrevTopic;
+    long lichNextTopic;
+    BYTE cbSize;
+    char rgchName[64];
+    } MTOP, FAR *QMTOP;
+#endif
+
+/* MPFG- Disk resident paragraph flag information */
+/* REVIEW: we want a union here */
+typedef struct mpfg
+  {
+  unsigned fStyle:1;
+  struct
+    {
+    unsigned fMoreFlags:1;
+    unsigned fSpaceOver:1;
+    unsigned fSpaceUnder:1;
+    unsigned fLineSpacing:1;
+    unsigned fLeftIndent:1;
+    unsigned fRightIndent:1;
+    unsigned fFirstIndent:1;
+    unsigned fTabSpacing:1;
+    unsigned fBoxed:1;
+    unsigned fTabs:1;
+    unsigned wJustify:2;
+    unsigned fSingleLine:1;
+    unsigned wUnused:2;
+    } rgf;
+  } MPFG, FAR *QMPFG;
+
+
+/* MBOX- Memory/disk resident paragraph frame record */
+typedef struct mbox
+  {
+  unsigned fFullBox:1;
+  unsigned fTopLine:1;
+  unsigned fLeftLine:1;
+  unsigned fBottomLine:1;
+  unsigned fRightLine:1;
+  unsigned wLineType:3;
+  BYTE bUnused;
+  } MBOX, FAR *QMBOX;
+
+
+/* TAB: Tab data structure */
+typedef struct tab
+  {
+  int x;
+  int wType;
+  } TAB, FAR *QTAB;
+
+
+/* MOPG- Memory resident paragraph group object structure */
+typedef struct mopg
+  {
+#ifdef MAGIC
+  BYTE bMagic;
+#endif /* MAGIC */
+  long libText;
+  int fStyle;
+  int wStyle;
+  int fMoreFlags;
+  int fBoxed;
+  int wJustify;
+  int fSingleLine;
+  int wUnused;
+  long lMoreFlags;
+  int ySpaceOver;
+  int ySpaceUnder;
+  int yLineSpacing;
+  int xLeftIndent;
+  int xRightIndent;
+  int xFirstIndent;
+  int xTabSpacing;
+  MBOX mbox;
+  int cTabs;
+  TAB rgtab[cxTabsMax];
+  } MOPG, FAR *QMOPG;
+
+
+/* MBMR- Memory/disk resident bitmap record (layout component) */
+typedef struct mbmr
+  {
+#ifdef MAGIC
+  BYTE bMagic;
+#endif /* MAGIC */
+  BYTE bVersion;
+  int dxSize;
+  int dySize;
+  int wColor;
+  int cHotspots;
+  } MBMR, FAR *QMBMR;
+
+
+/* MBHS- Memory / disk resident bitmap hotspot record */
+typedef struct mbhs
+  {
+#ifdef MAGIC
+  BYTE bMagic;
+#endif /* MAGIC */
+  BYTE bType;
+  int xPos;
+  int yPos;
+  int dxSize;
+  int dySize;
+  long lBinding;
+  } MBHS, FAR *QMBHS;
+
+
+/* MSBS- Memory/disk resident side by side paragraph group object structure */
+typedef struct msbs
+  {
+#ifdef MAGIC
+  BYTE bMagic;
+#endif /* MAGIC */
+  BYTE bcCol;
+  BYTE fAbsolute;
+  } MSBS, FAR *QMSBS;
+
+
+/* MCOL- Memory/disk resident column structure */
+typedef struct mcol
+  {
+#ifdef MAGIC
+  BYTE bMagic;
+#endif /* MAGIC */
+  unsigned xWidthColumn;
+  unsigned xWidthSpace;
+  } MCOL, FAR *QMCOL;
+
+/* MWIN- Memory/disk resident embedded window object structure */
+typedef struct mwin
+  {
+// Magic byte omitted
+  WORD  wStyle;
+  int  dx;
+  int  dy;
+  char szData[1];
+  } MWIN, FAR *QMWIN;
+
+
+#define chCommand       0x00  /* Indicates a parallel command in text */
+
+#define bWordFormat     0x80  /* Followed by 16 bit text format number */
+#define bNewLine        0x81  /* Newline */
+#define bNewPara        0x82  /* New paragraph */
+#define bTab            0x83  /* Left-aligned tab */
+#define bSoundHotspot   0x84  /* Sound hotspot (followed by sz) */
+#define bBlankLine      0x85  /* Followed by 16 bit skip count */
+#define bInlineObject   0x86  /* Followed by inline layout object */
+#define bWrapObjLeft    0x87  /* Left- aligned wrapping object */
+#define bWrapObjRight   0x88  /* Right-aligned wrapping object */
+#define bEndHotspot     0x89  /* End of a hotspot */
+
+/* REVIEW: This duplicates information contained in nav.h.  If you       */
+/* change it here, you must change it there.                             */
+#define bShortHotspot0  0xE0  /* Followed by longword of binding info */
+                              /* Equal to wBTN_NOTE                   */
+#define bShortHotspot1  0xE1  /* Followed by longword of binding info */
+                              /* Equal to wBTN_JUMP                   */
+#define bShortHotspot2  0xE2  /* Followed by longword of binding info */
+                              /* Equal to wBTN_NOTEHASH               */
+#define bShortHotspot3  0xE3  /* Followed by longword of binding info */
+                              /* Equal to wBTN_JUMPHASH               */
+#define bShortHotspot4  0xE4  /* Followed by longword of binding info */
+#define bShortHotspot5  0xE5  /* Followed by longword of binding info */
+#define bShortHotspot6  0xE6  /* Followed by longword of binding info */
+#define bShortHotspot7  0xE7  /* Followed by longword of binding info */
+                              /* Equal to wBTN_ANNO                   */
+
+#define bLongHotspot0   0xE8  /* Equal to wBTN_IFPOPUP                */
+#define bLongHotspot1   0xE9  /* Equal to wBTN_IFJUMP                 */
+#define bLongHotspot2   0xEA  /* Followed by block of binding info    */
+#define bLongHotspot3   0xEB  /* Followed by block of binding info    */
+#define bLongHotspot4   0xEC  /* Followed by block of binding info    */
+#define bLongHotspot5   0xED  /* Followed by block of binding info    */
+#define bLongHotspot6   0xEE  /* Followed by block of binding info    */
+#define bLongHotspot7   0xEF  /* Followed by block of binding info    */
+#define bEnd            0xFF  /* End of text */
+
+/* Paragraph justification properties */
+#define wJustifyMost    2
+#define wJustifyLeft    0
+#define wJustifyRight   1
+#define wJustifyCenter  2
+
+/* Paragraph box line types */
+#define wBoxLineMost    4
+#define wBoxLineNormal  0
+#define wBoxLineThick   1
+#define wBoxLineDouble  2
+#define wBoxLineShadow  3
+#define wBoxLineDotted  4
+
+/* Tab types */
+#define wTabTypeMost    3
+#define wTabTypeLeft    0
+#define wTabTypeRight   1
+#define wTabTypeCenter  2
+#define wTabTypeDecimal 3
+
+/* Used for various things */
+#define ldibNil         -1
+
+/* End of a side by side paragraph list */
+#define cColumnMax      10
+#define iColumnNil      -1
+

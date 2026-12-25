@@ -1,0 +1,115 @@
+!ifndef DEBUG
+CLOPT  =-Ox
+MASMOPT=
+LINKOPT=
+RCOPT  =
+!else
+CLOPT  =-Ox -Zi -DDEBUG
+MASMOPT=-Zi -t -D?QUIET
+LINKOPT=/NOPACK/CO/LI
+RCOPT  =-DDEBUG
+!endif
+
+CC  = cl -c -W2 -Asnw -G2sw -nologo -I..\common $(CLOPT)
+ASM = masm -Mx $(MASMOPT)
+LINK= link /NOD/NOE/MAP/ALIGN:16 $(LINKOPT)
+RC  = rc -I..\common $(RCOPT)
+
+#  Program name
+NAME= scrnsave
+RNAME=scrnsave
+
+.c.obj:
+    $(CC) $*.c
+
+.asm.obj:
+    $(ASM) $*;
+
+OBJ = scrnsave.obj
+OBJ2 = scrnsave.obj
+LIBS = libw snocrt slibcew ..\common\scrnsave
+
+#international mods
+#note INTL_SRC, and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\shell\scrnsave
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+goal: $(RNAME).scr
+!ELSE
+goal: $(RNAME).$(LANG)
+!ENDIF
+
+DEFFILE = $(NAME).DEF
+
+#
+#   Link the DLL, NOTE LibInit.asm *must* be first
+#   Note we use the -30 switch in the RC link.  This is to
+#   make iwlib.dll work from WEP1 (it does some invalid
+#   parameter stuff, which turns out to be harmless)
+#
+$(RNAME).exe: $(OBJ) $(NAME).res $(DEFFILE) makefile
+	$(LINK) @<<
+	$(OBJ2)
+	$(RNAME)
+	$(NAME)
+	$(LIBS)
+	$(DEFFILE)
+<<
+	$(RC) -30 $(NAME).res $(RNAME).exe
+!ifdef DEBUG
+	cvpack -p $(RNAME).exe
+!endif
+	mapsym $(NAME).map
+
+$(RNAME).scr:  $(RNAME).exe
+	copy $(RNAME).exe $(RNAME).scr
+
+#intl mods
+
+$(RNAME).$(LANG): $(RNAME).res
+	copy $(EXE_DIR)\$(RNAME).scr $(RNAME).$(LANG)
+	$(RC) -30 $(NAME).res $(RNAME).$(LANG)
+
+
+!IFNDEF LANG
+$(NAME).rc:  $(RES_DIR)\$(NAME).rc
+	copy $(RES_DIR)\$(NAME).rc
+
+$(NAME).rcv:  $(RES_DIR)\$(NAME).rcv
+	copy $(RES_DIR)\$(NAME).rcv
+
+$(NAME).res: $(NAME).rc $(NAME).rcv strings.h
+	$(RC) -r $(NAME).rc
+!ELSE
+$(NAME).res:  iclean
+	copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	del *.res
+	del *.rc
+	del *.dlg
+
+clean:
+	del $(DEFFILE)
+	del $(RNAME).exe
+	del *.res
+	del *.obj
+	del *.map
+	del *.sym
+
+depend:
+    mv makefile makefile.old
+    sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+    del makefile.old
+    echo # START Dependencies >> makefile
+    includes -l *.c *.asm >> makefile
+    echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  

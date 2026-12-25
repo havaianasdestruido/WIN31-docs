@@ -1,0 +1,79 @@
+;
+;      File:   deskjet.def
+;
+;     $Date:   08 Sep 1989  9:39:04  $
+; 
+;   $Author:   steved  $
+;
+;  $Logfile:   V:/deskjet/vcs/deskjet.dev  $
+;
+;      $Log:   V:/deskjet/vcs/deskjet.dev  $
+;  
+;     Rev 1.5   08 Sep 1989  9:39:04   steved
+;  
+;  	Added WEP.
+;  
+;     Rev 1.4   06 Sep 1989 14:45:46   steved
+;  
+;  	Added WEP function.
+;  
+;     Rev 1.3   07 Aug 1989 15:10:20   robinm
+;  	Still trying to change the PVCS coment character
+; 
+;    Rev 1.2   07 Aug 1989 15:06:44   robinm
+; 
+; 	Changed PVCS comment prefix
+; 
+;    Rev 1.1   07 Aug 1989 15:00:00   robinm
+; 
+; 	Initial revision including PCL_entry points to lock/unlock data segments
+;
+ 
+LIBRARY DESKJET
+DESCRIPTION 'DDRV HP DeskJet:100,300,300'
+
+CODE MOVEABLE DISCARDABLE LOADONCALL
+DATA MOVEABLE SINGLE PRELOAD
+
+HEAPSIZE    1024	; Must be non-zero to use Local memory manager
+
+SEGMENTS
+    _TEXT       MOVEABLE DISCARDABLE LOADONCALL
+    _CHARNESC   MOVEABLE DISCARDABLE LOADONCALL
+    _ESCAPE     MOVEABLE DISCARDABLE LOADONCALL
+    _DEVCAP     MOVEABLE DISCARDABLE LOADONCALL
+    _DEVMODE    MOVEABLE DISCARDABLE LOADONCALL
+    _DUMP	MOVEABLE DISCARDABLE LOADONCALL
+    _ENVIRON    MOVEABLE DISCARDABLE LOADONCALL
+    _FONTBLD    MOVEABLE DISCARDABLE LOADONCALL
+    _RESET      MOVEABLE DISCARDABLE LOADONCALL
+    _PAPER      MOVEABLE DISCARDABLE LOADONCALL
+    _PHYSICAL   MOVEABLE DISCARDABLE LOADONCALL
+    _REALIZE    MOVEABLE DISCARDABLE LOADONCALL
+    _STUBS      MOVEABLE DISCARDABLE LOADONCALL
+
+EXPORTS
+    BitBlt                                    @1
+    ColorInfo                                 @2
+    Control            = PCL_Control          @3
+    Disable            = PCL_Disable          @4
+    Enable             = PCL_Enable           @5
+    EnumDFonts         = PCL_EnumDFonts       @6
+    EnumObj                                   @7
+    Output             = PCL_Output           @8
+    Pixel                                     @9
+    RealizeObject      = PCL_RealizeObject    @10
+    StrBlt             = PCL_StrBlt           @11
+    ScanLR                                    @12
+    DeviceMode                                @13
+    ExtTextOut         = PCL_ExtTextOut       @14
+    GetCharWidth       = PCL_GetCharWidth     @15
+    DeviceBitmap                              @16
+    FastBorder                                @17
+    SetAttribute                              @18
+    ExtDeviceMode                             @90
+    DeviceCapabilities                        @91
+    DialogFn                                  @100
+;   GenericWndProc                            @109
+    WEP
+

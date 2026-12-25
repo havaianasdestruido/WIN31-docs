@@ -1,0 +1,188 @@
+*% Adobe Systems Printer Description File
+*% For "DEClaser 3250" version 47
+*% Produced by "BuildPPD.ps" version 3.0 edit 58
+*% Date: July 22, 1991
+
+*% This file is only to be used for generating a WPD file
+*% used by the Microsoft Windows Postscript driver.
+*% Modifications were made based on information from related APD files
+*% and from information in the Microsoft Windows 3.0 DDK.
+*% Input also came from Roy Lomicka of the printer group  
+*% Jim Pyle - Digital Equipment Corp.
+
+*% 12/11/91 jep - add large capacity tray
+*% 12/19/91 jep - add Envelope Sizes
+
+*FormatVersion: "3.0"
+*FileVersion: "1.0"
+*LanguageVersion: English
+
+*Product: "(DEClaser 3250)"
+*PSVersion: "(47) 19"
+*NickName: "Digital DEClaser 3250"
+
+*% General Information and Defaults ===============
+*FreeVM: "405340"
+*ColorDevice: False
+*VariablePaperSize: False
+*FileSystem: False
+*Throughput: "13"
+
+*DefaultResolution: 300dpi
+
+*% Halftone Information ===============
+*ScreenFreq: "60.0"
+*ScreenAngle: "45.0"
+
+*DefaultTransfer: Null
+*Transfer Null: "{ }"
+*Transfer Null.Inverse: "{ 1 exch sub }"
+*Transfer Normalized: "{ }"
+*Transfer Normalized.Inverse: "{ 1 exch sub }"
+
+*% Paper Handling ===================
+*% changed PageSize & PageTray to be conditional
+
+*% Use these entries to set paper size most of the time, unless there is
+*% specific reason to use PageRegion or PaperTray.
+*DefaultPageSize: Letter
+*PageSize Letter: "statusdict /lettertray known {statusdict begin lettertray end} if"
+*PageSize Legal: "statusdict /legaltray known {statusdict begin legaltray end} if"
+*PageSize Executive: "statusdict /executivetray known {statusdict begin executivetray end} if"
+*PageSize A4: "statusdict /a4tray known {statusdict begin a4tray end} if"
+*PageSize A5: "statusdict /a5tray known {statusdict begin a5tray end} if"
+*PageSize B4: "statusdict /b4tray known {statusdict begin b4tray end} if"
+*PageSize B5: "statusdict /b5tray known {statusdict begin b5tray end} if"
+*PageSize Statement: "statusdict /halflettertray known {statusdict begin halflettertray end} if"
+*PageSize 10x14: "statusdict /10x14tray known {statusdict begin 10x14tray end} if"
+*PageSize Envelope.297.684: "statusdict begin 4.125x9.5tray end"
+*PageSize Envelope.459.649: "statusdict begin c5tray end"
+
+*% These entries will set up the frame buffer. Usually used with manual feed.
+*DefaultPageRegion: Letter
+*PageRegion Letter: "letter"
+*PageRegion Legal: "legal"
+*PageRegion Note: "note"
+*PageRegion A4: "a4"
+*PageRegion A5: "a5"
+*PageRegion B4: "b4"
+*PageRegion B5: "b5"
+*PageRegion LetterSmall: "lettersmall"
+*PageRegion A4Small: "a4small"
+*PageRegion Envelope.297.684: "4.125x9.5"
+*PageRegion Envelope.459.649: "c5"
+
+*% These entries will invoke a particular tray--error may occur if tray is not inserted.
+*% These errors should be trapped by software and a message displayed
+*DefaultPaperTray: None
+*PaperTray Letter: "statusdict /lettertray known {statusdict begin lettertray end} if"
+*PaperTray Legal: "statusdict /legaltray known {statusdict begin legaltray end} if"
+*PaperTray Executive: "statusdict /executivetray known {statusdict begin executivetray end} if"
+*PaperTray A4: "statusdict /a4tray known {statusdict begin a4tray end} if"
+*PaperTray A5: "statusdict /a5tray known {statusdict begin a5tray end} if"
+*PaperTray B4: "statusdict /b4tray known {statusdict begin b4tray end} if"
+*PaperTray B5: "statusdict /b5tray known {statusdict begin b5tray end} if"
+*PaperTray Statement: "statusdict /halflettertray known {statusdict begin halflettertray end} if"
+*PaperTray 10x14: "statusdict /10x14tray known {statusdict begin 10x14tray end} if"
+*PaperTray Envelope.297.684: "statusdict begin 4.125x9.5tray end"
+*PaperTray Envelope.459.649: "statusdict begin c5tray end"
+
+*% The following entries provide information about specific paper keywords.
+*% adjusted values - jep 7/29/91
+*DefaultImageableArea: Letter
+*ImageableArea Letter: "18 18 594 774 "
+*ImageableArea Legal: "18 18 594 990 "
+*ImageableArea Note: "64 43 547 966 "
+*ImageableArea A4: "16 13 579 832 "
+*ImageableArea A5: "14 13 405 585 "
+*ImageableArea B4: "16 13 713 1022 "
+*ImageableArea B5: "15 13 501 719 "
+*ImageableArea LetterSmall: "30 31 582 761 "
+*ImageableArea A4Small: "27 31 568 811 "
+*ImageableArea Envelope.297.684: "15 15 282 669"
+*ImageableArea Envelope.459.649: "15 15 444 634"
+
+*% These provide the physical dimensions of the paper (by keyword)
+*DefaultPaperDimension: Letter
+*PaperDimension Letter: "612 792"
+*PaperDimension Legal: "612 1008"
+*PaperDimension Note: "612 792"
+*PaperDimension A4: "595 842"
+*PaperDimension A5: "420 595"
+*PaperDimension B4: "729 1032"
+*PaperDimension B5: "516 729"
+*PaperDimension LetterSmall: "612 792"
+*PaperDimension A4Small: "595 842"
+*PaperDimension Envelope.297.684: "297 684"
+*PaperDimension Envelope.459.649: "459 649"
+
+*% Edit the following line if necessary.
+*DefaultOutputBin: Upper
+
+*DefaultInputSlot: Upper
+*InputSlot Upper: "statusdict /setpapertray known {statusdict begin 1 setpapertray end} if"
+*InputSlot Lower: "statusdict /setpapertray known {statusdict begin 2 setpapertray end} if"
+*InputSlot LargeCapacity: "statusdict /setpapertray known {statusdict begin 3 setpapertray end} if"
+*InputSlot AutoSelect: ""
+
+*DefaultManualFeed: False
+*ManualFeed True: "statusdict begin /manualfeed true store end"
+*ManualFeed False: "statusdict begin /manualfeed false store end"
+
+*DefaultDuplex: None
+*Duplex None: "statusdict /setduplexmode known {statusdict begin false setduplexmode end} if"
+*Duplex DuplexTumble: "statusdict /settumble known {statusdict begin true settumble end} if
+statusdict /setduplexmode known {statusdict begin true setduplexmode end} if"
+*End:
+*Duplex DuplexNoTumble: "statusdict /settumble known {statusdict begin false settumble end} if
+statusdict /setduplexmode known {statusdict begin true setduplexmode end} if"
+*End:
+
+*% Font Information =====================
+
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.000)"
+*Font AvantGarde-BookOblique: Standard "(001.000)"
+*Font AvantGarde-Demi: Standard "(001.000)"
+*Font AvantGarde-DemiOblique: Standard "(001.000)"
+*Font Bookman-Demi: Standard "(001.000)"
+*Font Bookman-DemiItalic: Standard "(001.000)"
+*Font Bookman-Light: Standard "(001.000)"
+*Font Bookman-LightItalic: Standard "(001.000)"
+*Font Courier: Standard "(001.000)"
+*Font Courier-Bold: Standard "(001.000)"
+*Font Courier-BoldOblique: Standard "(001.000)"
+*Font Courier-Oblique: Standard "(001.000)"
+*Font Helvetica: Standard "(001.000)"
+*Font Helvetica-Bold: Standard "(001.000)"
+*Font Helvetica-BoldOblique: Standard "(001.000)"
+*Font Helvetica-Narrow: Standard "(001.000)"
+*Font Helvetica-Narrow-Bold: Standard "(001.000)"
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.000)"
+*Font Helvetica-Narrow-Oblique: Standard "(001.000)"
+*Font Helvetica-Oblique: Standard "(001.000)"
+*Font LubalinGraph-Book: Standard "(001.000)"
+*Font LubalinGraph-BookOblique: Standard "(001.000)"
+*Font LubalinGraph-Demi: Standard "(001.000)"
+*Font LubalinGraph-DemiOblique: Standard "(001.000)"
+*Font NewCenturySchlbk-Bold: Standard "(001.000)"
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.000)"
+*Font NewCenturySchlbk-Italic: Standard "(001.000)"
+*Font NewCenturySchlbk-Roman: Standard "(001.000)"
+*Font Palatino-Bold: Standard "(001.000)"
+*Font Palatino-BoldItalic: Standard "(001.000)"
+*Font Palatino-Italic: Standard "(001.000)"
+*Font Palatino-Roman: Standard "(001.000)"
+*Font Souvenir-Demi: Standard "(001.000)"
+*Font Souvenir-DemiItalic: Standard "(001.000)"
+*Font Souvenir-Light: Standard "(001.000)"
+*Font Souvenir-LightItalic: Standard "(001.000)"
+*Font Symbol: Special "(001.001)"
+*Font Times-Bold: Standard "(001.000)"
+*Font Times-BoldItalic: Standard "(001.000)"
+*Font Times-Italic: Standard "(001.000)"
+*Font Times-Roman: Standard "(001.000)"
+*Font ZapfChancery-MediumItalic: Standard "(001.000)"
+*Font ZapfDingbats: Special "(001.000)"
+
+*% end of PPD file for DEClaser 3250

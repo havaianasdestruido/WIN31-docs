@@ -1,0 +1,91 @@
+;   This is the file that contains all of the instructional text
+;
+;   The words in []'s are from the string table in WINSETUP
+;
+;   The first line is the WinHelp context number
+
+[DLG_OPTIONS]
+0x1000
+To continue installing Windows 3.1 and include all three Setup options, click Continue or press ENTER. Or click the check box next to each option you do NOT want included, and then choose Continue. To get Help, click the Help button or press F1.
+
+[HLP_COPYING]
+Please wait while Setup copies files to your hard disk.
+
+[HLP_MUNGING]
+Please wait while Setup personalizes the files on your hard disk.
+
+[DLG_CONFIGSYS]
+0x1001
+To modify your system files to work with Windows 3.1, select the option you want Setup to perform and choose Continue.
+
+[DLG_SYSEDIT]
+0x1002
+Please review the proposed changes to your system file. Make any additional changes to the modified version in the top list box. Use the lower box to view your current file. To save the modified version, choose Continue.
+
+[DLG_SYSBACKEDIT]
+0x1003
+To save Setup's changes in backup versions of your system files, edit the names of the backup files (if you want), and then choose Save. Or choose Don't Save to continue without saving backup versions.
+
+[HLP_PRINT]
+0x1004
+To set up a printer to work with Windows 3.1, select a printer from the List of Printers box, and then choose Install. If prompted, insert the appropriate diskette in your floppy drive and choose OK.
+
+[HLP_PRINT1]
+0x1005
+Make sure the newly installed printer is selected in the Installed Printers box.  Choose the Connect button to tell Windows what port this printer is connected to.
+
+[HLP_PRINT2]
+0x1006
+In the Ports list box, select the port your printer is connected to. If it is a COM port you may configure it now by pressing the Settings button.  Press OK when done.
+
+[HLP_PRINT3]
+0x1009
+Now choose Setup to tell Windows the type of printer you are using and to select printer options.
+
+[HLP_PRINT4]
+0x1007
+Choose your printer type (if this option is available) and then select the appropriate options for your printer. Choose OK to close the Setup dialog box.
+
+[HLP_PRINT5]
+0x1008
+Install and configure your other printers. Or choose OK to close the Printers dialog box.
+
+[HLP_PRINT6]
+0x100A
+
+[HLP_PRINT7]
+0x100B
+
+[DLG_APPSEARCH]
+0x100D
+To search all your hard drive(s) for existing applications, choose OK. Or select a specific drive to search, and then choose OK.
+
+[HLP_GROVEL]
+Please wait while Setup searches your hard disk(s) for applications.
+
+[DLG_SELECTAPPS]
+0x100E
+To set up applications for Windows 3.1, select the application(s) from the list box on the left and choose Add. Or choose Add All to select all the applications found on your hard drive(s). Press OK to continue.
+
+[HLP_README]
+0x100F
+Click the Down scroll arrow, if necessary, to see more text. To print the document, choose Print from the File menu. To open another on-line document, choose Open from the File menu. To continue Setup, choose Exit from the File menu.
+
+[DLG_EXITRESTART]
+0x1010
+To begin using Windows 3.1, choose Restart Windows or choose Return to DOS.
+
+[DLG_EXITREBOOT]
+0x1011
+To finish setting up Windows 3.1, remove the floppy disk and choose Reboot. Or choose Restart Windows or Return to DOS. To start Windows 3.1 after rebooting, type WIN at the DOS prompt.
+
+[DLG_CONGRATULATIONS]
+0x1012
+To continue installing Windows 3.1 and include all four Setup options, click Continue or press ENTER. Or click the check box next to each option you do NOT want included, and then choose Continue. To get Help, click the Help button or press F1.
+
+[DLG_CUSTOMIZE]
+0x1013
+To customize your windows installation choose items from the Installed listbox and move them to the Uninstalled listbox by clicking the remove button. You can also select items in the Uninstalled listbox and click the Add button to move those items to
+ the Installed listbox. Use the Add all button to move all Uninstalled items to the Installed listbox. Click the OK button after you have completed your customizations.
+
+[dummy]

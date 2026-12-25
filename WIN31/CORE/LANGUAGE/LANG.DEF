@@ -1,0 +1,10 @@
+LIBRARY Language
+
+DESCRIPTION 'Microsoft Windows Language Driver'
+EXETYPE WINDOWS
+CODE FIXED
+DATA NONE
+
+EXPORTS
+	Dispatch	@1  NODATA
+        WEP

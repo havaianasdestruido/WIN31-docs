@@ -1,0 +1,179 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Bitmap Utilities Library
+#
+#############################################################################
+#
+#  Revision History:
+# 23-May-1989 LarryPo   Created
+# 26-Feb-1990 LeoN      Changed to new makefile stuff  LeoN
+# 15-Nov-1990 LeoN      Correct mbrc target
+# 18-Dec-1990 LeoN      UnCorrect mbrc target
+# 25-Jan-1991 DavidFe   Added Mac build targets
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: bitmap.def
+!endif
+
+# BITMAPOBJ_WIN - object files which make up the windows btree
+# BITMAPOBJ_OS2 - object files which make up the os2 btree
+#
+BITMAPOBJ_OS2	= $(OS2LIBDIR)\bmio.obj \
+		  $(OS2LIBDIR)\bmhc.obj \
+		  $(OS2LIBDIR)\expand.obj
+
+BITMAPOBJ_WIN	= $(WINLIBDIR)\bitmap.obj \
+		  $(WINLIBDIR)\bmio.obj \
+		  $(WINLIBDIR)\expand.obj
+
+BITMAPOBJ_MAC   = $(BITMAPOBJ_WIN:winlib=maclib)
+
+!IFDEF PROJECT
+# targets
+#
+bitmap.def: bitmap
+
+!IF !$(MAC)
+# win and os2 setup
+bitmap: bitmap.win bitmap.os2 bitmap.mrb
+!ELSE
+# mac setup
+bitmap: bitmap.mac
+!ENDIF
+
+bitmap.win:	environ $(WINLIBDIR)\bitmap.lib
+bitmap.os2:     environ $(OS2LIBDIR)\bitmap.lib
+bitmap.mac:     environ $(MACLIBDIR)\bitmap.lib
+
+!ENDIF
+
+$(WINLIBDIR)\bitmap.lib: $(BITMAPOBJ_WIN)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(OS2LIBDIR)\bitmap.lib: $(BITMAPOBJ_OS2)
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\bitmap.lib:: $(BITMAPOBJ_MAC)
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(BITMAPmac) >> $(HELPDIR)\makefile.lst
+
+$(MACLIBDIR)\bitmap.lib:: $(BITMAP)\_bitmap.h
+        ! echo $? >> $(HELPDIR)\copy.lst
+
+# object file dependencies & non-standard build commands
+#
+$(BITMAPOBJ_WIN):          h_winspc.win $(BITMAP)\_bitmap.h h_bitmap.win \
+                           h_sgl.win
+$(BITMAPOBJ_OS2):	    $(BITMAP)\_bitmap.h h_bitmap.os2
+$(BITMAPOBJ_MAC):          $(BITMAP)\_bitmap.h h_bitmap.mac h_sgl.mac
+
+# inference rules
+#
+{$(BITMAP)}.c{$(WINLIBDIR)}.obj:
+	cd $(BITMAP)
+	$(CC) $(CFLAGS_WIN) -Fo$@ $(BROWSE_WIN)
+
+{$(BITMAP)}.c{$(OS2LIBDIR)}.obj:
+	cd $(BITMAP)
+	$(CC) $(CFLAGS_OS2) -Fo$@ $(BROWSE_OS2)
+
+{$(BITMAP)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(BITMAPmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+
+!IFDEF CLEAN
+# cleaning target
+#
+bitmap.def: bitmap.cln
+
+bitmap.cln:
+    -$(COMSPEC) /c <<btmpcln.$(BAT)
+del $(WINLIBDIR)\bitmap.lib
+del $(BITMAPOBJ_WIN: =^
+del )
+del $(OS2LIBDIR)\bitmap.lib
+del $(BITMAPOBJ_OS2: =^
+del )
+del $(BINDIR)\mrbc.exe
+del $(BITMAP)\mrbc.map
+<<
+!ENDIF
+
+#
+#  Bitmap format conversion utility
+#
+bitmap.mrb: environ $(BINDIR)\mrbc.exe
+
+$(BINDIR)\mrbc.exe: $(BITMAPOBJ_OS2) $(OS2LIBDIR)\mrbc.obj \
+  $(OS2LIBDIR)\os2layer.lib $(OS2LIBDIR)\bitmap.lib $(OS2LIBDIR)\zeck.lib
+	$(LINK) $(LFLAGS)/NOD @<<
+$(OS2LIBDIR)\mrbc.obj $(OS2LIBDIR)\setargv.obj
+$(BINDIR)\mrbc.exe
+$(BITMAP)\mrbc.map
+$(OS2LIBDIR)\os2layer.lib +
+$(OS2LIBDIR)\bitmap.lib +
+$(OS2LIBDIR)\zeck.lib +
+llibcep os2
+nul
+<<
+	$(BIND) $(BINDIR)\mrbc.exe
+	markexe windowcompat $(BINDIR)\mrbc.exe
+
+# object file dependencies & non-standard build commands
+#
+$(OS2LIBDIR)\mrbc.obj:    $(BITMAP)\_bitmap.h h_bitmap.os2
+
+# TOOLS
+#
+!IFDEF TOOLS
+bitmap.def: bitmap.tls
+
+bitmap.tls: environ bitmap.mrb
+!ENDIF
+
+# TESTS & test programs
+#
+!ifdef TEST
+bitmap.def: bitmap.tst
+
+bitmap.tst:
+	@echo bitmap: currently no bitmap tests
+#endif
+!ENDIF

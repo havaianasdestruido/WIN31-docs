@@ -1,0 +1,202 @@
+#
+#	NMAKE style file
+#		(1) To generate protect mode binaries
+#			rm *.exe
+#			nmake
+#		(2) To generate dual mode binaries
+#			nmake bound
+
+################################
+#
+#   Flags
+#
+################################
+
+# CFLAGS = -Lp -W3
+CFLAGS = -Zi -W3
+LFLAGS = /CO/NOD
+
+LIBRARIES = os2.lib slibcep.lib
+DBOBJ = db.obj util.obj buffer.obj error.obj
+SETARGV = $(THCTOOLS)\lib\setargv.obj
+
+CC = cl
+
+################################
+#
+# Objects in each executable
+#
+################################
+
+DBAPPENDOBJ = dbappend.obj parse.obj token.obj file.obj $(SETARGV)
+
+DBQUERYOBJ = dbquery.obj index.obj
+
+DBINDEXOBJ = dbindex.obj
+
+DBDELETEOBJ = dbdelete.obj $(SETARGV)
+
+DBAPIOBJ = dbapi.obj sl.obj
+
+DBTESTOBJ = dbtest.obj dbhlp.obj sl.obj
+
+DBRTFOBJ = dbrtf.obj dbhlp.obj sl.obj
+
+DBADVOBJ = dbadv.obj dbhlp.obj sl.obj
+
+################################
+#
+# Rules
+#
+################################
+
+ALL = dbappend.exe dbquery.exe dbdelete.exe dbapi.exe dbindex.exe dbtest.exe \
+      dbrtf.exe dbadv.exe
+
+bound: $(ALL)
+	!bind $?
+
+all: $(ALL)
+
+clean:
+	rm *.exe *.obj *.map *.sym
+
+.c.obj:
+	$(CC) -c $(CFLAGS) $*.c
+
+
+################################
+#
+# Dependencies
+#
+################################
+
+dbappend.obj: dbappend.c standard.h buffer.h parse.h db.h
+
+dbquery.obj: dbquery.c standard.h buffer.h db.h
+
+dbindex.obj: dbindex.c standard.h buffer.h db.h
+
+dbdelete.obj: dbdelete.c standard.h buffer.h db.h
+
+dbapi.obj: dbapi.c standard.h buffer.h db.h
+
+parse.obj: parse.c standard.h buffer.h token.h parse.h db.h 
+
+token.obj: token.c standard.h buffer.h token.h
+
+file.obj: file.c standard.h buffer.h
+
+buffer.obj: buffer.c standard.h buffer.h 
+
+util.obj: util.c standard.h buffer.h 
+
+error.obj: error.c standard.h buffer.h
+
+db.obj: db.c standard.h buffer.h db.h scan.h
+
+scan.obj: scan.c standard.h scan.h
+
+sl.obj: sl.c standard.h buffer.h
+
+index.obj: index.c standard.h index.h
+
+
+#
+#	Protected mode executables
+#
+dbappend.exe: $(DBAPPENDOBJ) $(DBOBJ)
+	link @<<
+$(DBAPPENDOBJ)+
+$(DBOBJ)
+dbappend.exe $(LFLAGS)/NOE
+dbappend.map /MAP
+$(LIBRARIES)
+nul
+<<
+	mapsym -l dbappend
+	-markexe windowcompat dbappend.exe
+
+dbquery.exe: $(DBQUERYOBJ) $(DBOBJ)
+	link @<<
+$(LFLAGS) $(DBQUERYOBJ)+
+$(DBOBJ)
+dbquery.exe
+dbquery.map /MAP
+$(LIBRARIES)
+nul
+<<
+	mapsym -l dbquery
+	-markexe windowcompat dbquery.exe
+
+dbindex.exe: $(DBINDEXOBJ) $(DBOBJ)
+	link @<<
+$(LFLAGS) $(DBINDEXOBJ)+
+$(DBOBJ)
+dbindex.exe
+dbindex.map /MAP
+$(LIBRARIES)
+nul
+<<
+	mapsym -l dbindex
+	-markexe windowcompat dbindex.exe
+
+dbdelete.exe: $(DBDELETEOBJ) $(DBOBJ)
+	link @<<
+$(LFLAGS) /NOE $(DBDELETEOBJ)+
+$(DBOBJ)
+dbdelete.exe
+dbdelete.map /MAP
+$(LIBRARIES)
+nul
+<<
+	mapsym -l dbdelete
+	-markexe windowcompat dbdelete.exe
+
+dbapi.exe: $(DBAPIOBJ) $(DBOBJ)
+	link @<<
+$(LFLAGS) $(DBAPIOBJ)+
+$(DBOBJ)
+dbapi.exe
+dbapi.map /MAP
+$(LIBRARIES)
+nul
+<<
+	mapsym -l dbapi
+	-markexe windowcompat dbapi.exe
+
+dbtest.exe: $(DBTESTOBJ) $(DBOBJ)
+	link @<<
+$(LFLAGS) $(DBTESTOBJ)+
+$(DBOBJ)
+dbtest.exe
+dbtest.map /MAP
+$(LIBRARIES)
+nul
+<<
+	mapsym -l dbtest
+	-markexe windowcompat dbtest.exe
+
+dbrtf.exe: $(DBRTFOBJ) $(DBOBJ)
+	link @<<
+$(LFLAGS) $(DBRTFOBJ)+
+$(DBOBJ)
+dbrtf.exe
+dbrtf.map /MAP
+$(LIBRARIES)
+nul
+<<
+	mapsym -l dbrtf
+	-markexe windowcompat dbrtf.exe
+
+dbadv.exe: $(DBADVOBJ) $(DBOBJ)
+  link @<<
+$(LFLAGS) $(DBADVOBJ)+
+$(DBOBJ)
+dbadv.exe
+dbadv.map /MAP
+$(LIBRARIES)
+nul
+<<
+	mapsym -l dbadv
+	-markexe windowcompat dbadv.exe

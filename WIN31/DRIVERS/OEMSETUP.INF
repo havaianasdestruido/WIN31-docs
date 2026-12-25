@@ -1,0 +1,306 @@
+[data]
+    2xlogodata = 2:cgalogo.rle
+
+[disks]
+    1 =. ,"Microsoft Windows 3.0 Disk #1",disk1
+    2 =. ,"Microsoft Windows 3.0 Disk #2",disk2
+    3 =. ,"Microsoft Windows 3.0 Disk #3",disk3
+    4 =. ,"Microsoft Windows 3.0 Disk #4",disk4
+    A =. ,"Supplemental Driver Library Disk #1",diskA
+    B =. ,"Supplemental Driver Library Disk #2",diskB
+    C =. ,"Supplemental Driver Library Disk #3",diskC
+    D =. ,"Supplemental Driver Library Disk #4",diskD
+
+[display]
+; The string following the driver description specifies the screen
+; resolution. It is used to match the system and OEM character sets
+; with the display selection.
+;
+;profile = driver,         Description of driver,                       resolution,    286 grabber,    logo code,       VDD,            386grabber,   ega.sys    logo data     
+;
+vga54 =    A:win3-54b.drv, "ATI Mode 54h (800x600 16 colors) v2.00", "100,96,96", 3:vgacolor.gr2, 2:vgalogo.lgo, A:vddati.386, 4:vga.gr3, , 2:vgalogo.rle
+vga55 =    A:win3-55b.drv, "ATI Mode 55h (1024x768 16 colors) v2.00", "100,120,120", 3:vgacolor.gr2, 2:vgalogo.lgo, A:vddati.386, 4:vga.gr3, , 2:vgalogo.rle
+451600 =   A:4513l600.drv, "CHIPS Super VGA 82C451 (800x600 16 colors)", "100,96,96", 3:vgacolor.gr2, 2:vgalogo.lgo, A:vddchip.386, 4:vga.gr3, , 2:vgalogo.rle
+452600 =   A:4523l600.drv, "CHIPS Super VGA 82C452 (800x600 16 colors)", "100,96,96", 3:vgacolor.gr2, 2:vgalogo.lgo, A:vddchip.386, 4:vga.gr3, , 2:vgalogo.rle
+w3l768 =   A:win3l768.drv, "CHIPS Super VGA 82C452 (1024x768 16 colors)", "100,120,120", 3:vgacolor.gr2, 2:vgalogo.lgo, A:vddchip.386, 4:vga.gr3, , 2:vgalogo.rle
+w3p480 =   A:win3p480.drv, "CHIPS Super VGA 82C452 (640x480 256 colors)", "100,96,96", 3:vgacolor.gr2, 2:vgalogo.lgo, A:vddchip.386, A:vgap45x.gr3, , 2:vgalogo.rle
+cpqv   =   B:cpqivgs.drv, "COMPAQ Integrated Video Graphics System","100,96,96", 3:vgacolor.gr2, 2:vgalogo.lgo, x:*vddvga, 4:vga.gr3, , 2:vgalogo.rle
+dgis3lo  = A:dgis3lo.drv,  "DGIS 3.x Medium Resolution w/VGA, Ver 1.01",    "100,96,96",   3:vgacolor.gr2, 2:vgalogo.lgo,   x:*vddvga,      A:dgisvga.gr3,,          2:vgalogo.rle
+dgis3hi  = A:dgis3hi.drv,  "DGIS 3.x High Resolution w/VGA, Ver 1.01",      "100,120,120", 3:vgacolor.gr2, 2:vgalogo.lgo,   x:*vddvga,      A:dgisvga.gr3,,          2:vgalogo.rle
+vga800   = A:vga800.drv,  "Paradise VGA (800x600 16 colors)",            "100,96,96",   3:vgacolor.gr2, 2:vgalogo.lgo,   A:vddpara.386,      4:vga.gr3, , 2:vgalogo.rle
+vga1024  = A:vga1024.drv,  "Paradise VGA (1024x768 16 colors)",            "100,120,120",   3:vgacolor.gr2, 2:vgalogo.lgo,   A:vddpara.386,      4:vga.gr3, , 2:vgalogo.rle
+pvga480  = A:pvga480.drv,  "Paradise VGA (640x480 256 colors)",            "100,96,96",   3:vgacolor.gr2, 2:vgalogo.lgo,   A:vddpara.386,      A:pvga.gr3, , 2:vgalogo.rle
+v760016    = B:v760016.drv,    "Video Seven VGA (800x600 16 color)", "100,96,96",   3:vgacolor.gr2, 2:vgalogo.lgo,   x:*vddvga, 	4:v7vga.gr3,,            2:vgalogo.rle
+v776816    = B:v776816.drv,    "Video Seven VGA (1024x768 16 color)", "100,120,120",   3:vgacolor.gr2, 2:vgalogo.lgo,   x:*vddvga, 	4:v7vga.gr3,,            2:vgalogo.rle
+v7480256    = B:v7480256.drv,    "Video Seven VGA (640x480 256 color)", "100,96,96",   3:vgacolor.gr2, 2:vgalogo.lgo,   x:*vddvga, 	4:v7vga.gr3,,            2:vgalogo.rle
+
+; copy these fonts depending on the 386 grabber being used
+[VGA.GR3]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[VGAp45x.GR3]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[V7VGA.GR3]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[DGISVGA.GR3]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[PVGA.GR3]
+4:CGA40WOA.FON,4:CGA40850.FON
+4:CGA80WOA.FON,4:CGA80850.FON
+4:EGA40WOA.FON,4:EGA40850.FON
+4:EGA80WOA.FON,4:EGA80850.FON
+
+[keyboard.drivers]
+kbd      = B:ap-kbd.drv
+kbdoli   = B:ap-kbdol.drv
+kbdhp    = B:ap-kbdhp.drv
+
+[keyboard.types]
+; The drivers are more specific to the machine while the types listed here
+; are more specific to the type of keyboard. In the USA 
+; (if devkeydll == usadll) and the DLL field in not NULL the listed DLL 
+; must be installed. 
+t3s0alat  = "Access for all AT type keyboards (84 - 86 keys)",nodll
+t1s2at&t  = "Access for AT&T '301' keyboard"                    ,nodll
+t1s4at&t  = "Access for AT&T '302' keyboard"                    ,nodll
+t4s0enha  = "Access for Enhanced 101 or 102 key US and Non US keyboards" ,nodll
+t3s0hp1   = "Access for Hewlett-Packard Vectra keyboard (DIN)"   ,nodll
+t4s40oliv = "Access for Olivetti 101/102 A keyboard"             ,nodll
+t1s0oliv  = "Access for Olivetti 83 key keyboard"                ,nodll
+t3s10oliv = "Access for Olivetti 86 Key keyboard"                ,nodll
+t2s1oliv  = "Access for Olivetti M24 102 key keyboard"           ,usadll
+t1s42oliv = "Access for PC-XT 83 key keyboard"                   ,nodll
+t1s0pcxt  = "Access for PC/XT - Type keyboard (84 keys)"         ,nodll
+
+[keyboard.tables]
+; These are the dll that must be installed in system.ini for languages other
+; than english. For example, the entry in system.ini for a Belgium setup
+; would be keyboard.dll = kbdbe.dll. Also, US keyboards types 1,3, and 4 
+; do not require that a DLL be installed. Types 0,2,5, and 6 require that
+; the kbdus.dll table be installed in system.ini
+; Note: these should be sorted in alphabetical order according to the name
+;       that appears within the quotation marks.  These strings will appear
+;       in this order in Control Panel's International Dialog.  In addition,
+;       the two listings of "US" exist due to keyboard types.  Only 1 will
+;       appear in the combobox.
+beldll = 2:kbdbe.dll , "Belgian"
+bridll = 2:kbduk.dll , "British"
+dandll = 2:kbdda.dll , "Danish"
+dutdll = 2:kbdne.dll , "Dutch"
+findll = 2:kbdfi.dll , "Finnish"
+fredll = 2:kbdfr.dll , "French"
+candll = 2:kbdca.dll , "French Canadian"
+gerdll = 2:kbdgr.dll , "German"
+icedll = 2:kbdic.dll , "Icelandic"
+itadll = 2:kbdit.dll , "Italian"
+latdll = 2:kbdla.dll , "Latin American"
+nordll = 2:kbdno.dll , "Norwegian"
+pordll = 2:kbdpo.dll , "Portuguese"
+spadll = 2:kbdsp.dll , "Spanish"
+swedll = 2:kbdsw.dll , "Swedish"
+swfdll = 2:kbdsf.dll , "Swiss French"
+swgdll = 2:kbdsg.dll , "Swiss German"
+nodll  =             , "US"
+usadll = 2:kbdus.dll , "US"
+usddll = 2:kbddv.dll , "US-Dvorak"
+usxdll = 2:kbdusx.dll, "US-International"
+
+[codepages]
+;       Xlat Table    OEM Font     description.
+863 = 2:xlat863.bin, 2:vga863.fon, "French Canadian (863)"
+861 = 2:xlat861.bin, 2:vga861.fon, "Icelandic (861)"
+865 = 2:xlat865.bin, 2:vga865.fon, "Norway & Denmark (865)"
+850 = 2:xlat850.bin, 2:vga850.fon, "International (850)"
+860 = 2:xlat860.bin, 2:vga860.fon, "Portuguese (860)"
+437 =              ,             , "Standard (437)"
+
+[pointing.device]
+;profile = mouse driver,  description,                                    vmd,  dos mouse driver base name
+;
+ap-mou  = B:ap-mou.drv, "Universal access for Microsoft, or IBM PS/2",            x:*vmd
+
+[network]
+;Prof       Driver,        Description,                                          HelpFile,OptFile,WininiSectName,SysiniSectName,VDD,VDD,n...
+;
+novell    = B:netware.drv ,"Novell Netware 2.10 or above, or Novell Netware 386" ,B:netware.hlp,B:nwpopup.exe,Novell_net,,x:*vnetbios,B:vnetware.386,B:vipx.386
+
+[Novell_net]
+Windows,load,nwpopup.exe
+
+
+; If a display adapter other than the one in system selection is selected
+; the font is chosen which matches the display resolution exactly.
+[sysfonts]
+1:vgasys.fon,"VGA (640x480) resolution System Font", "100,96,96"
+1:8514sys.fon,"8514/a (1024x768) resolution System Font", "100,120,120"
+
+[fixedfonts]
+1:vgafix.fon,"VGA (640x480) resolution Fixed System Font", "100,96,96"
+1:8514fix.fon,"8514/a (1024x768) resolution Fixed System Font",  "100,120,120"
+
+[oemfonts]
+1:vgaoem.fon,"VGA (640x480) resolution Terminal Font (USA/Europe)", "100,96,96",1
+1:8514oem.fon,"8514 (1024x768) resolution Terminal Font (USA/Europe)", "100,120,120",1
+
+[fonts]
+	4:HELVA.FON, "Helv 8,10,12,14,18,24 (CGA res)", "200,96,48"
+	4:HELVB.FON, "Helv 8,10,12,14,18,24 (EGA res)", "133,96,72"
+	4:HELVC.FON, "Helv 8,10,12,14,18,24 (60 dpi)", "83,60,72"
+	4:HELVD.FON, "Helv 8,10,12,14,18,24 (120 dpi)", "167,120,72"
+	4:HELVE.FON, "Helv 8,10,12,14,18,24 (VGA res)", "100,96,96"
+ 	4:HELVF.FON, "Helv 8,10,12,14,18,24 (8514/a res)", "100,120,120"
+
+	4:COURA.FON, "Courier 10,12,15 (CGA res)", "200,96,48"
+	4:COURB.FON, "Courier 10,12,15 (EGA res)", "133,96,72"
+	4:COURC.FON, "Courier 10,12,15 (60 dpi)", "83,60,72"
+	4:COURD.FON, "Courier 10,12,15 (120 dpi)", "167,120,72"
+	4:COURE.FON, "Courier 10,12,15 (VGA res)", "100,96,96"
+ 	4:COURF.FON, "Courier 10,12,15 (8514/a res)", "100,120,120"
+
+	4:TMSRA.FON, "Tms Rmn 8,10,12,14,18,24 (CGA res)", "200,96,48"
+	4:TMSRB.FON, "Tms Rmn 8,10,12,14,18,24 (EGA res)", "133,96,72"
+	4:TMSRC.FON, "Tms Rmn 8,10,12,14,18,24 (60 dpi)", "83,60,72"
+	4:TMSRD.FON, "Tms Rmn 8,10,12,14,18,24 (120 dpi)", "167,120,72"
+	4:TMSRE.FON, "Tms Rmn 8,10,12,14,18,24 (VGA res)", "100,96,96"
+ 	4:TMSRF.FON, "Tms Rmn 8,10,12,14,18,24 (8514/a res)", "100,120,120"
+
+ 	4:SYMBOLA.FON, "Symbol 8,10,12,14,18,24 (CGA res)", "200,96,48"
+ 	4:SYMBOLB.FON, "Symbol 8,10,12,14,18,24 (EGA res)", "133,96,72"
+ 	4:SYMBOLE.FON, "Symbol 8,10,12,14,18,24 (VGA res)", "100,96,96"
+ 	4:SYMBOLF.FON, "Symbol 8,10,12,14,18,24 (8514/a res)", "100,120,120"
+
+	4:ROMAN.FON, "Roman (All res)",   "CONTINUOUSSCALING"
+	4:SCRIPT.FON, "Script (All res)", "CONTINUOUSSCALING"
+	4:MODERN.FON, "Modern (All res)", "CONTINUOUSSCALING"
+
+
+[io.device]
+; (printers, plotters, etc.)
+; The filename is followed by
+;
+; -- the descriptive string which will appear in Control Panel and
+;    which will	appear in WIN.INI
+; -- 1 or 2 strings indicating the scaling for this device
+;
+; There	may be more than one line for a	driver,	corresponding to different
+; printers.
+
+D:PSCRIPT.DRV,"Agfa 9000 Series PS [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Agfa Compugraphic 400PS [PostScript Printer]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Agfa Compugraphic Genics [PCL / HP LaserJet]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Apple LaserWriter [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Apple LaserWriter II NT/NTX [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Apple LaserWriter Plus [PostScript Printer]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Apricot Laser [PCL / HP LaserJet]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"AST TurboLaser/PS - R4081 [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Dataproducts LZR-2665 [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Digital LN03R ScriptPrinter [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Digital LPS PrintServer 40 [PostScript Printer]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Epson EPL-6000 [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"HP LaserJet [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"HP LaserJet IID [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"HP LaserJet IIP [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:hppcl5a.drv,"HP LaserJet III","DEVICESPECIFIC"
+C:hppcl5a.drv,"HP LaserJet IIID","DEVICESPECIFIC"
+C:HPPCL.DRV,"HP LaserJet Plus [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"HP LaserJet 500+ [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"HP LaserJet Series II [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"HP LaserJet 2000 [PCL / HP LaserJet]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"IBM Personal Pageprinter [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"IBM Personal Page Printer II-030 [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"IBM Personal Page Printer II-031 [PostScript Printer]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Kyocera F-Series [PCL / HP LaserJet]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Linotronic 100/300/500 [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"NEC Colormate PS [PostScript Printer]","DEVICESPECIFIC"
+C:HPPCL.DRV,"NEC Silentwriter LC 860 [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"NEC Silentwriter LC 860 Plus [PCL / HP LaserJet]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"NEC Silentwriter LC 890 [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"NEC Silentwriter LC 890XL [PostScript Printer]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Okidata LaserLine 6 [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Olivetti ETV 5000 [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Olivetti PG 108 [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Olivetti PG 208 M2 [PCL / HP LaserJet]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Olivetti PG 303 [PostScript Printer]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Olivetti PG 308 HS [PCL / HP LaserJet]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Olivetti PG 308 HS [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"QMS ColorScript 100 [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"QMS-PS 800 [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"QMS-PS 800 Plus [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"QMS-PS 810 [PostScript Printer]","DEVICESPECIFIC"
+C:HPPCL.DRV,"QuadLaser I [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Tandy LP-1000 [PCL / HP LaserJet]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Tegra Genesis [PCL / HP LaserJet]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"TI OmniLaser 2108 [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"TI OmniLaser 2115 [PostScript Printer]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Toshiba PageLaser12 [PCL / HP LaserJet]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Varityper VT-600 [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Wang LCS15 [PostScript Printer]","DEVICESPECIFIC"
+D:PSCRIPT.DRV,"Wang LCS15 FontPlus [PostScript Printer]","DEVICESPECIFIC"
+C:HPPCL.DRV,"Wang LDP8 [PCL / HP LaserJet]","DEVICESPECIFIC"
+B:CH5500.DRV,"Seiko CH-5504 [CH-5500]","DEVICESPECIFIC"
+B:CH5500.DRV,"Seiko CH-5514 [CH-5500]","DEVICESPECIFIC"
+B:DCNX150.DRV,"Kodak Diconix 150","100,192,192","100,96,96"
+B:DCNX150P.DRV,"Kodak Diconix 150 Plus","100,192,192","100,96,96"
+B:DM309.DRV,"Olivetti DM-309","167,120,72","60,72,120","83,120,144","120,144,120","167,240,144","60,144,240"
+B:FLEX.DRV,"Bitstream Flex","DEVICESPECIFIC"
+B:IBM5204.DRV,"IBM Quickwriter 5204","100,180,180"
+B:JDL850.DRV,"JDL 850 [JDL 850]","100,180,180","100,120,120"
+B:JDL850.DRV,"JDL 950 [JDL 850]","100,180,180","100,120,120"
+B:LBPIII.DRV,"Canon LBP-8 III [Canon LBPIII]","DEVICESPECIFIC"
+B:LBPIII.DRV,"Canon LBP-8 III-D [Canon LBPIII]","DEVICESPECIFIC"
+B:LBPIII.DRV,"Canon LBP-4 [Canon LBPIII]","DEVICESPECIFIC"
+B:OL820.DRV,"Okidata OL-820","DEVICESPECIFIC"
+C:ACCEL.DRV,"AMT Accel 500 [Accel 500]","100,240,240","100,120,120"
+C:ACCEL.DRV,"AMT Accel 535 [Accel 500]","100,240,240","100,120,120"
+D:BROHL.DRV, "Brother HL-4", "DEVICESPECIFIC"
+D:BROHL.DRV, "Brother HL-8e", "DEVICESPECIFIC"
+D:BROTH24.DRV,"Brother M-1824L","100,96,96","200,96,48","83,60,72","83,60,72","167,120,72"
+D:BROTH24.DRV,"Brother M-1924L","100,96,96","200,96,48","83,60,72","83,60,72","167,120,72"
+D:BROTH9.DRV,"Brother M-1909-Epson","167,120,72","83,60,72","133,96,72"
+D:BROTH9.DRV,"Brother M-1809-Epson","167,120,72","83,60,72","133,96,72"
+D:CANON10e.DRV,"Canon BJ-10e","100,180,180","100,360,360","67,120,180","150,180,120"
+D:CANON130.DRV,"Canon BJ-130e","100,180,180","100,360,360","67,120,180","150,180,120"
+D:STARM24.DRV,"Star XB-2410","100,96,96","100,120,120","83,60,72","167,120,72"
+D:STARM24.DRV,"Star XB-2415","100,96,96","100,120,120","83,60,72","167,120,67"
+D:STARM9.DRV,"Star NX-1000 II","167,120,72","83,60,72","83,60,72","133,96,72"
+C:OKI24pls.DRV,"Okidata 380 [Okidata PLUS 24 pin]","100,180,180","67,120,180","100,120,120"
+C:OKI24pls.DRV,"Okidata 390 Plus [Okidata PLUS 24 pin]","100,180,180","67,120,180","100,120,120"
+C:OKI24pls.DRV,"Okidata 391 Plus [Okidata PLUS 24 pin]","100,180,180","67,120,180","100,120,120"
+C:OKI24pls.DRV,"Okidata 393 Plus [Okidata PLUS 24 pin]","100,180,180","67,120,180","100,120,120"
+C:OKI24pls.DRV,"Okidata 393 C Plus [Okidata PLUS 24 pin]","100,180,180","67,120,180","100,120,120"
+
+
+[io.dependent]
+  hppcl.drv=    C:finstall.dll, C:finstall.hlp, C:hppcl.hlp
+  hppcl5a.drv=  C:finstall.dll, C:finstall.hlp, C:hppcl5a.hlp
+  pscript.drv=  D:pscript.hlp
+  ol820.drv   = B:gendrv.exe, B:sf820.exe
+  flex.drv    = B:gendrv.exe, B:sfflex.exe
+  lbpiii.drv  = B:gendrv.exe, B:can_adf.exe
+  ch5500.drv  = B:gendrv.exe
+  ibm5204.drv = B:gendrv.exe
+  jdl850.drv  = B:gendrv.exe
+  dm309.drv   = B:gendrv.exe
+  dcnx150.drv = B:gendrv.exe
+  dcnx150p.drv= B:gendrv.exe
+  broth9.drv  = D:genlib.dll, D:dmcolor.dll, D:broth9.hlp
+  broth24.drv = D:genlib.dll, D:dmcolor.dll, D:broth24.hlp
+  canon130.drv = D:genlib.dll, D:canon130.hlp
+  canon10e.drv= D:genlib.dll, D:canon10e.hlp
+  starm24.drv = D:genlib.dll, D:dmcolor.dll, D:starm24.hlp
+  starm9.drv  = D:genlib.dll, D:starm9.hlp

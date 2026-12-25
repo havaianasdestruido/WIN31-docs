@@ -1,0 +1,173 @@
+How the Print Manager "Extended Administrative Mode" functionality works...
+
+To supplement the LANMAN 3.0 GUI administration toolset, the Print Manager
+has been extended to allow an "admin mode" which displays and manipulates
+remote print queues and jobs, beyond the queues that the workstation is
+connected to.  This functionality will only appear if the network driver
+reports that it supports the extended APIs, and if the driver chooses to
+show this functionality, as explained below.  When the extensions are
+enabled, the network administrator has the option of switching between
+local and administrative modes;  this is to allow him to manage local
+printing if he wants.  Also still present is the Windows spooler code,
+which runs in the "background" as part of the Print Manager.  When the
+Print Manager is in administrative mode, this spooler code is still active
+so that local printing can continue uninterrupted.
+
+Currently all code related to this extended functionality is surrounded
+by "#ifdef PRINT_ADMIN".  Eventually we expect this code to become the
+official Print Manager code and the #ifdef's to disappear.  Currently
+there are also a couple of bugfixes in existing Print Manager code
+(related to loading mouse cursors) which are #ifdef'd anyway so that
+if PRINT_ADMIN is not defined, the same old Print Manager binary gets
+built.
+
+The starting point for these hooks is a call to the existing WinNet API
+WNetGetCaps, with a new capability code WNNC_PRINTEXT.  This API will
+return a non-zero version number if the extensions are supported, FALSE
+otherwise.  Note that a return value of FALSE ("not supported") is the
+standard return value for WNetGetCaps whenever a network driver is asked
+about a capability code that it doesn't understand.  Since nobody knows
+about the Print Manager extensions currently, all current WinNet drivers
+(except the testing one we have) will return FALSE for this, and none of
+the extended functionality will ever be visible.
+
+LANMAN 3.0 will not always return TRUE from WNetGetCaps(WNNC_PRINTEXT).
+In particular, LANMAN 3.0 does not allow any administrative functionality
+when running in real mode -- this applies to the stand-alone administrative
+applications as well as some of the shell extensions.  Therefore LANMAN 3.0
+will not report that Print Manager extensions are supported if WIndows is
+running in real mode.  Print Manager itself does not need to support the
+extended functionality in real mode (hence all the fixed global memory
+allocated in that code).
+
+Print Manager records whether the extensions are supported in the global
+variable fPrintExt.
+
+Assuming that the extensions are supported, Print Manager will call a new
+WinNet API at startup and whenever the user chooses the "Update Net Queues"
+menu item (which is being renamed to "Refresh", incidentally).  This API,
+WNetPrintMgrChangeMenus, checks the user's logon privileges and saved
+preferences.  If the user is an administrator, a saved preference indicates
+which mode (local or administrative) he prefers.  In local mode, a network
+administrator will have one additional menu item added to the View menu,
+"Admin Menus".  This option will allow the administrator to switch the
+Print Manager into administrative mode.  In administrative mode, the menus
+are largely replaced by the WNetPrintMgrChangeMenus API, and there is a
+View->Normal Menus option to switch back to local mode.  When the tool is
+in administrative mode (therefore having the different menus and displaying
+remote queue data), the global variable fNetMode is set to TRUE.  Note that
+this variable is distinct from the existing Print Manager variable fNetwork
+(which, I believe, indicates whether remote printer connections get watched
+in local mode).
+
+When in administrative mode, the client area is painted according to data
+obtained from another new API, WNetPrintMgrPrinterEnum.  This has three
+data types or info levels.  The first will return the set of all print
+queues ("logical printers", in LANMAN 3.0 terminology) available.  These
+may be the shares on a server, or they may be enumerated from the directory
+service.  The second mode will enumerate all jobs currently queued to one
+particular queue.  This is done on a per-queue basis rather than all at
+once (when enumerating the queues themselves) because it requires a remote
+API call to every print server, which can be very time-consuming.  The third
+info level returns data about a single print queue.  This is needed to get
+print queue status, which cannot be stored in the directory service due to
+its volatility.
+
+Two global data structures in Print Manager maintain this extended data.
+The first is "remotequeues".  This is an array of QUEUESTRUCT2 structures,
+each corresponding to a print queue.  "cqs2Remote" is the number of queues
+in the array.  Most of the queue information is valid at all times;  the
+job count and queue status, due to their volatility, are determined whenever
+the queue needs to be displayed in the window.  "remotequeues" is a single
+memory block allocated from the global heap.
+
+"remotejobs" is an array of pointers to arrays of JOBSTRUCT2 structures.
+"remotejobs" itself is a single global heap block, and each array of job
+structures pointed to is also a separate global heap block.  To access a
+particular job, given the index of the queue it's in and the job index,
+dereference with the queue index first, thusly:
+
+	pJob = &remotejobs [iQueue] [iJob];
+
+The trickiness comes in with the fact stated above, that getting all the
+job information at once would be too time-consuming.  This is solved with
+a lazy-evaluation process.  Job information is maintained locally only for
+those queues that are visible in the window, plus at least a pageful above
+and a queueful below (this makes the scrolling code simpler).  When the
+user scrolls the window, some jobs will be discarded (to save memory) and
+other jobs will be fetched from the appropriate server.  The CacheView()
+function will do this, based on a desired target for what should be shown
+at the top of the window.
+
+A "cached" queue has all of its information, including job count and status,
+available and correct.  The corresponding JOBSTRUCT2 array in "remotejobs"
+will be allocated and will contain the job information for that queue.  An
+"uncached" queue will have an undefined status, and a special job count of
+-1.  The corresponding JOBSTRUCT2 array pointer will be NULL.
+
+Whenever the selection changes, either because of user action or because
+a refresh occurred, WinNet gets notified of the fact through another new
+API, WNetPrintMgrSelNotify.  This API reports what type of thing is selected
+(queue, job, or nothing), information about the selection, and provides
+pointers to variables for WinNet to fill.  WinNet will return in these
+variables two things:  first, a set of bit flags indicating what the user
+can do with the selection (pause, resume, delete, move);  second, the text
+that should be displayed in the explanation window in the upper right of
+the client area.  WinNet may take additional action (disabling menu items
+that it knows about, for instance) if it wishes.
+
+Of course, all menu events, including those for the new menu items added
+by WNetPrintMgrChangeMenus, will arrive at Print Manager's main window.
+When print extensions are enabled, Print Manager first provides these events
+to WinNet through the WNetPrintMgrCommand API.  This API indicates whether
+WinNet handled the command.  If WinNet handled the command, Print Manager
+takes no other action;  otherwise Print Manager handles it normally.  This
+provides maximum flexibility for shared functionality such as the Help menu
+items;  WinNet can choose to handle them itself, or allow Print Manager to
+do so.
+
+There are three additional messages defined that Print Manager can receive
+from WinNet.  The PM_QUERYSEL message is provided so that WinNet can query
+the current selection (for a Properties dialog, for example) rather than
+caching the information provided through WNetPrintMgrSelNotify.  PM_SELQUEUE
+is provided for the WinNet Find Printer dialog;  it provides a queue name,
+which Print Manager looks up and places at the top of the window.  The most
+interesting message, however, is PM_REFRESH.  This message will be posted to
+Print Manager under several conditions.  First of all, in administrative
+mode WinNet maintains a refresh timer (configured by a Refresh Interval dialog
+in WinNet).  When this timer goes off a PM_REFRESH message is posted.  The
+message will also be posted if WinNet detects that the logon has changed --
+this is only if the user logs on or off using the Control Panel (or, in LM3.0,
+the Logon application).  The PM_REFRESH message is sent so that Print Manager
+will call WNetPrintMgrChangeMenus again, to redetermine the user's privileges
+and preferences.  The View->Refresh menu item will also cause a PM_REFRESH
+message, since it should behave the same as forcing the timer to go off.
+
+To handle a PM_REFRESH, Print Manager will call WNetPrintMgrChangeMenus to
+redetermine the user's privileges and preferences.  The extended queue data
+will then be allocated, deallocated, or refreshed as appropriate to the old
+and new states of fNetMode.
+
+Note that WinNet can only automatically refresh Print Manager on a logon
+change if the user used the Control Panel (thereby using WinNet functionality).
+If the user uses the command line (NET LOGON/NET LOGOFF) WinNet does not get
+control.  If Print Manager is in administrative mode and the administrator
+logs off from the command line, the state of Print Manager will not revert
+to local mode until the next refresh interval, or until the user attempts
+any administrative functionality.  At that point WinNet can get control, see
+that the logon has changed, and (a) pop up a descriptive error message, and
+(b) refresh Print Manager to switch back to local mode.  If Print Manager is
+running for a non-administrator (so that not even the Admin Menus option is
+available) and an administrator logs on using the command line, he must
+manually choose the View->Refresh menu item to force a refresh.
+
+There are a couple of other APIs which hand off management of moving jobs
+and displaying help to WinNet when running in administrative mode.  These
+APIs are pretty straightforward.
+
+Wherever possible, administrative code has been moved into a separate module
+of Print Manager, SPOOLADM.C.  This is done because Print Manager (chiefly
+the spooler code) still needs to be able to run in real mode with a very
+small footprint.  With the administrative code in a separate discardable
+segment, the impact of the extension support is minimal (currently less
+than 2K).

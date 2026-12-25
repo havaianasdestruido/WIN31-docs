@@ -1,0 +1,49 @@
+LIBRARY KEYBOARD
+
+; ============================================================
+; ANY CHANGES TO KBD.DEF SHOULD ALSO BE MADE IN THE FOLLOWING:
+;	KBDNOKIA.DEF KBDHP.DEF KBDOLI.DEF
+;	(except for SetSpeed)
+; ============================================================
+
+; Copyright (C) 1989 by Microsoft Corporation
+
+DESCRIPTION 'KEYBOARD (Enhanced keyboard):'
+
+EXETYPE WINDOWS
+
+; (use LINK4 default stub, not WINSTUB)
+
+CODE PRELOAD FIXED
+DATA PRELOAD FIXED SINGLE
+
+EXPORTS
+    TOASCII     	@4
+    ANSITOOEM   	@5
+    OEMTOANSI   	@6
+
+; Special call for WIN386 WINOLDAP
+; (omit in Olivetti M24 drivers, since they're 8086 only)
+    OEMKEYSCAN  	@128
+
+; Special ASCII to virtual keycode routine
+    VKKEYSCAN		@129
+
+; Return keyboard type number, etc.
+    GETKEYBOARDTYPE	@130
+
+; Return translations VK-> scancode, scancode-> VK, VK-> ASCII.
+    MAPVIRTUALKEY	@131
+
+; Return code page of current Oem/Ansi translation tables.
+    GETKBCODEPAGE	@132
+
+; Get name string for key
+    GETKEYNAMETEXT	@133
+
+; TRANSLATE routines
+    ANSITOOEMBUFF   	@134
+    OEMTOANSIBUFF   	@135
+
+; codeview support
+    GETBIOSKEYPROC	@137

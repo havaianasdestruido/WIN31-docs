@@ -1,0 +1,10 @@
+#include "windows.h"
+
+#include "dosapp.rcv"
+
+01 FONT dos04x06.fnt
+02 FONT dos05x12.fnt
+03 FONT dos06x08.fnt
+04 FONT dos07x12.fnt
+05 FONT dos10x18.fnt
+06 FONT dos12x16.fnt

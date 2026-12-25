@@ -1,0 +1,43 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR EGA & VGA display drivers
+#
+#==============================================================================
+
+ROOT	= ..\..
+TOOLS	= $(ROOT)\TOOLS
+
+!IFDEF MAKEDOC
+all:	doc msg
+!ELSE
+all:	ega vga ctvga
+!ENDIF
+
+doc:
+	$(TOOLS)\MakeDoc1 $(TOOLS) DOCFILE.TXT
+
+msg:
+	$(TOOLS)\MakeMsg1 $(TOOLS) MSGFILE.TXT
+
+ega:
+	cd ega
+	..\$(MAKE)
+	cd ..
+
+vga:
+	cd vga
+	..\$(MAKE)
+	cd ..
+
+ctvga:
+	cd ctvga
+	..\$(MAKE)
+	cd ..
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+

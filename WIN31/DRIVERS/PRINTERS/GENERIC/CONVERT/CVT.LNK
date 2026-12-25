@@ -1,0 +1,6 @@
+cvt.obj setup.obj +
+hash.obj read.obj +
+parse.obj control.obj +
+command.obj textbin.obj +
+support.obj write.obj action.obj,,,,
+

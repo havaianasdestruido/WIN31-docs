@@ -1,0 +1,4 @@
+/* Version Stamping */
+#include "modern.rcv"
+
+1 FONT f001.fnt

@@ -1,0 +1,76 @@
+#International mods
+#NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!IFDEF DBCS
+RES_DIR=.\messages\$(DBCS)
+!ENDIF
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\clipbrd
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!ifdef CVW
+CFLAGS = -W2 -G2sw -W3 -Zipe -Od
+LFLAGS = /CO
+!else
+LFLAGS = 
+CFLAGS = -W2 -G2sw -W3 -Zpe -Oas
+!endif
+
+!ifdef OS2
+CFLAGS=-DOS2 -G2 $(CFLAGS)
+RCFLAGS=-dOS2
+!else
+RCFLAGS=
+!endif
+
+.c.obj:
+	cl -c $(CFLAGS) $*.c
+
+!IFNDEF LANG
+target:  clipbrd.exe
+!ELSE
+target:  clipbrd.$(LANG)
+!ENDIF
+
+!IFNDEF LANG
+clipbrd.rc: $(RES_DIR)\clipbrd.rc
+    copy $(RES_DIR)\clipbrd.rc
+
+clipbrd.rcv: $(RES_DIR)\clipbrd.rcv
+    copy $(RES_DIR)\clipbrd.rcv
+
+clipbrd.dlg: $(RES_DIR)\clipbrd.dlg
+    copy $(RES_DIR)\clipbrd.dlg
+
+clipbrd.res: clipbrd.rc clipbrd.rcv clipbrd.ico clipbrd.h clipbrd.dlg
+    rc $(RCFLAGS) -r clipbrd.rc
+!ELSE
+clipbrd.res: $(RES_DIR)\clipbrd.res
+    copy $(RES_DIR)\clipbrd.res
+!ENDIF
+
+dos.obj: dos.asm
+    masm dos;
+
+clipfile.obj: clipfile.c clipbrd.h
+
+clipbrd.obj: clipbrd.c clipbrd.h
+
+nocrt.obj: nocrt.asm
+    masm nocrt.asm;
+
+clipbrd.exe: clipbrd.def clipbrd.obj clipbrd.res clipfile.obj nocrt.obj dos.obj
+    link $(LFLAGS) @clipbrd.lnk
+    rc clipbrd.res
+    mapsym clipbrd
+
+iclean:
+    del *.rc
+    del *.dlg
+    del *.res
+
+clipbrd.$(LANG): iclean clipbrd.res
+    copy $(EXE_DIR)\clipbrd.exe clipbrd.$(LANG)
+    rc clipbrd.res clipbrd.$(LANG)

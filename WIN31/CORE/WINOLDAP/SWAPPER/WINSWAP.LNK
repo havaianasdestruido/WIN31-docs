@@ -1,0 +1,20 @@
+dmgr.obj	+
+dfile.obj	+
+drlm.obj	+
+dnetbs.obj	+
+dswapi.obj	+
+dgrb.obj	+
+dinstd.obj	+
+ddos.obj	+
+derr.obj	+
+dswch.obj	+
+dmouse.obj	+
+dhp.obj	+
+dtsr.obj	+
+dutils.obj	+
+dpmrm.obj	+
+dxms.obj	+
+dinit.obj	+
+dstk.obj
+dswap.exe
+dswap.map /map;

@@ -1,0 +1,154 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR GRABBERS
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+#
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#	just make allobj
+#
+!IFDEF	MAKEDOC
+graball:    doc msg
+!ELSE
+graball:    grabbers
+!ENDIF
+
+OLDAP	      = ..
+
+GRABVER       = EGA
+
+# Warning level 2 (the default) just generates lots of useless warnings
+# about mismatches between operand and segment sizes, so let's scale it back
+
+WARNINGLEVEL  = 1
+
+LOCALINCS     = -I. -I$(OLDAP)
+RCINC	      = -X -I$(ROOT)\include
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+#	Definitions for grabber DEF file
+GRABDEF = grabber.def
+!ifdef	DBCS
+GRABDEF = d_grab.def
+!endif
+#	Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+WLINKFL = /MAP
+WLIBID	= $(ROOT)\lib
+
+#	Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#	Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#	Definitions for .LIB generation
+IMPLIB = $(TOOLS)\implib
+
+grabbers: grabber.lib herc cga plasma ega vga30 vga dib v7
+
+grabber.lib: $(GRABDEF)
+	$(IMPLIB) grabber.lib $(GRABDEF)
+
+grb8514.res: grb8514.rc .\grabber.rcv ..\..\include\version.h \
+	    ..\..\include\ver.h ..\..\include\common.ver
+	$(RCOMP) $(RCINC) /r $*.rc
+
+grbvmon.res: grbvmon.rc .\grabber.rcv ..\..\include\version.h \
+	    ..\..\include\ver.h ..\..\include\common.ver
+	$(RCOMP) $(RCINC) /r $*.rc
+
+herc:
+	IF NOT EXIST MKHERC copy $(ROOT)\NOMAKE MKHERC
+	$(TOOLS)\xmsmake /f mkherc
+
+cga:
+	IF NOT EXIST MKCGA copy $(ROOT)\NOMAKE MKCGA
+	$(TOOLS)\xmsmake /f mkcga
+
+plasma:
+	IF NOT EXIST MKPLASMA copy $(ROOT)\NOMAKE MKPLASMA
+	$(TOOLS)\xmsmake /f mkplasma
+
+ega:
+	IF NOT EXIST MKEGA copy $(ROOT)\NOMAKE MKEGA
+	$(TOOLS)\xmsmake /f mkega
+
+v7:
+	IF NOT EXIST MKV7 copy $(ROOT)\NOMAKE MKV7
+	$(TOOLS)\xmsmake /f mkv7
+
+vga30:
+	IF NOT EXIST MKV30 copy $(ROOT)\NOMAKE MKV30
+	$(TOOLS)\xmsmake /f mkv30
+
+vga:
+	IF NOT EXIST MKVGA copy $(ROOT)\NOMAKE MKVGA
+	$(TOOLS)\xmsmake /f mkvga
+
+dib:
+	IF NOT EXIST MKDIB copy $(ROOT)\NOMAKE MKDIB
+	$(TOOLS)\xmsmake /f mkdib
+
+8514.3gr: 8514.obj 8514pnt.obj 8514util.obj $(GRABDEF) \
+	  grb8514.res $(WLIBID)\libw.lib
+	$(WINLINK) 8514.obj 8514pnt.obj 8514util.obj$(WLINKFL),8514.3gr,8514.map,$(WLIBID)\libw /NOD,$(GRABDEF)
+	$(RCOMP) /31 grb8514.res 8514.3gr
+	command /c copy 8514.map grabber.map
+	$(MKSYM) grabber
+	command /c copy grabber.sym 8514.sym
+
+vgamono.3gr: mvga.obj mvgapnt.obj mvgautil.obj $(GRABDEF) \
+	     grbvmon.res $(WLIBID)\libw.lib
+	$(WINLINK) mvga.obj mvgapnt.obj mvgautil.obj$(WLINKFL),vgamono.3gr,vgamono.map,$(WLIBID)\libw /NOD,$(GRABDEF)
+	$(RCOMP) /31 grbvmon.res vgamono.3gr
+	command /c copy vgamono.map grabber.map
+	$(MKSYM) grabber
+	command /c copy grabber.sym vgamono.sym
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+8514.obj 8514.lst: 8514.asm ../statusfl.inc 8514.inc ..\..\include/vmdaega.inc \
+	 grabmac.inc ../grabpnt.inc ../selectio.inc ..\..\include/int2fapi.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+8514pnt.obj 8514pnt.lst: 8514pnt.asm ../statusfl.inc 8514.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+8514util.obj 8514util.lst: 8514util.asm ../statusfl.inc 8514.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+mvga.obj mvga.lst: mvga.asm ../statusfl.inc mvga.inc ..\..\include/vmdaega.inc \
+	 grabmac.inc ../grabpnt.inc ../selectio.inc ..\..\include/int2fapi.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+mvgapnt.obj mvgapnt.lst: mvgapnt.asm ../statusfl.inc mvga.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+mvgautil.obj mvgautil.lst: mvgautil.asm ../statusfl.inc mvga.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+
+OBJS = 8514.obj 8514pnt.obj 8514util.obj mvga.obj mvgapnt.obj mvgautil.obj
+  
+allobjs: $(OBJS) 

@@ -1,0 +1,162 @@
+!ifdef CVW
+CC=cl -Zi
+LINK=link /CO
+!else
+CC=cl
+LINK=link
+!endif
+
+LIBRARIAN=lib
+
+# with stack probes, medium model (need to set 'memM = 1' before
+# including normal cmacros in .A files as well, and link to m*.lib)
+#STDOPTS=-W4 -u -c -AMnw -PLM -Gw -Od -Zped
+
+# without stack probes, small model (normal build)
+STDOPTS=-W4 -u -c -Asnw -PLM -Gsw -Oas -Zped
+
+BLD=.
+
+#Need for international version stamping
+!IFDEF INTL
+
+.rc.res:
+	rc $(RCFLAGS) -DINTL -r $* *@
+!ELSE
+.rc.res:
+	rc $(RCFLAGS) -r $* *@
+
+!ENDIF
+
+.c.obj:
+	$(CC) $(STDOPTS) $*.c
+
+.asm.obj:
+	masm $*.asm;
+
+
+#international mods
+#note INTL_SRC, and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\sdk\commdlg
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+target:  $(BLD)\commdlg.dll
+!ELSE
+target:  $(BLD)\commdlg.$(LANG)
+!ENDIF
+
+
+iclean:
+	del *.res
+	del *.rc
+	del *.rcv
+	del *.dlg
+	del *.ver
+	del sz.src
+
+sz.src:  iclean
+    copy $(RES_DIR)\sz.src
+
+commdlg.rc:  iclean
+    copy $(RES_DIR)\commdlg.rc
+
+commdlg.rcv:  iclean
+    copy $(RES_DIR)\commdlg.rcv
+
+commdlg.dlg: iclean
+    copy $(RES_DIR)\commdlg.rc
+
+fileopen.dlg: iclean
+    copy $(RES_DIR)\fileopen.dlg
+
+font.dlg:   iclean
+    copy $(RES_DIR)\font.dlg
+
+color.dlg:  iclean
+    copy $(RES_DIR)\color.dlg
+
+findtext.dlg:  iclean
+    copy $(RES_DIR)\findtext.dlg
+
+prnsetup.dlg:  iclean
+    copy $(RES_DIR)\prnsetup.dlg
+
+common.ver:  iclean
+    copy $(RES_DIR)\common.ver
+
+
+commdlg.res: commdlg.rc fileopen.dlg prnsetup.dlg font.dlg \
+	     findtext.dlg color.dlg colordlg.h sz.src commdlg.rcv common.ver
+
+$(BLD)\start.obj: start.asm
+	MASM start.asm $@;
+
+$(BLD)\qutil.obj: qutil.asm xlib.h
+	MASM qutil.asm $@;
+
+$(BLD)\init.obj: init.c privcomd.h
+        $(CC) $(STDOPTS) -Fo$@ -NT _INIT init.c
+
+$(BLD)\data.obj: data.c dlgs.h
+        $(CC) $(STDOPTS) -Fo$@ -NT _TEXT data.c
+
+$(BLD)\color.obj: color.c xlib.h dlgs.h
+        $(CC) $(STDOPTS) -Fo$@ -NT _TEXT color.c
+
+$(BLD)\color2.obj: color2.c xlib.h dlgs.h
+        $(CC) $(STDOPTS) -Fo$@ -NT _TEXT color2.c
+
+$(BLD)\dlgs.obj: dlgs.c xlib.h dlgs.h
+	$(CC) $(STDOPTS) -Fo$@ -NT _DLGS dlgs.c
+
+$(BLD)\filedlg.obj: filedlg.c xlib.h dlgs.h
+	$(CC) $(STDOPTS) -Fo$@ -NT _FILEOPEN filedlg.c
+
+$(BLD)\parse.obj: parse.c parse.h dlgs.h
+	$(CC) $(STDOPTS) -Fo$@ -NT _FILEOPEN parse.c
+
+$(BLD)\fileopen.obj: fileopen.c xlib.h dlgs.h
+	$(CC) $(STDOPTS) -Od -Fo$@ -NT _FILEOPEN fileopen.c
+
+$(BLD)\find.obj: find.c xlib.h find.h dlgs.h
+	$(CC) $(STDOPTS) -Fo$@ -NT _FIND find.c
+
+$(BLD)\font.obj: font.c xlib.h font.h dlgs.h
+	$(CC) $(STDOPTS) -Fo$@ -NT _FONT font.c
+
+$(BLD)\prnsetup.obj: prnsetup.c xlib.h dlgs.h
+	$(CC) $(STDOPTS) -Fo$@ -NT _PRNSETUP prnsetup.c
+
+
+!IFDEF LANG
+$(BLD)\commdlg.$(LANG): commdlg.res
+		    copy $(INTL_EXE)\commdlg.dll commdlg.$(LANG)
+		    rc -30 -t commdlg.res commdlg.$(LANG)
+!ENDIF
+
+
+$(BLD)\commdlg.dll: $(BLD)\color.obj $(BLD)\color2.obj $(BLD)\dlgs.obj \
+                    $(BLD)\filedlg.obj $(BLD)\fileopen.obj $(BLD)\find.obj \
+                    $(BLD)\font.obj $(BLD)\prnsetup.obj \
+                    $(BLD)\qutil.obj $(BLD)\data.obj $(BLD)\init.obj \
+		    commdlg.res $(BLD)\parse.obj \
+                    $(BLD)\start.obj \
+                    $(BLD)\commdlg.def 
+	$(LINK) @<<
+              color color2 dlgs filedlg fileopen +
+              find font prnsetup qutil start parse data init
+	      commdlg.dll/align:16
+	      commdlg.map/map/li
+              libw libh snocrtd /NODEFAULT
+	      commdlg.def
+<<
+    mapsym commdlg
+    mkpublic commdlg.def stripped.def
+    implib commdlg.lib stripped.def
+    rc -30 -t commdlg.res commdlg.dll
+    convdll commdlg.dll

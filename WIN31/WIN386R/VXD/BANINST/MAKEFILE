@@ -1,0 +1,40 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR DMAHACK
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = BANINST
+VERSION     = 1.00
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+baninst.obj baninst.lst: baninst.asm baninst.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+banmsg.obj banmsg.lst: banmsg.asm ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  baninst.obj banmsg.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\BANINST.386: BANINST.def version   $(OBJS)
+        $(LINK) @<<
+baninst.obj+banmsg.obj
+$(ROOT)\BANINST.386 $(LFLAGS)
+BANINST.map
+
+BANINST.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\BANINST.386

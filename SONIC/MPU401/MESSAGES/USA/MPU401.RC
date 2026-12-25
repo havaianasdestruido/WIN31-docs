@@ -1,0 +1,41 @@
+#include <windows.h>
+#include <mmsysver.h>
+#include "mpu401.h"
+#include "mpu401.rcv"
+
+DLG_CONFIG	DIALOG LOADONCALL MOVEABLE DISCARDABLE 70, 29, 142, 116
+CAPTION "MPU-401 Compatible Setup"
+STYLE	WS_BORDER | WS_CAPTION | WS_DLGFRAME | WS_SYSMENU | DS_MODALFRAME | WS_POPUP
+FONT	8, "MS Sans Serif"
+BEGIN
+	CONTROL "Port", IDC_PORTGRP, "button", BS_GROUPBOX | WS_TABSTOP | WS_CHILD, 14, 7, 45, 83
+	CONTROL "Interrupt", IDC_INTGRP, "button", BS_GROUPBOX | WS_TABSTOP | WS_CHILD, 83, 7, 45, 83
+	CONTROL "300", IDC_FIRSTPORT, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 16, 28, 12
+	CONTROL "320", IDC_320, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 28, 28, 12
+	CONTROL "330", IDC_330, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 40, 28, 12
+	CONTROL "332", IDC_332, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 52, 28, 12
+	CONTROL "334", IDC_334, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 64, 28, 12
+	CONTROL "336", IDC_336, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 18, 76, 28, 12
+	CONTROL "2/9", IDC_9, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 87, 16, 28, 12
+	CONTROL "3", IDC_FIRSTINT, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 87, 27, 28, 12
+	CONTROL "4", IDC_4, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 87, 39, 28, 12
+	CONTROL "5", IDC_5, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 87, 51, 28, 12
+	CONTROL "6", IDC_6, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 87, 63, 28, 12
+	CONTROL "7", IDC_7, "button", BS_RADIOBUTTON | WS_TABSTOP | WS_CHILD, 87, 75, 28, 12
+	CONTROL "OK", 1, "button", BS_DEFPUSHBUTTON | WS_TABSTOP | WS_CHILD, 14, 98, 45, 12
+	CONTROL "Cancel", 2, "button", BS_PUSHBUTTON | WS_TABSTOP | WS_CHILD, 83, 98, 45, 12
+END
+
+
+// Localizable strings - these are read into aszErrorBuffer (defined in
+// initc.c and currently 250 bytes long).  Keep this buffer the length of
+// the longest error message plus about 30% for localization.
+STRINGTABLE MOVEABLE DISCARDABLE
+BEGIN
+
+IDS_ERRBADPORT    "A configuration or hardware problem has occurred.\nUse the Drivers option in the Control Panel\nto re-configure the MPU-401 driver."
+IDS_ERRBADCONFIG  "The port and/or interrupt settings do not match those on the card. Check your hardware settings, and then try again."
+
+IDS_MPU401PRODUCT "Roland MPU-401"
+
+END

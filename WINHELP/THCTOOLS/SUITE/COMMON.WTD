@@ -1,0 +1,1357 @@
+
+'---------------------------------------------------------------------
+'   VDeleteFile(stFileSpec$)
+'---------------------------------------------------------------------
+'   Description:
+'           Will delete stFileSpec$ if it, they, exists.
+'
+'   Parameters: stFileSpec$  - file specification
+'
+'   Returns: nothing
+'
+'   Example: VDeleteFile StGetWinDir() + "\*.bak"
+'            'deletes all .bak files in windows directory
+'
+'   Revision: Ebbe Altberg, August 29, Created
+'
+'---------------------------------------------------------------------
+Sub VDeleteFile(stFileSpec$)
+    if Exists(stFileSpec$) then
+	VLog "VDeleteFile               " + stFileSpec$ + " deleted."
+	kill stFileSpec$
+    else
+	VLog "VDeleteFile               " + stFileSpec$ + " NOT deleted."
+    endif
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VCaptionExists(stCaption$)
+'---------------------------------------------------------------------
+'   Description:
+'           Will report error if caption does not Exist.
+'
+'   Parameters: stCaption$  - expected caption of current window
+'
+'   Returns: nothing
+'
+'   Example: VCaptionExists "Winword"
+'
+'   Revision: Ebbe Altberg, August 29, Created
+'             Removed st$ = StGetCaption() assignment
+'
+'---------------------------------------------------------------------
+Sub VCaptionExists(stCaption$)
+    VLog "VCaptionExists	          " + stCaption$
+    'if there is no match, then log an error
+    If (Instr(StGetCaption(), stCaption$) = 0) then
+	VLog stCaption$ + " caption does not exist in active window."
+    EndIf
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VCaptionNotExists(stCaption$)
+'---------------------------------------------------------------------
+'   Description:
+'           Will report error if caption Exist.
+'
+'   Parameters: stCaption$  - NOT expected caption of current window
+'
+'   Returns: nothing
+'
+'   Example: VCaptionNotExists "Winword"  'reports error if this is the caption
+'
+'   Revision: Ebbe Altberg, August 29, Created
+'
+'---------------------------------------------------------------------
+Sub VCaptionNotExists(stCaption$)
+    VLog "VCaptionNotExists	          " + stCaption$
+    'if there is no match, then log an error
+    If (Instr(StGetCaption(), stCaption$) <> 0) then
+	VLog stCaption$ + " caption Exist in active window."
+    EndIf
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VLog(stString$)
+'---------------------------------------------------------------------
+'   Description: Logs string to one or several destinations
+'                1. Disk  2. Screen  3. COM1 port 4. MsgBox
+'                based on a OR'd Global flag gfLogOptions. The CONST's to
+'                work with are LOG_DISK, LOG_SCREEN, LOG_COM, and
+'                LOG_MSGBOX respectively. These are definded in GLOBAL.WTD
+'
+'   Parameters: stString$  - string to Log
+'
+'   Returns: nothing
+'
+'   Example: VSetLogOptions LOG_DISK + LOG_SCREEN
+'            VLog "Something to Log"   'this will be logged to disk and viewport
+'
+'   Revision: Ebbe Altberg, August 5, Created
+'             MMK 8/8/91    added support for COM2 in gfLogOptions (LOG_COM2),
+'                           changed LOG_COM to LOG_COM1.
+'
+'   NOTE: Currently there is no way to set the file and dir to log to.
+'         It is now hard coded "TESTLOG.LOG" to current dir??????
+'---------------------------------------------------------------------
+Sub VLog (stLog$)
+
+If gfLogOptions Then
+
+
+    If (LOG_DISK AND gfLogOptions) Then
+       'here we need to make filename and path variable
+	Open stCurrentDir + "\TESTLOG.LOG" For Append As 1
+	    Print #1, stLog$
+	Close 1
+    EndIf
+
+    If (LOG_SCREEN AND gfLogOptions) Then
+	'Print the string to the Viewport
+	Print stLog$
+    EndIf
+
+    If (LOG_COM1 AND gfLogOptions) Then
+	'log to comport COM1
+
+	      OPEN "COM1" For Append as 1
+		 Print #1, stLog$
+	      Close 1
+    EndIf
+
+    If (LOG_COM2 AND gfLogOptions) Then
+	'log to comport COM2
+
+	      OPEN "COM2" For Append as 1
+		 Print #1, stLog$
+	      Close 1
+    EndIf
+    
+    If (LOG_MSGBOX AND gfLogOptions) Then
+	'Put the string in a MsgBox
+	Pause stLog$
+    EndIf    
+    
+EndIf  'gfLogOptions
+End Sub
+
+
+
+'---------------------------------------------------------------------
+'   VLogBanner(stString$)
+'---------------------------------------------------------------------
+'   Description: Logs string with a blank line before and after,
+'                and adds five *'s before and after the string.
+'
+'   Parameters: stString$  - string to Log
+'
+'   Returns: nothing
+'
+'   Example: VLogBanner("Staring FOO Test")
+'
+'   Revision: DaveBa 9/12/91
+'
+'   NOTE: Uses VLog()
+'         
+'---------------------------------------------------------------------
+
+Declare Sub VLogBanner(lpszInput$)
+
+Sub VLogBanner(lpszInput$)
+
+  VLog ""
+  VLog "***** " + lpszInput$ + " *****"
+  VLog ""
+
+End Sub
+
+
+
+'---------------------------------------------------------------------
+'   VLogWarning(stString$)
+'---------------------------------------------------------------------
+'   Description: Adds Warning banner to string
+'
+'   Parameters: stString$  - string to Log
+'
+'   Returns: nothing
+'
+'   Example: VLogWarning("Microsoft Stock down 3 points")
+'
+'   Revision: DaveBa 9/12/91
+'
+'   NOTE: Uses VLog()
+'         
+'---------------------------------------------------------------------
+
+Declare Sub VLogWarning(lpszInput$)
+
+Sub VLogWarning(lpszInput$)
+
+  VLog ""
+  VLog "!!! =====> WARNING <===== !!!"
+  VLog "***** " + lpszInput$ + " *****"
+  VLog ""
+
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VType(stString$)
+'---------------------------------------------------------------------
+'   Description: Types keys in stString$ to active window
+'
+'   Parameters: stString$  - string to send to active window
+'
+'   Returns: nothing
+'
+'   Example:  VType "%FO"     'Atl+FO   (file open)
+'
+'   Revision: Ebbe Altberg, June 30, Clean up
+'
+'---------------------------------------------------------------------
+Sub VType (a$)
+    
+    VLog "VType                     " + a$
+    ErrCode% = PlayKeys(a$, Len(a$), FALSE)
+    If (ErrCode%) Then
+	ErrString$ = Str$(ErrCode%)
+	 Vlog "An error occured during Playkeys: " + TmpString$
+    End If
+
+End Sub
+
+
+
+
+'---------------------------------------------------------------------
+'  VOpenFile (stFileName$, fMouseOrKey%)
+'---------------------------------------------------------------------
+'   Description: Opens file stFileName$
+'
+'   Parameters: stFileName$  - name of file to open
+'
+'   Returns: nothing
+'
+'   Example:  VOpenFile ("autoexec.bat")
+'
+'   Revision: Ebbe Altberg, June 30, Clean up
+'
+' NOTE: This function should not exist!
+'       Should just use VSelectMenuItem "File", "Open", ....
+'
+'---------------------------------------------------------------------
+' Note: Currently no distinction between Mouse Or Key and no return value
+'
+Sub VOpenFile (stFileName$, fMouseOrKey%)
+    VSelectMenuItem "&File", "&Open...", "", fMouseOrKey%
+    VType stFileName$
+'should check and see if either OK or OPEN button exists and then click on it.
+    VClickButton "OK" 
+End Sub
+
+
+'---------------------------------------------------------------------
+'  HStartApp(stAppName$) as integer
+'---------------------------------------------------------------------
+'   Description: Starts app AppName and returns the handle to the App
+'
+'   Parameters: stAppName$  - name of app to WinExec and get handle to
+'
+'   Returns: handle to application started
+'
+'   Example:  hWinHelp% = HStartApp("winhelp.exe")
+'
+'   Revision: Dave Ball, Windows WATT implementation - July 1991
+'             Ebbe Altberg, Changed function to return handle (F to H)
+'             Dave Ball, added WinExec error checking - Aug 5 1991
+'
+'---------------------------------------------------------------------
+'   
+Function HStartApp(stAppName$) as Integer
+    VLog "HStartApp                 " + stAppName$
+    Bogus% = WinExec (stAppName$, SW_SHOWNORMAL)
+    lpszTemp$ = "WinExec error with " + stAppName$ + " :"
+    
+    ' WinExec defines SOME of the values between 0 and 32
+    ' as errors... any return value greater than 32
+    ' should be considered a success!
+    Select Case Bogus%
+	Case 0
+	    VLog lpszTemp$ + "Out of memory - exiting"
+	    End
+	Case 2
+	    VLog lpszTemp$ + "File not found"
+	    End
+	Case 3
+	    VLog lpszTemp$ + "Path not found"
+	    End
+	Case 5
+	    VLog lpszTemp$ + "Attempt to dynamically link to a task"
+	    End
+	Case 6 
+	    VLog lpszTemp$ + "Library requires separate data segments"
+	    End
+	Case 10
+	    VLog lpszTemp$ + "Incorrect Windows version"
+	    End
+	Case 11
+	    VLog lpszTemp$ + "Invalid EXE file"
+	    End
+	Case 12 
+	    VLog lpszTemp$ + "OS/2 application"
+	    End
+	Case 13
+	    VLog lpszTemp$ + "DOS 4.0 application"
+	    End
+	Case 14
+	    VLog lpszTemp$ + "Unknown EXE type"
+	    End
+	Case 15
+	    VLog lpszTemp$ + "Must run in real mode Windows"
+	    End
+	Case 16
+	    VLog lpszTemp$ + "Cannot run more than one instance"
+	    End
+	Case 17
+	    VLog lpszTemp$ + "Large-frame EMS allows only one instance"
+	    End
+	Case 18
+	    VLog lpszTemp$ + "Must run in standard or enhanced mode Windows"
+	    End
+	Case 0 TO 32
+	    VLog lpszTemp$ + "Unknown Error in WinExec"
+	    End
+    End Select
+	    
+    HStartApp = GetActiveWindow ()
+End Function
+
+'---------------------------------------------------------------------
+'  VStartApp(stAppName$)
+'---------------------------------------------------------------------
+'   Description: Starts app AppName and sets handle to ghAppHwnd.
+'                If we get a null handle, then we end the script here.
+'
+'   Parameters: stAppName$  - name of app to WinExec
+'
+'   Returns: nothing
+'
+'   Example:  VStartApp("winhelp.exe")
+'
+'   Revision: Ebbe Altberg, Created, August 29, 1991
+'
+'
+'---------------------------------------------------------------------
+'
+Sub VStartApp(stAppName$)
+    'ghAppHwnd is a global
+    ghAppHwnd = HStartApp(stAppName$)
+    if (ghAppHwnd = 0) then
+	'we got no handle
+	VLogFailure "Unable to start app " + stAppName$
+	VLog "Ending script"
+	End    'might not want to do this!!
+    else
+	VLog "VStartApp                 " + stAppName$
+    endif
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VMouse(iMoveType, iXPixels, iYPixels, fAbsolute)
+'---------------------------------------------------------------------
+'   Description: Generates the specified mouse movement and event.
+'   Parameters:
+'       If fAbsolute, the X,Y coordinates are screen coordinates.
+'       If !fAbsolute, the X,Y coordinates are relative to the
+'       current mouse coordianates.
+'       iXPixels: x axis coordianate
+'       iYPixels: y axis coordianate
+'       iMoveType: hex value defined in global:
+'           WM_UMOUSEMOVE - &h309 - Move Mouse
+'           WM_LCLICK - &h300 - Move mouse, left click
+'           WM_LDBLCLICK - &h303 - Move mouse, double left click
+'           WM_LCLICKDRAG - &h306 - Left button down, drag
+'
+'   Returns: none
+'
+'   Example: VMouse(WM_LCLICK, XLOCATION, YLOCATION, TRUE)
+'
+'   Revision: Matt Muldoon, Mac prototype, 07/01/91
+'               Dave Ball, Windows VB implementation, 07/18/91
+'
+'
+'  NOTE: Relative movement not implemented.
+'
+'---------------------------------------------------------------------
+'
+Sub VMouse (iMoveType%, iXPixels%, iYPixels%, fAbsolute%)
+    If (fAbsolute = cgABSOLUTE) Then
+	bogus% = MouseEvent(iMoveType%, iXPixels%, iYPixels%, FALSE)
+    Else
+	VLog "Relative Move is not implemented"
+	'get mouse location and perform relative movement
+    End If
+
+    
+End Sub
+
+
+
+'---------------------------------------------------------------------
+'  VZoomWindow()
+'---------------------------------------------------------------------
+'   Description: Toggles the state of the window between normalized
+'                     and maximized.
+'   Parameters: None 
+'
+'   Returns: none
+'
+'   Example: VZoomWindow
+'
+'   Revision: Dave Ball, Windows WATT implementation - July 1991
+'
+'--------------------------------------------------------------------- 
+'   
+Sub VZoomWindow
+  
+  ' If the window is maximized, normalize.
+
+  VLog "VZoomWindow"
+  If (IsZoomed(GetActiveWindow())) Then
+    ' window is maximized, we must normalize it
+    bogus% = ShowWindow(GetActiveWindow(), SW_SHOWNORMAL)
+  Else
+    bogus% = ShowWindow(GetActiveWindow(), SW_MAXIMIZE)
+  End If
+  
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VSizeActiveWindow(iXPixels, iYPixels, fAbsOrRel, fMouseOrKey)
+'---------------------------------------------------------------------
+'   Description: Moves the bottom-right corner of the active window 
+'                to new coordiates iXPixels, iYPixels.  If fAbsOrRel
+'                is TRUE, the coordiates are absolute.  If fAbsOrRel
+'                is FALSE, the coordiates are relative to the current
+'                position.  
+'   Parameters:
+'       iXPixels - X coordinate
+'       iYPixels - Y coordinate
+'       If !fAbsOrRel FALSE, the X,Y coordinates are relative to the
+'       current mouse coordianates.
+'       If fMouseOrKey is TRUE, use Mouse, else use Keyboard (?)
+'
+'   Returns: none
+'
+'   Example: VSizeActiveWindow(iXLocate, iYLocate, fAbsolue, fMouse)
+'
+'   Revision: Dave Ball, WATT for Windows - July 1991
+'             
+'
+'---------------------------------------------------------------------
+'
+
+Sub VSizeActiveWindow (iXPixels%, iYPixels%, fAbsOrRel%, fMouseOrKey%)
+
+  Dim xyTempRect As rect
+
+  If(fAbsOrRel%) Then
+    VLog "VSizeActiveWindow         " + str$(iXPixels%) + " " + str$(iYPixels%) + " ABSOLUTE"
+    WSetWndSiz GetActiveWindow(), iXPixels%, iYPixels%, 0
+  else
+    VLog "VSizeActiveWindow         " + str$(iXPixels%) + " " + str$(iYPixels%) + " RELATIVE"
+    ' Find the active window
+    temphWnd% = GetActiveWindow
+
+    ' Get the Rect of the active window
+    GetWindowRect temphWnd%, xyTempRect
+    ' Determine new X coordinate
+    iTempX% = ((xyTempRect.right - 1) - (xyTempRect.left)) + iXPixels%
+    
+    ' Determine new Y coordinate
+    iTempY% = ((xyTempRect.bottom - 1) - (xyTempRect.top)) + iYPixels%
+    
+    ' size the window
+    WSetWndSiz GetActiveWindow(), iXPixels%, iYPixels%, 0
+
+  End If
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VMoveActiveWindow(iXPixels, iYPixels, fAbsOrRel, fMouseOrKey)
+'---------------------------------------------------------------------
+'   Description: Moves the top-left corner of the active window 
+'                to new coordiates iXPixels, iYPixels.  If fAbsOrRel
+'                is TRUE, the coordiates are absolute.  If fAbsOrRel
+'                is FALSE, the coordiates are relative to the current
+'                position.  
+'   Parameters:
+'       iXPixels - X coordinate
+'       iYPixels - Y coordinate
+'       If !fAbsOrRel FALSE, the X,Y coordinates are relative to the
+'       current mouse coordianates.
+'       If fMouseOrKey is TRUE, use Mouse, else use Keyboard (?)
+'
+'   Returns: none
+'
+'   Example: VMoveActiveWindow(iXLocate, iYLocate, fAbsolue, fMouse)
+'
+'   Revision: Dave Ball, WATT for Windows - July 1991
+'             
+'
+'---------------------------------------------------------------------
+'
+Sub VMoveActiveWindow (iXPixels%, iYPixels%, fAbsOrRel%, fMouseOrKey%)
+
+  Dim xyTempRect As Rect
+
+  If(fAbsOrRel%) Then
+    VLog "VMoveActiveWindow         " + str$(iXPixels%) + " " + str$(iYPixels%) + " ABSOLUTE"
+    WSetWndPos GetActiveWindow(), iXPixels%, iYPixels%, 0
+  else
+    VLog "VMoveActiveWindow         " + str$(iXPixels%) + " " + str$(iYPixels%) + " RELATIVE"
+    ' Find the active window
+    temphWnd% = GetActiveWindow
+
+    ' Get the Rect of the active window
+    GetWindowRect temphWnd%, xyTempRect
+
+    ' Determine new X coordinate
+    iTempX% = xyTempRect.left + iXPixels%
+    
+    ' Determine new Y coordinate
+    iTempY% = xyTempRect.top + iYPixels%
+    
+    ' move the window
+    WSetWndPos GetActiveWindow(), iXPixels%, iYPixels%, 0
+  End If
+End Sub
+
+'*********************************************************************************************
+'      VSelectMenuItem(stMenu, stMenuItem, stHMenuItem,fMouseOrKey%)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure selects (equivalent to a mouse
+'                  click or keyboard access) the specified menu item
+'                  name.  fMouseOrKey specifies the access method.
+' Parameters:      stMenu      = menu where stMenuItem is found.
+'                  stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'                  stHMenuItem = hierarchial(popup) menu item.
+'                  fMouseOrKey = access method, default is true(fgMouse).
+' Returns:         Nothing.
+' Example:         VSelectMenuItem("Edit", "Copy","", fgMouse)
+'                  VSelectMenuItem("Utilities", "Info", "Microsoft Stock Quotes", fgMouse)
+'=============================================================================================
+' History:
+'  MMK 8/1/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/6/91      Changed LogFile to VLog.
+'  MMK 8/8/91      Added VLog line to make log files more clear, cleaned up code.
+'  ebbe 9/11/91    Now using WATTCTRL.DLL instead
+'*********************************************************************************************
+Sub VSelectMenuItem(stMenu$,stMenuItem$,stHMenuItem$,fMouseOrKey%)
+if vGlobalErr% then
+    VLog "Aborting VSelectMenuItem procedure, global error = true." 
+else
+    VLog "VSelectMenuItem           " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$    
+
+    if (FMenuItemExists(stMenu$,stMenuItem$,stHMenuItem$) = FALSE) Then
+       VLogFailure "VSelectMenuItem: "	+ stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$ +" does not exist"
+    else
+
+      if (fMouseOrKey% = 0) then
+	  VLog "Keyboard method is not possible, using mouse method"
+	  'NOTE: will change this when keyboard method is implemented...easily.
+      end if
+      WMenu(stMenu$)
+      WMenu(stMenuItem$)
+      if stHMenuItem$ <> "" then	      'If popup menu is to be selected
+	 WMenu(stHMenuItem$)		      'Select menu item under popup menu.
+      end if
+    endif
+end if
+end sub 'VSelectMenuItem
+
+
+
+'*********************************************************************************************
+'                  FMenuItemExists(stMenu, stMenuItem, stHMenuItem)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure checks for the specified menu item
+'                  and returns true if found, false if not found.
+' Parameters:      stMenu      = menu where stMenuItem is found.
+'                  stMenuItem  = menu item to check or secondary menu, if Hierarchial menu
+'                                exists.
+'                  stHMenuItem = hierarchial(popup) menu item.
+' Returns:         -1(true): Found menu item.
+'                  0(false): Couldn't find menu item.
+' Example:         FSuccess% = FMenuItemExists("File", "", "")
+'                  fSuccess% = FMenuItemExists("FIle","Edit", "")
+'                  fSuccess% = FMenuItemExists(("Utilities", "Info", "Microsoft Stock Quotes")
+'=============================================================================================
+' History:
+'  MMK 8/1/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/6/91      Changed LogFile to VLog.
+'  MMK 8/8/91      Added VLog line to make log file more readable, added extra arguments,
+'                  cleaned up code, added VType "{esc}" to close menu.
+'*********************************************************************************************
+Function FMenuItemExists(stMenu$,stMenuItem$,stHMenuItem$) as integer
+if vGlobalErr% then
+   VLog "Aborting FMenuItemExists procedure, global error = true."
+else    
+    VLog "FMenuItemExists           " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$    
+
+    if stHMenuItem$ = "" then
+	if stMenuItem$ = "" then
+	    if WMenuExists(stMenu$) <> 0 then
+		FMenuItemExists = TRUE
+	    else
+		FMenuItemExists = FALSE
+	    end if
+	else
+	    WMenu(stMenu$)
+	    if WMenuExists(stMenuItem$) <> 0 then
+		FMenuItemExists = TRUE
+	    else
+		FMenuItemExists = FALSE
+	    end if
+	end if
+    else 
+	WMenu(stMenu$)
+	WMenu(stMenuItem$)
+	if WMenuExists(stHMenuItem$) <> 0 then
+	    FMenuItemExists = TRUE
+	else
+	    FMenuItemExists = FALSE
+	end if
+    end if
+    VType "{esc 3}"                     'Make sure you close menu.
+end if
+end function    'FMenuItemExists
+
+
+'---------------------------------------------------------------------
+'   VMenuItemExists (stMenu$,stMenuItem$, stHMenuItem$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if menu item does not exist.
+'
+'   Parameters: stMenu      = menu where stMenuItem is found.
+'               stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'               stHMenuItem = hierarchial(popup) menu item.
+'
+'   Returns: nothing
+'
+'   Example: VMenuItemExists "File", "Close", ""
+'            'will log error if Close item does not exists.
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+sub VMenuItemExists(stMenu$,stMenuItem$, stHMenuItem$)
+  VLog "VMenuItemExists           " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$
+  If NOT FMenuItemExists(stMenu$,stMenuItem$, stHMenuItem$) then
+     VLog stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$ + " does not Exist"
+  EndIf
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VMenuItemNotExists (stMenu$,stMenuItem$, stHMenuItem$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if menu item exist.
+'
+'   Parameters: stMenu      = menu where stMenuItem is found.
+'               stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'               stHMenuItem = hierarchial(popup) menu item.
+'
+'   Returns: nothing
+'
+'   Example: VMenuItemNotExists "File", "Close", ""
+'            'will log error if Close item exists
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+
+sub VMenuItemNotExists(stMenu$,stMenuItem$, stHMenuItem$)
+  VLog "VMenuItemNotExists          " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$
+  If FMenuItemExists(stMenu$,stMenuItem$, stHMenuItem$) then
+     VLog stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$ + " Exist"
+  EndIf
+End Sub
+
+
+
+'*********************************************************************************************
+'                        IGetMenuCount(stMenu, stMenuItem)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure returns the number of menu items
+'                  in the specified menu.
+' Parameters:      stMenu       = top level menu to count menu items in.
+'                                 If stMenu = "", then counts items in the menu bar(counts the
+'                                 number of top level menus). 
+'                  stMenuItem   = secondary menu to count menu items in; counts hierarchial 
+'                                 menu items.
+' Returns:         An integer; the number of menu items found.
+' Example:         iHowMany% = IGetMenuCount("") returns how many top level menus.
+'                  iHowMany% = IGetMenuCount("Utilities", "") returns the number of menu items
+'                                                             in the "Utilities" menu.
+'                  iHowMany% = IGetMenuCount("Utilities", "Info") returns how many menu items
+'                                                                 in the popup menu "Info".
+'=============================================================================================
+' History:
+'  MMK 8/1/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/6/91      Changed LogFile to VLog.
+'  MMK 8/8/91      Added VLog line to make log file more readable, added extra arguments,
+'                  cleaned up code, added VType "{esc}" to close menu.
+'*********************************************************************************************
+Function IGetMenuCount(stMenu$, stMenuItem$) as integer
+if vGlobalErr% then
+    VLog "Aborting IGetMenuCount procedure, global error = true."
+else
+    VLog "IGetMenuCount                 " + stMenu$ + " " + stMenuItem$
+
+    if stMenuItem$ <> "" then                   'Count in menu items in hierarchial menu.
+	WMenu(stMenu$)
+	WMenu(stMenuItem$)
+	IGetMenuCount = WMenuCount()          'Count the number of menus items in the popup
+						'menu.
+    else
+	if stMenu$ <> "" then                   'Count menus in stMenu$.        
+	    WMenu(stMenu$)
+	    IGetMenuCount = WMenuCount()      'Count the number of menus items in the menu.
+	else
+	    IGetMenuCount = WMenuCount()      'Count the number of menus in the menu bar if.
+						'the above "IF" statements are skipped.        
+	end if
+    end if
+    VType "{esc 3}"                             'Make sure you close menu.
+end if
+end function    'IGetMenuCount
+
+
+
+'*********************************************************************************************
+'               STGetMenuItemText(stMenu, stMenuItem, iIndex)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure returns the text of menu item, iIndex
+'                  (base 1) in stMenu.  Length of the buffer to store
+'                  the menu item text is passed in.
+' Parameters:      stMenu      = menu where stMenuItem is found.
+'                  stMenuItem  = menu item to check or secondary menu, if Hierarchial menu
+'                                exists.
+'                  iIndex      = index of menu item in stMenu.
+'                  iLength     = length of buffer to store text, ignored
+'                                on the Macintosh.    
+' Returns:         a string, the menu item text(name).
+' Example:         Print STGetMenuItemText("","","", 3, 20)  gets name of 3rd menu.
+'                  Print STGetMenuItemText("Utilities","","",3,20) gets name of 3rd menu item
+'                                                                  in the "Utilities" menu.
+'                  Print STGetMenuItemText("Utilities","Info",3,20) gets name of 3rd menu item
+'                                                                   in the popup menu "Info".
+'=============================================================================================
+' History:
+'  MMK 8/1/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/6/91      Changed LogFile to VLog.
+'  MMK 8/8/91      Added VLog line to make log file more readable, added extra arguments,
+'                  cleaned up code, added VType "{esc}" to close menu.
+'*********************************************************************************************
+function STGetMenuItemText(stMenu$,stMenuItem$, iIndex%) as string
+if vGlobalErr% then
+    VLog "Aborting VGetMenuItemText procedure, global error = true."
+else
+    VLog "STGetMenuItemText             " + stMenu$ + " " + stMenuItem$
+       
+    buffer$ = String$(128,32)                       'initialize with spaces.
+    if stMenuItem$ <> "" then                       'get menu text from hierarchial menu.
+	WMenu(stMenu$)
+	WMenu(stMenuItem$)
+    else
+	if stMenu$ <> "" then                       'get menu text from stMenu$.
+	    WMenu(stMenu$)
+	end if
+    end if    
+    WMenuText iIndex%, buffer$                      'get menu text. If above "IF" condition
+						    'is skipped, this gets text in menu bar.
+    buffer$ = STStripNull(buffer$)                  'remove null character.
+    STGetMenuItemText = buffer$                     'return buffer$    
+    VType "{esc 3}"                                 'Make sure you close menu.
+end if
+end function    'STGetMenuItemText
+
+
+
+'*********************************************************************************************
+'                      FIsMenuItemGrayed(stMenu$, stMenuItem$,stHMenuItem$)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure checks to see if the specified menu or
+'                  menu item is grayed out or not.
+' Parameters:      stMenu      = menu where stMenuItem is found.
+'                  stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'                  stHMenuItem = hierarchial(popup) menu item.
+' Returns:         -1(true): if grayed.
+'                  0(false): if not grayed.
+' Example:         fIsGrayed% = FIsMenuItemGrayed("Utilities", "Info", "Microsoft Stock Quotes")
+'                  fIsGrayed% = FIsMenuItemGrayed("Edit", "Copy", "")
+'                  fIsGrayed% = FISMenuItemGrayed("Edit", "", "")
+'=============================================================================================
+' History:
+'  MMK 8/6/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/8/91      Added VLog line to make log file more readable, added extra arguments,
+'                  cleaned up code, added VType "{esc}" to close menu.
+'*********************************************************************************************
+Function FIsMenuItemGrayed(stMenu$,stMenuItem$, stHMenuItem$) as integer
+if vGlobalErr% then
+   VLog "Aborting FIsMenuItemGrayed procedure, global error = true."
+else
+   
+    VLog "FIsMenuItemGrayed         " + stMenu$ + " " + stMenuItem$ +  " " + stHMenuItem$
+
+    if stHMenuItem$ = "" then
+	if stMenuItem$ = "" then
+	    if WMenuGrayed(stMenu$) <> 0 then           'Check main menu bar menu items.
+		FIsMenuItemGrayed = true
+	    else
+		FIsMenuItemGrayed = false
+	    end if
+	else
+	    WMenu(stMenu$)                         'Check menu item within stMenuItem$.
+	    if WMenuGrayed(stMenuItem$) <> 0 then
+		FIsMenuItemGrayed = true
+	    else
+		FIsMenuItemGrayed = false
+	    end if
+	end if
+    else
+	WMenu(stMenu$)                             'Check popup menu items.
+	WMenu(stMenuItem$)
+	if WMenuGrayed(stHMenuItem$) <> 0 then
+	    FIsMenuItemGrayed = true
+	else
+	    FIsMenuItemGrayed = false
+	end if
+    end if
+    VType "{esc 3}"                                         'Make sure you close menu.
+end if
+end function    'FIsMenuItemGrayed
+
+
+'---------------------------------------------------------------------
+'   VIsMenuItemGrayed (stMenu$,stMenuItem$, stHMenuItem$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if menu item is not Grayed.
+'
+'   Parameters: stMenu      = menu where stMenuItem is found.
+'               stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'               stHMenuItem = hierarchial(popup) menu item.
+'
+'   Returns: nothing
+'
+'   Example: VIsMenuItemGrayed "File", "Close", ""
+'            'will log error if Close item is not Grayed
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+
+sub VIsMenuItemGrayed(stMenu$,stMenuItem$, stHMenuItem$)
+  VLog "VIsMenuItemGrayed         " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$
+  If NOT FIsMenuItemGrayed(stMenu$,stMenuItem$, stHMenuItem$) then
+     VLog stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$ + " is not Grayed"
+  EndIf
+End Sub
+
+'---------------------------------------------------------------------
+'   VIsMenuItemNotGrayed (stMenu$,stMenuItem$, stHMenuItem$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if menu item is Grayed.
+'
+'   Parameters: stMenu      = menu where stMenuItem is found.
+'               stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'               stHMenuItem = hierarchial(popup) menu item.
+'
+'   Returns: nothing
+'
+'   Example: VIsMenuItemNotGrayed "File", "Close", ""
+'            'will log error if Close item is Grayed
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+
+sub VIsMenuItemNotGrayed(stMenu$,stMenuItem$, stHMenuItem$)
+  VLog "VIsMenuItemNotGrayed      " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$
+  If FIsMenuItemGrayed(stMenu$,stMenuItem$, stHMenuItem$) then
+     VLog stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$ + " is Grayed"
+  EndIf
+End Sub
+
+
+
+'*********************************************************************************************
+'                      FIsMenuItemChecked(stMenu$,stMenuItem$, stHMenuItem$)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure checks to see if the specified menu
+'                  item is checked or not.
+' Parameters:      stMenu      = menu where stMenuItem is found.
+'                  stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'                  stHMenuItem = hierarchial(popup) menu item.
+' Returns:         -1(true): if checked.
+'                  0(false): if not checked.
+' Example:         fIsChecked% = FIsMenuItemChecked("Format","Style","Bold")
+'                  fIsChecked% = FIsMenuItemchecked("Edit", "Copy", "")
+'=============================================================================================
+' History:
+'  MMK 8/6/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/8/91      Added VLog line to make log file more readable, added extra arguments,
+'                  cleaned up code, added VType "{esc}" to close menu.
+'*********************************************************************************************
+Function FIsMenuItemChecked(stMenu$, stMenuItem$, stHMenuItem$) as integer
+if vGlobalErr% then
+    VLog "Aborting FIsMenuItemChecked procedure, global error = true."
+else
+    VLog "FIsMenuItemChecked        " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$
+
+    if stHMenuItem$ = "" then
+	WMenu(stMenu$)                             'Check menu item within stMenu$.
+	if WMenuChecked(stMenuItem$) <> 0 then
+	    FIsMenuItemChecked = true
+	else
+	    FIsMenuItemChecked = false
+	end if
+    else
+	WMenu(stMenu$)                             'Check menu item under popup menu.
+	WMenu(stMenuItem$)
+	if WMenuChecked(stHMenuItem$) <> 0 then
+	    FIsMenuItemChecked = true
+	else
+	    FIsMenuItemChecked = false
+	end if
+    end if
+    VType "{esc 3}"                                           'Make sure you close menu.
+end if
+end function    'FIsMenuItemChecked
+
+
+
+'---------------------------------------------------------------------
+'   VIsMenuItemChecked (stMenu$,stMenuItem$, stHMenuItem$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if menu item is not Checked.
+'
+'   Parameters: stMenu      = menu where stMenuItem is found.
+'               stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'               stHMenuItem = hierarchial(popup) menu item.
+'
+'   Returns: nothing
+'
+'   Example: VIsMenuItemChecked "Options", "Read Only", ""
+	     'will log error if Read Only item under Options menu is not Checked
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+sub VIsMenuItemChecked(stMenu$,stMenuItem$, stHMenuItem$)
+  VLog "VIsMenuItemChecked     " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$
+  If NOT FIsMenuItemChecked(stMenu$,stMenuItem$, stHMenuItem$) then
+     VLog stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$ + " is not Checked"
+  EndIf
+End Sub
+
+'---------------------------------------------------------------------
+'   VIsMenuItemNotChecked (stMenu$,stMenuItem$, stHMenuItem$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if menu item is Checked.
+'
+'   Parameters: stMenu      = menu where stMenuItem is found.
+'               stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'               stHMenuItem = hierarchial(popup) menu item.
+'
+'   Returns: nothing
+'
+'   Example: VIsMenuItemNotChecked "Options", "Read Only", ""
+	     'will log error if Read Only item under Options menu is Checked
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+sub VIsMenuItemNotChecked(stMenu$,stMenuItem$, stHMenuItem$)
+  VLog "VIsMenuItemNotChecked	  " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$
+  If FIsMenuItemChecked(stMenu$,stMenuItem$, stHMenuItem$) then
+     VLog stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$ + " is Checked"
+  EndIf
+End Sub
+
+
+
+'*********************************************************************************************
+'                      FIsMenuItemEnabled(stMenu$,stMenuItem$, stHMenuItem$)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure checks to see if the specified menu or
+'                  menu item is enabled or not.
+' Parameters:      stMenu      = menu where stMenuItem is found.
+'                  stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'                  stHMenuItem = hierarchial(popup) menu item.
+' Returns:         -1(true): if enabled.
+'                  0(false): if not enabled.
+' Example:         fIsEnabled% = FIsMenuItemEnabled("File", "", "")
+'                  fIsEnabled% = FIsMenuItemEnabled("File", "Close", "")
+'                  fIsEnabled% = FIsMenuItemEnabled("Utilities", "Info", "Microsoft Stock Quotes")
+'=============================================================================================
+' History:
+'  MMK 8/6/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/8/91      Added VLog line to make log file more readable, added extra arguments,
+'                  cleaned up code, added VType "{esc}" to close menu.
+'*********************************************************************************************
+Function FIsMenuItemEnabled(stMenu$,stMenuItem$, stHMenuItem$) as integer
+if vGlobalErr% then
+    VLog "Aborting FIsMenuItemEnabled procedure, global error = true."
+else
+    VLog "FIsMenuItemEnabled        " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$
+
+    if stHMenuItem$ = "" then
+	if stMenuItem$ = "" then
+	    if WMenuEnabled(stMenu$) <> 0 then          'Check main menu bar menu items.
+		FIsMenuItemEnabled = true
+	    else
+		FIsMenuItemEnabled = false
+	    end if
+	else
+	    WMenu(stMenu$)                         'Check menu item within stMenu$.
+	    if WMenuEnabled(stMenuItem$) <> 0 then
+		FIsMenuItemEnabled = true
+	    else
+	       FIsMenuItemEnabled = false
+	    end if
+	end if
+    else
+	WMenu(stMenu$)                             'Check menu item under popup menu.
+	WMenu(stMenuItem$)
+	if WMenuEnabled(stHMenuItem$) <> 0 then
+	    FIsMenuItemEnabled = true
+	else
+	    FIsMenuItemEnabled  = false
+	end if
+    end if
+    VType "{esc 3}"                                         'Make sure you close menu.
+end if
+end function    'FIsMenuItemEnabled
+
+
+'---------------------------------------------------------------------
+'   VIsMenuItemEnabled (stMenu$,stMenuItem$, stHMenuItem$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if menu item is not Enabled.
+'
+'   Parameters: stMenu      = menu where stMenuItem is found.
+'               stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'               stHMenuItem = hierarchial(popup) menu item.
+'
+'   Returns: nothing
+'
+'   Example: VIsMenuItemEnabled "Options", "Read Only", ""
+	     'will log error if Read Only item under Options menu is not Enabled
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+sub VIsMenuItemEnabled(stMenu$,stMenuItem$, stHMenuItem$)
+  VLog "VIsMenuItemEnabled        " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$
+  x% = FIsMenuItemEnabled(stMenu$,stMenuItem$, stHMenuItem$)
+  VLog "Value "+ str$(x%)
+  If x% = 0 then ' (FIsMenuItemEnabled(stMenu$,stMenuItem$, stHMenuItem$) = 0) then
+     VLog stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$ + " is not Enabled"
+  EndIf
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VIsMenuItemNotEnabled (stMenu$,stMenuItem$, stHMenuItem$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if menu item is Enabled.
+'
+'   Parameters: stMenu      = menu where stMenuItem is found.
+'               stMenuItem  = menu item to select or secondary menu, if Hierarchial menu
+'                                exists.
+'               stHMenuItem = hierarchial(popup) menu item.
+'
+'   Returns: nothing
+'
+'   Example: VIsMenuItemNotEnabled "Options", "Read Only", ""
+	     'will log error if Read Only item under Options menu is Enabled
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+sub VIsMenuItemNotEnabled(stMenu$,stMenuItem$, stHMenuItem$)
+  VLog "VIsMenuItemNotEnabled     " + stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$
+  If FIsMenuItemEnabled(stMenu$,stMenuItem$, stHMenuItem$) then
+     VLog stMenu$ + " " + stMenuItem$ + " " + stHMenuItem$ + " is Enabled"
+  EndIf
+End Sub
+
+
+
+'*********************************************************************************************
+'                      FButtonExists(stButtonName$)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure checks to see if the specified button
+'                  exists or not.
+' Parameters:      stButtonName$      = button to be checked.
+' Returns:         -1(true): button exists.
+'                  0(false): button does not exist.
+' Example:         fExists% = FButtonExists("OK")
+'=============================================================================================
+' History:
+'  MMK 8/7/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/8/91      Added VLog line to make log file more readable.
+'*********************************************************************************************
+Function FButtonExists(stButtonName$) as integer
+if vGlobalErr% then
+    VLog "Aborting FButtonExists procedure, global error = true."
+else
+
+    VLog "FButtonExists             " + stButtonName$
+    
+    if WButtonExists(stButtonName$) <> 0 then
+	FButtonExists = true
+    else
+	FButtonExists = false
+    end if
+end if
+end function  'FButtonExists
+
+
+'---------------------------------------------------------------------
+'   VButtonExists (stButtonName$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if button does not exist in active window.
+'
+'   Parameters:  stButtonName$  - button to be found.
+'
+'   Returns: nothing
+'
+'   Example: VButtonExists "Cancel"
+	     'will log error if Cancel button does not exists.
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+sub VButtonExists(stButton$)
+  VLog "VButtonExists             " + stButton$
+  If NOT FButtonExists(stButton$) then
+     VLog stButton$ + " does not Exist"
+  EndIf
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VButtonNotExists (stButtonName$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if button Exist in active window.
+'
+'   Parameters:  stButtonName$  - button to not be found.
+'
+'   Returns: nothing
+'
+'   Example: VButtonNotExists "Cancel"
+	     'will log error if Cancel button Exists.
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+sub VButtonNotExists(stButton$)
+  VLog "VButtonNotExists              " + stButton$
+  If FButtonExists(stButton$) then
+     VLog stButton$ + " Exist"
+  EndIf
+End Sub
+
+
+'*********************************************************************************************
+'                      FButtonEnabled(stButtonName$)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure checks to see if the specified button
+'                  is enabled or not.
+' Parameters:      stButtonName$      = button to be checked.
+' Returns:         -1(true): button enabled.
+'                  0(false): button not enabled.
+' Example:         fEnabled% = FButtonEnabled("OK")
+'=============================================================================================
+' History:
+'  MMK 8/7/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/8/91      Added VLog line to make log file more readable.
+'*********************************************************************************************
+Function FButtonEnabled(stButtonName$) as integer
+if vGlobalErr% then
+    VLog "Aborting FButtonEnabled procedure, global error = true."
+else
+
+    VLog "FButtonEnabled            " + stButtonName$
+    
+    if WButtonEnabled(stButtonName$) <> 0 then
+	FButtonEnabled = true
+    else
+	FButtonEnabled = false
+    end if
+end if
+end Function    'FButtonEnabled
+
+
+'---------------------------------------------------------------------
+'   VButtonEnabled (stButtonName$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if button is not Enabled.
+'
+'   Parameters:  stButtonName$  - button to be checked.
+'
+'   Returns: nothing
+'
+'   Example: VButtonEnabled "Cancel"
+	     'will log error if Cancel button is not Enabled
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+sub VButtonEnabled(stButton$)
+  VLog "VButtonEnabled            " + stButton$
+  If NOT FButtonEnabled(stButton$) then
+     VLog stButton$ + " is not Enabled"
+  EndIf
+End Sub
+
+
+'---------------------------------------------------------------------
+'   VButtonNotEnabled (stButtonName$)
+'---------------------------------------------------------------------
+'   Description:
+'             Reports error if button is Enabled.
+'
+'   Parameters:  stButtonName$  - button to be checked.
+'
+'   Returns: nothing
+'
+'   Example: VButtonNotEnabled "Cancel"
+	     'will log error if Cancel button is Enabled
+'
+'   Revision: Ebbe Altberg, August 29, 1991
+'             
+'
+'---------------------------------------------------------------------
+sub VButtonNotEnabled(stButton$)
+  VLog "VButtonNotEnabled	  " + stButton$
+  If FButtonEnabled(stButton$) then
+     VLog stButton$ + " Enabled"
+  EndIf
+End Sub
+
+
+'*********************************************************************************************
+'                      VClickButton(stButtonName$)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure clicks the specified button in the 
+'                  currently active window.
+' Parameters:      stButtonName$      = button to be clicked.
+' Returns:         Nothing.
+' Example:         VClickButton("OK")
+'=============================================================================================
+' History:
+'  MMK 8/7/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/8/91      Added VLog line to make log file more readable.
+'  ebbe 8/16/91     Changed to use VSelectControl instead of MFDLL's ClickButton
+'  ebbe 9/11/91    now
+'*********************************************************************************************
+Sub VClickButton(stButtonName$)
+if vGlobalErr% then
+    VLog "Aborting VClickButton procedure, global error = true."
+else
+
+    VLog "VClickButton              " + stButtonName$
+    
+    if WButtonExists(stButtonName$) then
+	WButtonClick stButtonName$
+    else
+	VLogFailure "Could not click on " + stButtonName$ + " button"
+    endif
+
+
+end if
+end sub 'VClickButton
+
+'*********************************************************************************************
+'                      FGetCheckState(stCheckName$)
+'=============================================================================================
+' Author:          Michael M. Kawaguchi
+' Description:     This procedure checks the state of check box buttons and
+'                  radio buttons. 
+' Parameters:      stButtonName$      = button to check state of.
+' Returns:         -1(true) if the check box or radio button is checked.
+'                  0(false) if the check box or radio button is not checked.
+' Example:         state% = FGetButtonState("Active")
+'=============================================================================================
+' History:
+'  MMK 8/7/91      Layered routine using MF.DLL & WATT.
+'  MMK 8/8/91      Added VLog line to make log file more readable.
+'*********************************************************************************************
+function FGetButtonState(stButtonName$) as integer
+if vGlobalErr% then
+    VLog "Aborting FGetButtonState procedure, global error = true."
+else
+
+    VLog "FGEtButtonState               " + stButtonName$
+    
+    if 1 then ' WCheckState(stButtonName$) <> 0 then
+	FGetButtonState = true
+    else
+	FGetButtonState = false
+    end if
+end if
+end function 'FGetButtonState

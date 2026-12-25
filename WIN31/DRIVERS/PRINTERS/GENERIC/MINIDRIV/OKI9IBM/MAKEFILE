@@ -1,0 +1,50 @@
+#-------------------------------------------------------------
+# 
+# MINI-DRIVER Make file template
+#
+# The follwing entries should updated
+#-------------------------------------------------------------
+#
+#-------------------------------------------------------------
+# Enter the DRV file name (without extension) after DRVNAME =
+#-------------------------------------------------------------
+# DRIVER NAME
+DRVNAME = OKI9IBM
+
+#-------------------------------------------------------------
+# Enter the names of all of the resident font file names
+# (with extensions) after FONTS =
+#-------------------------------------------------------------
+FONTS = cour1010.pfm cour1210.pfm cour0610.pfm cour1710.pfm cour0510.pfm\
+        courps10.pfm sans1010.pfm sans1210.pfm sans0610.pfm sans1710.pfm\
+        sans0510.pfm sansps10.pfm 
+
+#-------------------------------------------------------------
+# Enter the names of all of the version resource files
+# (with extensions) after RCV =
+#-------------------------------------------------------------
+RCV =   $(DRVNAME).RCV
+
+#**********************************************************************
+# Do not edit below this line
+#**********************************************************************
+target:  $(DRVNAME).DRV
+
+$(DRVNAME).res:    $(DRVNAME).rc $(DRVNAME).GPC $(FONTS) $(RCV)
+    rc -r -I. $(DRVNAME).RC
+
+minidriv.obj:       ..\minidriv.c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. ..\minidriv.c
+
+$(DRVNAME).obj:     $(DRVNAME).c
+    cl -u -c -Asnw -PLM -G2sw -W3 -Oas -Zpe -I. $(DRVNAME).c
+
+$(DRVNAME).exe:    $(DRVNAME).obj minidriv.obj $(DRVNAME).def
+    link @$(DRVNAME).lnk
+    mapsym $(DRVNAME)
+
+$(DRVNAME).drv:     $(DRVNAME).res $(DRVNAME).exe
+    rc -30 -t -v -I. $(DRVNAME)
+    copy $(DRVNAME).exe $(DRVNAME).drv
+
+

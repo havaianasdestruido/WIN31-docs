@@ -1,0 +1,220 @@
+# Truetype makefile -- royal.mak
+
+!ifdef CVW
+CV=/CO
+!endif
+
+P=OBJ32
+INCLUDE=..\h
+TRACE=
+
+!IFDEF RETAIL
+C_DEBUG=
+W=W
+!ELSE
+W=D
+C_DEBUG=-DDEBUG
+!ENDIF
+
+!IFDEF ROM
+
+DEFS=-DROM
+W=rom
+!ELSE
+
+DEFS=
+
+!ENDIF
+
+CC32=cl386 -Oic -W3 -Gs -Zep -I..\h $(TRACE) -DPC_OS $(DEFS)
+ASM32=masm -DM_I386 -I..\inc -W2
+LINK32=link386
+LIB32=..\lib\fd386.lib
+
+CC=cl -c -W3 -G2sr -Zepi  -Oaxsz -I..\h $(TRACE) -DPC_OS $(DEFS)
+#CC=cl -c -W3 -G2sr -Zepi  -Oacegilsz -I..\h $(TRACE) -DPC_OS
+ASM=masm  -I..\inc -W2
+#ASM6=ml -I..\inc -W2 -Zi 
+ASM6=ml -I..\inc -W2 -Zi
+LINK=link
+
+!IFNDEF CHECK
+
+C_ASM=-DIN_ASM
+LIB=        ..\lib\fd286.lib ..\lib\libh.lib
+MASM_OPTION=
+CC_MEM=-AS
+O=S
+
+!ELSE
+
+C_ASM=
+LIB=        ..\lib\fd286L.lib ..\lib\libh.lib
+MASM_OPTION=-DmemL=1
+CC_MEM=-AL -DDEBUG
+O=L
+
+!ENDIF
+
+LIBWIN=..\lib\fdwin.lib ..\lib\fd_libhs.lib
+
+
+#
+# define targets
+#
+
+goal: $W\t2_win.lib
+
+all: init16 init32 clean 16bit 32bit t2.dll
+
+dll: 16bit 32bit
+
+init16:
+  -md    s
+  -md    l
+  -md    w
+
+init32:
+  -md	 obj32
+
+clean:
+  -echo y | del obj16
+  -echo y | del objw
+  -echo y | del obj32
+
+16bit: pmfont16.dll
+
+32bit: pmfont32.dll
+
+
+OBJ_LIST= $O\fscaler.obj $O\fsglue.obj $O\sc.obj \
+          $O\sfnt.obj $O\fnt.obj $O\fd_hfc.obj $O\fd_mac.obj $O\fd_fnt.obj \
+	  $O\fd_poly.obj $O\rotate.obj $O\vdmx.obj
+
+#
+# Special libh for 16 bit versions
+#
+
+..\lib\fd_libhs.lib: ..\lib\libh.lib
+  lib @<<
+..\lib\libh *anfalshl *anlshl *anlshr *anldiv *anlmul *annalshl *annalshr;
+<<
+  modobj -e data_seg.txt -o anfalsl_.obj anfalshl.obj
+  modobj -e data_seg.txt -o anlshl_.obj anlshl.obj
+  modobj -e data_seg.txt -o anlshr_.obj anlshr.obj
+  modobj -e data_seg.txt -o anldiv_.obj anldiv.obj
+  modobj -e data_seg.txt -o anlmul_.obj anlmul.obj
+  modobj -e data_seg.txt -o annalsl_.obj annalshl.obj
+  modobj -e data_seg.txt -o annalsr_.obj annalshr.obj
+  lib @<<
+..\lib\fd_libhs.lib -+anfalsl_.obj -+anlshl_.obj -+annalsr_.obj -+annalsl_.obj -+anlshr_.obj -+anldiv_.obj -+anlmul_.obj;
+<<
+  del *.obj
+
+#
+# 32 bit version
+#
+
+OBJ32_LIST= $(OBJ_LIST:OBJ16=OBJ32) $P\thunk32.obj
+OBJ32_LIST_NO_EXT = $(OBJ32_LIST:.obj=)
+
+{}.c{$P}.obj:
+  $(CC32) $(C_DEBUG) -c -Fo$P\$(*F).obj $(*F).c
+
+{}.asm{$P}.obj:
+  $(ASM32) $(C_DEBUG) $(*F).asm,$P\$(*F).obj;
+
+pmfont32.dll: $(OBJ32_LIST) $(LIB32)
+  $(LINK32) /NON /NOD /MAP $(CV) $(OBJ32_LIST_NO_EXT),pmfont32.dll,,$(LIB32) ..\lib\os2386,fd32.def
+  mapsym pmfont32.map
+
+
+#
+# 16 bit version
+#
+
+OBJ16_LIST= $O\accel.obj $O\sca.obj  $O\scp.obj $O\vtable.obj $O\fd_fnta.obj $O\fd_cv.obj $(OBJ_LIST) $O\thunk16.obj
+OBJ16_LIST_NO_EXT = $(OBJ16_LIST:.obj=)
+
+{}.c{$O}.obj:
+  $(CC) $(CC_MEM) $(C_ASM) $(C_DEBUG) -NT_TEXT -Fo$O\$(*F).obj $(*F).c
+
+$O\fd_poly.obj: fd_poly.c
+  $(CC) $(CC_MEM) $(C_ASM) $(C_DEBUG) -NT_FD_POLY -Fo$O\$(*F).obj $(*F).c
+
+$O\fd_fnt.obj: fd_fnt.c
+  $(CC) $(CC_MEM) $(C_ASM) $(C_DEBUG) -NT_FD_FNT -Fo$O\$(*F).obj $(*F).c
+
+$O\fd_mac.obj: fd_mac.c
+  $(CC) $(CC_MEM) $(C_ASM) $(C_DEBUG) -NT_FD_MAC -Fo$O\$(*F).obj $(*F).c
+
+{}.asm{$O}.obj:
+  $(ASM6)  -c $(MASM_OPTION) $(C_ASM) $(C_DEBUG) -Fo$O\$(*F).obj $(*F).asm
+
+pmfont16.dll: $O\fdinit.obj $(LIB) $(OBJ16_LIST)
+  $(LINK) @<<
+  /CO /MAP /NOD $O\fdinit.obj $(OBJ16_LIST),pmfont16.dll,,$(LIB) ..\lib\os2286,fd16.def
+<<
+
+#
+# Windows version
+#
+
+!IFDEF ROM
+OBJWIN_LIST=$(OBJ_LIST:S=rom) $W\fd_fnta.obj $W\accel.obj $W\sca.obj  $W\scp.obj $W\vtable.obj $W\thunk16.obj
+!ELSE
+!IFDEF RETAIL
+OBJWIN_LIST=$(OBJ_LIST:S=W) $W\fd_fnta.obj $W\accel.obj $W\sca.obj $W\scp.obj $W\vtable.obj $W\thunk16.obj
+!ELSE
+OBJWIN_LIST=$(OBJ_LIST:S=D) $W\fd_fnta.obj $W\accel.obj $W\sca.obj $W\scp.obj $W\vtable.obj $W\thunk16.obj
+!ENDIF
+!ENDIF
+OBJWIN_LIST_NO_EXT= $(OBJWIN_LIST:.obj=)
+
+{}.c{$W}.obj:
+  $(CC) -Fa$W\$(*F).as1 -NT_TEXT_T2 -DWINDOWS $(C_ASM) $(C_DEBUG) $(*F).c
+  sed -f data_seg.sed $W\$(*F).as1 >$W\$(*F).asm
+  $(ASM) $W\$(*F).asm,$W\$(*F).obj;
+  del $W\$(*F).as?
+
+$W\fd_poly.obj: fd_poly.c
+  $(CC) -Fa$W\$(*F).as1 -NT_TEXT_POLY -DWINDOWS $(C_ASM) $(C_DEBUG) $(*F).c
+  sed -f data_seg.sed $W\$(*F).as1 >$W\$(*F).asm
+  $(ASM) $W\$(*F).asm,$W\$(*F).obj;
+  del $W\$(*F).as?
+
+$W\sc.obj: sc.c
+  $(CC) -Fa$W\$(*F).as1 -NT_SCAN_T2 -DWINDOWS $(C_ASM) $(C_DEBUG) $(*F).c
+  sed -f data_seg.sed $W\$(*F).as1 >$W\$(*F).asm
+  $(ASM) $W\$(*F).asm,$W\$(*F).obj;
+  del $W\$(*F).as?
+
+$W\fd_fnt.obj: fd_fnt.c
+  $(CC) -Fa$W\$(*F).as1 -NT_FD_FNT  -DWINDOWS $(C_ASM) $(C_DEBUG) $(*F).c
+  sed -f data_seg.sed $W\$(*F).as1 >$W\$(*F).asm
+  $(ASM) $W\$(*F).asm,$W\$(*F).obj;
+  del $W\$(*F).as?
+
+$W\fd_mac.obj: fd_mac.c
+  $(CC) -Fa$W\$(*F).as1 -NT_FD_MAC  -DWINDOWS $(C_ASM) $(C_DEBUG) $(*F).c
+  sed -f data_seg.sed $W\$(*F).as1 >$W\$(*F).asm
+  $(ASM) $W\$(*F).asm,$W\$(*F).obj;
+  del $W\$(*F).as?
+
+{}.asm{$W}.obj:
+  $(ASM6)  -c -DWINDOWS $(MASM_OPTION) $(C_ASM) $(C_DEBUG) -Fo$W\$(*F).obj $(*F).asm
+
+$W\t2_win.lib: $(OBJWIN_LIST) $W\vdmx.obj $(LIBWIN)
+  -del $W\t2_win.lib
+  lib @<<
+$@ $(LIBWIN) $(OBJWIN_LIST:W\=+W\);
+<<
+
+t2.dll: $W\t2_win.lib $W\fdinit.obj $W\t2_win.lib
+  $(LINK) @<<
+/NON /DOS /MAP /FAR /NOD $W\fdinit.obj ,t2.dll/A:16,,$W\t2_win.lib ..\lib\slibw.lib,fdwin.def
+<<
+  rc t2.dll
+  mapsym t2
+  copy $W\t2_win.lib ..
+

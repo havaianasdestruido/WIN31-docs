@@ -1,0 +1,9 @@
+/* Version Stamping */
+#include "symbolb.rcv"
+
+1 FONT SYMB08.FNT
+2 FONT SYMB10.FNT
+3 FONT SYMB12.FNT
+4 FONT SYMB14.FNT
+5 FONT SYMB18.FNT
+6 FONT SYMB24.FNT

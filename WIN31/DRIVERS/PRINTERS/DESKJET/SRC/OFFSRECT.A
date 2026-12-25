@@ -1,0 +1,88 @@
+;
+;       File:   offsrect.a
+;
+;  $Revision:   1.1  $
+;
+;      $Date:   24 Feb 1989 17:09:50  $
+;
+;    $Author:   steved  $
+;
+;   $Logfile:   P:/deskjet/src/vcs/offsrect.a_v  $
+;
+;       $Log:   P:/deskjet/src/vcs/offsrect.a_v  $
+;  
+;     Rev 1.1   24 Feb 1989 17:09:50   steved
+;  
+;  	Changed include statements to specify filenames only.
+;  
+;     Rev 1.0   18 Feb 1989 18:21:10   steved
+;  
+;  	This is the A.01.01 release of the DeskJet driver.  This
+;  	will be the starting point for the DeskJet PLUS driver.
+;
+
+
+;***************************************************************************
+;                                                                          *
+;   Copyright (C) 1984 by Microsoft Inc.                                   *
+;                                                                          *
+;***************************************************************************
+
+        title   Offset Clip Rect
+        %out    offsrect
+        page    ,132
+
+
+
+incDevice = 1
+
+
+		.xlist
+?win=1		;compile with windows epilog/prolog
+?plm=1		;we're playing the pascal calling sequence game
+
+		include cmacros.inc
+		include gdidefs.inc
+		.list
+
+sBegin  code
+
+assumes cs,code
+
+;       return:  (ax) > 0 if the resulting rectangle is not empty
+
+cProc   OffsetClipRect,<FAR,PUBLIC>
+        ParmD       lpRect
+        ParmW       Xoffset
+        ParmW       Yoffset
+
+cBegin
+        push        ds
+        lds         bx,lpRect           ;load rectangle
+        mov         cx,Xoffset
+        mov         dx,Yoffset
+        xor         ax,ax
+
+        sub         left[bx],cx
+        jns         shift1
+        mov         left[bx],ax
+shift1:
+        sub         top[bx],dx
+        jns         shift2
+        mov         top[bx],ax
+
+shift2:
+        mov         ax,right[bx]
+        sub         ax,cx
+        mov         right[bx],ax
+        sub         ax,left[bx]
+        jle         done
+        sub         bottom[bx],dx
+        mov         ax,bottom[bx]
+        sub         ax,top[bx]
+done:
+        pop         ds
+cEnd    OffsetRect
+
+sEnd    code
+end

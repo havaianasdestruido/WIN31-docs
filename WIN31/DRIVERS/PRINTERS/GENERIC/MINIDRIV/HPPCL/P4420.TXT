@@ -1,0 +1,28 @@
+
+-Used Panasonic superset command "\x1B\x1B1;" before regular Century 
+ select command because inserting a font card disables Century as a 
+ resident font. Note: In the manual the command is "\x1B\x1B1;" but 
+ the semi-colon seems to be redundant and is printed when included.
+
+-Added new fontcart structures for all cartridges. HP PFMs were used 
+ where possible. In some cases these were duplicated and Helv facename 
+ changed to Swiss; Times Roman to Dutch. In these cases no other changes 
+ were made.  For the P471 cartridge new pfms were created which 
+ presently use no CTT.  Characters above 127 are undefined. New PFMs 
+ were also created for the additional resident courier fonts and the 
+ resident century fonts. All new and corresponding pfms have been 
+ detailed on HPNEWPFM.XLS.
+
+-Other than the font cart and Model data, no new structures were necessary.
+ The P4420 is a faithful Laserjet Series II clone.
+
+-Manual mentions duplexing, but this is not a genuine feature. It is 
+ possible as purely manually.
+
+-Font card booklets suggest that all fonts are rotatable. This is only true
+ for the HP equivalent fonts that are rotatable.
+ 
+-Panansonic say that there are no limits on the number of fonts per page 
+ unlike the laserjet series II. This seems to be the case.
+
+

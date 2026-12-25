@@ -1,0 +1,12 @@
+[options]
+CONTENTS=hlpidx_idx_tty
+TITLE=Printer Driver Help
+compress=TRUE
+
+[files]
+tty.rtf
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+

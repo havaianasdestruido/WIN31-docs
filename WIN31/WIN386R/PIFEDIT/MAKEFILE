@@ -1,0 +1,109 @@
+# International mods
+# NOTE; INTL_SRC, INTL_EXE and  LANG  are macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\WIN386\PIFEDIT
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+ROOT    = ..
+
+ID      = $(ROOT)\include
+LIBID   = $(ROOT)\lib
+TOOLS   = $(ROOT)\tools
+
+#******************************************************************************
+#       R U L E S   and   M A C R O S
+#******************************************************************************
+.SUFFIXES:
+.SUFFIXES:      .c .asm .obj .lst .def .lnk .lrf .exe .com .grb .res .rc
+
+#       Definitions for assembler
+AS              = $(TOOLS)\masm5
+AFLAGS          = /t /DDEBUG /W2
+AINC            = /I.\ /I$(ID)
+
+#       Defines for C Compiler
+C       = $(TOOLS)\cl
+CFLAGS  = /c /Asnd /Gw /G2 /Gc /Gs /W4 /Ot /Zp
+CINC    = /X /I.\ /I$(ID)
+
+#       Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+#       Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#       Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#
+#  Standard inference rules
+#
+.asm.obj:
+	$(AS) $(AFLAGS) $(AINC) $*.asm;
+
+.asm.lst:
+	$(AS) /l /n $(AFLAGS) $(AINC) $*.asm;
+
+.rc.res:
+	$(RCOMP) /X /I$(ID) /r $*.rc
+
+.c.obj:
+	$(C) $(CFLAGS) $(CINC) $*.c
+
+.c.cod:
+	$(C) $(CFLAGS) $(CINC) /Fc $*;
+
+#******************************************************************************
+#       List of object files required
+#******************************************************************************
+
+PIFEDITOBJ = pif.obj pifsubs.obj pif.def pifasm.obj
+
+# International mods
+!IFNDEF LANG
+all: pifedit.exe
+!ELSE
+all: pifedit.$(LANG)
+!ENDIF
+
+pifedit.exe: pifedit.res $(TOOLS)\winstub.exe pif.def \
+	     pif.lnk $(PIFEDITOBJ) $(LIBID)\snocrt.lib \
+	     $(LIBID)\commdlg.lib $(LIBID)\libw.lib \
+	     $(LIBID)\slibcew.lib
+    $(WINLINK) @pif.lnk
+    $(MKSYM) pifedit
+   $(RCOMP) pifedit.res
+
+!IFNDEF LANG
+pifedit.rc: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+pifedit.rcv: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+pifedit.res: pifedit.rc pifedit.rcv pifedit.ico pif.h pifhelp.h \
+	     $(ID)\windows.h $(ID)\version.h $(ID)\ver.h $(ID)\common.ver
+
+!ELSE
+pifedit.res:
+    copy $(RES_DIR)\$@
+!ENDIF
+
+pif.obj: pif.c pif.h pifhelp.h $(ID)\windows.h $(ID)\commdlg.h $(ID)\shellapi.h
+
+
+pifsubs.obj: pifsubs.c pif.h pifhelp.h $(ID)\windows.h
+
+
+pifasm.obj: pifasm.asm $(ID)\cmacros.inc
+
+iclean:
+    del *.rc
+    del *.res
+
+pifedit.$(LANG): iclean pifedit.res
+    copy $(EXE_DIR)\pifedit.exe pifedit.$(LANG)
+    $(RCOMP) pifedit.res pifedit.$(LANG)

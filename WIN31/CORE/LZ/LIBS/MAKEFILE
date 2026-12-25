@@ -1,0 +1,186 @@
+########################################################
+# makefile for compression / expansion static libraries
+########################################################
+
+# ASM modules are assembled with the same switches for DOS and Windows.
+# (All ASM .obj files use .obj suffix.)
+
+# C modules are compiled differently for DOS and Windows.
+# (C .obj files for DOS use .obj suffix,
+#  and C .obj files for Windows use .win suffix.)
+
+!ifdef DEBUG
+
+MASMSWITCH  = -Mx -t -Zi -Zd
+CLSWITCHDOS = -c -W3 -Zpd -Ox -G2 -Zi
+CLSWITCHWIN = -c -W3 -AMw -Zpd -Gsw -Ox -G2 -D LZA_DLL -Zi
+
+!else
+
+MASMSWITCH  = -Mx -t
+CLSWITCHDOS = -c -W3 -Zdp -Ox -G2 -Gs
+CLSWITCHWIN = -c -W3 -AMw -Zdp -Gsw -Ox -G2 -D LZA_DLL
+
+!endif
+
+
+ASM_SOURCE  = dosdir.asm
+
+C_SOURCE1   = buffers.c compress.c expand.c
+C_SOURCE2   = header.c init.c lzcommon.c lzcomp.c lzexp.c utils.c
+
+ALL_WIN_OBJ =             dosdir.win buffers.win compress.win expand.win header.win init.win lzcommon.win lzcomp.win lzexp.win utils.win
+ALL_WIN_LIB = winlza.lib +dosdir.win+buffers.win+compress.win+expand.win+header.win+init.win+lzcommon.win+lzcomp.win+lzexp.win+utils.win;
+
+ALL_AS_OBJ  =              dosdir.as buffers.as compress.as expand.as header.as init.as lzcommon.as lzcomp.as lzexp.as utils.as
+ALL_AS_LIB  = doslzas.lib +dosdir.as+buffers.as+compress.as+expand.as+header.as+init.as+lzcommon.as+lzcomp.as+lzexp.as+utils.as;
+
+ALL_AM_OBJ  =              dosdir.am buffers.am compress.am expand.am header.am init.am lzcommon.am lzcomp.am lzexp.am utils.am
+ALL_AM_LIB  = doslzam.lib +dosdir.am+buffers.am+compress.am+expand.am+header.am+init.am+lzcommon.am+lzcomp.am+lzexp.am+utils.am;
+
+ALL_AC_OBJ  =              dosdir.ac buffers.ac compress.ac expand.ac header.ac init.ac lzcommon.ac lzcomp.ac lzexp.ac utils.ac
+ALL_AC_LIB  = doslzac.lib +dosdir.ac+buffers.ac+compress.ac+expand.ac+header.ac+init.ac+lzcommon.ac+lzcomp.ac+lzexp.ac+utils.ac;
+
+ALL_AL_OBJ  =              dosdir.al buffers.al compress.al expand.al header.al init.al lzcommon.al lzcomp.al lzexp.al utils.al
+ALL_AL_LIB  = doslzal.lib +dosdir.al+buffers.al+compress.al+expand.al+header.al+init.al+lzcommon.al+lzcomp.al+lzexp.al+utils.al;
+
+
+##################
+# inference rules
+##################
+
+.asm.win:
+   masm $(MASMSWITCH) -DmemM=1 $*.asm, $*.win;
+
+.asm.as:
+   masm $(MASMSWITCH) -DmemS=1 $*.asm, $*.as;
+
+.asm.am:
+   masm $(MASMSWITCH) -DmemM=1 $*.asm, $*.am;
+
+.asm.ac:
+   masm $(MASMSWITCH) -DmemC=1 $*.asm, $*.ac;
+
+.asm.al:
+   masm $(MASMSWITCH) -DmemL=1 $*.asm, $*.al;
+
+.c.win:
+   cl $(CLSWITCHWIN) -Fo$*.win $*.c
+
+.c.as:
+   cl $(CLSWITCHDOS) -AS -Fo$*.as $*.c
+
+.c.am:
+   cl $(CLSWITCHDOS) -AM -Fo$*.am $*.c
+
+.c.ac:
+   cl $(CLSWITCHDOS) -AC -Fo$*.ac $*.c
+
+.c.al:
+   cl $(CLSWITCHDOS) -AL -Fo$*.al $*.c
+
+
+#################
+# target modules
+#################
+
+target: winlza doslzas doslzam doslzac doslzal
+
+winlza: winlza.lib
+
+doslzas: doslzas.lib
+
+doslzam: doslzam.lib
+
+doslzac: doslzac.lib
+
+doslzal: doslzal.lib
+
+
+####################################
+# build Windows static link library
+####################################
+
+winlza.lib: $(ALL_WIN_OBJ)
+   del winlza.lib
+   lib @<<
+$(ALL_WIN_LIB)
+<<
+
+
+##################################
+# build DOS static link libraries
+##################################
+
+doslzas.lib: $(ALL_AS_OBJ)
+   del doslzas.lib
+   lib @ <<
+$(ALL_AS_LIB)
+<<
+
+doslzam.lib: $(ALL_AM_OBJ)
+   del doslzam.lib
+   lib @ <<
+$(ALL_AM_LIB)
+<<
+
+doslzac.lib: $(ALL_AC_OBJ)
+   del doslzac.lib
+   lib @ <<
+$(ALL_AC_LIB)
+<<
+
+doslzal.lib: $(ALL_AL_OBJ)
+   del doslzal.lib
+   lib @ <<
+$(ALL_AL_LIB)
+<<
+
+
+#########################
+# automatic dependencies
+#########################
+
+depend:
+   del makefile.old
+   rename makefile makefile.old
+   sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+   echo # START Dependencies >> makefile
+   includes -swin -sas -sam -lac -lal $(ASM_SOURCE) >> makefile
+   includes -swin -sas -sam -lac -lal $(C_SOURCE1)  >> makefile
+   includes -swin -sas -sam -lac -lal $(C_SOURCE2)  >> makefile
+	echo # END Dependencies >> makefile
+   del makefile.old
+
+
+# START Dependencies 
+dosdir.win dosdir.as dosdir.am dosdir.ac dosdir.al: dosdir.asm
+
+buffers.win buffers.as buffers.am buffers.ac buffers.al: buffers.c buffers.h \
+	common.h translat.h
+
+compress.win compress.as compress.am compress.ac compress.al: compress.c \
+	buffers.h common.h header.h lzcommon.h translat.h
+
+expand.win expand.as expand.am expand.ac expand.al: expand.c buffers.h \
+	common.h header.h lzcommon.h translat.h
+
+header.win header.as header.am header.ac header.al: header.c buffers.h \
+	common.h header.h translat.h
+
+init.win init.as init.am init.ac init.al: init.c buffers.h common.h \
+	lzcommon.h translat.h
+
+lzcommon.win lzcommon.as lzcommon.am lzcommon.ac lzcommon.al: lzcommon.c \
+	buffers.h common.h lzcommon.h translat.h
+
+lzcomp.win lzcomp.as lzcomp.am lzcomp.ac lzcomp.al: lzcomp.c buffers.h \
+	common.h header.h translat.h
+
+lzexp.win lzexp.as lzexp.am lzexp.ac lzexp.al: lzexp.c buffers.h common.h \
+	header.h translat.h
+
+utils.win utils.as utils.am utils.ac utils.al: utils.c common.h translat.h
+
+# END Dependencies 
+

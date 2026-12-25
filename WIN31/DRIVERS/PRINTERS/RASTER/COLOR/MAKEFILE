@@ -1,0 +1,59 @@
+OPT =
+INCS = -I.\
+
+#   Define the default inference rules
+
+.asm.obj:
+        masm $(INCS) -v -n $(OPT) $*;
+
+target:  dmcolor.lib
+
+
+#   Define the dependencies
+
+drawmode.obj:	drawmode.asm
+
+hidither.obj:	hidither.asm
+
+chkstk.obj:	chkstk.asm
+
+robject.obj:	robject.asm
+
+enum.obj:	enum.asm
+
+colorinf.obj:	colorinf.asm
+
+pixel.obj:	pixel.asm
+
+bitblt.obj:	bitblt.asm bitblteq.inc
+
+#strblt.obj:	 strblt.asm
+
+#strblt2.obj:	strblt2.asm
+
+rlstrblt.obj:	rlstrblt.asm
+
+rlbldstr.obj: 	rlbldstr.asm
+
+realpro.obj:	realpro.asm
+
+pmstrblt.obj:	pmstrblt.asm
+
+pmbldstr.obj: 	pmbldstr.asm
+
+pmpro.obj:	pmpro.asm
+
+output.obj:	output.asm
+
+scanlr.obj:	scanlr.asm
+
+color.obj:	color.asm
+
+dmcolor.lib:	drawmode.obj hidither.obj chkstk.obj robject.obj enum.obj \
+		colorinf.obj pixel.obj bitblt.obj output.obj scanlr.obj \
+		color.obj rlstrblt.obj rlbldstr.obj realpro.obj \
+                pmstrblt.obj pmbldstr.obj pmpro.obj
+		command /c del dmcolor.lib
+		lib @dmcolor
+		implib temp.lib gdi.def
+		lib dmcolor +temp.lib;

@@ -1,0 +1,115 @@
+LIBRARY LBPIII
+DESCRIPTION 'DDRV Canon LBP III,Canon LBP 4:100,300,300'
+EXETYPE WINDOWS
+
+CODE MOVEABLE DISCARDABLE LOADONCALL
+DATA FIXED SINGLE PRELOAD
+
+SEGMENTS
+    _TEXT       MOVEABLE DISCARDABLE LOADONCALL
+	_DUMP9      MOVEABLE DISCARDABLE LOADONCALL
+	_INIT       MOVEABLE DISCARDABLE PRELOAD
+
+HEAPSIZE    2048        ; Must be non-zero to use Local memory manager
+
+EXPORTS
+    Bitblt              @1
+    ColorInfo           @2
+    Control             @3
+    Disable             @4
+    Enable              @5
+    EnumDFonts          @6
+    EnumObj             @7
+    Output              @8
+    Pixel               @9
+    RealizeObject       @10
+    StrBlt              @11
+    ScanLR              @12
+    DeviceMode          @13
+	ExtTextOut          @14
+	GetCharWidth        @15
+	DeviceBitmap        @16
+	FastBorder          @17
+	SetAttribute        @18
+	DIBtoDevice         @21
+	StretchDIB          @28
+	ExtDeviceMode       @90
+	DeviceCapabilities  @91
+
+;   ch_line_out           @200
+;   myWrite               @201
+;   XMoveto               @202
+;   YMoveto               @203
+;   XYMoveto              @204
+;   SelectColor           @205
+;   fake                  @206
+;   myWriteSpool          @207
+;   itoa                  @210
+;   SetUniDir             @211
+;   _SendCommand          @212
+   DownloadFont          @213
+;   Scale                 @214
+;   chStrBlt              @215
+;   char_out              @216
+;   StartStyle            @217
+;   EndStyle              @218
+;   DeltaX                @219
+;   SetCharExtra          @220
+;   InsertString          @221
+;   TextXYadjust          @222
+   SelectFont            @223
+   InitDoc               @224
+   InitPage              @225
+;   EndDoc                @226
+;   EndPage               @227
+   Dump                  @228
+;   MakeExtFontInfo       @229
+;   FontOK                @230
+   ScaleWidths           @231
+   SelectTextColor       @285
+
+;    SelectTTFont        @289
+;    DownloadCharacter   @290
+
+
+IMPORTS
+   GdBitBlt         = gendrv.1
+   GdColorInfo      = gendrv.2
+   GdControl        = gendrv.3
+   GdDisable        = gendrv.4
+   GdEnable         = gendrv.5
+   GdEnumDFonts     = gendrv.6
+   GdEnumObj        = gendrv.7
+   GdOutput         = gendrv.8
+   GdPixel          = gendrv.9
+   GdRealizeObject  = gendrv.10
+   GdStrBlt         = gendrv.11
+   GdScanLR         = gendrv.12
+   GDDeviceMode     = gendrv.13
+   GDExtTextOut     = gendrv.14
+   GdGetCharWidth   = gendrv.15
+   GdDIBtoDevice    = gendrv.21
+   GdStretchDIB     = gendrv.28
+
+   GdExtDeviceMode  = gendrv.90
+   GdDeviceCapabilities = gendrv.91
+
+   myWrite          = gendrv.201
+   XMoveto          = gendrv.202
+   YMoveto          = gendrv.203
+   XYMoveto         = gendrv.204
+;   SelectColor      = gendrv.205
+   myWriteSpool     = gendrv.207
+   itoa             = gendrv.210
+   _SendCommand     = gendrv.212
+;   DownloadFont     = gendrv.213
+   Scale            = gendrv.214
+
+
+	EngineEnumerateFont            = GDI.500
+	EngineDeleteFont               = GDI.501
+	EngineRealizeFont              = GDI.502
+	EngineGetCharWidth             = GDI.503
+	EngineSetFontContext           = GDI.504
+	EngineGetGlyphBmp              = GDI.505
+

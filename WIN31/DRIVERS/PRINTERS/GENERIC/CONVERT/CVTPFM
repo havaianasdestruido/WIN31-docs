@@ -1,0 +1,6 @@
+cvtpfm.obj:   cvtpfm.c  
+	cl -c -Od -Zip cvtpfm.c
+
+cvtpfm.exe:   cvtpfm.obj  
+        link cvtpfm.obj,,,slibce /CO;
+

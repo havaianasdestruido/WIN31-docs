@@ -1,0 +1,11 @@
+RES_DIR=$(INTL_SRC)\$(LANG)\drivers\printers\hpplot
+
+target: hpplot.drv
+
+hpplot.res:
+     copy $(RES_DIR)\hpplot.res
+
+hpplot.drv: hpplot.res
+     copy $(INTL_EXE)\hpplot.drv hpplot.$(LANG)
+     rc hpplot.res hpplot.$(LANG)
+     del hpplot.res

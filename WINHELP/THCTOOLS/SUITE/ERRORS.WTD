@@ -1,0 +1,9 @@
+on error goto errorhandler
+goto skiperror
+errorhandler:
+ print "Error in VLog:";err
+ print "On line#     :";erl
+ pause "Err: " + Str$(err) + " Erl: " + Str$(erl) + " ENDING SCRIPT"
+ resume next
+
+skiperror:

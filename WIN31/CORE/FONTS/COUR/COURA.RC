@@ -1,0 +1,6 @@
+/* Version Stamping */
+#include "coura.rcv"
+
+4  FONT coura06.fnt
+5  FONT coura07.fnt
+6  FONT coura08.fnt

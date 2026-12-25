@@ -1,0 +1,145 @@
+STRINGTABLE
+BEGIN
+	IDS_TXT_DATABASE,	"wintutor.dat"				   // filename of the database
+	IDS_EXIT_BUTTON,	"Exit"
+
+// Error messages -- these string MUST remain in the resource file rather
+// then in wintutor.dat
+
+	IDS_ENTER_TO_EXIT,		"\n\nPress the ENTER key to exit."
+	IDS_FATAL_ERROR,		"An internal error has occurred. The Tutorial will now close."
+	IDS_INSUFICIENT_RESOURCES,	"Insufficient System Resources. Close one or more Windows applications and try again."
+	IDS_CANT_OPEN_DATABASE, 	"The WINTUTOR.DAT file cannot be opened. Either the file has been deleted, or it is not in the same directory as the Tutorial."
+	IDS_INSUFFICIENT_MEMORY,
+ "There is not enough memory to run the Tutorial. Try closing one or more applications, and then try starting the Tutorial again.\n\nIf you aren't running any other applications, see the Troubleshooting chapter in Getting Started."
+
+	/*
+	   The following are the keys that must be pressed that correspond
+	   to the various queries:
+
+		R - Right hand		   (IDH_MOUSE_INTRO3)
+		L - Left hand		   (IDH_MOUSE_INTRO3)
+		W - Windows Basics Lessons (IDH_TUTORIAL_BEGIN)
+		M - Mouse lessons	   (IDH_TUTORIAL_BEGIN)
+		Y - Yes 		   (IDH_QUERY_EXIT_KEY)
+
+	   Translation of the keys to other languages should match the text.
+	   For example, Y would be changed to O in french (Oui instead of
+	   Yes). They keys MUST remain in the order presented here.
+
+	   There can be NO identical keys -- they all must be unique.
+
+	   Note that there is no key for No, even though we tell them in
+	   the text that they can press N for no. In fact, the user can press
+	   any key to signify no.
+
+	*/
+
+	IDS_KEYS,   "RLWMY"
+
+#ifndef RELEASE
+	IDS_REQUESTED_FILE_SIZE, "Invalid Advisor request"
+#endif
+
+	// Write menu
+
+	IDS_MENU_EDIT,		"&Edit"
+	IDS_MENU_CHARACTER,	"&Character"
+	IDS_MENU_PARAGRAPH,	"&Paragraph"
+
+	// Progman menu
+
+	IDS_MENU_FILE,		"&File"
+	IDS_MENU_OPTIONS,	"&Options"
+	IDS_MENU_WINDOW,	"&Window"
+
+	IDS_MENU_HELP,		"&Help"
+
+	// Dialog control strings -- must not exceed MAX_GROUP_TITLE
+
+	IDS_RADIO_TITLE,	"Sundae"
+	IDS_CALORIES,		"Calories"
+	IDS_COMBO_TITLE,	"Flavor"
+	IDS_CHECK_TITLE,	"Toppings"
+	IDS_SPIN_BUTTON_TITLE,	"Amount"
+
+	// List-box strings
+
+	IDS_LB_STRING1, 	"Vanilla"
+	IDS_LB_STRING2, 	"Chocolate"
+	IDS_LB_STRING3, 	"Strawberry"
+	IDS_LB_STRING4, 	"Coffee"
+	IDS_LB_STRING5, 	"Pistachio"
+	IDS_LB_STRING6, 	"Banana"
+	IDS_LB_STRING7, 	"Mint"
+	IDS_LB_STRING8, 	"Lemon"
+	IDS_LB_STRING9, 	"Blueberry"
+	IDS_LB_STRING10,	"Peach"
+	IDS_LB_STRING11,	"Coconut"
+	IDS_LB_STRING12,	"Maple"
+
+	IDS_SCOOPS,		"Scoops"
+
+	IDS_MAIN_GROUP_TITLE,	"Main"	       // Progman main group title
+	IDS_ACC_GROUP_TITLE,	"Accessories"  // Progman Accesories group title
+
+	IDS_CALC,		"Calculator"   // Calculator title
+	IDS_CLOCK,		"Clock"        // Clock title
+	IDS_CALENDAR,		"Calendar"     // Calendar title
+	IDS_WRITE_TITLE,	"Write"        // Write title
+	IDS_OPEN_DLG_TITLE,	"Open"	       // Open dialog box title
+	IDS_COLON_SEPARATOR,	": "	       // Write: filename
+
+	IDS_WINDOWS_SECTION,	"windows"	   // name of [windows] section in win.ini
+	IDS_DBL_CLICK_SPEED,	"DoubleClickSpeed" // name of double-click speed in win.ini
+
+	// Filenames that appear in Open Dialog box
+
+	IDS_FILENAME1,		"chocolat.wri"
+	IDS_FILENAME2,		"strawber.wri"
+	IDS_FILENAME3,		"vanilla.wri"
+
+	// Button text strings
+
+	IDS_NAV_BACK,		"<<"
+	IDS_NAV_MENU,		"Contents"
+	IDS_NAV_FORWARD,	">>"
+
+	IDS_BTN_TEACH,		"Hint"
+	IDS_BTN_CONTINUE,	"Continue"
+	IDS_BTN_INSTRUCTIONS,	"Instructions"
+	IDS_BTN_DEMO,		"Demo"
+
+	// Font face names
+
+	IDS_HELV,		"Helv"			// regular text
+	IDS_TMS_RMN,		"Times New Roman"	// leading letter
+#ifndef RELEASE
+	IDS_ARIAL,		"Arial" 		// true-type font
+#endif
+
+	// Template for determining width of left item in numbered list
+
+	IDS_NLIST_TEMPLATE,	"333"
+END
+
+IDPGM_PROGMANMENU MENU
+BEGIN
+    POPUP	"&File"
+    BEGIN
+	    MENUITEM	SEPARATOR
+    END
+END
+
+IDM_WRITEMENU MENU
+BEGIN
+    POPUP	"&File"
+	BEGIN
+	    MENUITEM "&New",		 IDM_INVALID
+	    MENUITEM "&Open...",	 IDM_OPEN
+	    MENUITEM "&Save",		 IDM_INVALID
+	    MENUITEM "Save &As...",	 IDM_INVALID
+	    MENUITEM SEPARATOR
+	    MENUITEM "E&xit",		 IDM_INVALID
+	END
+END

@@ -1,0 +1,121 @@
+#******************************************************************************
+#       title   MAKEFILE - VMDOSAPP fonts
+#******************************************************************************
+#
+#   (C) Copyright MICROSOFT Corp. 1986
+#
+#   Title:    SkyCap
+#
+#   Module:   MAKEFILE for VMDOSAPP fonts
+#
+#   Version:  1.00
+#
+#   Date:     Sept 23, 1987
+#
+#   Author:
+#
+#******************************************************************************
+#
+#   Change log:
+#
+#     DATE    REVISION                  DESCRIPTION
+#   --------  --------  -------------------------------------------------------
+#
+#******************************************************************************
+#
+#   Functional Description:
+#
+#   This file assembles and links VMDOSAPP fonts
+#
+#******************************************************************************
+
+#******************************************************************************
+#       paths
+#******************************************************************************
+ROOT	= ..\..
+
+all: FONTWOA FONT850
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+#******************************************************************************
+#       R U L E S   and   M A C R O S
+#******************************************************************************
+.SUFFIXES:
+.SUFFIXES:      .asm .obj .lst .def .lnk .exe .com .grb .res .rc .rcv .fnt .fon
+
+#  Tool definitions
+FONTLINK = $(TOOLS)\link4
+RCOMP = $(TOOLS)\rc
+ASM = $(TOOLS)\masm5
+
+RCINC = -X -I$(ROOT)\include
+
+VER = $(ROOT)\include\version.h \
+      $(ROOT)\include\ver.h \
+      $(ROOT)\include\common.ver
+
+#******************************************************************************
+#       FONT targets
+#******************************************************************************
+
+FONTWOA: CGA40WOA.FON CGA80WOA.FON EGA40WOA.FON EGA80WOA.FON HERCWOA.FON
+
+FONT850: CGA40850.FON CGA80850.FON EGA40850.FON EGA80850.FON HERC850.FON
+
+
+CGA40WOA.FON: CGA16.FNT fonts.obj cga40.def cga40.lnk cga40.rc cga40woa.rcv \
+	      $(VER)
+	$(FONTLINK) @cga40.lnk
+	$(RCOMP) $(RCINC) /3 cga40.rc CGA40WOA.FON
+
+CGA80WOA.FON: CGA08.FNT fonts.obj cga80.def cga80.lnk cga80.rc cga80woa.rcv \
+	      $(VER)
+	$(FONTLINK) @cga80.lnk
+	$(RCOMP) $(RCINC) /3 cga80.rc CGA80WOA.FON
+
+EGA40WOA.FON: EGA24.FNT fonts.obj ega40.def ega40.lnk ega40.rc ega40woa.rcv \
+	      $(VER)
+	$(FONTLINK) @ega40.lnk
+	$(RCOMP) $(RCINC) /3 ega40.rc EGA40WOA.FON
+
+EGA80WOA.FON: EGA12.FNT fonts.obj ega80.def ega80.lnk ega80.rc ega80woa.rcv \
+	      $(VER)
+	$(FONTLINK) @ega80.lnk
+	$(RCOMP) $(RCINC) /3 ega80.rc EGA80WOA.FON
+
+HERCWOA.FON: HERC.FNT fonts.obj herc.def herc.lnk herc.rc hercwoa.rcv \
+	      $(VER)
+	$(FONTLINK) @herc.lnk
+	$(RCOMP) $(RCINC) /3 herc.rc HERCWOA.fon
+
+
+CGA40850.FON: CGA16850.FNT fonts.obj cga40850.def cga40850.lnk cga40850.rc cga40850.rcv \
+	      $(VER)
+	$(FONTLINK) @cga40850.lnk
+	$(RCOMP) $(RCINC) /3 cga40850.rc CGA40850.FON
+
+CGA80850.FON: CGA08850.FNT fonts.obj cga80850.def cga80850.lnk cga80850.rc cga80850.rcv \
+	      $(VER)
+	$(FONTLINK) @cga80850.lnk
+	$(RCOMP) $(RCINC) /3 cga80850.rc CGA80850.FON
+
+EGA40850.FON: EGA24850.FNT fonts.obj ega40850.def ega40850.lnk ega40850.rc ega40850.rcv \
+	      $(VER)
+	$(FONTLINK) @ega40850.lnk
+	$(RCOMP) $(RCINC) /3 ega40850.rc EGA40850.FON
+
+EGA80850.FON: EGA12850.FNT fonts.obj ega80850.def ega80850.lnk ega80850.rc ega80850.rcv \
+	      $(VER)
+	$(FONTLINK) @ega80850.lnk
+	$(RCOMP) $(RCINC) /3 ega80850.rc EGA80850.FON
+
+HERC850.FON: HERC850.FNT fonts.obj herc850.def herc850.lnk herc850.rc herc850.rcv \
+	      $(VER)
+	$(FONTLINK) @herc850.lnk
+	$(RCOMP) $(RCINC) /3 herc850.rc HERC850.fon
+
+
+fonts.obj: fonts.asm $(ROOT)\include\cmacros.inc
+	$(ASM) $(INC) fonts.asm;

@@ -1,0 +1,11 @@
+all: msnet dec
+
+msnet:
+        cd msnet
+        $(MAKE)
+        cd ..
+
+dec:
+        cd dec\pcsa
+        $(MAKE) /f pcsa
+        cd ..

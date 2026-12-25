@@ -1,0 +1,70 @@
+#--------------------------------------------------------------------------#
+#  MS-Windows Driver        Copyright (c) 1989, 1991 Texas Instruments Inc #
+#--------------------------------------------------------------------------#
+#  TIGAWIN.RLM make file. Requires the TI make utility.                    #
+#									                                       #
+#  J.G.Littleton - 09/16/91                                                #
+#--------------------------------------------------------------------------#
+INC=c:\tiga\include
+
+.asm.obj:       
+        gspa $*.asm
+        gspar r winprim.lib $*.obj
+        del $*.obj
+
+.c.obj:
+        gspcl $*.c
+        gspar r winprim.lib $*.obj
+        del $*.obj
+
+ASM = $*.asm $(INC)\gspreg.inc  wingsp.inc
+C =   $*.c   $(INC)\gsptypes.h $(INC)\gspglobs.h $(INC)\gspreg.h
+
+enable.obj(winprim.lib):     $(C)
+mswblit.obj(winprim.lib):    $(ASM)   
+fsrv10.obj(winprim.lib):     $(ASM)   
+fsrv20.obj(winprim.lib):     $(ASM)   
+blmove.obj(winprim.lib):     $(ASM)
+stretch.obj(winprim.lib):    $(ASM)
+bbfrect.obj(winprim.lib):    $(ASM)   
+styloval.obj(winprim.lib):   $(ASM) 
+cursor.obj(winprim.lib):     $(ASM)
+strblt.obj(winprim.lib):     $(ASM)
+cwstrblt.obj(winprim.lib):   $(ASM)
+jfstrblt.obj(winprim.lib):   $(ASM)
+drawline.obj(winprim.lib):   $(ASM)
+fborder.obj(winprim.lib):    $(ASM)
+fontman.obj(winprim.lib):    $(ASM)
+outoval.obj(winprim.lib):    $(ASM)
+outpoly.obj(winprim.lib):    $(ASM)
+fillpoly.obj(winprim.lib):   $(ASM)
+pixel.obj(winprim.lib):      $(ASM)
+polyline.obj(winprim.lib):   $(ASM)
+scanline.obj(winprim.lib):   $(ASM)
+scanlr.obj(winprim.lib):     $(ASM)
+setclip.obj(winprim.lib):    $(ASM)
+stylline.obj(winprim.lib):   $(ASM)
+wdoval.obj(winprim.lib):     $(ASM)
+wfoval.obj(winprim.lib):     $(ASM)
+wpfoval.obj(winprim.lib):    $(ASM)
+srbkgnd.obj(winprim.lib):    $(ASM)
+palmgr.obj(winprim.lib):     $(ASM)
+dibs.obj(winprim.lib):       $(ASM)
+dib2dev.obj(winprim.lib):    $(ASM)
+upcolor.obj(winprim.lib):    $(ASM)
+rgb2phys.obj(winprim.lib):   $(ASM)
+dibsrv.obj(winprim.lib):     $(ASM)
+dib24srv.obj(winprim.lib):   $(ASM)
+rlesrv.obj(winprim.lib):     $(ASM)
+encode.obj(winprim.lib):     $(ASM)
+swizzle.obj(winprim.lib):    $(ASM)
+winerror.obj(winprim.lib):   $(ASM)
+
+.asm.obj:       
+        gspa $*.asm
+
+tigaext.obj:	$(ASM)
+
+tigawin.rlm:	tigaext.obj winprim.lib
+                gsplnk tigawin.cmd
+

@@ -1,0 +1,138 @@
+/* from IBM charset to ANSI */
+unsigned char Trans[] = {
+		    NULL,	 /*  80  */
+		    NULL,	 /*  81  */
+		    NULL,	 /*  82  */
+		    NULL,	 /*  83  */
+		    NULL,	 /*  84  */
+		    NULL,	 /*  85  */
+		    NULL,	 /*  86  */
+		    NULL,	 /*  87  */
+		    NULL,	 /*  88  */
+		    NULL,	 /*  89  */
+		    NULL,	 /*  8a  */
+		    NULL,	 /*  8b  */
+		    NULL,	 /*  8c  */
+		    NULL,	 /*  8d  */
+		    NULL,	 /*  8e  */
+		    NULL,	 /*  8f  */
+
+		    NULL,	 /*  90  */
+		    0x60,	 /*  91  */
+		    0x27,	 /*  92  */
+		    NULL,	 /*  93  */
+		    NULL,	 /*  94  */
+		    NULL,	 /*  95  */
+		    NULL,	 /*  96  */
+		    NULL,	 /*  97  */
+		    NULL,	 /*  98  */
+		    NULL,	 /*  99  */
+		    NULL,	 /*  9a  */
+		    NULL,	 /*  9b  */
+		    NULL,	 /*  9c  */
+		    NULL,	 /*  9d  */
+		    NULL,	 /*  9e  */
+		    NULL,	 /*  9f  */
+
+		    NULL,	 /*  a0  */
+		    0xad,	 /*  a1  */
+		    0x9b,	 /*  a2  */
+		    0x9c,	 /*  a3  */
+		    NULL,	 /*  a4  */
+		    NULL,	 /*  a5  */
+		    NULL,	 /*  a6  */
+		    0x15,	 /*  a7  */
+		    NULL,	 /*  a8  */
+		    NULL,	 /*  a9  */
+		    NULL,	 /*  aa  */
+		    NULL,	 /*  ab  */
+		    NULL,	 /*  ac  */
+		    NULL,	 /*  ad  */
+		    NULL,	 /*  ae  */
+		    NULL,	 /*  af  */
+
+		    0xf8,	 /*  b0  */
+		    NULL,	 /*  b1  */
+		    NULL,	 /*  b2  */
+		    NULL,	 /*  b3  */
+		    NULL,	 /*  b4  */
+		    0xe6,	 /*  b5  */
+		    NULL,	 /*  b6  */
+		    NULL,	 /*  b7  */
+		    NULL,	 /*  b8  */
+		    NULL,	 /*  b9  */
+		    NULL,	 /*  ba  */
+		    NULL,	 /*  bb  */
+		    NULL,	 /*  bc  */
+		    NULL,	 /*  bd  */
+		    NULL,	 /*  be  */
+		    0xa8,	 /*  bf  */
+
+		    'A' ,	 /*  c0  */
+		    'A' ,	 /*  c1  */
+		    'A' ,	 /*  c2  */
+		    0xaa,	 /*  c3  */
+		    0x8e,	 /*  c4  */
+		    0x8F,	 /*  c5  */
+		    NULL,	 /*  c6  */
+		    0x80,	 /*  c7  */
+		    'E' ,	 /*  c8  */
+		    0x90,	 /*  c9  */
+		    'E' ,	 /*  ca  */
+		    'E' ,	 /*  cb  */
+		    'I' ,	 /*  cc  */
+		    'I' ,	 /*  cd  */
+		    'I' ,	 /*  ce  */
+		    'I' ,	 /*  cf  */
+
+		    'D' ,	 /*  d0  */
+		    0xa5,	 /*  d1  */
+		    'O' ,	 /*  d2  */
+		    'O' ,	 /*  d3  */
+		    'O' ,	 /*  d4  */
+		    0xa7,	 /*  d5  */
+		    0x99,	 /*  d6  */
+		    NULL,	 /*  d7  */
+		    NULL,	 /*  d8  */
+		    'U' ,	 /*  d9  */
+		    'U' ,	 /*  da  */
+		    'U' ,	 /*  db  */
+		    0x9a,	 /*  dc  */
+		    'Y' ,	 /*  dd  */
+		    'p' ,	 /*  de  */
+		    0xe1,	 /*  df  */
+
+		    0x85,	 /*  e0  */
+		    0xa0,	 /*  e1  */
+		    0x83,	 /*  e2  */
+		    0xa9,	 /*  e3  */
+		    0x84,	 /*  e4  */
+		    0x86,	 /*  e5  */
+		    NULL,	 /*  e6  */
+		    0x87,	 /*  e7  */
+		    0x8a,	 /*  e8  */
+		    0x82,	 /*  e9  */
+		    0x88,	 /*  ea  */
+		    0x89,	 /*  eb  */
+		    0x8d,	 /*  ec  */
+		    0xa1,	 /*  ed  */
+		    0x8c,	 /*  ee  */
+		    0x8b,	 /*  ef  */
+
+		    NULL,	 /*  f0  */
+		    0xa4,	 /*  f1  */
+		    0x95,	 /*  f2  */
+		    0xa2,	 /*  f3  */
+		    0x93,	 /*  f4  */
+		    0xa6,	 /*  f5  */
+		    0x94,	 /*  f6  */
+		    NULL,	 /*  f7  */
+		    NULL,	 /*  f8  */
+		    0x97,	 /*  f9  */
+		    0xa3,	 /*  fa  */
+		    0x96,	 /*  fb  */
+		    0x81,	 /*  fc  */
+		    'y' ,	 /*  fd  */
+		    'p' ,	 /*  fe  */
+		    0x98};	 /*  ff  */
+

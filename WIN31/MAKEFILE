@@ -1,0 +1,60 @@
+MIGDRIVE=D:
+!IFNDEF PROJDRIVE
+PROJDRIVE=D:
+!ENDIF
+
+# This is a special MAKEFILE used for the win386 and external stuff.
+# Win386 is a special case project that requires this makefile to be
+# outside the project itself. This is because win386 is made up of
+# numerous projects all under the alias win386. Be carefull when dealing
+# with this project it is Bogus.
+
+# The external components are also built/migrated from this makefile.
+
+all: external win386
+
+############################### WIN386 STUFF
+win386: pifedit winmem32 cpwin386 win386r win386d
+
+
+pifedit:
+        $(PROJDRIVE)
+        cd \win31\win386r\pifedit
+        $(MAKE) PROJDRIVE=$(PROJDRIVE)
+        cd \win31
+        $(MIGDRIVE)
+
+winmem32:
+        $(PROJDRIVE)
+        cd \win31\win386r\winmem32
+        $(MAKE) PROJDRIVE=$(PROJDRIVE)
+        cd \win31
+        $(MIGDRIVE)
+
+
+cpwin386:
+        $(PROJDRIVE)
+        cd \win31\win386r\w386cpl
+        $(MAKE) PROJDRIVE=$(PROJDRIVE)
+        cd \win31
+        $(MIGDRIVE)
+
+win386r:
+        $(PROJDRIVE)
+        cd \win31\win386r\tools
+        -ssync -v
+        cd \win31\win386r
+        $(MAKE) RETAIL=1 PROJDRIVE=$(PROJDRIVE) migrate
+        cd \win31
+        $(MIGDRIVE)
+
+
+win386d:
+        $(PROJDRIVE)
+        cd \win31\win386d\tools
+        -ssync -v
+        cd \win31\win386d
+        $(MAKE) PROJDRIVE=$(PROJDRIVE) migrate
+        cd \win31
+        $(MIGDRIVE)
+

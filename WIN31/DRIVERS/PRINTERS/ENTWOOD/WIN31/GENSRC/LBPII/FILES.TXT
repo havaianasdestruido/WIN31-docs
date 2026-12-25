@@ -1,0 +1,47 @@
+I have separated the text routines into approximatly one routine per
+file. This is because we will want to put many of these routine in
+separate code segments. Some routines run at different times than
+others, for example ch_line_out does not run at the same time as
+str_out so they do not have to be in memory at the same time (unless
+two instances of the driver are running). So they should be in different
+segments. Some routines are not used at all for certain printers, for
+example ch_line_out is not used by page printers so it should be in a
+separate segment. There will be multiple versions of some of the routines
+such as char_out because there is so much difference between printers. If
+each version is small enough, they can all be in one segment. However, if
+the total size of all versions of a routine is larger than 1K then they
+should probably be separated into groups of less than 1K each since only
+one version is needed at a time. As we figure out which routine are
+going in which segments, some of these files can be combined into larger
+files, but that should be towards the end of the driver development.
+For now it is better to have many small files even though it will take
+longer to compile.
+
+The segments will be marked MOVEABLE DISCARDABLE LOADONCALL so they will
+only be loaded when they are called.
+
+Contents of code files
+
+file            routines
+------------------------------
+
+CHSTRBLT.C      chStrBlt
+
+STROUT.C        str_out
+
+STYLE.C         StartStyle
+				EndStyle
+
+CHAROUT.C       char_out
+				CheckChar       replaces CheckString
+
+CHSETUP.C       chSetup         new: called from beginning of
+									chStrBlt for printer specific
+									things
+
+DELTAX.C        DeltaX          new: relative x move
+
+INSERTST.C      InsertString
+				myAlloc
+
+LINEOUT.C       ch_line_out

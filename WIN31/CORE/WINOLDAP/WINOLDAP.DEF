@@ -1,0 +1,27 @@
+NAME    WINOLDAP
+
+DESCRIPTION 'Microsoft Windows Old Application Support Module (3.10)'
+EXETYPE WINDOWS
+DATA    MULTIPLE FIXED
+
+SEGMENTS
+    _TEXT	PRELOAD FIXED SHARED
+    _WOASWAPSEG PRELOAD FIXED SHARED
+    _WOARLMSEG	PRELOAD FIXED SHARED
+
+HEAPSIZE     800
+STACKSIZE   4608
+
+EXPORTS
+   WNDPROC      @1
+   DIALOGPROC	@2
+
+IMPORTS
+   InquireSystem 	   	=	SYSTEM.1
+   IniCom	    		=	COMM.1
+   IsWinoldapTask		=	KERNEL.158
+   __WINFLAGS		    	=   	KERNEL.178
+   __0000h		    	=   	KERNEL.183
+   --F000h			=       KERNEL.194
+   SuspendOpenCommPorts		=	COMM.17
+   ReactivateOpenCommPorts	=	COMM.18

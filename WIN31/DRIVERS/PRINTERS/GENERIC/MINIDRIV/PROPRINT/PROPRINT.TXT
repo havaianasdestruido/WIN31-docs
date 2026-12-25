@@ -1,0 +1,108 @@
+IBM Proprinter II
+
+Master Units
+240x438 -- 438 is LCM of 144 and smallest y move (1/216")
+Text Line Spacing: 72dpi
+Graphics Line Spacing: n/216, n=0-255
+
+Graphics Resolution
+60x72
+120x72
+240x144
+
+Double high printing not available on Proprinter II.
+
+No horizontal cursor movement was found in original manual. The 
+horizontal moves are accomplished by using either 10cpi spaces or
+graphics null bits.
+
+There are two types of models.  The standard and XL models.  The 
+difference is that the XL are the wide carriage models.
+
+Paper Information:  (All dimensions in master units.)
+All models can be fed by either a tractor feed or cut sheet feed.
+
+Standard Models
+
+Left Margin = 75
+PhysWidth = 2640.
+Num of fonts = -1, no limit.
+Default Font
+Width=72
+Height = 30
+Cut Form paper width 3-11" (720-2640 MU)
+length 3-11.
+Continous paper width 3 - 11"  (720 - 2640 MU)
+Min length = 1"  (240MU)
+
+XL models
+
+Left Margin = 75
+PhysWidth = 3960.
+Num of fonts = -1, no limit.
+Default Font
+Width=72
+Height = 30
+Cut Form paper width 3-11" (720-3960 MU)
+length 3-11.
+Continous paper width 3 - 11"  (720 - 3960 MU)
+Min length = 1"  (240MU)
+
+
+(Remove redundant paper sizes & manual feed papersource.)
+
+Old driver had a .5 inch unprintable region at top of page.  This
+was not because of physical limitations of printer, but because the
+driver developer accounted for aligning top of paper with the top of the
+scroll bar.  If top of paper is aligned with top of print head, there is
+no unprintable top margin.  The user will have to experiment to find the
+exact position, because there is no mark to indicate when the top of the
+form is at the top of the printhead.
+
+
+PAGE CONTROL:
+
+Begin Page command.
+
+This command was copied from the old driver mainly because it works.
+Several modifications were tried, but these mods introduced an offset to
+the Begin Doc Y origin.  As a result, if several pages are printed 
+sequentially, the top of the page creeps.
+
+Abort command:
+
+This command resets the printer to the default factory settings.
+ESC [ K 01 00 04
+
+CURSOR MOVES
+
+No X-move command exists for these printers.
+
+FONT SIMULATION
+
+The printer has commands for Boldface, Italics (III & III XL only)
+Underline and Strikethrough.  To do Boldface and Italics, the printer must
+be in the Draft quality mode.  For this reason, and ESC I 1 is sent
+before the Boldface and Italics commands.  The ESC I 1 sets the printer 
+to the Draft quality text mode.
+
+The printer is set for IBM Code Page 437, and the CTT uses the default
+translation table to translate to the Windows ANSI set.
+
+
+-ericbi
+
+
+4/19/91 ericbi
+--------------
+remove draft & nlq text qualities since they did not work anyway...
+
+
+10/8/91 percyt
+--------------
+Strikethrough command draws line above characters, not through them.
+Fortunatly, Windows GDI simulates strikethrough itself quite well.
+
+Other quirks: landscape 6 point TrueType fonts at the lowest
+printer resolution are illegible.  
+

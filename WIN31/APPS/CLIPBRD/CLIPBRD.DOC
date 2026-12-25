@@ -1,0 +1,42 @@
+Changes to CLIPBRD.C
+
+
+1)      Added a vertical scroll bar
+
+2)      Fixed display of bitmaps so they look right
+
+3)      Improved display of the standard CF_TEXT type
+
+4)      Added a new clipboard data type for "metafile pictures" (more on this later)
+
+5)      Added a new clipboard type, CF_OWNERDISPLAY, which should be used when the clipboard owner wants to take responsibility for displaying the clipboard contents.  If a handle for this type (NULL or otherwise) has been Set into the clipboard, th
+e clipboard owner will receive the following messages:
+
+PURPOSE:        Repaint all or part of the clipboard
+MESSAGE:        WM_PAINTCLIPBOARD
+WPARAM: handle to clipboard window
+LPARAM: handle to PAINTSTRUCT telling what part to paint
+RESPONSE:       none
+NOTES:  may ask owner to paint part of the screen; if so, owner must use size rectangle previously passed and rectangle in PAINTSTRUCT to compute what part.
+
+PURPOSE:        Notify owner about clipboard window size change
+MESSAGE:  WM_SIZECLIPBOARD
+WPARAM: handle to clipboard window
+LPARAM: (LO) handle to rectangle giving new size
+RESPONSE: none
+NOTES:  A size message with a null rectangle {0,0,0,0} is sent when the clipboard window goes iconic or receives a WM_DESTROY message.
+
+PURPOSE:        Notify owner about scroll events (except SB_THUMBTRACK)
+MESSAGE:        WM_VSCROLLCLIPBOARD
+WPARAM: handle to clipboard window
+LPARAM: (HI) New thumb position (if appropriate)
+                (LO)    Scroll event type (SB_)
+RESPONSE:       Owner should scroll, invalidate rect portions, etc., as desired.
+NOTES:
+
+PURPOSE:        Determine the name of the CF_OWNERDISPLAY type, to be displayed in the clipboard header.
+MESSAGE:        WM_ASKCBFORMATNAME
+WPARAM: max no. of bytes to copy
+LPARAM: long ptr to buffer
+RESPONSE:       recipient should copy the name of the CF_OWNERDISPLAY type as a zero-terminated string into buffer pointed to by lParam.
+NOTES:

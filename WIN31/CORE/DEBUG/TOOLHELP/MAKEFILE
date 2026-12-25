@@ -1,0 +1,88 @@
+CFLAGS = -c -ASw -G2s -Oas -W3 -Zpe
+AFLAGS = -DmemS=1 -w2
+LFLAGS = /ALIGN:16
+
+OBJS = 	toolhelp.obj dllentry.obj global.obj krnlpeek.obj \
+	walk386.obj local.obj module.obj task1.obj task2.obj stack1.obj \
+	stack2.obj usergdi1.obj usergdi2.obj memman.obj helper.obj \
+	walk286.obj notify1.obj notify2.obj int1.obj int2.obj terminat.obj \
+	signal.obj class1.obj class2.obj memory.obj timer.obj
+
+toolhelp.dll: $(OBJS) toolhelp.def
+	link $(LFLAGS) @<<
+		toolhelp + dllentry + krnlpeek + global + walk386 +
+		local + module + task1 + task2 + stack1 + stack2 +
+		usergdi1 + usergdi2 + memman + helper +	walk286 +
+		notify1 + notify2 + int1 + int2 + terminat + signal +
+		class1 + class2 + memory + timer
+		toolhelp.dll
+		toolhelp.map/map
+		SNOCRTD.LIB SDLLCEW.LIB LIBW.LIB/NOE/NOD
+		toolhelp.def;
+
+<<
+	mapsym toolhelp.map
+        mkpublic toolhelp.def stripped.def
+	implib toolhelp.lib stripped.def
+	rc -t -30 toolhelp.rcv toolhelp.dll
+
+.c.obj:
+	cl $(CFLAGS) $*.c
+
+.asm.obj:
+	masm $(AFLAGS) $*.asm;
+
+.rc.res:
+	rc -r $*.rc
+
+class1.obj: class1.c toolpriv.h toolhelp.h
+
+global.obj: global.c toolpriv.h toolhelp.h
+
+int1.obj: int1.c toolpriv.h toolhelp.h
+
+local.obj: local.c toolpriv.h toolhelp.h
+
+module.obj: module.c toolpriv.h toolhelp.h
+
+notify1.obj: notify1.c toolpriv.h toolhelp.h
+
+signal.obj: signal.c toolpriv.h toolhelp.h
+
+stack1.obj: stack1.c toolpriv.h toolhelp.h
+
+task1.obj: task1.c toolpriv.h toolhelp.h
+
+toolhelp.obj: toolhelp.c toolpriv.h toolhelp.h
+
+usergdi1.obj: usergdi1.c toolpriv.h toolhelp.h
+
+class2.obj: class2.asm toolpriv.inc toolhelp.inc
+
+dllentry.obj: dllentry.asm
+
+helper.obj: helper.asm toolpriv.inc toolhelp.inc
+
+int2.obj: int2.asm toolpriv.inc toolhelp.inc
+
+krnlpeek.obj: krnlpeek.asm toolpriv.inc toolhelp.inc
+
+memman.obj: memman.asm toolpriv.inc toolhelp.inc
+
+memory.obj: memory.asm toolpriv.inc toolhelp.inc
+
+notify2.obj: notify2.asm toolpriv.inc toolhelp.inc
+
+stack2.obj: stack2.asm toolpriv.inc toolhelp.inc
+
+task2.obj: task2.asm toolpriv.inc toolhelp.inc
+
+terminat.obj: terminat.asm toolpriv.inc toolhelp.inc
+
+timer.obj: timer.asm toolpriv.inc toolhelp.inc
+
+usergdi2.obj: usergdi2.asm toolpriv.inc toolhelp.inc
+
+walk286.obj: walk286.asm toolpriv.inc toolhelp.inc
+
+walk386.obj: walk386.asm toolpriv.inc toolhelp.inc

@@ -1,0 +1,39 @@
+# sample make file for building the grabber for Windows/386
+
+# comment this definition out with a "#", if building a non-debugging version
+# Debug=-DDEBUG
+
+.asm.obj:
+	masm5 -w2 -Mx -t $(Debug) -I. -I..\include -p .\$*.asm;
+
+grabber.lib: grabber.def
+	implib grabber.lib grabber.def
+
+grabber.res: grabber.rc
+	rc /r $*.rc
+
+8514.obj: 8514.asm ..\include\statusfl.inc 8514.inc ..\include\vmdaega.inc \
+	 grabmac.inc grabpnt.inc ..\include\selectio.inc \
+	 ..\include\int2fapi.inc ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+8514pnt.obj: 8514pnt.asm ..\include\statusfl.inc 8514.inc \
+	 ..\include\vmdaega.inc grabmac.inc grabpnt.inc \
+	 ..\include\selectio.inc ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+8514util.obj: 8514util.asm ..\include\statusfl.inc 8514.inc \
+	 ..\include\vmdaega.inc grabmac.inc grabpnt.inc \
+	 ..\include\selectio.inc ..\include\vmda.inc ..\include\vddgrb.inc \
+	 ..\include\windows.inc cmacros.inc
+
+vga.gr3: 8514.obj 8514pnt.obj 8514util.obj grabber.def grabber.res
+	link4 8514.obj 8514pnt.obj 8514util.obj,vga.gr3,vga.map /MAP,slibw /NOD,grabber.def
+	rc grabber.res vga.gr3
+	ren vga.map grabber.map
+	mapsym grabber
+	copy grabber.sym vga.sym
+	del grabber.map
+	del grabber.sym
+
+

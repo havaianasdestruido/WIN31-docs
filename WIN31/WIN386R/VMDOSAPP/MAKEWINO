@@ -1,0 +1,107 @@
+# sample make file for building EGA grabber for Windows/386
+
+# comment this definition out with a "#", if building a non-debugging version
+Debug=-DDEBUG
+
+.asm.obj:
+	masm5 -w2 -Mx -t $(Debug) -I. -I..\include -p .\$*.asm;
+
+all: winoldap.res winoa386.mod
+
+grabber\grabber.lib: grabber\grabber.def
+	implib grabber\grabber.lib grabber\grabber.def
+
+winoldap.res: winoldap.rc menu.h winoldap.ico ..\include\style.h
+	rc /3 /r $*.rc
+
+ttycdata.obj: ttycdata.asm ..\include\vmda.inc \
+	 ..\include\vddgrb.inc ..\include\windows.inc \
+	 .\wshelloc.inc ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttyclip.obj: ttyclip.asm ..\include\vkdpaste.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc .\wshelloc.inc \
+	 ..\include\windows.inc ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttydata.obj: ttydata.asm pifoff.inc grabpnt.inc selectio.inc \
+	 ..\include\vmda.inc ..\include\vddgrb.inc .\wshelloc.inc \
+	 ..\include\windows.inc ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttydlg.obj: ttydlg.asm pifoff.inc spsize.inc ..\include\vmda.inc \
+	 ..\include\vddgrb.inc .\wshelloc.inc \
+	 ..\include\windows.inc ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttyexec.obj: ttyexec.asm ..\include\vmda.inc ..\include\vddgrb.inc \
+	 .\wshelloc.inc pifoff.inc pdb.inc ..\include\windows.inc \
+	 ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttyinit.obj: ttyinit.asm ..\include\windows.inc \
+	 ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttymem.obj: ttymem.asm ..\include\windows.inc \
+	 ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttymenu.obj: ttymenu.asm ..\include\windows.inc \
+	 ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttymisc.obj: ttymisc.asm ..\include\vmda.inc ..\include\vddgrb.inc \
+	 .\wshelloc.inc ..\include\windows.inc \
+	 ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttymsg.obj: ttymsg.asm grabpnt.inc selectio.inc pifoff.inc \
+	 spsize.inc ..\include\vmda.inc ..\include\vddgrb.inc \
+	 .\wshelloc.inc ..\include\windows.inc \
+	 ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttymsg2.obj: ttymsg2.asm ..\include\shellfsc.inc grabpnt.inc \
+	 selectio.inc spsize.inc ..\include\vmda.inc ..\include\vddgrb.inc \
+	 .\wshelloc.inc ..\include\windows.inc \
+	 ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttyoem.obj: ttyoem.asm ..\include\vkdpaste.inc \
+	 ..\include\int2fapi.inc spsize.inc ..\include\vmda.inc \
+	 ..\include\vddgrb.inc .\wshelloc.inc oem.inc \
+	 ..\include\vkoem.inc ..\include\windows.inc ..\include\cmacros.inc \
+	 tty.inc statusfl.inc
+
+ttyparse.obj: ttyparse.asm pifoff.inc pdb.inc \
+	 ..\include\windows.inc ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttypif.obj: ttypif.asm .\wshelloc.inc pifoff.inc \
+	 ..\include\windows.inc ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttysel.obj: ttysel.asm grabpnt.inc selectio.inc ..\include\vmda.inc \
+	 ..\include\vddgrb.inc .\wshelloc.inc ..\include\vkoem.inc \
+	 ..\include\windows.inc ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttysmsg.obj: ttysmsg.asm ..\include\vkdpaste.inc \
+	 ..\include\vkoem.inc ..\include\windows.inc ..\include\cmacros.inc \
+	 tty.inc statusfl.inc
+
+ttytask.obj: ttytask.asm ..\include\vmda.inc ..\include\vddgrb.inc \
+	 .\wshelloc.inc spsize.inc ..\include\windows.inc \
+	 ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttywin.obj: ttywin.asm grabpnt.inc selectio.inc \
+	 ..\include\int2fapi.inc ..\include\vmda.inc ..\include\vddgrb.inc \
+	 .\wshelloc.inc pdb.inc ..\include\windows.inc \
+	 ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttywnd.obj: ttywnd.asm ..\include\shellfsc.inc ..\include\vmda.inc \
+	 ..\include\vddgrb.inc .\wshelloc.inc \
+	 ..\include\windows.inc ..\include\cmacros.inc tty.inc statusfl.inc
+
+ttyyield.obj: ttyyield.asm ..\include\vmda.inc \
+	 ..\include\vddgrb.inc .\wshelloc.inc \
+	 ..\include\windows.inc ..\include\cmacros.inc tty.inc statusfl.inc
+
+winoa386.mod: ttycdata.obj ttyexec.obj	ttymisc.obj  ttyparse.obj ttytask.obj \
+	      ttyclip.obj  ttyinit.obj	ttymsg.obj   ttypif.obj   ttywin.obj \
+	      ttydata.obj  ttymem.obj	ttymsg2.obj   ttysel.obj   ttywnd.obj \
+	      ttydlg.obj   ttymenu.obj	ttyoem.obj   ttysmsg.obj  ttyyield.obj \
+	      winoldap.res winoldap.def winoldap.lnk \
+	      grabber\grabber.lib ..\lib\slibw.lib
+	link4 @winoldap.lnk
+	mapsym winoldap
+	copy winoldap.sym winoa386.sym
+	del  winoldap.sym
+	rc /3 winoldap.res winoa386.mod

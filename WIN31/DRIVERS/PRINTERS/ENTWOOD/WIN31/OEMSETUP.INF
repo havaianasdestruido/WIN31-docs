@@ -1,0 +1,75 @@
+[disks]
+  1 =. ,""
+
+[io.device]
+; (printers, plotters, etc.)
+; The filename is followed by
+;
+; -- the descriptive string which will appear in Control Panel and
+;    which will appear in WIN.INI
+; -- 1 or 2 strings indicating the scaling for this device
+;
+; There may be more than one line for a driver, corresponding to different
+; printers.
+
+1:IBM4019.DRV,"IBM Laser Printer 4019","DEVICESPECIFIC"
+1:LBPIII.DRV,"Canon LBP-8 III","DEVICESPECIFIC"
+1:LBPIII.DRV,"Canon LBP-4","DEVICESPECIFIC"
+1:LBPII.DRV,"Canon LBP-8 II","DEVICESPECIFIC"
+1:PG306.DRV,"Olivetti PG 306","DEVICESPECIFIC"
+1:PG306.DRV,"Hermes H 606","DEVICESPECIFIC"
+1:PG306.DRV,"Triumph Adler SDR 7706","DEVICESPECIFIC"
+1:PG308.DRV,"Olivetti PG 308","DEVICESPECIFIC"
+1:DEC2200.DRV,"DEClaser 2200","DEVICESPECIFIC"
+1:DEC2100.DRV,"DEClaser 2100","DEVICESPECIFIC"
+1:DM100.DRV,"Olivetti DM-100","167,120,72","60,72,120","83,120,144","120,144,120"
+1:DM105.DRV,"Olivetti DM-105","167,120,72","60,72,120","83,120,144","120,144,120"
+1:DM282.DRV,"Olivetti DM-280/290","167,120,72","60,72,120","83,120,144","120,144,120"
+1:DM282.DRV,"Olivetti DM-282/292","167,120,72","60,72,120","83,120,144","120,144,120"
+1:DM309.DRV,"Olivetti DM-109","167,120,72","60,72,120","83,120,144","120,144,120","167,240,144","60,144,240"
+1:DM309.DRV,"Olivetti DM-309","167,120,72","60,72,120","83,120,144","120,144,120","167,240,144","60,144,240"
+1:DM124.DRV,"Olivetti DM-124C","100,180,180","200,360,180","67,120,180","50,180,360","150,180,120"
+1:DM324.DRV,"Olivetti DM-324(L)","100,180,180","200,360,180","67,120,180","50,180,360","150,180,120"
+1:DM324.DRV,"Olivetti DM-624","100,180,180","200,360,180","67,120,180","50,180,360","150,180,120"
+1:DM324.DRV,"Hermes H524(L)","100,180,180","200,360,180","67,120,180","50,180,360","150,180,120"
+1:DM124.DRV,"Triumph Adler MPR7314","100,180,180","200,360,180","67,120,180","50,180,360","150,180,120"
+1:DM324.DRV,"Triumph Adler MPR7324","100,180,180","200,360,180","67,120,180","50,180,360","150,180,120"
+1:DM324.DRV,"Triumph Adler MPR7325","100,180,180","200,360,180","67,120,180","50,180,360","150,180,120"
+1:DM400.DRV,"Olivetti DM-400","167,120,72","60,72,120","83,120,144","120,144,120"
+1:DM600.DRV,"Olivetti DM-600","100,180,180","67,120,180","150,180,120"
+1:JP350.DRV,"Olivetti JP-350","100,300,300","100,150,150"
+1:JP350.DRV,"Hermes HJ-750","100,300,300","100,150,150"
+1:JP350.DRV,"Triumph Adler JPR7850","100,300,300","100,150,150"
+1:TH760.DRV,"Olivetti TH-760S","100,240,240","100,120,120"
+1:TH760.DRV,"Hermes 820","100,240,240","100,120,120"
+1:LA70.DRV,"DEC LA70","100,144,144","100,72,72"
+1:LA324.DRV,"DEC LA324","100,180,180","100,90,90"
+1:LJ250.DRV,"DEC LJ250/252","100,180,180","100,90,90"
+1:EPSONLQ2.DRV,"Epson ESC/P 2","100,360,360","100,180,180"
+
+
+[io.dependent]
+  ibm4019.drv= 1:gendrv.dll, 1:sf4019.exe
+  lbpIII.drv=  1:gendrv.dll, 1:can_adf.exe
+  lbpII.drv=   1:gendrv.dll, 1:can_adf.exe
+  pg306.drv=   1:gendrv.dll, 1:sfinst.exe
+  pg308.drv=   1:gendrv.dll, 1:sfinst.exe
+  dec2200.drv= 1:gendrv.dll, 1:decsf.exe
+  dec2100.drv= 1:gendrv.dll, 1:decsf.exe
+  dm100.drv=   1:gendrv.dll
+  dm105.drv=   1:gendrv.dll
+  dm282.drv=   1:gendrv.dll
+  dm309.drv=   1:gendrv.dll
+  dm324.drv=   1:gendrv.dll
+  dm124.drv=   1:gendrv.dll
+  dm400.drv=   1:gendrv.dll
+  dm600.drv=   1:gendrv.dll
+  jp350.drv=   1:gendrv.dll
+  th760.drv=   1:gendrv.dll
+  la70.drv=    1:gendrv.dll
+  la324.drv=   1:gendrv.dll
+  lj250.drv=   1:gendrv.dll
+  epsonlq2.drv=1:gendrv.dll
+
+
+

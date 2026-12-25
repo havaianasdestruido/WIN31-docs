@@ -1,0 +1,11 @@
+
+This directory contain the following two source code
+
+main.c - using the makefile in the this directory to build a network detection
+	 standalone executable file. The final executable will display
+	 the current running network program and its version number.
+	 the object file from the parent directory are used to avoid source
+	 code duplication.
+
+newpclp.c - modification on dsudnet.c that will allow the detection of version
+	    number in PCLP.

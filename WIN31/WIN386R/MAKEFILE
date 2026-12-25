@@ -1,0 +1,795 @@
+MAKE  = xmsmake
+DOSMAKE = dosmake
+MAKE0 = tools\$(MAKE)
+MAKE1 = ..\$(MAKE0)
+MAKE2 = ..\$(MAKE1)
+DOSMAKE2 = ..\..\tools\$(DOSMAKE)
+MAKE3 = ..\$(MAKE2)
+
+!ifdef RETAIL
+DEST=RETAIL
+BUILD=NODEBUG
+SRC=R
+!else
+DEST=.
+BUILD=DEBUG
+SRC=D
+!endif
+
+MIGDRIVE=D:
+!ifndef PROJDRIVE
+PROJDRIVE=D:
+!endif
+
+# international mode
+
+!IFNDEF LANG
+win386:  win386.exe
+!ELSE
+win386: Iclean .\intl\win386.exe
+!ENDIF
+
+Iclean:
+       echo y | del .\intl\*.*
+
+.\intl\win386.exe:     VxDs
+	cd vmm
+	IF NOT EXIST MAKEFILE copy ..\NOMAKE MAKEFILE
+	$(MAKE1) BLDINTL=T win386
+	cd ..
+
+vmdosapp:  grabbers winoldap fonts
+
+all:  win386 vmdosapp stripsym
+
+VxDs:    vmmstuff biosxlat debug dosmgr dosnet ebios aebios hpebios     \
+	 vddcga vddherc vddega vddvga vdd8514 vddxga vddtiga vddctvga pageswap pagefile  \
+	 reboot wshell vcd combuff vdmad vfd vkd vmcpd parity    \
+	 vmd mscvmd vmpoll vnetbios decnet decnb lvmd vpicd vprod vsd vtd v86mmgr lanman10   \
+	 baninst cdpscsi blockdev wdctrl int13 vpowerd \
+	 ibmscsi ibmdisk vddvga30 v7vdd qemmfix
+
+vmmstuff:  vmmdebug vmmmmgr vmmload vmm
+
+vmmdebug:
+	cd vmm\debug
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+vmmmmgr:
+	cd vmm\mmgr
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+vmmload:
+	cd vmm\loader
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+vmm:
+	cd vmm
+	IF NOT EXIST MAKEFILE copy ..\NOMAKE MAKEFILE
+	$(MAKE1) BLDALL=T BLDINTL=T norecur
+	cd ..
+
+biosxlat:
+	cd vxd\biosxlat
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+debug:
+	cd vxd\debug
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+dosmgr:
+	cd vxd\dosmgr
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+dosnet:
+	cd vxd\dosnet
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+ebios:
+	cd vxd\ebios
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+aebios:
+	cd vxd\aebios
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+hpebios:
+	cd vxd\hpebios
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+vddcga:
+	cd vxd\cga
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+vddherc:
+	cd vxd\herc
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+vddega:
+	cd vxd\ega\ega
+	IF NOT EXIST MAKEFILE copy ..\..\..\NOMAKE MAKEFILE
+	$(MAKE3) BLDALL=T BLDINTL=T
+	cd ..\..\..
+
+vddvga30:
+	cd vxd\ega\vga
+	IF NOT EXIST MAKEFILE copy ..\..\..\NOMAKE MAKEFILE
+	$(MAKE3) BLDALL=T BLDINTL=T
+	cd ..\..\..
+
+vddvga:
+	cd vxd\vdd\vga
+	IF NOT EXIST MAKEFILE copy ..\..\..\NOMAKE MAKEFILE
+	$(MAKE3) BLDALL=T BLDINTL=T
+	cd ..\..\..
+
+vdd8514:
+	cd vxd\vdd\8514
+	IF NOT EXIST MAKEFILE copy ..\..\..\NOMAKE MAKEFILE
+	$(MAKE3) BLDALL=T BLDINTL=T
+	cd ..\..\..
+
+vddxga:
+        cd vxd\xgavdd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+        cd ..\..
+
+vddtiga:
+        cd vxd\vddtiga
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+        cd ..\..
+
+vddctvga:
+	cd vxd\ega\ctvga
+	IF NOT EXIST MAKEFILE copy ..\..\..\NOMAKE MAKEFILE
+	$(MAKE3) BLDALL=T BLDINTL=T
+	cd ..\..\..
+
+pageswap:
+	cd vxd\pageswap
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+pagefile:
+	cd vxd\pagefile
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+parity:
+	cd vxd\parity
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+reboot:
+	cd vxd\reboot
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+wshell:
+	cd vxd\shell
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+vcd:
+	cd vxd\vcd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+combuff:
+	cd vxd\combuff
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+vdmad:
+	cd vxd\vdmad
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+vfd:
+	cd vxd\vfd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+blockdev:
+	cd vxd\blockdev
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+int13:
+	cd vxd\int13
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+wdctrl:
+	cd vxd\wdctrl
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+ibmscsi:
+	cd vxd\scsi\base
+	IF NOT EXIST MAKEFILE copy ..\..\..\NOMAKE MAKEFILE
+	$(MAKE3) BLDALL=T
+	cd ..\..\..
+	IF EXIST scsi.386 copy scsi.386 ibmscsi.386
+	
+ibmdisk:
+	cd vxd\scsi\hd
+	IF NOT EXIST MAKEFILE copy ..\..\..\NOMAKE MAKEFILE
+	$(MAKE3) BLDALL=T
+	cd ..\..\..
+	IF EXIST scsifd.386 copy scsifd.386 ibmdisk.386
+
+vkd:
+	cd vxd\vkd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+vmcpd:
+	cd vxd\vmcpd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+vmd:
+	cd vxd\vmd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+mscvmd:
+	cd vxd\mscvmd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+vmpoll:
+	cd vxd\vmpoll
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+vnetbios:
+	cd vxd\vnetbios
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+decnet:
+	cd vxd\decnet
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+decnb:
+	cd vxd\decnb
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+lvmd:
+	cd vxd\lvmd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+vpowerd:
+	cd vxd\vpowerd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+vpicd:
+	cd vxd\vpicd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+vprod:
+	cd vxd\vprod
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+vsd:
+	cd vxd\vsd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+vtd:
+	cd vxd\vtd
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+v86mmgr:
+	cd vxd\v86mmgr
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T BLDINTL=T
+	cd ..\..
+
+qemmfix:
+	cd vxd\qemmfix
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+
+lanman10:
+	cd vxd\lanman10
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+baninst:
+	cd vxd\baninst
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+
+v7vdd:
+	cd vxd\v7vdd
+	IF NOT EXIST MAKEVGA copy ..\..\NOMAKE MAKEVGA
+	$(MAKE) makevga
+	IF EXIST v7vdd.386 copy v7vdd.386 ..\..
+	IF EXIST v7vdd.sym copy v7vdd.sym ..\..
+	cd ..\..
+
+cdpscsi:
+	cd vxd\cdpscsi
+	IF NOT EXIST MAKEFILE copy ..\..\NOMAKE MAKEFILE
+	$(MAKE2) BLDALL=T
+	cd ..\..
+
+win386.exe:     VxDs
+	cd vmm
+	IF NOT EXIST MAKEFILE copy ..\NOMAKE MAKEFILE
+	$(MAKE1) win386
+	cd ..
+
+stripsym:
+	cd vxd\biosxlat
+	$(MAKE2) stripsym
+	cd ..\..\vxd\debug
+	$(MAKE2) stripsym
+	cd ..\..\vxd\dosmgr
+	$(MAKE2) stripsym
+	cd ..\..\vxd\dosnet
+	$(MAKE2) stripsym
+	cd ..\..\vxd\ebios
+	$(MAKE2) stripsym
+	cd ..\..\vxd\aebios
+	$(MAKE2) stripsym
+	cd ..\..\vxd\hpebios
+	$(MAKE2) stripsym
+	cd ..\..\vxd\cga
+	$(MAKE2) stripsym
+	cd ..\..\vxd\herc
+	$(MAKE2) stripsym
+	cd ..\..\vxd\ega\ega
+	$(MAKE3) stripsym
+	cd ..\..\..\vxd\ega\vga
+	$(MAKE3) stripsym
+	cd ..\..\..\vxd\vdd\vga
+	$(MAKE3) stripsym
+	cd ..\..\..\vxd\vdd\8514
+	$(MAKE3) stripsym
+	cd ..\..\..\vxd\ega\ctvga
+	$(MAKE3) stripsym
+	cd ..\..\..\vxd\pageswap
+	$(MAKE2) stripsym
+	cd ..\..\vxd\pagefile
+	$(MAKE2) stripsym
+	cd ..\..\vxd\parity
+	$(MAKE2) stripsym
+	cd ..\..\vxd\reboot
+	$(MAKE2) stripsym
+	cd ..\..\vxd\shell
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vcd
+	$(MAKE2) stripsym
+	cd ..\..\vxd\combuff
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vdmad
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vfd
+	$(MAKE2) stripsym
+	cd ..\..\vxd\blockdev
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vkd
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vmcpd
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vmd
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vmpoll
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vnetbios
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vpicd
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vprod
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vsd
+	$(MAKE2) stripsym
+	cd ..\..\vxd\vtd
+	$(MAKE2) stripsym
+	cd ..\..\vxd\v86mmgr
+	$(MAKE2) stripsym
+	cd ..\..\vxd\qemmfix
+	$(MAKE2) stripsym
+	cd ..\..\vxd\lanman10
+	$(MAKE2) stripsym
+	cd ..\..\vxd\baninst
+	$(MAKE2) stripsym
+	cd ..\..\vxd\cdpscsi
+	$(MAKE2) stripsym
+	cd ..\..\vmm
+	$(MAKE1) stripsym
+	cd ..
+	if exist win386.bak  del win386.bak
+	if exist win386s.sym del win386s.sym
+	ren win386.ssm win386s.sym
+
+grabbers:
+	cd vmdosapp\grabber
+	$(MAKE2)
+	copy ega.3gr ..\..
+	copy ega.sym ..\..\egagr3.sym
+	copy vga.3gr ..\..
+	copy vga.sym ..\..\vgagr3.sym
+	copy vgadib.3gr ..\..
+	copy vgadib.sym ..\..\vgadgr3.sym
+	copy v7vga.3gr ..\..
+	copy v7vgagr3.sym ..\..\v7vgagr3.sym
+	copy cga.3gr ..\..
+	copy cga.sym ..\..\cgagr3.sym
+	copy plasma.3gr ..\..
+	copy plasma.sym ..\..\plasgr3.sym
+	copy herc.3gr ..\..
+	copy herc.sym ..\..\hercgr3.sym
+	copy vga30.3gr ..\..
+	copy vga30.sym ..\..\vga30gr3.sym
+	cd ..\..
+
+winoldap:
+	cd vmdosapp
+	$(MAKE1)
+	copy winoa386.mod ..
+	copy winoa386.sym ..
+	cd ..
+
+fonts:
+	cd vmdosapp\fonts
+	$(MAKE2)
+	copy *.fon ..\..
+	cd select
+	$(MAKE3)
+	copy *.fon ..\..\..
+	cd ..\..\..
+
+docs:
+	set MAKEDOC=YES!
+	tools\makedocs
+	set MAKEDOC=
+!ifdef MIGRATE	
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows\386
+	-bldout doc.txt msg.txt
+	    -bldcopy $(PROJDRIVE)\win31\win386r\doc.txt
+	    -bldcopy $(PROJDRIVE)\win31\win386r\msg.txt
+        $(PROJDRIVE)
+	cd $(PROJDRIVE)\win31
+!endif
+
+################################### RULES FOR MIGRATION TO DEV
+
+migrate:  all
+        $(MIGDRIVE)
+	cd \win31\dev\windows\$(DEST)
+	-bldout ega.3gr vga.3gr vgadib.3gr v7vga.3gr cga.3gr
+	-bldout egagr3.sym vgagr3.sym vgadgr3.sym v7vgagr3.sym
+	-bldout plasma.3gr herc.3gr winoa386.mod winoa386.sym
+	-bldout cgagr3.sym plasgr3.sym hercgr3.sym 
+	-bldout win386.exe win386.sym win386s.sym vdd8514.386 vddxga.386 vddxga.sym
+	-bldout vddct441.386 baninst.386 hpebios.386 vddtiga.386 vddtiga.sym
+	-bldout lanman10.386 vddcga.386 vddherc.386
+	-bldout vddvga30.386 vga30.3gr vga30gr3.sym
+	-bldout v7vdd.386 v7vdd.sym vddega.386 mscvmd.386 mscvmd.sym lvmd.386 lvmd.sym
+        -bldout decnb.386 decnb.sym decnet.386 decnet.sym 
+        -bldout vpowerd.386 vpowerd.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\ega.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vga.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vgadib.3gr
+            -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\v7vga.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\cga.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\plasma.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\herc.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vga30.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vga30gr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\egagr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vgagr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vgadgr3.sym
+            -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\v7vgagr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\cgagr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\plasgr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\hercgr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\winoa386.mod
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\winoa386.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\win386.exe
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\win386.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\win386s.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vdd8514.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddxga.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddxga.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddtiga.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddtiga.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddct441.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\baninst.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\hpebios.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\lanman10.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddcga.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddherc.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddvga30.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\v7vdd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\v7vdd.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddega.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\mscvmd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\mscvmd.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\lvmd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\lvmd.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\decnb.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\decnb.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\decnet.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\decnet.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vpowerd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vpowerd.sym
+!ifndef RETAIL
+        -bldout win386.ps2
+	    -bldcopy $(PROJDRIVE)\win31\win386d\win386.ps2
+	-bldout cga40woa.fon cga80woa.fon ega40woa.fon ega80woa.fon hercwoa.fon
+	-bldout cga40850.fon cga80850.fon ega40850.fon ega80850.fon herc850.fon
+	-bldout dosapp.fon app850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\cga40woa.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\cga80woa.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\ega40woa.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\ega80woa.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\hercwoa.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\cga40850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\cga80850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\ega40850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\ega80850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\herc850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\dosapp.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\app850.fon
+	cd 386
+	-bldout biosxlat.386 blockdev.386 combuff.386
+	-bldout dosmgr.386 dosnet.386 ebios.386 int13.386 pagefile.386
+	-bldout pageswap.386 parity.386 reboot.386 qemmfix.386
+	-bldout v86mmgr.386 vcd.386 vddega.386 vddvga.386 vdmad.386 vfd.386
+	-bldout vkd.386 vmcpd.386 vmd.386 vmm.386 vmpoll.386 vnetbios.386 vga30.3gr
+	-bldout vpicd.386 vsd.386 wdctrl.386 wshell.386 vddvga30.386 vdd8514.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\aebios.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\biosxlat.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\blockdev.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\combuff.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\debug.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\dosmgr.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\dosnet.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\ebios.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\int13.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\pagefile.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\pageswap.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\parity.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\reboot.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\scsi.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\scsifd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\v86mmgr.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\qemmfix.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vcd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vddega.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vddvga.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vdmad.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vfd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vkd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vmcpd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vmd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vmm.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vmpoll.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vnetbios.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vpicd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vsd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\wdctrl.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\wshell.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vdd8514.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vddvga30.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vga30.3gr
+	cd ..
+!endif
+!ifdef RETAIL
+	-bldout wdeb386.exe
+	    -bldcopy $(PROJDRIVE)\win31\win386r\tools\wdeb386.exe
+	cd ..
+	-bldout pifedit.exe pifedit.sym cpwin386.cpl cpwin386.sym cpw3dos.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386r\pifedit\pifedit.exe
+	    -bldcopy $(PROJDRIVE)\win31\win386r\pifedit\pifedit.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386r\w386cpl\cpwin386.cpl
+	    -bldcopy $(PROJDRIVE)\win31\win386r\w386cpl\cpwin386.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386r\w386cpl\cpw3dos.sym
+!endif
+!ifndef RETAIL
+	cd ..\tools
+	-bldout wdeb386.exe
+	    -bldcopy $(PROJDRIVE)\win31\win386d\tools\wdeb386.exe
+!endif
+	cd \win31\build
+	cd $(BUILD)
+	-bldout ega.3gr vga.3gr vgadib.3gr v7vga.3gr cga.3gr
+	-bldout plasma.3gr herc.3gr winoa386.mod 
+	-bldout win386.exe vdd8514.386 vddxga.386 vddct441.386 baninst.386
+	-bldout lanman10.386 vddcga.386 vddherc.386 hpebios.386
+	-bldout vddvga30.386 vga30.3gr vddtiga.386 lvmd.386
+	-bldout v7vdd.386 vddega.386 mscvmd.386 decnet.386 decnb.386 
+        -bldout vpowerd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\ega.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vga.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vgadib.3gr
+            -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\v7vga.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\cga.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\plasma.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\herc.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vga30.3gr
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\winoa386.mod
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\win386.exe
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vdd8514.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddxga.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddtiga.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddct441.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\baninst.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\hpebios.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\lanman10.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddcga.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddherc.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddvga30.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\v7vdd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddega.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\mscvmd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\lvmd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\decnet.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\decnb.386
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vpowerd.386
+	cd \win31\build\symbols\$(BUILD)
+	-bldout winoa386.sym vga30gr3.sym win386.sym win386s.sym vddtiga.sym  
+	-bldout cgagr3.sym plasgr3.sym hercgr3.sym v7vdd.sym mscvmd.sym vddxga.sym lvmd.sym
+	-bldout egagr3.sym vgagr3.sym vgadgr3.sym v7vgagr3.sym decnet.sym decnb.sym 
+        -bldout vpowerd.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vga30gr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\egagr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vgagr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vgadgr3.sym
+            -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\v7vgagr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\cgagr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\plasgr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddxga.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vddtiga.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\v7vdd.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\hercgr3.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\winoa386.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\win386.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\win386s.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\mscvmd.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\lvmd.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\decnet.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\decnb.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386$(SRC)\vpowerd.sym
+!ifndef RETAIL
+	cd \win31\build\nodebug
+	-bldout cga40woa.fon cga80woa.fon ega40woa.fon ega80woa.fon hercwoa.fon
+	-bldout cga40850.fon cga80850.fon ega40850.fon ega80850.fon herc850.fon
+	-bldout dosapp.fon app850.fon win386.ps2
+	    -bldcopy $(PROJDRIVE)\win31\win386d\win386.ps2
+	    -bldcopy $(PROJDRIVE)\win31\win386d\cga40woa.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\cga80woa.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\ega40woa.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\ega80woa.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\hercwoa.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\cga40850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\cga80850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\ega40850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\ega80850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\herc850.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\dosapp.fon
+	    -bldcopy $(PROJDRIVE)\win31\win386d\app850.fon
+	cd \win31\build\symbols\nodebug
+
+!endif
+!ifdef RETAIL
+	cd \win31\build\tools\nodebug
+	-bldout wdeb386.exe
+	    -bldcopy $(PROJDRIVE)\win31\win386r\tools\wdeb386.exe
+	cd \win31\build\nodebug
+	-bldout pifedit.exe cpwin386.cpl
+	    -bldcopy $(PROJDRIVE)\win31\win386r\pifedit\pifedit.exe
+	    -bldcopy $(PROJDRIVE)\win31\win386r\w386cpl\cpwin386.cpl
+	cd \win31\build\symbols\nodebug
+	-bldout pifedit.sym cpwin386.sym cpw3dos.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386r\pifedit\pifedit.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386r\w386cpl\cpwin386.sym
+	    -bldcopy $(PROJDRIVE)\win31\win386r\w386cpl\cpw3dos.sym
+!endif
+!ifndef RETAIL
+	cd \win31\build\tools\debug
+	-bldout wdeb386.exe
+	    -bldcopy $(PROJDRIVE)\win31\win386d\tools\wdeb386.exe
+!endif
+!ifdef RETAIL
+	cd \win31\build\sdkapps
+	-bldout vprod.386 vtd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386r\vprod.386
+	    -bldcopy $(PROJDRIVE)\win31\win386r\vtd.386
+!endif
+!ifndef RETAIL
+	cd \win31\dev\sdkapps
+	-bldout vprod.386 vtd.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vprod.386
+	    -bldcopy $(PROJDRIVE)\win31\win386d\vtd.386
+!endif
+!ifdef RETAIL
+        cd \win31\build\sdkapps
+        -bldout winmem32.dll winmem32.lib
+	    -bldcopy $(PROJDRIVE)\win31\win386r\winmem32\winmem32.dll
+	    -bldcopy $(PROJDRIVE)\win31\win386r\winmem32\winmem32.lib
+        cd \win31\dev\sdkapps
+        -bldout winmem32.dll winmem32.lib
+	    -bldcopy $(PROJDRIVE)\win31\win386r\winmem32\winmem32.dll
+	    -bldcopy $(PROJDRIVE)\win31\win386r\winmem32\winmem32.lib
+!endif
+
+        $(PROJDRIVE)
+	cd \win31\win386$(SRC)
+
+OBJS = no files\
+  
+allobjs: $(OBJS) 
+OBJS = no files\
+  
+allobjs: $(OBJS) 

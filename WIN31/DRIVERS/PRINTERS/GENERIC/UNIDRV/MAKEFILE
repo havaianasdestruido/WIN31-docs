@@ -1,0 +1,241 @@
+#international mods
+#note INTL_SRC, and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\drivers\printers\generic\unidrv
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+# compiler to use
+CC=cl
+
+# standard compile options
+STDOPTS=-W2 -u -c -Asnw -PLM -G2sw -Oas -Zpe
+LIBH=-W2 -u -c -Alnw -PLM -G2sw -Oas -Zpe
+
+!ifdef CODLIST
+COD=-Fc
+!endif
+
+!ifdef DEBUG
+DEBUGOPTS=-DDEBUG -W2 -u -c -Asnw -PLM -G2sw -Ziped -Od
+DLIBH=-DDEBUG -W2 -u -c -Alnw -PLM -G2sw -Ziped -Od
+ASM_DEBUG=-DDEBUG -Zi
+!else
+DEBUGOPTS=-W2 -u -c -Asnw -PLM -G2sw -Oas -Zpe
+DLIBH=-W2 -u -c -Alnw -PLM -G2sw -Oas -Zpe
+!endif
+
+!ifdef CVW
+LINK_OPTION=/CO
+!endif
+
+# include directory
+INCDIR=..\inc
+
+# linker
+LINK=LINK
+
+# dependent H files
+HEADER=generic.h device.h ..\inc\minidriv.h
+
+# object files (keep them listed in alphabetical order!!!)
+OBJS = advdmdlg.obj bandsize.obj bitblt.obj charwdth.obj control.obj \
+       devcaps.obj devmode.obj dib.obj dibdump.obj disable.obj dmdlg.obj \
+       dump.obj enable.obj enable2.obj enumobj.obj fontutil.obj \
+       hcdump.obj ldump.obj newdib.obj newdib2.obj \
+       newdib3.obj output.obj physical.obj \
+       realize.obj softfont.obj sfutils.obj textout.obj tos.obj  data.obj \
+       dumputil.obj utils.obj rgb.obj wep.obj \
+       fontmap.obj fontsum.obj djfont.obj sort.obj message.obj install.obj
+
+CTTS = cp437.ctt cp850.ctt mixcomp.ctt
+ICOS = port.ico land.ico
+
+#international mods
+!IFNDEF LANG
+target:  unidrv.dll
+!ELSE
+target:  unidrv.$(LANG)
+!ENDIF
+
+#international mods
+!IFNDEF LANG
+unidrv.rc: $(RES_DIR)\unidrv.rc
+    copy $(RES_DIR)\unidrv.rc
+
+unidrv.rcv: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+
+unidrv.res: unidrv.rc $(CTTS) $(ICOS) resid.h unidrv.rcv
+	rc -r -I$(INCDIR) unidrv.rc
+!ELSE
+unidrv.res: $(RES_DIR)\unidrv.res
+    copy $(RES_DIR)\unidrv.res
+!ENDIF
+
+utils.obj:	utils.asm $(HEADER)
+    masm utils.asm;
+
+dumputil.obj:	dumputil.asm
+    masm $(ASM_DEBUG) dumputil.asm;
+
+newdib3.obj:	newdib3.asm
+    masm $(ASM_DEBUG) newdib3.asm;
+
+# bmc_main.obj:	bitblt\bmc_main.asm
+#    masm $(ASM_DEBUG) -Ibitblt bitblt\bmc_main.asm;
+
+# bmc_ite.obj:	  bitblt\bmc_ite.asm
+#     masm -Ibitblt -D_EGA=0 -D_VGA=0 bitblt\bmc_ite.asm;
+
+# bmc_eti.obj:	bitblt\bmc_eti.asm
+#    masm $(ASM_DEBUG) -Ibitblt bitblt\bmc_eti.asm;
+
+rgb.obj:	rgb.asm
+    masm -Ibitblt rgb.asm;
+
+# rlebm.obj:	  bitblt\rlebm.asm
+#    masm -Ibitblt bitblt\rlebm.asm;
+
+enable.obj:	enable.c $(HEADER) resource.h fonts.h
+    $(CC) -I$(INCDIR) $(DLIBH) $(COPTS) -NT _ENABLE enable.c
+
+enable2.obj:	enable2.c $(HEADER) resource.h
+    $(CC) -I$(INCDIR) $(DLIBH) $(COPTS) -NT _ENABLE enable2.c
+
+fontmap.obj:	fontmap.c $(HEADER) resource.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _ENABLE fontmap.c
+
+fontsum.obj:	fontsum.c $(HEADER) resource.h
+    $(CC) -I$(INCDIR) $(DLIBH) $(COPTS) -NT _ENABLE fontsum.c
+
+enumobj.obj:	enumobj.c $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _REALIZE enumobj.c
+
+realize.obj:   realize.c $(HEADER)
+    $(CC) -I$(INCDIR) $(DLIBH) $(COPTS) -NT _REALIZE realize.c
+
+charwdth.obj:	 charwdth.c $(HEADER) ..\inc\pfm.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _REALIZE charwdth.c
+
+fontutil.obj:	 fontutil.c $(HEADER) ..\inc\pfm.h
+    $(CC) -I$(INCDIR) $(DLIBH) $(COPTS) -NT _TEXTOUT fontutil.c
+
+advdmdlg.obj:	 advdmdlg.c $(HEADER) resid.h resource.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _ADVDMDLG advdmdlg.c
+
+bandsize.obj:	bandsize.c $(HEADER)
+    $(CC) -I$(INCDIR) $(DLIBH) $(COPTS) -NT _ESCAPE bandsize.c
+
+bitblt.obj:	bitblt.c $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _GRAPH bitblt.c
+
+# colorinf.obj:   colorinf.c $(HEADER)
+#     $(CC) -I$(INCDIR) $(STDOPTS) $(COPTS) -NT _INFO colorinf.c
+
+control.obj:	control.c $(HEADER)
+    $(CC) -I$(INCDIR) $(DLIBH) $(COPTS) -NT _ESCAPE control.c
+
+data.obj:	data.c $(HEADER)
+    $(CC) -I$(INCDIR) $(STDOPTS) $(COPTS) -NT _TEXT data.c
+
+devcaps.obj:	devcaps.c $(HEADER) resid.h resource.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _DEVCAPS devcaps.c
+
+devmode.obj:	devmode.c $(HEADER) resource.h resid.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _DEVMODE devmode.c
+
+dib.obj:	dib.c  $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COD) $(COPTS) -NT _DIMAPS dib.c
+
+newdib.obj:	newdib.c  $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COD) $(COPTS) -NT _DIMAPS newdib.c
+
+newdib2.obj:	newdib2.c  $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COD) $(COPTS) -NT _DIMAPS newdib2.c
+
+dibtorgb.obj:	dibtorgb.c  $(HEADER)
+    $(CC) -I$(INCDIR) $(DLIBH) $(COD) $(COPTS) -NT _DIMAPS dibtorgb.c
+
+disable.obj:	disable.c $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _DISABLE disable.c
+
+dmdlg.obj:    dmdlg.c $(HEADER) resid.h resource.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _DMDLG dmdlg.c
+
+dump.obj:   dump.c  $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _DUMP dump.c
+
+hcdump.obj: hcdump.c  $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _DUMP hcdump.c
+
+dibdump.obj:  dibdump.c  $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _DUMP dibdump.c
+
+#  ldibdump.obj:  ldibdump.c  $(HEADER)
+#     $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _DUMP ldibdump.c
+
+ldump.obj:  ldump.c  $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _DUMP ldump.c
+
+output.obj:	output.c $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _GRAPH output.c
+
+physical.obj:	physical.c $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _GRAPH physical.c
+
+softfont.obj:	softfont.c $(HEADER) fonts.h resource.h
+    $(CC) -I$(INCDIR) $(DLIBH) $(COPTS) -NT _SOFTFONT softfont.c
+
+sfutils.obj:   sfutils.c $(HEADER) ..\inc\pfm.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _SOFTFONT sfutils.c
+
+djfont.obj:   djfont.c $(HEADER) djfont.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _DJFONT djfont.c
+
+tos.obj:     tos.c $(HEADER)
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _TEXTOUT tos.c
+
+textout.obj:	textout.c $(HEADER) ..\inc\pfm.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _TEXTOUT textout.c
+
+sort.obj:    sort.c sort.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _TEXT sort.c
+
+message.obj:	message.c resid.h
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _TEXT message.c
+
+install.obj:	install.c
+    $(CC) -I$(INCDIR) $(DEBUGOPTS) $(COPTS) -NT _INSTALL install.c
+
+wep.obj:	wep.c
+    $(CC) -I$(INCDIR) $(STDOPTS) $(COPTS) -NT _TEXT wep.c
+
+#cvw mods
+!IFDEF CVW
+unidrv.exe:	$(OBJS) unidrv.lnk unidrv.def
+    $(LINK) $(LINK_OPTION) @unidrv.dbg
+    mapsym unidrv
+!ELSE
+unidrv.exe:	$(OBJS) unidrv.lnk unidrv.def
+    $(LINK) $(LINK_OPTION) @unidrv.lnk
+    mapsym unidrv
+!ENDIF
+
+unidrv.dll:	unidrv.exe unidrv.res
+    rc -30 -e unidrv.res
+    copy unidrv.exe unidrv.dll
+
+#international mods
+iclean:
+    del *.res
+    del *.rc
+    del *.dlg
+
+unidrv.$(LANG): iclean unidrv.res
+    copy $(EXE_DIR)\unidrv.dll unidrv.$(LANG)
+    rc -30 -e unidrv.res unidrv.$(LANG)
+
+

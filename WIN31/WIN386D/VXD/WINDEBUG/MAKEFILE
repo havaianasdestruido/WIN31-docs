@@ -1,0 +1,39 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR WINDEBUG
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	= WinDbg
+DDB_NAME = WinDebug
+EXECUTABLE = WinDebug.386
+VERSION = 1.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+windebug.obj windebug.lst: windebug.asm ..\..\include/vkd.inc \
+	 ..\..\include/vkdpaste.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+OBJS =  windebug.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\WinDebug.386: WinDbg.def version   $(OBJS)
+        $(LINK) @<<
+windebug.obj
+$(ROOT)\WinDebug.386 $(LFLAGS)
+WinDbg.map
+
+WinDbg.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\WinDebug.386

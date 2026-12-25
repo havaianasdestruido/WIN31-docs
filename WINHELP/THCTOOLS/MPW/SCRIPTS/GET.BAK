@@ -1,0 +1,15 @@
+sc copy -l ":::mpw:scripts:BuildCommands" bldcmd
+sc copy -l ":::mpw:scripts:BuildMenu" bldmenu
+sc copy -l ":::mpw:scripts:BuildProgram" bldprog
+sc copy -l ":::mpw:scripts:CCvt" CCvt
+sc copy -l ":::mpw:scripts:CompareFiles" CompFile
+sc copy -l ":::mpw:scripts:CompareRevisions" CompRev
+sc copy -l ":::mpw:scripts:CreateMake" Create
+sc copy -l ":::mpw:scripts:DirectoryMenu" DirMenu
+sc copy -l ":::mpw:scripts:DoIt" DoIt
+sc copy -l ":::mpw:scripts:Line" Line
+sc copy -l ":::mpw:scripts:MergeBranch" Merge
+sc copy -l ":::mpw:scripts:OrphanFiles" Orphan
+sc copy -l ":::mpw:scripts:SetDirectory" SetDir
+sc copy -l ":::mpw:scripts:TransferCKID" Transfer
+sc copy -l ":::mpw:scripts:UserVariables" UserVar

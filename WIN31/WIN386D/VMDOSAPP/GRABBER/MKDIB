@@ -1,0 +1,130 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR DIB (GENERIC) GRABBER
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+#
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#	just make allobj
+#
+!IFDEF	MAKEDOC
+graball:    doc msg
+!ELSE
+graball:    vgadib.3gr
+!ENDIF
+
+OLDAP	      = ..
+
+GRABVER       = EGA
+
+# Warning level 2 (the default) just generates lots of useless warnings
+# about mismatches between operand and segment sizes, so let's scale it back
+
+WARNINGLEVEL  = 1
+
+LOCALINCS     = -I. -I$(OLDAP)
+RCINC	      = -X -I$(ROOT)\include
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+#	Definitions for grabber DEF file
+GRABDEF = grabber.def
+!ifdef	DBCS
+GRABDEF = d_grab.def
+!endif
+
+#	Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+WLINKFL = /MAP
+WLIBID	= $(ROOT)\lib
+
+#	Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#	Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#	Definitions for .LIB generation
+IMPLIB = $(TOOLS)\implib
+
+grbdib.res: grbdib.rc .\grabber.rcv ..\..\include\version.h \
+	    ..\..\include\ver.h ..\..\include\common.ver
+	$(RCOMP) $(RCINC) /r $*.rc
+
+vgadib.3gr: gen.obj gengrfx.obj gentext.obj genutil.obj gensel.obj \
+	gengrab.obj genmisc.obj $(GRABDEF) \
+	grbdib.res $(WLIBID)\libw.lib
+	$(WINLINK) @<<
+	gen.obj gengrfx.obj gentext.obj genutil.obj gensel.obj gengrab.obj genmisc.obj$(WLINKFL)
+	vgadib.3gr
+	vgadib.map
+	$(WLIBID)\libw /NOD
+	$(GRABDEF)
+<<
+	$(RCOMP) /31 grbdib.res vgadib.3gr
+	command /c copy vgadib.map grabber.map
+	$(MKSYM) grabber
+	command /c copy grabber.sym vgadib.sym
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+
+gen.obj gen.lst: vga.asm ../statusfl.inc vga.inc ..\..\include/vmdavga.inc \
+	 grabmac.inc ../grabpnt.inc ../selectio.inc ..\..\include/int2fapi.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DGENGRAB -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vga.asm,gen.obj;
+
+gengrab.obj gengrab.lst: vgagrab.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DGENGRAB -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgagrab.asm,gengrab.obj;
+
+gengrfx.obj gengrfx.lst: vgagrfx.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DGENGRAB -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgagrfx.asm,gengrfx.obj;
+
+genmisc.obj genmisc.lst: vgamisc.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DGENGRAB -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgamisc.asm,genmisc.obj;
+
+gensel.obj gensel.lst: vgasel.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/int2fapi.inc ..\..\include/vmda.inc \
+	 ..\..\include/vddgrb.inc ..\..\include/windows.inc \
+	 ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DGENGRAB -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgasel.asm,gensel.obj;
+
+gentext.obj gentext.lst: vgatext.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DGENGRAB -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgatext.asm,gentext.obj;
+
+genutil.obj genutil.lst: vgautil.asm ../statusfl.inc vga.inc \
+	 ..\..\include/vmdavga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DGENGRAB -DVGA -DVGA31 $(AFLAGS) $(LOCALFLAGS) vgautil.asm,genutil.obj;
+
+OBJS = gen.obj gengrfx.obj gentext.obj genutil.obj gensel.obj gengrab.obj \
+       genmisc.obj
+
+allobjs: $(OBJS) 

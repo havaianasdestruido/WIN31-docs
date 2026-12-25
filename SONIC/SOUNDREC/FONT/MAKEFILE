@@ -1,0 +1,23 @@
+NAME	=waveline
+
+goal:	..\..\bin\$(NAME).fon
+
+$(NAME).obj:	$$(@B).asm
+	@echo $(@B).asm
+	@masm -Mx -t -D?MEDIUM -D?QUIET -DWIN31 $*,$@;
+
+$(NAME).res:	$$(@B).rc $$(@B).fnt
+	@rc -r -z $*.rc
+
+$(NAME).fon:	$*.obj $*.fnt $*.def $*.res
+	@_link4 $*.obj,$*.fon,$*,,$*.def
+	@rc -t -31 $*.res $*.fon
+
+..\..\bin\$(NAME).fon:	$$(@F)
+	@copy $(@F) $@
+
+clean:
+	-@del *.fon
+	-@del *.obj
+	-@del *.res
+	-@del *.map

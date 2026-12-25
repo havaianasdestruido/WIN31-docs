@@ -1,0 +1,14 @@
+#include "ver.h"
+
+VS_VERSION_INFO VS_FILE_INFO
+BEGIN
+	0xB63F,	0x0A73,		/* Base36: 22B.ZZZ */
+	0x000B, 0x0009,		/* Base36: 9.00B */
+	1 | 2,	/* File Flags */
+	0,					/* High word */
+	1,		/* File Type */
+	0,					/* High word */
+	"Test App\0",		/* Product name */
+	"Microsoft\0", 		/* Company name */
+	"TEST.EXE\0",		/* File name */
+END

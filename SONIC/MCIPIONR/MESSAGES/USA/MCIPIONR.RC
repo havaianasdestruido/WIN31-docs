@@ -1,0 +1,44 @@
+/****************************************************************************
+ *
+ *   mcipionr.rc
+ *
+ *   Copyright (c) 1991 Microsoft Corporation.  All Rights Reserved.
+ *
+ ***************************************************************************/
+
+#include <windows.h>
+#include <mmsystem.h>
+#include <mmddk.h>
+#include "mcipionr.h"
+#include "pioncnfg.h"
+#include "pioncnfg.dlg"
+#include "mcipionr.rcv"
+
+STRINGTABLE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    IDS_PRODUCTNAME,                "Pioneer Videodisc"
+    IDS_COMMANDS,                   "pioneer"
+    MCIERR_PIONEER_ILLEGAL_FOR_CLV, "Cannot perform this operation with CLV disc."
+    MCIERR_PIONEER_NOT_SPINNING,    "The disc must be spinning to perform this operation."
+    MCIERR_PIONEER_NO_CHAPTERS,     "Chapters are not supported for this disc."
+    MCIERR_PIONEER_NO_TIMERS,       "Cannot enable notification because all timers are in use. Quit one or more applications to free a timer, and then try again."
+END
+
+pioneer RCDATA PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    "index\0",         VDISC_INDEX, 0,      MCI_COMMAND_HEAD,
+    "wait\0",          MCI_WAIT,            MCI_FLAG,
+    "notify\0",        MCI_NOTIFY,          MCI_FLAG,
+    "on\0",            VDISC_FLAG_ON,       MCI_FLAG,
+    "off\0",           VDISC_FLAG_OFF,      MCI_FLAG,
+    "\0",              0L,                  MCI_END_COMMAND,
+
+    "keylock\0",       VDISC_KEYLOCK, 0,    MCI_COMMAND_HEAD,
+    "wait\0",          MCI_WAIT,            MCI_FLAG,
+    "notify\0",        MCI_NOTIFY,          MCI_FLAG,
+    "on\0",            VDISC_FLAG_ON,       MCI_FLAG,
+    "off\0",           VDISC_FLAG_OFF,      MCI_FLAG,
+    "\0",              0L,                  MCI_END_COMMAND,
+
+    "\0",              0L,                  MCI_END_COMMAND_LIST
+END

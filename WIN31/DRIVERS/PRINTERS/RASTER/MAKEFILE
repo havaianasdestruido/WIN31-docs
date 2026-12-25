@@ -1,0 +1,7 @@
+raster: ibmcolor 
+
+ibmcolor:
+        cd color
+        cd ibmcolor
+        $(MAKE)
+        cd ..\..

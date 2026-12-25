@@ -1,0 +1,11 @@
+all: apm sl
+        
+apm:
+        cd apm
+        $(MAKE)
+        cd ..
+
+sl:
+        cd sl
+        $(MAKE)
+        cd ..

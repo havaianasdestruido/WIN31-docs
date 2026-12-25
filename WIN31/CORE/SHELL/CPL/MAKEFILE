@@ -1,0 +1,86 @@
+# International mods
+# NOTE INTL_SRC, INTL_RES and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!IFDEF DBCS
+RES_DIR=.\messages\$(DBCS)
+!ENDIF
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\shell\cpl
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!ifdef DEBUG
+DEF=-DDEBUG
+LOPT=/CO/LI
+COPT=-Zi -Os
+MOPT=-Zi
+!else
+DEF=
+LOPT=
+COPT=-Os
+MOPT=
+!endif
+
+CC  = cl -c -nologo -W3 -AS -G2sw -Zp $(COPT) $(DEF)
+ASM = masm -t -Mx -D?QUIET $(MOPT) $(DEF)
+LINK= link $(LOPT)/NOD/NOE/MAP/ALIGN:16
+NAME= cpl
+FNAME=control
+RC  = rc $(DEF)
+
+OBJ  = start.obj cpl.obj dosdir.obj lb.obj
+LIBS = libw ..\library\shell
+
+.c.obj:
+    $(CC) $*.c
+
+.asm.obj:
+    $(ASM) $*;
+
+# International mods
+!IFNDEF LANG
+goal:  $(FNAME).exe
+!ELSE
+goal: $(FNAME).$(LANG)
+!ENDIF
+
+DEFFILE = $(NAME).DEF
+
+#
+# START.OBJ must be linked first!
+#
+$(FNAME).exe: $(OBJ) $(NAME).res $(DEFFILE) makefile
+        $(LINK) $(OBJ), $(FNAME), $(FNAME),$(LIBS), $(DEFFILE)
+
+!ifdef DEBUG
+        cvpack -p $(FNAME).exe
+!endif
+        rc $(NAME).res $(FNAME).exe
+	mapsym $(FNAME).map
+
+iclean:
+    del *.res
+
+$(FNAME).$(LANG): iclean $(NAME).res
+    copy $(EXE_DIR)\$(FNAME).exe $(FNAME).$(LANG)
+    rc $(NAME).res $(FNAME).$(LANG)
+
+!IFNDEF LANG
+$(NAME).res: $(RES_DIR)\$(NAME).rc $(RES_DIR)\$(NAME).rcv
+        $(RC) -r -fo$(NAME).res $(RES_DIR)\$(NAME).rc
+!ELSE
+$(NAME).res: $(RES_DIR)\$(NAME).res
+    copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+depend:
+    mv makefile makefile.old
+    sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+    del makefile.old
+    echo # START Dependencies >> makefile
+    includes -l *.c *.asm >> makefile
+    echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  

@@ -1,0 +1,75 @@
+#include <mindrvrc.h>
+#include "ibm5204.rcv"
+
+1      RC_TABLES   PRELOAD MOVEABLE         IBM5204.GPC
+
+1      RC_FONT     LOADONCALL DISCARDABLE  BOLDPS.PFM
+2      RC_FONT     LOADONCALL DISCARDABLE  COUR10.PFM
+3      RC_FONT     LOADONCALL DISCARDABLE  COUR12.PFM
+4      RC_FONT     LOADONCALL DISCARDABLE  GOTH17.PFM
+5      RC_FONT     LOADONCALL DISCARDABLE  F437012.PFM
+6      RC_FONT     LOADONCALL DISCARDABLE  F437013.PFM
+7      RC_FONT     LOADONCALL DISCARDABLE  F437086.PFM
+8      RC_FONT     LOADONCALL DISCARDABLE  F437087.PFM
+9      RC_FONT     LOADONCALL DISCARDABLE  F437157.PFM
+10     RC_FONT     LOADONCALL DISCARDABLE  F850012.PFM
+11     RC_FONT     LOADONCALL DISCARDABLE  F850013.PFM
+12     RC_FONT     LOADONCALL DISCARDABLE  F850018.PFM
+13     RC_FONT     LOADONCALL DISCARDABLE  F850086.PFM
+14     RC_FONT     LOADONCALL DISCARDABLE  F850087.PFM
+15     RC_FONT     LOADONCALL DISCARDABLE  F850092.PFM
+16     RC_FONT     LOADONCALL DISCARDABLE  F850155.PFM
+17     RC_FONT     LOADONCALL DISCARDABLE  F850157.PFM
+18     RC_FONT     LOADONCALL DISCARDABLE  F850223.PFM
+19     RC_FONT     LOADONCALL DISCARDABLE  F437092.PFM
+20     RC_FONT     LOADONCALL DISCARDABLE  F437223.PFM
+21     RC_FONT     LOADONCALL DISCARDABLE  F437018.PFM
+22     RC_FONT     LOADONCALL DISCARDABLE  F437155.PFM
+23     RC_FONT     LOADONCALL DISCARDABLE  F437222.PFM
+24     RC_FONT     LOADONCALL DISCARDABLE  F437221.PFM
+25     RC_FONT     LOADONCALL DISCARDABLE  F850222.PFM
+26     RC_FONT     LOADONCALL DISCARDABLE  F850221.PFM
+27     RC_FONT     LOADONCALL DISCARDABLE  F437025.PFM
+28     RC_FONT     LOADONCALL DISCARDABLE  F437084.PFM
+29     RC_FONT     LOADONCALL DISCARDABLE  F850025.PFM
+30     RC_FONT     LOADONCALL DISCARDABLE  F850084.PFM
+31     RC_FONT     LOADONCALL DISCARDABLE  F850164.PFM
+32     RC_FONT     LOADONCALL DISCARDABLE  F850171.PFM
+33     RC_FONT     LOADONCALL DISCARDABLE  F437164.PFM
+34     RC_FONT     LOADONCALL DISCARDABLE  F437171.PFM
+
+
+STRINGTABLE
+
+BEGIN
+       1                  "IBM QuickWriter 5204"
+       257                "%d x %d"
+       258                "#1301526"
+       259                "#1301518"
+       260                "#1301550"
+       261                "#1301534"
+       262                "DL Artisan 10 437"
+       263                "DL Courier 12 Italic 437"
+       264                "DL Courier 15 437"
+       265                "DL Gothic 17 437"
+       266                "DL Letter Gothic 12 437"
+       267                "DL Modern PS 437"
+       268                "DL Prestige Pica 10 437"
+       269                "DL Prestige Elite 12 437"
+       270                "DL Prestige 17 437"
+       271                "DL Title PS 437"
+       272                "DL Artisan 10 850"
+       273                "DL Bolface PS 850"
+       274                "DL Courier 10 850"
+       275                "DL Courier 12 850"
+       276                "DL Courier 12 Italic 850"
+       277                "DL Courier 15 850"
+       278                "DL Courier 17 850"
+       279                "DL Gothic 17 850"
+       280                "DL Letter Gothic 12 850"
+       281                "DL Modern PS 850"
+       282                "DL Prestige Pica 10 850"
+       283                "DL Prestige Elite 12 850"
+       284                "DL Prestige 17 850"
+       285                "DL Title PS 850"
+END

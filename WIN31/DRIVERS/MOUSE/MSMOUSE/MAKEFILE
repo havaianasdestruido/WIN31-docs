@@ -1,0 +1,10 @@
+all: mscmouse.drv msc3bc3.drv
+
+mscmouse.drv:  
+        del *.obj
+        $(MAKE) -f mouse1
+
+msc3bc3.drv:
+        del *.obj
+        $(MAKE) -f mouse2
+

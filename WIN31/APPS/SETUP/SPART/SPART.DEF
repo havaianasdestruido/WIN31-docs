@@ -1,0 +1,21 @@
+NAME	SWAPFILE
+
+DESCRIPTION 'Windows Swapfile'
+
+STUB	'winstub.exe'
+EXETYPE WINDOWS
+
+CODE	FIXED PRELOAD
+DATA	FIXED SINGLE PRELOAD
+
+HEAPSIZE  4096
+STACKSIZE 4096
+
+EXPORTS
+	CreateDeleteDlg		@4
+	PartDataDlg		@5
+	ArrowControlProc	@7
+	ArrowTimerProc		@8
+        HelpDlg			@9
+	TersePartDataDlg	@11
+

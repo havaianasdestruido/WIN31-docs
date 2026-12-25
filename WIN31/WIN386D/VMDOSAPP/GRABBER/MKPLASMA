@@ -1,0 +1,89 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR PLASMA GRABBER
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+#
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#	just make allobj
+#
+!IFDEF	MAKEDOC
+graball:    doc msg
+!ELSE
+graball:    plasma.3gr
+!ENDIF
+
+OLDAP	      = ..
+
+GRABVER       = EGA
+
+# Warning level 2 (the default) just generates lots of useless warnings
+# about mismatches between operand and segment sizes, so let's scale it back
+
+WARNINGLEVEL  = 1
+
+LOCALINCS     = -I. -I$(OLDAP)
+RCINC	      = -X -I$(ROOT)\include
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+#	Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+WLINKFL = /MAP
+WLIBID	= $(ROOT)\lib
+
+#	Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#	Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#	Definitions for .LIB generation
+IMPLIB = $(TOOLS)\implib
+
+grbplas.res: grbplas.rc .\grabber.rcv ..\..\include\version.h \
+	    ..\..\include\ver.h ..\..\include\common.ver
+	$(RCOMP) $(RCINC) /r $*.rc
+
+PLASMA.3gr plasma.3gr: idc.obj idcpaint.obj idcutil.obj grabber.def \
+	   grbplas.res $(WLIBID)\libw.lib
+	$(WINLINK) idc.obj idcpaint.obj idcutil.obj$(WLINKFL),plasma.3gr,idc.map,$(WLIBID)\libw /NOD,grabber.def
+	$(RCOMP) /31 grbplas.res plasma.3gr
+	command /c copy idc.map grabber.map
+	$(MKSYM) grabber
+	command /c copy grabber.sym plasma.sym
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+
+idc.obj idc.lst: cga.asm ../statusfl.inc cga.inc ..\..\include/vmdacga.inc \
+	 grabmac.inc ../grabpnt.inc ../selectio.inc ..\..\include/int2fapi.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DCPQ_PLASMA $(AFLAGS) $(LOCALFLAGS) cga.asm,idc.obj;
+
+idcpaint.obj idcpaint.lst: cgapaint.asm ../statusfl.inc cga.inc \
+	 ..\..\include/vmdacga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DCPQ_PLASMA $(AFLAGS) $(LOCALFLAGS) cgapaint.asm,idcpaint.obj;
+
+idcutil.obj idcutil.lst: cgautil.asm ../statusfl.inc cga.inc \
+	 ..\..\include/vmdacga.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DCPQ_PLASMA $(AFLAGS) $(LOCALFLAGS) cgautil.asm,idcutil.obj;
+
+OBJS = idc.obj idcpaint.obj idcutil.obj
+
+allobjs: $(OBJS) 

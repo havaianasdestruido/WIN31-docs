@@ -1,0 +1,102 @@
+#include <windows.h>
+#include "sol.h"
+
+/* Version Stamping */
+#include "sol.rcv"
+
+idmSol MENU 
+BEGIN
+    POPUP "&Game"
+		BEGIN
+		    MENUITEM "&Deal", idsInitiate
+			 MENUITEM SEPARATOR
+		    MENUITEM "&Undo", idsUndo
+		    MENUITEM "De&ck...", idsBacks
+			 MENUITEM "&Options...", idsOptions
+			 MENUITEM SEPARATOR
+			 MENUITEM "E&xit", idsExit
+		END
+#ifndef NOHELP
+	POPUP "&Help"
+		BEGIN
+			MENUITEM "&Contents",                   idsHelpIndex
+			MENUITEM "&Search for Help on...",      idsHelpSearch
+			MENUITEM "&How to Use Help",            idsHelpUsing
+			MENUITEM SEPARATOR
+			MENUITEM "&About Solitaire...",         idsAbout
+		END
+#else
+	POPUP "&Info"
+		BEGIN
+			MENUITEM "&About Solitaire...",         idsAbout
+		END
+#endif /* NOHELP */
+END
+
+
+
+
+
+
+STRINGTABLE
+BEGIN
+	idsAppName,	"Solitaire"
+	idsScore,	"Score: "
+	idsTime,	"Time: "
+	idsCardDraw,	"CardDraw"
+	idsDealAgain,	"Deal Again?"
+	idsHelpFile,	"sol.hlp"
+	idsEndWinner,	"Click or press Esc to stop..."
+	idsBonus,	"Bonus: "
+        idsExtraInfo,   "Developed for Microsoft by Wes Cherry"
+
+
+/* ini strings */
+	idsAppIniKey,	"Solitaire"
+	idsBack,	"Back"
+	idsOpts,	"Options"
+	idsBitmap,	"Bitmap"
+/* DON'T internationalize iCurrency, sCurrency and intl */
+	idsiCurrency,	"iCurrency"
+	idssCurrency,	"sCurrency"
+	idsIntl,	"intl"
+
+/* error strings */
+	idsOOM,	"Out of memory"
+	idsNoHelp,	"Cannot open Help for Solitaire."
+	idsNoBitmap,	"Cannot load bitmap.\n\nDo you want to use a green background?"
+	idsNoFullDrag,	"Not enough memory to display card faces when cards move. Outline dragging has been enabled."
+
+/* status line strings */
+	idsInitiate,	"Deal a new game"
+	idsUndo,	"Undo last action"
+	idsBacks,	"Choose new deck back"
+	idsOptions,	"Change Solitaire options"
+	idsExit,	"Exit Solitaire"
+
+/* Help menu */
+/* WARNING: do not change these ORG's */
+	idsHelpIndex,	"Index of Solitaire help topics"
+	idsHelpSearch,	"Search the Help Engine for a specific topic"
+	idsHelpUsing,	"Help using help"
+	idsAbout,	"About Solitaire"
+/* End of WARNING */
+END
+
+
+#define clsBtn BS_OWNERDRAW|WS_CHILD
+
+#include "sol.dlg"
+
+
+/*--------------------------------------------------------------
+|
+|   INTERNATIONAL: Do not localize stuff below this banner
+|
+----------------------------------------------------------------*/
+
+Sol ICON sol.ico
+
+#ifndef DLL
+#include "cards.rc"
+#endif

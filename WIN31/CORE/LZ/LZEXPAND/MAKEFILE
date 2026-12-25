@@ -1,0 +1,222 @@
+#####################################################
+# build Lempel-Ziv compression/decompression modules
+#####################################################
+
+# Common C modules are compiled differently for DOS and Windows.
+# (C .obj files for DOS use .obj suffix,
+#  and C .obj files for Windows use .win suffix.)
+
+!ifdef DEBUG
+
+CLSWITCHDOS   = -c -W3 -Zpd -Ox -G2 -Zi
+CLSWITCHWIN   = -c -W3 -AMw -Zpd -Gsw -Ox -G2 -D LZA_DLL -Zi
+LINKSWITCHDOS = /NOD /MAP /ST:5120 /CO /LI
+LINKSWITCHWIN = /NOD /MAP /AL:16   /CO /LI
+
+!else
+
+CLSWITCHDOS   = -c -W3 -Zpd -Ox -G2 -Gs
+CLSWITCHWIN   = -c -W3 -AMw -Zpd -Gsw -Ox -G2 -D LZA_DLL
+LINKSWITCHDOS = /NOD /MAP /ST:5120
+LINKSWITCHWIN = /NOD /MAP /AL:16
+
+!endif
+
+C_SOURCE      = winlzexp.c winlzwep.c doslzexp.c lzcopy.c state.c
+
+ALL_WIN_OBJ   = winlzexp.win winlzwep.win lzcopy.win state.win
+
+ALL_AS_OBJ    = lzcopy.as doslzexp.as state.as
+ALL_AS_LIB    = lzexps.lib +..\libs\doslzas.lib+lzcopy.as+doslzexp.as+state.as;
+
+ALL_AM_OBJ    = lzcopy.am doslzexp.am state.am
+ALL_AM_LIB    = lzexpm.lib +..\libs\doslzam.lib+lzcopy.am+doslzexp.am+state.am;
+
+ALL_AC_OBJ    = lzcopy.ac doslzexp.ac state.ac
+ALL_AC_LIB    = lzexpc.lib +..\libs\doslzac.lib+lzcopy.ac+doslzexp.ac+state.ac;
+
+ALL_AL_OBJ    = lzcopy.al doslzexp.al state.al
+ALL_AL_LIB    = lzexpl.lib +..\libs\doslzal.lib+lzcopy.al+doslzexp.al+state.al;
+
+
+##################
+# inference rules
+##################
+
+.rc.res:
+   rc -r $*.rc
+
+.c.obj:
+   cl $(CLSWITCHDOS) -AS $*.c
+
+.c.win:
+   cl $(CLSWITCHWIN) -Fo$*.win $*.c
+
+.c.as:
+   cl $(CLSWITCHDOS) -AS -Fo$*.as $*.c
+
+.c.am:
+   cl $(CLSWITCHDOS) -AM -Fo$*.am $*.c
+
+.c.ac:
+   cl $(CLSWITCHDOS) -AC -Fo$*.ac $*.c
+
+.c.al:
+   cl $(CLSWITCHDOS) -AL -Fo$*.al $*.c
+
+
+#################
+# target modules
+#################
+
+target: lzexpand lzexpdos
+
+lzexpand: lzexpand.lib
+
+lzexpdos: lzexps.lib lzexpm.lib lzexpc.lib lzexpl.lib
+
+
+####################################
+# build LZA DOS static link library
+####################################
+
+lzexps.lib: $(ALL_AS_OBJ) ..\libs\doslzas.lib
+   del lzexps.lib
+   lib @<<
+$(ALL_AS_LIB)
+<<
+
+lzexpm.lib: $(ALL_AM_OBJ) ..\libs\doslzam.lib
+   del lzexpm.lib
+   lib @<<
+$(ALL_AM_LIB)
+<<
+
+lzexpc.lib: $(ALL_AC_OBJ) ..\libs\doslzac.lib
+   del lzexpc.lib
+   lib @<<
+$(ALL_AC_LIB)
+<<
+
+lzexpl.lib: $(ALL_AL_OBJ) ..\libs\doslzal.lib
+   del lzexpl.lib
+   lib @<<
+$(ALL_AL_LIB)
+<<
+
+
+########################
+# build LZA Windows DLL
+########################
+
+lzexpand.dll: $(ALL_WIN_OBJ) lzexpand.res winlzexp.def ..\libs\winlza.lib
+#  libw must follow mdllcew in the link line!
+   link $(LINKSWITCHWIN) @<<
+$(ALL_WIN_OBJ), lzexpand.dll,, mdllcew libw ..\libs\winlza, winlzexp.def;
+<<
+   rc -30 lzexpand.res lzexpand.dll
+   mapsym lzexpand
+!ifdef DEBUG
+   cvpack /p lzexpand.dll
+   copy lzexpand.dll c:\win31\system
+   copy lzexpand.sym c:\win31\system
+!endif
+
+# Make import library.
+lzexpand.lib: lzexpand.dll
+   del lzexpand.lib
+   mkpublic winlzexp.def stripped.def
+   implib lzexpand.lib stripped.def
+
+
+####################
+# test applications
+####################
+
+test: testlz.exe testlzs.exe testlzm.exe testlzc.exe testlzl.exe
+
+testlz: testlz.exe
+
+testlz.exe: testlz.win testlz.def lzexpand.lib wprintf.obj
+   link $(LINKSWITCHWIN) /ST:5120 testlz.win wprintf.obj, testlz.exe,, slibcew lzexpand libw, testlz.def;
+   rc -30 testlz.exe
+   mapsym testlz
+!ifdef DEBUG
+   cvpack -p testlz.exe
+!endif
+
+testlz.win:
+   cl -W3 -AS -Zipd -c -u -Gsw -Od -G2 -D LZA_DLL -Fo$*.win $*.c
+
+testlzs.exe: testlz.as lzexps.lib
+   link $(LINKSWITCHDOS) testlz.as, testlzs.exe,, slibce lzexps.lib;
+   mapsym testlzs
+!ifdef DEBUG
+   cvpack -p testlzs.exe
+!endif
+
+testlzm.exe: testlz.am lzexpm.lib
+   link $(LINKSWITCHDOS) testlz.am, testlzm.exe,, mlibce lzexpm.lib;
+   mapsym testlzm
+!ifdef DEBUG
+   cvpack -p testlzm.exe
+!endif
+
+testlzc.exe: testlz.ac lzexpc.lib
+   link $(LINKSWITCHDOS) testlz.ac, testlzc.exe,, clibce lzexpc.lib;
+   mapsym testlzc
+!ifdef DEBUG
+   cvpack -p testlzc.exe
+!endif
+
+testlzl.exe: testlz.al lzexpl.lib
+   link $(LINKSWITCHDOS) testlz.al, testlzl.exe,, llibce lzexpl.lib;
+   mapsym testlzl
+!ifdef DEBUG
+   cvpack -p testlzl.exe
+!endif
+
+wprintf.obj: wprintf.c wprintf.h
+   cl -Zip -c -W3 -Gsw -Asnw -Ows -G2 -DDEBUG -NT $*_TEXT $*.c
+
+
+#########################
+# automatic dependencies
+#########################
+
+lzexpand.res: lzexpand.rc lzexpand.rcv
+
+depend:
+   del makefile.old
+   rename makefile makefile.old
+   sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+   echo # START Dependencies >> makefile
+   includes -swin -sas -sam -lac -lal -I..\libs $(C_SOURCE) testlz.c >> makefile
+	echo # END Dependencies >> makefile
+   del makefile.old
+
+
+# START Dependencies
+
+winlzexp.win winlzexp.as winlzexp.am winlzexp.ac winlzexp.al: winlzexp.c \
+	../libs/buffers.h ../libs/common.h ../libs/header.h \
+	../libs/lzcommon.h ../libs/translat.h lzpriv.h
+
+winlzwep.win winlzwep.as winlzwep.am winlzwep.ac winlzwep.al: winlzwep.c
+
+doslzexp.win doslzexp.as doslzexp.am doslzexp.ac doslzexp.al: doslzexp.c \
+	../libs/buffers.h ../libs/common.h ../libs/header.h \
+	../libs/lzcommon.h ../libs/translat.h lzpriv.h
+
+lzcopy.win lzcopy.as lzcopy.am lzcopy.ac lzcopy.al: lzcopy.c \
+	../libs/buffers.h ../libs/common.h ../libs/header.h \
+	../libs/translat.h lzpriv.h
+
+state.win state.as state.am state.ac state.al: state.c ../libs/buffers.h \
+	../libs/common.h ../libs/lzcommon.h ../libs/translat.h lzpriv.h
+
+testlz.win testlz.as testlz.am testlz.ac testlz.al: testlz.c \
+	../libs/translat.h wprintf.h
+
+# END Dependencies
+

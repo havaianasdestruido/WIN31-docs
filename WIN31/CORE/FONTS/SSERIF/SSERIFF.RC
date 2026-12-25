@@ -1,0 +1,10 @@
+/* Version Stamping */
+#include "sseriff.rcv"
+
+90 FONT helvf08.fnt
+91 FONT helvf10.fnt
+92 FONT helvf12.fnt
+
+93 FONT helvf14.fnt
+94 FONT helvf18.fnt
+95 FONT helvf24.fnt

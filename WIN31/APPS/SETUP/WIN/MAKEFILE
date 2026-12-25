@@ -1,0 +1,367 @@
+# makefile for windows half of setup
+
+#Internaltional mods
+# NOTE: INTL_SRC and LANG are external marcos set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\setup\win
+!ENDIF
+
+#Enable Win32S support
+WIN32S = 1
+
+
+!ifdef DBCS
+DBCS_SW = -DDBCS
+!else
+DBCS_SW =
+!endif
+
+!IFDEF WIN32S
+DWIN32S = -DWIN32S
+W32SYS = w32sysh
+!ELSE
+DWIN32S =
+W32SYS = 
+!ENDIF
+
+!ifdef	JANUS
+JANUS	=-DJANUS
+!else
+JANUS	=
+!endif
+
+!ifndef WINBALL
+#########################################################
+#
+# The following is the normal Win 3.1 Build Environment
+#
+#########################################################
+!ifdef DEBUG
+
+od       = debug
+DEF      = -DDEBUG $(DWIN32S)
+CC       = cl -c -W3 -AM -Gw -G2 -Zdip -Od -DDEBUG -DWINSETUP $(DWIN32S) -I..\common $(DBCS_SW) $(JANUS) -NT _$(SEG) -Fo$@ %s
+CC2      = cl -c -W3 -AM -Gw -Zdip -Od -DDEBUG -DWINSETUP $(DWIN32S) -I..\common $(DBCS_SW) $(JANUS) -NT _$(SEG) -Fo$@ %s
+DEFFILE  = wsdeb.def
+LINK     = link /NOE/CO/LI/MAP/NOD/ALIGN:16
+
+!else
+
+od       = retail
+DEF      = $(DWIN32S)
+CC       = cl -c -W3 -AM -Gsw -G2 -Zdp -Os -DWINSETUP $(DWIN32S) -I..\common $(DBCS_SW) $(JANUS) -NT _$(SEG) -Fo$@ %s
+CC2      = cl -c -W3 -AM -Gsw -Zdp -Os -DWINSETUP $(DWIN32S) -I..\common $(DBCS_SW) $(JANUS) -NT _$(SEG) -Fo$@ %s
+DEFFILE  = ws.def
+LINK     = link /NOE/MAP/NOD/ALIGN:16
+
+!endif
+!else
+#########################################################
+#
+# The following is the WinBall Build Environment
+#
+#########################################################
+!ifdef DEBUG
+
+od       = WBDEBUG
+DEF      = -DDEBUG -DWINBALL
+CC       = cl -c -W3 -AM -Gw2 -Zdip -Od -DDEBUG -DWINSETUP -DWINBALL $(DWIN32S) $(DBCS_SW) $(JANUS) -NT _$(SEG) -Fo$@ %s
+CC2      = cl -c -W3 -AM -Gw -Zdip -Od -DDEBUG -DWINSETUP -DWINBALL $(DWIN32S) $(DBCS_SW) $(JANUS) -NT _$(SEG) -Fo$@ %s
+DEFFILE  = wbwsdeb.def
+LINK     = link /NOE/CO/LI/MAP/NOD/ALIGN:16
+
+!else
+
+od       = WBRETAIL
+DEF      = -DWINBALL
+CC       = cl -c -W3 -AM -Gsw2 -Zdp -Os -DWINSETUP -DWINBALL $(DWIN32S) $(DBCS_SW) $(JANUS) -NT _$(SEG) -Fo$@ %s
+CC2      = cl -c -W3 -AM -Gsw -Zdp -Os -DWINSETUP -DWINBALL $(DWIN32S) $(DBCS_SW) $(JANUS) -NT _$(SEG) -Fo$@ %s
+DEFFILE  = wbws.def
+LINK     = link /NOE/MAP/NOD/ALIGN:16
+
+!endif
+!endif
+
+#
+# NOTE! to be the shell in an EMS environment we must be marked as
+# using lim (kernel expects this).  so use -l
+#
+
+BASM  = masm -Mx -Zi $(DEF) -DSEGNAME=$(SEG) %s, $@;
+RC    = rc -I. -I..\common -DWIN31 $(DEF)
+
+NAME  = $(od)\winsetup
+ONAME  = winsetup
+
+DEPS = wsudefs.h wsutypes.h wsuextv.h wsuproto.h wsrc.h ..\common\sulib.h
+WBDEPS = wbdefs.h wbbase.h wbtypes.h wbprotos.h wberrnos.h wbdialog.h
+SNDEPS = setupnet.h snerrnos.h snprotos.h sndlg.h sndefs.h
+
+LIBS = mlibcew libw wprintf ..\common\$(od)\sulib lzexpand ver $(W32SYS)
+
+OBJ0 = $(od)\ws.obj      
+OBJ1 = $(od)\wsdlg.obj    $(od)\wsstart.obj
+OBJ2 = $(od)\wsinit.obj   $(od)\wsuuvcd.obj 
+OBJ3 = $(od)\wsinst.obj   $(od)\wsupart.obj 
+OBJ4 = $(od)\wssmartd.obj $(od)\wsmboot.obj 
+OBJ5 = $(od)\wsuautoi.obj $(od)\wscopy.obj   
+OBJ6 = $(od)\wsprtupd.obj $(od)\oeminf.obj
+OBJ7 = $(od)\wsuapps.obj  $(od)\wsupif.obj  
+OBJ8 = $(od)\wsusrcha.obj $(od)\wsuslcta.obj
+OBJ9 = $(od)\frogman.obj  $(od)\getenv.obj  
+OBJA = $(od)\wsfont.obj   $(od)\wsset.obj   
+OBJB = $(od)\logpro.obj   $(od)\pro.obj     
+OBJC = $(od)\wsoem.obj    $(od)\wsshell.obj 
+OBJD = $(od)\wsmaint.obj  $(od)\sbutton.obj
+OBJE = $(od)\wash.obj     $(od)\wshelp.obj 
+
+!ifdef WINBALL
+WBOBJ1 = 
+WBOBJ2 = 
+WBOBJ3 = 
+SNOBJ1 = 
+SNOBJ2 = 
+SNOBJ3 =
+!endif
+
+OBJ_1 = $(OBJ0) $(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) $(OBJ5) $(OBJ6) $(OBJ7)
+OBJ_2 = $(OBJ8) $(OBJ9) $(OBJA) $(OBJB) $(OBJC) $(OBJD) $(OBJE) 
+!ifdef WINBALL
+WBOBJ_1 = $(WBOBJ1) $(WBOBJ2) $(WBOBJ3)
+SNOBJ_1 = $(SNOBJ1) $(SNOBJ2) $(SNOBJ3)
+!endif
+
+OBJ   = $(OBJ_1) $(OBJ_2) $(WBOBJ_1) $(SNOBJ_1)
+
+# International mods
+!IFNDEF LANG
+goal: setenv checkdir $(NAME).exe
+!ELSE
+goal: setenv checkdir $(NAME).$(LANG)
+!ENDIF
+
+setenv:
+!ifdef WINBALL
+!include ..\setenv.mk
+    set INCLUDE=$(SETUPDEV)\INC;..\COMMON;$(INCLUDE)
+!endif
+
+checkdir:
+   if not exist $(od)\nul md $(od)
+
+# International mod
+!IFNDEF LANG
+!ifdef WINBALL
+$(NAME).exe: $(OBJ) $(NAME).res $(DEFFILE) \
+             ..\common\$(od)\sulib.lib     \
+             ..\dos\$(od)\dossetup.exe
+   $(LINK) @<<
+   $(OBJ0) +
+   $(OBJ1) +
+   $(OBJ2) +
+   $(OBJ3) +
+   $(OBJ4) +
+   $(OBJ5) +
+   $(OBJ6) +
+   $(OBJ7) +
+   $(OBJ8) +
+   $(OBJ9) +
+   $(OBJA) +
+   $(OBJB) +
+   $(OBJC) +
+   $(OBJD) +
+   $(OBJE) +
+   $(WBOBJ1) +
+   $(WBOBJ2) +
+   $(WBOBJ3) +
+   $(SNOBJ1) +
+   $(SNOBJ2) +
+   $(SNOBJ3),
+   $(NAME),
+   $(NAME),
+   $(LIBS),
+   $(DEFFILE)
+<<
+!else
+$(NAME).exe: $(OBJ) $(NAME).res $(DEFFILE) \
+             ..\common\$(od)\sulib.lib     \
+             ..\dos\$(od)\dossetup.exe
+   $(LINK) @<<
+   $(OBJ0) +
+   $(OBJ1) +
+   $(OBJ2) +
+   $(OBJ3) +
+   $(OBJ4) +
+   $(OBJ5) +
+   $(OBJ6) +
+   $(OBJ7) +
+   $(OBJ8) +
+   $(OBJ9) +
+   $(OBJA) +
+   $(OBJB) +
+   $(OBJC) +
+   $(OBJD) +
+   $(OBJE),
+   $(NAME),
+   $(NAME),
+   $(LIBS),
+   $(DEFFILE)
+<<
+!endif
+
+   $(RC) -l $(NAME).res
+!ifdef DEBUG
+   cvpack -p $(NAME).exe
+!endif
+   cd $(od)
+   mapsym $(ONAME).map
+   cd ..
+!ELSE
+# International build
+!ifdef WINBALL
+$(NAME).$(LANG): $(RES_DIR)\$(ONAME).res $(OBJ) $(DEFFILE) \
+             ..\common\$(od)\sulib.lib     \
+	     ..\dos\$(od)\dossetup.exe
+   $(LINK) @<<
+   $(OBJ0) +
+   $(OBJ1) +
+   $(OBJ2) +
+   $(OBJ3) +
+   $(OBJ4) +
+   $(OBJ5) +
+   $(OBJ6) +
+   $(OBJ7) +
+   $(OBJ8) +
+   $(OBJ9) +
+   $(OBJA) +
+   $(OBJB) +
+   $(OBJC) +
+   $(OBJD) +
+   $(OBJE) +
+   $(WBOBJ1) +
+   $(WBOBJ2) +
+   $(WBOBJ3) +
+   $(SNOBJ1) +
+   $(SNOBJ2) +
+   $(SNOBJ3),
+   $(NAME).$(LANG),
+   $(NAME),
+   $(LIBS),
+   $(DEFFILE)
+<<
+!else
+$(NAME).$(LANG): $(OBJ) $(RES_DIR)\$(ONAME).res $(DEFFILE) \
+             ..\common\$(od)\sulib.lib     \
+             ..\dos\$(od)\dossetup.exe
+   $(LINK) @<<
+   $(OBJ0) +
+   $(OBJ1) +
+   $(OBJ2) +
+   $(OBJ3) +
+   $(OBJ4) +
+   $(OBJ5) +
+   $(OBJ6) +
+   $(OBJ7) +
+   $(OBJ8) +
+   $(OBJ9) +
+   $(OBJA) +
+   $(OBJB) +
+   $(OBJC) +
+   $(OBJD) +
+   $(OBJE),
+   $(NAME).$(LANG),
+   $(NAME),
+   $(LIBS),
+   $(DEFFILE)
+<<
+!endif
+
+   $(RC) -l $(RES_DIR)\$(ONAME).res $(NAME).$(LANG)
+!ENDIF
+
+dateh.exe: dateh.c
+   cl -c dateh.c dateh.obj
+   link dateh,,,slibce.lib;
+
+# International mods
+!IFNDEF LANG
+$(NAME).res: $(RES_DIR)\ws.rc $(RES_DIR)\setup.rcv \
+	     wsrc.h setup.ico dateh.exe helptext.txt
+   dateh > dateh.h
+   $(RC) -r -FO $(NAME).res $(RES_DIR)\ws.rc
+!ENDIF
+
+SEG = TEXT
+$(od)\wsstart.obj    : wsstart.asm	     ; $(BASM)
+$(od)\ws.obj         : ws.c         $(DEPS)  ; $(CC2)
+
+SEG = WINSETUP
+$(od)\frogman.obj    : frogman.c    $(DEPS)  ; $(CC)
+
+SEG = TEXT2
+$(od)\wsinst.obj     : wsinst.c     $(DEPS)  ; $(CC)
+$(od)\wsshell.obj    : wsshell.c    $(DEPS)  ; $(CC)
+$(od)\wash.obj       : wash.c                ; $(CC)
+
+SEG = UVCD
+$(od)\wsuuvcd.obj    : wsuuvcd.c    $(DEPS)  ; $(CC)
+$(od)\wsuautoi.obj   : wsuautoi.c   $(DEPS)  ; $(CC)
+
+SEG = WSSYS
+$(od)\wsmboot.obj    : wsmboot.c    $(DEPS)  ; $(CC)
+$(od)\wssmartd.obj   : wssmartd.c   $(DEPS)  ; $(CC)
+
+SEG = WSPRTUPD
+$(od)\wsprtupd.obj   : wsprtupd.c   $(DEPS)  ; $(CC)
+
+SEG = MAINT
+$(od)\wsmaint.obj    : wsmaint.c          $(DEPS)  ; $(CC)
+$(od)\wsset.obj      : wsset.c oeminf.h   $(DEPS)  ; $(CC)
+$(od)\logpro.obj     : logpro.c                    ; $(CC)
+$(od)\wsoem.obj      : wsoem.c oeminf.h   $(DEPS)  ; $(CC)
+$(od)\oeminf.obj     : oeminf.c oeminf.h  $(DEPS)  ; $(CC)
+
+SEG = APPS
+$(od)\wsuapps.obj    : wsuapps.c    $(DEPS) wsuapps.h ; $(CC)
+$(od)\wsusrcha.obj   : wsusrcha.c   $(DEPS) wsuapps.h ; $(CC)
+$(od)\wsuslcta.obj   : wsuslcta.c   $(DEPS) wsuapps.h ; $(CC)
+$(od)\wsupif.obj     : wsupif.c     $(DEPS) wsuapps.h ; $(CC)
+
+SEG = DLG
+$(od)\wsdlg.obj      : wsdlg.c      $(DEPS)  ; $(CC)
+$(od)\wscopy.obj     : wscopy.c     $(DEPS)  ; $(CC)
+$(od)\pro.obj        : pro.c                 ; $(CC)
+
+SEG = PART
+$(od)\wsupart.obj    : wsupart.c    $(DEPS)  ; $(CC)
+
+SEG = WSINIT
+$(od)\wsinit.obj     : wsinit.c     $(DEPS)  ; $(CC)
+
+SEG = SBUTTON
+$(od)\sbutton.obj    : sbutton.c    $(DEPS)  ; $(CC)
+
+SEG = WSMISC
+$(od)\wshelp.obj     : wshelp.c     $(DEPS)  ; $(CC)
+$(od)\getenv.obj     : getenv.c              ; $(CC)
+$(od)\wsfont.obj     : wsfont.c     $(DEPS)  ; $(CC)
+
+SEG = WBTEXT
+$(od)\wbupgr.obj     : wbupgr.c     $(WBDEPS); $(CC)
+$(od)\wbutil.obj     : wbutil.c     $(WBDEPS); $(CC)
+$(od)\wbdir.obj      : wbdir.c      $(WBDEPS); $(CC)
+$(od)\wbshow.obj     : wbshow.c     $(WBDEPS); $(CC)
+$(od)\wbinied.obj    : wbinied.c    $(WBDEPS); $(CC)
+$(od)\wbgetinf.obj   : wbgetinf.c   $(WBDEPS); $(CC)
+$(od)\wbgetcfg.obj   : wbgetcfg.c   $(WBDEPS); $(CC)
+$(od)\wbcopy.obj     : wbcopy.c     $(WBDEPS); $(CC)
+$(od)\wbbuild.obj    : wbbuild.c    $(WBDEPS); $(CC)
+
+SEG = SNTEXT
+$(od)\setupnet.obj   : setupnet.c   $(SNDEPS); $(CC)
+$(od)\snutil.obj     : snutil.c     $(SNDEPS); $(CC)
+$(od)\snwbcfg.obj    : snwbcfg.c    $(SNDEPS); $(CC)
+$(od)\snmodify.obj   : snmodify.c   $(SNDEPS); $(CC)
+

@@ -1,0 +1,377 @@
+
+;***************************************************************************
+;*                                                                         *
+;*     Copyright (C) 1989 by Microsoft Corporation                         *
+;*                                                                         *
+;***************************************************************************
+;*                                                                         *
+;*      Definition of International Tables                                 *
+;*                                                                         *
+;*      This file will be converted to an include file                     *
+;*      containing 4 tables, one for each value on this                    *
+;*      table.                                                             *
+;*      Everything before the label "Start" will be copied to              *
+;*      the final include file without any    modification.  After         *
+;*      the word Start there are only table values. Anything else          *
+;*      will be ignored.                                                   *
+;*                                                                         *
+;*                                                                         *
+;*      Note:                                                              *
+;*      It is not possible to define commas as "," in the table.           *
+;*      Instead  use COMMA EQU "," and then use COMMA in the table.        *
+;*                                                                         *
+;*                                                                         *
+;*                                                                         *
+;*      Language: German                                                   *
+;*                                                                         *
+;*                                                                         *
+;***************************************************************************
+
+
+
+
+;       Structure Definitions used in include file
+
+;fUpper          EQU     001H
+;fLower          EQU     002H
+;fAlpha          EQU     fUpper + fLower
+;fNum            EQU     004H
+;fWeight2        EQU     078H
+; Secondary weight, normally 0-7 Upper case, 8-15 Lower case
+;Weight2_0       EQU     000H
+;Weight2_1       EQU     008H
+;Weight2_2       EQU     010H
+;Weight2_3       EQU     018H
+;Weight2_4       EQU     020H
+;Weight2_5       EQU     028H
+;Weight2_6       EQU     030H
+;Weight2_7       EQU     038H
+;Weight2_8       EQU     040H
+;Weight2_9       EQU     048H
+;Weight2_10      EQU     050H
+;Weight2_11      EQU     058H
+;Weight2_12      EQU     060H
+;Weight2_13      EQU     068H
+;Weight2_14      EQU     070H
+;Weight2_15      EQU     078H
+
+;fSpecial        EQU     080H            ; Look into SpecialTab also
+
+
+;****************************************************************
+;*								*
+;* Language dependent table					*
+;* International English                                        *
+;*								*
+;****************************************************************
+
+; The definitions of Letter and NonLetter are NOT used outside the table generation
+
+;Letter          EQU     154
+;NonLetter       EQU     0
+
+COMMA           EQU     ','
+
+labelB  SpecialTab
+
+    SpecialStruct   <0dfh, 's', 's', , codeOFFSET ExpandA> ; German 'ss' (á)
+    SpecialStruct   <08ch, 'O', 'E', , codeOFFSET ExpandA> ; French 'OE' (')
+    SpecialStruct   <09ch, 'o', 'e', , codeOFFSET ExpandA> ; French 'oe' (')
+labelB SpecialEnd
+
+
+; Table definition:
+; LangStruct	<Sorting Order, Lowercase, Uppercase, Secondary weight+ Flags>
+
+
+Start   LangTab
+
+; 00 - 0F
+	LangStruct	<NonLetter +   0,   0,   0,>
+        LangStruct      <NonLetter +   1,   1,   1,>
+	LangStruct	<NonLetter +   2,   2,   2,>
+	LangStruct	<NonLetter +   3,   3,   3,>
+	LangStruct	<NonLetter +   4,   4,   4,>
+	LangStruct	<NonLetter +   5,   5,   5,>
+	LangStruct	<NonLetter +   6,   6,   6,>
+	LangStruct	<NonLetter +   7,   7,   7,>
+	LangStruct	<NonLetter +   8,   8,   8,>
+	LangStruct	<NonLetter +   9,   9,   9,>
+	LangStruct	<NonLetter +  10,  10,  10,>
+	LangStruct	<NonLetter +  11,  11,  11,>
+	LangStruct	<NonLetter +  12,  12,  12,>
+	LangStruct	<NonLetter +  13,  13,  13,>
+	LangStruct	<NonLetter +  14,  14,  14,>
+	LangStruct	<NonLetter +  15,  15,  15,>
+
+; 10 - 1F
+	LangStruct	<NonLetter +  16,  16,  16,>
+	LangStruct	<NonLetter +  17,  17,  17,>
+	LangStruct	<NonLetter +  18,  18,  18,>
+	LangStruct	<NonLetter +  19,  19,  19,>
+	LangStruct	<NonLetter +  20,  20,  20,>
+	LangStruct	<NonLetter +  21,  21,  21,>
+	LangStruct	<NonLetter +  22,  22,  22,>
+	LangStruct	<NonLetter +  23,  23,  23,>
+	LangStruct	<NonLetter +  24,  24,  24,>
+	LangStruct	<NonLetter +  25,  25,  25,>
+	LangStruct	<NonLetter +  26,  26,  26,>
+	LangStruct	<NonLetter +  27,  27,  27,>
+	LangStruct	<NonLetter +  28,  28,  28,>
+	LangStruct	<NonLetter +  29,  29,  29,>
+	LangStruct	<NonLetter +  30,  30,  30,>
+	LangStruct	<NonLetter +  31,  31,  31,>
+
+; 20 - 2F
+        LangStruct      <NonLetter +  67, ' ', ' ',>
+        LangStruct      <NonLetter +  68, '!', '!',>
+        LangStruct      <NonLetter +  69, '"', '"',>
+        LangStruct      <NonLetter +  70, '#', '#',>
+        LangStruct      <NonLetter +  71, '$', '$',>
+        LangStruct      <NonLetter +  72, '%', '%',>
+        LangStruct      <NonLetter +  73, '&', '&',>
+        LangStruct      <NonLetter +  74, "'", "'",>
+        LangStruct      <NonLetter +  75, '(', '(',>
+        LangStruct      <NonLetter +  76, ')', ')',>
+        LangStruct      <NonLetter +  77, '*', '*',>
+        LangStruct      <NonLetter +  78, '+', '+',>
+        LangStruct      <NonLetter +  79, COMMA, COMMA,>
+        LangStruct      <NonLetter +  80, '-', '-',>
+        LangStruct      <NonLetter +  81, '.', '.',>
+        LangStruct      <NonLetter +  82, '/', '/',>
+
+; 30 - 3F
+	LangStruct	<   Letter -  10, '0', '0', fNum>
+	LangStruct	<   Letter -   9, '1', '1', fNum>
+	LangStruct	<   Letter -   8, '2', '2', fNum>
+	LangStruct	<   Letter -   7, '3', '3', fNum>
+	LangStruct	<   Letter -   6, '4', '4', fNum>
+	LangStruct	<   Letter -   5, '5', '5', fNum>
+	LangStruct	<   Letter -   4, '6', '6', fNum>
+	LangStruct	<   Letter -   3, '7', '7', fNum>
+	LangStruct	<   Letter -   2, '8', '8', fNum>
+	LangStruct	<   Letter -   1, '9', '9', fNum>
+        LangStruct      <NonLetter +  83, ':', ':',>
+        LangStruct      <NonLetter +  84, ';', ';',>
+        LangStruct      <NonLetter +  85, '<', '<',>
+        LangStruct      <NonLetter +  86, '=', '=',>
+        LangStruct      <NonLetter +  87, '>', '>',>
+        LangStruct      <NonLetter +  88, '?', '?',>
+
+; 40 - 4F
+        LangStruct      <NonLetter +  89, '@', '@',>
+        LangStruct      <   Letter +   0, 'a', 'A', Weight2_0 + fUpper>
+        LangStruct      <   Letter +   1, 'b', 'B', Weight2_0 + fUpper>
+        LangStruct      <   Letter +   2, 'c', 'C', Weight2_0 + fUpper>
+        LangStruct      <   Letter +   3, 'd', 'D', Weight2_0 + fUpper>
+        LangStruct      <   Letter +   4, 'e', 'E', Weight2_0 + fUpper>
+        LangStruct      <   Letter +   5, 'f', 'F', Weight2_0 + fUpper>
+        LangStruct      <   Letter +   6, 'g', 'G', Weight2_0 + fUpper>
+        LangStruct      <   Letter +   7, 'h', 'H', Weight2_0 + fUpper>
+        LangStruct      <   Letter +   8, 'i', 'I', Weight2_0 + fUpper>
+        LangStruct      <   Letter +   9, 'j', 'J', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  10, 'k', 'K', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  11, 'l', 'L', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  12, 'm', 'M', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  13, 'n', 'N', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  14, 'o', 'O', Weight2_0 + fUpper>
+
+; 50 - 5F
+        LangStruct      <   Letter +  15, 'p', 'P', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  16, 'q', 'Q', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  17, 'r', 'R', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  18, 's', 'S', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  19, 't', 'T', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  20, 'u', 'U', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  21, 'v', 'V', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  22, 'w', 'W', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  23, 'x', 'X', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  24, 'y', 'Y', Weight2_0 + fUpper>
+        LangStruct      <   Letter +  25, 'z', 'Z', Weight2_0 + fUpper>
+        LangStruct      <NonLetter +  90, '[', '[',>
+        LangStruct      <NonLetter +  91, '\', '\',>
+        LangStruct      <NonLetter +  92, ']', ']',>
+        LangStruct      <NonLetter +  93, '^', '^',>
+        LangStruct      <NonLetter +  94, '_', '_',>
+
+; 60 - 6F
+        LangStruct      <NonLetter +  95, '`', '`',>
+        LangStruct      <   Letter +   0, 'a', 'A', Weight2_8 + fLower>
+        LangStruct      <   Letter +   1, 'b', 'B', Weight2_8 + fLower>
+        LangStruct      <   Letter +   2, 'c', 'C', Weight2_8 + fLower>
+        LangStruct      <   Letter +   3, 'd', 'D', Weight2_8 + fLower>
+        LangStruct      <   Letter +   4, 'e', 'E', Weight2_8 + fLower>
+        LangStruct      <   Letter +   5, 'f', 'F', Weight2_8 + fLower>
+        LangStruct      <   Letter +   6, 'g', 'G', Weight2_8 + fLower>
+        LangStruct      <   Letter +   7, 'h', 'H', Weight2_8 + fLower>
+        LangStruct      <   Letter +   8, 'i', 'I', Weight2_8 + fLower>
+        LangStruct      <   Letter +   9, 'j', 'J', Weight2_8 + fLower>
+        LangStruct      <   Letter +  10, 'k', 'K', Weight2_8 + fLower>
+        LangStruct      <   Letter +  11, 'l', 'L', Weight2_8 + fLower>
+        LangStruct      <   Letter +  12, 'm', 'M', Weight2_8 + fLower>
+        LangStruct      <   Letter +  13, 'n', 'N', Weight2_8 + fLower>
+        LangStruct      <   Letter +  14, 'o', 'O', Weight2_8 + fLower>
+
+; 70 - 7F
+        LangStruct      <   Letter +  15, 'p', 'P', Weight2_8 + fLower>
+        LangStruct      <   Letter +  16, 'q', 'Q', Weight2_8 + fLower>
+        LangStruct      <   Letter +  17, 'r', 'R', Weight2_8 + fLower>
+        LangStruct      <   Letter +  18, 's', 'S', Weight2_8 + fLower>
+        LangStruct      <   Letter +  19, 't', 'T', Weight2_8 + fLower>
+        LangStruct      <   Letter +  20, 'u', 'U', Weight2_8 + fLower>
+        LangStruct      <   Letter +  21, 'v', 'V', Weight2_8 + fLower>
+        LangStruct      <   Letter +  22, 'w', 'W', Weight2_8 + fLower>
+        LangStruct      <   Letter +  23, 'x', 'X', Weight2_8 + fLower>
+        LangStruct      <   Letter +  24, 'y', 'Y', Weight2_8 + fLower>
+        LangStruct      <   Letter +  25, 'z', 'Z', Weight2_8 + fLower>
+        LangStruct      <NonLetter +  96, '{', '{',>
+        LangStruct      <NonLetter +  97, '|', '|',>
+        LangStruct      <NonLetter +  98, '}', '}',>
+        LangStruct      <NonLetter +  99, '~', '~',>
+        LangStruct      <NonLetter +  32, 127, 127,>
+
+; 80 - 8F
+        LangStruct      <NonLetter +  33, 128, 128,>
+        LangStruct      <NonLetter +  34, 129, 129,>
+        LangStruct      <NonLetter +  35, 130, 130,>
+        LangStruct      <NonLetter +  36, 131, 131,>
+        LangStruct      <NonLetter +  37, 132, 132,>
+        LangStruct      <NonLetter +  38, 133, 133,>
+        LangStruct      <NonLetter +  39, 134, 134,>
+        LangStruct      <NonLetter +  40, 135, 135,>
+        LangStruct      <NonLetter +  41, 136, 136,>
+        LangStruct      <NonLetter +  42, 137, 137,>
+	LangStruct	<Letter +  18, 154, 138, weight2_5 + fAlpha + fUpper>
+        LangStruct      <NonLetter +  44, 139, 139,>
+	LangStruct	<Letter + 14 , 156, 140, weight2_0 + fAlpha + fUpper + fSpecial>
+        LangStruct      <NonLetter +  46, 141, 141,>
+        LangStruct      <NonLetter +  47, 142, 142,>
+        LangStruct      <NonLetter +  48, 143, 143,>
+
+; 90 - 9F
+        LangStruct      <NonLetter +  49, 144, 144,>
+        LangStruct      <NonLetter +  50, 145, 145,>
+        LangStruct      <NonLetter +  51, 146, 146,>
+        LangStruct      <NonLetter +  52, 147, 147,>
+        LangStruct      <NonLetter +  53, 148, 148,>
+        LangStruct      <NonLetter +  54, 149, 149,>
+        LangStruct      <NonLetter +  55, 150, 150,>
+        LangStruct      <NonLetter +  56, 151, 151,>
+        LangStruct      <NonLetter +  57, 152, 152,>
+        LangStruct      <NonLetter +  58, 153, 153,>
+	LangStruct	<Letter +  18, 154, 138, weight2_13 +fAlpha +fLower>
+        LangStruct      <NonLetter +  60, 155, 155,>
+	LangStruct	<Letter +  14, 156, 140, weight2_8 +fAlpha +fLower + fSpecial>
+        LangStruct      <NonLetter +  62, 157, 157,>
+        LangStruct      <NonLetter +  63, 158, 158,>
+	LangStruct	<Letter +  25, 255, 159, weight2_2 +fAlpha + fUpper>
+
+; A0 - AF
+        LangStruct      <NonLetter + 100, 160, 160,>
+        LangStruct      <NonLetter + 101, 161, 161,>
+        LangStruct      <NonLetter + 102, 162, 162,>
+        LangStruct      <NonLetter + 103, 163, 163,>
+        LangStruct      <NonLetter + 104, 164, 164,>
+        LangStruct      <NonLetter + 105, 165, 165,>
+        LangStruct      <NonLetter + 106, 166, 166,>
+        LangStruct      <NonLetter + 107, 167, 167,>
+        LangStruct      <NonLetter + 108, 168, 168,>
+        LangStruct      <NonLetter + 109, 169, 169,>
+        LangStruct      <NonLetter + 110, 170, 170,>
+        LangStruct      <NonLetter + 111, 171, 171,>
+        LangStruct      <NonLetter + 112, 172, 172,>
+        LangStruct      <NonLetter + 113, 173, 173,>
+        LangStruct      <NonLetter + 114, 174, 174,>
+        LangStruct      <NonLetter + 115, 175, 175,>
+
+; B0 - BF
+        LangStruct      <NonLetter + 116, 176, 176,>
+        LangStruct      <NonLetter + 117, 177, 177,>
+        LangStruct      <NonLetter + 118, 178, 178,>
+        LangStruct      <NonLetter + 119, 179, 179,>
+        LangStruct      <NonLetter + 120, 180, 180,>
+        LangStruct      <NonLetter + 121, 181, 181,>
+        LangStruct      <NonLetter + 122, 182, 182,>
+        LangStruct      <NonLetter + 123, 183, 183,>
+        LangStruct      <NonLetter + 124, 184, 184,>
+        LangStruct      <NonLetter + 125, 185, 185,>
+        LangStruct      <NonLetter + 126, 186, 186,>
+        LangStruct      <NonLetter + 127, 187, 187,>
+        LangStruct      <NonLetter + 128, 188, 188,>
+        LangStruct      <NonLetter + 129, 189, 189,>
+        LangStruct      <NonLetter + 130, 190, 190,>
+        LangStruct      <NonLetter + 131, 191, 191,>
+
+; C0 - CF
+        LangStruct      <   Letter +   0, 224, 192, Weight2_1 + fUpper>
+        LangStruct      <   Letter +   0, 225, 193, Weight2_2 + fUpper>
+        LangStruct      <   Letter +   0, 226, 194, Weight2_3 + fUpper>
+        LangStruct      <   Letter +   0, 227, 195, Weight2_4 + fUpper>
+        LangStruct      <   Letter +   0, 228, 196, Weight2_5 + fUpper>
+        LangStruct      <   Letter +   0, 229, 197, Weight2_6 + fUpper>
+        LangStruct      <   Letter +   0, 230, 198, Weight2_7 + fUpper>
+        LangStruct      <   Letter +   2, 231, 199, Weight2_1 + fUpper>
+        LangStruct      <   Letter +   4, 232, 200, Weight2_1 + fUpper>
+        LangStruct      <   Letter +   4, 233, 201, Weight2_2 + fUpper>
+        LangStruct      <   Letter +   4, 234, 202, Weight2_3 + fUpper>
+        LangStruct      <   Letter +   4, 235, 203, Weight2_4 + fUpper>
+        LangStruct      <   Letter +   8, 236, 204, Weight2_1 + fUpper>
+        LangStruct      <   Letter +   8, 237, 205, Weight2_2 + fUpper>
+        LangStruct      <   Letter +   8, 238, 206, Weight2_3 + fUpper>
+        LangStruct      <   Letter +   8, 239, 207, Weight2_4 + fUpper>
+
+; D0 - DF
+        LangStruct      <   Letter +   3, 240, 208, Weight2_1 + fUpper>
+        LangStruct      <   Letter +  13, 241, 209, Weight2_1 + fUpper>
+        LangStruct      <   Letter +  14, 242, 210, Weight2_1 + fUpper>
+        LangStruct      <   Letter +  14, 243, 211, Weight2_2 + fUpper>
+        LangStruct      <   Letter +  14, 244, 212, Weight2_3 + fUpper>
+        LangStruct      <   Letter +  14, 245, 213, Weight2_4 + fUpper>
+        LangStruct      <   Letter +  14, 246, 214, Weight2_5 + fUpper>
+        LangStruct      <NonLetter +  65, 215, 215,>
+        LangStruct      <   Letter +  14, 248, 216, Weight2_6 + fUpper>
+        LangStruct      <   Letter +  20, 249, 217, Weight2_1 + fUpper>
+        LangStruct      <   Letter +  20, 250, 218, Weight2_2 + fUpper>
+        LangStruct      <   Letter +  20, 251, 219, Weight2_3 + fUpper>
+        LangStruct      <   Letter +  20, 252, 220, Weight2_4 + fUpper>
+        LangStruct      <   Letter +  24, 253, 221, Weight2_1 + fUpper>
+        LangStruct      <   Letter +  26, 254, 222, Weight2_0 + fUpper>
+        LangStruct      <   Letter +  18, 223, 223, Weight2_14+ fLower + fspecial>
+
+; E0 - EF
+        LangStruct      <   Letter +   0, 224, 192, Weight2_9  + fLower>
+        LangStruct      <   Letter +   0, 225, 193, Weight2_10 + fLower>
+        LangStruct      <   Letter +   0, 226, 194, Weight2_11 + fLower>
+        LangStruct      <   Letter +   0, 227, 195, Weight2_12 + fLower>
+        LangStruct      <   Letter +   0, 228, 196, Weight2_13 + fLower>
+        LangStruct      <   Letter +   0, 229, 197, Weight2_14 + fLower>
+        LangStruct      <   Letter +   0, 230, 198, Weight2_15 + fLower>
+        LangStruct      <   Letter +   2, 231, 199, Weight2_9  + fLower>
+        LangStruct      <   Letter +   4, 232, 200, Weight2_9  + fLower>
+        LangStruct      <   Letter +   4, 233, 201, Weight2_10 + fLower>
+        LangStruct      <   Letter +   4, 234, 202, Weight2_11 + fLower>
+        LangStruct      <   Letter +   4, 235, 203, Weight2_12 + fLower>
+        LangStruct      <   Letter +   8, 236, 204, Weight2_9  + fLower>
+        LangStruct      <   Letter +   8, 237, 205, Weight2_10 + fLower>
+        LangStruct      <   Letter +   8, 238, 206, Weight2_11 + fLower>
+        LangStruct      <   Letter +   8, 239, 207, Weight2_12 + fLower>
+
+; F0 - FF
+        LangStruct      <   Letter +   3, 240, 208, Weight2_9  + fLower>
+        LangStruct      <   Letter +  13, 241, 209, Weight2_9  + fLower>
+        LangStruct      <   Letter +  14, 242, 210, Weight2_9  + fLower>
+        LangStruct      <   Letter +  14, 243, 211, Weight2_10 + fLower>
+        LangStruct      <   Letter +  14, 244, 212, Weight2_11 + fLower>
+        LangStruct      <   Letter +  14, 245, 213, Weight2_12 + fLower>
+        LangStruct      <   Letter +  14, 246, 214, Weight2_13 + fLower>
+        LangStruct      <NonLetter +  66, 247, 247,>
+        LangStruct      <   Letter +  14, 248, 216, Weight2_14 + fLower>
+        LangStruct      <   Letter +  20, 249, 217, Weight2_9  + fLower>
+        LangStruct      <   Letter +  20, 250, 218, Weight2_10 + fLower>
+        LangStruct      <   Letter +  20, 251, 219, Weight2_11 + fLower>
+        LangStruct      <   Letter +  20, 252, 220, Weight2_12 + fLower>
+        LangStruct      <   Letter +  24, 253, 221, Weight2_9  + fLower>
+        LangStruct      <   Letter +  26, 254, 222, Weight2_8  + fLower>
+        LangStruct      <   Letter +  24, 255, 'Y', Weight2_10 + fLower>
+
+End     LangTab

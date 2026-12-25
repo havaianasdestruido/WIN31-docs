@@ -1,0 +1,18 @@
+LIBRARY MOUSE
+
+EXETYPE WINDOWS
+
+DESCRIPTION 'Microsoft Mouse - Version 8.01'
+
+CODE PRELOAD DISCARDABLE
+DATA PRELOAD FIXED SINGLE
+
+EXPORTS
+    Inquire		@1
+    Enable		@2
+    Disable		@3
+    MouseGetIntVect	@4
+    GetSetMouseData	@5
+    CplApplet		@6
+    GetPS2MouseInfo	@7
+    WEP

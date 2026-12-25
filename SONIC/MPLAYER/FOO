@@ -1,0 +1,411 @@
+---------- mplayer\init.c (01-14-92@02:01) next ----------
+449c449
+<         //  is yet another check as to weather the users system has changed.
+---
+>         //  is yet another check as to whether the users system has changed.
+519,520c519,521
+< 
+<             wDeviceType = DeviceTypeMCI(pchDevice, ach, sizeof(ach));
+---
+> 	    wDeviceType = DeviceTypeMCI(pchDevice, ach, sizeof(ach));
+>             if (wDeviceType == DTMCI_IGNOREDEVICE)
+> 		    continue;
+---------- mplayer\mci.c (01-14-92@02:01) next ----------
+1151c1151,1160
+<     if (dw != 0) {
+---
+>     switch (dw)
+>     {
+> 	case MCIERR_MUST_USE_SHAREABLE:
+> 	case MCIERR_DEVICE_OPEN:
+> 	return (DTMCI_IGNOREDEVICE);
+> 	
+> 	case 0:
+> 	break;
+> 	
+> 	default:
+---------- mplayer\mplayer.h (01-14-92@02:01) next ----------
+198a199
+> #define	DTMCI_IGNOREDEVICE	0x0040
+---------- mplayer\app.c (01-14-92@14:53) next ----------
+13a14
+> #include <penwin.h>
+26c27
+< HANDLE	hAccel;
+---
+> HACCEL	hAccel;
+32c33
+< int PASCAL WinMain(HANDLE hInst, HANDLE hPrev, LPSTR szCmdLine, int iCmdShow);
+---
+> int PASCAL WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR szCmdLine, int iCmdShow);
+34,35c35,36
+< static FARPROC	fpfnOldMsgFilter;
+< static FARPROC	fpfnMsgHook;
+---
+> static HHOOK	fpfnOldMsgFilter;
+> static HOOKPROC	fpfnMsgHook;
+36a38,39
+> typedef void (FAR PASCAL *PENWINREGISTERPROC)(UINT, BOOL);
+> 
+41c44
+< DWORD _export FAR PASCAL HelpMsgFilter(int nCode, WORD wParam, LONG lParam)
+---
+> DWORD _export FAR PASCAL HelpMsgFilter(int nCode, UINT wParam, DWORD lParam)
+47c50
+< 		  SendMessage(ghwndApp, WM_COMMAND, IDM_INDEX, 0L);
+---
+> 		  SendMessage(ghwndApp, WM_COMMAND, (WPARAM)IDM_INDEX, 0L);
+64,65c67,68
+< HANDLE  hInst;      /* handle to the current instance of the application      */
+< HANDLE  hPrev;      /* handle to the previous instance of the application     */
+---
+> HINSTANCE  hInst;      /* handle to the current instance of the application      */
+> HINSTANCE  hPrev;      /* handle to the previous instance of the application     */
+70c73
+<     FARPROC     fpfn;   /* far pointer used for creating the main dialog box  */
+---
+>     DLGPROC     fpfn;   /* far pointer used for creating the main dialog box  */
+78c81
+<     VOID (FAR PASCAL *lpfnRegisterPenApp)(WORD, BOOL) = NULL;
+---
+>     PENWINREGISTERPROC	lpfnRegisterPenApp;
+80c83
+<     lpfnRegisterPenApp = GetProcAddress(GetSystemMetrics(SM_PENWINDOWS),gszRegisterPenApp);
+---
+>     lpfnRegisterPenApp = (PENWINREGISTERPROC)GetProcAddress((HINSTANCE)GetSystemMetrics(SM_PENWINDOWS),gszRegisterPenApp);
+89c92
+<     fpfnMsgHook = MakeProcInstance((FARPROC)HelpMsgFilter, ghInst);
+---
+>     fpfnMsgHook = (HOOKPROC)MakeProcInstance((FARPROC)HelpMsgFilter, ghInst);
+92c95
+<     fpfn = MakeProcInstance((FARPROC) MPlayerDlgProc, ghInst);
+---
+>     fpfn = (DLGPROC)MakeProcInstance((FARPROC) MPlayerDlgProc, ghInst);
+166c169
+<     FreeProcInstance(fpfn);
+---
+>     FreeProcInstance((FARPROC)fpfn);
+179c182
+< 	FreeProcInstance(fpfnMsgHook);
+---
+> 	FreeProcInstance((FARPROC)fpfnMsgHook);
+---------- mplayer\errorbox.c (01-14-92@14:53) next ----------
+71c71
+< 	    hInst = GetWindowWord(hwnd, GWW_HINSTANCE);
+---
+> 	    hInst = (HINSTANCE)GetWindowWord(hwnd, GWW_HINSTANCE);
+---------- mplayer\init.c (01-14-92@14:54) next ----------
+162c162
+< 	cls.hbrBackground   = (HBRUSH) COLOR_WINDOW + 1;
+---
+> 	cls.hbrBackground   = (HBRUSH) (COLOR_WINDOW + 1);
+186c186
+< 	cls.hbrBackground   = (HBRUSH) COLOR_WINDOW + 1;
+---
+> 	cls.hbrBackground   = (HBRUSH) (COLOR_WINDOW + 1);
+---------- mplayer\mci.c (01-14-92@14:54) next ----------
+585c585
+<     mciPlay.dwCallback = (DWORD) ghwndApp;
+---
+>     mciPlay.dwCallback = (DWORD)(WORD) ghwndApp;
+619c619
+<     mciGeneric.dwCallback = (DWORD) ghwndApp;
+---
+>     mciGeneric.dwCallback = (DWORD)(WORD) ghwndApp;
+689c689
+<     mciGeneric.dwCallback = (DWORD) ghwndApp;
+---
+>     mciGeneric.dwCallback = (DWORD)(WORD) ghwndApp;
+731c731
+<     mciGeneric.dwCallback = (DWORD) ghwndApp;
+---
+>     mciGeneric.dwCallback = (DWORD)(WORD) ghwndApp;
+795c795
+< 	mciPlay.dwCallback = (DWORD) ghwndApp;
+---
+> 	mciPlay.dwCallback = (DWORD)(WORD) ghwndApp;
+814c814
+< 	mciSeek.dwCallback = (DWORD) ghwndApp;
+---
+> 	mciSeek.dwCallback = (DWORD)(WORD) ghwndApp;
+---------- mplayer\mplayer.c (01-14-92@14:54) next ----------
+62c62
+<                     PostMessage(hwnd, WM_COMMAND, ID_PLAY, 0);
+---
+>                     PostMessage(hwnd, WM_COMMAND, (WPARAM)ID_PLAY, 0);
+137,138c137,138
+< 	    PostMessage(ghwndApp,WM_HSCROLL,SB_THUMBPOSITION,0L);
+< 	    PostMessage(ghwndApp,WM_HSCROLL,SB_ENDSCROLL,0L);
+---
+> 	    PostMessage(ghwndApp,WM_HSCROLL,(WPARAM)SB_THUMBPOSITION,0L);
+> 	    PostMessage(ghwndApp,WM_HSCROLL,(WPARAM)SB_ENDSCROLL,0L);
+292,293c292,293
+< WORD    wParam;                     /* message-dependent parameter            */ 
+< LONG    lParam;                     /* message-dependent parameter            */
+---
+> WPARAM  wParam;                     /* message-dependent parameter            */ 
+> LPARAM  lParam;                     /* message-dependent parameter            */
+306c306
+<             InitMPlayerDialog(hwnd, (int)lParam);
+---
+>             InitMPlayerDialog(hwnd, (int)(LONG)lParam);
+310c310
+< 	    if (wParam == MCI_NOTIFY_FAILURE) {
+---
+> 	    if ((WORD)wParam == MCI_NOTIFY_FAILURE) {
+321c321
+<                 return hbrButtonFace;
+---
+>                 return (BOOL)hbrButtonFace;
+326c326
+<             if (!lParam || !lstrcmpi((LPSTR)lParam, (LPSTR)aszIntl))
+---
+>             if (!lParam || !lstrcmpi((LPCSTR)lParam, (LPCSTR)aszIntl))
+333c333
+<             switch (wParam) {
+---
+>             switch ((WORD)wParam) {
+463c463
+<                     if ( wParam != gwCurScale ) {
+---
+>                     if ( (WORD)wParam != gwCurScale ) {
+467c467
+<                         CheckMenuItem(ghMenu, wParam,
+---
+>                         CheckMenuItem(ghMenu, (WORD)wParam,
+476c476
+<                         gwCurScale = wParam;
+---
+>                         gwCurScale = (WORD)wParam;
+514,515c514,515
+<                     if ((wParam > (WORD)IDM_DEVICE0) && (wParam <= (WORD)IDM_DEVICE0 + gwNumDevices) ) {
+<                         DoChooseDevice(wParam-IDM_DEVICE0);
+---
+>                     if (((WORD)wParam > (WORD)IDM_DEVICE0) && ((WORD)wParam <= (WORD)IDM_DEVICE0 + gwNumDevices) ) {
+>                         DoChooseDevice((WORD)wParam-IDM_DEVICE0);
+530c530
+< 	    if (wParam) {
+---
+> 	    if ((WORD)wParam) {
+562c562
+<             switch (wParam) {
+---
+>             switch ((WORD)wParam) {
+576c576
+<                     if (wParam == SB_LINEUP)
+---
+>                     if ((WORD)wParam == SB_LINEUP)
+644c644
+< 		    lParam = SCROLL_RANGE;
+---
+> 		    (LONG)lParam = SCROLL_RANGE;
+685c685
+<             switch (wParam) {
+---
+>             switch ((WORD)wParam) {
+711c711
+< 	    if (wParam) {
+---
+> 	    if ((WORD)wParam) {
+725c725
+< 	    gfAppActive = (wParam != 0);
+---
+> 	    gfAppActive = ((WORD)wParam != 0);
+738c738
+<             doDrop(hwnd, wParam);
+---
+>             doDrop(hwnd, (WORD)wParam);
+---------- mplayer\mplayer.h (01-14-92@14:54) next ----------
+223c223
+< #define SetScrollRange(hwnd,min,max,fRedraw)	SendMessage(hwnd,SBM_SETRANGE,fRedraw,MAKELONG(min,max))
+---
+> #define SetScrollRange(hwnd,min,max,fRedraw)	SendMessage(hwnd,SBM_SETRANGE,(WPARAM)(fRedraw),(LPARAM)MAKELONG(min,max))
+225c225
+< #define SetScrollPos(hwnd,pos,fRedraw)  SendMessage(hwnd,SBM_SETPOS,pos,fRedraw)
+---
+> #define SetScrollPos(hwnd,pos,fRedraw)  SendMessage(hwnd,SBM_SETPOS,(WPARAM)(pos),(LPARAM)(fRedraw))
+227c227
+< #define SetDlgFocus(hwnd)   PostMessage(ghwndApp, WM_NEXTDLGCTL, (hwnd), 1L)
+---
+> #define SetDlgFocus(hwnd)   PostMessage(ghwndApp, WM_NEXTDLGCTL, (WPARAM)(hwnd), 1L)
+---------- mplayer\open.c (01-14-92@14:54) next ----------
+36c36
+< BOOL FAR PASCAL _export MCIOpenDlgHook(HWND hwnd, unsigned msg, WORD wParam, LONG lParam);
+---
+> WORD FAR PASCAL _export MCIOpenDlgHook(HWND hwnd, unsigned msg, WORD wParam, LONG lParam);
+95c95
+<     FreeProcInstance(ofn.lpfnHook);
+---
+>     FreeProcInstance((FARPROC)ofn.lpfnHook);
+168c168
+< BOOL FAR PASCAL _export MCIOpenDlgHook(HWND hwnd, unsigned msg, WORD wParam, LONG lParam)
+---
+> WORD FAR PASCAL _export MCIOpenDlgHook(HWND hwnd, unsigned msg, WORD wParam, LONG lParam)
+---------- mplayer\sbutton.c (01-14-92@14:54) next ----------
+29c29
+< LONG FAR PASCAL _export fnButton(HWND, unsigned, WORD, LONG);
+---
+> LRESULT FAR PASCAL _export fnButton(HWND, UINT, WPARAM, LPARAM);
+31,32d30
+< typedef long (FAR PASCAL *LPWNDPROC)(void);
+< 
+53c51
+< #define GETHBM(hwnd)   GetWindowWord(hwnd,GWW_HBM)
+---
+> #define GETHBM(hwnd)   ((HBITMAP)GetWindowWord(hwnd,GWW_HBM))
+167,171c165,169
+<         if ((hbrWindowFrame |
+<              hbrButtonShadow |
+<              hbrButtonText |
+<              hbrButtonHighLight |
+<              hbrWindowFrame) == NULL)
+---
+>         if (((WORD)hbrWindowFrame |
+>              (WORD)hbrButtonShadow |
+>              (WORD)hbrButtonText |
+>              (WORD)hbrButtonHighLight |
+>              (WORD)hbrWindowFrame) == NULL)
+179,180c177,178
+< 		cls.lpszClassName  = (LPSTR)szButton;
+< 		cls.hbrBackground  = (HBRUSH)COLOR_WINDOW+1;
+---
+> 		cls.lpszClassName  = (LPCSTR)szButton;
+> 		cls.hbrBackground  = (HBRUSH)(COLOR_WINDOW+1);
+183c181
+< 		cls.lpfnWndProc    = (LPWNDPROC)fnButton;
+---
+> 		cls.lpfnWndProc    = (WNDPROC)fnButton;
+252c250
+< 			GetWindowWord(hwnd,GWW_ID),MAKELONG(hwnd,BN_CLICKED));
+---
+> 			(WPARAM)GetWindowWord(hwnd,GWW_ID),MAKELPARAM(hwnd,BN_CLICKED));
+357,358c355,356
+< 	hbr = (HBRUSH)SendMessage(GetParent(hwnd), WM_CTLCOLOR, hdc,
+< 						MAKELONG(hwnd, CTLCOLOR_BTN));
+---
+> 	hbr = (HBRUSH)(WORD)(DWORD)SendMessage(GetParent(hwnd), WM_CTLCOLOR, (WPARAM)hdc,
+> 						MAKELPARAM(hwnd, CTLCOLOR_BTN));
+542,544c540,542
+< unsigned message,
+< WORD wParam,
+< LONG lParam)
+---
+> UINT message,
+> WPARAM wParam,
+> LPARAM lParam)
+605,606c603,604
+< 			hbm = LoadBitmap(GetWindowWord(hwnd,
+< 					GWW_HINSTANCE),(LPSTR)lParam+1);
+---
+> 			hbm = LoadBitmap((HINSTANCE)GetWindowWord(hwnd,
+> 					GWW_HINSTANCE),(LPCSTR)lParam+1);
+612c610
+< 		SetWindowWord(hwnd,GWW_HBM,hbm);
+---
+> 		SetWindowWord(hwnd,GWW_HBM,(WORD)hbm);
+638c636
+< 		if (wParam == VK_SPACE && IsWindowEnabled(hwnd))
+---
+> 		if ((WORD)wParam == VK_SPACE && IsWindowEnabled(hwnd))
+645c643
+< 		if (wParam == VK_SPACE && IsWindowEnabled(hwnd)) {
+---
+> 		if ((WORD)wParam == VK_SPACE && IsWindowEnabled(hwnd)) {
+657c655
+< 		if (ButtonState(hwnd,wParam) && !wParam)
+---
+> 		if (ButtonState(hwnd,(WORD)wParam) && !wParam)
+668c666
+< 		SetWindowWord(hwnd,GWW_CHECK,wParam);
+---
+> 		SetWindowWord(hwnd,GWW_CHECK,(WORD)wParam);
+675c673
+< 		SetWindowLong(hwnd,GWL_STYLE,MAKELONG(wParam,HIWORD(l)));
+---
+> 		SetWindowLong(hwnd,GWL_STYLE,MAKELONG((WORD)wParam,HIWORD(l)));
+685c683
+< 			wParam = DLGC_DEFPUSHBUTTON;
+---
+> 			(WORD)wParam = DLGC_DEFPUSHBUTTON;
+690c688
+< 			wParam = DLGC_UNDEFPUSHBUTTON;
+---
+> 			(WORD)wParam = DLGC_UNDEFPUSHBUTTON;
+697c695
+< 		return((LONG)(wParam | DLGC_BUTTON));
+---
+> 		return((LPARAM)(LONG)((WORD)wParam | DLGC_BUTTON));
+---------- mplayer\sscrolli.h (01-14-92@14:54) next ----------
+48c48
+< 	HANDLE Timer;		// Our timer.
+---
+> 	UINT Timer;		// Our timer.
+90c90
+< #define ScrollBarNew(w)		SetWindowWord((w), 0, GlobalAlloc( \
+---
+> #define ScrollBarNew(w)		SetWindowWord((w), 0, (WORD)GlobalAlloc( \
+93,94c93,94
+< #define ScrollBarDestroy(w)	GlobalFree(GetWindowWord((w), 0))
+< #define ScrollBarLock(w)	((LPScrollBar)GlobalLock(GetWindowWord( \
+---
+> #define ScrollBarDestroy(w)	GlobalFree((HGLOBAL)GetWindowWord((w), 0))
+> #define ScrollBarLock(w)	((LPScrollBar)GlobalLock((HGLOBAL)GetWindowWord( \
+96c96
+< #define ScrollBarUnlock(w)	GlobalUnlock(GetWindowWord((w), 0))
+---
+> #define ScrollBarUnlock(w)	GlobalUnlock((HGLOBAL)GetWindowWord((w), 0))
+---------- mplayer\makefile (01-17-92@15:28) next ----------
+23c23,29
+< CC      =cl -c -nologo -W3 -AM -G2sw -Zp $(COPT) $(DEF) -DGRAYUI
+---
+> !if "$(STRICT)" == "YES"
+> TYPES	=-DSTRICT
+> !else
+> TYPES	=
+> !endif
+> 
+> CC      =cl -c -nologo -W3 -AM -G2sw -Zp $(COPT) $(TYPES) $(DEF) -DGRAYUI
+---------- mplayer\mplayer.h (01-20-92@21:15) next ----------
+227c227
+< #define SetDlgFocus(hwnd)   PostMessage(ghwndApp, WM_NEXTDLGCTL, (WPARAM)(hwnd), 1L)
+---
+> #define SetDlgFocus(hwnd)   SendMessage(ghwndApp, WM_NEXTDLGCTL, (WPARAM)(hwnd), 1L)
+---------- mplayer\app.c (01-21-92@09:00) next ----------
+14d13
+< #include <penwin.h>
+---------- mplayer\sbutton.c (01-21-92@09:00) next ----------
+268,270c268,272
+<         hbr = SelectObject(hdc, hbr);
+<         PatBlt(hdc,x,y,dx,dy,PATCOPY);
+<         hbr = SelectObject(hdc, hbr);
+---
+>         if (hbr = SelectObject(hdc, hbr))
+>         {
+>             PatBlt(hdc,x,y,dx,dy,PATCOPY);
+>             SelectObject(hdc, hbr);
+>         }
+356,357c358,360
+< 						MAKELPARAM(hwnd, CTLCOLOR_BTN));
+< 	FillRect(hdc, lprc, hbr);
+---
+>                                                 MAKELPARAM(hwnd, CTLCOLOR_BTN));
+>         if (hbr)
+>             FillRect(hdc, lprc, hbr);
+---------- mplayer\sscroll.c (01-21-92@09:00) next ----------
+232c232,233
+<         FillRect(hdc, &rc, hbr);
+---
+>         if (hbr)
+>             FillRect(hdc, &rc, hbr);
+237c238,239
+< 	FillRect(hdc, &rc, hbr);
+---
+>         if (hbr)
+>             FillRect(hdc, &rc, hbr);
+---------- mplayer\trackmap.c (01-21-92@09:00) next ----------
+129,130c129,130
+<             hbr = (HBRUSH)SendMessage(GetParent(hwnd), WM_CTLCOLOR, (WORD)ps.hdc, MAKELONG(hwnd, CTLCOLOR_STATIC));
+<             FillRect(ps.hdc, &rc, hbr);
+---
+>             if (hbr = (HBRUSH)SendMessage(GetParent(hwnd), WM_CTLCOLOR, (WORD)ps.hdc, MAKELONG(hwnd, CTLCOLOR_STATIC)))
+>                 FillRect(ps.hdc, &rc, hbr);

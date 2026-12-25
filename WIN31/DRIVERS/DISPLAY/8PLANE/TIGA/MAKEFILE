@@ -1,0 +1,81 @@
+#----------------------------------------------------------------------#
+#   Make file for Host side of TIGA Windows 3.0 driver                 #
+#----------------------------------------------------------------------#
+
+.asm.obj:
+    masm -z-t-n-Ml-b63 $(OPT) $(OPT2) $*;
+
+tiga.drv:   tiga.def tiga.lnk tiga.res bblt.obj fborder.obj savescrn.obj \
+            scanlr.obj memblt.obj membrush.obj expand.obj colorblt.obj \
+            monoblt.obj shrink.obj bltcalc.obj strblt.obj getfont.obj \
+            getfont.obj charwdth.obj dibhdlr.obj strmem.obj strmem1.obj \
+            strmem4.obj strmem8.obj chkstk.obj init.obj enum.obj \
+            control.obj dibtodev.obj output.obj polyline.obj newscan.obj \
+            pixel.obj drawmode.obj robject.obj colour.obj dither.obj \
+            getresid.obj move.obj set.obj checkcur.obj stubs.obj \
+            palette.obj sswitch.obj upbrush.obj retchblt.obj \
+            pstrmem1.obj pstrmem4.obj pstrmem8.obj msgs.obj bltopt.obj
+    link @tiga.lnk
+    rc tiga.res tiga.drv
+    mapsym tiga.map
+
+msgs.obj:       $*.asm
+palette.obj:    $*.asm debug.inc
+dibhdlr.obj:    $*.asm tiga.inc externs.inc debug.inc
+dibtodev.obj:   $*.asm tiga.inc externs.inc debug.inc
+stubs.obj:      $*.asm
+drawmode.obj:   $*.asm
+set.obj:        $*.asm tiga.inc externs.inc debug.inc
+move.obj:       $*.asm tiga.inc debug.inc
+robject.obj:    $*.asm tiga.inc externs.inc debug.inc robject.inc
+enum.obj:       $*.asm tiga.inc externs.inc debug.inc
+colour.obj:     $*.asm
+dither.obj:     $*.asm
+control.obj:    $*.asm tiga.inc externs.inc debug.inc
+scanlr.obj:     $*.asm tiga.inc externs.inc debug.inc
+pixel.obj:      $*.asm tiga.inc externs.inc debug.inc
+init.obj:       $*.asm palette.dat tiga.inc debug.inc gdiinfo.inc
+output.obj:     $*.asm output.inc tiga.inc externs.inc debug.inc
+upbrush.obj:    $*.asm output.inc tiga.inc externs.inc debug.inc
+newscan.obj:    $*.asm tiga.inc output.inc externs.inc debug.inc
+polyline.obj:   $*.asm tiga.inc output.inc externs.inc
+bblt.obj:       $*.asm bitblt.inc bbltrop.inc tiga.inc externs.inc debug.inc
+bltopt.obj:     $*.asm bitblt.inc bbltrop.inc tiga.inc externs.inc debug.inc
+memblt.obj:     $*.asm bitblt.inc bbltrop.inc rop.inc tiga.inc externs.inc debug.inc
+membrush.obj:   $*.asm bitblt.inc bbltrop.inc rop.inc tiga.inc externs.inc debug.inc
+expand.obj:     $*.asm bitblt.inc bbltrop.inc rop.inc tiga.inc externs.inc debug.inc
+colorblt.obj:   $*.asm bitblt.inc bbltrop.inc rop.inc tiga.inc externs.inc debug.inc
+monoblt.obj:    $*.asm bitblt.inc bbltrop.inc rop.inc tiga.inc externs.inc debug.inc
+shrink.obj:     $*.asm bitblt.inc bbltrop.inc rop.inc tiga.inc externs.inc debug.inc
+bltcalc.obj:    $*.asm bitblt.inc bbltrop.inc rop.inc tiga.inc externs.inc debug.inc
+savescrn.obj:   $*.asm tiga.inc externs.inc
+sswitch.obj:    $*.asm
+fborder.obj:    $*.asm tiga.inc externs.inc debug.inc
+strblt.obj:     $*.asm tiga.inc externs.inc strblt.inc debug.inc
+getfont.obj:    $*.asm tiga.inc externs.inc strblt.inc debug.inc
+strmem.obj:     $*.asm strmem.inc debug.inc
+strmem1.obj:    $*.asm strmem.inc debug.inc
+strmem4.obj:    $*.asm strmem.inc debug.inc
+strmem8.obj:    $*.asm strmem.inc debug.inc
+pstrmem1.obj:   $*.asm strmem.inc debug.inc
+pstrmem4.obj:   $*.asm strmem.inc debug.inc
+pstrmem8.obj:   $*.asm strmem.inc debug.inc
+getresid.obj:   $*.asm externs.inc
+retchblt.obj:   $*.asm externs.inc gdidefs.inc debug.inc tiga.inc 
+
+charwdth.obj:   $*.asm macros.mac debug.inc
+    masm  -z-t-n-b63 $*;
+
+chkstk.obj:	chkstk.asm
+    masm  -z-t-n-b63 $*;
+
+checkcur.obj:	checkcur.asm
+    masm  -z-t-n-b63 $*;
+
+tiga.res:
+        cd res
+        $(MAKE)
+        copy *.res ..
+        cd ..        
+
+

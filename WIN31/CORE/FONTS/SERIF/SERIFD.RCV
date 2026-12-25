@@ -1,0 +1,17 @@
+/********************************************************************/
+/*        SERIFD.RCV                                                 */
+/*        Version control data generated from layouts.dat           */
+/********************************************************************/
+#include <version.h>
+
+
+#define VER_FILETYPE			VFT_FONT
+#define VER_FILESUBTYPE			VFT2_FONT_RASTER
+#define VER_FILEDESCRIPTION_STR 	"MS Serif font 8,10,12,14,18,24 (120 dpi)"
+#define VER_INTERNALNAME_STR		"SERIFD"
+#define VER_LEGALCOPYRIGHT_YEARS	"1991-1992"
+#define VER_ORIGINALFILENAME_STR	"SERIFD.FON"
+
+
+
+#include <common.ver>

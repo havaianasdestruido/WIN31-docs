@@ -1,0 +1,24 @@
+#
+#  Standard command line definitions
+#
+as=masm -R
+
+#
+#  Standard inference rules
+#
+.asm.obj:
+    $(as) $*.asm;
+
+target: system.drv
+
+system.obj: system.asm system.inc
+
+timer.obj: timer.asm system.inc
+
+system.res: system.rc system.rcv  
+    rc -r -v  system.rc
+
+system.drv: system.def system.lnk system.obj timer.obj system.res
+    link system timer, system.drv/al:16, system.map/map, /nod, system.def;
+    rc system.res system.drv
+    mapsym system

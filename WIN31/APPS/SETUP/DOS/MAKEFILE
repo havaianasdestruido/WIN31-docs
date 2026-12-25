@@ -1,0 +1,244 @@
+#########################
+# makefile for DOS Setup
+#########################
+
+# International mods
+# NOTE: INTL_SETUP and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SETUP)\$(LANG)\apps\setup\dos
+!ENDIF
+
+!ifdef DBCS
+DBCS_SW = -DDBCS
+!else
+DBCS_SW =
+!endif
+
+!ifdef	JANUS
+JANUS	=-DJANUS
+JINC 	= ..\..\..\..\janus\install\include\install.h
+!else
+JANUS	=
+JINC	= 
+!endif
+
+!ifndef WINBALL
+#########################################################
+#
+# The following is the normal Win 3.1 Build Environment
+#
+#########################################################
+!ifdef DEBUG
+
+#################### These macros are for debug ... ###################
+
+od      = debug
+cswitch =-Zdip -W3 -Od -AM -I..\common -G2 -DDEBUG
+cswitch2=-Zdip -W3 -Od -AM -I..\common -DDEBUG
+asmsw   =-Zi -W2 -Mx -t -DSETUP -DDEBUG
+linksw  =/NOD /CO /LI /STACK:8144 /MAP
+
+!else
+
+################### These macros are for retail ... ###################
+
+od      = retail
+cswitch =-Zdp -W3 -Os -AM -Gs -I..\common -G2
+cswitch2=-Zdp -W3 -Os -AM -Gs -I..\common
+asmsw   =-W2 -Mx -t -DSETUP
+linksw  =/NOD /MAP /STACK:8144
+
+!endif
+!else
+#########################################################
+#
+# The following is the WinBall Build Environment
+#
+#########################################################
+!ifdef DEBUG
+
+#################### These macros are for debug ... ###################
+
+od      = WBDEBUG
+cswitch =-Zdip -W3 -Od -AM -I..\common -G2 -DDEBUG -DWINBALL
+cswitch2=-Zdip -W3 -Od -AM -I..\common -DDEBUG - DWINBALL
+asmsw   =-Zi -W2 -Mx -t -DSETUP -DDEBUG -DWINBALL
+linksw  =/NOD /CO /LI /STACK:8144 /MAP
+
+!else
+
+################### These macros are for retail ... ###################
+
+od      = WBRETAIL
+cswitch =-Zdp -W3 -Os -AM -Gs -I..\common -G2 -DWINBALL
+cswitch2=-Zdp -W3 -Os -AM -Gs -I..\common -DWINBALL
+asmsw   =-W2 -Mx -t -DSETUP -DWINBALL
+linksw  =/NOD /MAP /STACK:8144
+
+!endif
+!endif
+
+
+#
+################  Standard inference rules ... #################
+#
+
+{}.c{$(od)}.obj:
+    cl -c $(cswitch) $(DBCS_SW) -DDOSONLY $(JANUS) -Fo$@ $<
+
+{}.asm{$(od)}.obj:
+    masm $(asmsw) $(JANUS) $<, $@;
+
+#
+##################  List of all Objects Needed for Link #################
+#
+
+OBJ1  = $(od)\dsuexec.obj  $(od)\dsu_main.obj $(od)\dsuutil.obj
+OBJ2  = $(od)\dsudisp.obj  $(od)\dsuuvcd.obj  $(od)\386max.obj
+OBJ3  = $(od)\dsumaint.obj $(od)\dsunet.obj   $(od)\dsuautoi.obj
+OBJ4  = $(od)\dsudtect.obj $(od)\dsusys.obj   $(od)\dsuinf.obj
+OBJ5  = $(od)\dsuoem.obj   $(od)\dsupmode.obj $(od)\dsuscrn.obj
+OBJ6  = $(od)\dsuhwtst.obj $(od)\dsuinst.obj  $(od)\dsuupgrd.obj
+OBJ7  = $(od)\dsucemm.obj  $(od)\dsumouse.obj $(od)\dsusrch.obj
+OBJ8  = $(od)\dsucopy.obj  $(od)\dsufastd.obj $(od)\wdrminit.obj
+OBJ9  = $(od)\ms_mice.obj  $(od)\dsusftst.obj $(od)\dsuopts.obj
+OBJ10 = $(od)\dsutsr.obj   $(od)\oeminf.obj   $(od)\dsudnet.obj
+OBJ11 = $(od)\zombie.obj   $(od)\dsuhtxt.obj  $(od)\qemm.obj
+OBJ12 = $(od)\dsutext1.obj $(od)\dsutext2.obj
+
+OBJ = $(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) $(OBJ5) $(OBJ6) $(OBJ7) $(OBJ8) $(OBJ9) $(OBJ10) $(OBJ11) $(OBJ12)
+
+HDR = ..\common\sulib.h dsuDefs.h dsuTypes.h dsuExt_V.h dsuProto.h dsuMacro.h
+
+#
+#################  Dependencies begin here ... #################
+#
+
+#
+# build dossetup
+#
+#INTERNATIONAL mods
+!IFNDEF LANG
+goal: setenv checkdir $(od)\dossetup.exe
+!ELSE
+goal: setenv checkdir $(od)\dossetup.$(LANG)
+!ENDIF
+
+setenv:
+!ifdef WINBALL
+!include ..\setenv.mk
+!endif
+
+checkdir:
+   if not exist $(od)\nul md $(od)
+#International mod
+$(od)\dsuopts.obj:   $(HDR) $(RES_DIR)\dsuopts.c
+    cl -c $(cswitch) -I. $(DBCS_SW) -DDOSONLY $(JANUS) -Fo$@ $(RES_DIR)\dsuopts.c
+
+$(od)\dsu_main.obj:  $(HDR) dsuglbls.h hw_asm_c.inc $(RES_DIR)\sustring.h
+    cl -c -I$(RES_DIR) $(cswitch2) $(DBCS_SW) -DDOSONLY $(JANUS) -Fo$@ dsu_main.c
+$(od)\dsudnet.obj:   $(HDR) dsudnet.h
+$(od)\dsuuvcd.obj:   $(HDR)
+$(od)\dsuutil.obj:   $(HDR) $(RES_DIR)\sustring.h
+    cl -c -I$(RES_DIR) $(cswitch) -I. $(DBCS_SW) -DDOSONLY $(JANUS) -Fo$@ dsuutil.c
+$(od)\dsudisp.obj:   $(HDR)
+$(od)\dsumaint.obj:  $(HDR) $(RES_DIR)\sustring.h
+    cl -c -I$(RES_DIR) $(cswitch) $(DBCS_SW) -DDOSONLY $(JANUS) -Fo$@ dsumaint.c
+$(od)\dsusys.obj:    $(HDR) hw_asm_c.inc
+$(od)\dsuinf.obj:    $(HDR) hw_asm_c.inc oeminf.h $(JINC)
+$(od)\dsucopy.obj:   $(HDR)
+$(od)\dsuupgrd.obj:  $(HDR)
+$(od)\dsuautoi.obj:  $(HDR)
+$(od)\dsudtect.obj:  $(HDR) hw_asm_c.inc
+$(od)\dsusrch.obj:   $(HDR)
+$(od)\dsuoem.obj:    $(HDR) oeminf.h
+
+$(od)\oeminf.obj:    $(HDR) oeminf.h
+$(od)\zombie.obj:    $(HDR)
+$(od)\dsuscrn.obj:   dsucow.inc dsuscrn.inc
+$(od)\dsuinst.obj:
+$(od)\dsuhwtst.obj:  hw_asm_c.inc
+$(od)\dsumouse.obj:  hw_asm_c.inc dsumouse.inc
+$(od)\dsunet.obj:    hw_asm_c.inc
+$(od)\dsupmode.obj:
+$(od)\dsuexec.obj:   stuberr.inc
+$(od)\dsucemm.obj:
+$(od)\dsufastd.obj:
+$(od)\dsutsr.obj:
+$(od)\wdrminit.obj:
+$(od)\ms_mice.obj:
+$(od)\dsusftst.obj:
+$(od)\qemm.obj:
+$(od)\386max.obj:
+
+#
+# Put DSUTEXT into its own data segment.
+#
+$(od)\dsutext1.obj:   $(HDR) $(RES_DIR)\dsutext1.c
+    cl -c $(cswitch) -I. $(DBCS_SW) -DDOSONLY $(JANUS) -Fo$@ -NDTS $(RES_DIR)\dsutext1.c
+
+$(od)\dsutext2.obj:   $(HDR) $(RES_DIR)\dsutext2.c
+    cl -c $(cswitch) -I. $(DBCS_SW) -DDOSONLY $(JANUS) -Fo$@ -NDTS $(RES_DIR)\dsutext2.c
+
+$(od)\dsuhtxt.obj:   $(HDR)  $(RES_DIR)\dsuhtxt.c
+    cl -c $(cswitch) -I. $(DBCS_SW) -DDOSONLY $(JANUS) -Fo$@ -NDTS $(RES_DIR)\dsuhtxt.c
+
+$(od)\dossetup.exe: $(OBJ) ..\common\$(od)\sulibd.lib makefile
+   link $(linksw) @<<
+   $(OBJ1)  +
+   $(OBJ2)  +
+   $(OBJ3)  +
+   $(OBJ4)  +
+   $(OBJ5)  +
+   $(OBJ6)  +
+   $(OBJ7)  +
+   $(OBJ8)  +
+   $(OBJ9)  +
+   $(OBJ10) +
+   $(OBJ11) +
+   $(OBJ12) +
+   gettsr.obj,
+   $(od)\dossetup,
+   $(od)\dossetup,
+   mlibce.lib ..\common\$(od)\sulibd.lib lzexpm.lib verm.lib;
+<<
+   cd $(od)
+   mapsym dossetup.map dossetup.sym
+!ifdef DEBUG
+   cvpack -p dossetup.exe
+!endif
+   cd ..
+
+#International mod
+iclean:
+    del $(od)\dsutext1.obj
+    del $(od)\dsutext2.obj
+    del $(od)\dsuhtxt.obj
+    del $(od)\dsuopts.obj
+
+$(od)\dossetup.$(LANG): iclean $(OBJ) ..\common\$(od)\sulibd.lib makefile
+   link $(linksw) @<<
+   $(OBJ1)  +
+   $(OBJ2)  +
+   $(OBJ3)  +
+   $(OBJ4)  +
+   $(OBJ5)  +
+   $(OBJ6)  +
+   $(OBJ7)  +
+   $(OBJ8)  +
+   $(OBJ9)  +
+   $(OBJ10) +
+   $(OBJ11) +
+   $(OBJ12) +
+   gettsr.obj,
+   $(od)\dossetup,
+   $(od)\dossetup,
+   mlibce.lib ..\common\$(od)\sulibd.lib lzexpm.lib verm.lib;
+<<
+    del $(od)\dsutext1.obj
+    del $(od)\dsutext2.obj
+    del $(od)\dsuhtxt.obj
+    del $(od)\dsuopts.obj
+    cd ..

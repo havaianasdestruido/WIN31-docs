@@ -1,0 +1,5 @@
+heap copy minidrv dump initprn selfont lstrncpy lmemset truetype extfonti
+minidrv.exe/ALIGN:16
+minidrv.map/map
+mdllcew libw /nod
+minidrv.def

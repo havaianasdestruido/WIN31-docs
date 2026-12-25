@@ -1,0 +1,8 @@
+target:fixcp437.exe
+
+fixcp437.obj:   fixcp437.c  
+	cl -c -Od -Zip fixcp437.c
+
+fixcp437.exe:   fixcp437.obj  
+        link fixcp437.obj,,,slibce /CO;
+

@@ -1,0 +1,210 @@
+#
+# Make file for creating: wintutor.exe
+#
+#	nmake		-- final release version
+#	nmake private=	-- private version with CTRL+A navigation
+#	nmake debug=	-- debugging version, includes private=
+#
+
+#################
+#		#
+# Macros	#
+#		#
+#################
+#International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+
+!ifndef LANG
+RES_DIR=.\messages\usa
+!else
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\tutor
+EXE_DIR=$(INTL_EXE)
+!endif
+
+# International mods
+!IFNDEF LANG
+all: wintutor.exe
+!ELSE
+tutor: wintutor.$(LANG)
+!ENDIF
+
+!ifdef private
+DEF = -DPRIVATE -nologo
+RCDEF = -dPRIVATE
+!else
+DEF = -nologo
+RCDEF =
+!endif
+
+# CWFLAGS is used for all modules with EXPORT functions (so Windows can
+# set the DS register).
+
+!ifndef debug
+
+CWFLAGS = -c -AM -Gsw2 -Zlp -Oasge -W3 $(DEF)
+CFLAGS = -c -AM -Gs2 -Zlp -Oasge -W3 $(DEF)
+NQCFLAGS = -c -AM -Gs2 -Zlp -Oasge -W3 $(DEF)
+OBJDIR = final
+AFLAGS =  /DMEDIUM
+
+!else
+
+CWFLAGS = -qc -Gi -c -AM -Gsw2 -Zilp -Od -W3 -DDEBUG $(DEF)
+CFLAGS = -qc -Gi -c -AM -Gs2 -Zilp -Od -W3 -DDEBUG $(DEF)
+NQCFLAGS = -c -AM -Gs2 -Zilp -Od -W3 -DDEBUG $(DEF)
+AFLAGS =  /ZI /DMEDIUM
+
+!endif
+
+#################
+#		#
+# Dependencies	#
+#		#
+#################
+
+MODULES =	\
+	$(OBJDIR)\advisor.obj	\
+	$(OBJDIR)\busybox.obj	\
+	$(OBJDIR)\common.obj	\
+	$(OBJDIR)\cparrow.obj	\
+	$(OBJDIR)\cue.obj	\
+	$(OBJDIR)\dialog.obj	\
+	$(OBJDIR)\drag.obj	\
+	$(OBJDIR)\drawdot.obj	\
+	$(OBJDIR)\drawtext.obj	\
+	$(OBJDIR)\error.obj	\
+	$(OBJDIR)\global.obj	\
+	$(OBJDIR)\helper.obj	\
+	$(OBJDIR)\hint.obj	\
+	$(OBJDIR)\init.obj	\
+	$(OBJDIR)\main.obj	\
+	$(OBJDIR)\navigate.obj	\
+	$(OBJDIR)\screen.obj	\
+	$(OBJDIR)\showme.obj	\
+	$(OBJDIR)\xtrahelp.obj	\
+	$(OBJDIR)\mutil.obj	\
+	$(OBJDIR)\wutil.obj	\
+	$(OBJDIR)\timer.obj	\
+	wintutor.res
+
+# International mods
+!IFNDEF LANG
+wintutor.rc: $(RES_DIR)\$@
+	copy $(RES_DIR)\$@
+
+wintutor.rcv: $(RES_DIR)\$@
+	copy $(RES_DIR)\$@
+
+progman.dlg: $(RES_DIR)\$@
+	copy $(RES_DIR)\$@
+
+strtable.rc: $(RES_DIR)\$@
+	copy $(RES_DIR)\$@
+
+dialogs.dlg: $(RES_DIR)\$@
+	copy $(RES_DIR)\$@
+
+wintutor.res: wintutor.rc wintutor.rcv wintutor.ico defines.h strtable.rc \
+	      dialogs.dlg *.cur
+	rc -r -dRELEASE wintutor.rc
+!ELSE
+wintutor.res: $(RES_DIR)\$@
+    copy $(RES_DIR)\$@
+!ENDIF
+
+$(OBJDIR)\advisor.obj: advisor.c help.h
+	cl -Fo$(OBJDIR)\advisor.obj $(CFLAGS) -NT ADVISOR advisor.c
+
+$(OBJDIR)\busybox.obj: busybox.c busybox.h help.h screen.h
+	cl -Fo$(OBJDIR)\busybox.obj $(CFLAGS) -NT BUSYBOX busybox.c
+
+$(OBJDIR)\common.obj: common.c
+	cl -Fo$(OBJDIR)\common.obj $(CFLAGS) -NT COMMON common.c
+
+$(OBJDIR)\cparrow.obj: cparrow.c
+	cl -Fo$(OBJDIR)\cparrow.obj $(CWFLAGS) -NT CPARROW cparrow.c
+
+$(OBJDIR)\cue.obj: cue.c help.h screen.h
+	cl -Fo$(OBJDIR)\cue.obj $(CFLAGS) -NT CUE cue.c
+
+$(OBJDIR)\dialog.obj: dialog.c help.h
+	cl -Fo$(OBJDIR)\dialog.obj $(CWFLAGS) -NT DIALOG dialog.c
+
+$(OBJDIR)\drag.obj: drag.c screen.h
+	cl -Fo$(OBJDIR)\drag.obj $(CFLAGS) -NT DRAG drag.c
+
+$(OBJDIR)\drawdot.obj: drawdot.c help.h
+	cl -Fo$(OBJDIR)\drawdot.obj $(CFLAGS) -NT DRAWDOT drawdot.c
+
+$(OBJDIR)\drawtext.obj: drawtext.c help.h
+	cl -Fo$(OBJDIR)\drawtext.obj $(CFLAGS) -NT DRAWTEXT drawtext.c
+
+$(OBJDIR)\error.obj: error.c help.h screen.h
+	cl -Fo$(OBJDIR)\error.obj $(CFLAGS) -NT ERROR error.c
+
+$(OBJDIR)\global.obj: global.c
+	cl -Fo$(OBJDIR)\global.obj $(CFLAGS) -NT GLOBAL global.c
+
+$(OBJDIR)\helper.obj: helper.c help.h screen.h
+	cl -Fo$(OBJDIR)\helper.obj $(NQCFLAGS) -NT HELPER helper.c
+
+$(OBJDIR)\hint.obj: hint.c help.h screen.h
+	cl -Fo$(OBJDIR)\hint.obj $(CFLAGS) -NT HINT hint.c
+
+$(OBJDIR)\init.obj: init.c help.h screen.h header.h
+	cl -Fo$(OBJDIR)\init.obj $(CFLAGS) -NT INIT init.c
+
+$(OBJDIR)\navigate.obj: navigate.c screen.h help.h
+	cl -Fo$(OBJDIR)\navigate.obj $(CFLAGS) -NT NAVIGATE navigate.c
+
+$(OBJDIR)\screen.obj: screen.c help.h screen.h
+	cl -Fo$(OBJDIR)\screen.obj $(CFLAGS) -NT SCREEN screen.c
+
+$(OBJDIR)\showme.obj: showme.c help.h screen.h
+	cl -Fo$(OBJDIR)\showme.obj $(NQCFLAGS) -NT SHOWME showme.c
+
+$(OBJDIR)\xtrahelp.obj: xtrahelp.c help.h screen.h
+	cl -Fo$(OBJDIR)\xtrahelp.obj $(CFLAGS) -NT XTRAHELP xtrahelp.c
+
+$(OBJDIR)\mutil.obj: mutil.c help.h screen.h
+	cl -Fo$(OBJDIR)\mutil.obj $(CFLAGS) -NT MUTIL mutil.c
+
+$(OBJDIR)\wutil.obj: wutil.c help.h
+	cl -Fo$(OBJDIR)\wutil.obj $(CFLAGS) -NT WUTIL wutil.c
+
+$(OBJDIR)\timer.obj: timer.c help.h screen.h
+	cl -Fo$(OBJDIR)\timer.obj $(CWFLAGS) -NT TIMER timer.c
+
+$(OBJDIR)\main.obj: main.c help.h screen.h
+	cl -Fo$(OBJDIR)\main.obj $(CWFLAGS) -NT MAIN main.c
+
+#################
+#		#
+# Link		#
+#		#
+#################
+
+!ifdef debug
+
+wintutor.exe: $(MODULES) wintutor.res
+	link @debug.LNK
+	rc wintutor.res
+
+!else
+
+wintutor.exe: $(MODULES) wintutor.res
+	link @wintutor.lnk
+	rc wintutor.res
+	dir wintutor.exe
+
+!endif
+
+# International mods
+iclean:
+	del *.rc
+	del *.dlg
+	del *.res
+
+wintutor.$(LANG): iclean wintutor.res
+	copy $(EXE_DIR)\wintutor.exe wintutor.$(LANG)
+	rc wintutor.res wintutor.$(LANG)

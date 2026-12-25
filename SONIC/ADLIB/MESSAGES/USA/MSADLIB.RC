@@ -1,0 +1,27 @@
+/****************************************************************************
+ *
+ *   msadlib.rc
+ *
+ *   Copyright (c) 1991 Microsoft Corporation.  All Rights Reserved.
+ *
+ ***************************************************************************/
+
+#include <windows.h>
+#include "adlib.h"
+#include "msadlib.rcv"
+
+DEFAULTBANK RT_BANK adlib.bnk
+DEFAULTDRUMKIT RT_DRUMKIT drumkit.bin
+
+#if 0
+// these are read into aszErrorBuffer (defined in init.c and currently
+// 50 bytes long).  Keep this buffer the length of the longest error
+// message plus about 30% for localization.
+STRINGTABLE PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+
+IDS_VXDNOTINSTALLED "VADLIBD.386 ****NOT**** INSTALLED!!!"
+IDS_VXDINSTALLED    "VADLIBD.386 INSTALLED!!!"
+
+END
+#endif

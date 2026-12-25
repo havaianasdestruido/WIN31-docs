@@ -1,0 +1,697 @@
+##############################################################################
+#
+#   USER Make file
+#
+##############################################################################
+
+COPT=-Oase
+!ifdef C7TEST
+COPT=-Oacgelsn
+!endif
+
+CCVW=
+ACVW=
+LCVW=
+!ifdef CVW
+CCVW=-Zi
+ACVW=-Zi
+LCVW=/CODEVIEW
+!endif
+
+!ifdef RETAIL
+
+DEST=RETAIL
+MF = -W2 -p -DPMODE -DBUILDDLL
+CP = cl $(CCVW) -nologo -c -DBUILDDLL -DPMODE -W3 -Asnw -PLM -G2s $(COPT) -Zpe -Fo$*.obj -NT
+
+!else
+
+DEST=DEBUG
+MF = $(ACVW) -W2 -p -DDEBUG -DPMODE -DBUILDDLL
+CP = cl $(CCVW) -nologo -c -DDEBUG -DPMODE -DBUILDDLL -W3 -Asnw -PLM -G2s $(COPT) -Zpe -Fo$*.obj -NT
+!endif
+
+#international mode
+!ifndef LANG
+RES_DIR=.\messages\usa
+DBCSVER=
+!ifdef DBCS
+RES_DIR=.\messages\$(DBCS)
+DBCSVER=d_
+!endif
+!else
+RES_DIR=$(INTL_SRC)\$(LANG)\core\user
+EXE_DIR=$(INTL_EXE)
+!endif
+
+.c.obj:
+    $(CP) _TEXT $*.c
+
+.asm.obj:
+    masm -DSEGNAME=TEXT $(MF)
+
+#
+# Object file list
+#
+# (NOTE: object lists must begin with "OBJn = ".  All but last must have
+# a "\" on the last line, and there must be one line separating each group.
+#
+
+OBJ1 =                $(DEST)\helpcall.obj $(DEST)\class.obj                            \
+ $(DEST)\inentry.obj  $(DEST)\inloadw.obj  $(DEST)\inctlpan.obj $(DEST)\infinal.obj     \
+ $(DEST)\inenable.obj $(DEST)\inexit.obj   $(DEST)\wmicon.obj   $(DEST)\cbformat.obj    \
+                      $(DEST)\mnapi.obj    $(DEST)\mnsel.obj    $(DEST)\dmmnem.obj      \
+ $(DEST)\winmenu5.obj $(DEST)\wmclass.obj  $(DEST)\wmcreate.obj $(DEST)\wmdstroy.obj   $(DEST)\menu.obj \
+
+OBJ2 =                $(DEST)\wmfind.obj   $(DEST)\wmfree.obj   $(DEST)\wmutil.obj      \
+ $(DEST)\paint.obj    $(DEST)\mssyscmd.obj $(DEST)\winspb.obj   $(DEST)\tmdstroy.obj    \
+ $(DEST)\wmpstext.obj $(DEST)\wmcursor.obj $(DEST)\wmvisrgn.obj $(DEST)\mnchange.obj    \
+ $(DEST)\palette.obj  $(DEST)\dtbitmap.obj $(DEST)\mdiwin.obj   $(DEST)\mdimenu.obj     \
+
+OBJ3 =                $(DEST)\winmisc1.obj $(DEST)\winmisc2.obj $(DEST)\cbviewer.obj    \
+ $(DEST)\mncreate.obj $(DEST)\mnpopup.obj  $(DEST)\net.obj   \
+ $(DEST)\mnloop.obj   $(DEST)\mnkey.obj    $(DEST)\mnsys.obj    $(DEST)\mndstry.obj     \
+ $(DEST)\winrect.obj  $(DEST)\wmframe.obj  $(DEST)\winatom.obj  $(DEST)\dttile.obj      \
+ $(DEST)\rmcreate.obj $(DEST)\rmload.obj   $(DEST)\tminit.obj   $(DEST)\cbmgr.obj       \
+
+OBJ4 =                $(DEST)\winsbctl.obj $(DEST)\winsb.obj    $(DEST)\winloop1.obj    \
+ $(DEST)\winloop.obj  $(DEST)\winloop2.obj $(DEST)\wmcaret.obj  $(DEST)\winutil.obj     \
+ $(DEST)\intds.obj    $(DEST)\inuserds.obj                      $(DEST)\winsend.obj     \
+ $(DEST)\winmsg.obj   $(DEST)\msutil.obj   $(DEST)\wmalign.obj  $(DEST)\wmupdate.obj    \
+ $(DEST)\winobj.obj   $(DEST)\drvrrare.obj $(DEST)\drvr.obj     $(DEST)\debug.obj       \
+
+OBJ5 =                $(DEST)\winevent.obj $(DEST)\winmouse.obj $(DEST)\winq.obj        \
+ $(DEST)\wmtop.obj    $(DEST)\tmswitch.obj $(DEST)\msdwp.obj    $(DEST)\wmgetset.obj    \
+ $(DEST)\wmswp.obj    $(DEST)\wmlist.obj   $(DEST)\lb1.obj      $(DEST)\lboxctl1.obj    \
+ $(DEST)\lboxctl2.obj $(DEST)\lboxctl3.obj $(DEST)\lboxdir.obj  $(DEST)\lboxvar.obj     \
+ $(DEST)\ctlmgr2.obj  $(DEST)\wsprintf.obj $(DEST)\wsphelp.obj  $(DEST)\winnet.obj      \
+ $(DEST)\ctlmgr.obj   $(DEST)\dlgmgr.obj   $(DEST)\dlgmgr2.obj  $(DEST)\btnctl.obj      \
+
+OBJ6 =                $(DEST)\wmcheck.obj  $(DEST)\winmgr3.obj  $(DEST)\wmflash.obj     \
+ $(DEST)\wmcap.obj    $(DEST)\wmnchit.obj  $(DEST)\wmtitle.obj  $(DEST)\tmlock.obj      \
+ $(DEST)\wmmove.obj   $(DEST)\wmmisc.obj   $(DEST)\wmact.obj    $(DEST)\wmclient.obj    \
+ $(DEST)\edecrare.obj $(DEST)\edslrare.obj $(DEST)\edmlonce.obj $(DEST)\edmlrare.obj    \
+ $(DEST)\winlang.obj  $(DEST)\winstr.obj   $(DEST)\winwhere.obj $(DEST)\winprops.obj    \
+
+OBJ7 =                $(DEST)\statctl.obj   $(DEST)\wintimer.obj  $(DEST)\wmpaint.obj   \
+ $(DEST)\comboini.obj $(DEST)\combo.obj     $(DEST)\combodir.obj  $(DEST)\wmsnap.obj    \
+ $(DEST)\editasm.obj  $(DEST)\editec.obj    $(DEST)\editsl.obj    $(DEST)\editml.obj    \
+ $(DEST)\winshow.obj  $(DEST)\mnstate.obj   $(DEST)\wmstate.obj   \
+ $(DEST)\wmcolor.obj  $(DEST)\comdev.obj    $(DEST)\wmminmax.obj  \
+ $(DEST)\winhook.obj  $(DEST)\wmscroll.obj  $(DEST)\mncomput.obj  $(DEST)\mnapi2.obj    \
+
+OBJ8 =                $(DEST)\winloop3.obj  $(DEST)\dtpark.obj    $(DEST)\wmdc.obj      \
+ $(DEST)\clipbrd.obj  $(DEST)\dlgbegin.obj  $(DEST)\dlgend.obj    $(DEST)\mndraw.obj    \
+ $(DEST)\sbrare.obj   $(DEST)\mnaccel.obj   $(DEST)\mngray.obj    $(DEST)\lboxmult.obj  \
+ $(DEST)\lboxrare.obj $(DEST)\winrare.obj   $(DEST)\winspb2.obj   $(DEST)\dmgroup.obj   \
+ $(DEST)\wmsyserr.obj $(DEST)\fileport.obj  $(DEST)\lmemtags.obj  $(DEST)\dtwproc.obj   \
+ $(DEST)\wmshow.obj   $(DEST)\testing.obj   $(DEST)\WinStruc.obj  \
+ $(DEST)\wmcap3.obj   $(DEST)\layer.obj     $(DEST)\msglayer.obj  $(DEST)\layer2.obj
+
+
+#international mode
+!ifndef LANG
+
+target:  $(DEST)\user.exe $(DEST)\user.sym
+
+!else
+target: $(DEST)\user.$(LANG)
+!endif
+
+$(DEST)\user.lib: user.def
+    implib $(DEST)\user.lib user.def
+
+#international mode
+!ifndef LANG
+
+user.rc: $(RES_DIR)\$@
+	 copy $(RES_DIR)\$@
+user.dlg: $(RES_DIR)\$@
+	 copy $(RES_DIR)\$@
+user.rcv: $(RES_DIR)\$@
+	 copy $(RES_DIR)\$@
+
+user.res: user.rc user.dlg user.rcv ..\inc\version.h
+!ifdef OEMVERSTRING
+    rc $(CL) -DOEMVERSTRING -r -v -I.. user.rc
+!else
+    rc $(CL) -r -v -I.. user.rc
+!endif
+
+!else
+iclean:
+       del *.rc
+       del *.dlg
+       del *.res
+       del *.rcv
+
+user.res:
+	 copy $(RES_DIR)\$@
+!endif
+
+#
+# Start of .ASM files.
+#
+#
+# TEXT segment asm files
+#
+
+$(DEST)\paint.obj: paint.asm
+    masm -DSEGNAME=TEXT $(MF) paint.asm,$(DEST)\;
+
+$(DEST)\winevent.obj: winevent.asm
+    masm -DSEGNAME=TEXT $(MF) winevent.asm,$(DEST)\;
+
+$(DEST)\winhook.obj: winhook.asm
+    masm -DSEGNAME=TEXT $(MF) winhook.asm,$(DEST)\;
+
+$(DEST)\winloop1.obj: winloop1.asm
+    masm -DSEGNAME=TEXT $(MF) winloop1.asm,$(DEST)\;
+
+$(DEST)\winloop3.obj: winloop3.asm
+    masm -DSEGNAME=TEXT $(MF) winloop3.asm,$(DEST)\;
+
+$(DEST)\winmisc1.obj: winmisc1.asm
+    masm -DSEGNAME=TEXT $(MF) winmisc1.asm,$(DEST)\;
+
+$(DEST)\winstruc.obj: winstruc.asm
+    masm -DSEGNAME=TEXTMOVE $(MF) winstruc.asm,$(DEST)\;
+
+$(DEST)\winmisc2.obj: winmisc2.asm
+    masm -DSEGNAME=TEXT $(MF) winmisc2.asm,$(DEST)\;
+
+$(DEST)\winmouse.obj: winmouse.asm
+    masm -DSEGNAME=TEXT $(MF) winmouse.asm,$(DEST)\;
+
+$(DEST)\winq.obj: winq.asm
+    masm -DSEGNAME=TEXT $(MF) winq.asm,$(DEST)\;
+
+$(DEST)\winrect.obj: winrect.asm
+    masm -DSEGNAME=TEXT $(MF) winrect.asm,$(DEST)\;
+
+$(DEST)\winsend.obj: winsend.asm
+    masm -DSEGNAME=TEXT $(MF) winsend.asm,$(DEST)\;
+
+$(DEST)\winstack.obj: winstack.asm
+    masm -DSEGNAME=TEXT $(MF) winstack.asm,$(DEST)\;
+
+$(DEST)\wintimer.obj: wintimer.asm
+    masm -DSEGNAME=TEXT $(MF) wintimer.asm,$(DEST)\;
+
+$(DEST)\winutil.obj: winutil.asm
+    masm -DSEGNAME=TEXT $(MF) winutil.asm,$(DEST)\;
+
+#
+# .asm files with non-default segment definitions
+#
+$(DEST)\layer.obj: layer.asm ..\inc\layer.inc user.api
+    masm $(MF) layer.asm,$(DEST)\;
+
+$(DEST)\layer2.obj: layer2.c
+    $(CP) _TEXT layer2.c
+
+$(DEST)\msglayer.obj: msglayer.asm ..\inc\layer.inc msglayer.inc messages.api
+    masm $(MF) msglayer.asm,$(DEST)\;
+
+$(DEST)\class.obj: class.asm
+    masm -DSEGNAME=WINCRTDST $(MF) class.asm,$(DEST)\;
+
+$(DEST)\editasm.obj: editasm.asm
+    masm -DSEGNAME=EDITEC $(MF) editasm.asm,$(DEST)\;
+
+$(DEST)\inentry.obj: inentry.asm
+    masm -DSEGNAME=INIT $(MF) inentry.asm,$(DEST)\;
+
+$(DEST)\intds.obj: intds.asm
+    masm -DSEGNAME=INTDS $(MF) intds.asm,$(DEST)\;
+
+$(DEST)\lb1.obj: lb1.asm lbox.inc
+    masm -DSEGNAME=LBOX $(MF) lb1.asm,$(DEST)\;
+
+$(DEST)\lboxdir.obj: lboxdir.asm
+    masm -DSEGNAME=LBOXDIR $(MF) lboxdir.asm,$(DEST)\;
+
+$(DEST)\mnapi2.obj: mnapi2.asm
+    masm -DSEGNAME=MENUAPI $(MF) mnapi2.asm,$(DEST)\;
+
+$(DEST)\mndstry.obj: mndstry.asm
+    masm -DSEGNAME=MENUAPI $(MF) mndstry.asm,$(DEST)\;
+
+$(DEST)\winatom.obj: winatom.asm
+    masm -DSEGNAME=TEXT $(MF) winatom.asm,$(DEST)\;
+
+$(DEST)\winlang.obj : winlang.asm
+    masm -DSEGNAME=LANG $(MF) winlang.asm,$(DEST)\;
+
+$(DEST)\winstr.obj : winstr.asm
+    masm -DSEGNAME=LANG $(MF) winstr.asm,$(DEST)\;
+
+$(DEST)\winmenu5.obj: winmenu5.asm
+    masm -DSEGNAME=MENUCORE $(MF) winmenu5.asm,$(DEST)\;
+
+$(DEST)\winmgr3.obj: winmgr3.asm
+    masm -DSEGNAME=WMGR $(MF) winmgr3.asm,$(DEST)\;
+
+$(DEST)\winnet.obj: winnet.asm
+    masm -DSEGNAME=NET $(MF) winnet.asm,$(DEST)\;
+
+$(DEST)\winprops.obj: winprops.c
+    $(CP) _WINUTIL winprops.c
+
+$(DEST)\wsphelp.obj: wsphelp.asm
+    masm -DSEGNAME=SPRINTF $(MF) wsphelp.asm,$(DEST)\;
+
+#
+# .C files.
+# _TEXT segment files
+#
+
+
+# Wrote this in assembly lang.
+# $(DEST)\WinStruc.obj: WinStruc.c
+#    $(CP) _TEXT   WinStruc.c
+
+$(DEST)\inuserds.obj: inuserds.c
+    $(CP) _TEXT   inuserds.c
+
+$(DEST)\mssyscmd.obj: mssyscmd.c
+    $(CP) _TEXT   mssyscmd.c
+
+$(DEST)\msutil.obj: msutil.c
+    $(CP) _TEXTMOVE   msutil.c
+
+$(DEST)\lmemtags.obj : lmemtags.c
+    $(CP) _TEXT   lmemtags.c
+
+$(DEST)\tmdstroy.obj: tmdstroy.c
+    $(CP) _TEXT   tmdstroy.c
+
+$(DEST)\tmlock.obj: tmlock.c
+    $(CP) _TEXT   tmlock.c
+
+$(DEST)\winloop.obj: winloop.c
+    $(CP) _TEXT   winloop.c
+
+$(DEST)\winloop2.obj: winloop2.c
+    $(CP) _TEXT   winloop2.c
+
+$(DEST)\winshow.obj: winshow.c
+    $(CP) _TEXTMOVE   winshow.c
+
+$(DEST)\winspb.obj: winspb.c
+    $(CP) _TEXT   winspb.c
+
+$(DEST)\winwhere.obj: winwhere.c
+    $(CP) _TEXT   winwhere.c
+
+$(DEST)\wmact.obj: wmact.c
+    $(CP) _TEXT   wmact.c
+
+$(DEST)\wmcap.obj: wmcap.c
+    $(CP) _TEXT   wmcap.c
+
+$(DEST)\wmcap3.obj: wmcap3.c
+    $(CP) _TEXT   wmcap3.c
+
+$(DEST)\wmclient.obj: wmclient.c
+    $(CP) _TEXT   wmclient.c
+
+$(DEST)\wmcursor.obj: wmcursor.c
+    $(CP) _TEXT   wmcursor.c
+
+$(DEST)\wmdc.obj: wmdc.c
+    $(CP) _TEXT   wmdc.c
+
+$(DEST)\wmgetset.obj: wmgetset.c
+    $(CP) _TEXT   wmgetset.c
+
+$(DEST)\wmnchit.obj: wmnchit.c
+    $(CP) _TEXT   wmnchit.c
+
+$(DEST)\wmpaint.obj: wmpaint.c
+    $(CP) _TEXT   wmpaint.c
+
+$(DEST)\wmpstext.obj: wmpstext.c
+    $(CP) _TEXT   wmpstext.c
+
+$(DEST)\wmsyserr.obj: wmsyserr.c
+    $(CP) _TEXT   wmsyserr.c
+
+$(DEST)\wmtitle.obj: wmtitle.c
+    $(CP) _TEXT   wmtitle.c
+
+$(DEST)\wmupdate.obj: wmupdate.c
+    $(CP) _TEXT   wmupdate.c
+
+$(DEST)\wmutil.obj: wmutil.c
+    $(CP) _TEXT   wmutil.c
+
+$(DEST)\wmvisrgn.obj: wmvisrgn.c
+    $(CP) _TEXT   wmvisrgn.c
+
+$(DEST)\wmlist.obj: wmlist.c
+    $(CP) _TEXT   wmlist.c
+
+
+#
+# .c files with non-default segment definitions
+#
+
+$(DEST)\msdwp.obj: msdwp.c
+    $(CP) _TEXT   msdwp.c
+
+$(DEST)\debug.obj: debug.c
+    $(CP) _TEXT   debug.c
+
+$(DEST)\dtwproc.obj: dtwproc.c  ..\inc\version.h
+    $(CP) _TEXT   dtwproc.c
+
+$(DEST)\drvr.obj: drvr.c
+    $(CP) _TEXTMOVE   drvr.c
+
+$(DEST)\drvrrare.obj: drvrrare.c
+    $(CP) _RARE   drvrrare.c
+
+$(DEST)\btnctl.obj: btnctl.c
+    $(CP) _DLGCORE   btnctl.c
+
+$(DEST)\cbformat.obj: cbformat.c
+    $(CP) _CLPBRD   cbformat.c
+
+$(DEST)\cbmgr.obj: cbmgr.c
+    $(CP) _CLPBRD   cbmgr.c
+
+$(DEST)\cbviewer.obj: cbviewer.c
+    $(CP) _CLPBRD   cbviewer.c
+
+$(DEST)\clipbrd.obj: clipbrd.c
+     $(CP) _CLPBRD   clipbrd.c
+
+$(DEST)\combo.obj: combo.c
+    $(CP) _COMBO combo.c
+
+$(DEST)\combodir.obj: combodir.c
+    $(CP) _LBOXDIR   combodir.c
+
+$(DEST)\comboini.obj: comboini.c
+    $(CP) _COMBOINI comboini.c
+
+$(DEST)\comdev.obj: comdev.c
+    $(CP) _COMDEV   comdev.c
+
+$(DEST)\ctlmgr.obj: ctlmgr.c
+    $(CP) _WMGR   ctlmgr.c
+
+$(DEST)\ctlmgr2.obj: ctlmgr2.c
+    $(CP) _RARE   ctlmgr2.c
+
+# $(DEST)\desktop.obj: desktop.c
+#    $(CP) _RARE   desktop.c
+
+$(DEST)\dlgbegin.obj: dlgbegin.c
+    $(CP) _DLGBEGIN   dlgbegin.c
+
+$(DEST)\dlgend.obj: dlgend.c
+    $(CP) _DLGCORE   dlgend.c
+
+$(DEST)\dlgmgr.obj: dlgmgr.c
+    $(CP) _DLGCORE   dlgmgr.c
+
+$(DEST)\dlgmgr2.obj: dlgmgr2.c
+    $(CP) _DLGCORE   dlgmgr2.c
+
+$(DEST)\dmmnem.obj: dmmnem.c
+    $(CP) _MDKEY   dmmnem.c
+
+$(DEST)\dmgroup.obj: dmgroup.c
+    $(CP) _MDKEY   dmgroup.c
+
+$(DEST)\dtbitmap.obj: dtbitmap.c
+    $(CP) _WALLPAPER   dtbitmap.c
+
+$(DEST)\dtpark.obj: dtpark.c
+    $(CP) _ICON   dtpark.c
+
+$(DEST)\dttile.obj: dttile.c
+    $(CP) _WMGR   dttile.c
+
+$(DEST)\editec.obj: editec.c edit.h
+    $(CP) _EDITEC $(DBCSVER)editec.c
+
+$(DEST)\edecrare.obj: edecrare.c edit.h
+    $(CP) _EDECRARE edecrare.c
+
+$(DEST)\editsl.obj: editsl.c edit.h
+    $(CP) _EDITSL $(DBCSVER)editsl.c
+
+$(DEST)\edslrare.obj: edslrare.c edit.h
+    $(CP) _EDSLRARE edslrare.c
+
+$(DEST)\editml.obj: editml.c edit.h
+    $(CP) _EDITML $(DBCSVER)editml.c
+
+$(DEST)\edmlonce.obj: edmlonce.c edit.h
+    $(CP) _EDMLONCE edmlonce.c
+
+$(DEST)\edmlrare.obj: edmlrare.c edit.h
+    $(CP) _EDMLRARE edmlrare.c
+
+$(DEST)\fileport.obj: fileport.c
+    $(CP) _TEXT   fileport.c
+
+$(DEST)\helpcall.obj: helpcall.c
+    $(CP) _TEXTMOVE   helpcall.c
+
+$(DEST)\inctlpan.obj: inctlpan.c
+    $(CP) _INIT   inctlpan.c
+
+$(DEST)\inenable.obj: inenable.c
+    $(CP) _RUNAPP   inenable.c
+
+$(DEST)\inexit.obj: inexit.c
+    $(CP) _RUNAPP   inexit.c
+
+$(DEST)\infinal.obj: infinal.c
+    $(CP) _INIT   infinal.c
+
+$(DEST)\inloadw.obj: inloadw.c
+    $(CP) _INIT   inloadw.c
+
+!ifdef FASTFRAME
+$(DEST)\wmcap2.obj: wmcap2.c
+    $(CP) _FASTFRAME   wmcap2.c
+!endif
+
+$(DEST)\lboxctl1.obj: lboxctl1.c
+    $(CP) _LBOXAPI   lboxctl1.c
+
+$(DEST)\lboxctl2.obj: lboxctl2.c
+    $(CP) _LBOX   lboxctl2.c
+
+$(DEST)\lboxctl3.obj: lboxctl3.c
+    $(CP) _LBOXDIR   lboxctl3.c
+
+$(DEST)\lboxmult.obj: lboxmult.c
+    $(CP) _LBOXMULTI   lboxmult.c
+
+$(DEST)\lboxrare.obj: lboxrare.c
+    $(CP) _LBOXRARE   lboxrare.c
+
+$(DEST)\lboxvar.obj: lboxvar.c
+    $(CP) _LBOXMULTI   lboxvar.c
+
+$(DEST)\mdiwin.obj: mdiwin.c mdiwin.h
+    $(CP) _MDIWIN   mdiwin.c
+
+$(DEST)\mdimenu.obj: mdimenu.c mdiwin.h
+    $(CP) _MDIMENU   mdimenu.c
+
+$(DEST)\mnaccel.obj: mnaccel.c
+    $(CP) _MDKEY   mnaccel.c
+
+$(DEST)\mnapi.obj: mnapi.c
+    $(CP) _MENUAPI   mnapi.c
+
+$(DEST)\mncomput.obj: mncomput.c
+    $(CP) _MENUSTART   mncomput.c
+
+$(DEST)\mnchange.obj: mnchange.c
+    $(CP) _MENUAPI    mnchange.c
+
+$(DEST)\mncreate.obj: mncreate.c
+    $(CP) _MENUAPI   mncreate.c
+
+$(DEST)\mndraw.obj: mndraw.c
+    $(CP) _MENUCORE   mndraw.c
+
+$(DEST)\menu.obj: menu.c
+    $(CP) _MENUCORE   menu.c
+
+$(DEST)\mngray.obj: mngray.c
+    $(CP) _MENUCORE   mngray.c
+
+$(DEST)\mnkey.obj: mnkey.c
+    $(CP) _MDKEY   mnkey.c
+
+$(DEST)\mnloop.obj: mnloop.c
+    $(CP) _MENUCORE   mnloop.c
+
+$(DEST)\mnpopup.obj: mnpopup.c
+    $(CP) _MENUAPI   mnpopup.c
+
+$(DEST)\mnsel.obj: mnsel.c
+    $(CP) _MENUCORE   mnsel.c
+
+$(DEST)\mnstate.obj: mnstate.c
+    $(CP) _MENUSTART   mnstate.c
+
+$(DEST)\mnsys.obj: mnsys.c
+    $(CP) _MENUAPI   mnsys.c
+
+$(DEST)\net.obj: net.c
+    $(CP) _NET net.c
+
+$(DEST)\palette.obj: palette.c
+    $(CP) _WMGR   palette.c
+
+$(DEST)\rmcreate.obj: rmcreate.c
+    $(CP) _RESOURCE   rmcreate.c
+
+$(DEST)\rmload.obj: rmload.c
+    $(CP) _RESOURCE   rmload.c
+
+$(DEST)\sbrare.obj: sbrare.c
+    $(CP) _SCRLBAR   sbrare.c
+
+$(DEST)\statctl.obj: statctl.c
+    $(CP) _DLGCORE   statctl.c
+
+$(DEST)\testing.obj: testing.c
+    $(CP) _RARE   testing.c
+
+$(DEST)\tminit.obj: tminit.c
+    $(CP) _RUNAPP   tminit.c
+
+$(DEST)\tmswitch.obj: tmswitch.c
+    $(CP) _SWITCH   tmswitch.c
+
+$(DEST)\winmsg.obj: winmsg.c
+    $(CP) _MSGBOX   winmsg.c
+
+$(DEST)\winobj.obj: winobj.c
+    $(CP) _WMGR2   winobj.c
+
+$(DEST)\winrare.obj: winrare.c
+    $(CP) _RARE   winrare.c
+
+$(DEST)\winsb.obj: winsb.c
+    $(CP) _SCRLBAR   winsb.c
+
+$(DEST)\winsbctl.obj: winsbctl.c
+    $(CP) _SCRLBAR   winsbctl.c
+
+$(DEST)\winspb2.obj: winspb2.c
+    $(CP) _WINUTIL   winspb2.c
+
+$(DEST)\wmalign.obj: wmalign.c
+     $(CP) _WINUTIL   wmalign.c
+
+$(DEST)\wmcaret.obj: wmcaret.c
+     $(CP) _WINUTIL   wmcaret.c
+
+$(DEST)\wmcheck.obj: wmcheck.c
+    $(CP) _WMGR   wmcheck.c
+
+$(DEST)\wmclass.obj: wmclass.c
+     $(CP) _WINCRTDST   wmclass.c
+
+$(DEST)\wmcolor.obj: wmcolor.c
+    $(CP) _RARE   wmcolor.c
+
+$(DEST)\wmcreate.obj: wmcreate.c
+     $(CP) _WINCRTDST   wmcreate.c
+
+$(DEST)\wmdstroy.obj: wmdstroy.c
+     $(CP) _WINCRTDST   wmdstroy.c
+
+$(DEST)\wmfree.obj: wmfree.c
+    $(CP) _WINCRTDST   wmfree.c
+
+$(DEST)\wmfind.obj: wmfind.c
+    $(CP) _WMGR   wmfind.c
+
+$(DEST)\wmflash.obj: wmflash.c
+    $(CP) _WMGR   wmflash.c
+
+$(DEST)\wmframe.obj: wmframe.c
+     $(CP) _WINUTIL   wmframe.c
+
+$(DEST)\wmicon.obj: wmicon.c
+     $(CP) _WINUTIL   wmicon.c
+
+$(DEST)\wmminmax.obj: wmminmax.c
+    $(CP) _WMGR   wmminmax.c
+
+$(DEST)\wmmisc.obj: wmmisc.c
+    $(CP) _WMGR2   wmmisc.c
+
+$(DEST)\wmmove.obj: wmmove.c
+    $(CP) _WMGR   wmmove.c
+
+$(DEST)\wmscroll.obj: wmscroll.c
+     $(CP) _WINUTIL   wmscroll.c
+
+$(DEST)\wmshow.obj: wmshow.c
+    $(CP) _WMGR2   wmshow.c
+
+$(DEST)\wmsnap.obj: wmsnap.c
+    $(CP) _RARE   wmsnap.c
+
+$(DEST)\wmstate.obj: wmstate.c
+    $(CP) _WMGR2 wmstate.c
+
+$(DEST)\wmswp.obj: wmswp.c
+     $(CP) _WINSWP   wmswp.c
+
+$(DEST)\wmtop.obj: wmtop.c
+     $(CP) _WINUTIL   wmtop.c
+
+$(DEST)\wsprintf.obj: wsprintf.c
+    $(CP) _SPRINTF wsprintf.c
+
+############################# The final steps... ###########################
+
+$(DEST)\user.lnk: makefile user.sed
+    sed -n -f user.sed makefile         >  $(DEST)\user.lnk
+    echo user.exe/al:16/nonulls         >> $(DEST)\user.lnk
+    echo user.map/map/warnfixup         >> $(DEST)\user.lnk
+    echo snocrtd libw /NOD $(LCVW)      >> $(DEST)\user.lnk
+    echo ..\user.def                    >> $(DEST)\user.lnk
+
+$(DEST)\user.exe: $(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) $(OBJ5) $(OBJ6) $(OBJ7) $(OBJ8) \
+		  $(DEST)\user.lnk user.res $(DEST)\user.lib
+		  
+    cd $(DEST)
+    link @user.lnk
+    rc -31 ..\user.res user.exe
+    cd ..
+
+#international mode
+$(DEST)\user.$(LANG): iclean user.res
+		     copy $(EXE_DIR)\$(@B).exe $@
+		     rc $(@B).res $@ 
+		     
+$(DEST)\user.map:  $(DEST)\user.exe
+
+$(DEST)\user.sym: $(DEST)\user.map script.grp
+    cd $(DEST)
+    mapsym user
+!ifndef OS2MAKE
+    if exist userf.sym del userf.sym
+    ren user.sym userf.sym
+    if exist userf.map del userf.map
+    ren user.map userf.map
+    fgrep -f ..\script.grp userf.map > user.map
+    mapsym user
+!endif
+    cd ..

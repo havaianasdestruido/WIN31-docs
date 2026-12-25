@@ -1,0 +1,274 @@
+
+'$Include 'include.wtd'
+'$include 'winhelp.wtd'
+'$include 'errors.wtd'
+
+Declare Sub WH_VVerifyTopic(stTopic$)
+Declare Sub WH_VSearch(stSearchString$)
+
+'get current directory
+stCurDir$ = curdir$
+Pause "Here is the curdir: " + stCurDir$
+
+Viewport clear
+VSetLogOptions Log_screen + LOG_DISK + LOG_COM1
+
+'delete old testlog.log if it exists
+VDeleteFile "TESTLOG.LOG"
+
+'$IfNDef NOTRAP
+  SetCWTitle "Assertion Failed"
+'$ENDIF
+
+
+
+VLog ""
+VLog "*************** TESTING WINHELP ***************" 
+VLog ""
+
+
+'$IFDEF NOHELP
+  VFocusCaption "Windows Help"
+  'need to set winhelp handle
+  ghAppHwnd = GetActiveWindow()
+'$ELSE
+  If TESTMODE$ = "" then
+    Vstartapp "winhelp.exe -t"
+    
+  Else 
+    VStartApp TESTMODE$ + " -t"
+  endif
+'$ENDIF
+
+x = FSetHelpDefault    'set help to default size
+
+'need to set the handle to client window!!!!!!!
+GetClientWindow
+
+
+'$IFDEF LEAKS
+'if debug menu exists, then check memory leaks item
+if FMenuItemExists(" ", "Memory Leaks", "") then
+    VLog "Turn on MEMORY LEAKS option"
+    VSelectMenuItem " ", "Memory Leaks", "", 1
+    VSelectMenuItem " ", "Stack Usage", "", 1
+else
+    VLog "No debug menu, must be retail version"
+end if
+'$ENDIF
+
+
+'make sure caption is Windows Help
+VCaptionExists "Windows Help"
+
+'delete bookmark and annotation files
+VDeleteFile StGetWinDir()+"\*.bmk"
+VDeleteFile StGetWinDir()+"\*.ann"
+
+'make sure certain menu items are grayed out
+VIsMenuItemGrayed "&Edit", "&Annotate...", ""
+VIsMenuItemGrayed "Book&mark", "&Define...", ""
+VIsMenuItemGrayed "&File", "&Print Topic", ""
+VIsMenuItemGrayed "&Edit", "&Copy...", ""
+
+VLog "-------------------------------------------------------"
+VLog "Open 3.0 help file"
+
+VOpenFile stCurDir$ + "\calc.hlp", 1
+
+'make sure title changed
+VCaptionExists "Calculator Help - CALC.HLP"
+
+'make sure back button is grayed
+VButtonNotEnabled("Back") 
+
+'make sure menu items are not grayed out
+VIsMenuItemNotGrayed "Edit", "Annotate...", ""
+VIsMenuItemNotGrayed "Bookmark", "Define...", ""
+VIsMenuItemNotGrayed "File", "Print Topic", ""
+VIsMenuItemNotGrayed "Edit", "Copy...", ""
+
+
+'move size and navigate
+x = FSetHelpDefault
+NavigateTopic
+VZoomWindow
+VZoomWindow
+VMoveActiveWindow 10,10,1,1
+VSizeActiveWindow 200,200,1,1
+NavigateTopic
+x = FSetHelpDefault
+
+'Search stuff
+VLog "-------------------------------------------------------"
+VLog "Search stuff"
+VClickButton "&Search"
+VType "Commands"
+VClickButton "&Show Topics"
+VClickButton "&Go To"
+WH_VVerifyTopic "Calculator Commands"
+
+'Bookmark stuff
+VLog "-------------------------------------------------------"
+VLog "Bookmark stuff"
+VSelectMenuItem "Book&mark", "&Define...", "", 1
+VCaptionExists "Bookmark Define"
+VType "Bookmark in calc.hlp"
+VClickButton "OK"
+'go to contents
+VClickButton "&Contents"
+WH_VVerifyTopic "Calculator Help Index"
+'go to the bookmark
+VSelectMenuItem "Book&mark", "&1 Bookmark in calc.hlp", "", 1
+WH_VVerifyTopic "Calculator Commands"
+VSelectMenuItem "Book&mark", "&Define...", "", 1
+Vtype "{tab}{up}"
+VClickButton "&Delete"
+VClickButton "Cancel"
+VMenuItemNotExists "Book&mark", "&1 Bookmark in calc.hlp", ""
+
+
+'Back stuff
+VLog "-------------------------------------------------------"
+VLog "Back stuff"
+VClickButton "&Back"
+WH_VVerifyTopic "Calculator Help Index"
+VClickButton "&Back"
+VClickButton "&Back"
+'make sure back button is grayed again
+VButtonNotEnabled "Back"
+
+'History stuff
+VLog "-------------------------------------------------------"
+VLog "History stuff"
+VOpenFile stCurDir$ + "\calendar.hlp", 1
+WH_VVerifyTopic "Calendar Help Index"
+VSelectMenuItem "Book&mark", "&Define...", "", 1
+VCaptionExists "Bookmark Define"
+VType "Bookmark in calendar.hlp"
+VClickButton "OK"
+VClickButton "His&tory"
+VType "{enter}"
+WH_VVerifyTopic "Calculator Help Index"
+
+'Annotation stuff
+VLog "-------------------------------------------------------"
+VLog "Annotations stuff"
+VSelectMenuItem "&Edit", "&Annotate...", "", 1
+VButtonNotEnabled "&Save"
+VType "Testing"
+VButtonEnabled "&Save"
+VClickButton "&Save"
+'Maximize to make sure we can tab to paperclip
+VZoomWindow
+VType "{tab}"
+VType "{enter}"
+VCaptionExists "Annotate"
+VClickButton "Cancel"
+VSelectMenuItem "&Edit", "&Annotate...", "", 1
+VCaptionExists "Annotate"
+VClickButton "&Copy"
+VClickButton "&Paste"
+VClickButton "&Paste"
+VClickButton "&Copy"
+if instr("TestingTesting", Clipboard$) = 0 then
+    VLogWarning "Contents of clpbrd not correct"
+endif
+VClickButton "&Delete"
+VZoomWindow
+
+'Copy stuff
+VLog "-------------------------------------------------------"
+VLog "Copy stuff"
+VSelectMenuItem "&Edit", "&Copy...", "", 1
+VCaptionExists "Copy"
+VClickButton "&Copy"
+'should verify something in the clipboard
+
+'Lets do some stuff with 3.1 files
+'First lets beat on some macros
+VOpenFile stCurDir$ + "\tf4.hlp", 1
+
+'lets make sure we have extra button and menu item
+VButtonExists "Calc"
+VMenuItemExists "&Apps", "&Clock", ""
+
+'verify interfile jump
+VLog "-------------------------------------------------------"
+VLog "Inter-file jump"
+WH_VSearch "Navigation Macros"
+WH_VVerifyTopic "Navigation Macros"
+VLog "Select first hotspot: JumpContext"
+VType "{TAB}{ENTER}"
+VCaptionExists "TF4A (Macro Support File)"
+WH_VVerifyTopic "Topic2"
+VClickButton "&Back"
+
+'verify secondary windows
+VLog "-------------------------------------------------------"
+VLog "Secondary window test using remapped contents button"
+VClickButton "&Contents"
+VCaptionExists "Contents (secwin)"
+VType "{TAB 9}{ENTER}"
+VType "{TAB 2}{ENTER}"
+VCaptionExists "SecWin2"
+VType "{TAB 12}{ENTER}"
+VZoomWindow
+VType "{pgdn}"
+VType "+{TAB}{ENTER}"
+VCaptionExists "TF4 (macro tests)"
+x = FSetHelpDefault
+
+'lets do some graphics
+VLog "-------------------------------------------------------"
+VLog "Graphics tests"
+VOpenFile stCurDir$ + "\tf3.hlp", 1
+VClickButton "&>>"
+VClickButton "&>>"
+x = FSetHelpDefault
+VClickButton "&Search"
+VType "Colors"
+VClickButton "&Show Topics"
+VClickButton "&Go To"
+VMoveActiveWindow 10, 10, 1, 1
+VSizeActiveWindow 400, 400, 1, 1
+NavigateTopic
+
+VOpenFile stCurDir$ + "\tf1a.hlp", 1
+Vtype "{tab 2}{enter}"
+Navigatetopic
+VClickButton "&Back"
+Vtype "{tab 5}{enter}"
+Navigatetopic
+VClickButton "&Back"
+Vtype "{tab 8}{enter}"
+Navigatetopic
+VClickButton "&Back"
+
+'Exit Winhelp
+VSelectMenuItem "&File", "E&xit", "", 1
+
+VLog "***************** TEST DONE **********************"
+
+Pause "Test Completed. See TESTLOG.LOG for detail"
+
+End
+
+'==============  SUPORT SUBS AND FUNCTIONS ================
+
+Sub WH_VVerifyTopic(stTopic$)
+    VLog "WH_VVerifyTopic           " + stTopic$
+    StRealTopic$ = StGetTopicTitle
+    If (Instr(StRealTopic$, stTopic$) = 0) then
+	VLogFailure "We are in topic " + StRealTopic + " not in " + stTopic$
+    EndIf
+End Sub
+
+
+Sub WH_VSearch(stSearchString$)
+'NOTE: need a second string for the lower list box. list box functionality not there yet.
+    VClickButton "&Search"
+    VType stSearchString$
+    VClickButton "&Show Topics"
+    VClickButton "&Go To"
+End Sub

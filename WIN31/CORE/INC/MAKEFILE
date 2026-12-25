@@ -1,0 +1,9 @@
+all:  cmacros.inc
+
+cmstrip.exe: cmstrip.c
+    cl -c -AS cmstrip.c
+    link cmstrip,,,slibce/NOD;
+    erase cmstrip.obj
+
+cmacros.inc: cmacros.mas cmstrip.exe
+    cmstrip

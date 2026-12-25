@@ -1,0 +1,28 @@
+LIBRARY DMCOLOR
+DESCRIPTION 'DDRV Color Library: Color routines for dotmatrix printers'
+
+EXETYPE WINDOWS
+
+DATA FIXED SINGLE PRELOAD
+
+SEGMENTS
+    _TEXT	FIXED
+
+HEAPSIZE    4096	; Must be non-zero to use Local memory manager
+
+EXPORTS
+    dmBitblt		  @1
+    dmColorInfo 	  @2
+    dmDisable		  @4
+    dmEnable		  @5
+    dmEnumObj		  @7
+    dmOutput		  @8
+    dmPixel		  @9
+    dmRealizeObject	  @10
+    dmStrBlt		  @11
+    dmScanLR		  @12
+
+    WEP
+
+IMPORTS
+    PrestoChangoSelector    = kernel.177

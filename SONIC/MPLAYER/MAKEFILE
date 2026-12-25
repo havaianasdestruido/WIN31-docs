@@ -1,0 +1,129 @@
+# MPlayer makefile
+#
+# This makefile is in Microsoft NMAKE format.
+#
+
+NAME	=mplayer
+EXT	=exe
+OBJ	=app.obj mplayer.obj errorbox.obj open.obj mci.obj trackmap.obj sbutton.obj math.obj init.obj sscroll.obj sscrollt.obj
+LIBS	=libw mlibcew commdlg mmsystem shell
+
+!if "$(DEBUG)" == "NO"
+DEF	=
+LOPT	=
+COPT	=-Oxz
+MOPT	=
+!else
+DEF	=-DDEBUG
+LOPT	=/CO/LI
+COPT	=-Zi -Oxz
+MOPT	=-Zi
+!endif
+
+!if "$(STRICT)" == "YES"
+TYPES	=-DSTRICT
+!else
+TYPES	=
+!endif
+
+CC      =cl -c -nologo -W3 -AM -G2sw -Zp $(COPT) $(TYPES) $(DEF) -DGRAYUI
+ASM     =masm -t -Mx -D?QUIET $(MOPT) $(DEF)
+LINK	=link $(LOPT)/NOD/NOE/NOPACK/LI/MAP/ALIGN:16
+RC	=rc $(DEF)
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(ASM) $*;
+
+!IFNDEF LANG
+goal:  ..\bin\$(NAME).sym ..\bin\$(NAME).$(EXT)
+!ELSE
+goal:  $(NAME).$(LANG)
+!ENDIF
+	@echo ***** finished making $(NAME) *****
+
+############## clean ##############
+clean:
+        del $(NAME).$(EXT)
+        del $(NAME).res
+        del *.sym
+        del *.map
+        del *.obj
+        del *.rc
+        del *.rcv
+
+###################################
+
+$(NAME).$(EXT) $(NAME).map: $(OBJ) $(NAME).def $(NAME).res
+	@$(LINK) @<<
+$(OBJ),
+$(NAME).$(EXT),
+$(NAME),
+$(LIBS),
+$(NAME).def
+<<
+        $(RC) -t $*.res $*.$(EXT)
+!if "$(DEBUG)" != "NO"
+	@cvpack -p $(NAME).$(EXT)
+!endif
+
+..\bin\$(NAME).$(EXT):	$$(@F)
+	@copy $(@F) $@
+
+..\bin\$(NAME).sym:	$$(@R).$(EXT) $$(@F)
+	@copy $(@F) $@
+
+$(NAME).sym:	$$(@B).map
+	@mapsym /n $*.map
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR	=.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\$(NAME)
+EXE_DIR	=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc:	$(RES_DIR)\$(NAME).rc
+	@copy $(RES_DIR)\$(NAME).rc
+
+$(NAME).rcv:	$(RES_DIR)\$$(@F) ..\rinc\mmsysver.h
+	@copy $(RES_DIR)\$@
+	@touch $@
+
+$(NAME).res:	$(NAME).rc $(NAME).h $(NAME).rcv
+        @rc $(RDEBUG) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+	@copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	-@del *.rc
+	-@del *.res
+
+$(NAME).$(LANG):	iclean $(NAME).res
+	@copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+        @rc $(RDEBUG) -t $(NAME).res $(NAME).$(LANG)
+
+########### segmentation ##########
+SEG  = $(CC) -NT TSEG $*.c
+SEGA = $(ASM) -DSEGNAME=TSEG $*;
+
+libinit.obj	: ; $(SEGA:TSEG=_INIT)
+init.obj	: ; @$(SEG:TSEG=_INIT)
+open.obj	: ; @$(SEG:TSEG=_OPEN)
+app.obj		: ; @$(SEG:TSEG=_TEXT)
+mplayer.obj	: ; @$(SEG:TSEG=_TEXT)
+mci.obj		: ; @$(SEG:TSEG=_TEXT)
+trackmap.obj	: ; @$(SEG:TSEG=_TEXT)
+sbutton.obj	: ; @$(SEG:TSEG=_TEXT)
+sscroll.obj	: ; @$(SEG:TSEG=_TEXT)
+sscrollt.obj	: ; @$(SEG:TSEG=_TEXT)
+errorbox.obj	: ; @$(SEG:TSEG=_TEXT)
+math.obj	: ; $(SEGA:TSEG=_TEXT)

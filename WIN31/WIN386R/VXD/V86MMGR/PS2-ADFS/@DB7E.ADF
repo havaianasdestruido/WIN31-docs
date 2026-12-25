@@ -1,0 +1,141 @@
+
+AdapterId 0DB7Eh
+
+AdapterName "IBM Serial/Parallel Adapter"
+
+NumBytes 4
+
+address 32
+
+Begin RS422
+   NamedItem Prompt "Serial Port"
+      choice "SERIAL_1"  pos[0]=XXXX11XXb  pos[3]=X000XXXXb
+	 io 03f8h-03ffh 083f8h-083ffh
+	 int 4
+      choice "SERIAL_2"  pos[0]=XXXX01XXb  pos[3]=X001XXXXb
+	 io 02f8h-02ffh 082f8h-082ffh
+	 int 3
+      choice "SERIAL_3"  pos[0]=XXXX01XXb  pos[3]=X010XXXXb
+	 io 3220h-3227h 0b220h-0b227h
+	 int 3
+      choice "SERIAL_4"  pos[0]=XXXX01XXb  pos[3]=X011XXXXb
+	 io 3228h-322fh 0b228h-0b22fh
+	 int 3
+      choice "SERIAL_5"  pos[0]=XXXX01XXb  pos[3]=X100XXXXb
+	 io 4220h-4227h 0c220h-0c227h
+	 int 3
+      choice "SERIAL_6"  pos[0]=XXXX01XXb  pos[3]=X101XXXXb
+	 io 4228h-422fh 0c228h-0c22fh
+	 int 3
+      choice "SERIAL_7"  pos[0]=XXXX01XXb  pos[3]=X110XXXXb
+	 io 5220h-5227h 0d220h-0d227h
+	 int 3
+      choice "SERIAL_8"  pos[0]=XXXX01XXb  pos[3]=X111XXXXb
+	 io 5228h-522fh 0d228h-0d22fh
+	 int 3
+      choice "Disabled"  pos[0]=XXXXX0XXb
+
+      Help
+      "The serial port connector can be assigned as Serial
+      1 through Serial 8, or disabled.	Use the F5=Previous and the
+      F6=Next keys to change serial port assignments if you are in the
+      'Change configuration' window.  Conflicting assignments are marked
+      with an asterisk and should be changed."
+
+   NamedItem Prompt "Serial Transmit Arbitration Level"
+      choice "Shared 7" pos[2]=XXXX0111b pos[1]=1XXXXXXXb arb SharedArb 7
+      choice "Shared 6" pos[2]=XXXX0110b pos[1]=1XXXXXXXb arb SharedArb 6
+      choice "Shared 5" pos[2]=XXXX0101b pos[1]=1XXXXXXXb arb SharedArb 5
+      choice "Shared 4" pos[2]=XXXX0100b pos[1]=1XXXXXXXb arb SharedArb 4
+      choice "Shared 3" pos[2]=XXXX0011b pos[1]=1XXXXXXXb arb SharedArb 3
+      choice "Shared 1" pos[2]=XXXX0001b pos[1]=1XXXXXXXb arb SharedArb 1
+      choice "Shared 0" pos[2]=XXXX0000b pos[1]=1XXXXXXXb arb SharedArb 0
+      choice "Dedicated 7" pos[2]=XXXX0111b pos[1]=0XXXXXXXb arb 7
+      choice "Dedicated 6" pos[2]=XXXX0110b pos[1]=0XXXXXXXb arb 6
+      choice "Dedicated 5" pos[2]=XXXX0101b pos[1]=0XXXXXXXb arb 5
+      choice "Dedicated 4" pos[2]=XXXX0100b pos[1]=0XXXXXXXb arb 4
+      choice "Dedicated 3" pos[2]=XXXX0011b pos[1]=0XXXXXXXb arb 3
+      choice "Dedicated 1" pos[2]=XXXX0001b pos[1]=0XXXXXXXb arb 1
+      choice "Dedicated 0" pos[2]=XXXX0000b pos[1]=0XXXXXXXb arb 0
+      choice "Disabled" pos[2]=XXXX1111b
+
+      Help
+      "The serial port connector can be assigned any one of the
+      available arbitration levels for transmitting data. Selecting a
+      shared level allows other shared levels to be set to the same value.
+      Selecting a dedicated level only allows this device to be set to that
+      value. Use the F5=Previous
+      and the F6=Next keys to change arbitration level assignments if you are
+      in the 'Change configuration' window.  Conflicting assignments are marked
+      with an asterisk and should be changed."
+
+   NamedItem Prompt "Serial Receive Arbitration Level"
+      choice "Shared 7" pos[2]=0111XXXXb pos[1]=X1XXXXXXb arb SharedArb 7
+      choice "Shared 6" pos[2]=0110XXXXb pos[1]=X1XXXXXXb arb SharedArb 6
+      choice "Shared 5" pos[2]=0101XXXXb pos[1]=X1XXXXXXb arb SharedArb 5
+      choice "Shared 4" pos[2]=0100XXXXb pos[1]=X1XXXXXXb arb SharedArb 4
+      choice "Shared 3" pos[2]=0011XXXXb pos[1]=X1XXXXXXb arb SharedArb 3
+      choice "Shared 1" pos[2]=0001XXXXb pos[1]=X1XXXXXXb arb SharedArb 1
+      choice "Shared 0" pos[2]=0000XXXXb pos[1]=X1XXXXXXb arb SharedArb 0
+      choice "Dedicated 7" pos[2]=0111XXXXb pos[1]=X0XXXXXXb arb 7
+      choice "Dedicated 6" pos[2]=0110XXXXb pos[1]=X0XXXXXXb arb 6
+      choice "Dedicated 5" pos[2]=0101XXXXb pos[1]=X0XXXXXXb arb 5
+      choice "Dedicated 4" pos[2]=0100XXXXb pos[1]=X0XXXXXXb arb 4
+      choice "Dedicated 3" pos[2]=0011XXXXb pos[1]=X0XXXXXXb arb 3
+      choice "Dedicated 1" pos[2]=0001XXXXb pos[1]=X0XXXXXXb arb 1
+      choice "Dedicated 0" pos[2]=0000XXXXb pos[1]=X0XXXXXXb arb 0
+      choice "Disabled" pos[2]=1111XXXXb
+
+      Help
+      "The serial port connector can be assigned any one of the
+      available arbitration levels for reveiving data. Selecting a
+      shared level allows other shared levels to be set to the same value.
+      Selecting a dedicated level only allows this device to be set to that
+      value. Use the F5=Previous
+      and the F6=Next keys to change arbitration level assignments if you are
+      in the 'Change configuration' window.  Conflicting assignments are marked
+      with an asterisk and should be changed."
+End
+
+Begin
+   NamedItem Prompt "Parallel Port"
+      choice "PARALLEL_1"  pos[0]=0001XXXXb  io 03bch-03bfh int 7
+      choice "PARALLEL_2"  pos[0]=0011XXXXb  io 0378h-037bh int 7
+      choice "PARALLEL_3"  pos[0]=0101XXXXb  io 0278h-027bh int 7
+      choice "Disabled"    pos[0]=0000XXXXb
+
+      Help
+      "The parallel port connector can be assigned as Parallel 1
+      through Parallel 3 or disabled.  Use the F5=Previous and the F6=Next
+      keys to change parallel port assignments if you are in the 'Change
+      configuration' window.  Conflicting assignments are marked with an
+      asterisk and should be changed."
+
+   NamedItem Prompt "Parallel Port Arbitration Level"
+      choice "Shared 7" pos[3]=XXXX0111b pos[1]=XX1XXXXXb arb SharedArb 7
+      choice "Shared 6" pos[3]=XXXX0110b pos[1]=XX1XXXXXb arb SharedArb 6
+      choice "Shared 5" pos[3]=XXXX0101b pos[1]=XX1XXXXXb arb SharedArb 5
+      choice "Shared 4" pos[3]=XXXX0100b pos[1]=XX1XXXXXb arb SharedArb 4
+      choice "Shared 3" pos[3]=XXXX0011b pos[1]=XX1XXXXXb arb SharedArb 3
+      choice "Shared 1" pos[3]=XXXX0001b pos[1]=XX1XXXXXb arb SharedArb 1
+      choice "Shared 0" pos[3]=XXXX0000b pos[1]=XX1XXXXXb arb SharedArb 0
+      choice "Dedicated 7" pos[3]=XXXX0111b pos[1]=XX0XXXXXb arb 7
+      choice "Dedicated 6" pos[3]=XXXX0110b pos[1]=XX0XXXXXb arb 6
+      choice "Dedicated 5" pos[3]=XXXX0101b pos[1]=XX0XXXXXb arb 5
+      choice "Dedicated 4" pos[3]=XXXX0100b pos[1]=XX0XXXXXb arb 4
+      choice "Dedicated 3" pos[3]=XXXX0011b pos[1]=XX0XXXXXb arb 3
+      choice "Dedicated 1" pos[3]=XXXX0001b pos[1]=XX0XXXXXb arb 1
+      choice "Dedicated 0" pos[3]=XXXX0000b pos[1]=XX0XXXXXb arb 0
+      choice "Disabled" pos[3]=XXXX1111b
+
+      Help
+      "The parallel port connector can be assigned any one of the
+      available arbitration levels. Selecting a
+      shared level allows other shared levels to be set to the same value.
+      Selecting a dedicated level only allows this device to be set to that
+      value. Use the F5=Previous and the F6=Next keys
+      to change arbitration level assignments if you are in the 'Change
+      configuration' window.  Conflicting assignments are marked with an
+      asterisk and should be changed."
+End
+

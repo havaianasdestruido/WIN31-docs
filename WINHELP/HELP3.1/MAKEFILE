@@ -1,0 +1,167 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1990.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Help 3.5
+#
+# This is the "parent" makefile of a system of makefiles for building Help
+# 3.5. Each of the children makefiles define the dependancies of the
+# particular component they build, and can be used stand-alone. This
+# makefile can be used to build the entire system, or any portion thereof.
+#
+#############################################################################
+#
+#  Revision History:
+#	26-Feb-1990 leon	created
+#	17-Apr-1990 w-simont	Added SHED
+#		    leon	Turn off browse database for SHED for now.
+#				(Since PWBRMAKE truncates .SBR files it has
+#				read, any that are used in more than one
+#				database cause a problem....)
+#	19-Jun-1990 leon	Remove shed from default
+#	11-Jul-1990 leon	Add hdrv and udh
+#	20-Jul-1990 leon	hc now builds in NAV as well.
+#	26-Jul-1990 kevynct	Added "forage"
+#	17-Aug-1990 leon	Added "forage" to included list as well.
+#       12-Nov-1990 larrypo     Added MRBC to nightly build
+#       15-Nov-1990 Leon        Removed non-recursive builds. Corrected mbrc
+#	17-Dec-1990 LeoN	Removed udh
+#       21-Dec-1990 LeoN        Moved to monolithic make and ems-nmake
+#       25-Jan-1991 DavidFe     Added Mac build targets
+#       28-Jan-1991 DavidFe     Added precompiled headers (.pch) to the Mac
+#                               build sequence.
+#       03-Jul-1991 LeoN        Add PWBRMAKE def so I can used PWB 2.0
+#
+#############################################################################
+
+# If HELPDIR not pre-defined by user, then we assume it's location, here.
+# HELPDIR points to the base of the user's enlistment in the help project.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)
+!ENDIF
+!IFDEF H31DIR
+HELPDIR=$(H31DIR)
+!ENDIF
+
+# Include makefile.com for globally common stuff
+#
+!INCLUDE $(HELPDIR)\makefile.com
+
+!IFDEF PROJECT
+# create default target for building everything we know how to make.
+# Current default is to make the window's help application, and the help
+# compiler.
+#
+# Every child makefile has it's own appropriate default target that is
+# enabled if DEFAULT is not defined.
+#
+!INCLUDE $(INIT)\help31.tgt
+!IFNDEF DEFAULT
+DEFAULT=1				# default has been defined
+default: all
+!ENDIF
+
+all: winhelp hc hdrv forage shed mrbc
+
+winhelp: environ winhelp.tgt \
+        adt.win anno.win bitmap.win bookmark.win btree.win compress.win \
+        fcmanage.win frame.win fs.win nav.win search.win zeck.win \
+	winpmlyr.win winlayer.win winapp winhelp.bsc
+	cd $(HELPDIR)
+
+hc:     environ hc.tgt  \
+        os2layer.os2 adt.os2 zeck.os2 bitmap.os2 btree.os2 compress.os2 \
+	frame.os2 fs.os2 megasort.os2 makephr.os2 nav.os2 rtf.os2 hc.os2 \
+	hc.bsc
+	cd $(HELPDIR)
+
+hcp:   environ hcp.tgt \
+        os2layer.dos adt.os2 zeck.os2 bitmap.os2 btree.os2 compress.os2 \
+	frame.os2 fs.os2 megasort.os2 makephr.os2 nav.os2 rtf.os2 hc.dos 
+	cd $(HELPDIR)
+	
+forage: environ forage.tgt  \
+	os2layer.os2 btree.os2 compress.os2 fcmanage.os2 frame.os2 fs.os2 \
+	zeck.os2 forage.os2 forage.bsc
+	cd $(HELPDIR)
+
+shed:  environ shed.tgt shed.win
+	cd $(HELPDIR)
+
+hdrv:	environ hdrv.tgt hdrv.win
+	cd $(HELPDIR)
+
+mrbc:  environ mrbc.tgt bitmap.mrb
+	cd $(HELPDIR)
+
+!IF $(BROWSE)
+winhelp.bsc:	$(WINLIBDIR)\*.sbr
+	-$(PWBRMAKE) /n /o $(HELPDIR)\winhelp.bsc /v $(WINLIBDIR)\*.sbr
+
+hc.bsc:        $(OS2LIBDIR)\*.sbr
+	-$(PWBRMAKE) /n /o $(HELPDIR)\hc.bsc /v $(OS2LIBDIR)\*.sbr
+
+shed.bsc:    $(WINLIBDIR)\*.sbr
+	-$(PWBRMAKE) /n /o $(HELPDIR)\shed.bsc /v $(WINLIBDIR)\*.sbr
+
+forage.bsc:    $(OS2LIBDIR)\*.sbr
+	-$(PWBRMAKE) /n /o $(HELPDIR)\forage.bsc /v $(OS2LIBDIR)\*.sbr
+!ELSE
+winhelp.bsc:
+	echo No Browse Information Built
+
+hc.bsc:
+	echo No Browse Information Built
+
+shed.bsc:
+	echo No Browse Information Built
+
+forage.bsc:
+	echo No Browse Information Built
+!ENDIF
+
+!ELSE
+
+# all other targets, just build the default target for each component
+#
+# Every child makefile has it's own appropriate default target that is
+# enabled based on macro settings.
+#
+DEFAULT=1				# default has been defined
+default: $(COMPONENTS:.=.def)
+!ENDIF
+
+# for these targets we include all children makefiles.
+#
+!INCLUDE $(ADT)\makefile.
+!IFDEF ADVISORBLD
+!INCLUDE $(ADVISOR)\makefile.
+!ENDIF
+!INCLUDE $(ANNO)\makefile.
+!INCLUDE $(BITMAP)\makefile.
+!INCLUDE $(BOOKMARK)\makefile.
+!INCLUDE $(BTREE)\makefile.
+!INCLUDE $(COMPRESS)\makefile.
+!INCLUDE $(FCMANAGE)\makefile.
+!INCLUDE $(FORAGE)\makefile.
+!INCLUDE $(FRAME)\makefile.
+!INCLUDE $(FS)\makefile.
+!INCLUDE $(HC)\makefile.
+!INCLUDE $(HDRV)\makefile.
+!INCLUDE $(MAKEPHR)\makefile.
+!INCLUDE $(MEGASORT)\makefile.
+!INCLUDE $(NAV)\makefile.
+!INCLUDE $(OS2LAYER)\makefile.
+!INCLUDE $(RTF)\makefile.
+!INCLUDE $(SEARCH)\makefile.
+!INCLUDE $(SHED)\makefile.
+!INCLUDE $(WINAPP)\makefile.
+!INCLUDE $(WINLAYER)\makefile.
+!INCLUDE $(WINPMLAYER)\makefile.
+!INCLUDE $(ZECK)\makefile.

@@ -1,0 +1,133 @@
+/* translation table using standard characters */
+unsigned char Trans[] = {
+                    ' ' , NULL,         /*  a0  */
+                   0xb8 , NULL,         /*  a1  */
+                   0xbf , NULL,         /*  a2  */
+                   0xaf , NULL,         /*  a3  */
+                   0xba , NULL,         /*  a4  */
+                   0xbc , NULL,         /*  a5  */ /* yen sign */
+                    '|' , NULL,         /*  a6  */
+                   0xbd , NULL,         /*  a7  */
+                   0xab , NULL,         /*  a8  */
+                    '.' , NULL,         /*  a9  */
+                   0xf9 , NULL,         /*  aa  */
+                   0xfb , NULL,         /*  ab  */
+                    '.' , NULL,         /*  ac  */
+                   0xf6 , NULL,         /*  ad  */
+                    '.' , NULL,         /*  ae  */
+                   0xb0 , NULL,         /*  af  */
+                   0xb3 , NULL,         /*  b0  */
+                   0xfe , NULL,         /*  b1  */
+                    '.' , NULL,         /*  b2  */
+                    '.' , NULL,         /*  b3  */
+                   0xa8 , NULL,         /*  b4  */
+                    '.' , NULL,         /*  b5  */
+                    '.' , NULL,         /*  b6  */
+                   0xfc , NULL,         /*  b7  */
+                   '.' , NULL,         /*  b8  */
+                    '.' , NULL,         /*  b9  */
+                   0xfa , NULL,         /*  ba  */
+                   0xfd , NULL,         /*  bb  */
+                   0xf7 , NULL,         /*  bc  */
+                   0xf8 , NULL,         /*  bd  */
+                    '.' , NULL,         /*  be  */
+                   0xb9 , NULL,         /*  bf  */
+                   0xa1 , NULL,         /*  c0  */
+                   0xe0 , NULL,         /*  c1  */
+                   0xa2 , NULL,         /*  c2  */
+                   0xe1 , NULL,         /*  c3  */
+                   0xd8 , NULL,         /*  c4  */
+                   0xd0 , NULL,         /*  c5  */
+                   0xd3 , NULL,         /*  c6  */
+                   0xb4 , NULL,         /*  c7  */
+                   0xa3 , NULL,         /*  c8  */
+                   0xdc , NULL,         /*  c9  */
+                   0xa4 , NULL,         /*  ca  */
+                   0xa5 , NULL,         /*  cb  */
+                   0xe6 , NULL,         /*  cc  */
+                   0xe5 , NULL,         /*  cd  */
+                   0xa6 , NULL,         /*  ce  */
+                   0xa7 , NULL,         /*  cf  */
+                   0xe3 , NULL,         /*  d0  */
+                   0xb6 , NULL,         /*  d1  */
+                   0xe8 , NULL,         /*  d2  */
+                   0xe7 , NULL,         /*  d3  */
+                   0xdf , NULL,         /*  d4  */
+                   0xe9 , NULL,         /*  d5  */
+                   0xda , NULL,         /*  d6  */
+                    '.' , NULL,         /*  d7  */
+                   0xd2 , NULL,         /*  d8  */
+                   0xad , NULL,         /*  d9  */
+                   0xed , NULL,         /*  da  */
+                   0xae , NULL,         /*  db  */
+                   0xdb , NULL,         /*  dc  */
+                    'Y' , 0xa8,         /*  dd  */
+                   0xf0 , NULL,         /*  de  */
+                   0xde , NULL,        /*  df  */
+                   0xc8 , NULL,        /*  e0  */
+                   0xc4 , NULL,         /*  e1  */
+                   0xc0 , NULL,         /*  e2  */
+                   0xe2 , NULL,         /*  e3  */
+                   0xcc , NULL,         /*  e4  */
+                   0xd4 , NULL,         /*  e5  */
+                   0xd7 , NULL,         /*  e6  */
+                   0xb5 , NULL,         /*  e7  */
+                   0xc9 , NULL,         /*  e8  */
+                   0xc5 , NULL,         /*  e9  */
+                   0xc1 , NULL,         /*  ea  */
+                   0xcd , NULL,         /*  eb  */
+                   0xd9 , NULL,         /*  ec  */
+                   0xd5 , NULL,         /*  ed  */
+                   0xd1 , NULL,         /*  ee  */
+                   0xdd , NULL,         /*  ef  */
+                   0xe4 , NULL,         /*  f0  */
+                   0xb7 , NULL,         /*  f1  */
+                   0xca , NULL,         /*  f2  */
+                   0xc6 , NULL,         /*  f3  */
+                   0xc2 , NULL,         /*  f4  */
+                   0xea , NULL,         /*  f5  */
+                   0xce , NULL,         /*  f6  */
+                    '.' , NULL,         /*  f7  */
+                   0xd6 , NULL,         /*  f8  */
+                   0xcb , NULL,         /*  f9  */
+                   0xc7 , NULL,         /*  fa  */
+                   0xc3 , NULL,         /*  fb  */
+                   0xcf , NULL,         /*  fc  */
+                   0x79 , 0xa8,         /*  fd  */
+                   0xf1 , NULL,         /*  fe  */
+                   0xef , NULL };       /*  ff  */
+
+
+INT_WIDTH Trans_width[] =
+        /*  char,   upright width, italic widht */
+        {   0xa1,    5, 10,
+            0xa3,   12, 12,
+            0xa4,   12, 12,
+            0xa5,   12, 12,
+            0xa7,   10, 12,
+            0xa8,    8,  9,
+            0xb0,    8,  8,
+            0xbf,   12, 11,
+            0xc4,   12, 12,
+            0xc5,   12, 12,
+            0xc6,   12, 12,
+            0xc9,   12, 12,
+            0xd1,   12, 12,
+            0xd6,   12, 12,
+            0xd8,   12, 12,
+            0xdc,   12, 12,
+            0xdf,   11, 11,
+            0xe0,   12, 11,
+            0xe4,   12, 11,
+            0xe6,   12, 12,
+            0xe7,   11, 11,
+            0xe8,   12, 11,
+            0xe9,   12, 11,
+            0xec,    8,  8,  /* manual says upright = 6, and is wrong */
+            0xf1,   11, 12,
+            0xf2,   10, 11,
+            0xf6,   10, 11,
+            0xf8,   12, 11,
+            0xf9,   11, 11,
+            0xfc,   11, 12 };
+

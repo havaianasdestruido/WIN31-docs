@@ -1,0 +1,15 @@
+[options]
+TITLE=How to Use Help
+CONTENTS=hi_idx_uh
+compress=TRUE
+
+[files]
+winhelp.rtf
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

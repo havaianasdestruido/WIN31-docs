@@ -1,0 +1,9 @@
+#include <ver.h>
+#include <mmsysver.h>
+
+#define MMVERSIONNAME               "drivers.cpl\0"
+#define MMVERSIONDESCRIPTION        "Control Panel driver applet\0"
+#define MMVERSIONTYPE               VFT_DLL
+#define MMVERSIONSUBTYPE            VFT2_UNKNOWN
+
+#include <mmsysver.ver>

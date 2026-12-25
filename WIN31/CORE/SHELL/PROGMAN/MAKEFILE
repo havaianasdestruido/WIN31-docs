@@ -1,0 +1,115 @@
+#international mods
+#note INTL_SRC, and LANG are external macros set by international
+
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!IFDEF DBCS
+RES_DIR=.\messages\$(DBCS)
+DBCS_IMELIB=winnls.lib
+!ENDIF
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\shell\progman
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!ifdef DEBUG
+CC = cl -c -G2 -Gsw -Od -W3 -Zpi -DDEBUG -NT
+LN = link /co
+!else
+CC = cl -c -G2 -Gsw -Oas -W3 -Zp -NT
+LN = link
+!endif
+
+#international mods
+!IFNDEF LANG
+target:  progman.exe
+!ELSE
+traget:  progman.$(LANG)
+!ENDIF
+
+#international mods
+!IFNDEF LANG
+progman.rc: $(RES_DIR)\progman.rc
+    copy $(RES_DIR)\progman.rc
+
+progman.rcv: $(RES_DIR)\progman.rcv
+    copy $(RES_DIR)\progman.rcv
+
+progman.dlg: $(RES_DIR)\progman.dlg
+    copy $(RES_DIR)\progman.dlg
+
+progman.res: progman.rc progman.rcv progman.h pmgroup.ico progman.ico progman.dlg pmdlg.h
+    rc -z -r progman.rc
+!ELSE
+progman.res: $(RES_DIR)\progman.res
+    copy $(RES_DIR)\progman.res
+!ENDIF
+
+pmnocrt.obj: pmnocrt.asm
+    masm -W2 pmnocrt.asm;
+
+lmemcpy.obj: lmemcpy.asm
+    masm -DSEGNAME=WPROCS -W2 $*.asm;
+
+pmdos.obj: pmdos.asm
+    masm -W2 -DSEGNAME=COMMAND pmdos.asm;
+
+pmgseg.obj:	pmgseg.c progman.h
+    $(CC) _GSEG pmgseg.c
+
+pmcomman.obj:	pmcomman.c progman.h
+    $(CC) _COMMAND pmcomman.c
+
+pminit.obj:	pminit.c progman.h
+    $(CC) _INIT pminit.c
+
+#pmextrac.obj:	 pmextrac.c progman.h
+#    $(CC) _INIT pmextrac.c
+
+pmwprocs.obj:	pmwprocs.c progman.h
+    $(CC) _WPROCS pmwprocs.c
+
+progman.obj:	progman.c progman.h
+    $(CC) _TEXT progman.c
+
+pmdde.obj:	pmdde.c
+    $(CC) _DDE pmdde.c
+
+pmdlgs.obj:	pmdlgs.c progman.h 
+    $(CC) _DIALOGS pmdlgs.c
+
+pmgroup.obj:	pmgroup.c progman.h
+    $(CC) _WPROCS pmgroup.c
+
+hotkey.obj:	hotkey.c
+    $(CC) _DIALOGS hotkey.c
+
+lstrfns.obj :	..\lstrfns.c ..\lstrfns.h
+    $(CC) _DIALOGS -AM -DSTR ..\lstrfns.c
+
+progman.exe:	progman.obj pmgseg.obj pmcomman.obj pmdlgs.obj pmgroup.obj \
+                pminit.obj pmwprocs.obj pmdos.obj progman.res \
+		progman.def pmdde.obj pmnocrt.obj hotkey.obj lmemcpy.obj \
+                lstrfns.obj
+    $(LN) @<<
+	progman pmgroup pmgseg pmcomman pmdlgs pminit +
+	pmnocrt pmwprocs pmdos pmdde hotkey lmemcpy lstrfns
+	progman.exe
+	progman.map
+	libw shell snocrt slibcew +
+	$(DBCS_IMELIB)/NOD
+	progman.def/align:16/map/noe
+<<
+    rc -31 -l progman.res
+    mapsym progman.map progman.sym
+
+#international mods
+iclean:
+    del *.res
+    del *.rc
+    del *.rcv
+    del *.dlg
+
+progman.$(LANG):   iclean progman.res
+    copy $(EXE_DIR)\progman.exe progman.$(LANG)
+    rc -31 -l progman.res progman.$(LANG)

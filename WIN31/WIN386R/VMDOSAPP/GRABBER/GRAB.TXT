@@ -1,0 +1,275 @@
+                        Win/386 Grabbers
+                        ================
+
+The grabber is a library of procedures used by WINOLDAP. Each procedure
+is a cProc and has to be exported. The grabber code is shared by several 
+instances of WINOLDAP and hence has to be reentrant. 
+It provides,
+- screen grab support
+        - support for Mark and Select
+        - support for Rendering the selection into Clipboard 
+- Old APP painting in a window
+- Other Miscellaneous functions
+
+The grabber data consists of:
+        1. An Extended Paint structure(EXTPAINTSTRUC) passed from WINOLDAP
+        2. Data maintained on the stack and shared by all grabber procedures
+        3. Data local to a procedure (maintained on the stack)
+
+Selection support:
+-----------------
+Overview
+
+Selection can occur using a keyboard or mouse in a window, or through a hot 
+key(ALT+PRINTSCRN) in full screen mode. The selection through the keyboard 
+involves the following steps:
+    After choosing the MARK command the user,
+        - moves the cursor to the start point of selection. 
+        - Sweeps through a selection using SHIFT + ARROW keys
+        - hits ENTER to end selection
+
+    The procedures that handle selection are - BeginSelection, EndSelection,
+KeySelection, AdjustInitEndPt, MakeSelctRect.
+
+    On choosing Mark from the menu, BeginSelection gets called 
+with argument <0,0>. 
+    During the first phase the cursor is moved to the actual start point. 
+KeySelection handles the cursor movement - it returns the new start point 
+every time an ARROW key is pressed. Note that the selection could potentially 
+begin at each cursor position. Hence everytime the start point is changed 
+EndSelection is called to cancel the previous selection and then 
+BeginSelection is called with the new start point.
+    Once the cursor is positioned at the actual start point, the user sweeps
+through a selection area using SHIFT+ARROW keys. KeySelection handles the 
+cursor movement - it returns the new end point of the selection. Now each 
+call to KeySelection is followed by a call to MakeSelctRect to record the 
+current selection rectangle. On hitting ENTER the actual end point and the 
+final selection rectangle are established.
+    Thus the last call to BeginSel establishes the actual start point,
+the last call to KeySel returns the actual end point and the final call to 
+MakeSelctRect records the actual selection rectangle. If only the ARROW keys 
+are pressed the user is shifting the start point. If SHIFT+ARROW keys are 
+pressed the user is changing the active end point. 
+
+Note: 
+    1. The start point and the end point of a selection have to be
+    aligned on char boundaries in text mode. In graphics mode we have to 
+    choose some granularity for cursor movement e.g. dword of pixels.
+    2. The co-ordinates of the start point and the end point are given 
+    in screen co-ordinates - a window client area position corrected by 
+    the scroll bar position. Client area <0,0> corresponds to 
+    screen co-ordinate <ColOrg,RowOrg>(ColOrg and RowOrg are available in
+    the extended paint structure).
+
+The following Procs provide the above services:
+
+BeginSelection - Start selection at the indicated point
+        ENTRY:  lpPntStruc = EXTPAINTSTRUC
+                YCoOrd,XCoOrd = (Y,X) screen coord of start point
+        EXIT:   [lpPntStruc.SelStruc.SelctSRect] = display rect
+                in EXTPAINTSTRUC selection struc set
+
+EndSelection - Stop selection
+        ENTRY:  lpPntStruc = EXTPAINTSTRUC
+        EXIT:   none
+
+KeySelection - Keyboard Selection
+        ENTRY:  lpPntStruc Extended paint structure
+                StartType =  0 if restart from initial end point
+        	          != 0 if continue from current end point
+                MFunc = 0 To right
+                      = 1 To Left
+                      = 2 Down
+                      = 3 Up
+        EXIT:   DX,AX = (Y,X) screen CoOrd of new selection end point
+
+    KeySelection responds to ARROW keys and SHIFT+ARROW keys. 
+    ARROW key response: 
+        if (LEFT Key)
+                return (X-DELTAx, Y);
+        else if (RIGHT Key)
+                return (X+DELTAx, Y);
+        else if (DOWN Key)
+                return (X, Y+DELTAy);
+        else if (UP Key)
+                return (X, Y-DELTAy);
+
+        where <X,Y> is the current start point
+        DELTAx DELTAy are the font width and height in text mode,
+                      are some appropriate value in graphics mode
+    SHIFT+ARROW key response:
+        Similar to above except <X,Y> is current end point.
+
+AdjustInitEndPt - Adjust initial selection end point
+        ENTRY:  lpPntStruc Extended paint structure
+                YCoOrd,XCoOrd = (Y,X) point to be adjusted 
+        EXIT:   DX,AX = (Y,X) end point adjust down and to right for initial selection
+
+To start of the start point and the end point are the same(this is how 
+BeginSelection records them). On the first SHIFT+ARROW key call to KeySelection, 
+note that KeySelection returns the wrong end point. This routine returns 
+the correct end point.
+        returns (X+DELTAx, Y+DELTAy) where <X,Y> is the given end point
+                                           DELTAx and DELTAy are defined above
+MakeSelctRect - Set a new selection
+        ENTRY:  lpPntStruc Extended paint structure
+                YCoOrd,XCoOrd = (Y,X) screen CoOrd of new end point
+        EXIT:   [lpPntStruc.SelStruc.SelctSRect] Display rect in extended paint
+        	selection structure set
+                AX == 0
+                    if no change was made to selection parameters
+        	NOTE: [lpPntStruc.SelStruc.SelctSRect] MUST STILL BE SET in
+	        this case!!!!
+
+Called after every call to KeySelection in response to SHIFT+ARROW key.
+Given a new end point, it adjusts the new end point to be char aligned in text
+mode(on a convenient boundary in the video memory in graphics mode).
+Also adjust for screen maxima. It sets the Selection rectangle based
+on the current start point and end point.
+
+ConsSelecRec - Make display rectangle consistent with selection
+        ENTRY:  lpPntStruc Extended paint structure
+        EXIT:   [lpPntStruc.SelStruc.SelctSRect] Display rect in extended paint
+                selection structure set
+
+InvertSelection - Invert selection 
+        ENTRY:  lpPntStruc Extended paint structure
+        EXIT:   DX,AX = (Y,X) screen CoOrd of "active" selection endpoint
+
+RenderSelection 
+---------------
+RenderSelection - Render selection into clipboard format
+        ENTRY:  lpPntStruc Extended paint structure
+                wParam = parameter from VDD message (= -1 if VMDOSAPP origin)
+                lParam = parameter from VDD message (= 0  if VMDOSAPP origin) Event ID
+        EXIT:
+                if (DX < 0)
+                      Error
+                else if (DX = 0)
+                      No Selection
+                else if (DX > 0)
+                      DX = format, (CF_TEXT or CF_BITMAP)
+                      AX = Handle, <Memory Handle or Bitmap Handle)
+
+Old APP painting in a Window:
+----------------------------
+When an old APP receives a Windows Paint message PaintScreen gets called.
+When an old APP modifies the display on its own UpdateScreen is called.
+
+SetPaintFnt - Set the paint font
+
+This routine Sets the font for painting in the Extended paint structure
+so that WINOLDAP can compute the paint rectangle for us on PaintScreen
+calls. This is called right before a call to PaintScreen. It is also
+called right before a call to UpdateScreen.
+
+        ENTRY:  lpPntStruc Extended paint structure
+                lpWidFullScr	word pointer for width return
+                lpHeightFullScr word pointer for height return
+
+        EXIT:   FntHgt and FntWid values in EXTPAINTSTRUC set
+                NOTE: Values set to 0 if graphics screen!!!!!
+                [lpWidFullScr] = Width of full screen in pix (text or Graphics)
+                [lpHeightFullScr] = Height of full screen in pix (text or Graphics)
+                DX is height of full screen in scan lines if Graphics
+                        		    in text lines if Text
+                AX is width of full screen in Pix if Graphics
+		                	   in chars if Text
+
+GetDisplayUpd - Call the VDD to get a display update
+This routine gets the update (if any) and stores it in the Paint struct
+
+        ENTRY:  lpPntStruc Extended paint structure
+                wParam = parameter from VDD message (= -1 if VMDOSAPP origin)
+                lParam = parameter from VDD message (= 0  if VMDOSAPP origin) Event ID
+        EXIT:   AX = Display update flags (see grabpnt.inc for fDisp_ flags
+       
+UpdateScreen - Update changed portions of screen indicated
+
+        ENTRY:  lpPntStruc Extended paint structure
+        EXIT:   AX == 1 if Screen Painted, unless fGrbProb bit set in EPStatusFlags
+                AX == 0 Screen not painted, probably low Windows memory problem
+
+PaintScreen - Paint the indicated region of the screen
+
+This routine Paints the old app screen into a window
+Origin of this is a WINDOWS paint as opposed to a display
+update (that is handled at UpdateScreen)
+
+        ENTRY:  lpPntStruc Extended paint structure
+        EXIT:   AX != 0    Screen Painted
+                AX == 0    Screen not painted, probably low Windows memory problem
+
+Miscellaneous procedures:
+------------------------
+GrabEvent - Private VDD -> Grabber messages
+This provides a private channel of event communication between the VDD
+and the grabber. 
+
+        ENTRY:  lpPntStruc Extended paint structure
+                wParam = parameter from VDD message
+                lParam = parameter from VDD message EVENT ID
+        EXIT:   None
+
+GrabComplete - Signal that we are finished with the grab
+This is called after the grab is complete. Time to call the VDD
+and have him free the grab memory.
+
+        ENTRY:  lpPntStruc Extended paint structure
+                wParam = parameter from VDD message (= -1 if VMDOSAPP origin)
+                lParam = parameter from VDD message EVENT ID
+        EXIT:   None
+
+ScreenFree - Free any stuff associated with this app
+
+        ENTRY:  lpPntStruc Extended paint structure
+        EXIT:   Any allocated stuff associated with app is freed
+
+GetFontList - Return pointer to font list
+This routine returns a pointer to the list of extra fonts we want loaded
+
+        ENTRY:  lpFontBuf -> Buffer for font info
+        EXIT:   Font Buffer filled in
+
+CheckGRBVersion - Check out the VDD version
+
+        ENTRY:  lpPntStruc Extended paint structure
+        EXIT:   
+        if (AX == 0)
+            OK
+        AX != 0   Bad version
+            AX == 1
+        	Version # error
+            AX == 2
+        	Display type mismatch
+        DX = Grabber Version number
+
+InitGrabber - Library Initialization Routine
+
+        ENTRY:  DI = Module handle of the library
+                CX = Size of local heap (should be 0)
+                DS = Seg addr of library data segment (isn't one)
+        EXIT:   AX == 0
+                  Init Error
+                AX != 0
+                  OK
+
+CursorOn - Create cursor for app if it has one
+
+        ENTRY:  lpPntStruc Extended paint structure
+        EXIT:   Carret created
+
+CursorPosit - Return position of cursor on display
+
+        ENTRY:  lpPntStruc Extended paint structure
+        EXIT:   DX,AX = (Y,X) screen CoOrd of upper left of cursor
+                      = (-1,-1) if no cursor
+
+CursorOff - Destroy cursor for app
+
+        ENTRY:  lpPntStruc Extended paint structure
+        EXIT:   Carret Destroyed
+
+
+
+

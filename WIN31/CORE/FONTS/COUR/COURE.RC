@@ -1,0 +1,6 @@
+/* Version Stamping */
+#include "coure.rcv"
+
+90 FONT coure08.fnt
+91 FONT coure10.fnt
+92 FONT coure12.fnt

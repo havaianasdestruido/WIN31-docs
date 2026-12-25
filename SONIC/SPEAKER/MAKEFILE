@@ -1,0 +1,127 @@
+NAME = speaker
+EXT  = drv
+
+OBJ1 = libinit.obj speaker.obj waves.obj wavedlg.obj
+OBJ2 =
+OBJ3 =
+OBJS = $(OBJ1) $(OBJ2) $(OBJ3)
+LIBS = libw mmsystem
+
+!if "$(DEBUG)" == "NO"
+CLOPT   = -Oxws
+MASMOPT =
+LINKOPT =
+RCOPT   =
+!else
+CLOPT   = -Zid -Oxws -DDEBUG
+MASMOPT = -Zi -DDEBUG
+LINKOPT = /CO/LI
+RCOPT   =
+!endif
+
+#
+# NOTE
+#
+# this code is compiled *without* windows prolog/epilog (no -Gw)
+# thus all exported routines, must have _loadds
+#
+
+CC      = cl -c -nologo -Asnw -G2s -Zp -W2 $(CLOPT)
+ASM     = masm -Mx -t -D?QUIET $(MASMOPT)
+LINK    = link /NOD/NOE/MAP/ALIGN:16/NOPACK $(LINKOPT)
+RC      = rc
+
+.c.obj:
+        $(CC) $*.c
+
+.asm.obj:
+        $(ASM) $*;
+
+!IFNDEF LANG
+goal:	..\bin\$(NAME).sym ..\bin\$(NAME).$(EXT)
+!ELSE
+goal:  $(NAME).$(LANG)
+!ENDIF
+        @echo ***** finished making $(NAME) *****
+
+###################################
+
+$(NAME).$(EXT) $(NAME).map: $(OBJS) $(NAME).def $(NAME).res
+        $(LINK) @<<
+$(OBJ1)+
+$(OBJ2)+
+$(OBJ3),
+$(NAME).$(EXT),
+$(NAME).map,
+$(LIBS),
+$(NAME).def
+<<
+	$(RC) -t -30 $(RCOPT) $(NAME).res $(NAME).$(EXT)
+        -cvpack -p $(NAME).$(EXT)
+
+$(NAME).sym:	$$(@B).map
+        mapsym /n $*.map
+
+..\bin\$(NAME).$(EXT):	$$(@F)
+        copy $(@F) $@
+
+..\bin\$(NAME).sym:	$$(@R).$(EXT) $$(@F)
+        copy $(@F) $@
+
+########### segmentation ##########
+#
+#   _INIT   is the init/exit/rare segment
+#   _TEXT   is the resident segment
+
+SEG  = $(CC) -NT TSEG $*.c
+SEGA = $(ASM) -DSEGNAME=TSEG $* ;
+
+speaker.obj     : ; $(SEG:TSEG=_TEXT)
+libinit.obj     : ; $(SEGA:TSEG=_INIT)
+waves.obj       : ; $(SEG:TSEG=_INIT)
+wavedlg.obj     : ; $(SEG:TSEG=_INIT)
+
+############## clean ##############
+
+clean:
+        -del $(NAME).$(EXT)
+        -del $(NAME).res
+        -del *.sym
+        -del *.map
+        -del *.obj
+        -del *.rc
+        -del *.rcv
+        -del *.err
+
+############# International mods ########################
+
+# note INTL_SRC ,INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR	=.\messages\usa
+!ELSE
+RES_DIR =$(INTL_SRC)\$(LANG)\sonic\$(NAME)
+EXE_DIR	=$(INTL_EXE)
+!ENDIF
+
+!IFNDEF LANG
+$(NAME).rc:	$(RES_DIR)\$(NAME).rc
+        copy $(RES_DIR)\$(NAME).rc
+
+$(NAME).rcv:	$(RES_DIR)\$$(@F) ..\rinc\mmsysver.h
+        copy $(RES_DIR)\$@
+        touch $@
+
+$(NAME).res:	$(NAME).rc $(NAME).rcv
+        $(RC) $(RCOPT) -r -z $(NAME).rc
+!ELSE
+$(NAME).res:
+        copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+        -del *.rc
+        -del *.res
+
+$(NAME).$(LANG):	iclean $(NAME).res
+        copy $(EXE_DIR)\$(NAME).$(EXT) $(NAME).$(LANG)
+        rc $(RCOPT) -t -30 $(NAME).res $(NAME).$(LANG)

@@ -1,0 +1,47 @@
+#-------------------------------------------------------------
+# 
+# MINI-DRIVER Make file template
+#
+# The follwing entries should updated
+#-------------------------------------------------------------
+#
+#-------------------------------------------------------------
+# Enter the DRV file name (without extention) after DRVNAME =
+#-------------------------------------------------------------
+# DRIVER NAME
+DRVNAME = DICONIX
+
+#-------------------------------------------------------------
+# Enter the names of all of the resident font file names
+# (with extentions) after FONTS =
+#-------------------------------------------------------------
+FONTS = ROMN10.PFM
+
+#-------------------------------------------------------------
+# Enter the names of all of the version resource files
+# (with extensions) after RCV =
+#-------------------------------------------------------------
+RCV =   $(DRVNAME).RCV
+
+#**********************************************************************
+# Do not edit below this line
+#**********************************************************************
+
+target:  $(DRVNAME).drv
+
+$(DRVNAME).res:	   $(DRVNAME).rc $(DRVNAME).GPC $(FONTS) $(RCV)
+    rc -r -I. $(DRVNAME).RC
+
+minidriv.obj:       ..\minidriv.c
+    cl -Zd -u -c -Asnw -PLM -Gsw -Oas -Zpe -I. ..\minidriv.c
+
+$(DRVNAME).obj:	    $(DRVNAME).c
+    cl -Zd -u -c -Asnw -PLM -Gsw -Oas -Zpe -I. $(DRVNAME).c
+
+$(DRVNAME).exe:	   minidriv.obj $(DRVNAME).obj $(DRVNAME).res $(DRVNAME).def
+    link @$(DRVNAME).lnk
+    mapsym $(DRVNAME)
+
+$(DRVNAME).drv:	    $(DRVNAME).res $(DRVNAME).exe
+    rc -v -I. $(DRVNAME)
+    copy $(DRVNAME).exe $(DRVNAME).drv

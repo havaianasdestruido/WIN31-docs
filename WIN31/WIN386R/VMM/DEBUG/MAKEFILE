@@ -1,0 +1,52 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR DEBUG
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+
+all:	version allobjs
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+deblink.obj deblink.lst: deblink.asm ..\..\include/debugsys.inc \
+	 ..\..\include/debug.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+debqueue.obj debqueue.lst: debqueue.asm ..\..\include/debug.inc \
+	 ..\..\include/vmmsys.inc ..\..\include/loader.inc \
+	 ..\..\include/vmm.inc
+
+debugio.obj debugio.lst: debugio.asm ..\..\include/debugsys.inc \
+	 ..\..\include/debug.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+debugtr.obj debugtr.lst: debugtr.asm ..\..\include/debugsys.inc \
+	 ..\..\include/debug.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+pminfo.obj pminfo.lst: pminfo.asm ..\..\include/debugsys.inc \
+	 ..\..\include/debug.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+validate.obj validate.lst: validate.asm ..\..\include/debug.inc \
+	 ..\..\include/vtd.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+vminfo.obj vminfo.lst: vminfo.asm ..\..\include/debugsys.inc \
+	 ..\..\include/debug.inc ..\..\include/vmmsys.inc \
+	 ..\..\include/loader.inc ..\..\include/vmm.inc
+
+OBJS = deblink.obj  debugio.obj  pminfo.obj   vminfo.obj    \
+debqueue.obj debugtr.obj  validate.obj \
+  
+allobjs: $(OBJS) 

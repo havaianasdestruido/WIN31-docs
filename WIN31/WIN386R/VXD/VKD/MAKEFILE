@@ -1,0 +1,102 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VKD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+# international mode
+LANGFILE = vkdmsg.asm
+LANGBIN = vkdmsg.obj
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vxd\vkd
+!ENDIF
+
+DEVICE	= VKD
+VERSION = 2.0
+
+#define equate to enable warm-reboot handling code
+LOCALFLAGS =-DSupport_Reboot
+
+# DebugPorts adds debugging code which squirts I/O port & int information
+# to the debugging terminal.  Set it to one of the following:
+#     1 = scan code read
+#     2 = all ins & outs
+#     3 = everything
+
+# DebugHKs adds debugging code to declare some test hot keys for debugging
+# hot key handling
+
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+# international mode
+
+$(INTL_BIN)\VKD.386: iclean $(LANGBIN) VKD.def version $(OBJS)
+	$(LINK) @<<
+vad.obj+vkd.obj+vkdhk.obj+vkdio.obj+vkdmsg.obj+vkdphys.obj
+$(INTL_BIN)\VKD.386 $(LFLAGS)
+VKD.map
+
+VKD.def
+<<
+	$(TOOLS)\addhdr $(INTL_BIN)\VKD.386
+	if exist $(LANGFILE) erase $(LANGFILE)
+
+iclean:
+	if exist $(LANGFILE) erase $(LANGFILE)
+	if exist $(LANGBIN) erase $(LANGBIN)
+
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vad.obj vad.lst: vad.asm ..\..\include/opttest.inc ..\..\include/vmd.inc \
+	 ..\..\include/debug.inc vkdsys.inc ..\..\include/vkd.inc \
+	 ..\..\include/vkdpaste.inc ..\..\include/vpicd.inc \
+	 ..\..\include/vmm.inc
+
+vkd.obj vkd.lst: vkd.asm ..\..\include/opttest.inc vkdsys.inc \
+	 ..\..\include/vkd.inc ..\..\include/vkdpaste.inc \
+	 ..\..\include/vdd.inc ..\..\include/vsd.inc ..\..\include/vpicd.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+vkdhk.obj vkdhk.lst: vkdhk.asm ..\..\include/opttest.inc vkdsys.inc \
+	 ..\..\include/vkd.inc ..\..\include/vkdpaste.inc \
+	 ..\..\include/vpicd.inc ..\..\include/debug.inc ..\..\include/vmm.inc
+
+vkdio.obj vkdio.lst: vkdio.asm ..\..\include/opttest.inc vkdsys.inc \
+	 ..\..\include/vkd.inc ..\..\include/vkdpaste.inc \
+	 ..\..\include/vpicd.inc ..\..\include/debug.inc ..\..\include/vmm.inc
+
+vkdmsg.obj vkdmsg.lst: vkdmsg.asm ..\..\include/vmm.inc
+
+vkdphys.obj vkdphys.lst: vkdphys.asm ..\..\include/opttest.inc vkdsys.inc \
+	 ..\..\include/vkd.inc ..\..\include/vkdpaste.inc \
+	 ..\..\include/debug.inc ..\..\include/vpicd.inc ..\..\include/vmm.inc
+
+OBJS =  vad.obj vkd.obj vkdhk.obj vkdio.obj vkdmsg.obj vkdphys.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VKD.386: VKD.def version   $(OBJS)
+        $(LINK) @<<
+vad.obj+vkd.obj+vkdhk.obj+vkdio.obj+vkdmsg.obj+vkdphys.obj
+$(ROOT)\VKD.386 $(LFLAGS)
+VKD.map
+
+VKD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VKD.386

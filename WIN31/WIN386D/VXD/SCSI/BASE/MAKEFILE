@@ -1,0 +1,49 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VPD
+#
+#==============================================================================
+
+ROOT	= ..\..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = SCSI
+VERSION     = 1.0
+STUB	    = STUB\SCDOSDEV.EXE
+EXECUTABLE  = SCSI.386
+
+include ..\..\..\makeflag.mk
+include ..\..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+stub\scdosdev.obj stub\scdosdev.lst: stub\scdosdev.asm
+  $(ASM) -w$(WARNINGLEVEL) $(LISTFLAG) $(AFLAGS) $(LOCALFLAGS) stub\scdosdev.asm;
+
+bios.obj bios.lst: bios.asm ..\..\..\include\SCSI.INC SCSIINTR.INC
+
+scsi.obj scsi.lst: scsi.asm ..\..\..\include\SCSI.inc SCSIINTR.inc
+
+OBJS =  bios.obj scsi.obj 
+
+allobjs: version $(OBJS) 
+
+stub\scdosdev.exe: stub\scdosdev.obj
+	$(LINK) @<<
+scdosdev.obj
+stub\scdosdev.exe;
+<<
+
+$(ROOT)\SCSI.386: SCSI.def version  STUB\SCDOSDEV.EXE $(OBJS)
+        $(LINK) @<<
+bios.obj+scsi.obj
+$(ROOT)\SCSI.386 $(LFLAGS)
+SCSI.map
+
+SCSI.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\SCSI.386

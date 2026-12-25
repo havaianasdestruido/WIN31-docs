@@ -1,0 +1,6 @@
+INCLUDE=$(MAKEDIR)\inc;$(INCLUDE)
+LIB=$(MAKEDIR)\lib
+
+all:
+        make xga.mak
+

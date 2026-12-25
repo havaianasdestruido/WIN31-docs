@@ -1,0 +1,572 @@
+*% Copyright 1991 Adobe Systems Incorporated.  
+*% All Rights Reserved.
+*%
+*% This PPD file is an ALPHA release.
+*%
+*% Adobe Systems Printer Description File
+*% For "Phaser III PXi" 
+*% Produced by "BuildPPD.ps" version 3.0 edit 58
+*% Converted to meet 4.0 specification
+*% Date: 3 August 1991 
+*FormatVersion: "4.0"
+*FileVersion: "1.0"
+*LanguageVersion: English
+*Product: "(Phaser III PXi)"
+*PSVersion: "(2010.108) 2"
+*NickName: "Tektronix Phaser III PXi"
+
+*% General Information and Defaults ===============
+*FreeVM: "431417"  %%% ??? 
+*LanguageLevel: 2
+*ColorDevice: True
+*DefaultColorSpace: CMYK
+*FileSystem: True
+*?FileSystem: "
+save 
+        1 dict dup /FS false put
+        (%disk?%)
+        { currentdevparams /Writeable get {dup /FS true put} if }
+        10 string /IODevice resourceforall
+        /FS get {(True)}{(False)} ifelse = flush
+restore
+"
+*End
+*StartEmulate hplj: "currentfile /hpcl statusdict /emulate get exec"
+*StopEmulate hplj: "(1B 7F 30)"
+*Throughput: "1"
+*Password: "()"
+*ExitServer: "
+   count 0 eq
+   { false } { true exch startjob } ifelse
+   not { (WARNING: Cannot modify initial VM.) =
+            (Missing or invalid password.) =
+            (Please contact the author of this software.) = flush quit
+          } if
+"
+*End
+*Reset: "
+   count 0 eq
+   { false } { true exch startjob } ifelse
+   not { (WARNING: Cannot reset printer.) =
+            (Missing or invalid password.) =
+            (Please contact the author of this software.) = flush quit
+          } if
+   systemdict /quit get exec
+   (WARNING : Printer Reset Failed.) = flush
+"
+*End
+
+*DefaultResolution: 300x300dpi
+*?Resolution: "save
+  initgraphics
+  0 0 moveto currentpoint matrix defaultmatrix transform
+  0 72 lineto currentpoint matrix defaultmatrix transform
+  3 -1 roll sub dup mul
+  3 1 roll exch sub dup mul
+  add sqrt round cvi
+  (          ) cvs dup print (x) print print (dpi) = flush
+restore
+"
+*End
+
+
+*DefaultOutputMode: Standard
+*OpenUI PickOne: *OutputMode/Print Quality
+*OutputMode Draft: "
+        2 dict
+                dup /PostRenderingEnhance true put
+                dup /PostRenderingEnhanceDetails
+                  1 dict dup /OutputMode (Draft) put
+        put setpagedevice"
+*End
+*OutputMode Standard: "
+        2 dict
+                dup /PostRenderingEnhance true put
+                dup /PostRenderingEnhanceDetails
+                  1 dict dup /OutputMode (Standard) put
+        put setpagedevice"
+*End
+*OutputMode Enhanced: "
+        2 dict
+                dup /PostRenderingEnhance true put
+                dup /PostRenderingEnhanceDetails
+                  1 dict dup /OutputMode (Enhanced) put
+        put setpagedevice"
+*End
+*OutputMode Premium: "
+        2 dict
+                dup /PostRenderingEnhance true put
+                dup /PostRenderingEnhanceDetails
+                  1 dict dup /OutputMode (Premium) put
+        put setpagedevice"
+*End
+*CloseUI: *OutputMode
+*?OutputMode: "save
+        currentpagedevice /PostRenderingEnhanceDetails get
+        /OutputMode get = flush restore"
+*End
+
+*DefaultBlackSubstitution: False
+*OpenUI Boolean: *BlackSubstitution/Black Substitution
+*BlackSubstitution True: "2 dict
+        dup /PostRenderingEnhance true put
+        dup /PostRenderingEnhanceDetails
+                1 dict dup /BlackSubstitution true put
+        put setpagedevice"
+*End
+*BlackSubstitution False: "2 dict
+        dup /PostRenderingEnhance true put
+                dup /PostRenderingEnhanceDetails
+                1 dict dup /BlackSubstitution false put
+        put setpagedevice"
+*End
+*CloseUI: *BlackSubstitution
+*?BlackSubstitution: "save
+        currentpagedevice /PostRenderingEnhanceDetails get
+        /BlackSubstitution get {(True)}{(False)}ifelse = flush restore"
+*End
+
+*% Halftone Information ===============
+*ScreenFreq: "60.0"
+*ScreenAngle: "37.5"
+*DefaultScreenProc: Tek
+*ScreenProc Tek: " currentscreen 3 1 roll pop pop "
+*End
+*ScreenProc Line: "{ pop }"
+*ScreenProc Ellipse: "{ dup 5 mul 8 div mul exch dup mul exch add sqrt 1 exch sub }"
+
+*DefaultTransfer: Null
+*Transfer Null: "{ }"
+*Transfer Null.Inverse: "{ 1 exch sub }"
+
+*% Paper Handling ===================
+*% Use these entries to set paper size most of the time, unless there is
+*% specific reason to use PageRegion.
+*OpenUI PickOne: *PageSize
+*PageSize Letter/US Letter: "2 dict dup /PageSize [612 792] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize Legal/US Legal: "2 dict dup /PageSize [612 1008] put 
+dup /ImagingBBox null put  
+setpagedevice"
+*End
+*PageSize Tabloid: "2 dict dup /PageSize [792 1224] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize TabloidExtra: "2 dict dup /PageSize [864 1296] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize A4: "2 dict dup /PageSize [595 842] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize A4.3/.33 A4: "2 dict dup /PageSize [281 595] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize A3: "2 dict dup /PageSize [842 1190] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize 4x6: "2 dict dup /PageSize [288 432] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize 5x7: "2 dict dup /PageSize [360 504] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize A5: "2 dict dup /PageSize [420 595] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize A6: "2 dict dup /PageSize [297 420] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize ISOB4: "2 dict dup /PageSize [709 1001] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize ISOB5: "2 dict dup /PageSize [499 709] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize ISOB6: "2 dict dup /PageSize [354 499] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize Compliment/Compliment Slip: "2 dict dup /PageSize [283 595] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize Comm10/#10 Envelope: "2 dict dup /PageSize [297 684] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize C6/C6 Envelope: "2 dict dup /PageSize [323 459] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize DL/DL Envelope: "2 dict dup /PageSize [312 624] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize A4.3Envelope/.33 A4 Envelope: "2 dict dup /PageSize [312 624] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize A4.2Envelope/.5 A4 Envelope: "2 dict dup /PageSize [459 624] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageSize A4Envelope/A4 Envelope: "2 dict dup /PageSize [624 918] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*CloseUI: *PageSize
+*DefaultPageSize: Letter
+*?PageSize: "
+save currentpagedevice /PageSize get aload pop 
+2 copy gt {exch} if (Unknown)
+21 dict
+dup [612 792] (Letter) put
+dup [612 1008] (Legal) put
+dup [792 1224] (Tabloid) put
+dup [864 1296] (TabloidExtra) put
+dup [595 842] (A4) put
+dup [281 595] (A4.3) put
+dup [842 1190] (A3) put
+dup [288 432] (4x6) put
+dup [360 504] (5x7) put
+dup [420 595] (A5) put
+dup [297 420] (A6) put
+dup [709 1001] (ISOB4) put
+dup [499 709] (ISOB5) put
+dup [354 499] (ISOB6) put
+dup [283 595] (Compliment) put
+dup [297 684] (Comm10) put
+dup [323 459] (C6) put
+dup [312 624] (DL) put
+dup [312 624] (A4.4Envelope) put
+dup [459 624] (A4.3Envelope) put
+dup [624 918] (A4.2Envelope) put
+{ exch aload pop 4 index sub abs 5 le exch 5 index sub abs 5 le and 
+        { exch pop exit } { pop } ifelse
+} bind forall = flush pop pop
+restore"
+*End
+
+*% These entries will set up the frame buffer. Usually used with manual feed.
+*OpenUI PickOne: *PageRegion
+*PageRegion Letter/US Letter: "2 dict dup /PageSize [612 792] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion Legal/US Legal: "2 dict dup /PageSize [612 1008] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion Tabloid: "2 dict dup /PageSize [792 1224] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion TabloidExtra: "2 dict dup /PageSize [864 1296] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion A4: "2 dict dup /PageSize [595 842] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion A4.3/.33 A4: "2 dict dup /PageSize [281 595] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion A3: "2 dict dup /PageSize [842 1190] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion 4x6: "2 dict dup /PageSize [288 432] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion 5x7: "2 dict dup /PageSize [360 504] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion A5: "2 dict dup /PageSize [420 595] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion A6: "2 dict dup /PageSize [297 420] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion ISOB4: "2 dict dup /PageSize [709 1001] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion ISOB5: "2 dict dup /PageSize [499 709] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion ISOB6: "2 dict dup /PageSize [354 499] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion Compliment/Compliment Slip: "2 dict dup /PageSize [283 595] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion Comm10/#10 Envelope: "2 dict dup /PageSize [297 684] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion C6/C6 Envelope: "2 dict dup /PageSize [323 459] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion DL/DL Envelope: "2 dict dup /PageSize [312 624] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion A4.3Envelope/.33 A4 Envelope: "2 dict dup /PageSize [312 624] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion A4.2Envelope/.5 A4 Envelope: "2 dict dup /PageSize [459 624] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*PageRegion A4Envelope/A4 Envelope: "2 dict dup /PageSize [624 918] put 
+dup /ImagingBBox null put 
+setpagedevice"
+*End
+*CloseUI: *PageRegion
+*DefaultPageRegion: Letter
+
+*% The following entries provide information about specific paper keywords.
+*DefaultImageableArea: Letter
+*ImageableArea Letter/US Letter: "21 15 597 776"
+*ImageableArea Legal/US Legal: "15 21 596 993"
+*ImageableArea A3: "15 21 826 1175"
+*ImageableArea A4: "21 15 580 826"
+*ImageableArea A4.3/.33 A4: "15 21 266 580"
+*ImageableArea A5: "15 21 404 580"
+*ImageableArea A6: "15 21 281 405"
+*ImageableArea ISOB4: "15 21 694 986"
+*ImageableArea ISOB5: "15 21 483 694"
+*ImageableArea ISOB6: "15 21 339 484"
+*ImageableArea Tabloid: "15 21 776 1209"
+*ImageableArea TabloidExtra: "16 21 849 1282" % Getting limitcheck error on thi
+s
+*ImageableArea 4x6/4x6 Card: "15 21 271 417"
+*ImageableArea 5x7/5x7 Card: "15 21 344 489"
+*ImageableArea Comm10/#10 Envelope: "15 21 281 669"
+*ImageableArea Compliment/Compliment Slip: "15 21 268 580"
+*ImageableArea C6/C6 Envelope: "15 21 306 444"
+*ImageableArea DL/DL Envelope: "15 21 296 609"
+*ImageableArea A4.3Envelope/.33 A4 Envelope: "15 21 296 609"
+*ImageableArea A4.2Envelope/.5 A4 Envelope: "15 21 442 609"
+*ImageableArea A4Envelope/A4 Envelope: "15 21 607 903"
+*?ImageableArea: "
+ save /cvp { cvi (            ) cvs print ( ) print } bind def
+  newpath clippath pathbbox
+  4 -2 roll exch 2 {ceiling cvp} repeat
+  exch 2 {floor cvp} repeat flush
+ restore
+"
+*End
+
+*% These provide the physical dimensions of the paper (by keyword)
+*DefaultPaperDimension: Letter
+*PaperDimension Letter/US Letter: "612 792"
+*PaperDimension Legal/US Legal: "612 1008"
+*PaperDimension A3: "842 1190"
+*PaperDimension A4: "595 842"
+*PaperDimension A4.3/.33 A4: "281 595"
+*PaperDimension A5: "420 595"
+*PaperDimension A6: "297 420"
+*PaperDimension ISOB4: "709 1001"
+*PaperDimension ISOB5: "499 709"
+*PaperDimension ISOB6: "354 499"
+*PaperDimension Tabloid: "792 1224"
+*PaperDimension TabloidExtra: "864 1296"
+*PaperDimension 4x6/4x6 Card: "288 432"
+*PaperDimension 5x7/5x7 Card: "360 504"
+*PaperDimension Comm10/#10 Envelope: "297 684"
+*PaperDimension Compliment/Compliment Slip: "283 595"
+*PaperDimension C6/C6 Envelope: "323 459"
+*PaperDimension DL/DL Envelope: "312 624"
+*PaperDimension A4.3Envelope/.33 A4 Envelope: "312 624"
+*PaperDimension A4.2Envelope/.5 A4 Envelope: "459 624"
+*PaperDimension A4Envelope/A4 Envelope: "624 918"
+
+*OpenUI Boolean: *ManualFeed
+*ManualFeed True: "1 dict dup /ManualFeed true put setpagedevice"
+*ManualFeed False: "1 dict dup /ManualFeed false put setpagedevice"
+*CloseUI: *ManualFeed
+*DefaultManualFeed: False
+*?ManualFeed: "
+save 
+   currentpagedevice /ManualFeed get
+  {(True)}{(False)}ifelse = flush 
+restore
+"
+*End
+
+*DefaultMediaType: Bond
+*OpenUI PickOne: *MediaType/Paper Type
+*MediaType Bond: "1 dict dup /MediaType (Bond) put setpagedevice"
+*MediaType Cover: "1 dict dup /MediaType (Cover) put setpagedevice"
+*MediaType GlossCoated: "1 dict dup /MediaType (GlossCoated) put setpagedevice"
+*MediaType Transparent: "1 dict dup /MediaType (Transparency) put setpagedevice
+{1 exch sub 0.74 mul 1 exch sub} bind settransfer"
+*End
+*CloseUI: *MediaType
+*?MediaType: "save
+   currentpagedevice /MediaType get
+   dup null eq {pop (Unknown)} if 
+   = flush restore" 
+*End
+
+*% Font Information =====================
+*DefaultFont: Courier
+*Font AvantGarde-Book: Standard "(001.002)" Standard
+*Font AvantGarde-BookOblique: Standard "(001.002)" Standard
+*Font AvantGarde-Demi: Standard "(001.003)" Standard
+*Font AvantGarde-DemiOblique: Standard "(001.003)" Standard
+*Font Bookman-Demi: Standard "(001.003)" Standard
+*Font Bookman-DemiItalic: Standard "(001.003)" Standard
+*Font Bookman-Light: Standard "(001.003)" Standard
+*Font Bookman-LightItalic: Standard "(001.003)" Standard
+*Font Courier: Standard "(002.003)" Standard
+*Font Courier-Bold: Standard "(002.003)" Standard
+*Font Courier-BoldOblique: Standard "(002.003)" Standard
+*Font Courier-Oblique: Standard "(002.003)" Standard
+*Font Helvetica: Standard "(001.006)" Standard
+*Font Helvetica-Bold: Standard "(001.007)" Standard
+*Font Helvetica-BoldOblique: Standard "(001.007)" Standard
+*Font Helvetica-Condensed: Standard "(001.001)" Standard
+*Font Helvetica-Condensed-Bold: Standard "(001.002)" Standard
+*Font Helvetica-Condensed-BoldObl: Standard "(001.002)" Standard
+*Font Helvetica-Condensed-Oblique: Standard "(001.001)" Standard
+*Font Helvetica-Narrow: Standard "(001.006)" Standard
+*Font Helvetica-Narrow-Bold: Standard "(001.007)" Standard
+*Font Helvetica-Narrow-BoldOblique: Standard "(001.007)" Standard
+*Font Helvetica-Narrow-Oblique: Standard "(001.006)" Standard
+*Font Helvetica-Oblique: Standard "(001.006)" Standard
+*Font NewCenturySchlbk-Bold: Standard "(001.008)" Standard
+*Font NewCenturySchlbk-BoldItalic: Standard "(001.006)" Standard
+*Font NewCenturySchlbk-Italic: Standard "(001.005)" Standard
+*Font NewCenturySchlbk-Roman: Standard "(001.006)" Standard
+*Font Palatino-Bold: Standard "(001.005)" Standard
+*Font Palatino-BoldItalic: Standard "(001.005)" Standard
+*Font Palatino-Italic: Standard "(001.005)" Standard
+*Font Palatino-Roman: Standard "(001.005)" Standard
+*Font Symbol: Special "(001.007)" Standard
+*Font Times-Bold: Standard "(001.007)" Standard
+*Font Times-BoldItalic: Standard "(001.009)" Standard
+*Font Times-Italic: Standard "(001.007)" Standard
+*Font Times-Roman: Standard "(001.007)" Standard
+*Font ZapfChancery-MediumItalic: Standard "(001.006)" Standard
+*Font ZapfDingbats: Special "(001.004)" Standard
+
+*?FontQuery: "
+   save  
+   { count 1 gt
+      { exch dup 127 string cvs (/) print print (:) print
+       /Font resourcestatus {pop pop (Yes)} {(No)} ifelse = 
+      } { exit } ifelse
+   } bind loop
+   (*) = flush
+   restore"
+*End
+
+*?FontList: "
+   save (*) {cvn ==} 128 string /Font resourceforall
+   (*) = flush restore"
+*End
+
+*% Printer Messages (verbatim from printer):
+*Message: "%%[ exitserver: permanent state may be changed ]%%"
+*Message: "%%[ Flushing: rest of job (to end-of-file) will be ignored ]%%"
+*Message: "\FontName\ not found, using Courier"
+
+*% Status (format: %%[ status: <one of these> ]%% )
+*Status: "initializing"
+*Status: "idle"
+*Status: "holding"
+*Status: "busy"
+*Status: "waiting"
+*Status: "PrinterError: Internal Interface Error"
+*Status: "PrinterError: Out of Paper"
+*Status: "PrinterError: Paper Jam"
+*Status: "PrinterError: Out of Ink"
+*Status: "PrinterError: Cover Open"
+*Status: "PrinterError: Waste Bin Full"
+*Status: "PrinterError: Warming Up"
+*Status: "PrinterError: Head Temperature Low"
+*Status: "PrinterError: Cleaning Head"
+*Status: "PrinterError: Loading Ink"
+*Status: "PrinterError: waiting for manual feed"
+
+*% Input Sources (format: %%[ status: <stat>; source: <one of these> ]%% )
+*Source: "Serial"
+*Source: "LocalTalk"
+*Source: "Parallel"
+*Source: "Internal"
+
+*% Printer Error (format: %%[ PrinterError: <one of these> ]%%)
+*PrinterError: "Out of Paper"
+*PrinterError: "Paper Jam"
+*PrinterError: "Out of Ink"
+*PrinterError: "Cover Open"
+*PrinterError: "Waste Bin Full"
+*PrinterError: "Warming Up"
+*PrinterError: "Head Temperature Low"
+*PrinterError: "Cleaning Head"
+*PrinterError: "Loading Ink"
+*PrinterError: "waiting for manual feed"
+
+*DefaultColorSep: ProcessBlack.60lpi.300dpi/60 lpi / 300 dpi
+
+*InkName: ProcessBlack/Process Black
+*InkName: CustomColor/Custom Color
+*InkName: ProcessCyan/Process Cyan
+*InkName: ProcessMagenta/Process Magenta
+*InkName: ProcessYellow/Process Yellow
+
+*%  For 60 lpi / 300 dpi  ===============================
+
+*ColorSepScreenAngle ProcessBlack.60lpi.300dpi/60 lpi / 300 dpi: "45"
+*ColorSepScreenAngle CustomColor.60lpi.300dpi/60 lpi / 300 dpi: "45"
+*ColorSepScreenAngle ProcessCyan.60lpi.300dpi/60 lpi / 300 dpi: "15"
+*ColorSepScreenAngle ProcessMagenta.60lpi.300dpi/60 lpi / 300 dpi: "75"
+*ColorSepScreenAngle ProcessYellow.60lpi.300dpi/60 lpi / 300 dpi: "0"
+
+*ColorSepScreenFreq ProcessBlack.60lpi.300dpi/60 lpi / 300 dpi: "60"
+*ColorSepScreenFreq CustomColor.60lpi.300dpi/60 lpi / 300 dpi: "60"
+*ColorSepScreenFreq ProcessCyan.60lpi.300dpi/60 lpi / 300 dpi: "60"
+*ColorSepScreenFreq ProcessMagenta.60lpi.300dpi/60 lpi / 300 dpi: "60"
+*ColorSepScreenFreq ProcessYellow.60lpi.300dpi/60 lpi / 300 dpi: "60"
+
+*%  For 53 lpi / 300 dpi  ===============================
+
+*ColorSepScreenAngle ProcessBlack.53lpi.300dpi/53 lpi / 300 dpi: "45.0"
+*ColorSepScreenAngle CustomColor.53lpi.300dpi/53 lpi / 300 dpi: "45.0"
+*ColorSepScreenAngle ProcessCyan.53lpi.300dpi/53 lpi / 300 dpi: "71.5651"
+*ColorSepScreenAngle ProcessMagenta.53lpi.300dpi/53 lpi / 300 dpi: "18.4349"
+*ColorSepScreenAngle ProcessYellow.53lpi.300dpi/53 lpi / 300 dpi: "0.0"
+
+*ColorSepScreenFreq ProcessBlack.53lpi.300dpi/53 lpi / 300 dpi: "53.033"
+*ColorSepScreenFreq CustomColor.53lpi.300dpi/53 lpi / 300 dpi: "53.033"
+*ColorSepScreenFreq ProcessCyan.53lpi.300dpi/53 lpi / 300 dpi: "47.4342"
+*ColorSepScreenFreq ProcessMagenta.53lpi.300dpi/53 lpi / 300 dpi: "47.4342"
+*ColorSepScreenFreq ProcessYellow.53lpi.300dpi/53 lpi / 300 dpi: "50.0"
+
+*% end of PPD file for Tektronix Phaser III PXi

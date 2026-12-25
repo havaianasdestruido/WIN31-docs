@@ -1,0 +1,189 @@
+MIGDRIVE=D:
+!IFNDEF PROJDRIVE
+PROJDRIVE=D:
+!ENDIF
+
+sdk:    rc commdlg install heapwalk mark msd profiler \
+        regedit samples shaker sherlock spy symdeb \
+        zoomin fontedit ver instver utils stress ddeml ddespy
+        ddealias ole dlgedit imagedit
+
+
+############################################# MSD
+
+msd:
+        cd msd200
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout msd.exe msd.ini
+           -bldcopy $(PROJDRIVE)\win31\sdk\msd200\msd.exe
+           -bldcopy $(PROJDRIVE)\win31\sdk\msd200\msd.ini
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout msd.exe msd.ini
+           -bldcopy $(PROJDRIVE)\win31\sdk\msd200\msd.exe
+           -bldcopy $(PROJDRIVE)\win31\sdk\msd200\msd.ini
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\sdk
+!endif
+
+
+############################################# COMMDLG
+
+commdlg:
+        cd commdlg
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\lib
+        -bldout commdlg.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\commdlg.lib
+        cd ..\inc
+        -bldout commdlg.h dlgs.h cderr.h
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\commdlg.h
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\dlgs.h
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\cderr.h
+        cd ..\windows
+        -bldout commdlg.dll commdlg.sym
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\commdlg.dll
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\commdlg.sym
+        cd $(MIGDRIVE)\win31\build
+        -bldout lib\commdlg.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\commdlg.lib                     lib
+        -bldout include\commdlg.h include\dlgs.h include\cderr.h
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\commdlg.h                       include
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\dlgs.h                          include
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\cderr.h                         include
+        -bldout nodebug\commdlg.dll symbols\nodebug\commdlg.sym
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\commdlg.dll                     nodebug
+           -bldcopy $(PROJDRIVE)\win31\sdk\commdlg\commdlg.sym                     symbols\nodebug
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\sdk
+!endif
+
+############################################# SHERLOCK
+
+sherlock:
+        cd sherlock
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout drwatson.exe
+           -bldcopy $(PROJDRIVE)\win31\sdk\sherlock\drwatson.exe
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout drwatson.exe
+           -bldcopy $(PROJDRIVE)\win31\sdk\sherlock\drwatson.exe
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\sdk
+!endif
+
+
+############################################### VER
+
+ver:
+        cd ver
+        $(MAKE) all
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout ver.dll ver.sym
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\ver.dll
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\ver.sym
+        cd ..\lib
+        -bldout ver.lib vers.lib verc.lib verm.lib verl.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\ver.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\vers.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\verc.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\verm.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\verl.lib
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout ver.dll
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\ver.dll
+        cd ..\symbols\nodebug
+        -bldout ver.sym
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\ver.sym
+        cd ..\..\lib
+        -bldout ver.lib vers.lib verc.lib verm.lib verl.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\ver.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\vers.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\verc.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\verm.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ver\verl.lib
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\sdk
+!endif
+
+############################################### DDEML
+
+ddeml:
+        cd ddeml
+        $(MAKE)
+        cd ..
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\windows
+        -bldout ddeml.dll ddeml.sym
+           -bldcopy $(PROJDRIVE)\win31\sdk\ddeml\retail\ddeml.dll
+           -bldcopy $(PROJDRIVE)\win31\sdk\ddeml\retail\ddeml.sym
+        cd ..\lib
+        -bldout ddeml.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ddeml\ddeml.lib
+        cd $(MIGDRIVE)\win31\build\nodebug
+        -bldout ddeml.dll
+           -bldcopy $(PROJDRIVE)\win31\sdk\ddeml\retail\ddeml.dll
+        cd ..\symbols\nodebug
+        -bldout ddeml.sym
+           -bldcopy $(PROJDRIVE)\win31\sdk\ddeml\retail\ddeml.sym
+        cd ..\..\lib
+        -bldout ddeml.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ddeml\ddeml.lib
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\sdk
+!endif
+
+
+############################################### OLE
+
+ole:
+        cd ole
+        $(MAKE)
+!ifdef MIGRATE
+        $(MIGDRIVE)
+        cd $(MIGDRIVE)\win31\dev\inc
+        -bldout ole.h
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\client\ole.h
+        cd ..\lib
+        -bldout olecli.lib olesvr.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\client\retail\olecli.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\server\retail\olesvr.lib
+        cd ..\windows
+        -bldout olecli.dll olecli.sym olesvr.dll olesvr.sym
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\client\retail\olecli.dll
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\client\retail\olecli.sym
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\server\retail\olesvr.dll
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\server\retail\olesvr.sym
+        cd $(MIGDRIVE)\win31\build\include
+        -bldout ole.h 
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\client\ole.h
+        cd ..\lib
+        -bldout olecli.lib olesvr.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\client\retail\olecli.lib
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\server\retail\olesvr.lib
+        cd ..\nodebug
+        -bldout olecli.dll olesvr.dll
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\client\retail\olecli.dll
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\server\retail\olesvr.dll
+        cd ..\symbols\nodebug
+        -bldout olecli.sym olesvr.sym
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\client\retail\olecli.sym
+           -bldcopy $(PROJDRIVE)\win31\sdk\ole\server\retail\olesvr.sym
+        $(PROJDRIVE)
+        cd $(PROJDRIVE)\win31\sdk
+!endif
+

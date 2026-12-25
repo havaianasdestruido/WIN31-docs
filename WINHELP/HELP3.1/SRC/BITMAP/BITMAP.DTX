@@ -1,0 +1,57 @@
+_subsystem(bitmap)
+
+Design document for Bitmap Module
+
+
+Definition of module:
+
+This module covers the processes of compiling bitmaps into Help 3.0
+format, and then rendering them during the runtime.  It also 
+provides bitmap reading and writing services to SHED and
+MRBC.
+
+Owner:    Larry Powelson
+
+Status:   Released
+
+Files:
+   bitmap.c  bmio.c  bmhc.c  expand.c  mrbc.c  _bitmap.h  bitmap.h
+
+
+The bitmap functionality is carefully divided along file boundaries
+as follows.  Since this library is included in four different
+executables, it is very important that this division be maintained.
+
+bitmap.c: 
+  Routines to render bitmaps on the screen.  Includes the bitmap
+  cache.  Used only by WinHelp.
+
+expand.c:
+  Routines to convert bitmaps from disk format to memory format,
+  except for Zeck decompression.  OS/2 version also contains
+  code to do RLE compression.  Used by all executables.
+
+bmio.c:
+  Routines for writing Help 3.0 format bitmap files, and for
+  reading Help 2.5, BMP, DIB, and Help 3.0 format bitmap files.
+  Used by hc, shed, and mrbc.
+
+bmhc.c:
+  Specific routines for the Help Compiler, including writing
+  RTF bitmaps, and hotspot verification of SHG files.  Used
+  only by hc.
+
+mrbc.c:
+  Main file for mrbc (not part of library).
+
+
+The help compiler calls the bitmap routines RcLoadBitmapFm for
+installing bitmaps by reference, and FWritePbitmap to write
+out bitmaps that were given in the RTF.
+
+The runtime calls HbmaAlloc to read in a bitmap group and select
+a bitmap.  It then calls HmgFromHbma to get the size of the
+bitmap and the hotspot information.  Finally,
+it calls FRenderBitmap to actually display the bitmap.  It
+also calls HbmiAlloc and DestroyHbmi to allocate and destroy
+the bitmap cache.

@@ -1,0 +1,76 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VKD
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+# international mode
+LANGFILE = vcdmsg.asm
+LANGBIN = vcdmsg.obj
+
+!IFNDEF LANG
+RES_DIR = .\messages\usa
+!ifdef DBCS
+RES_DIR = .\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR = $(INTL_SRC)\$(LANG)\win386\vxd\vcd
+!ENDIF
+
+DEVICE	= VCD
+VERSION = 3.0
+
+LOCALFLAGS =-DSHARE_IRQ
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+$(INTL_BIN)\VCD.386: iclean $(LANGBIN) VCD.def version $(OBJS)
+        $(LINK) @<<
+vcd.obj+vcdint.obj+vcdmsg.obj
+$(INTL_BIN)\VCD.386 $(LFLAGS)
+VCD.map
+
+VCD.def
+<<
+	$(TOOLS)\addhdr $(INTL_BIN)\VCD.386
+	if exist $(LANGFILE) erase $(LANGFILE)
+
+iclean:
+       if exist $(LANGFILE) erase $(LANGFILE)
+       if exist $(LANGBIN) erase $(LANGBIN)
+
+$(LANGFILE): $(RES_DIR)\$@
+	     copy $(RES_DIR)\$@
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vcd.obj vcd.lst: vcd.asm vcdsys.inc ..\..\include/vcd.inc \
+	 ..\..\include/vmpoll.inc ..\..\include/shell.inc \
+	 ..\..\include/shellfsc.inc ..\..\include/dosmgr.inc \
+	 ..\..\include/debug.inc ..\..\include/vpicd.inc ..\..\include/vmm.inc
+
+vcdint.obj vcdint.lst: vcdint.asm ibmcom.inc ..\..\include/int31.inc \
+	 comdev.inc ..\..\include/vcd.inc ..\..\include/debug.inc \
+	 ..\..\include/vmm.inc
+
+vcdmsg.obj vcdmsg.lst: vcdmsg.asm ..\..\include/vmm.inc
+
+OBJS =  vcd.obj vcdint.obj vcdmsg.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VCD.386: VCD.def version   $(OBJS)
+        $(LINK) @<<
+vcd.obj+vcdint.obj+vcdmsg.obj
+$(ROOT)\VCD.386 $(LFLAGS)
+VCD.map
+
+VCD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VCD.386

@@ -1,0 +1,64 @@
+# International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by internaltional
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\drivers\comm
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+#
+#  Standard command line definitions
+#
+OPT= /W2				#NOP the options feature
+as=masm
+
+#
+#  DOS 3.x inference rules
+#
+.asm.obj:
+    $(as) $(OPT) $*.asm;
+
+.asm.lst:
+    $(as) $(OPT) /l $*.asm;
+
+!IFNDEF LANG
+comm:  comm.drv
+!ELSE
+comm:  comm.$(LANG)
+!ENDIF
+
+ccom.obj ccom.lst: ccom.asm ibmcom.inc comdev.inc
+
+ibmsetup.obj ibmsetup.lst: ibmsetup.asm ibmcom.inc comdev.inc ins8250.inc
+
+ibmcom.obj: ibmcom.asm ibmcom.inc comdev.inc ins8250.inc
+
+ibmint.obj: ibmint.asm ibmcom.inc comdev.inc ins8250.inc
+
+ibmlpt.obj: ibmlpt.asm ibmcom.inc comdev.inc
+
+commmsg.asm: $(RES_DIR)\commmsg.asm
+    copy $(RES_DIR)\commmsg.asm
+
+commmsg.obj: commmsg.asm
+
+comm.drv: ccom.obj ibmsetup.obj ibmcom.obj ibmint.obj ibmlpt.obj commmsg.obj \
+	  comm.def comm.rc comm.rcv
+    link ccom+ibmsetup+ibmcom+ibmint+ibmlpt+commmsg,comm.drv,comm.map/map,libw /NOD /AL:16,comm.def
+    rc comm.rc comm.drv
+    mapsym comm
+
+iclean:
+    del comm.drv
+    del comm.$(LANG)
+    del commmsg.obj
+    del commmsg.asm
+
+comm.$(LANG): iclean ccom.obj ibmsetup.obj ibmcom.obj ibmint.obj \
+	  ibmlpt.obj commmsg.obj comm.def comm.rc comm.rcv
+    link ccom+ibmsetup+ibmcom+ibmint+ibmlpt+commmsg,comm.drv,comm.map/map,libw /NOD /AL:16,comm.def
+    rc comm.rc comm.drv
+    copy comm.drv comm.$(LANG)
+    del comm.drv
+    del commmsg.asm

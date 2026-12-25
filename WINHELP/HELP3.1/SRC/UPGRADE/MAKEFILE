@@ -1,0 +1,130 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for Help Compiler
+#
+#############################################################################
+#
+#  Revision History:
+#		     Change to new makefile setup 26-Feb-1990 LeoN
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: upgrade.def
+!ENDIF
+
+UPGRADEOBJ_DOS = $(DOSLIBDIR)\fixup.obj
+
+!IFDEF PROJECT
+# targets
+#
+upgrade.def: upgrade
+
+upgrade: \
+!IF "$(ENV)"=="DOS" || "$(ENV)"=="ALL"
+    $(BINDIR)\fixup.exe $(BINDIR)\flist.exe $(BINDIR)\mkmap.exe
+!ENDIF
+!ENDIF
+
+$(BINDIR)\fixup.exe: $(DOSLIBDIR)\fixup.obj $(DOSLIBDIR)\lrtf.lib
+  $(LINK) /NOD/ALIGN:16 $(LFLAGS) @<<
+$(DOSLIBDIR)\fixup.obj
+$(BINDIR)\fixup.exe
+$(BINDIR)\fixup.map
+$(DOSLIBDIR)\lrtf.lib $(DOSLIBDIR)\llayer.lib llibcer
+
+<<
+  -mapsym -l $(BINDIR)\fixup
+  mv fixup.sym $(BINDIR)
+
+
+$(BINDIR)\flist.exe: $(DOSLIBDIR)\flist.obj $(DOSLIBDIR)\lrtf.lib
+  $(LINK) /NOD/ALIGN:16 $(LFLAGS) @<<
+$(DOSLIBDIR)\flist.obj
+$(BINDIR)\flist.exe
+$(BINDIR)\flist.map
+llibcer
+
+<<
+  -mapsym -l $(BINDIR)\flist
+  mv flist.sym $(BINDIR)
+
+$(BINDIR)\mkmap.exe: $(DOSLIBDIR)\mkmap.obj $(DOSLIBDIR)\lrtf.lib
+  $(LINK) /NOD/ALIGN:16 $(LFLAGS) @<<
+$(DOSLIBDIR)\mkmap.obj
+$(BINDIR)\mkmap.exe
+$(BINDIR)\mkmap.map
+llibcer
+
+<<
+  -mapsym -l $(BINDIR)\mkmap
+  mv mkmap.sym $(BINDIR)
+
+
+# object file dependencies & non-standard build commands
+#
+
+$(DOSLIBDIR)\fixup.obj: h_rtf
+
+# inference rules
+#
+
+{$(UPGRADE)}.c{$(DOSLIBDIR)}.obj:
+  cd $(UPGRADE)
+  $(CC) $(CFLAGS_DOS) -Fo$@ $(BROWSE_DOS)
+
+!IFDEF CLEAN
+# cleaning target
+#
+upgrade.def: upgrade.cln
+
+upgrade.cln:
+!IF "$(ENV)"=="DOS" || "$(ENV)"=="ALL"
+    -$(COMSPEC) < <<
+del $(BINDIR)\fixup.*
+del $(UPGRADEOBJ_DOS: =^
+del )
+exit
+<<
+!ENDIF
+!ENDIF
+
+!IFDEF TOOLS
+# TOOLS
+#
+upgrade.def: upgrade.tls
+
+upgrade.tls:
+  @echo upgrade: currently no upgrade tools
+!ENDIF
+
+!IFDEF TEST
+# TESTS & test programs
+#
+upgrade.def: upgrade.tst
+
+upgrade.tst:
+  @echo upgrade: currently no upgrade tests
+!ENDIF

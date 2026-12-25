@@ -1,0 +1,10 @@
+
+AdapterId 0FEFEh
+
+AdapterName  "IBM 2 MB 16-bit Memory Adapter"
+
+NumBytes 4
+
+sysmem 16 24
+
+

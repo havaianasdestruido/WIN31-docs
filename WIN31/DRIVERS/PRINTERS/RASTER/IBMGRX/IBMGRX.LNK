@@ -1,0 +1,5 @@
+epson control reset physical devmode stubs realize chphys data init
+ibmgrx.exe/ALIGN:16
+ibmgrx.map/map
+sdllcew user gdi libw /NOD
+ibmgrx.def

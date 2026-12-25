@@ -1,0 +1,20 @@
+[options]
+CONTENTS=hlpidx_idx_cb
+TITLE=Clipboard Viewer Help
+compress=TRUE
+
+[files]
+clipbrd.rtf
+
+[map]
+k_key_cb        0x001E
+c_cmd_cb        0x0020
+ht_how_cb       0x0021
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

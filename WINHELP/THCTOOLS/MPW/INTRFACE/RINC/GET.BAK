@@ -1,0 +1,5 @@
+sc copy -l ":::mpw:interfaces:rincludes:cmdo.r" cmdo.r
+sc copy -l ":::mpw:interfaces:rincludes:mpwtypes.r" mpwtypes.r
+sc copy -l ":::mpw:interfaces:rincludes:pict.r" pict.r
+sc copy -l ":::mpw:interfaces:rincludes:systypes.r" systypes.r
+sc copy -l ":::mpw:interfaces:rincludes:types.r" types.r

@@ -1,0 +1,23 @@
+
+AdapterId 06e78h
+
+AdapterName "IRMA2-MCA Adapter"
+
+NumBytes 1 
+
+NamedItem
+     Prompt "base i/o address"
+   choice "220-22F/280-29F"  pos[0]=xxx1000xb  io 0220h-022fh 0280h-029fh
+   choice "280-29F"          pos[0]=xxx1001xb  io 0280h-029fh
+   choice "2C0-2DF"          pos[0]=xxx1011xb  io 02c0h-02dfh
+   choice "A80-A9F"          pos[0]=xxx1101xb  io 0a80h-0a9fh
+   choice "AC0-ADF"          pos[0]=xxx1111xb  io 0ac0h-0adfh
+
+     Help
+"This adapter can be assigned hex addresses 220-22F (this 
+setting also uses 280-29F), 280-29F, 2C0-2DF, A80-A9F or 
+AC0-ADF.  Use the F5=Previous and the F6=Next keys to 
+change this assignment in the Change Configuration window.  
+Conflicting assignments are marked with an asterisk and 
+must be changed to use the adapter." 
+

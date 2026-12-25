@@ -1,0 +1,34 @@
+LIBRARY
+EXETYPE WINDOWS
+
+DESCRIPTION 'True type rasterizer'
+
+;DATA    SINGLE MOVEABLE ;IOPL
+CODE    SHARED MOVEABLE DISCARDABLE ;IOPL
+
+SEGMENTS
+  _TEXT_T2   CLASS 'CODE' SHARED NOIOPL
+  _SCAN_T2   CLASS 'CODE' SHARED NOIOPL
+  _SCAN_286   CLASS 'CODE' SHARED NOIOPL
+  _SCAN_386   CLASS 'CODE' SHARED NOIOPL
+
+EXPORTS
+
+; Only used to specify the number of params to pass
+
+FdLoadFontFile       @100    4
+FdUnloadFontFile     @101    2
+FdQueryFaces         @102    12
+FdOpenFontContext    @103    4
+FdSetFontContext     @104    4
+FdCloseFontContext   @105    2
+FdQueryFaceAttr      @106    11
+FdQueryCharAttr      @107    6
+FdQueryMetrics       @108    10
+;FdConvertFontFile    @109    6
+;FdClaimFontFile      @110    2
+
+IMPORTS
+
+    IsROMFile 	= KERNEL.326
+

@@ -1,0 +1,37 @@
+all:  symbola.fon symbolb.fon symbole.fon symbolf.fon
+
+#CGA
+SYMBOLA.fon:    SYMBOLA.lnk   SYMBOLA.rc                  \
+                SYMA08.fnt    SYMA10.fnt    SYMA12.fnt    \
+                SYMA14.fnt    SYMA18.fnt    SYMA24.fnt    \
+                SYMBOLA.rc    SYMBOLA.rcv
+  ..\link4 @SYMBOLA.lnk
+  rc -k SYMBOLA.rc SYMBOLA.fon
+  del symbola.res
+
+#EGA
+SYMBOLB.fon:    SYMBOLB.lnk   SYMBOLB.rc                  \
+                SYMB08.fnt    SYMB10.fnt    SYMB12.fnt    \
+                SYMB14.fnt    SYMB18.fnt    SYMB24.fnt    \
+                SYMBOLB.rc    SYMBOLB.rcv
+  ..\link4 @SYMBOLB.lnk
+  rc -k SYMBOLB.rc SYMBOLB.fon
+  del symbolb.res
+
+#VGA
+SYMBOLE.fon:    SYMBOLE.lnk   SYMBOLE.rc                  \
+                SYME08.fnt    SYME10.fnt    SYME12.fnt    \
+                SYME14.fnt    SYME18.fnt    SYME24.fnt    \
+                SYMBOLE.rc    SYMBOLE.rcv
+  ..\link4 @SYMBOLE.lnk
+  rc -k SYMBOLE.rc SYMBOLE.fon
+  del symbole.res
+
+#8514/a
+SYMBOLF.fon:    SYMBOLF.lnk   SYMBOLF.rc                  \
+                SYMF08.fnt    SYMF10.fnt    SYMF12.fnt    \
+                SYMF14.fnt    SYMF18.fnt    SYMF24.fnt    \
+                SYMBOLF.rc    SYMBOLF.rcv
+  ..\link4 @SYMBOLF.lnk
+  rc -k SYMBOLF.rc SYMBOLF.fon
+  del symbolf.res

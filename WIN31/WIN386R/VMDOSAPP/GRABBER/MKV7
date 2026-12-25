@@ -1,0 +1,89 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VIDEO7 GRABBER
+#
+#==============================================================================
+
+ROOT	= ..\..
+
+#
+# NOTE DO NOT CHANGE THE FOLLOWING TO all: YOU WILL BREAK THE MAKE FILE
+#
+#     win386.mk will re-define all and the nmake with no arguments will
+#	just make allobj
+#
+!IFDEF	MAKEDOC
+graball:    doc msg
+!ELSE
+graball:    v7vga.3gr
+!ENDIF
+
+OLDAP	      = ..
+
+GRABVER       = EGA
+
+# Warning level 2 (the default) just generates lots of useless warnings
+# about mismatches between operand and segment sizes, so let's scale it back
+
+WARNINGLEVEL  = 1
+
+LOCALINCS     = -I. -I$(OLDAP)
+RCINC	      = -X -I$(ROOT)\include
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+#	Definitions for linker for WINDOWS
+WINLINK = $(TOOLS)\link
+
+WLINKFL = /MAP
+WLIBID	= $(ROOT)\lib
+
+#	Definitions for .SYM generation
+MKSYM = $(TOOLS)\mapsym
+
+#	Definitions for .RES generation
+RCOMP = $(TOOLS)\rc
+
+#	Definitions for .LIB generation
+IMPLIB = $(TOOLS)\implib
+
+grbv7.res: grbv7.rc .\grabber.rcv ..\..\include\version.h \
+	    ..\..\include\ver.h ..\..\include\common.ver
+	$(RCOMP) $(RCINC) /r $*.rc
+
+V7VGA.3gr: V7VGA.obj V7VGApnt.obj V7VGAUTL.obj grabber.def \
+	   grbv7.res $(WLIBID)\libw.lib
+	$(WINLINK) V7VGA.obj V7VGAPNT.obj V7VGAUTL.obj$(WLINKFL),V7VGA.3gr,V7VGA.map,$(WLIBID)\libw /NOD,grabber.def
+	$(RCOMP) /31 grbv7.res V7VGA.3gr
+	command /c copy V7VGA.map grabber.map
+	$(MKSYM) grabber
+	command /c copy grabber.sym V7VGAGR3.sym
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+
+V7VGA.obj V7VGA.lst: 8514.asm ../statusfl.inc 8514.inc ..\..\include/vmdaega.inc \
+	 grabmac.inc ../grabpnt.inc ../selectio.inc ..\..\include/int2fapi.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DV7VGA $(AFLAGS) $(LOCALFLAGS) 8514.asm,V7VGA.obj;
+
+V7VGApnt.obj V7VGApnt.lst: 8514pnt.asm ../statusfl.inc 8514.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DV7VGA $(AFLAGS) $(LOCALFLAGS) 8514pnt.asm,V7VGApnt.obj;
+
+V7VGAUTL.obj V7VGAutil.lst: 8514util.asm ../statusfl.inc 8514.inc \
+	 ..\..\include/vmdaega.inc grabmac.inc ../grabpnt.inc ../selectio.inc \
+	 ..\..\include/vmda.inc ..\..\include/vddgrb.inc \
+	 ..\..\include/windows.inc ..\..\include/wcmacros.inc
+	$(ASM) -w$(WARNINGLEVEL) -DV7VGA $(AFLAGS) $(LOCALFLAGS) 8514util.asm,V7VGAutl.obj;
+
+OBJS = v7vga.obj v7vgapnt.obj v7vgautil.obj
+
+allobjs: $(OBJS) 

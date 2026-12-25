@@ -1,0 +1,81 @@
+#Internayional mods
+#NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!IFDEF DBCS
+RES_DIR=.\messages\$(DBCS)
+!ENDIF
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\clock
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!ifdef OS2
+RCFLAGS=-dOS2
+CFLAGS=-c -u -G2ws -Zpe -Ox -DOS2
+!else
+!ifdef CVW
+RCFLAGS=
+LFLAGS=/CO
+CFLAGS=-c -u -G2ws -Zipe -Od
+!else
+RCFLAGS=
+LFLAGS=
+CFLAGS=-c -u -G2ws -Zpe -Os
+!endif
+!endif
+
+!IFNDEF LANG
+target:  clock.exe
+!ELSE
+target:  clock.$(LANG)
+!ENDIF
+
+clock.obj: clock.c clock.h
+    cl $(CFLAGS) clock.c
+
+clkinit.obj: clkinit.c clock.h
+    cl $(CFLAGS) clkinit.c
+
+gettime.obj: gettime.asm
+    masm -DMemS=1 gettime.asm;
+
+clockdat.bin: clockdat.asm
+    masm clockdat;
+    link clockdat;
+    exe2bin clockdat
+    -del clockdat.exe
+
+!IFNDEF LANG
+clock.rc: $(RES_DIR)\clock.rc
+    copy $(RES_DIR)\clock.rc
+
+clock.rcv: $(RES_DIR)\clock.rcv
+    copy $(RES_DIR)\clock.rcv
+
+clock.dlg: $(RES_DIR)\clock.dlg
+    copy $(RES_DIR)\clock.dlg
+
+font.dlg: $(RES_DIR)\font.dlg
+    copy $(RES_DIR)\font.dlg
+
+clock.res: clock.rc clock.rcv clock.ico font.dlg clock.h clockdat.bin
+    rc $(RCFLAGS) -r clock.rc
+!ELSE
+clock.res: $(RES_DIR)\clock.res
+    copy $(RES_DIR)\clock.res
+!ENDIF
+
+clock.exe: clock.def clock.obj clkinit.obj gettime.obj clock.res
+    link $(LFLAGS) clock clkinit gettime, clock/NOE/NOD/align:16/m, /map, libw commdlg snocrt shell, clock.def
+    rc clock.res
+    mapsym clock
+
+iclean:
+    del *.rc
+    del *.dlg
+    del *.res
+
+clock.$(LANG): iclean clock.res
+    copy $(EXE_DIR)\clock.exe clock.$(LANG)
+    rc clock.res clock.$(LANG)

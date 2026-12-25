@@ -1,0 +1,9 @@
+/* Version Stamping */
+#include "smallf.rcv"
+
+1  FONT HELVF2.FNT
+2  FONT HELVF3.FNT
+3  FONT HELVF4.FNT
+4  FONT HELVF5.FNT
+5  FONT HELVF6.FNT
+6  FONT HELVF7.FNT

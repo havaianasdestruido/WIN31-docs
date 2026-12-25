@@ -1,0 +1,272 @@
+# --------------------------------------------------------------------
+#       File:   makefile.mak
+#
+#               make file for the SRC subdirectory using POLYMAKE
+#               Created using AMMF (Aldus Make MakeFile) Version 3.04
+#               Created on Tue Aug 11 15:58:37 1987
+#
+#  $Revision:   1.12  $
+#
+#      $Date:   30 Jan 1990 12:03:04  $
+#
+#    $Author:   steved  $
+#
+#   $Logfile:   V:/deskjet/src/vcs/makefile.mav  $
+#
+#       $Log:   V:/deskjet/src/vcs/makefile.mav  $
+#  
+#     Rev 1.12   30 Jan 1990 12:03:04   steved
+#  
+#  	Added compile for TRANSTBL.C.
+#  
+#     Rev 1.11   07 Nov 1989 10:52:04   robinm
+#  
+#  	Removed all dependencies on appname.c
+#  
+#     Rev 1.10   26 Sep 1989  9:29:28   steved
+#  
+#  	Added new include file, $(INC_LOC)\numpass.h, to build for fontbld.c.
+#  
+#     Rev 1.9   12 Sep 1989 17:04:26   steved
+#  
+#  	Added compile line for memoman.c.  UpdateSoftInfo is now needed by
+#  	loadWidths in fontutil.c.
+#  
+#     Rev 1.8   31 Aug 1989 14:37:30   robinm
+#  
+#  	Added charwdth.c and escquery.c files
+#  
+#     Rev 1.7   21 Aug 1989 17:14:48   steved
+#  
+#  	Removed SOFTFONTS_ENABLED compile flag.  Put it in resource.h.
+#  
+#     Rev 1.6   16 Aug 1989 16:10:50   steved
+#  
+#  	Removed -DDEBUG from compile options for X.03.00 alpha release.
+#  	Added it back for debuging.
+#  
+#     Rev 1.5   12 Aug 1989  9:17:40   steved
+#  
+#  	Added compile flag for cartridges in resource file CRT.
+#  
+#     Rev 1.4   26 Jul 1989  9:24:44   robinm
+#  
+#  Defined SOFTFONTS_ENABLED flag
+#  
+#     Rev 1.3   17 Jul 1989  8:38:00   robinm
+#  
+#  	Added entries to compile new source from hppcl driver
+#  
+#     Rev 1.2   13 Jul 1989 13:16:52   robinm
+#  
+#  	Initial revision of makefile which takes into account new
+#  	files added from HPPCL driver
+#  
+#     Rev 1.1   22 Feb 1989 17:49:10   steved
+#  
+#  	Changed rule for include files to get files from the
+#  	inc subdirectory, not ink.
+#  
+#     Rev 1.0   18 Feb 1989 18:36:12   steved
+#  
+#  	This is the A.01.01 release of the DeskJet driver.  This
+#  	will be the starting point for the DeskJet PLUS driver.
+#
+# ---------------------------------------------------------------
+#
+#.IGNORE
+#
+#DRIVE=V:\DESKJET
+LIBRARIAN=lib
+
+GET_OPTS=-q -t
+
+OBJ_LOC=.\\
+#\obj\\
+
+INC_LOC=..\inc
+
+SRC_LOC=
+
+#VCS_SRC=$(DRIVE)\SRC\vcs\
+
+#VCS_INC=$(DRIVE)\inc\vcs\
+
+#.LOGFILE .a_v(.a)
+#.LOGFILE .c_v(.c)
+#.LOGFILE .h_v(.h)
+
+#.a_v.a:
+#	=get $(GET_OPTS) $@
+
+#.c_v.c:
+#	=get $(GET_OPTS) $@
+
+#.h_v.h:
+#	=get $(GET_OPTS) $[r,$@].h_v(..\inc)
+
+#.PATH.a_v = $(VCS_SRC)
+#.PATH.c_v = $(VCS_SRC)
+#.PATH.h_v = $(VCS_INC)
+
+#.PATH.obj = $(OBJ_LOC)
+#.PATH.c = $(SRC_LOC)
+#.PATH.h = $(INC_LOC)
+
+
+COMPILER=cl
+
+CFLAGS=-W2 -u -c -Asnw -PLM -I$(INC_LOC) -Gsw -Oas -Zpe -DWINDOWS_30 -Zd -DCRT
+
+SOURCES=        heap.a          lmemcpy.a       lmemset.a       lasport.a   \
+                offsrect.a      charwdth.c      control.c       debug.c     \
+                devcap.c        devmode.c       dlgutils.c      dump.c      \
+                environ.c       escquery.c      fntutils.c      fontbld.c   \
+                fontman.c       fontutil.c      lclstr.c        memoman.c   \
+                options.c       paper.c         physical.c      realize.c   \
+                reset.c         stubs.c         utils.c         transtbl.c  \
+                lstrncpy.a      transtbl.c
+
+OBJECTS=        heap.obj        lmemcpy.obj     lmemset.obj     lasport.obj \
+                offsrect.obj    charwdth.obj    control.obj     debug.obj   \
+                devcap.obj      devmode.obj     dlgutils.obj    dump.obj    \
+                environ.obj     escquery.obj    fntutils.obj    fontbld.obj \
+                fontman.obj     fontutil.obj    lclstr.obj      memoman.obj \
+                options.obj     paper.obj       physical.obj    realize.obj \
+                reset.obj       stubs.obj       utils.obj       transtbl.obj\
+                lstrncpy.obj    transtbl.obj
+
+srcbuild: $(OBJECTS)
+	date > $(SRC_LOC)srcbuild < $(INC_LOC)dateans
+	time >> $(SRC_LOC)srcbuild < $(INC_LOC)dateans
+
+heap.obj: heap.a
+	MASM -I$(INC_LOC) heap.a,$(OBJ_LOC);
+
+lmemcpy.obj: lmemcpy.a
+	MASM -I$(INC_LOC) lmemcpy.a,$(OBJ_LOC);
+
+lmemset.obj: lmemset.a
+	MASM -I$(INC_LOC) lmemset.a,$(OBJ_LOC);
+
+lasport.obj: lasport.a
+	MASM -I$(INC_LOC) lasport.a,$(OBJ_LOC);
+
+lstrncpy.obj: lstrncpy.a
+	MASM lstrncpy.a,$(OBJ_LOC);
+
+offsrect.obj: offsrect.a
+	MASM -I$(INC_LOC) offsrect.a,$(OBJ_LOC);
+
+charwdth.obj:   charwdth.c      $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\paperfmt.h      $(INC_LOC)\device.h   \
+                $(INC_LOC)\resource.h      $(INC_LOC)\fontman.h
+	$(COMPILER) $(CFLAGS) -NT _CHARNESC -Fo$(OBJ_LOC) $(SRC_LOC)charwdth.c
+
+control.obj:    control.c       $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h        $(INC_LOC)\resource.h \
+                $(INC_LOC)\strings.h       $(INC_LOC)\spool.h         $(INC_LOC)\fontman.h       $(INC_LOC)\environ.h  \
+                $(INC_LOC)\utils.h         message.c       lockfont.c      makefsnm.c \
+                loadfile.c
+	$(COMPILER) $(CFLAGS) -NT _ESCAPE -Fo$(OBJ_LOC) $(SRC_LOC)control.c
+
+debug.obj:      debug.c         $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h
+	$(COMPILER) $(CFLAGS) -Fo$(OBJ_LOC) $(SRC_LOC)debug.c
+	$(LIBRARIAN) $(OBJ_LOC)debug-+$(OBJ_LOC)debug.obj;
+
+devcap.obj:     devcap.c $(INC_LOC)\nocrap.h $(INC_LOC)\hppcl.h $(INC_LOC)\resource.h \
+                $(INC_LOC)\debug.h $(INC_LOC)\environ.h $(INC_LOC)\dlgutils.h $(INC_LOC)\paperfmt.h \
+                $(INC_LOC)\paper.h
+	$(COMPILER) $(CFLAGS) -NT _DEVCAP -Fo$(OBJ_LOC) $(SRC_LOC)devcap.c
+
+devmode.obj:    devmode.c       $(INC_LOC)\nocrap.h        $(INC_LOC)\pfm.h           $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\resource.h      $(INC_LOC)\fontman.h       $(INC_LOC)\strings.h       $(INC_LOC)\debug.h    \
+                $(INC_LOC)\utils.h      $(INC_LOC)\environ.h       $(INC_LOC)\utils.h getint.c
+	$(COMPILER) $(CFLAGS) -NT _DEVMODE -Fo$(OBJ_LOC) $(SRC_LOC)devmode.c
+
+dlgutils.obj:   dlgutils.c      $(INC_LOC)\nocrap.h        $(INC_LOC)\debug.h         $(INC_LOC)\dlgutils.h
+	$(COMPILER) $(CFLAGS) -NT _DEVMODE -Fo$(OBJ_LOC) $(SRC_LOC)dlgutils.c
+
+dump.obj:       dump.c          $(INC_LOC)\generic.h       $(INC_LOC)\hppcl.h         $(INC_LOC)\debug.h    \
+                $(INC_LOC)\device.h        $(INC_LOC)\resource.h      $(INC_LOC)\strings.h       $(INC_LOC)\utils.h  
+	$(COMPILER) $(CFLAGS) -NT _DUMP -Fo$(OBJ_LOC) $(SRC_LOC)dump.c
+
+environ.obj:    environ.c       $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h        $(INC_LOC)\resource.h \
+                $(INC_LOC)\strings.h       $(INC_LOC)\environ.h       $(INC_LOC)\utils.h         getint.c
+	$(COMPILER) $(CFLAGS) -NT _ENVIRON -Fo$(OBJ_LOC) $(SRC_LOC)environ.c
+
+escquery.obj:   escquery.c      $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\paperfmt.h      $(INC_LOC)\device.h   \
+                $(INC_LOC)\extescs.h
+	$(COMPILER) $(CFLAGS) -NT _CHARNESC -Fo$(OBJ_LOC) $(SRC_LOC)escquery.c
+
+fntutils.obj:   fntutils.c      $(INC_LOC)\nocrap.h        $(INC_LOC)\fntutils.h      $(INC_LOC)\neededh.h  \
+                $(INC_LOC)\debug.h
+	$(COMPILER) $(CFLAGS) -NT _FNTUTILS -Fo$(OBJ_LOC) $(SRC_LOC)fntutils.c
+
+fontbld.obj:    fontbld.c       $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h        $(INC_LOC)\resource.h \
+                $(INC_LOC)\fontman.h       $(INC_LOC)\fonts.h         $(INC_LOC)\debug.h         $(INC_LOC)\strings.h  \
+                $(INC_LOC)\fontpriv.h      $(INC_LOC)\utils.h         $(INC_LOC)\numpass.h       getint.c
+	$(COMPILER) $(CFLAGS) -NT _FONTBLD -Fo$(OBJ_LOC) $(SRC_LOC)fontbld.c
+
+fontman.obj:    fontman.c       $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h        $(INC_LOC)\resource.h \
+                $(INC_LOC)\fontman.h       $(INC_LOC)\fonts.h         $(INC_LOC)\debug.h         $(INC_LOC)\strings.h  \
+                $(INC_LOC)\version.h       $(INC_LOC)\fontpriv.h      $(INC_LOC)\environ.h       $(INC_LOC)\utils.h    \
+                lockfont.c
+	$(COMPILER) $(CFLAGS) -NT _RESET -Fo$(OBJ_LOC) $(SRC_LOC)fontman.c
+
+fontutil.obj:   fontutil.c      $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h        $(INC_LOC)\resource.h \
+                $(INC_LOC)\fontman.h       $(INC_LOC)\fonts.h         $(INC_LOC)\utils.h         $(INC_LOC)\debug.h    \
+                $(INC_LOC)\memoman.h       lockfont.c      makefsnm.c      loadfile.c 
+	$(COMPILER) $(CFLAGS) -NT _PHYSICAL -Fo$(OBJ_LOC) $(SRC_LOC)fontutil.c
+
+lclstr.obj:     lclstr.c        $(INC_LOC)\version.h       $(INC_LOC)\generic.h       $(INC_LOC)\resource.h
+	$(COMPILER) $(CFLAGS) -NT _LCLSTR -Fo$(OBJ_LOC) $(SRC_LOC)lclstr.c
+
+memoman.obj:    memoman.c       $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\paperfmt.h      $(INC_LOC)\device.h   \
+                $(INC_LOC)\resource.h      $(INC_LOC)\fontman.h       $(INC_LOC)\utils.h         $(INC_LOC)\memoman.h  \
+                lockfont.c      makefsnm.c
+	$(COMPILER) $(CFLAGS) -NT _PHYSICAL -Fo$(OBJ_LOC) $(SRC_LOC)memoman.c
+
+options.obj:    options.c       $(INC_LOC)\nocrap.h        $(INC_LOC)\hppcl.h         $(INC_LOC)\resource.h \
+                $(INC_LOC)\dlgutils.h      $(INC_LOC)\debug.h
+	$(COMPILER) $(CFLAGS) -NT _OPTIONS -Fo$(OBJ_LOC) $(SRC_LOC)options.c
+
+paper.obj:      paper.c         $(INC_LOC)\nocrap.h        $(INC_LOC)\resource.h      $(INC_LOC)\environ.h  \
+                $(INC_LOC)\paperfmt.h      $(INC_LOC)\paper.h         $(INC_LOC)\debug.h
+	$(COMPILER) $(CFLAGS) -NT _PAPER -Fo$(OBJ_LOC) $(SRC_LOC)paper.c
+
+physical.obj:   physical.c      $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h        $(INC_LOC)\resource.h \
+                $(INC_LOC)\fontman.h       $(INC_LOC)\strings.h       $(INC_LOC)\utils.h         message.c
+	$(COMPILER) $(CFLAGS) -NT _PHYSICAL -Fo$(OBJ_LOC) $(SRC_LOC)physical.c
+
+realize.obj:    realize.c       $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h        $(INC_LOC)\resource.h \
+                $(INC_LOC)\fontman.h       $(INC_LOC)\fonts.h         lockfont.c
+	$(COMPILER) $(CFLAGS) -NT _REALIZE -Fo$(OBJ_LOC) $(SRC_LOC)realize.c
+
+reset.obj:      reset.c         $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h        $(INC_LOC)\resource.h \
+                $(INC_LOC)\fontman.h       $(INC_LOC)\strings.h       $(INC_LOC)\environ.h       $(INC_LOC)\utils.h
+	$(COMPILER) $(CFLAGS) -NT _RESET -Fo$(OBJ_LOC) $(SRC_LOC)reset.c
+
+stubs.obj:      stubs.c         $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h        $(INC_LOC)\resource.h \
+                $(INC_LOC)\fontman.h
+	$(COMPILER) $(CFLAGS) -NT _STUBS -Fo$(OBJ_LOC) $(SRC_LOC)stubs.c
+
+transtbl.obj:   transtbl.c      $(INC_LOC)\nocrap.h        $(INC_LOC)\pfm.h           $(INC_LOC)\transtbl.h \
+                $(INC_LOC)\hppcl.h          $(INC_LOC)\resource.h        $(INC_LOC)\debug.h
+	$(COMPILER) $(CFLAGS) -NT _TRANSTBL -Fo$(OBJ_LOC) $(SRC_LOC)transtbl.c
+
+utils.obj:      utils.c         $(INC_LOC)\generic.h       $(INC_LOC)\printer.h       $(INC_LOC)\hppcl.h    \
+                $(INC_LOC)\debug.h         $(INC_LOC)\pfm.h           $(INC_LOC)\device.h        $(INC_LOC)\resource.h \
+                $(INC_LOC)\utils.h         $(INC_LOC)\debug.h
+	$(COMPILER) $(CFLAGS) -Fo$(OBJ_LOC) $(SRC_LOC)utils.c

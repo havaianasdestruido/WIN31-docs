@@ -1,0 +1,37 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR VPD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = VPD
+VERSION     = 2.0
+
+include ..\..\makeflag.mk
+include ..\..\win386.mk
+
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+vpd.obj vpd.lst: vpd.asm ..\..\include/shell.inc ..\..\include/shellfsc.inc \
+	 ..\..\include/vpicd.inc ..\..\include/debug.inc ..\..\include/vmm.inc
+
+OBJS =  vpd.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\VPD.386: VPD.def version  $(OBJS)
+        $(LINK) @<<
+vpd.obj
+$(ROOT)\VPD.386 $(LFLAGS)
+VPD.map
+
+VPD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\VPD.386

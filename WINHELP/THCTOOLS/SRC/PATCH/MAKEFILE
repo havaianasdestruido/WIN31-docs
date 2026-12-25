@@ -1,0 +1,7 @@
+patch.exe:  patch.obj
+	link patch,,,/nod:slibce slibcep;
+	bind patch.exe
+	markexe windowcompat patch.exe
+
+patch.obj:  patch.c newexe.h
+	cl -Lp -Ox -c -Zip patch.c

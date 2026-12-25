@@ -1,0 +1,53 @@
+#******************************************************************************
+#
+#   MAKEFILE FOR LVMD
+#
+#==============================================================================
+
+ROOT	= ..\..
+DOCFILE = VXDDOC.TXT
+
+DEVICE	    = LVMD
+VERSION     = 3.0
+
+include ..\..\win386.mk
+
+lvmd.386: lvmd.def version $(OBJS)
+	$(LINK) @<<
+lvmd.obj
+lvmd.386 $(LFLAGS)
+lvmd.map
+
+lvmd.def
+<<
+	$(TOOLS)\addhdr lvmd.386
+
+#******************************************************************************
+#		 DO NOT MODIFY THE MAKEFILE BEYOND THIS LINE
+#******************************************************************************
+
+# Dependencies follow
+arena.obj arena.lst: arena.asm
+
+int33.obj int33.lst: int33.asm arena.asm opttest.inc v86mmgr.inc \
+	 ..\..\include/int2fapi.inc dosmgr.inc vmd.inc vdd.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+lvmd.obj lvmd.lst: lvmd.asm vmd.inc vcd.inc ..\..\include/vpicd.inc \
+	 ..\..\include/debug.inc ..\..\include/vmm.inc
+
+vmdmsg.obj vmdmsg.lst: vmdmsg.asm ..\..\include/vmm.inc
+
+OBJS =  arena.obj int33.obj lvmd.obj vmdmsg.obj 
+
+allobjs: version $(OBJS) 
+
+$(ROOT)\LVMD.386: LVMD.def version   $(OBJS)
+        $(LINK) @<<
+arena.obj+int33.obj+lvmd.obj+vmdmsg.obj
+$(ROOT)\LVMD.386 $(LFLAGS)
+LVMD.map
+
+LVMD.def
+<<
+        $(TOOLS)\addhdr $(ROOT)\LVMD.386

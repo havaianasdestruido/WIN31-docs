@@ -1,0 +1,37 @@
+################### These macros are for retail ... ###################
+
+cswitch =-W2 -Oas -AS -G2 -Gs -I..\..\common
+asmsw   =-Mx -t
+linksw	=/NOD /MAP
+
+#################### These macros are for debug ... ###################
+
+!ifdef DEBUG
+
+cswitch =-Zi -W2 -Od -AS -G2 -I..\..\common -DLINT_ARGS -DDEBUG
+asmsw   =-Mx -t -Zi
+linksw  =/NOD /CO /LI /MAP
+
+!endif
+
+#
+################  Standard inference rules ... #################
+#
+
+.c.obj:
+    cl -c $(cswitch) $*.obj $*.c
+
+.asm.obj:
+    masm $(asmsw) $*.asm;
+
+#
+#################  Dependencies begin here ... #################
+#
+
+install.exe: install.obj makefile
+  link $(linksw) install.obj,install,install,slibce.lib;
+  cvpack -p install.exe
+  mapsym install.map install.sym
+
+install.obj: install.c
+

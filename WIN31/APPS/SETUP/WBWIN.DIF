@@ -1,0 +1,3 @@
+[Sounds]
+RingIn=ringin.wav, Incoming Call
+RingOut=ringout.wav, Outgoing Call

@@ -1,0 +1,15 @@
+[options]
+CONTENTS=IDM_INDEX
+TITLE=Media Player Help
+compress=TRUE
+
+[files]
+mplayer.rtf
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

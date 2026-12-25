@@ -1,0 +1,196 @@
+#
+#   makefile for the Win 3.1 shell library (class registration,
+#   associated actions, and drag/drop)
+#
+
+#international mods
+#note INTL_SRC, and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ifdef DBCS
+RES_DIR=.\messages\$(DBCS)
+!endif
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\core\shell\library
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!IFDEF DEBUG
+DEFS1 = -DDEBUG
+!ELSE
+DEFS1 =
+!ENDIF
+
+!IFDEF ROM
+DEFS2 = -DROM
+!ELSE
+DEFS2 =
+!ENDIF
+
+#win32s mods
+WIN32S=1
+!IFDEF WIN32S
+DEFS3 = -DWIN32S
+W32SYS = w32sysh
+!ELSE
+DEFS3 =
+W32SYS = 
+!ENDIF
+
+WATSON=1
+!IFDEF WATSON
+DEFS4 = -DWATSON
+RCDEFS = -DWATSON
+!ELSE
+DEFS4 =
+RCDEFS = 
+!ENDIF
+
+DEFS = $(DEFS1) $(DEFS2) $(DEFS3) $(DEFS4)
+
+!IFDEF CVW
+CL = cl -c -Zlepi -Oa -G2 -Gsw -Alnw -W3 $(DEFS) -NT
+BASM = masm $(DEFS) -Zi
+LINK = link /CO
+!ELSE
+CL = cl -c -Zlep -Oa -G2 -Gsw -Alnw -W3 $(DEFS) -NT
+BASM = masm $(DEFS)
+LINK = link
+!ENDIF
+
+!IFDEF ROM
+BLD=rom
+!ELSE
+BLD=.
+!ENDIF
+
+#international mods
+!IFNDEF LANG
+goal: $(BLD)\shell.dll shell.lib
+!ELSE
+goal: $(BLD)\shell.$(LANG)
+!ENDIF
+
+$(BLD)\lstrfns.obj: ..\lstrfns.c
+    $(CL) _UTIL -DALL -DINSENS -Fo$(BLD)\lstrfns.obj ..\lstrfns.c 
+
+$(BLD)\dbf.obj: dbf.c shell.h
+    $(CL) _DBF -Fo$(BLD)\dbf.obj dbf.c 
+
+$(BLD)\util.obj: util.c shell.h
+    $(CL) _UTIL -Fo$(BLD)\util.obj util.c 
+
+$(BLD)\extract.obj: extract.c shell.h
+    $(CL) _EXTRACT -Fo$(BLD)\extract.obj extract.c
+
+$(BLD)\exec.obj: exec.c shell.h
+    $(CL) _EXEC -Fo$(BLD)\exec.obj exec.c 
+
+$(BLD)\exec2.obj: exec2.c shell.h
+    $(CL) _EXEC2 -Fo$(BLD)\exec2.obj exec2.c 
+
+$(BLD)\about.obj: about.c shell.h shelldlg.h
+    $(CL) _ABOUT -Fo$(BLD)\about.obj about.c 
+
+$(BLD)\watson.obj: watson.c shell.h shelldlg.h
+    $(CL) _ABOUT -Oails -Fo$(BLD)\watson.obj watson.c 
+
+$(BLD)\dragdrop.obj: dragdrop.c shell.h
+    $(CL) _DRAG -Fo$(BLD)\dragdrop.obj dragdrop.c 
+
+$(BLD)\expenv.obj: expenv.c shell.h
+    $(CL) _EXPENV -Fo$(BLD)\expenv.obj expenv.c
+
+$(BLD)\shstart.obj: shstart.asm
+    $(BASM) shstart $(BLD)\;
+
+#now checked in
+#empty.dat: empty.asm
+#    masm empty;
+#    link empty;
+#    exe2bin empty.exe empty.dat
+#    del empty.exe
+
+
+#international mods
+!IFNDEF LANG
+shell.res: $(RES_DIR)\shell.rc $(RES_DIR)\watson.rc $(RES_DIR)\shell.rcv shell.h shelldlg.h $(RES_DIR)\shell.dlg empty.dat
+    rc -r $(RCDEFS) -foshell.res $(RES_DIR)\shell.rc
+!ELSE
+shell.res: $(RES_DIR)\shell.res
+    copy $(RES_DIR)\shell.res
+!ENDIF
+
+shell.lib: shell.def
+    implib shell.lib shell.def
+
+
+!IFDEF ROM
+$(BLD)\shell.dll: $(BLD)\shstart.obj $(BLD)\dbf.obj $(BLD)\util.obj \
+		  $(BLD)\exec.obj $(BLD)\exec2.obj $(BLD)\dragdrop.obj \
+		  $(BLD)\about.obj $(BLD)\extract.obj  $(BLD)\expenv.obj \
+	          shell.def $(BLD)\watson.obj $(BLD)\lstrfns.obj shell.res
+    cd $(BLD)
+    $(LINK) @<<
+	shstart dbf util exec exec2 dragdrop about extract expenv watson lstrfns
+	shell.dll /align:16
+	shell.map/map/li
+	sdllcew libw $(W32SYS) /nod /noe
+	..\shell.def
+<<
+    rc -30 ..\shell.res shell.dll
+    convdll shell.dll
+    mapsym shell
+    cd ..
+!ELSE
+$(BLD)\shell.dll: $(BLD)\shstart.obj $(BLD)\dbf.obj $(BLD)\util.obj \
+		  $(BLD)\exec.obj $(BLD)\exec2.obj $(BLD)\dragdrop.obj \
+		  $(BLD)\about.obj $(BLD)\extract.obj  $(BLD)\expenv.obj \
+	          $(BLD)\shell.def $(BLD)\watson.obj $(BLD)\lstrfns.obj shell.res
+    $(LINK) @<<
+	shstart dbf util exec exec2 dragdrop about extract expenv watson lstrfns
+	shell.dll /align:16
+	shell.map/map/li
+	sdllcew libw $(W32SYS) /nod /noe
+	shell.def
+<<
+    rc -t -30 shell.res shell.dll
+    convdll shell.dll
+    mapsym shell
+!ENDIF
+
+#international mods
+iclean:
+    del *.res
+    del *.rc
+    del *.dlg
+
+shell.$(LANG):   iclean shell.res
+    copy $(EXE_DIR)\shell.dll shell.$(LANG)
+    rc -t -30 shell.res shell.$(LANG)
+
+# not needed
+#
+#!IFNDEF LANG
+#regedit.rc:    $(RES_DIR)\regedit.rc
+#    copy $(RES_DIR)\regedit.rc
+#
+#regedit.res: regedit.rc regedit.h shell.h
+#    rc -r regedit.rc
+#!ELSE
+#regedit.res: $(RES_DIR)\regedit.res
+#    copy $(RES_DIR)\regedit.res
+#!ENDIF
+#
+#$(BLD)\regedit.obj: regedit.c regedit.h shell.h
+#    cl -c -Zpeil -Od -Gsw -AS -Fo$(BLD)\regedit.obj regedit.c 
+#
+#$(BLD)\regedit.exe: $(BLD)\regedit.obj regedit.res regedit.def shell.lib
+#    link regedit,regedit,regedit,libw shell slibcew,regedit.def/noe/co/map/li/align:16;
+#    rc regedit.res regedit.exe
+#    mapsym regedit
+#
+##international mods
+#$(BLD)\regedit.$(LANG): iclean regedit.res
+#    copy $(EXE_DIR)\regedit.exe regedit.$(LANG)
+#    rc regedit.res regedit.$(LANG)

@@ -1,0 +1,5 @@
+libentry power.obj pwr.obj powercpl.obj battlow.obj powerini.obj pwrpoll.obj
+Power.Drv /NOD /align:16
+NUL
+sdllcew libw
+power.def

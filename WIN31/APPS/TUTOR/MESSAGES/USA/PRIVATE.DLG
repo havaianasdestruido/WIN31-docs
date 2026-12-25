@@ -1,0 +1,36 @@
+DLGINCLUDE RCDATA DISCARDABLE
+BEGIN
+    "DIALOGS.H\0"
+END
+
+IDDLG_SELECT_LESSON DIALOG 48, 18, 264, 199
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+FONT 8, "Helv"
+BEGIN
+    PUSHBUTTON      "Introduction", IDD_MOUSE_LESSONS, 8, 20, 76, 14
+    PUSHBUTTON      "Pointing", ID_POINTING, 8, 39, 76, 14
+    PUSHBUTTON      "Single Clicking", ID_SINGLE_CLICK, 8, 58, 76, 14
+    PUSHBUTTON      "Double-Clicking", ID_DBL_CLICK, 8, 77, 76, 14
+    PUSHBUTTON      "Dragging", ID_DRAG, 8, 96, 76, 14
+    PUSHBUTTON      "Double-click Practice", ID_DBL_PRACTICE, 8, 115, 76, 14
+    PUSHBUTTON      "Introduction", ID_INTRO_WINDOW, 108, 18, 64, 14
+    PUSHBUTTON      "Open Group", ID_OPEN_GROUP, 108, 37, 64, 14
+    PUSHBUTTON      "Open Application", ID_OPEN_APP, 108, 56, 64, 14
+    PUSHBUTTON      "Maximize", ID_MAX, 108, 75, 64, 14
+    PUSHBUTTON      "Restore Maximize", ID_RESTORE_MAX, 108, 94, 64, 14
+    PUSHBUTTON      "Minimize", ID_MINIMIZE, 108, 113, 64, 14
+    PUSHBUTTON      "Restore Minimize", ID_RESTORE_MIN, 108, 132, 64, 14
+    PUSHBUTTON      "Moving", ID_MOVE, 180, 18, 68, 14
+    PUSHBUTTON      "Sizing", ID_SIZE, 180, 37, 68, 14
+    PUSHBUTTON      "Menus", ID_MENU, 180, 56, 68, 14
+    PUSHBUTTON      "Dialogs", ID_DIALOG, 180, 75, 68, 14
+    PUSHBUTTON      "Dialog Controls", ID_BUSYBOX, 180, 94, 68, 14
+    PUSHBUTTON      "Changing Focus", ID_FOCUS, 180, 113, 68, 14
+    PUSHBUTTON      "Close Application", ID_CLOSING, 180, 132, 68, 14
+    GROUPBOX        "Window Lessons", ID_DRIVES, 104, 6, 152, 147
+    GROUPBOX        "Mouse Lessons", ID_FILE_NAME, 4, 6, 88, 130
+    PUSHBUTTON      "Exit the tutorial", IDD_EXIT_TUTORIAL, 60, 179, 59, 14
+    DEFPUSHBUTTON   "Cancel", IDCANCEL, 4, 179, 50, 14, NOT WS_TABSTOP
+    PUSHBUTTON      "Tutorial Beginning", ID_RESTART, 180, 159, 73, 14
+    PUSHBUTTON      "Tutorial Ending", ID_END, 180, 180, 73, 14
+END

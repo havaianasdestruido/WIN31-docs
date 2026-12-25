@@ -1,0 +1,5 @@
+dnetbuff.obj+dnetdebu.obj+dnetstr.obj+decnet.obj
+decnet.386 /NOI /NOD /NOP
+decnet.map /MAP
+
+decnet.def

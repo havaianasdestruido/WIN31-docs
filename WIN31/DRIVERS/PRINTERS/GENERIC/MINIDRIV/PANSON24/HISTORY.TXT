@@ -1,0 +1,16 @@
+04-Sep-1991
+
+When printing large graphics images that contain a lot of white space,
+the KX-p1624 printer may puke and die.  Panasonic is aware of this
+problem.  We have eliminated most cases of it by removing trailing
+blanks in graphics mode on the 1624, the other 24 pin printers don't
+have this problem.
+
+I have contacted Bob Kramer at Panasonic regarding this and they are
+working on a fix.
+
+09-Sep-1991
+
+Bob called.  They found a bug in the 1624 ROM and will be fixing it.  In
+the meantime, I have removed trailing blanks from the driver so it works
+fine -johnba

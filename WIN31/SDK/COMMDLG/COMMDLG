@@ -1,0 +1,66 @@
+CC=cl
+
+LINK=link
+
+LIBRARIAN=lib
+
+# without stack probes, medium model (need to set 'memM = 1' before
+# including normal cmacros in .A files as well, and link to m*.lib)
+STDOPTS=-W4 -u -c -AMnw -PLM -Gsw -Od -Zped
+
+# without stack probes, small model (normal build)
+#STDOPTS=-W4 -u -c -Asnw -PLM -Gsw -Oas -Zpe
+
+commdlg.res: commdlg.rc fileopen.dlg prnsetup.dlg font.dlg \
+             findtext.dlg color.dlg clrdlg.h exitch.dlg
+	rc -r commdlg.rc
+
+start.obj: start.asm
+	MASM start.asm;
+
+qutil.obj: qutil.asm xlib.h
+	MASM qutil.asm;
+
+color.obj: color.c commdlg.h color.h
+	$(CC) $(STDOPTS) -NT _COLOR color.c
+
+color2.obj: color2.c commdlg.h color.h
+	$(CC) $(STDOPTS) -NT _COLOR color2.c
+
+debug.obj: debug.c commdlg.h
+	$(CC) $(STDOPTS) -NT _DEBUG debug.c
+
+dlgs.obj: dlgs.c commdlg.h
+	$(CC) $(STDOPTS) -NT _DLGS dlgs.c
+
+parse.obj: parse.c parse.h
+	$(CC) $(STDOPTS) -NT _FILEOPEN Parse.c
+
+filedlg.obj: filedlg.c commdlg.h fileopen.h
+	$(CC) $(STDOPTS) -NT _FILEOPEN filedlg.c
+
+fileopen.obj: fileopen.c commdlg.h fileopen.h
+	$(CC) $(STDOPTS) -NT _FILEOPEN fileopen.c
+
+find.obj: find.c commdlg.h find.h
+	$(CC) $(STDOPTS) -NT _FIND find.c
+
+font.obj: font.c commdlg.h font.h
+	$(CC) $(STDOPTS) -NT _FONT font.c
+
+inst.obj: inst.c xlib.h
+	$(CC) $(STDOPTS) -NT _INST inst.c
+
+prnsetup.obj: prnsetup.c commdlg.h prnsetup.h
+	$(CC) $(STDOPTS) -NT _PRNSETUP prnsetup.c
+
+spinner.obj: spinner.c xlib.h
+	$(CC) $(STDOPTS) -NT _SPINNER spinner.c
+
+commdlg.dll: color.obj color2.obj debug.obj dlgs.obj filedlg.obj fileopen.obj \
+             parse.obj find.obj font.obj inst.obj prnsetup.obj spinner.obj \
+             qutil.obj start.obj commdlg.lnk commdlg.def commdlg.res
+        link @commdlg.lnk
+	mapsym commdlg
+        implib commdlg.lib commdlg.dll
+	rc -e -30 commdlg.res commdlg.dll

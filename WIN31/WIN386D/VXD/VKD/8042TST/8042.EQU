@@ -1,0 +1,50 @@
+;******************************************************************************
+;   8042.EQU - Keyboard/Auxiliary 8042 Commands and Status Bits
+;******************************************************************************
+
+; 8042 I/O Ports
+DATA_REG_8042           equ     060h    ; 8042 IBUF & OBUF must be empty*/
+STATUS_REG_8042         equ     064h
+COMMAND_REG_8042        equ     064h
+
+; 8042 Status Byte, Port 'K8042_STATUS_REG' Read
+PARITY_ERROR_8042       equ     080h
+TIME_OUT_8042           equ     040h
+AUX_OBUF_FULL_8042      equ     020h
+INHIBIT_SWITCH_8042     equ     010h    ; 0 if in Password Lock mode
+CMD_DATA_8042           equ     008h
+SYS_FLAG_8042           equ     004h
+IBUF_FULL_8042          equ     002h    ; must be 0 before sending data
+OBUF_FULL_8042          equ     001h    ; must be 0 before sending data
+
+; 8042 Command Byte, Port 'K8042_STATUS_REG' Read
+RES7_8042               equ     080h
+XLATE_MODE_8042         equ     040h
+DIS_AUX_8042            equ     020h
+DIS_KBD_8042            equ     010h
+RES3_8042               equ     008h
+; SYS_FLAG_8042           equ     004h - same as above
+EN_AUX_INT_8042         equ     002h
+EN_KBD_INT_8042         equ     001h
+
+; 8042 Commands */
+READ_CMD_BYTE           equ     020h
+WRITE_RAM_PSWD_STRT     equ     073h
+WRITE_RAM_PSWD_STOP     equ     074h
+WRITE_RAM_SCAN_EX1      equ     076h
+WRITE_RAM_SCAN_EX2      equ     077h
+WRITE_CMD_BYTE          equ     060h
+TEST_PSWD_INST          equ     0a4h
+LOAD_SECURITY           equ     0a5h    ; pswd must be in scan code format
+                                        ; following command, 8042 will
+                                        ; input data from K8042_DATA_REG
+                                        ; until a 0x0 is received -
+                                        ; checksum NOT required.
+ENABLE_SECURITY         equ     0a6h
+DISABLE_AUX_IFACE       equ     0a7h
+DISABLE_KBD_IFACE       equ     0adh
+WRITE_KBD_OBUF          equ     0d2h
+
+; TEST_PSWD_INST Return Codes */
+PSWD_INSTALLED          equ     0fah
+PSWD_NOT_INSTALLED      equ     0f1h

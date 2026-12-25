@@ -1,0 +1,46 @@
+# This is a script to set up the various shell variables and menus that we want to
+# have around for the Help project to function more smoothly.
+#
+
+# first set up the various environment variables that we want
+
+set Help   "{Boot}Help3.5:"
+set Src    "{Help}src:"
+set Inc    "{Help}inc:"
+set MacInc "{Inc}macinc:"
+set MacLayer "{Src}MacLayer:"
+set MacShell "{Src}MacShell:"
+set CIncludes {Cincludes},"{Help}inc:","{Help}inc:macinc:","{MacLayer}"
+set RIncludes {RIncludes},"{Help}inc:","{Help}inc:macinc:","{MacLayer}"
+set Commands {Commands},"{Help}scripts:"
+export Help Src Inc MacInc MacLayer CIncludes RIncludes Commands
+
+# set up the directory menu so that it points to the source tree
+
+helpdirmenu "{Help}src:" `files -d "{Help}src:" | translate ":"`
+
+# add the other directories that matter.
+
+addmenu Directory Include 'Directory "'"{Inc}"'" > "{ShellDirectory}"MPW.Errors ³ Dev:StdOut'
+addmenu Directory "Mac Include" 'Directory "'"{MacInc}"'" > "{ShellDirectory}"MPW.Errors ³ Dev:StdOut'
+addmenu Directory Scripts 'Directory "'"{Help}scripts"'" > "{ShellDirectory}"MPW.Errors ³ Dev:StdOut'
+
+# unix type aliases
+
+alias cat   catenate
+alias cd    directory
+alias cp    duplicate
+alias diff  compare
+alias grep  search
+alias ll    files -l
+alias ls    files -m 6
+alias mkdir newfolder
+alias mv    move
+alias pwd   directory
+alias rm    delete
+
+# make
+
+alias mk 'make -f "{MacInc}"MacMake.opt -f "{Inc}"MacMake.Inc -f MacMake'
+
+

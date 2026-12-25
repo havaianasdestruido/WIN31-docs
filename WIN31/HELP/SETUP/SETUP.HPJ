@@ -1,0 +1,78 @@
+[options]
+CONTENTS=MAINTAIN_INDEX
+TITLE=Setup Help
+compress=TRUE
+
+[files]
+setup.rtf
+
+[alias]
+;remapping for Printers dialog box
+hlp_print=sup_ctx_ws
+hlp_print3=sup_ctx_ws
+;remapping for Configure dialog box
+hlp_print1=cip_ctx_ws
+hlp_print5=cip_ctx_ws
+
+[map]
+;Help Index items
+#define MAINTAIN_INDEX          0x0050
+#define FIRSTTIME_INDEX         0x0051
+;Options menu items
+IDH_OPTEXIT     0x102E
+;Help menu items
+IDH_HELPINDEX   0x102F
+IDH_HELPKEYS    0x1038
+IDH_HELPHELP    0x1039
+IDH_ABOUT       0x103D
+;
+;context sensitive topics
+dlg_winsetup    0x1000
+dlg_configsys   0x1001
+dlg_sysedit     0x1002
+dlg_sysbackedit 0x1003
+hlp_print       0x1004
+hlp_print1      0x1005
+hlp_print2      0x1006
+hlp_print3      0x1009
+hlp_print4      0x1007
+hlp_print5      0x1008
+dlg_apps        0x100D
+dlg_selectapps  0x100E
+dlg_exitrestart 0x1010
+dlg_exitreboot  0x1011
+dlg_selectpif   0x100F
+dlg_partial_install  0x1012
+dlg_addremove_maint  0x1014
+dlg_specify_appname  0x1018
+dlg_choose_appname   0x1019
+dlg_companyname      0x1020
+dlg_username         0x1021
+dlg_verify_coname    0x1022
+dlg_verify_username  0x1023
+dlg_oldnew_driver    0x1015
+dlg_changeset        0x1016
+dlg_getoemdrv        0x1017
+dlg_supply_filepath  0x1024
+dlg_getoem_filepath  0x1025
+dlg_exitrestart_net  0x1026
+dlg_fileversion_conflict  0x1027
+dlg_confirm_delete   0x1028
+dlg_customize_files  0x1029
+dlg_searchdisks_apps 0x1030
+dlg_tutorial         0x1031
+dlg_selectpifs       0x1032
+dlg_addremove_firsttime  0x1013
+dlg_duplicate_pifs   0x1037
+dlg_express_printer  0x1036
+dlg_express_insertdisk  0x102D
+dlg_browse           0x103E
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+..\bmp\moreinfo.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

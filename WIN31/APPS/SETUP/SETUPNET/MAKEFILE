@@ -1,0 +1,99 @@
+# makefile for SETUPNET.DLL
+# should only be called if doing a winball build
+
+!ifdef DBCS
+DBCS_SW = -DDBCS
+!else
+DBCS_SW =
+!endif
+
+#########################################################
+#
+# The following is the WinBall Build Environment
+#
+#########################################################
+!ifdef DEBUG
+od       = WBDEBUG
+DEF      = -DDEBUG -DWINBALL
+!else
+od       = WBRETAIL
+DEF      = -DWINBALL
+!endif
+
+CC       = cl -c -W3 -AMw -Gsw2 -Zdip -Od $(DEF) -I..\common $(DBCS_SW) -NT _$(SEG) -Fo$@ %s
+DEFFILE  = setupnet.def
+LINK     = link /NOE/CO/LI/MAP/NOD/ALIGN:16
+
+#
+# NOTE! to be the shell in an EMS environment we must be marked as
+# using lim (kernel expects this).  so use -l
+#
+
+BASM  = masm -Mx -Zi $(DEF) -DSEGNAME=$(SEG) %s, $@;
+RC    = rc -I..\common -DWIN31 $(DEF)
+
+NAME  = $(od)\setupnet
+ONAME  = setupnet
+
+DEPS = ..\win\wbnsinf.h setupnet.h sndefs.h snprotos.h sndlg.h snerrnos.h
+
+LIBS = mdllcew libw
+
+FIXEDOBJ = libentry
+OBJ1 = $(od)\setupnet.obj $(od)\snwbdlg.obj $(od)\snutil.obj
+OBJ2 = $(od)\snmodify.obj $(od)\sncopy.obj  $(od)\sninied.obj
+OBJ3 = 
+OBJ4 = 
+OBJ5 = 
+OBJ6 = 
+OBJ7 = 
+OBJ8 = 
+OBJ9 = 
+OBJA = 
+
+OBJ_1 = $(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) $(OBJ5) $(OBJ6) 
+OBJ_2 = $(OBJ7) $(OBJ8) $(OBJ9) $(OBJA)
+
+OBJ   = $(OBJ_1) $(OBJ_2)
+
+goal: checkdir $(NAME).dll
+
+checkdir:
+   if not exist $(od)\nul md $(od)
+
+$(NAME).dll: $(OBJ) $(NAME).res $(DEFFILE)
+   $(LINK) @<<
+   $(FIXEDOBJ) +
+   $(OBJ1) +
+   $(OBJ2) +
+   $(OBJ3) +
+   $(OBJ4) +
+   $(OBJ5) +
+   $(OBJ6) +
+   $(OBJ7) +
+   $(OBJ8) +
+   $(OBJ9) +
+   $(OBJA),
+   $(NAME).DLL,
+   $(NAME).MAP,
+   $(LIBS),
+   $(DEFFILE)
+<<
+   $(RC) $(NAME).res $(NAME).dll
+!ifdef DEBUG
+   cvpack -p $(NAME).dll
+!endif
+   cd $(od)
+   mapsym $(ONAME).map
+   cd ..
+
+$(NAME).res: $(ONAME).rc
+   $(RC) -r -FO $(NAME).res $(ONAME).rc
+
+SEG = TEXT
+$(od)\setupnet.obj: setupnet.c          $(DEPS)         ;$(CC)
+$(od)\snwbdlg.obj:  snwbcfg.c           $(DEPS)         ;$(CC)
+$(od)\snutil.obj:   snutil.c            $(DEPS)         ;$(CC)
+$(od)\snmodify.obj: snmodify.c          $(DEPS)         ;$(CC)
+$(od)\sncopy.obj:   sncopy.c            $(DEPS)         ;$(CC)
+$(od)\sninied.obj:  sninied.c                           ;$(CC)

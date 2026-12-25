@@ -1,0 +1,24 @@
+#include "windows.h"
+#include "ext.h"
+
+1 ICON bogus.ico
+
+STRINGTABLE
+BEGIN
+	1	"Power Dude"
+END
+
+
+
+MyMenu MENU
+BEGIN
+	MENUITEM    "Get File",		GETFILE		
+	MENUITEM    "Get Drive Info",	GETDRIVE	
+	MENUITEM    "Get Focus", 	GETFOCUS
+	MENUITEM    "Get Sel Count", 	GETCOUNT
+	MENUITEM    "Multiple Files", 	MULTIPLE
+	MENUITEM    "Use LFNs", 	LFN
+	MENUITEM    "Refresh Window", 	REFRESH
+	MENUITEM    "Refresh All Windows", 	REFRESHALL
+	MENUITEM    "Reload Extensions", 	RELOAD
+END

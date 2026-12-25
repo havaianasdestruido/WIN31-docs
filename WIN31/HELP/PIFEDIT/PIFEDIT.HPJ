@@ -1,0 +1,158 @@
+[options]
+TITLE=PIF Editor Help
+CONTENTS=idxid_286help
+compress=TRUE
+
+[files]
+pifedit.rtf
+
+[alias]
+;/286 video mode aliases
+idi_pstext=idi_vidmode
+idi_psgraph=idi_vidmode
+idi_pslast=idi_vidmode
+;/286 memory requirements alias
+idi_memreq_286alias=idi_memreq_286
+;/286 XMS memory aliases
+idi_xmareq_286alias=idi_xmsmem_286
+idi_xmades_286alias=idi_xmsmem_286
+;/286 directly modifies aliases
+idi_dmcom1=idi_dmcomp
+idi_dmcom2=idi_dmcomp
+idi_dmcom3=idi_dmcomp
+idi_dmcom4=idi_dmcomp
+;/286 prevent program switch alias
+idi_psfirst=idi_psnone
+;/286 reserve shortcut keys aliases
+idi_alttab_286alias=idi_shortkeys_286
+idi_altesc_286alias=idi_shortkeys_286
+idi_ctrlesc_286alias=idi_shortkeys_286
+idi_prtsc_286alias=idi_shortkeys_286
+idi_altprtsc_286alias=idi_shortkeys_286
+;/386 memory requirements alias
+idi_memdes=idi_memreq
+;/386 display usage aliases
+idi_fscr=idi_dispuse
+idi_wnd=idi_dispuse
+;/386adv background and foreground priority aliases
+idi_fpri=idi_prior
+idi_bpri=idi_prior
+;/386adv EMS memory options aliases
+idi_emsreq=idi_emsmem
+idi_emsdes=idi_emsmem
+;/386adv XMS memory options aliases
+idi_xmareq=idi_xmsmem
+idi_xmades=idi_xmsmem
+idi_xmalocked=idi_xmsmem
+;/386adv video memory aliases
+idi_vmodetxt=idi_vidmem
+idi_vmodelrgrfx=idi_vidmem
+idi_vmodehrgrfx=idi_vidmem
+;/386adv monitor ports aliases
+idi_traptxt=idi_trap
+idi_traplrgrfx=idi_trap
+idi_traphrgrfx=idi_trap
+;/386adv reserve shortcut keys aliases
+idi_alttab=idi_shortkeys
+idi_altesc=idi_shortkeys
+idi_altenter=idi_shortkeys
+idi_altspace=idi_shortkeys
+idi_altprtsc=idi_shortkeys
+idi_prtsc=idi_shortkeys
+idi_ctrlesc=idi_shortkeys
+
+[map]
+;Help Index ID's
+#define IDXID_286HELP           0x0050
+#define IDXID_386HELP           0x0051
+#define IDXID_386AHELP          0x0052
+;Help Menu Item ID's
+#define M_KEYHELP               0x001E
+#define M_CHELP                 0x0020
+#define M_PHELP                 0x0021
+#define M_286HELP               0x0022
+#define M_386HELP               0x0023
+#define M_386AHELP              0x0024
+;/286,/386 main window edit fields
+#define IDI_ENAME               100
+#define IDI_ETITLE              101
+#define IDI_EPARM               102
+#define IDI_EPATH               103
+#define IDI_MEMREQ              104
+#define IDI_MEMDES              105
+;/286 video mode radio group
+#define IDI_PSTEXT              301
+#define IDI_PSGRAPH             302
+;/286 memory requirements text box
+#define IDI_MEMREQ_286ALIAS     900
+;/286 xms memory options
+#define IDI_XMAREQ_286ALIAS     901
+#define IDI_XMADES_286ALIAS     902
+;/286 directly modifies check box group
+#define IDI_DMCOM1              201
+#define IDI_DMCOM2              204
+#define IDI_DMCOM3              206
+#define IDI_DMCOM4              207
+#define IDI_DMKBD               203
+;/286 prevent program switch check box
+#define IDI_PSNONE              300
+;/286 no screen exchange check box
+#define IDI_SENONE              400
+;/286,/386 close window on exit checkbox
+#define IDI_EXIT                500
+;/286 no save screen check box
+#define IDI_NOSAVVID            308
+;/286 reserve shortcut keys check box group
+#define IDI_ALTTAB_286ALIAS     903
+#define IDI_ALTESC_286ALIAS     904
+#define IDI_CTRLESC_286ALIAS    907
+#define IDI_PRTSC_286ALIAS      906
+#define IDI_ALTPRTSC_286ALIAS   905
+;/386 display usage options
+#define IDI_FSCR                612
+#define IDI_WND                 611
+#define IDI_BACK                610
+#define IDI_EXCL                613
+;/386 advanced options
+#define IDI_ADVANCED            90
+;/386 advanced mode: multitasking options
+#define IDI_BPRI                602
+#define IDI_FPRI                601
+#define IDI_POLL                603
+;/386 advanced mode: memory options
+#define IDI_EMSREQ              604
+#define IDI_EMSDES              605
+#define IDI_EMSLOCKED           606
+#define IDI_XMAREQ              607
+#define IDI_XMADES              608
+#define IDI_XMSLOCKED           609
+#define IDI_NOHMA               623
+#define IDI_VMLOCKED            625
+;/386 advanced mode: display options
+#define IDI_VMODETXT            705
+#define IDI_VMODELRGRFX         706
+#define IDI_VMODEHRGRFX         707
+#define IDI_TRAPTXT             701
+#define IDI_TRAPLRGRFX          702
+#define IDI_TRAPHRGRFX          703
+#define IDI_TEXTEMULATE         700
+#define IDI_RETAINALLO          704
+;/386 advanced mode: other options
+#define IDI_INT16PST            624
+#define IDI_CLOSE               614
+#define IDI_ALTTAB              616
+#define IDI_ALTESC              617
+#define IDI_CTRLESC             622
+#define IDI_PRTSC               621
+#define IDI_ALTPRTSC            620
+#define IDI_ALTSPACE            619
+#define IDI_ALTENTER            618
+#define IDI_HOTKEY              615
+
+[bitmaps]
+..\bmp\bullet.bmp
+..\bmp\doit.bmp
+
+[config]
+CreateButton("gb", "&Glossary", "JI(`glossary.hlp>glossary', `IDH_GLOSSARY_CONTENTS')")
+

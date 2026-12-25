@@ -1,0 +1,86 @@
+# International mods
+# NOTE: INTL_SRC, INTL_EXE and LANG are external macros set by international
+!IFNDEF LANG
+RES_DIR=.\messages\usa
+!ELSE
+RES_DIR=$(INTL_SRC)\$(LANG)\apps\setup\winver
+EXE_DIR=$(INTL_EXE)
+!ENDIF
+
+!ifdef DEBUG
+
+CC  = cl -c -W2 -AS -Gsw -G2 -Zip -Oas
+ASM = masm -Mx -Zi
+LINK= link /ALIGN:16/NOE/CO/LI/MAP/NOD
+
+!else
+
+CC  = cl -c -W2 -AS -Gsw -G2 -Zp -Oas
+ASM = masm -Mx
+LINK= link /ALIGN:16/NOE/LI/MAP/NOD
+
+!endif
+
+NAME=winver
+
+OBJ = $(NAME).obj
+
+.c.obj:
+	$(CC) $*.c
+
+.asm.obj:
+	$(ASM) $*;
+
+# International mods
+!IFNDEF LANG
+goal: $(NAME).exe
+!ELSE
+goal: $(NAME).$(LANG)
+!ENDIF
+
+$(NAME).exe $(NAME).map: $(OBJ) $(NAME).res $(NAME).def verstub.exe
+	$(LINK) $(OBJ), $(NAME), $(NAME), libw snocrt, $(NAME).def
+	rc $(NAME).res
+!ifdef DEBUG
+	cvpack -p $(NAME).exe
+!endif
+	mapsym $(NAME).map
+
+verstub.exe: verstub.asm
+	masm -Mx verstub.asm;
+	link verstub;
+
+#International mods
+!IFNDEF LANG
+$(NAME).res: $(RES_DIR)\$(NAME).rc $(RES_DIR)\$(NAME).rcv $(NAME).ico
+	rc -r -FO $(NAME).res $(RES_DIR)\$(NAME).rc
+!ELSE
+$(NAME).res: $(RES_DIR)\$(NAME).res
+	copy $(RES_DIR)\$(NAME).res
+!ENDIF
+
+iclean:
+	del *.res
+
+$(NAME).$(LANG): iclean $(NAME).res
+        copy $(EXE_DIR)\$(NAME) $(NAME).$(LANG)
+        rc $(NAME).res $(NAME).$(LANG)
+	del *.res
+
+clean:
+	del *.exe
+	del *.res
+	del *.obj
+	del *.map
+	del *.sym
+
+depend:
+	mv makefile makefile.old
+	sed "/^# START Dependencies/,/^# END Dependencies/D" makefile.old > makefile
+	del makefile.old
+	echo # START Dependencies >> makefile
+	includes -l *.c *.asm >> makefile
+	echo # END Dependencies >> makefile
+
+# START Dependencies  
+# END Dependencies  

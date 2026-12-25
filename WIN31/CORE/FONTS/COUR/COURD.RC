@@ -1,0 +1,6 @@
+/* Version Stamping */
+#include "courd.rcv"
+
+24 FONT courd08.fnt
+25 FONT courd10.fnt
+26 FONT courd12.fnt

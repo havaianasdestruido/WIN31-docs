@@ -1,0 +1,17 @@
+/********************************************************************/
+/*        TIMESB.RCV                                                 */
+/*        Version control data generated from layouts.dat           */
+/********************************************************************/
+#include <version.h>
+
+
+#define VER_FILETYPE			VFT_FONT
+#define VER_FILESUBTYPE			VFT2_FONT_RASTER
+#define VER_FILEDESCRIPTION_STR 	"Times New Roman font 8,10 (EGA resolution)"
+#define VER_INTERNALNAME_STR		"TIMESB"
+#define VER_LEGALCOPYRIGHT_YEARS	"1991-1992"
+#define VER_ORIGINALFILENAME_STR	"TIMESB.FON"
+
+
+
+#include <common.ver>

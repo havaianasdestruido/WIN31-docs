@@ -1,0 +1,47 @@
+DLGINCLUDE RCDATA DISCARDABLE
+BEGIN
+    "PWRDLG.H\0"
+END
+
+POWERDLG1 DIALOG 96, 22, 156, 148
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Power"
+FONT 8, "Helv"
+BEGIN
+    PUSHBUTTON      "OK", IDOK, 113, 7, 40, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 113, 30, 40, 14
+    PUSHBUTTON      "&Help", IDHELP, 113, 52, 40, 14
+    GROUPBOX        "&Power Management", 102, 3, 3, 101, 37
+    COMBOBOX        IDD_COMBO, 8, 17, 90, 43, CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    GROUPBOX        "", IDD_OPTIONSBOX, 3, 39, 101, 36, NOT WS_VISIBLE
+    ICON            "", IDD_OEMICON, 6, 44, 31, 29, NOT WS_VISIBLE
+    PUSHBUTTON      "&Options...", IDD_OPTIONSBTN, 59, 52, 40, 14, NOT 
+                    WS_VISIBLE
+    GROUPBOX        "", 108, 3, 73, 150, 71
+    ICON            "", IDD_BATTORAC, 6, 80, 29, 25
+    LTEXT           "", IDD_MESSAGE, 39, 86, 112, 8
+    LTEXT           "Battery Level", IDD_BATTLEVEL, 5, 104, 46, 8
+    CONTROL         "", IDD_FUELGUAGE, "Static", SS_BLACKFRAME, 5, 114, 145, 
+                    13
+    LTEXT           "Critical", IDD_CRITICAL, 6, 133, 25, 7
+    LTEXT           "Low", IDD_LOW, 40, 133, 20, 7
+    LTEXT           "High", IDD_FULL, 113, 133, 16, 9
+END
+
+POWERDLG2 DIALOG 96, 22, 155, 77
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Power"
+FONT 8, "Helv"
+BEGIN
+    PUSHBUTTON      "OK", IDOK, 113, 7, 40, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 113, 29, 40, 14
+    GROUPBOX        "&Power Management", 102, 3, 3, 101, 37
+    COMBOBOX        IDD_COMBO, 8, 17, 90, 43, CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    GROUPBOX        "", IDD_OPTIONSBOX, 3, 39, 101, 36, NOT WS_VISIBLE
+    ICON            "", IDD_OEMICON, 7, 44, 31, 29, NOT WS_VISIBLE
+    PUSHBUTTON      "&Options...", IDD_OPTIONSBTN, 59, 52, 40, 14, NOT 
+                    WS_VISIBLE
+    PUSHBUTTON      "&Help", IDHELP, 113, 52, 40, 14
+END

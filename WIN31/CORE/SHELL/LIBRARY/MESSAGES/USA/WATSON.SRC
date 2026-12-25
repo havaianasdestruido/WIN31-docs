@@ -1,0 +1,114 @@
+
+#ifdef WATSON
+9997 BITMAP watson01.rle
+9998 BITMAP watson02.rle
+
+9999 RCDATA LOADONCALL DISCARDABLE
+{
+ 0x0100 "Dedicated to all the hard-working people"
+ 0x0200 "of the Microsoft Windows 3.10 Team!"
+ 0x0300 " "
+
+ /* The first group must be numbered 0x0400.  Groups have 'even'
+  * numbers (first two digits), lists have odd numbers.  Numbers must
+  * be consecutive.  A "/" is a line-break.
+  */
+ 0x0400 "Microsoft/Windows 3.1"
+ 0x0500 "Lead by/BRADSI"
+
+ 0x0600 "Development"
+ 0x0700 "Lead by/KARLST/PHILBA/ /"
+	"aaronr/amitc/bobgu/camst/chrisg/"
+	"chuckst/clarkc/craigc/daviddi/"
+	"davidds/davidw/donc/"
+	"dougke/" /* == "v-dougk" */
+	"earleh/edh/ericbi/georgep/"
+	"fabricej/gunterz/harishn/ianel/"
+	"jaywant/jeanp/jeffbog/jeffpar/"
+	"jimmat/jont/kensy/lalithar/lins/"
+	"marcw/mikecole/mikel/mikesch/"
+	"mikest/murrays/neilk/"
+	"paulke/percyt/peterwo/ralphl/"
+	"rayen/raypat/richp/rong/royha/"
+	"sandeeps/sanfords/sankar/scottq/"
+	"terryru/tonyg/vatsanp/vlads/"
+	"zhanw"
+ 
+ 0x0800 "Program/Management"
+ 0x0900 "Lead by/DAVIDCOL/ /"
+	"andyhi/dennisad/gerardz/greglo/"
+	"janineh/keithla/"
+        "lisacr/markwa/noladr/timbr/timmcc"
+
+ 0x0A00 "Testing and/Compatibility"
+ 0x0B00 "Lead by/JOHNEN/ /"
+	"annema/bobno/brentk/chrissh/danfr/"
+	"davidtry/georga/gerardob/"
+	"haituanvu/janetwi/jefflo/"
+	"jeffst/jeffpe/jodyg/johnyo/keviny/"
+	"korys/lanel/lawren/linod/"
+	"markkem/markp/mikegi/mikeli/nangl/"
+	"randyg/richsa/rickem/sarao/stanf/"
+	"steveja/talalb/terrib/tessa/timg"
+
+ 0x0C00 "Multimedia"
+ 0x0D00 "brendanb/brianw/bryantr/curtisp/"
+	"gshaw/hollys/keno/prestonb/reuelr/"
+	"rickb/robwi/rossw/russellj/sanjaya/"
+	"suel/toddla/victorc"
+
+ 0x0E00 "OLE"
+ 0x0F00 "clarg/heikkik/raor/sanjayk/srinik/tonyw"
+
+ 0x1000 "WinHelp"
+ 0x1100 "bethf/dann/daveba/davidfe/ebbea/jahyenc/"
+	"johnsc/larrypo/leon/mattmul/mikeka/"
+	"neelmah/robertbu/russpj/tomsn"
+
+ 0x1200 "Fonts"
+ 0x1300 "elik/georgem/gregh"
+
+ 0x1400 "Beta Product/Release"
+ 0x1500 "andyth/bobbu/bryna/clarkh/daring/"
+	"joelong/johnje/jonb/jwick/kalak/"
+	"kathmo/kevinz/lenalb/margos/maryams/"
+	"mattsk/peterbi/petersta/shaneb/stevefai/"
+	"tomri/tracyr"
+
+ 0x1600 "Marketing"
+ 0x1700 "Lead by/RICHAB/RICHT/ /"
+	"adamt/alexn/bobf/janellek/jefft/"
+	"jonro/josephk/timbre/toma/"
+	"tomja/tycar"
+
+ 0x1800 "Documentation"
+ 0x1900 "Lead by/BRADH/ /"
+	"bobbr/bruceha/carols/chriswo/davided/"
+	"deba/donnmo/dorothys/edithw/frankm/"
+	"gaylep/gregro/jimbo/joans/johnca/"
+	"kathief/kimpar/kristh/laurak/"
+	"laurapi/laurawa/lesliew/marilynh/"
+	"maryh/mikema/niklasb/peggyf/peterde/"
+	"petrah/phyllisl/ralphw/seanbe"
+
+ 0x1A00 "Graphic/Artists"
+ 0x1B00 "alig/annieb/buckg/cathypf/davidm/"
+	"garyb/harriw/"
+	"lisacul/lisad/marciagl/marksm/pauli/"
+	"tomdeen/vald/virginia"
+
+ 0x1C00 "Administrative/Assistants"
+ 0x1D00 "donel/lorisi/maria/paulamc/sharonh/sueti"
+
+ 0x1E00 "Special Thanks/to"
+ 0x1F00 "billg/mikehal/steveb/t-bear"
+
+ /* This marks the end of the text. */
+ 0x0000
+ 0x0000
+}
+
+/* 9996 WBLK watson.dat */
+
+#endif
+

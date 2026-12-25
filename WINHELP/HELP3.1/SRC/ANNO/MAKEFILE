@@ -1,0 +1,132 @@
+#############################################################################
+#
+#  MAKEFILE
+#
+#  Copyright (C) Microsoft Corporation 1989.
+#  All Rights reserved.
+#
+#############################################################################
+#
+#  Program Description: Makefile for FileSystem Manager
+#
+#############################################################################
+#
+#  Revision History: Created 02/09/89 by JohnSc
+#		     Changed to new makefile stuff 26-Feb-1990 LeoN
+# 25-Jan-1991 DavidFe   Added Mac build targets
+#
+#############################################################################
+
+# If HELPDIR not pre-defined (either by user, or by parent makefile) then
+# we assume it's location, two stories above us.
+#
+!IFNDEF HELPDIR
+HELPDIR=$(MAKEDIR)\..\..
+!ENDIF
+
+# Include makefile.com for globally common stuff if not already included
+#
+!IFNDEF MAKEFILE_COM
+!INCLUDE $(HELPDIR)\makefile.com
+!ENDIF
+
+# define a default target if none has been defined
+#
+!IFNDEF DEFAULT
+default: anno.def
+!ENDIF
+
+!IFDEF PROJECT
+# targets
+#
+anno.def:   anno
+
+!IF !$(MAC)
+# win setup
+anno:       anno.win
+!ELSE
+# mac setup
+anno:       anno.mac
+!ENDIF
+
+anno.win:   environ $(WINLIBDIR)\anno.lib
+
+anno.mac:   environ $(MACLIBDIR)\anno.lib
+
+$(WINLIBDIR)\anno.lib:	$(WINLIBDIR)\anno.obj\
+			$(WINLIBDIR)\annolink.obj\
+			$(WINLIBDIR)\gannofns.obj
+	$(LIBR) @<<
+$@
+&
+-+$(?: = &^
+-+);
+<<
+
+$(MACLIBDIR)\anno.lib:: $(MACLIBDIR)\anno.obj\
+                        $(MACLIBDIR)\annolink.obj\
+                        $(MACLIBDIR)\gannofns.obj
+        echo directory $(MACLIB) >> $(HELPDIR)\makefile.lst
+        echo $(LIBR) -o $(@F) $(**F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo directory $(ANNOmac) >> $(HELPDIR)\makefile.lst
+
+$(MACLIBDIR)\anno.lib:: $(ANNO)\annopriv.h
+        ! echo $? >> $(HELPDIR)\copy.lst
+
+
+# object file dependencies & non-standard build commands
+#
+$(WINLIBDIR)\anno.obj:     h_anno.win h_assert.win h_cursor.win $(ANNO)\annopriv.h
+$(WINLIBDIR)\annolink.obj: h_anno.win h_assert.win h_cursor.win $(ANNO)\annopriv.h
+$(WINLIBDIR)\gannofns.obj: h_anno.win h_assert.win h_cursor.win
+
+$(MACLIBDIR)\anno.obj:     h_anno.mac h_assert.mac h_cursor.mac $(ANNO)\annopriv.h
+$(MACLIBDIR)\annolink.obj: h_anno.mac h_assert.mac h_cursor.mac $(ANNO)\annopriv.h
+$(MACLIBDIR)\gannofns.obj: h_anno.mac h_assert.mac h_cursor.mac
+
+!ENDIF
+
+# inference rules
+#
+{$(ANNO)}.c{$(WINLIBDIR)}.obj:
+	cd $(ANNO)
+!IF $(DEBUG)
+	$(CC) $(CFLAGS_WIN) -NTANNO_TEXT -DANNO_H3 -Fo$@ $(BROWSE_WIN)
+!ELSE
+	$(CC) $(CFLAGS_WIN) -NTANNO_TEXT -Fo$@ $(BROWSE_WIN)
+!ENDIF
+
+{$(ANNO)}.c{$(MACLIBDIR)}.obj:
+        echo directory $(ANNOmac) >> $(HELPDIR)\makefile.lst
+        echo $(CC) $(CFLAGS_MAC) {CL} -o $(MACLIB)$(@F) $(<F) -AT- echo "$@" -RD- "{Help}objects.lst" >> $(HELPDIR)\makefile.lst
+        echo $< >> $(HELPDIR)\copy.lst
+
+# cleaning target
+#
+!IFDEF CLEAN
+anno.def:   anno.cln
+
+anno.cln:
+    -del $(WINLIBDIR)\anno.lib
+    -del $(WINLIBDIR)\anno.obj
+    -del $(WINLIBDIR)\annolink.obj
+    -del $(WINLIBDIR)\gannofns.obj
+!ENDIF
+
+# TOOLS programs
+#
+!IFDEF TOOLS
+anno.def:   anno.tls
+
+anno.tls:
+	@echo anno: currently no anno tools
+!ENDIF
+
+# TESTS & test programs
+#
+!IFDEF TEST
+anno.def:   anno.tst
+
+anno.tst:
+	@echo anno: currently no anno tests
+!ENDIF
