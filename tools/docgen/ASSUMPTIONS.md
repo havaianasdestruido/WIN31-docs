@@ -155,3 +155,10 @@ repository. Evidence is given for each one.
     the built HTML (one `<h1>` per page, `<html lang>`, `<title>` ≤ 60, 120–160
     character descriptions, canonical, OG/Twitter tags, JSON-LD, alt text,
     sitemap, robots) — see `COVERAGE.md`.
+25. **Source links point at the configured branch, not at a commit hash.** A
+    commit-pinned `blob/<sha>` URL would change every time the generated pages
+    are committed, so two runs of the pipeline would no longer produce
+    byte-identical output (and the CI determinism check would fail on every
+    push). `repo_url` + `branch` in `docgen.yaml` therefore produce
+    `https://github.com/…/blob/main/<path>#L<line>`; line anchors are exact for
+    the tree the site was generated from.

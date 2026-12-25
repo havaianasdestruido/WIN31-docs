@@ -21,7 +21,7 @@ import Head from '@docusaurus/Head';
 | Property | Value |
 | --- | --- |
 | Language | x86 assembly (16-bit MASM) |
-| File | [WIN31/CORE/GDI/TRUETYPE/SRC/THUNK32.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/THUNK32.ASM#L176) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/THUNK32.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/THUNK32.ASM#L176) |
 | Lines | 176–180 (5 lines) |
 | Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
 | Kind | assembly procedure |
@@ -73,19 +73,19 @@ The procedure leaves its result in `ax` and returns via `ret`.
 
 | Caller | File | Line | Use type | Confidence |
 | --- | --- | --- | --- | --- |
-| [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L794) | 794 | direct call | confirmed |
-| [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L805) | 805 | direct call | confirmed |
-| [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L815) | 815 | direct call | confirmed |
-| [CK_ELEMENTPTR](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-elementptr-14b4ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L861) | 861 | direct call | confirmed |
-| [fnt_NilCVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilcvt-8fda0e/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1661) | 1661 | direct call | confirmed |
-| [fnt_NilGetSingleWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilgetsinglewidth-8e0437/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1668) | 1668 | direct call | confirmed |
-| [fnt_NilChangeCvt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilchangecvt-0cec6c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1675) | 1675 | direct call | confirmed |
-| [fnt_SetLocalGraphicState](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setlocalgraphicstate-14bbc1/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2183) | 2183 | direct call | confirmed |
-| [fnt_SetElementPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setelementptr-4b953f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2212) | 2212 | direct call | confirmed |
-| [fnt_SetRoundState](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setroundstate-4b6472/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2272) | 2272 | direct call | confirmed |
-| [fnt_BinaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3707) | 3707 | direct call | confirmed |
-| [fnt_UnaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-unaryoperand-1f4c91/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3750) | 3750 | direct call | confirmed |
-| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L160) | 160 | direct call | confirmed |
+| [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L794) | 794 | direct call | confirmed |
+| [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L805) | 805 | direct call | confirmed |
+| [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L815) | 815 | direct call | confirmed |
+| [CK_ELEMENTPTR](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-elementptr-14b4ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L861) | 861 | direct call | confirmed |
+| [fnt_NilCVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilcvt-8fda0e/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1661) | 1661 | direct call | confirmed |
+| [fnt_NilGetSingleWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilgetsinglewidth-8e0437/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1668) | 1668 | direct call | confirmed |
+| [fnt_NilChangeCvt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilchangecvt-0cec6c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1675) | 1675 | direct call | confirmed |
+| [fnt_SetLocalGraphicState](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setlocalgraphicstate-14bbc1/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2183) | 2183 | direct call | confirmed |
+| [fnt_SetElementPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setelementptr-4b953f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2212) | 2212 | direct call | confirmed |
+| [fnt_SetRoundState](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setroundstate-4b6472/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2272) | 2272 | direct call | confirmed |
+| [fnt_BinaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3707) | 3707 | direct call | confirmed |
+| [fnt_UnaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-unaryoperand-1f4c91/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3750) | 3750 | direct call | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/main/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L160) | 160 | direct call | confirmed |
 
 ## Usage examples
 

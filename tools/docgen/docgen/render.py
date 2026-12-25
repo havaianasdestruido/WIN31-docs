@@ -67,7 +67,11 @@ class Renderer:
         self._titles: set[str] = set()
         self._descriptions: set[str] = set()
         self._file_cache: dict[str, list[str]] = {}
-        self.commit = idx.commit or config.branch
+        # Links point at the configured branch, never at the commit that happens
+        # to contain the generated pages: a commit-pinned URL would make the
+        # output depend on the commit it is committed in, so two runs on the
+        # same tree would no longer be byte-identical.
+        self.commit = config.branch
         self.descriptions: dict[str, Description] = getattr(idx, "descriptions", {})
         self._by_file: dict[str, list[Symbol]] = {}
         self._by_module: dict[str, list[Symbol]] = {}
@@ -800,7 +804,7 @@ class AllPages(SitePages):
     def home_page(self) -> Page:
         slug = "/"
         page = Page(path=self.config.docs_path / "index.mdx", slug=slug, kind="guide",
-                    title=self.unique_title(f"{self.config.project_name} — documented source"),
+                    title=self.unique_title("Windows 3.1 source reference"),
                     description=self.unique_description(
                         f"Complete API reference for the {self.config.project_name}: every function, "
                         f"macro, type and file in {self.config.scope_label} documented from the code.",
