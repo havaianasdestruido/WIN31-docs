@@ -1,0 +1,79 @@
+---
+title: "FD_HFC.C — TRUETYPE/SRC source file"
+description: "FD_HFC.C in WIN31/CORE/GDI/TRUETYPE/SRC: 14 functions, 1 macro and 4 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["FD_HFC.C", "WIN31/CORE/GDI/TRUETYPE/SRC", "c", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/fd-hfc-2c0204"
+sidebar_label: "FD_HFC.C"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FD_HFC.C — TRUETYPE/SRC source file\", \"description\": \"FD_HFC.C in WIN31/CORE/GDI/TRUETYPE/SRC: 14 functions, 1 macro and 4 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FD_HFC.C\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204\"}]}]}'}} />
+</Head>
+
+# FD_HFC.C
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| Lines | 1,152 |
+| Bytes | 34,849 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | degraded (diagnostics present) |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Functions and procedures (14)
+
+| Symbol | Kind | Lines | Summary |
+| --- | --- | --- | --- |
+| [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) | function | 91–103 | LONG FDENTRY FdEnable () Init time |
+| [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) | function | 123–160 | HFC FDENTRY FdOpenFontContext (HFF hff, ULONG ulFont) Requests that a Font Context be… |
+| [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) | function | 179–303 | LONG FDENTRY FdSetFontContext (HFC hfc, PCONTEXTINFO pci) Sets or resets the transforms… |
+| [FdCloseFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc/) | function | 319–337 | LONG FDENTRY FdCloseFontContext (HFC hfc) Closes, |
+| [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) | function | 392–455 | Coordinates. Flags: FD_QUERY_GLYPHS If set, the pagi parameter is a array of glyph… |
+| [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) | function | 532–678 | Answers one of the font-driver queries (linear threshold, char image, char metrics) for a… |
+| [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) | function | 691–761 | int ComputeWidthTable (pfc, pBuffer, cb, pagi, |
+| [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) | function | 765–795 | a, b, c always &gt; |
+| [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) | function | 801–860 | `FdLoadPage` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C`, lines… |
+| [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) | function | 865–949 | `SfntReadFragment` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C`, lines… |
+| [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) | function | 952–955 | `SfntReadFragmentFar` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C`,… |
+| [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) | function | 958–967 | `ReleaseSFNT` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C`, lines… |
+| [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) | function | 997–1074 | `ComputeKernPairs` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C`, lines… |
+| [InitGi2Code](/WIN31-docs/ref/win31-core-gdi-truetype-src/initgi2code-316b85/) | function | 1096–1152 | `InitGi2Code` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C`, lines… |
+
+## Macros (1)
+
+| Macro | Line | Definition |
+| --- | --- | --- |
+| [PAGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-page-215e17/) | 863 | #define PAGE(x) |
+
+## Types (4)
+
+| Type | Kind | Line |
+| --- | --- | --- |
+| [sfnt_KernPairF0](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-kernpairf0-50b8b5/) | type alias | 983 |
+| [sfnt_KernF0](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-kernf0-9b0e52/) | type alias | 989 |
+| [sfnt_mappingTable6](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-mappingtable6-78dcd4/) | type alias | 1082 |
+| [sfnt_mappingTable4](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-mappingtable4-f98d0c/) | type alias | 1088 |
+
+## Globals and constants (6)
+
+| Symbol | Kind | Line | Declaration |
+| --- | --- | --- | --- |
+| [nOutlineThreshold](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) | global variable | 67 | int nOutlineThreshold |
+| [int](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) | global variable | 74 | PRIVATE int |
+| [SystemPSP](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) | global variable | 797 | short SystemPSP |
+| [szFontFile](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) | global variable | 798 | char *szFontFile |
+| [fpFont](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) | global variable | 799 | PFILE fpFont |
+| [int](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) | global variable | 1096 | PRIVATE int |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

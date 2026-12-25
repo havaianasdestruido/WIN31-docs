@@ -1,0 +1,152 @@
+---
+title: "CheckHeader() · FD_CV.C"
+description: "CheckHeader (PFILE CheckHeader (PSZ pszFile)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C, lines 114-147. Check the file name Signature, callers and call sites,"
+keywords: ["CheckHeader", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/checkheader-75c8cf"
+sidebar_label: "CheckHeader"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"CheckHeader() · FD_CV.C\", \"description\": \"CheckHeader (PFILE CheckHeader (PSZ pszFile)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C, lines 114-147. Check the file name Signature, callers and call sites,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/checkheader-75c8cf\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"CheckHeader\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"CheckHeader\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/checkheader-75c8cf\"}]}]}'}} />
+</Head>
+
+# CheckHeader
+
+Check the file name
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C#L114) |
+| Lines | 114–147 (34 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C:21 |
+
+## Signature
+
+```c
+PFILE CheckHeader (PSZ pszFile)
+```
+
+
+## Full definition
+
+```c
+PFILE CheckHeader (PSZ pszFile)
+{
+  unsigned            i;
+  PFILE               fp;
+  ULONG               ulHeaderData [2];
+  unsigned            cTables;
+  sfnt_OffsetTable    OffsetTable;
+  sfnt_DirectoryEntry Table;
+
+  if ((fp = open (pszFile, O_RDONLY | OF_SHARE_DENY_WRITE)) == NULL)
+    return fp;
+
+  read (fp, &OffsetTable, sizeof (OffsetTable) - sizeof (sfnt_DirectoryEntry));
+  cTables = (int) SWAPW (OffsetTable.numOffsets);
+
+  for ( i = 0; i < cTables && i < 40; i++)
+  {
+    read (fp, &Table, sizeof (Table));
+    if (Table.tag == tag_FontHeader)
+    {
+      lseek (fp, FSWAPL (Table.offset) + 12, SEEK_SET);
+      read (fp, &ulHeaderData, sizeof (ulHeaderData));
+      lseek (fp, 0, SEEK_SET);
+
+      if (FSWAPL (ulHeaderData [0]) == SFNT_MAGIC)
+        return fp;
+
+      break;
+    }
+  }
+
+  close (fp);
+  return NULL;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pszFile` | `PSZ` | `PSZ` — passed as argument 1 of `CheckHeader()` at line 114; passed as argument 1 of `open()` at line 123. |
+
+### Returns
+
+Returns at 3 points: `fp`, `NULL`. The values `NULL` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdClaimFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclaimfontfile-1a2417/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C#L38) | 38 | direct call | confirmed |
+| [FdConvertFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdconvertfontfile-d87246/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C#L73) | 73 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C:38
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C, line 38
+  PFILE     fp;
+
+  if (fp = CheckHeader (pszFileName))
+  {
+    close (fp);
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C:73
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C, line 73
+
+    // Check the file name
+  if ((fpSrc = CheckHeader (pszSrc)) == NULL)
+    RET_ERROR (ERROR, PMERR_NOT_A_FONT_FILE, LONG);
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| read _(outside the documented scope of this build)_ | macro expansion | 126 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 127 | confirmed |
+| read _(outside the documented scope of this build)_ | macro expansion | 131 | confirmed |
+| [FSWAPL](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-royal-49e671/) | direct call | 134 | confirmed |
+| lseek _(outside the documented scope of this build)_ | macro expansion | 134 | confirmed |
+| read _(outside the documented scope of this build)_ | macro expansion | 135 | confirmed |
+| lseek _(outside the documented scope of this build)_ | macro expansion | 136 | confirmed |
+| [FSWAPL](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-royal-49e671/) | direct call | 138 | confirmed |
+
+## Related
+
+- [Everything in FD_CV.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-cv-489b54/) — the file page lists all 3 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdClaimFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclaimfontfile-1a2417/) — line 34
+- [FdConvertFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdconvertfontfile-d87246/) — line 60

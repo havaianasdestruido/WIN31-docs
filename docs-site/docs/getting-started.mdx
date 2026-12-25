@@ -1,0 +1,40 @@
+---
+title: "Reading a function page"
+description: "How each generated page is laid out: metadata, signature, full definition, parameters, callers, call sites and related symbols, and what Inferred means."
+keywords: ["how to read", "conventions", "documentation"]
+slug: "/getting-started"
+sidebar_label: "Getting started"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"Reading a function page\", \"description\": \"How each generated page is laid out: metadata, signature, full definition, parameters, callers, call sites and related symbols, and what Inferred means.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/getting-started\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Getting started\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/getting-started\"}]}]}'}} />
+</Head>
+
+# Reading a function page
+
+Every symbol page has the same sections, in the same order.
+
+1. **Title and summary** — the function name and a one-sentence summary.
+2. **Metadata** — language, file and line range (linked to the commit), module, linkage, calling convention, build conditions and which parsers saw the symbol.
+3. **Signature** and **Full definition** — copied out of the source file.
+4. **Description**, **Parameters**, **Returns**, **Side effects**, **Notes**.
+5. **Used by** — one row per reference: caller, file, line, use type, confidence.
+6. **Usage examples** — a snippet for every use site, five lines of context, with the path and line as the first line of the block.
+7. **Calls** — the other documented routines this one calls.
+8. **Related** — other symbols in the same file and links back up the tree.
+
+## Labels you will see
+
+| Label | Meaning |
+| --- | --- |
+| **Inferred** | A statement that is a judgement based on the code, not a fact stated by the source. Treat it as a hint, verify against the code shown. |
+| confirmed | The reference is a direct call or declaration that resolves to exactly one symbol. |
+| possible | The reference is indirect: function pointer, virtual dispatch, callback registration, or an ambiguous / case-insensitive assembly match. |
+| degraded | libclang reported diagnostics for the file, so its contribution is partial; tree-sitter results are authoritative. |
+| curated | The prose was written by a human and is hash-guarded against the source. A mismatch is reported as **stale**. |
+
+## Searching
+
+The site ships a local full-text index (no external service). Press `Ctrl`/`Cmd` + `K`, or use the search box in the navbar, to search symbol names, signatures and prose.

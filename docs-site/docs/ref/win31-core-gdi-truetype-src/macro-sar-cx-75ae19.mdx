@@ -1,0 +1,92 @@
+---
+title: "SAR_CX() · SCP.ASM"
+description: "SAR_CX (SAR_CX MACRO) in WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM, lines 143-151. SAR_CX: ; shifts DX:AX right by CX bits. Signature, callers and call sites,"
+keywords: ["SAR_CX", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-sar-cx-75ae19"
+sidebar_label: "SAR_CX"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"SAR_CX() · SCP.ASM\", \"description\": \"SAR_CX (SAR_CX MACRO) in WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM, lines 143-151. SAR_CX: ; shifts DX:AX right by CX bits. Signature, callers and call sites,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-sar-cx-75ae19\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"SAR_CX\", \"codeSampleType\": \"assembly macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"SAR_CX\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-sar-cx-75ae19\"}]}]}'}} />
+</Head>
+
+# SAR_CX
+
+SAR_CX: ; shifts DX:AX right by CX bits.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM#L143) |
+| Lines | 143–151 (9 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly macro |
+| Linkage | macro |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+SAR_CX MACRO
+```
+
+
+## Full definition
+
+```nasm
+SAR_CX	macro
+	local	SarLp
+
+SarLp:
+	sar	dx,1
+	rcr	ax,1
+	loop	SarLp
+
+	endm
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+No return statement was found in the body.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in SCP.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/scp-a44658/) — the file page lists all 4 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sc_DrawParabola](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola-3a66e9/) — line 79
+- [@sc_DrawParabola32](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola32-2c44fd/) — line 232
+- [@sc_DrawParabola16](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola16-69dc0f/) — line 565

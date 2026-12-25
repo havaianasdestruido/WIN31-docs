@@ -1,0 +1,589 @@
+---
+title: "sc_mark() · SC.C"
+description: "sc_mark (PRIVATE int sc_mark (pntbx, pntby, pntx, pnty, pn…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 770-1172. `sc_mark` is a function defined in"
+keywords: ["sc_mark", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sc-mark-afc198"
+sidebar_label: "sc_mark"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sc_mark() · SC.C\", \"description\": \"sc_mark (PRIVATE int sc_mark (pntbx, pntby, pntx, pnty, pn…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 770-1172. `sc_mark` is a function defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sc_mark\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sc_mark\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198\"}]}]}'}} />
+</Head>
+
+# sc_mark
+
+`sc_mark` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines 770-1172. It calls `LINE`, `DROUND`, `RSH`, `EQUAL` and 5 more (35 call sites). It writes `jx`, `jy`, `endx`, `endy` and 5 more.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L770) |
+| Lines | 770–1172 (403 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | libclang, treesitter |
+
+## Signature
+
+```c
+PRIVATE int sc_mark (pntbx, pntby, pntx, pnty, pnte)
+```
+
+
+## Full definition
+
+```c
+PRIVATE int sc_mark (pntbx, pntby, pntx, pnty, pnte)
+F26Dot6 *pntx, *pnty, *pntbx, *pntby, *pnte ;
+{
+  int16 onrow, oncol, Shift;
+  int16 * *pend;
+  F26Dot6  x0, y0, x1, y1, xb, yb, rx0, ry0, rx1, ry1, dy, dx ; 
+  int32 rhi, rlo;
+
+/*-----------------SET UP A FLAG BYTE AND EQUATES FOR IT--------------------- */
+
+register int SCMR_Flags ;
+
+#define  F_Q1                               0x0001
+#define  F_Q2                               0x0002
+#define  F_Q3                               0x0004
+#define  F_Q4                               0x0008
+#define  F_INTERIOR                     0x0010  
+#define  F_V_LINEAR                     0x0020
+#define  F_H_LINEAR                     0x0040
+#define  QUADRANT_BITS              (F_Q1 | F_Q2 | F_Q3 | F_Q4)
+/*------------------------------------------------------------------------------ */
+
+/*---------------------------------------------------------------------------------
+** Except on the PC, this code supports banding when stub and drop out 
+** controls are not required. For these cases, return if the band will
+** not include any part of the glyph.
+**-------------------------------------------------------------------------------*/
+
+#ifndef PC_OS
+ if (marktype != DO_STUBS && highRowP < lowRowP)
+     return ;
+#endif
+ 
+/*------------------------------------------------------------------------------*/
+/* 
+//---------------------------------------------------------------------------------
+// loop through all the points in the contour.
+//---------------------------------------------------------------------------------
+ */
+
+x0 = *pntbx ;       
+y0 = *pntby ;
+x1 = *pntx++ ;
+y1 = *pnty++ ;
+
+/*  In side the loop, we will set (xb,yb) to (x0,y0) and (x0,y0) to (x1,y1).
+    For the very first pass through the loop, if (xb,yb) is = (x0,y0) and
+    (LINE y0) is true or we are doing stub_control and (LINE x0) is true, 
+    we will run into a degenerate case where we will have two instead of
+    3 distinct points. Detect and fail this case. We should look into 
+    this after 3.1 ships.
+*/
+
+if ((x0 == x1) && (y0 == y1) && (LINE (y1) || (marktype == DO_STUBS && LINE (x1))))
+   return 0 ;
+while (pnty <= pnte)
+{
+    xb = x0 ;
+    yb = y0 ;
+    x0 = x1 ;
+    y0 = y1 ;
+    x1 = *pntx++ ;
+    y1 = *pnty++ ;
+
+    /* 
+    //-----------------------------------------------------------------------------
+    // get the next set of points.
+    //-----------------------------------------------------------------------------
+
+    //-----------------------------------------------------------------------------
+    // scan convert this line.
+    //-----------------------------------------------------------------------------
+     */
+
+    SCMR_Flags = 0 ;
+    dy = y1 - y0  ;
+    dx = x1 - x0 ;
+    if (!dy && !dx)
+    {
+        /* we have a point and will ignore this. However, for the next 
+	   iteration we will not update (xb,yb) so that we don't get 
+	   (xb,yb) = (x0,y0) and end up being with 2 instead of 3 
+	   distinct points. */
+
+	x0 = xb ;
+	y0 = yb ;
+        continue ;
+    }
+    
+      rx0 = DROUND (x0);
+      jx = RSH (rx0);
+      ry0 = DROUND (y0);
+      jy = RSH (ry0);
+      rx1 = DROUND (x1);
+      endx = RSH (rx1);
+      ry1 = DROUND (y1);
+      endy = RSH (ry1);
+      py = yBase + jy;
+      pend = yBase + endy ;
+      px = xBase + jx;
+      onrow = false;
+      oncol = false;
+    
+    /*------------------SET UP THE QUADRANT THAT THE LINE IS IN--------------------- */
+    
+    if (dx > 0 && dy >=0) SCMR_Flags |= F_Q1;
+    else
+        if (dx <= 0 && dy > 0)  SCMR_Flags |= F_Q2;
+        else    
+            if (dx < 0 && dy <= 0) SCMR_Flags |= F_Q3;
+            else SCMR_Flags |= F_Q4;
+    
+    /*---------------------------------------------------------------------------- */
+    py = yBase + jy ;
+    px = xBase + jx ;
+    
+    /*-----------------------------------------------------------------------------
+    ** for platforms where we do banding, we will set onrow and oncol only 
+    ** if the starting point is in the band.
+    **---------------------------------------------------------------------------*/
+#ifndef PC_OS
+    if (marktype == DO_STUBS || ((QUAD_1OR2 && py >= lowRowP) ||
+                                  (QUAD_3OR4 && py <= highRowP)))
+#endif
+    {
+        if LINE (y0) onrow = true ;
+        if LINE (x0) oncol = true ;
+    }
+
+    /*------------------------------------------------------------------------------
+    ** for the platforms where we do banding, find out if the band totaly 
+    ** excludes the current line.
+    **----------------------------------------------------------------------------*/
+#ifndef PC_OS
+    
+    if (marktype != DO_STUBS)
+        if (QUAD_1OR2 && (py > highRowP || pend < lowRowP))
+            continue ;
+        else if (QUAD_3OR4 && (py < lowRowP || pend > highRowP))
+           continue ;
+
+#endif 
+    
+    /*------------------------------------------------------------------------------ */
+    /* compute some other flags. */
+    /*---------------------------------------------------------------------------- */
+    
+    if ((long)(x0-xb)*dy < (long)(y0-yb)*dx)
+        SCMR_Flags |= F_INTERIOR ;
+    if (EQUAL (yb, y0, y1))
+        SCMR_Flags |= F_V_LINEAR ;
+    if (EQUAL (xb, x0, x1))
+        SCMR_Flags |= F_H_LINEAR ;
+    
+    
+    /*------------------------------------------------------------------------------ */
+    /* Now handle the cases where the starting point falls on a row scan line  */
+    /* and maybe also on a coloumn scan line. */
+    /* */
+    /* first consider the intersections with row scan lines only. After this we  */
+    /* will consider the intersections with coloumn scan lines. It is not  */
+    /* worth while to set the coloumn intersections yet, because in any case we */
+    /* will have to set the intersetions when a vertex does not lie on a row  */
+    /* but does lie on a coloumn. */
+    /*------------------------------------------------------------------------------ */
+    
+    Shift = 0;
+    if (onrow) 
+    {
+        if (oncol) Shift = 1 ;
+    
+        if ((INTERIOR || VERT) && (((yb > y0) && QUAD_1OR2) || ((yb < y0) && QUAD_3OR4)))
+        {
+            SET (py, jx)
+            OFFY (jx+Shift)
+        }
+        else
+            if ((INTERIOR && QUAD_1OR2) || BOT_TO_TOP || (HORIZ && (xb > x0) && QUAD_1))
+                SET (py, jx)
+            else
+                if ((INTERIOR && QUAD_3OR4) || TOP_TO_BOT || (HORIZ && (x0 > xb) && QUAD_3))
+                    OFFY (jx+Shift)
+    }
+    /*---------------------------------------------------------------------------- */
+    /* now handle the coloumn intersections.                 */
+    /*---------------------------------------------------------------------------- */
+    
+    Shift = 0 ;
+    if (oncol && marktype == DO_STUBS)
+    {
+        if (onrow) Shift = 1 ;
+    
+        if ((INTERIOR || HORIZ) && (((xb > x0) && QUAD_1OR4) || ((xb < x0) && QUAD_2OR3)))
+        {
+            SET (px, jy)
+            OFFX (jy+Shift)
+        }
+        else
+            if ((INTERIOR && QUAD_2OR3) || RGHT_TO_LFT || (VERT && (yb > y0) && QUAD_2))
+                SET (px, jy)
+            else
+                if ((INTERIOR && QUAD_1OR4) || LFT_TO_RGHT || (VERT && (y0 > yb) && QUAD_4))
+                    OFFX (jy+Shift)
+    }
+    /*---------------------------------------------------------------------------- */
+    /* Now handle horizontal and vertical lines.                                                */
+    /*                                                                                                  */
+    /*-----------------------horizontal line---------------------------------------*/
+    
+    if (endy == jy) 
+        if (marktype != DO_STUBS)
+            continue ;
+        else
+        {
+            if (QUAD_2OR3)
+            {
+                if LINE (x1) 
+                    ++endx;
+                pend = xBase + endx;
+            --px;
+            while (px >= pend)
+                {   
+                    SET (px, jy)
+                    --px;
+            }
+                continue ;
+            }
+            else
+            {
+                if (onrow && QUAD_1) 
+                    ++jy;
+            if (oncol)
+                    ++px;
+                pend = xBase + endx;
+                while (px < pend)
+                {
+                    OFFX (jy)
+                    ++px;
+                }
+                continue;
+            }
+       }
+    /*-----------------------vertical line---------------------------------------- */
+    
+    if (endx == jx)
+    {
+        if (QUAD_1OR2)
+        {
+            pend = yBase + endy ;
+            /*------------------------------------------------------------------------
+            ** adjust the ending condition when banding is bieng done.
+            **-----------------------------------------------------------------------*/
+#ifndef PC_OS
+            if (marktype != DO_STUBS && pend > highRowP)
+                pend = highRowP + 1 ;
+#endif
+            /*-----------------------------------------------------------------------*/
+
+          if (onrow)
+                ++py;
+          while (py < pend)                                      /* note oncol can't be true */
+          {
+
+                /*-------------------------------------------------------------------
+                ** take care of banding when we support it
+                **------------------------------------------------------------------*/
+
+#ifndef PC_OS 
+                if (py >= lowRowP)
+#endif
+                    SET (py, jx)
+                ++py;
+          }
+          continue ;
+        }
+        else
+        {
+            if (QUAD_4 && oncol) ++jx ;
+          if LINE (y1) 
+                ++endy;
+          pend = yBase + endy;
+
+            /*------------------------------------------------------------------------
+            ** adjust the ending condition when banding is bieng done.
+            **-----------------------------------------------------------------------*/
+#ifndef PC_OS
+            if (marktype != DO_STUBS && pend < lowRowP)
+                pend = lowRowP ;
+#endif
+            /*-----------------------------------------------------------------------*/
+
+          --py;
+          while (py >= pend)
+          {
+
+                /*-------------------------------------------------------------------
+                ** take care of banding when we support it
+                **------------------------------------------------------------------*/
+
+#ifndef PC_OS 
+                if (py <= highRowP)
+#endif
+                    OFFY (jx)
+                --py;
+          }
+          continue ;
+        }
+    }
+    /*------------------SET UP INITIAL CONDITIONS FOR THE DDA--------------------- */
+    
+    if (QUAD_1OR2)
+    {
+        incY    = LSH (dy) ;      
+    
+        if (!onrow)
+            rhi = multlong ((ry0 - y0 + HALF), dx) ;
+        else
+        {
+            rhi = LSH (dx) ;
+            ++jy;
+            ++py;
+        }
+    
+        if (QUAD_1)
+        {
+            incX    = LSH (dx) ;
+            if (!oncol)
+                rlo = multlong ((rx0 - x0 + HALF), dy) ;
+            else
+            {
+                rlo = incY ;
+                ++jx ;
+                ++px ;
+            }
+    
+            r = rhi - rlo ;
+        }
+        else                                                    /* 2nd quadrant */
+        {
+            incX    = -LSH (dx) ;
+            if (!oncol)
+                rlo = multlong ((rx0 - x0 - HALF), dy) ;
+            else
+                rlo = -incY ;
+            if LINE (x1)
+                ++endx ;
+    
+            r = rlo - rhi + EPSILON ;
+        }
+    }
+    else                                                        /* 3rd and 4th Quadrants */                                 
+    {
+        incY = -LSH (dy) ;
+    
+        if (!onrow)
+            rhi = multlong ((ry0 - y0 - HALF), dx) ;
+        else
+            rhi = -LSH (dx) ;
+    
+        if (QUAD_3)
+        {
+            incX = -LSH (dx) ;
+            if (!oncol)
+                rlo = multlong ((rx0 - x0 - HALF), dy) ;
+            else
+                rlo = incY ;
+    
+            if LINE (y1) ++endy ;
+            if LINE (x1) ++endx ;
+    
+            r = rhi - rlo ;
+        }
+        else                                                    /* 4th quadrant */
+        {
+            incX = LSH (dx) ;
+            if (!oncol)
+                rlo = multlong ((rx0 - x0 + HALF), dy) ;
+            else
+            {
+                rlo = -incY ;
+                jx++ ;
+                px++ ;
+            }
+    
+            if LINE (y1) ++endy ;
+            r = rlo - rhi + EPSILON ;
+        }
+    }
+    /*---------------------------------------------------------------------------- */
+    /* set up the address of the DDA function   and call it.                                */
+    /*---------------------------------------------------------------------------- */
+    
+    (* DDAFunctionTable [((SCMR_Flags & QUADRANT_BITS) >> 1) + 
+                                              marktype])() ;
+
+/* 
+//--------------------------------------------------------------------------------
+// go on to the next line.
+//--------------------------------------------------------------------------------
+ */
+}
+return 1 ;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pntbx` | `F26Dot6 *` | `F26Dot6 *` — passed as argument 1 of `sc_mark()` at line 770. |
+| 2 | `pntby` | `F26Dot6 *` | `F26Dot6 *` — passed as argument 2 of `sc_mark()` at line 770. |
+| 3 | `pntx` | `F26Dot6 *` | `F26Dot6 *` — passed as argument 3 of `sc_mark()` at line 770. |
+| 4 | `pnty` | `F26Dot6 *` | `F26Dot6 *` — passed as argument 4 of `sc_mark()` at line 770; passed as argument 1 of `while()` at line 825. |
+| 5 | `pnte` | `F26Dot6 *` | `F26Dot6 *` — passed as argument 5 of `sc_mark()` at line 770; passed as argument 1 of `while()` at line 825; returned to the caller (line 825). |
+
+### Returns
+
+Returns at 3 points: `void`, `0`, `1`. The values `0` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- Modifies module-level state: `jx`, `jy`, `endx`, `endy`, `py`, `px`, `incY`, `incX` and 1 more.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+- Compiled only under: `#ifndef IN_ASM`.
+
+## Used by
+
+4 references found: 4 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L259) | 259 | direct call | confirmed |
+| [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L307) | 307 | direct call | confirmed |
+| [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L338) | 338 | direct call | confirmed |
+| [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L340) | 340 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:259
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 259
+    if (++vecCount > MAXVECTORS)
+    { /*Ran out of local memory. Consume data and continue. */
+      if (!sc_mark (x0p, y0p, x0p+1, y0p+1, yp-1))
+         return SCAN_ERR;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:307
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 307
+    if (sc_DrawParabola (xx0, yy0, x[j], y[j], xx, yy, &xp, &yp, &vecCount, -1))
+    { /* not enough room to create parabola vectors  */
+      if (!sc_mark (x0p, y0p, x0p+1, y0p+1, yp-1))
+         return SCAN_ERR;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:338
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 338
+sc_exit:
+
+    if (!sc_mark (x0p, y0p, x0p+1, y0p+1, yp-1))
+       return SCAN_ERR;
+    if (!sc_mark (xp-2, yp-2, p->xPoints, p->yPoints, p->yPoints+1))
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:340
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 340
+    if (!sc_mark (x0p, y0p, x0p+1, y0p+1, yp-1))
+       return SCAN_ERR;
+    if (!sc_mark (xp-2, yp-2, p->xPoints, p->yPoints, p->yPoints+1))
+       return SCAN_ERR;
+  }
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| LINE _(outside the documented scope of this build)_ | macro expansion | 823 | confirmed |
+| DROUND _(outside the documented scope of this build)_ | macro expansion | 859 | confirmed |
+| RSH _(outside the documented scope of this build)_ | macro expansion | 860 | confirmed |
+| DROUND _(outside the documented scope of this build)_ | macro expansion | 861 | confirmed |
+| RSH _(outside the documented scope of this build)_ | macro expansion | 862 | confirmed |
+| DROUND _(outside the documented scope of this build)_ | macro expansion | 863 | confirmed |
+| RSH _(outside the documented scope of this build)_ | macro expansion | 864 | confirmed |
+| DROUND _(outside the documented scope of this build)_ | macro expansion | 865 | confirmed |
+| RSH _(outside the documented scope of this build)_ | macro expansion | 866 | confirmed |
+| EQUAL _(outside the documented scope of this build)_ | macro expansion | 919 | confirmed |
+| EQUAL _(outside the documented scope of this build)_ | macro expansion | 921 | confirmed |
+| SET _(outside the documented scope of this build)_ | macro expansion | 943 | confirmed |
+| SET _(outside the documented scope of this build)_ | macro expansion | 948 | confirmed |
+| OFFY _(outside the documented scope of this build)_ | macro expansion | 951 | confirmed |
+| SET _(outside the documented scope of this build)_ | macro expansion | 964 | confirmed |
+| SET _(outside the documented scope of this build)_ | macro expansion | 969 | confirmed |
+| [OFFX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-offx-94af9c/) | macro expansion | 972 | confirmed |
+| SET _(outside the documented scope of this build)_ | macro expansion | 992 | confirmed |
+| [OFFX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-offx-94af9c/) | macro expansion | 1006 | confirmed |
+| SET _(outside the documented scope of this build)_ | macro expansion | 1040 | confirmed |
+| OFFY _(outside the documented scope of this build)_ | macro expansion | 1072 | confirmed |
+| LSH _(outside the documented scope of this build)_ | macro expansion | 1082 | confirmed |
+| multlong _(outside the documented scope of this build)_ | macro expansion | 1085 | confirmed |
+| LSH _(outside the documented scope of this build)_ | macro expansion | 1088 | confirmed |
+| LSH _(outside the documented scope of this build)_ | macro expansion | 1095 | confirmed |
+| multlong _(outside the documented scope of this build)_ | macro expansion | 1097 | confirmed |
+| LSH _(outside the documented scope of this build)_ | macro expansion | 1109 | confirmed |
+| multlong _(outside the documented scope of this build)_ | macro expansion | 1111 | confirmed |
+| LSH _(outside the documented scope of this build)_ | macro expansion | 1122 | confirmed |
+| multlong _(outside the documented scope of this build)_ | macro expansion | 1125 | confirmed |
+| LSH _(outside the documented scope of this build)_ | macro expansion | 1127 | confirmed |
+| LSH _(outside the documented scope of this build)_ | macro expansion | 1131 | confirmed |
+| multlong _(outside the documented scope of this build)_ | macro expansion | 1133 | confirmed |
+| LSH _(outside the documented scope of this build)_ | macro expansion | 1144 | confirmed |
+| multlong _(outside the documented scope of this build)_ | macro expansion | 1146 | confirmed |
+
+## Related
+
+- [Everything in SC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) — the file page lists all 22 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) — line 161
+- [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) — line 620
+- [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) — line 662
+- [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) — line 679
+- [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) — line 1179
+- [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) — line 1206
+- [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) — line 1233
+- [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) — line 1260
+- [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) — line 1287
+- [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) — line 1322
+- [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) — line 1357
+- [DDA_4_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-y-b6c7eb/) — line 1391
+- …and 9 more symbols in the same file.

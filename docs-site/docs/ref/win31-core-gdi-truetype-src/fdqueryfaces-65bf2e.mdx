@@ -1,0 +1,240 @@
+---
+title: "FdQueryFaces() · FD_FNT.C"
+description: "FdQueryFaces (LONG FDENTRY FdQueryFaces (HFF hff, ULONG ulOffse…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 289-330."
+keywords: ["FdQueryFaces", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e"
+sidebar_label: "FdQueryFaces"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdQueryFaces() · FD_FNT.C\", \"description\": \"FdQueryFaces (LONG FDENTRY FdQueryFaces (HFF hff, ULONG ulOffse…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 289-330.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdQueryFaces\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdQueryFaces\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e\"}]}]}'}} />
+</Head>
+
+# FdQueryFaces
+
+`FdQueryFaces` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C`, lines 289-330. It calls `MAKE_PFONT`, `CLIENTID`, `fs_setjmp`, `sfnt_DoOffsetTableMap` and 4 more (9 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L289) |
+| Lines | 289–330 (42 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:198, WIN31/CORE/INC/WIFE.H:453 |
+
+## Signature
+
+```c
+LONG FDENTRY FdQueryFaces (HFF hff, ULONG ulOffset, PBYTE pfm, ULONG cMetricLen, ULONG cFontCount, ULONG cFontStart)
+```
+
+
+## Full definition
+
+```c
+LONG FDENTRY FdQueryFaces (HFF hff, ULONG ulOffset, PBYTE pfm, ULONG cMetricLen, ULONG cFontCount, ULONG cFontStart)
+{
+  PFONT               pfnt = MAKE_PFONT (hff);
+  fsg_SplineKey       key;
+  voidPtr             apTable [LAST_TABLE];
+  static int          aiSfnt[LAST_TABLE] = {sfnt_fontHeader, sfnt_horiHeader, sfnt_Names, sfnt_OS_2 , sfnt_Postscript };
+  int                 i;
+  int                 Error = 0;
+
+  cFontCount;   // unused
+
+  key.clientID = CLIENTID (pfnt);
+
+  if (Error = fs_setjmp (key.env))
+    return ERROR;
+
+  sfnt_DoOffsetTableMap (&key);
+
+    // Get the addresses for all the header tables
+  for (i = 0 ; i < LAST_TABLE; i++)
+  {
+    unsigned  Length = key.offsetTableMap[aiSfnt[i]].Length;
+
+    apTable [i]  = Length == 0 ? NULL : SfntReadFragment (CLIENTID (pfnt), key.offsetTableMap[aiSfnt[i]].Offset, Length);
+  }
+
+    // Check is all the required table are there.
+  for (i = 0 ; i < OS2_TABLE; i++)
+    if (apTable [i] == 0)
+        Error = -1;
+
+    // Fill in the Ifimetrics
+  if (Error == 0 && !GetIfiMetrics (pfnt, apTable, (unsigned) ulOffset, pfm, (unsigned) cMetricLen))
+    Error = -1;
+
+    // Release all the tables
+  for (i = 0; i < LAST_TABLE; i++)
+    if (apTable [i])
+      ReleaseSFNT (apTable [i]);
+
+  return Error;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `hff` | `HFF` | `HFF` — passed as argument 1 of `FdQueryFaces()` at line 289; passed as argument 1 of `MAKE_PFONT()` at line 291. |
+| 2 | `ulOffset` | `ULONG` | `ULONG` — passed as argument 2 of `FdQueryFaces()` at line 289. |
+| 3 | `pfm` | `PBYTE` | `PBYTE` — passed as argument 3 of `FdQueryFaces()` at line 289. |
+| 4 | `cMetricLen` | `ULONG` | `ULONG` — passed as argument 4 of `FdQueryFaces()` at line 289. |
+| 5 | `cFontCount` | `ULONG` | `ULONG` — passed as argument 5 of `FdQueryFaces()` at line 289. |
+| 6 | `cFontStart` | `ULONG` | `ULONG` — passed as argument 6 of `FdQueryFaces()` at line 289. |
+
+### Returns
+
+Returns at 2 points: `ERROR`, `Error`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+8 references found: 8 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/FONTENG1.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG1.ASM) | 0 | external declaration | confirmed |
+| RealizeEngineFont _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG1.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG1.ASM#L1708) | 1708 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM) | 0 | external declaration | confirmed |
+| GetIFIString _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L1137) | 1137 | assembly call | confirmed |
+| EngineMakeFontDir _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L1270) | 1270 | assembly call | confirmed |
+| IGetOutlineTextMetrics _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L1968) | 1968 | assembly call | confirmed |
+| IGetOutlineTextMetrics _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L2011) | 2011 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM) | 0 | external declaration | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/FONTENG1.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG1.ASM, line 0
+title	Font Engine Top Level Module
+if1
+```
+
+
+### Use 2: WIN31/CORE/GDI/FONTENG1.ASM:1708
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG1.ASM, line 1708
+	cCall	lpfnFdQueryFaces
+else
+	cCall	FdQueryFaces
+endif
+	and	ax, dx			;this call can actually fail.  Look out
+```
+
+
+### Use 3: WIN31/CORE/GDI/FONTENG2.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 0
+title	Font Engine Top Level Module--exported functions/entry points
+if1
+```
+
+
+### Use 4: WIN31/CORE/GDI/FONTENG2.ASM:1137
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 1137
+	cCall	lpfnQueryFaces, <lHff,di,pString,ss,bx,di,ax,di,si,di,di>
+else
+	cCall	FdQueryFaces, <lHff,di,pString,ss,bx,di,ax,di,si,di,di>
+endif
+	and	ax, dx
+```
+
+
+### Use 5: WIN31/CORE/GDI/FONTENG2.ASM:1270
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 1270
+	cCall	lpfnQueryFaces, <dx, ax, di, di, ss, bx, di, cx, di, si, di, di>
+else
+	cCall	FdQueryFaces, <dx, ax, di, di, ss, bx, di, cx, di, si, di, di>
+endif
+	and	ax, dx			;check if return value was -1L (error)
+```
+
+
+### Use 6: WIN31/CORE/GDI/FONTENG2.ASM:1968
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 1968
+	cCall	lpfnFdQueryFaces, <ax,ax,ss,dx,ax,cx,ax,bx,ax,ax>
+else
+	cCall	FdQueryFaces, <ax,ax,ss,dx,ax,cx,ax,bx,ax,ax>
+endif
+	and	ax, dx			;check if return value was -1L (error)
+```
+
+
+### Use 7: WIN31/CORE/GDI/FONTENG2.ASM:2011
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 2011
+	cCall	lpfnFdQueryFaces
+else
+	cCall	FdQueryFaces
+endif
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM, line 0
+	page	,132
+;------------------------------Module-Header--------------------------------;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [MAKE_PFONT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-make-pfont-c89ddf/) | macro expansion | 291 | confirmed |
+| [CLIENTID](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-clientid-1247f9/) | macro expansion | 300 | confirmed |
+| fs_setjmp _(outside the documented scope of this build)_ | direct call | 302 | confirmed |
+| [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) | direct call | 305 | confirmed |
+| [CLIENTID](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-clientid-1247f9/) | macro expansion | 312 | confirmed |
+| Length _(outside the documented scope of this build)_ | address taken | 312 | possible |
+| [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) | direct call | 312 | confirmed |
+| [GetIfiMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-3700de/) | direct call | 321 | confirmed |
+| [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) | direct call | 327 | confirmed |
+
+## Related
+
+- [Everything in FD_FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe/) — the file page lists all 8 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdLoadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadfontfile-d69398/) — line 97
+- [FdUnloadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdunloadfontfile-e421b1/) — line 124
+- [FdQueryMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerymetrics-9f005a/) — line 178
+- [GetIfiMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-3700de/) — line 335
+- [FillIFIName](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b/) — line 466
+- [CreateFnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/createfnt-64d1e3/) — line 489
+- [ReleaseSFNT2](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt2-24b186/) — line 657

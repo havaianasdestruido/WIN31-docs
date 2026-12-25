@@ -1,0 +1,145 @@
+---
+title: "fsg_ShiftChar() · FSGLUE.C"
+description: "fsg_ShiftChar (static void fsg_ShiftChar (fsg_SplineKey *key, F2…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 655-675."
+keywords: ["fsg_ShiftChar", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-shiftchar-96f213"
+sidebar_label: "fsg_ShiftChar"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_ShiftChar() · FSGLUE.C\", \"description\": \"fsg_ShiftChar (static void fsg_ShiftChar (fsg_SplineKey *key, F2…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 655-675.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-shiftchar-96f213\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_ShiftChar\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_ShiftChar\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-shiftchar-96f213\"}]}]}'}} />
+</Head>
+
+# fsg_ShiftChar
+
+fsg_ShiftChar Shifts a character &lt;3&gt;
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L655) |
+| Lines | 655–675 (21 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | internal |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:187 |
+
+## Signature
+
+```c
+static void fsg_ShiftChar (fsg_SplineKey *key, F26Dot6 xShift, F26Dot6 yShift, int lastPoint)
+```
+
+
+## Full definition
+
+```c
+static void fsg_ShiftChar (fsg_SplineKey *key, F26Dot6 xShift, F26Dot6 yShift, int lastPoint)
+{
+  fnt_ElementType * elementPtr = & (key->elementInfoRec.interpreterElements[key->elementNumber]);
+
+  if (xShift)
+  {
+    register F26Dot6*x = elementPtr->x;
+    register F26Dot6*lastx = x + lastPoint;
+
+    while (x <= lastx)
+      *x++ += xShift;
+  }
+  if (yShift)
+  {
+    register F26Dot6*y = elementPtr->y;
+    register F26Dot6*lasty = y + lastPoint;
+
+    while (y <= lasty)
+      *y++ += yShift;
+  }
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `xShift` | `F26Dot6` | `F26Dot6` — passed as argument 2 of `fsg_ShiftChar()` at line 655; passed as argument 1 of `if()` at line 659; tested by the condition at line 659; returned to the caller (line 665). |
+| 3 | `yShift` | `F26Dot6` | `F26Dot6` — passed as argument 3 of `fsg_ShiftChar()` at line 655; passed as argument 1 of `if()` at line 667; tested by the condition at line 667; returned to the caller (line 673). |
+| 4 | `lastPoint` | `int` | `int` — passed as argument 4 of `fsg_ShiftChar()` at line 655. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_InnerGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L1042) | 1042 | direct call | confirmed |
+| [fsg_InnerGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L1124) | 1124 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:1042
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 1042
+       /* We can't shift if it is the final composite pass */
+    if (!finalCompositePass) 
+      fsg_ShiftChar (key, newLeftOrigin - oldLeftOrigin, 0, numPts - 1);
+
+      /* Now the distance from the left origin point to the character is exactly lsb */
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:1124
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 1124
+
+/* shift all the points == Align the component */
+    fsg_ShiftChar (key, xOffset, yOffset, elementPtr->ep[elementPtr->nc - 1]);
+
+        /*
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 34 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) — line 312
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- …and 21 more symbols in the same file.

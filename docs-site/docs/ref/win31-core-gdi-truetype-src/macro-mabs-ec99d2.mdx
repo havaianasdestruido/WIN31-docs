@@ -1,0 +1,110 @@
+---
+title: "MABS() · FNT.C"
+description: "MABS (#define MABS(x)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 960-961. `MABS` is a function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`,"
+keywords: ["MABS", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-mabs-ec99d2"
+sidebar_label: "MABS"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"MABS() · FNT.C\", \"description\": \"MABS (#define MABS(x)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 960-961. `MABS` is a function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mabs-ec99d2\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"MABS\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"MABS\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mabs-ec99d2\"}]}]}'}} />
+</Head>
+
+# MABS
+
+`MABS` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 960-961. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L960) |
+| Lines | 960–961 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define MABS(x)
+```
+
+
+Macro parameters: `x`.
+
+## Full definition
+
+```c
+#define MABS(x)			( (x) < 0 ? (-(x)) : (x) )
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `x` | `—` | `unspecified type` — passed as argument 1 of `MABS()` at line 960. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_ISECT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2096) | 2096 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2096
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2096
+	D = -dBx;
+      } 
+      else if (MABS (dAx) >= MABS (dAy))
+      {
+/* To prevent out of range problems divide both N and D with the max */
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 164 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 151 more symbols in the same file.

@@ -1,0 +1,99 @@
+---
+title: "sfnt_PackedSplineFormat() · SFNT.C"
+description: "sfnt_PackedSplineFormat (typedef struct { int numberContours; int16 FAR *…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 89-94. SFNT Packed format Signature,"
+keywords: ["sfnt_PackedSplineFormat", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "type alias", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/type-sfnt-packedsplineformat-89d892"
+sidebar_label: "sfnt_PackedSplineFormat"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sfnt_PackedSplineFormat() · SFNT.C\", \"description\": \"sfnt_PackedSplineFormat (typedef struct { int numberContours; int16 FAR *…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 89-94. SFNT Packed format Signature,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-packedsplineformat-89d892\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sfnt_PackedSplineFormat\", \"codeSampleType\": \"type alias\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sfnt_PackedSplineFormat\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-packedsplineformat-89d892\"}]}]}'}} />
+</Head>
+
+# sfnt_PackedSplineFormat
+
+SFNT Packed format
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L89) |
+| Lines | 89–94 (6 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | type alias |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+typedef struct { int numberContours; int16 FAR * endPoints; /** vector: indexes into x[], y[] **/ uint8 FAR * flags; /** vector **/ BBOX bbox; } sfnt_PackedSplineFormat;
+```
+
+
+## Full definition
+
+```c
+typedef struct {
+  int         numberContours;
+  int16       FAR * endPoints;             /** vector: indexes into x[], y[] **/
+  uint8       FAR * flags;                 /** vector **/
+  BBOX        bbox;
+} sfnt_PackedSplineFormat;
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in SFNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-7a62c5/) — the file page lists all 15 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-4b0d22/) — line 136
+- [sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-a8ef09/) — line 286
+- [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) — line 357
+- [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) — line 393
+- [sfnt_GetDataPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getdataptr-4ef333/) — line 420
+- [sfnt_ComputeUnkownIndex](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeunkownindex-f5b7a8/) — line 445
+- [sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-1f348a/) — line 455
+- [sfnt_ComputeIndex2](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex2-4a0dae/) — line 487
+- [sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-3382eb/) — line 529
+- [sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-f72509/) — line 633
+- [sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df/) — line 651
+- [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) — line 724
+- …and 2 more symbols in the same file.

@@ -1,0 +1,107 @@
+---
+title: "fsg_ScanDataSize() · FSGLUE.H"
+description: "fsg_ScanDataSize (#define fsg_ScanDataSize()) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H, lines 284-285. `fsg_ScanDataSize` is a function-like macro defined in"
+keywords: ["fsg_ScanDataSize", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-fsg-scandatasize-fa88aa"
+sidebar_label: "fsg_ScanDataSize"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_ScanDataSize() · FSGLUE.H\", \"description\": \"fsg_ScanDataSize (#define fsg_ScanDataSize()) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H, lines 284-285. `fsg_ScanDataSize` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-scandatasize-fa88aa\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_ScanDataSize\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_ScanDataSize\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-scandatasize-fa88aa\"}]}]}'}} />
+</Head>
+
+# fsg_ScanDataSize
+
+`fsg_ScanDataSize` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H`, lines 284-285. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H#L284) |
+| Lines | 284–285 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define fsg_ScanDataSize()
+```
+
+
+## Full definition
+
+```c
+#define fsg_ScanDataSize()          (sizeof (sc_GlobalData))
+extern unsigned fsg_PrivateFontSpaceSize (fsg_SplineKey *key);
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L129) | 129 | macro expansion | confirmed |
+| [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L234) | 234 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:129
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 129
+
+    // find a free hfc
+  if (pfc = fs_malloc (sizeof (FC) + fsg_KeySize () + fsg_InterPreterDataSize() + fsg_ScanDataSize ()))
+  {
+      // Init the Font context
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:234
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 234
+  outputPtr->memorySizes[KEY_PTR_BASE]                 = fsg_KeySize () + STAMPEXTRA;
+  outputPtr->memorySizes[VOID_FUNC_PTR_BASE]           = fsg_InterPreterDataSize() + STAMPEXTRA;
+  outputPtr->memorySizes[SCAN_PTR_BASE]                = fsg_ScanDataSize () + STAMPEXTRA;
+  return NO_ERR;
+}
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FSGLUE.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-db86e5/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

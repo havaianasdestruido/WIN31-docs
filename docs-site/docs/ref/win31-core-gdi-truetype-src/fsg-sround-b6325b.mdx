@@ -1,0 +1,118 @@
+---
+title: "fsg_SRound() · FSGLUE.C"
+description: "fsg_SRound (static F26Dot6 fsg_SRound(register fnt_ScaleRecor…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 471-476. Medium (scaling) Signature,"
+keywords: ["fsg_SRound", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-sround-b6325b"
+sidebar_label: "fsg_SRound"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_SRound() · FSGLUE.C\", \"description\": \"fsg_SRound (static F26Dot6 fsg_SRound(register fnt_ScaleRecor…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 471-476. Medium (scaling) Signature,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-sround-b6325b\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_SRound\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_SRound\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-sround-b6325b\"}]}]}'}} />
+</Head>
+
+# fsg_SRound
+
+Medium (scaling)
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L471) |
+| Lines | 471–476 (6 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | internal |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:195 |
+
+## Signature
+
+```c
+static F26Dot6 fsg_SRound(register fnt_ScaleRecord* rec, register FUnit value)
+```
+
+
+## Full definition
+
+```c
+static F26Dot6 fsg_SRound(register fnt_ScaleRecord* rec, register FUnit value)
+{
+  int D = rec->denom;
+
+  return (F26Dot6) SROUND (value, rec->numer, D, D >> 1);
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `* rec` | `fnt_ScaleRecord` | `fnt_ScaleRecord` — passed as argument 1 of `fsg_SRound()` at line 471. |
+| 2 | `value` | `FUnit` | `FUnit` — passed as argument 2 of `fsg_SRound()` at line 471; passed as argument 1 of `SROUND()` at line 475. |
+
+### Returns
+
+Returns at 1 point: `(F26Dot6) SROUND (value, rec-&gt;numer, D, D &gt;&gt; 1)`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+1 reference found: 0 confirmed, 1 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_ComputeScaling](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-computescaling-e7adb5/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L556) | 556 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:556
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 556
+      }
+      else                                /* MEDIUM SCALE */
+          return fsg_SRound;
+  }
+  else {                                  /* SLOW SCALE */
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| SHORTMUL _(outside the documented scope of this build)_ | macro expansion | 475 | confirmed |
+| [SROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-sround-553de8/) | macro expansion | 475 | confirmed |
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 34 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) — line 312
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- …and 21 more symbols in the same file.

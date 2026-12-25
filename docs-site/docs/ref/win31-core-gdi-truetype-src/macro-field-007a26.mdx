@@ -1,0 +1,90 @@
+---
+title: "field() · FD_FNTA.ASM"
+description: "field (field MACRO field) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM, lines 479-482. SHORT sUnderscorePosition; /*Underscore position N SHORT sUnderscoreSize;"
+keywords: ["field", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-field-007a26"
+sidebar_label: "field"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"field() · FD_FNTA.ASM\", \"description\": \"field (field MACRO field) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM, lines 479-482. SHORT sUnderscorePosition; /*Underscore position N SHORT sUnderscoreSize;\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-field-007a26\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"field\", \"codeSampleType\": \"assembly macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"field\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-field-007a26\"}]}]}'}} />
+</Head>
+
+# field
+
+SHORT sUnderscorePosition; /*Underscore position N SHORT sUnderscoreSize; /*Underscore size N SHORT sStrikeoutPosition; /*Strikeout position N SHORT sStrikeoutSize; /*Strikeout size N SHORT ptSubscrip
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM#L479) |
+| Lines | 479–482 (4 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly macro |
+| Linkage | macro |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+field MACRO field
+```
+
+
+Macro parameters: `field`.
+
+## Full definition
+
+```nasm
+field macro field
+        lodsw
+        mov     es:[di].IM.&field&, ax
+        endm
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `field` | `—` | `argument` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+No return statement was found in the body.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FD_FNTA.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnta-aa26d1/) — the file page lists all 3 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@GetIFIMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-366793/) — line 190
+- [@FillIFIName](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-3b3802/) — line 671

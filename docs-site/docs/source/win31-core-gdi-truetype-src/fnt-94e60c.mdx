@@ -1,0 +1,68 @@
+---
+title: "FNT.H — TRUETYPE/SRC source file"
+description: "FNT.H in WIN31/CORE/GDI/TRUETYPE/SRC: 0 functions, 6 macros and 18 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["FNT.H", "WIN31/CORE/GDI/TRUETYPE/SRC", "c", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/fnt-94e60c"
+sidebar_label: "FNT.H"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FNT.H — TRUETYPE/SRC source file\", \"description\": \"FNT.H in WIN31/CORE/GDI/TRUETYPE/SRC: 0 functions, 6 macros and 18 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-94e60c\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FNT.H\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-94e60c\"}]}]}'}} />
+</Head>
+
+# FNT.H
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| Lines | 285 |
+| Bytes | 10,483 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | degraded (diagnostics present) |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Macros (6)
+
+| Macro | Line | Definition |
+| --- | --- | --- |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | 57 | #define VECTORMUL(value, component) |
+| [VECTORDOT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectordot-5444cb/) | 58 | #define VECTORDOT(a, b) |
+| [VECTORDIV](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectordiv-15f814/) | 59 | #define VECTORDIV(num, denum) |
+| [VECTORMULDIV](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormuldiv-eca135/) | 60 | #define VECTORMULDIV(a, b, c) |
+| [VECTOR2FIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vector2fix-f75945/) | 61 | #define VECTOR2FIX(a) |
+| [GLOBALGSTATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-globalgstate-3c2c40/) | 285 | #define GLOBALGSTATE(key) |
+
+## Types (18)
+
+| Type | Kind | Line |
+| --- | --- | --- |
+| [VECTOR](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-vector-1fadca/) | type alias | 64 |
+| [fnt_ElementType](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-elementtype-66ab96/) | type alias | 69 |
+| [fnt_funcDef](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-funcdef-dfdd6c/) | type alias | 83 |
+| [fnt_instrDef](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-instrdef-dd3c64/) | type alias | 90 |
+| [fnt_FractPoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-fractpoint-80b7e8/) | type alias | 97 |
+| [fnt_pgmList](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-pgmlist-68ad61/) | type alias | 109 |
+| [FntFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fntfunc-acf7ce/) | type alias | 114 |
+| [FntTraceFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnttracefunc-b8ac1c/) | type alias | 115 |
+| [InterpreterFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-interpreterfunc-325d2d/) | type alias | 116 |
+| [FntMoveFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fntmovefunc-ef5913/) | type alias | 117 |
+| [FntProject](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fntproject-5541bc/) | type alias | 118 |
+| [FntRoundFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fntroundfunc-a148ec/) | type alias | 119 |
+| [fnt_ParameterBlock](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-parameterblock-5034b1/) | type alias | 121 |
+| [fnt_ProgramIndex](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-programindex-9e8f83/) | type alias | 152 |
+| [fnt_ScaleRecord](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-scalerecord-0d4bbe/) | type alias | 158 |
+| [GlobalGSScaleFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-globalgsscalefunc-ca144f/) | type alias | 165 |
+| [fnt_GlobalGraphicStateType](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-globalgraphicstatetype-d12f6e/) | type alias | 167 |
+| [fnt_LocalGraphicStateType](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-localgraphicstatetype-0d4061/) | type alias | 222 |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

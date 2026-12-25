@@ -1,0 +1,232 @@
+---
+title: "Range() · FNT.C"
+description: "Range (void Range (char *szMsg, int n , int min, int max)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 789-796. `Range` is a function defined in"
+keywords: ["Range", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/range-a2c10b"
+sidebar_label: "Range"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"Range() · FNT.C\", \"description\": \"Range (void Range (char *szMsg, int n , int min, int max)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 789-796. `Range` is a function defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Range\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Range\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b\"}]}]}'}} />
+</Head>
+
+# Range
+
+`Range` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 789-796. It calls `DebugOutput`, `Debugger` (2 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L789) |
+| Lines | 789–796 (8 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifdef DEBUG |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+void Range (char *szMsg, int n , int min, int max)
+```
+
+
+## Full definition
+
+```c
+void Range (char *szMsg, int n , int min, int max)
+{
+  if (n > max || n < min)
+  {
+    DebugOutput (0x4400, szMsg, n, min, max);
+    Debugger ();
+  }
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*szMsg` | `char` | `char` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `n` | `int` | `int` — passed as argument 2 of `Range()` at line 789; passed as argument 1 of `if()` at line 791; passed as argument 3 of `DebugOutput()` at line 793; tested by the condition at line 791. |
+| 3 | `min` | `int` | `int` — passed as argument 3 of `Range()` at line 789; passed as argument 1 of `if()` at line 791; passed as argument 4 of `DebugOutput()` at line 793. |
+| 4 | `max` | `int` | `int` — passed as argument 4 of `Range()` at line 789; passed as argument 1 of `if()` at line 791; passed as argument 5 of `DebugOutput()` at line 793. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifdef DEBUG`.
+
+## Used by
+
+10 references found: 10 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L823) | 823 | direct call | confirmed |
+| [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L830) | 830 | direct call | confirmed |
+| [CK_ELEMENT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-element-34d29c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L841) | 841 | direct call | confirmed |
+| [CK_ELEMENTPTR](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-elementptr-14b4ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L855) | 855 | direct call | confirmed |
+| [CK_ELEMENTPTR](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-elementptr-14b4ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L856) | 856 | direct call | confirmed |
+| [CK_STORAGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-storage-73bec5/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L869) | 869 | direct call | confirmed |
+| [CK_STACK](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-stack-514926/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L876) | 876 | direct call | confirmed |
+| [CK_POINT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-point-2b495d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L885) | 885 | direct call | confirmed |
+| [CK_POINT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-point-2b495d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L887) | 887 | direct call | confirmed |
+| [CK_CONTOUR](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-contour-768937/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L895) | 895 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:823
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 823
+void CK_CVT (int cvt)
+{
+  Range ("CVT index (%d) out of range [%d, %d]", cvt, 0, LocalGS.globalGS->cvtCount - 1);
+}
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:830
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 830
+void CK_FDEF (int fdef)
+{
+  Range ("Function index (%d) out of range [%d, %d]", fdef, 0, LocalGS.globalGS->maxp->maxFunctionDefs - 1);
+}
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:841
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 841
+void CK_ELEMENT (int elem)
+{
+  Range ("Character element (%d) out of range [%d, %d]", elem, 0, LocalGS.globalGS->maxp->maxElements - 1);
+}
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:855
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 855
+    maxpts  = MAX (LocalGS.globalGS->maxp->maxPoints, LocalGS.globalGS->maxp->maxCompositePoints);
+
+    Range ("Contour number (%d) out of range [%d, %d]", elem->nc, 1, maxctrs);
+    Range ("Point number (%d) out of range [%d, %d]", elem->ep[elem->nc-1], 0, maxpts - 1);
+  }
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:856
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 856
+
+    Range ("Contour number (%d) out of range [%d, %d]", elem->nc, 1, maxctrs);
+    Range ("Point number (%d) out of range [%d, %d]", elem->ep[elem->nc-1], 0, maxpts - 1);
+  }
+  else if (elem != &LocalGS.elements[0])
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:869
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 869
+void CK_STORAGE (int index)
+{
+  Range ("Storage index (%d) out of range [%d, %d]", index, 0, LocalGS.globalGS->maxp->maxStorage - 1);
+}
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:876
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 876
+void CK_STACK ()
+{
+  Range ("Stack pointer (%d) out of range [%d, %d]", LocalGS.stackPointer - LocalGS.globalGS->stackBase, 0, LocalGS.globalGS->maxp->maxStackElements - 1);
+}
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:885
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 885
+  CK_ELEMENTPTR (elem);
+  if (LocalGS.elements == elem)
+    Range ("Point number (%d) out of range [%d, %d]", pt, 0, LocalGS.globalGS->maxp->maxTwilightPoints - 1);
+  else
+    Range ("Point number (%d) out of range [%d, %d]", pt, 0, elem->ep[elem->nc-1] + 2);      /* phantom points */
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:887
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 887
+    Range ("Point number (%d) out of range [%d, %d]", pt, 0, LocalGS.globalGS->maxp->maxTwilightPoints - 1);
+  else
+    Range ("Point number (%d) out of range [%d, %d]", pt, 0, elem->ep[elem->nc-1] + 2);      /* phantom points */
+}
+```
+
+
+### Use 10: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:895
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 895
+{
+  CK_ELEMENTPTR (elem);
+  Range ("Contour number (%d) out of range [%d, %d]", ctr, 0, elem->nc - 1);
+}
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| DebugOutput _(outside the documented scope of this build)_ | direct call | 793 | confirmed |
+| [Debugger](/WIN31-docs/ref/win31-core-gdi-truetype-src/debugger-4be5e5/) | direct call | 794 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- [CK_PROGRAM](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-028fc6/) — line 835
+- …and 150 more symbols in the same file.

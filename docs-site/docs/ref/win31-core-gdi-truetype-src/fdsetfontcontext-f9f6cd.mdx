@@ -1,0 +1,301 @@
+---
+title: "FdSetFontContext() · FD_HFC.C"
+description: "FdSetFontContext (LONG FDENTRY FdSetFontContext (HFC hfc, PCONTEXTI…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 179-303."
+keywords: ["FdSetFontContext", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd"
+sidebar_label: "FdSetFontContext"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdSetFontContext() · FD_HFC.C\", \"description\": \"FdSetFontContext (LONG FDENTRY FdSetFontContext (HFC hfc, PCONTEXTI…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 179-303.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdSetFontContext\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdSetFontContext\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd\"}]}]}'}} />
+</Head>
+
+# FdSetFontContext
+
+LONG FDENTRY FdSetFontContext (HFC hfc, PCONTEXTINFO pci) Sets or resets the transforms (etc) for a font.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L179) |
+| Lines | 179–303 (125 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:201, WIN31/CORE/INC/WIFE.H:463 |
+
+## Signature
+
+```c
+LONG FDENTRY FdSetFontContext (HFC hfc, PCONTEXTINFO pci)
+```
+
+
+## Full definition
+
+```c
+LONG FDENTRY FdSetFontContext (HFC hfc, PCONTEXTINFO pci)
+{
+  PFC	    pfc = MAKE_PFC (hfc);
+  PFONT     pfnt = pfc->pfnt;
+  static transMatrix  transformMatrix = { 0, 0, 0, 0, 0, 0, 0, 0, 1 };
+  int       Ret;
+
+  CHECK_HFC (hfc);
+
+    // Invalidate the current glyph
+  pfc->giLast = -1;
+
+#if 0
+    // Initialized everything with the CVT and the Storage area.
+  memset (pfc->fgi.memoryBases [3], 0x55, (unsigned) pfc->fgo.memorySizes [3] + (unsigned) pfc->fgo.memorySizes [4]);
+#endif
+
+    // Start with the easy
+  pfc->fgi.pixelDiameter = pci->pfxSpot.x + pci->pfxSpot.y;
+  pfc->fgi.pointSize = 12;
+
+  transformMatrix.transform [0][0] = pci->matXform.eM11;
+  transformMatrix.transform [1][0] = pci->matXform.eM21;
+  transformMatrix.transform [0][1] = pci->matXform.eM12;
+  transformMatrix.transform [1][1] = pci->matXform.eM22;
+
+    //Set up the EM size
+  pfc->Mx00 = HIWORD (transformMatrix.transform [0][0]);
+  pfc->Mx11 = HIWORD (transformMatrix.transform [1][1]);
+  pfc->fStatus = (unsigned)((transformMatrix.transform [0][1] || transformMatrix.transform [1][0] || LOWORD (transformMatrix.transform [0][0])) ? FD_MORE_THAN_STRETCH : NULL);
+
+   // Setup the transform matrix
+  {
+#define BITCOUNT(a,count) {register unsigned x = a; count = 0; while (x) (x >>= 1, count++); };
+#define ABS(a)            (((signed) a) >= 0 ? (a) : (-a))
+
+    FIXED     *pfx;
+    int       xMax, yMax;
+
+      // compute the widest point in the font.
+    xMax = MulDiv26Dot6 (pfc->Mx00, pfnt->xFontBoundMax , pfnt->sEmSquareSize);
+    yMax = MulDiv26Dot6 (pfc->Mx11, pfnt->yFontBoundMax , pfnt->sEmSquareSize);
+
+      // non identity transform ?
+    if (pfc->fStatus & FD_MORE_THAN_STRETCH)
+    {
+      xMax += MulDiv26Dot6 (HIWORD (transformMatrix.transform [0][1]), pfnt->yFontBoundMax, pfnt->sEmSquareSize);
+      yMax += MulDiv26Dot6 (HIWORD (transformMatrix.transform [1][0]), pfnt->xFontBoundMax, pfnt->sEmSquareSize);
+    }
+
+      // Absolute value of xMax
+    if (xMax < 0)
+      xMax = -xMax;
+
+      // Absolute value of yMax
+    if (yMax < 0)
+      yMax = -yMax;
+
+      // xMax = Biggest of xMax and yMax
+    if (yMax > xMax)
+      xMax = yMax;
+
+      // Bad case the glyphs may overflow, shift the transform
+    if (xMax > nOutlineThreshold)
+    {
+      unsigned  t, t2;
+
+      BITCOUNT (nOutlineThreshold, t2);
+      BITCOUNT (xMax, t);
+      pfc->Shifts = t - t2 + 1;
+
+      for (pfx = &transformMatrix.transform [0][0]; pfx <= &transformMatrix.transform[2][2]; pfx++)
+        *pfx >>= pfc->Shifts;
+      Ret = 1;
+    }
+    else
+    {
+      pfc->Shifts = 0;
+      Ret = 0;
+    }
+
+  }
+
+  pfc->fgi.transformMatrix = &transformMatrix;
+
+  pfc->fgi.tracePreProgramFunc = (voidFunc) pfc->traceFunc;
+
+  if (!fs_NewTransformation (&pfc->fgi, &pfc->fgo))
+  {
+      // No width Table for Now
+    pfc->ulHdmxPosTable = 0;
+
+      // Find out if a width Table is available
+    if (pfnt->ulHdmxPos && !(pfc->fStatus & FD_MORE_THAN_STRETCH) && pfc->Mx11 == pfc->Mx00)
+    {
+      unsigned    i;
+      HDMXHEADER  FAR *pHdmx;
+      HDMXTABLE   FAR *pHdmxTable;
+
+      if (pHdmx = (HDMXHEADER  FAR *) SfntReadFragment (pfc->fgi.clientID, pfnt->ulHdmxPos, pfnt->uHdmxSize))
+      {
+        if (pHdmx->Version == 0)
+        {
+          pHdmxTable = pHdmx->HdmxTable;
+
+            // Init the the glyph count
+          pfc->cHdmxRecord = (unsigned) SWAPL (pHdmx->cbSizeRecord);
+
+           // look through the table if the size is available
+          for (i = 0; i < (unsigned) SWAPW (pHdmx->cbRecord); i++, pHdmxTable = (HDMXTABLE FAR *)((char FAR *) pHdmxTable + pfc->cHdmxRecord))
+            if (pfc->Mx11 == (int) pHdmxTable->ucEmY)
+            {
+              pfc->ulHdmxPosTable = pfnt->ulHdmxPos + (i * pfc->cHdmxRecord + sizeof (HDMXHEADER));
+              break;
+            }
+        }
+        ReleaseSFNT (pHdmx);
+      }
+    }
+  }
+  else
+    Ret = ERROR;
+
+  return (LONG) Ret;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `hfc` | `HFC` | `HFC` — passed as argument 1 of `FdSetFontContext()` at line 179; passed as argument 1 of `MAKE_PFC()` at line 181; passed as argument 1 of `CHECK_HFC()` at line 186. |
+| 2 | `pci` | `PCONTEXTINFO` | `PCONTEXTINFO` — passed as argument 2 of `FdSetFontContext()` at line 179; dereferenced to read field `pfxSpot` at line 197; dereferenced to read field `matXform` at line 200; dereferenced to read field `matXform` at line 201. |
+
+### Returns
+
+Documented return: OK or fail. Quoted from the source comment block. Returns at 1 point: `(LONG) Ret`.
+
+### Side effects
+
+- Modifies module-level state: `Shifts`.
+- Calls allocation routines: `fs_NewTransformation`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred**: memory is allocated here and not released in this routine, so the caller owns the result unless a later call frees it.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+- History recorded in the source comment block: Fri Dec 08 11:28:35 1989 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+5 references found: 5 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM) | 0 | external declaration | confirmed |
+| IGetGlyphOutline _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L945) | 945 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM) | 0 | external declaration | confirmed |
+| SetFontContext _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM#L1499) | 1499 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM) | 0 | external declaration | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/FONTENG2.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 0
+title	Font Engine Top Level Module--exported functions/entry points
+if1
+```
+
+
+### Use 2: WIN31/CORE/GDI/FONTENG2.ASM:945
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 945
+	cCall	lpfnSetFontContext, <hFontContext, ss, ax>
+else
+	cCall	FdSetFontContext, <hFontContext, ss, ax>
+endif
+	add	sp, 2			;remove selector to EFont from stack
+```
+
+
+### Use 3: WIN31/CORE/GDI/FONTENG4.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 0
+title   Font Engine Top Level Module--Fixed segment stuff
+if1
+```
+
+
+### Use 4: WIN31/CORE/GDI/FONTENG4.ASM:1499
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 1499
+	cCall	lpfnSetFontContext, <hFontContext, ss, ax>
+else
+	cCall	FdSetFontContext, <hFontContext, ss, ax>
+endif
+	mov	[wFC], ax		;need to keep this return value
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM, line 0
+	page	,132
+;------------------------------Module-Header--------------------------------;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [MAKE_PFC](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-make-pfc-b8f7f2/) | macro expansion | 181 | confirmed |
+| [CHECK_HFC](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-hfc-448f0a/) | macro expansion | 186 | confirmed |
+| memset _(outside the documented scope of this build)_ | direct call | 193 | confirmed |
+| HIWORD _(outside the documented scope of this build)_ | macro expansion | 206 | confirmed |
+| HIWORD _(outside the documented scope of this build)_ | macro expansion | 207 | confirmed |
+| LOWORD _(outside the documented scope of this build)_ | macro expansion | 208 | confirmed |
+| [MulDiv26Dot6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d/) | macro expansion | 219 | confirmed |
+| [MulDiv26Dot6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d/) | macro expansion | 220 | confirmed |
+| HIWORD _(outside the documented scope of this build)_ | macro expansion | 225 | confirmed |
+| [MulDiv26Dot6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d/) | macro expansion | 225 | confirmed |
+| HIWORD _(outside the documented scope of this build)_ | macro expansion | 226 | confirmed |
+| [MulDiv26Dot6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d/) | macro expansion | 226 | confirmed |
+| [bitcount](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bitcount-fcbdcc/) | macro expansion | 246 | confirmed |
+| [bitcount](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bitcount-fcbdcc/) | macro expansion | 247 | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | direct call | 266 | confirmed |
+| [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) | direct call | 278 | confirmed |
+| SWAPL _(outside the documented scope of this build)_ | direct call | 285 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 288 | confirmed |
+| [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) | direct call | 295 | confirmed |
+
+## Related
+
+- [Everything in FD_HFC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) — line 91
+- [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) — line 123
+- [FdCloseFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc/) — line 319
+- [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) — line 392
+- [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) — line 532
+- [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) — line 691
+- [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) — line 765
+- [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) — line 801
+- [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) — line 865
+- [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) — line 952
+- [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) — line 958
+- [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) — line 997
+- …and 1 more symbols in the same file.

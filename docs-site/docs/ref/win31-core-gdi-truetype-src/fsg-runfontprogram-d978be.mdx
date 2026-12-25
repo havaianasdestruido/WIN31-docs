@@ -1,0 +1,128 @@
+---
+title: "fsg_RunFontProgram() · FSGLUE.C"
+description: "fsg_RunFontProgram (int fsg_RunFontProgram (fsg_SplineKey*key)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 958-973. All this guy does is record FDEFs and"
+keywords: ["fsg_RunFontProgram", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-runfontprogram-d978be"
+sidebar_label: "fsg_RunFontProgram"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_RunFontProgram() · FSGLUE.C\", \"description\": \"fsg_RunFontProgram (int fsg_RunFontProgram (fsg_SplineKey*key)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 958-973. All this guy does is record FDEFs and\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runfontprogram-d978be\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_RunFontProgram\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_RunFontProgram\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runfontprogram-d978be\"}]}]}'}} />
+</Head>
+
+# fsg_RunFontProgram
+
+All this guy does is record FDEFs and IDEFs, anything else is ILLEGAL
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L958) |
+| Lines | 958–973 (16 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H:323 |
+
+## Signature
+
+```c
+int fsg_RunFontProgram (fsg_SplineKey*key)
+```
+
+
+## Full definition
+
+```c
+int     fsg_RunFontProgram (fsg_SplineKey*key)
+{
+  fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+  fnt_pgmList                *ppgmList = &globalGS->pgmList[FONTPROGRAM];
+
+  globalGS->instrDefCount = 0;        /* none allocated yet, always do this, even if there's no fontProgram */
+
+  if (ppgmList->Instruction)
+  {
+    globalGS->pgmIndex = FONTPROGRAM;
+    fsg_SetUpTablePtrs (key, FONTPROGRAM);
+
+    return fnt_Execute (key->elementInfoRec.interpreterElements, ppgmList->Instruction, ppgmList->Instruction + ppgmList->Length, globalGS, 0);
+  }
+  return NO_ERR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — passed as argument 1 of `fsg_RunFontProgram()` at line 958. |
+
+### Returns
+
+Returns at 2 points: `fnt_Execute (key-&gt;elementInfoRec.interpreterElements, ppgmLi`, `NO_ERR`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L448) | 448 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:448
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 448
+  if (key->executeFontPgm)
+  {
+    if (error = fsg_RunFontProgram (key))
+      return error;
+    key->executeFontPgm = false;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [GLOBALGSTATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-globalgstate-3c2c40/) | macro expansion | 960 | confirmed |
+| [fsg_SetUpTablePtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setuptableptrs-b9f9a0/) | direct call | 968 | confirmed |
+| [fnt_Execute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-execute-cb589f/) | direct call | 970 | confirmed |
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 34 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) — line 312
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- …and 21 more symbols in the same file.

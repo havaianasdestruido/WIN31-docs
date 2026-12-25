@@ -1,0 +1,125 @@
+---
+title: "OFFX() · SC.C"
+description: "OFFX (#define OFFX(val)) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 737-738. `OFFX` is a function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`,"
+keywords: ["OFFX", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-offx-94af9c"
+sidebar_label: "OFFX"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"OFFX() · SC.C\", \"description\": \"OFFX (#define OFFX(val)) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 737-738. `OFFX` is a function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-offx-94af9c\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"OFFX\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"OFFX\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-offx-94af9c\"}]}]}'}} />
+</Head>
+
+# OFFX
+
+`OFFX` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines 737-738. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L737) |
+| Lines | 737–738 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define OFFX(val)
+```
+
+
+Macro parameters: `val`.
+
+## Full definition
+
+```c
+#define OFFX(val) {register int16 *s = *px+wideX; ++*s; *(s-*s) = val;}
+#define OFFY(val) {register int16 *s = *py+wideY; ++*s; *(s-*s) = val;}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `val` | `—` | `unspecified type` — passed as argument 1 of `OFFX()` at line 737; passed as argument 1 of `OFFY()` at line 738; returned to the caller (line 737); returned to the caller (line 738). |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifndef IN_ASM`.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L972) | 972 | macro expansion | confirmed |
+| [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1006) | 1006 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:972
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 972
+            else
+                if ((INTERIOR && QUAD_1OR4) || LFT_TO_RGHT || (VERT && (y0 > yb) && QUAD_4))
+                    OFFX (jy+Shift)
+    }
+    /*---------------------------------------------------------------------------- */
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:1006
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 1006
+                while (px < pend)
+                {
+                    OFFX (jy)
+                    ++px;
+                }
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in SC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) — the file page lists all 23 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) — line 161
+- [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) — line 620
+- [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) — line 662
+- [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) — line 679
+- [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) — line 770
+- [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) — line 1179
+- [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) — line 1206
+- [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) — line 1233
+- [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) — line 1260
+- [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) — line 1287
+- [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) — line 1322
+- [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) — line 1357
+- …and 10 more symbols in the same file.

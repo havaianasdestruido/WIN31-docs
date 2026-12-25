@@ -1,0 +1,279 @@
+---
+title: "GetIfiMetrics() · FD_FNT.C"
+description: "GetIfiMetrics (PRIVATE unsigned FAR GetIfiMetrics (PFONT pfnt, v…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 335-464."
+keywords: ["GetIfiMetrics", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/getifimetrics-3700de"
+sidebar_label: "GetIfiMetrics"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"GetIfiMetrics() · FD_FNT.C\", \"description\": \"GetIfiMetrics (PRIVATE unsigned FAR GetIfiMetrics (PFONT pfnt, v…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 335-464.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-3700de\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"GetIfiMetrics\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"GetIfiMetrics\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-3700de\"}]}]}'}} />
+</Head>
+
+# GetIfiMetrics
+
+`GetIfiMetrics` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C`, lines 335-464. It calls `SWAPW`, `memset`, `FillIFIName`, `memcpy` and 1 more (42 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L335) |
+| Lines | 335–464 (130 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C:59 |
+
+## Signature
+
+```c
+PRIVATE unsigned FAR GetIfiMetrics (PFONT pfnt, voidPtr apTable [4], unsigned uOff, PBYTE pfm, unsigned cb)
+```
+
+
+## Full definition
+
+```c
+PRIVATE unsigned FAR GetIfiMetrics (PFONT pfnt, voidPtr apTable [4], unsigned uOff, PBYTE pfm, unsigned cb)
+{
+  unsigned                  PlatformID = pfnt->PlatformID;
+  unsigned                  SpecificID = pfnt->SpecificID;
+  unsigned                  uLangageID = pfnt->uLangageID;
+  sfnt_FontHeaderPtr        pFontHeader = apTable [FONTHEADER];
+  sfnt_HorizontalHeaderPtr  pHzHeader = apTable [HZHEADER];
+  sfnt_OS2Ptr               pOS2 = apTable [OS2_TABLE];
+  sfnt_PostScriptInfoPtr    pPost = apTable [POST_TABLE];
+  unsigned                  j, fNamesFound;
+  sfnt_NamingTablePtr       pNames = apTable [NAMES_TABLE];
+  unsigned                  cNames, cNames2 = (unsigned) SWAPW (pNames->count);
+  sfnt_NameRecord           FAR *pNameRecord, FAR *pNameRecord2 = (sfnt_NameRecord FAR *)((char FAR *) pNames + sizeof (sfnt_NamingTable));
+  PCHAR                     pStringArea = (char FAR *) pNames + SWAPW (pNames->stringOffset);
+  IFIMETRICS                fm;
+  unsigned                  uString = sizeof (fm);
+  IFINAME                   *apszFontNames [4] = { &fm.Familyname, &fm.StyleName, &fm.Uniqname, &fm.Facename };
+  unsigned                  NameID;
+
+    // reset everything
+  memset (&fm, 0, sizeof (fm));
+
+  for (j = 0; j < 2; j++)
+  {
+    for (cNames = cNames2, pNameRecord = pNameRecord2; cNames--; pNameRecord++)
+      if (pNameRecord->platformID == PlatformID
+              && pNameRecord->specificID == SpecificID
+              && (unsigned) pNameRecord->languageID == uLangageID
+                // Get the index
+              && (NameID = (pNameRecord->nameID >> 8) - 1) < sizeof (apszFontNames) / sizeof (apszFontNames [0]))
+      {
+        int       Offset = (int) (uString - uOff);
+        unsigned  igi;
+        IFINAME   *pIfiName = apszFontNames [NameID];
+
+          // If the national string exists, don't overwrite it
+        if (!pIfiName->Length)
+        {
+            // Zero terminated string
+          pIfiName->Offset = (USHORT) uString;
+          igi = pIfiName->Length = SWAPW (pNameRecord->length);
+
+            // Mac -> double the size
+          if (PlatformID == 0x100)
+            pIfiName->Length *= 2;
+
+            // Increment uString to the next available space
+          uString += (pIfiName->Length += 2);
+          if (Offset >= 0 && cb > (unsigned) Offset + pIfiName->Length)
+            FillIFIName (PlatformID, igi, pStringArea + SWAPW (pNameRecord->offset), (PGLYPH)(pfm + Offset));
+        }
+      }
+
+    if (fNamesFound = (fm.Facename.Length != 0 && fm.Familyname.Length != 0))
+      break;
+    uLangageID = PlatformID == 0x300 ? 0x0904 : 0;
+  }
+
+  if (!fNamesFound)
+    return 0;
+
+
+  if (uOff >= sizeof (fm))
+    return 1;
+
+    // Field that you get from the Header.
+  fm.cb = sizeof (fm);
+  fm.fsType = 1;
+  fm.sEmSquare = (short) SWAPW (pFontHeader->unitsPerEm);
+  fm.sYMax = (short) SWAPW (pFontHeader->yMax);
+  fm.sYMin = (short) SWAPW (pFontHeader->yMin);
+  fm.sMaxCharInc = (short) SWAPW (pHzHeader->advanceWidthMax);
+  fm.sCharSlopeRise = SWAPW (pHzHeader->horizontalCaretSlopeNumerator);
+  fm.sCharSlopeRun = SWAPW (pHzHeader->horizontalCaretSlopeDenominator);
+  fm.sAscender = SWAPW (pHzHeader->yAscender);
+  fm.sDescender = SWAPW (pHzHeader->yDescender);
+  fm.sLineGap = SWAPW (pHzHeader->yLineGap);
+  fm.usMinimumPPEM = (short) SWAPW (pFontHeader->lowestRecPPEM);
+
+  if (pOS2)
+  {
+#if 0
+    fm.sSubscriptXSize     = (short) SWAPW (pOS2->ySubscriptXSize);
+    fm.sSubscriptYSize     = (short) SWAPW (pOS2->ySubscriptYSize);
+    fm.sSubscriptXOffset   = (short) SWAPW (pOS2->ySubscriptXOffset);
+    fm.sSubscriptYOffset   = (short) SWAPW (pOS2->ySubscriptYOffset);
+    fm.sSuperscriptXSize   = (short) SWAPW (pOS2->ySuperScriptXSize);
+    fm.sSuperscriptYSize   = (short) SWAPW (pOS2->ySuperScriptYSize);
+    fm.sSuperscriptXOffset = (short) SWAPW (pOS2->ySuperScriptXOffset);
+    fm.sSuperscriptYOffset = (short) SWAPW (pOS2->ySuperScriptYOffset);
+    fm.sSuperscriptYOffset = (short) SWAPW (pOS2->ySuperScriptYOffset);
+#endif
+    fm.fsSelection         = (short) SWAPW (pOS2->usSelection);
+    fm.fsType              = (short) SWAPW (pOS2->fsType);
+    fm.sAveCharWidth       = (short) SWAPW (pOS2->xAvgCharWidth);
+    fm.usWeightClass       = (short) SWAPW (pOS2->usWeightClass);
+    fm.giFirstChar         = (short) SWAPW (pOS2->usFirstChar);
+    fm.giLastChar          = (short) SWAPW (pOS2->usLastChar);
+#ifdef WINDOWS
+    fm.sAscender           = (short) SWAPW (pOS2->sTypoAscent);
+    fm.sDescender          = (short) SWAPW (pOS2->sTypoDescender);
+    fm.sLineGap            = (short) SWAPW (pOS2->sTypoLineGap);
+    fm.sYMax               = (short) SWAPW (pOS2->sWinAscent);
+    fm.sYMin               = - (short) SWAPW (pOS2->sWinDescender);
+#endif
+    memcpy (&fm.Panose, &pOS2->Panose, sizeof (fm.Panose));
+  }
+  else
+  {
+    fm.usWeightClass = pFontHeader->macStyle & 0x100 ? 7 : 5;
+  //fm.giFirstChar = 0;
+    fm.giLastChar =  0xff;
+    fm.fsSelection = (pFontHeader->macStyle & 0x100 ? 0x20 : pFontHeader->macStyle & 0x200 ? 1 : 0x40);
+    fm.sAveCharWidth = fm.sMaxCharInc / 2;
+  //fm.fsType = 0;                                            /* ??? */
+  }
+
+    // If PostTable, grab the Underline position and thickness
+  if (pPost)
+  {
+    fm.sUnderscorePosition = (short) SWAPW (pPost->underlinePosition);
+    fm.sUnderscoreSize = (short) SWAPW (pPost->underlineThickness);
+    fm.sItalicAngle = (int) SWAPW ((short) pPost->italicAngle) * 10;
+    if (pPost->isFixedPitch)
+      fm.fsType |= IFIMETRICS_FIXED;
+  }
+
+  memcpy ((PVOID) pfm, (PCHAR) &fm + uOff, min (cb, sizeof (fm) - uOff));
+  return 1;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pfnt` | `PFONT` | `PFONT` — passed as argument 1 of `GetIfiMetrics()` at line 335; dereferenced to read field `PlatformID` at line 337; dereferenced to read field `SpecificID` at line 338; dereferenced to read field `uLangageID` at line 339. |
+| 2 | `apTable [4]` | `voidPtr` | `voidPtr` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 3 | `uOff` | `unsigned` | `unsigned` — passed as argument 3 of `GetIfiMetrics()` at line 335; tested by the condition at line 397. |
+| 4 | `pfm` | `PBYTE` | `PBYTE` — passed as argument 4 of `GetIfiMetrics()` at line 335. |
+| 5 | `cb` | `unsigned` | `unsigned` — passed as argument 5 of `GetIfiMetrics()` at line 335; assigned a new value at line 401. |
+
+### Returns
+
+Returns at 3 points: `0`, `1`. The values `0` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifndef IN_ASM`.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdQueryFaces](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L321) | 321 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C:321
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, line 321
+
+    // Fill in the Ifimetrics
+  if (Error == 0 && !GetIfiMetrics (pfnt, apTable, (unsigned) ulOffset, pfm, (unsigned) cMetricLen))
+    Error = -1;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 346 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 348 | confirmed |
+| memset _(outside the documented scope of this build)_ | direct call | 355 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 375 | confirmed |
+| [FillIFIName](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b/) | direct call | 384 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 384 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 403 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 404 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 405 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 406 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 407 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 408 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 409 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 410 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 411 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 412 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 417 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 418 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 419 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 420 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 421 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 422 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 423 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 424 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 425 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 427 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 428 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 429 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 430 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 431 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 432 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 434 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 435 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 436 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 437 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 438 | confirmed |
+| memcpy _(outside the documented scope of this build)_ | direct call | 440 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 455 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 456 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 457 | confirmed |
+| memcpy _(outside the documented scope of this build)_ | direct call | 462 | confirmed |
+| Min _(outside the documented scope of this build)_ | direct call | 462 | possible |
+
+## Related
+
+- [Everything in FD_FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe/) — the file page lists all 8 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdLoadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadfontfile-d69398/) — line 97
+- [FdUnloadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdunloadfontfile-e421b1/) — line 124
+- [FdQueryMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerymetrics-9f005a/) — line 178
+- [FdQueryFaces](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e/) — line 289
+- [FillIFIName](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b/) — line 466
+- [CreateFnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/createfnt-64d1e3/) — line 489
+- [ReleaseSFNT2](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt2-24b186/) — line 657

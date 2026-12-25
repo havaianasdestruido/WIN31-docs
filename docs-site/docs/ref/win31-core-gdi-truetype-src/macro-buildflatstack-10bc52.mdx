@@ -1,0 +1,116 @@
+---
+title: "BuildFlatStack() · FD_THK.INC"
+description: "BuildFlatStack (BuildFlatStack MACRO) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_THK.INC, lines 208-239. A new SS:ESP is compuleted for the flat segmented model using"
+keywords: ["BuildFlatStack", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-buildflatstack-10bc52"
+sidebar_label: "BuildFlatStack"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"BuildFlatStack() · FD_THK.INC\", \"description\": \"BuildFlatStack (BuildFlatStack MACRO) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_THK.INC, lines 208-239. A new SS:ESP is compuleted for the flat segmented model using\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-buildflatstack-10bc52\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"BuildFlatStack\", \"codeSampleType\": \"assembly macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"BuildFlatStack\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-buildflatstack-10bc52\"}]}]}'}} />
+</Head>
+
+# BuildFlatStack
+
+A new SS:ESP is compuleted for the flat segmented model using the CRMA algo.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_THK.INC](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_THK.INC#L208) |
+| Lines | 208–239 (32 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly macro |
+| Linkage | macro |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+BuildFlatStack MACRO
+```
+
+
+## Full definition
+
+```nasm
+BuildFlatStack macro
+
+; Push the regs to save
+
+        mov     edx, esp                    ; Save the caller
+        mov     cx, ss                      ; stack frame
+
+; Construct a new stack pointer
+
+        mov     eax,ecx                     ; only ax part relevent
+	shr	ax,3
+	ror	eax,16
+        mov     ax,sp
+        mov     ebx,eax
+        and     ebx, 2                      ; dword align the stack
+        sub     eax, ebx
+
+        push    seg FLAT:_DATA              ; Push special thunk selector
+        push    eax
+
+        lss     esp,[esp]                   ;SS:ESP New stack frame
+
+        push    ecx                         ;Save the caller
+        push    edx                         ;Push HIWORD(ecx) for alignment
+
+; Set
+
+        mov     ebp, esp                    ; make ebp point to the frame
+        add     ebp, ebx                    ; Dword alignment stack
+        add     ebp, 16                     ; skip the stack frame
+                                            ; Ret+SS+2+ESP+bp+ds
+endm
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+Documented return: SS\:ESP 0:32 new stack frame SS\:EBP 0:32 bottom of the caller stack frame. Quoted from the source comment block.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- Source comment block: registers preserved not stated, destroyed `ss`, `eax`, `ebx`, `ecx`, `edx`, `esp`.
+- Linkage/entry notes from the source comment block: SS\:ESP 16:16 callers Stack
+- History recorded in the source comment block: Monday Oct 30, 1989 19:23:00 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FD_THK.INC](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-thk-dc93b4/) — the file page lists all 2 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [Function](/WIN31-docs/ref/win31-core-gdi-truetype-src/function-5482bb/) — line 348

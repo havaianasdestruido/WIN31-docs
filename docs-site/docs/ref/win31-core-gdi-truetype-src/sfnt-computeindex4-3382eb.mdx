@@ -1,0 +1,233 @@
+---
+title: "sfnt_ComputeIndex4() · SFNT.C"
+description: "sfnt_ComputeIndex4 (static uint16 sfnt_ComputeIndex4 (uint8 FAR * map…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 529-620. Segment mapping to delta values,"
+keywords: ["sfnt_ComputeIndex4", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-3382eb"
+sidebar_label: "sfnt_ComputeIndex4"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sfnt_ComputeIndex4() · SFNT.C\", \"description\": \"sfnt_ComputeIndex4 (static uint16 sfnt_ComputeIndex4 (uint8 FAR * map…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 529-620. Segment mapping to delta values,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-3382eb\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sfnt_ComputeIndex4\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sfnt_ComputeIndex4\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-3382eb\"}]}]}'}} />
+</Head>
+
+# sfnt_ComputeIndex4
+
+Segment mapping to delta values, Yack..
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L529) |
+| Lines | 529–620 (92 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | internal |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:1079, WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:113 |
+
+## Signature
+
+```c
+static uint16 sfnt_ComputeIndex4 (uint8 FAR * mapping, register uint16 charCode)
+```
+
+
+## Full definition
+
+```c
+static uint16 sfnt_ComputeIndex4 (uint8 FAR * mapping, register uint16 charCode)
+{
+  register uint16 FAR *tableP;
+  register uint16 idDelta;
+  register uint16 offset, segCountX2, index;
+
+/* mapping */
+  tableP = (uint16 FAR *)mapping;
+
+  index = 0; /* assume missing initially */
+  segCountX2 = SWAPWINC (tableP);
+
+  if (segCountX2 < maxLinearX2) 
+  {
+    tableP += 3; /* skip binary search parameters */
+  } 
+  else 
+  {
+/* start with unrolled binary search */
+    register uint16 FAR *newP;
+    register int16  range;      /* size of current search range */
+    register uint16 selector;   /* where to jump into unrolled binary search */
+    register uint16 shift;      /* for shifting of range */
+
+    range       = SWAPWINC (tableP); /* == 2**floor (log2 (segCount)) == largest power of two <= segCount */
+    selector    = SWAPWINC (tableP); /* == 2* log2 (range) */
+    shift       = SWAPWINC (tableP); /* == 2* (segCount-range) */
+/* tableP points at endCount[] */
+
+    if (charCode >= (uint16) SWAPW (* ((uint16 FAR *) ((int8 FAR *)tableP + range))))
+      tableP = (uint16 FAR *) ((int8 FAR *)tableP + shift); /* range to low shift it up */
+    switch (selector >> 1)
+    {
+    case 15: 
+      BinaryIteration;
+    case 14: 
+      BinaryIteration;
+    case 13: 
+      BinaryIteration;
+    case 12: 
+      BinaryIteration;
+    case 11: 
+      BinaryIteration;
+    case 10: 
+      BinaryIteration;
+    case 9: 
+      BinaryIteration;
+    case 8: 
+      BinaryIteration;
+    case 7: 
+      BinaryIteration;
+    case 6: 
+      BinaryIteration;
+    case 5: 
+      BinaryIteration;
+    case 4: 
+      BinaryIteration;
+    case 3:
+    case 2:  /* drop through */
+    case 1:
+    case 0:
+      break;
+    }
+  }
+/* Now do linear search */
+  for (; charCode > (uint16) SWAPW (*tableP); tableP++)
+    ;
+
+tableP++;  /*??? Warning this is to fix a bug in the font */
+
+/* End of search, now do mapping */
+
+  tableP = (uint16 FAR *) ((int8 FAR *)tableP + segCountX2); /* point at startCount[] */
+  if (charCode >= (uint16) SWAPW (*tableP))
+  {
+    offset = charCode - (uint16) SWAPW (*tableP);
+    tableP = (uint16 FAR *) ((int8 FAR *)tableP + segCountX2); /* point to idDelta[] */
+    idDelta = (uint16) SWAPW (*tableP);
+    tableP = (uint16 FAR *) ((int8 FAR *)tableP + segCountX2); /* point to idRangeOffset[] */
+    if ((uint16) SWAPW (*tableP) == 0)
+    {
+      index   = charCode + idDelta;
+    } 
+    else 
+    {
+      offset += offset; /* make word offset */
+      tableP  = (uint16 FAR *) ((int8 FAR *)tableP + (uint16) SWAPW (*tableP) + offset); /* point to glyphIndexArray[] */
+      index   = (uint16) SWAPW (*tableP) + idDelta;
+    }
+  }
+  return index;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `* mapping` | `uint8` | `uint8` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `charCode` | `uint16` | `uint16` — passed as argument 2 of `sfnt_ComputeIndex4()` at line 529; tested by the condition at line 558; tested by the condition at line 602. |
+
+### Returns
+
+Returns at 1 point: `index`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- Declared in the module header as `uint16 sfnt_ComputeIndex4 (uint8 FAR * mapping, uint16 charCode);`.
+- Compiled only under: `#ifndef IN_ASM`.
+
+## Used by
+
+2 references found: 0 confirmed, 2 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L119) | 119 | address taken | possible |
+| [sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L700) | 700 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:119
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 119
+
+
+uint16 (*sfnt_Format2Proc [])(uint8 FAR * mapping, uint16 charCode) = { sfnt_ComputeIndex0, sfnt_ComputeUnkownIndex, sfnt_ComputeUnkownIndex, sfnt_ComputeUnkownIndex, sfnt_ComputeIndex4, sfnt_ComputeUnkownIndex, sfnt_ComputeIndex6 };
+
+#ifdef SEGMENT_LINK
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:700
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 700
+#endif
+  case 4:
+    key->mappingF = sfnt_ComputeIndex4;
+    break;
+  case 6:
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| index _(outside the documented scope of this build)_ | address taken | 538 | possible |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 539 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 553 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 554 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 555 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 558 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 594 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 602 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 604 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 606 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 608 | confirmed |
+| index _(outside the documented scope of this build)_ | address taken | 610 | possible |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 615 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 616 | confirmed |
+| index _(outside the documented scope of this build)_ | address taken | 616 | possible |
+| index _(outside the documented scope of this build)_ | address taken | 619 | possible |
+
+## Related
+
+- [Everything in SFNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-7a62c5/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-4b0d22/) — line 136
+- [sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-a8ef09/) — line 286
+- [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) — line 357
+- [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) — line 393
+- [sfnt_GetDataPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getdataptr-4ef333/) — line 420
+- [sfnt_ComputeUnkownIndex](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeunkownindex-f5b7a8/) — line 445
+- [sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-1f348a/) — line 455
+- [sfnt_ComputeIndex2](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex2-4a0dae/) — line 487
+- [sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-f72509/) — line 633
+- [sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df/) — line 651
+- [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) — line 724
+- [sfnt_GetGlyphLocation](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getglyphlocation-c16795/) — line 747
+- …and 1 more symbols in the same file.

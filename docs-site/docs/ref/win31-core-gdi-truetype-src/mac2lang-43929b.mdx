@@ -1,0 +1,101 @@
+---
+title: "Mac2Lang() · FD_MAC.C"
+description: "Mac2Lang (int far Mac2Lang (int Id)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_MAC.C, lines 141-144. int far Mac2Lang (int Id) Converts the OS2 langageID to the to"
+keywords: ["Mac2Lang", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/mac2lang-43929b"
+sidebar_label: "Mac2Lang"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"Mac2Lang() · FD_MAC.C\", \"description\": \"Mac2Lang (int far Mac2Lang (int Id)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_MAC.C, lines 141-144. int far Mac2Lang (int Id) Converts the OS2 langageID to the to\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/mac2lang-43929b\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Mac2Lang\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Mac2Lang\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/mac2lang-43929b\"}]}]}'}} />
+</Head>
+
+# Mac2Lang
+
+int far Mac2Lang (int Id) Converts the OS2 langageID to the to the Mac langage ID
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_MAC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_MAC.C#L141) |
+| Lines | 141–144 (4 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:82 |
+
+## Signature
+
+```c
+int far Mac2Lang (int Id)
+```
+
+
+## Full definition
+
+```c
+int far Mac2Lang (int Id)
+{
+  return aCvLang [Id & 0x1f];
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `Id` | `int` | `int` — passed as argument 1 of `Mac2Lang()` at line 141. |
+
+### Returns
+
+Returns at 1 point: `aCvLang [Id & 0x1f]`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- History recorded in the source comment block: Fri Dec 08 11:28:35 1990 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L105) | 105 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C:105
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, line 105
+  {
+      // fill in one
+    pfnt->uLangageID = CV_LANG ((unsigned) ulLangageID);
+    pfnt->uLangageID = SWAPW (pfnt->uLangageID);
+    return (HFF) pfnt;
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FD_MAC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-mac-b51529/) — the file page lists all 2 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [Unicode2Mac](/WIN31-docs/ref/win31-core-gdi-truetype-src/unicode2mac-985ac7/) — line 105

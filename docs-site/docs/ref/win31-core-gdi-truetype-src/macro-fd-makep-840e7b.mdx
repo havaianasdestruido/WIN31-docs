@@ -1,0 +1,87 @@
+---
+title: "FD_MAKEP() · FD_ROYAL.H"
+description: "FD_MAKEP (#define FD_MAKEP(sel, off)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H, lines 137-138. `FD_MAKEP` is a function-like macro defined in"
+keywords: ["FD_MAKEP", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-fd-makep-840e7b"
+sidebar_label: "FD_MAKEP"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FD_MAKEP() · FD_ROYAL.H\", \"description\": \"FD_MAKEP (#define FD_MAKEP(sel, off)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H, lines 137-138. `FD_MAKEP` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fd-makep-840e7b\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FD_MAKEP\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FD_MAKEP\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fd-makep-840e7b\"}]}]}'}} />
+</Head>
+
+# FD_MAKEP
+
+`FD_MAKEP` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H`, lines 137-138. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H#L137) |
+| Lines | 137–138 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | #ifdef M_I386, else branch |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define FD_MAKEP(sel, off)
+```
+
+
+Macro parameters: `sel`, `off`.
+
+## Full definition
+
+```c
+#define   FD_MAKEP(sel,off)      ((char FAR *)MAKEULONG(off, sel))
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `sel` | `—` | `unspecified type` — passed as argument 1 of `FD_MAKEP()` at line 137; passed as argument 2 of `MAKEULONG()` at line 137. |
+| 2 | `off` | `—` | `unspecified type` — passed as argument 2 of `FD_MAKEP()` at line 137; passed as argument 1 of `MAKEULONG()` at line 137. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifdef M_I386`, `else branch`.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FD_ROYAL.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-royal-49e671/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

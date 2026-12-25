@@ -1,0 +1,111 @@
+---
+title: "binaryS() · ACCEL.ASM"
+description: "binaryS (binaryS MACRO procname) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 2445-2455. Binary function ; @fnt_ADD ; @fnt_LT ; @fnt_LTEQ ; @fnt_GT ;"
+keywords: ["binaryS", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-binarys-c501a6"
+sidebar_label: "binaryS"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"binaryS() · ACCEL.ASM\", \"description\": \"binaryS (binaryS MACRO procname) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 2445-2455. Binary function ; @fnt_ADD ; @fnt_LT ; @fnt_LTEQ ; @fnt_GT ;\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-binarys-c501a6\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"binaryS\", \"codeSampleType\": \"assembly macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"binaryS\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-binarys-c501a6\"}]}]}'}} />
+</Head>
+
+# binaryS
+
+Binary function ; @fnt_ADD ; @fnt_LT ; @fnt_LTEQ ; @fnt_GT ; @fnt_GTEQ ; @fnt_EQ ; @fnt_NEQ ; @fnt_AND ; @fnt_OR ; @fnt_ADD ; @fnt_SUB ; @fnt_DIV ; @fnt_MUL ; @fnt_MAX ; @fnt_MIN
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM#L2445) |
+| Lines | 2445–2455 (11 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly macro |
+| Linkage | macro |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+binaryS MACRO procname
+```
+
+
+Macro parameters: `procname`.
+
+## Full definition
+
+```nasm
+binaryS  macro procname
+
+        public @&procname
+        align   2
+
+@&procname proc _near
+        sub     _LocalGS.stackPointer, 2
+        mov     bx, _LocalGS.stackPointer
+        mov     ax, word ptr [bx-2]
+
+        endm
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `procname` | `—` | `argument` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+Documented return: ; None ;. Quoted from the source comment block.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- Source comment block: registers preserved not stated, destroyed `;`, `c`, `convention`.
+- Linkage/entry notes from the source comment block: ; BX gs ;
+- History recorded in the source comment block: ; Wed 29-Aug-1990 -by- Jean-Francois Peyroux [jeanp] ; Wrote it. ;
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in ACCEL.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-97f32a/) — the file page lists all 21 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4/) — line 269
+- [@sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-5a231a/) — line 662
+- [@sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-44d2bd/) — line 745
+- [@sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740/) — line 788
+- [@sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-ffd724/) — line 911
+- [@sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96/) — line 1007
+- [@sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c/) — line 1164
+- [@FastScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fastscalechar-5f1279/) — line 1271
+- [@fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-d1351c/) — line 1363
+- [@fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-82d428/) — line 1446
+- [@fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-abe2af/) — line 1467
+- [@fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-39ef88/) — line 1512
+- …and 8 more symbols in the same file.

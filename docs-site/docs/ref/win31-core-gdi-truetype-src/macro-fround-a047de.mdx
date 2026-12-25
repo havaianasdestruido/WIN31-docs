@@ -1,0 +1,117 @@
+---
+title: "FROUND() · ACCEL.ASM"
+description: "FROUND (FROUND MACRO) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 1257-1266. @FastScaleChar ; Scale a contour and the left side bearing plus the advance"
+keywords: ["FROUND", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-fround-a047de"
+sidebar_label: "FROUND"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FROUND() · ACCEL.ASM\", \"description\": \"FROUND (FROUND MACRO) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 1257-1266. @FastScaleChar ; Scale a contour and the left side bearing plus the advance\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fround-a047de\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FROUND\", \"codeSampleType\": \"assembly macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FROUND\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fround-a047de\"}]}]}'}} />
+</Head>
+
+# FROUND
+
+@FastScaleChar ; Scale a contour and the left side bearing plus the advance width.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM#L1257) |
+| Lines | 1257–1266 (10 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly macro |
+| Linkage | macro |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+FROUND MACRO
+```
+
+
+## Full definition
+
+```nasm
+FROUND  macro
+        imul    bp                  ; dx:ax => SHORTMUL (x, n)
+        add     ax, bx
+        adc     dx, 0               ; dx:ax => SHORTMUL (x, n) + d
+        shr     ax, cl
+        xchg    cl, ch
+        shl     dx, cl
+        xchg    cl, ch
+        or      ax, dx
+endm
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+Documented return: ; None ;. Quoted from the source comment block.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- Source comment block: registers preserved not stated, destroyed `;`, `c`, `convention`.
+- Linkage/entry notes from the source comment block: ; BX ScaleRecord ; AX *oop ; DX *p ; Count ;
+- History recorded in the source comment block: ; Wed 29-Aug-1990 -by- Jean-Francois Peyroux [jeanp] ; Wrote it. ;
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_FRound](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fround-f6c4aa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L465) | 465 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:465
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 465
+static F26Dot6 fsg_FRound(register fnt_ScaleRecord* rec, register FUnit value)
+{
+  return (F26Dot6) FROUND (value, rec->numer, rec->denom >> 1, rec->shift);
+}
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in ACCEL.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-97f32a/) — the file page lists all 21 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4/) — line 269
+- [@sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-5a231a/) — line 662
+- [@sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-44d2bd/) — line 745
+- [@sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740/) — line 788
+- [@sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-ffd724/) — line 911
+- [@sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96/) — line 1007
+- [@sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c/) — line 1164
+- [@FastScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fastscalechar-5f1279/) — line 1271
+- [@fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-d1351c/) — line 1363
+- [@fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-82d428/) — line 1446
+- [@fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-abe2af/) — line 1467
+- [@fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-39ef88/) — line 1512
+- …and 8 more symbols in the same file.

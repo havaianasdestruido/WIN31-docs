@@ -1,0 +1,99 @@
+{
+  "module": "WIN31/CORE/GDI — blitting",
+  "note": "Hand-written descriptions for the GDI bit-block-transfer routines. Each entry is guarded by the source hash: if the routine changes in the tree, the pipeline reports the entry as stale instead of silently reusing it.",
+  "symbols": {
+    "ad17ec0a7a0b": {
+      "hash": "28aecac50f597399",
+      "summary": "Validates the destination DC, converts the requested rectangle to screen coordinates and hands it to SimpleBitBlt with no source, which is GDI's pattern-copy path for PatBlt.",
+      "detail": [
+        "The routine takes the destination origin (`dx`, `dy`) and the destination extents (`dxe`, `dye`) separately and builds the rectangle by addition: `dRect.right = dx + dxe`, `dRect.bottom = dy + dye`.",
+        "It acquires the GDI semaphore before touching any GDI state (`GDIRequestSem()`), validates the handle with `Valid(hDDC, OBJ_DC, OBJ_METAFILE)`, and releases the semaphore on every exit path (`GDIClearSem()`).",
+        "For a metafile DC it records the operation in the metafile (`CheckMetaFile(METAPATBLT)`) instead of drawing. Otherwise it calls `VNotify(hDDC)`, converts both corners of the rectangle to screen space with `LPtoSP(hDDC, &dRect, 2)` and calls `SimpleBitBlt` with `NULL` for the source DC, brushes and source rectangle.",
+        "The result of `SimpleBitBlt` (or of `CheckMetaFile` for a metafile) is returned straight to the caller; a DC that fails validation yields `FALSE`."
+      ],
+      "params": {
+        "hDDC": "The destination HDC. It is semaphore-protected, validated against OBJ_DC/OBJ_METAFILE, and is the DC whose surface is filled.",
+        "dx": "Left edge of the destination rectangle in logical units; combined with `dxe` to form `dRect.right`.",
+        "dy": "Top edge of the destination rectangle in logical units; combined with `dye` to form `dRect.bottom`.",
+        "dxe": "Width of the destination rectangle; the code adds it to `dx` and then converts the whole rectangle with `LPtoSP`.",
+        "dye": "Height of the destination rectangle; the code adds it to `dy`.",
+        "rop": "The raster operation, passed unchanged to `SimpleBitBlt`, which selects how brush and destination pixels are combined."
+      },
+      "returns": "`BOOL`: whatever `SimpleBitBlt` returns (or `CheckMetaFile(METAPATBLT)` for a metafile DC); `FALSE` when `Valid` rejects the handle. The source comment block documents it as `Effects: ?`, i.e. the original authors did not describe the return value.",
+      "side_effects": [
+        "Takes and releases the GDI critical section (`GDIRequestSem` / `GDIClearSem`).",
+        "Writes `METAPATBLT` into the metafile when the DC is a metafile DC.",
+        "Paints pixels into the destination surface through `SimpleBitBlt`."
+      ],
+      "notes": [
+        "Defined in K&R style: the parameter types are declared between the parameter list and the opening brace, which is why the parser records all six parameters with an empty type in the signature and takes the types from the declarations on the following lines.",
+        "The rectangle is normalised later, inside `SimpleBitBlt`, which swaps the corners when an extent is negative. `PatBlt` itself does not reject negative extents."
+      ],
+      "author": "hand-written (from the source of PATBLT.C:278-308)"
+    },
+    "5f02c623f72f": {
+      "hash": "d8af434d12c3d09c",
+      "summary": "Shared front half of BitBlt and StretchBlt: converts both rectangles to screen coordinates and dispatches to SimpleBitBlt or StretchBitBlt.",
+      "detail": [
+        "Both rectangles are built from an origin plus separate extents (`dRect.right = dx + dxe`, `sRect.right = sx + sxe`) and converted with `LPtoSP(dc, &rect, 2)`.",
+        "A destination rectangle with zero width or height returns `TRUE` without drawing, which treats the degenerate case as a successful no-op.",
+        "With no source DC it calls `SimpleBitBlt(hDDC, ..., NULL, NULL, NULL, rop)`, the pattern-copy path.",
+        "With a source DC it also rejects a zero-sized source rectangle, then compares the converted sizes: equal sizes go to `SimpleBitBlt`, different sizes go to `StretchBitBlt`."
+      ],
+      "params": {
+        "hDDC": "Destination HDC; notified with `VNotify` and used to convert the destination rectangle.",
+        "dx": "Destination left edge.",
+        "dy": "Destination top edge.",
+        "dxe": "Destination width added to `dx`.",
+        "dye": "Destination height added to `dy`.",
+        "hSDC": "Source HDC. Zero selects the pattern-copy path, so `sx`, `sy`, `sxe`, `sye` are unused.",
+        "sx": "Source left edge, added to `sxe` for the source rectangle.",
+        "sy": "Source top edge.",
+        "sxe": "Source width; compared with the converted destination width to choose between a straight and a stretching blit.",
+        "sye": "Source height; compared with the converted destination height.",
+        "rop": "Raster operation forwarded unchanged to the chosen blitter."
+      },
+      "returns": "`BOOL` from `SimpleBitBlt` or `StretchBitBlt`, or `TRUE` for a degenerate (zero-sized) rectangle.",
+      "side_effects": [
+        "Calls `VNotify` on the destination DC and, when present, on the source DC; that hook lets the display driver observe the operation."
+      ],
+      "notes": [
+        "The source comment block states the routine is 'used by BitBlt and StretchBlt', and the callers in this file confirm it.",
+        "The comparison is done on screen-space extents, so a scaled display driver changes the dispatch decision, not the caller's coordinates."
+      ],
+      "author": "hand-written (from the source of PATBLT.C:332-376)"
+    },
+    "aa84b8106861": {
+      "hash": "0f1fbc1f1f3c997e",
+      "summary": "Performs an unstretched blit between two device contexts by walking the destination region and calling BltOutput for every interval.",
+      "detail": [
+        "The destination DC is resolved from a handle to a pointer with `LMHtoP(hDDC)`; the source, when `hSDC` is non-zero, is resolved the same way and stored in `clientData.bSDC`.",
+        "`rgnState.rgsDirection` is initialised to `WALKDOWN | WALKRIGHT` and `rgnState.rgsInterRect` is filled from `dx`, `dy`, `dx + dxExt`, `dy + dyExt`.",
+        "Negative extents are normalised by swapping the left/right and top/bottom edges of both the destination and the source rectangle, so a caller may pass a rectangle in any corner order.",
+        "`clientData.lpDrawMode` points at the DC's `phDrwMode`, and `DstIsDev = !(pDDC->DCFlags & DCisMem)` records whether the destination is a real device.",
+        "The blit itself is a loop: `while (RgnWalk(&rgnState)) { BltOutput(&rgnState, &clientData, pDDC); }`, after which `sts` is set to `TRUE` and returned from the `Goodbye:` exit."
+      ],
+      "params": {
+        "hDDC": "Destination HDC; converted to a `DCTYPE *` and used for the draw mode and the `DCisMem` test.",
+        "dx": "Destination left edge, stored as `rgsInterRect.left` (swapped with the right edge if `dxExt` is negative).",
+        "dy": "Destination top edge, stored as `rgsInterRect.top`.",
+        "dxExt": "Destination width; negative values are handled by swapping the edges rather than by rejecting the call.",
+        "dyExt": "Destination height; same normalisation as `dxExt`.",
+        "hSDC": "Source HDC, or zero for a pattern blit. It is also used to build the source rectangle.",
+        "sx": "Source left edge (only meaningful when `hSDC` is non-zero).",
+        "sy": "Source top edge.",
+        "rop": "Raster operation passed to `BltOutput` through `clientData`."
+      },
+      "returns": "`BOOL`: `TRUE` once the region walk has completed. The declaration initialises the local `sts` to `FALSE` and the routine returns it from a single exit label.",
+      "side_effects": [
+        "Writes pixels into the destination surface through `BltOutput`, which is the per-interval drawing hook.",
+        "Does not take the GDI semaphore itself; the public entry points (`BitBlt`, `PatBlt`) do that around the call."
+      ],
+      "notes": [
+        "`RgnWalk` is a state machine: the first call with `STARTWALK` computes the starting scan, subsequent calls continue where the previous one stopped, which is why the state block is a local rather than a static.",
+        "This is the equal-size path; stretching is handled by `StretchBitBlt`."
+      ],
+      "author": "hand-written (from the source of PATBLT.C:120-259)"
+    }
+  }
+}

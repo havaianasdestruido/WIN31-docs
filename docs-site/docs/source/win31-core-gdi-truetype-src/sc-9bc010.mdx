@@ -1,0 +1,116 @@
+---
+title: "SC.C — TRUETYPE/SRC source file"
+description: "SC.C in WIN31/CORE/GDI/TRUETYPE/SRC: 22 functions, 21 macros and 0 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["SC.C", "WIN31/CORE/GDI/TRUETYPE/SRC", "c", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/sc-9bc010"
+sidebar_label: "SC.C"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"SC.C — TRUETYPE/SRC source file\", \"description\": \"SC.C in WIN31/CORE/GDI/TRUETYPE/SRC: 22 functions, 21 macros and 0 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"SC.C\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010\"}]}]}'}} />
+</Head>
+
+# SC.C
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| Lines | 2,054 |
+| Bytes | 74,494 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | degraded (diagnostics present) |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Functions and procedures (22)
+
+| Symbol | Kind | Lines | Summary |
+| --- | --- | --- | --- |
+| [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) | function | 161–380 | Returns the bitmap This is the top level call to the scan |
+| [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) | function | 620–635 | `sc_wnNrowFill` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines… |
+| [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) | function | 662–675 | rwb 4/5/90 Sort OnTransition and OffTransitions in Xlines |
+| [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) | function | 679–695 | rwb 4/5/90 Sort OnTransition and OffTransitions in Ylines |
+| [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) | function | 770–1172 | `sc_mark` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines 770-1172. |
+| [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) | function | 1179–1201 | DDA for 1st quadrant with markings for x and y scan |
+| [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) | function | 1206–1228 | DDA for 2nd quadrant with markings for x and y scan |
+| [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) | function | 1233–1255 | DDA for 3rd quadrant with markings for x and y scan |
+| [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) | function | 1260–1282 | DDA for 4th quadrant with markings for x and y scan |
+| [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) | function | 1287–1316 | DDA for 1st quadrant with markings for y scan lines |
+| [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) | function | 1322–1352 | DDA for 2nd quadrant with markings for y scan lines |
+| [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) | function | 1357–1386 | DDA for 3rd quadrant with markings for y scan lines |
+| [DDA_4_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-y-b6c7eb/) | function | 1391–1420 | DDA for 4th quadrant with markings for y scan lines |
+| [sc_orSomeBits](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-orsomebits-158e62/) | function | 1453–1550 | `sc_orSomeBits` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines… |
+| [invpixSegY](/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixsegy-8729a6/) | function | 1564–1589 | `invpixSegY` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines 1564-1589. |
+| [invpixSegX](/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixsegx-97b71c/) | function | 1604–1619 | `invpixSegX` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines 1604-1619. |
+| [invpixOn](/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixon-65f6ad/) | function | 1633–1644 | `invpixOn` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines 1633-1644. |
+| [sc_lineInit](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-lineinit-3310f7/) | function | 1653–1670 | `sc_lineInit` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines… |
+| [nOnOff](/WIN31-docs/ref/win31-core-gdi-truetype-src/nonoff-514128/) | function | 1677–1704 | Check the kth scanline (indexed from base) and count the number of onTransition and… |
+| [nUpperXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nupperxings-5e8242/) | function | 1712–1727 | 8/22/90 - added valMin and valMax checks See if the 3 line segments on the edge of the… |
+| [nLowerXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nlowerxings-2045b6/) | function | 1734–1749 | See if the 3 line segments on the edge of the more negative quadrant are cut by at least… |
+| [sc_FindExtrema](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-findextrema-a3ad88/) | function | 1761–1901 | revised for new scan converter 4/90 |
+
+## Macros (21)
+
+| Macro | Line | Definition |
+| --- | --- | --- |
+| [multlong](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-multlong-d60cbc/) | 37 | #define multlong(a, b) |
+| [MASK_INVPIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mask-invpix-1189bd/) | 69 | #define MASK_INVPIX(mask, val) |
+| [MASK_INVPIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mask-invpix-1189bd/) | 73 | #define MASK_INVPIX(mask, val) |
+| [MASK_ON](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mask-on-0156a1/) | 403 | #define MASK_ON(x) |
+| [MASK_OFF](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mask-off-bab410/) | 404 | #define MASK_OFF(x) |
+| [MASK_ON](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mask-on-0156a1/) | 408 | #define MASK_ON(x) |
+| [MASK_OFF](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mask-off-bab410/) | 409 | #define MASK_OFF(x) |
+| [CLEARUpToAndSetLoOrder](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-clearuptoandsetloorder-d9b27a/) | 420 | #define CLEARUpToAndSetLoOrder(x, lastBit, row, temp) |
+| [SETUpToAndClearLoOrder](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-setuptoandclearloorder-687d34/) | 441 | #define SETUpToAndClearLoOrder(x, lastBit, row, temp) |
+| [FILLONEROW](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fillonerow-87e773/) | 457 | #define FILLONEROW(row, longsWide, line, lineWide, xMin) |
+| [FILLONEROW](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fillonerow-87e773/) | 528 | #define FILLONEROW(row, longsWide, line, lineWide, xMin) |
+| [ISORT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-isort-0187fe/) | 643 | #define ISORT(pBeg, pVal) |
+| [DROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dround-950494/) | 732 | #define DROUND(a) |
+| [RSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-rsh-789efb/) | 733 | #define RSH(a) |
+| [LSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-lsh-4bad90/) | 734 | #define LSH(a) |
+| [LINE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-line-07a430/) | 735 | #define LINE(a) |
+| [SET](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-set-1b11d0/) | 736 | #define SET(p, val) |
+| [OFFX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-offx-94af9c/) | 737 | #define OFFX(val) |
+| [OFFY](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-offy-532566/) | 738 | #define OFFY(val) |
+| [BETWEEN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-between-cc15ad/) | 739 | #define BETWEEN(a, b, c) |
+| [EQUAL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-equal-7b8df8/) | 740 | #define EQUAL(a, b, c) |
+
+## Globals and constants (17)
+
+| Symbol | Kind | Line | Declaration |
+| --- | --- | --- | --- |
+| [aulInvPixMask](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 57 | uint32 aulInvPixMask [32] |
+| [incX](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 119 | int32 incX |
+| [incY](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 119 | int32 incY |
+| [r](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 119 | int32 r |
+| [endx](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 endx |
+| [endy](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 endy |
+| [jx](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 jx |
+| [jy](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 jy |
+| [marktype](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 marktype |
+| [px](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 **px |
+| [py](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 **py |
+| [wideX](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 wideX |
+| [wideY](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 wideY |
+| [xBase](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 **xBase |
+| [yBase](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 120 | int16 **yBase |
+| [highRowP](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 121 | int16 **highRowP |
+| [lowRowP](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | global variable | 121 | int16 **lowRowP |
+
+## External declarations (2)
+
+| Symbol | Line | Signature |
+| --- | --- | --- |
+| [sc_DrawParabola](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | 85 | PRIVATE int sc_DrawParabola (F26Dot6 Ax, F26Dot6 Ay, F26Dot6 Bx, F26Dot6 By, F26Dot6 Cx, F26Dot6 Cy, F26Dot6 **hX, F26Dot6 **hY, unsigned *count, int16 inGY) |
+| [DDAFunctionTable](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) | 764 | void (* DDAFunctionTable [])(void) = &#123; DDA_1_Y, DDA_2_Y, DDA_3_Y, DDA_4_Y, DDA_4_Y, DDA_1_XY, DDA_2_XY, DDA_3_XY, DDA_4_XY, DDA_4_XY &#125; |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

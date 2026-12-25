@@ -1,0 +1,224 @@
+---
+title: "FillPolygon() · FD_POLY.C"
+description: "FillPolygon (unsigned FAR FillPolygon (PFC pfc, PBYTE pBuffer,…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C, lines 101-219."
+keywords: ["FillPolygon", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fillpolygon-a9d3d0"
+sidebar_label: "FillPolygon"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FillPolygon() · FD_POLY.C\", \"description\": \"FillPolygon (unsigned FAR FillPolygon (PFC pfc, PBYTE pBuffer,…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C, lines 101-219.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fillpolygon-a9d3d0\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FillPolygon\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FillPolygon\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fillpolygon-a9d3d0\"}]}]}'}} />
+</Head>
+
+# FillPolygon
+
+`FillPolygon` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C`, lines 101-219. It calls `Scale`, `Scale_o` (2 call sites). It writes `Shifts`, `sBuf`, `xLsb2Org`, `yLsb2Org`.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C#L101) |
+| Lines | 101–219 (119 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:102 |
+
+## Signature
+
+```c
+unsigned FAR FillPolygon (PFC pfc, PBYTE pBuffer, unsigned cb)
+```
+
+
+## Full definition
+
+```c
+unsigned FAR FillPolygon (PFC pfc, PBYTE pBuffer, unsigned cb)
+{
+  int             fGetLength = (pBuffer == NULL);
+  unsigned        nc = (unsigned) pfc->fgo.numberOfContours;
+  int8            *onCurve = pfc->fgo.onCurve;
+  F26Dot6         *ep = pfc->fgo.endPtr;
+  F26Dot6         *x = pfc->fgo.xPtr;
+  F26Dot6         *y = pfc->fgo.yPtr;
+  BYTE            _based (sBuf) *pBuf = (BYTE _based (sBuf)) pBuffer;
+  BYTE            _based (sBuf) *pStart = pBuf;
+  BYTE            _based (sBuf) *pEnd = pStart + (fGetLength ? -1 : cb);
+  POLYGONHEADER   _based (sBuf) *pPoly;
+  FDPOLYCURVE     _based (sBuf) *pCurve;
+  POINTFX         _based (sBuf) *ppteStart;
+  POINTFX         _based (sBuf) *pptfx;
+  unsigned        iulContours;
+  unsigned        culPts;
+  unsigned        iulPts = 0; // follows the points on the contour
+  unsigned char   ucMask;
+  void            (*Scale)(POINTFX _based (sBuf) *ppte, F26Dot6 x, F26Dot6 y);
+
+  if (!fGetLength && pfc->Shifts)
+  {
+    Shifts = 10 + pfc->Shifts;
+    Scale = Scale_o;
+  }
+  else
+    if (!fGetLength)
+      Scale = Scale_;
+    else
+      Scale = Scale_None;
+
+  sBuf = (_segment) pBuffer;
+
+    // Compute the delta between the referencial origin and dev left bearing
+  culPts = ep [nc - 1];
+  xLsb2Org = x [culPts + 1 + LEFTSIDEBEARING];
+  yLsb2Org = y [culPts + 1 + LEFTSIDEBEARING];
+
+  for (iulContours = 0; iulContours < nc; iulContours++)
+  {
+      // skip contour made of one point
+    if (iulPts == (unsigned) (culPts = ep [iulContours]))
+      continue;
+
+    if (!fGetLength)
+    {
+      pPoly = (POLYGONHEADER _based (sBuf) *) pBuf;
+      pPoly->iType = FD_POLYGON_TYPE;
+      ppteStart = &pPoly->pteStart;
+    }
+
+    pBuf += sizeof (POLYGONHEADER);
+
+      // The first point on the curve
+    if (onCurve[iulPts] & 1)
+    {
+        //Easy case
+      (*Scale) (ppteStart, *x++, *y++);  // 26.6 -> 16.16
+      ++iulPts;
+    }
+    else
+        // Is last contour point on the curve
+      if (onCurve[culPts] & 1)
+      {
+          //Make the last point the first point and decrement the last point
+        (*Scale) (ppteStart, x [culPts - iulPts], y [culPts - iulPts]);  // 26.6 -> 16.16
+      }
+      else
+          //First and last point are off the countour, fake a mid point
+        (*Scale) (ppteStart, (x [culPts - iulPts] + *x) >> 1, (y [culPts - iulPts] + *y) >> 1);
+
+    while (iulPts <= culPts)
+    {
+      pCurve = (FDPOLYCURVE _based (sBuf) *) pBuf;
+      pptfx = &pCurve->pte;
+      ucMask = (int8) (1 & (~onCurve[iulPts]));
+      if (!fGetLength)
+        pCurve->iType = ucMask == 0 ? FD_PRIM_LINE : FD_PRIM_QSPLINE;
+
+        // Set up the POLYCURVE
+      while (iulPts <= culPts && ((onCurve[iulPts] & 1) ^ ucMask))
+      {
+          // Check overflow
+        if (pEnd < (BYTE _based (sBuf) *)(pptfx + 1))
+          return ERROR;
+
+        (*Scale) (pptfx++, *x++, *y++);  // 26.6 -> 16.16
+        iulPts++;
+      }
+        //
+      if (ucMask == 1)
+      {
+          // Check overflow
+        if (pEnd < (BYTE _based (sBuf) *)(pptfx + 1))
+          return ERROR;
+
+          // Set up the end point
+        if (iulPts <= culPts)
+        {
+          (*Scale) (pptfx, *x++, *y++);  // 26.6 -> 16.16
+          iulPts++;
+        }
+        else
+          if (!fGetLength)
+             *pptfx = *ppteStart;
+        pptfx++;
+      }
+      if (!fGetLength)
+        pCurve->cptfx = pptfx - pCurve->pte;
+      pBuf = (BYTE _based (sBuf)) pptfx;
+    }
+
+    if (!fGetLength)
+      pPoly->cb = pBuf - (BYTE _based (sBuf)) pPoly;
+  }
+
+  return (pBuf - pStart);
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pfc` | `PFC` | `PFC` — passed as argument 1 of `FillPolygon()` at line 101; passed as argument 1 of `if()` at line 122; dereferenced to read field `fgo` at line 104; dereferenced to read field `fgo` at line 105. |
+| 2 | `pBuffer` | `PBYTE` | `PBYTE` — passed as argument 2 of `FillPolygon()` at line 101. |
+| 3 | `cb` | `unsigned` | `unsigned` — passed as argument 3 of `FillPolygon()` at line 101; assigned a new value at line 215. |
+
+### Returns
+
+Returns at 3 points: `ERROR`, `(pBuf - pStart)`.
+
+### Side effects
+
+- Modifies module-level state: `Shifts`, `sBuf`, `xLsb2Org`, `yLsb2Org`.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L672) | 672 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:672
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 672
+
+  if (iQuery & FD_QUERY_OUTLINE)
+    cCharSize = FillPolygon (pfc, pcat->pBuffer, (unsigned) pcat->cbLen);
+
+  if (iQuery & 0x20)
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| Scale _(outside the documented scope of this build)_ | address taken | 125 | possible |
+| [Scale_o](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-o-aee81e/) | address taken | 125 | possible |
+
+## Related
+
+- [Everything in FD_POLY.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-poly-020255/) — the file page lists all 5 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [Scale_o](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-o-aee81e/) — line 30
+- [Scale_](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-17ad1c/) — line 68
+- [Scale_None](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-none-94b0dc/) — line 95
+- [FillPolygon2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillpolygon2-5f1be6/) — line 227

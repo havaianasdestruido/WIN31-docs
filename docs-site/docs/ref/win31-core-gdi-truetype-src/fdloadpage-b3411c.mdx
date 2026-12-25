@@ -1,0 +1,202 @@
+---
+title: "FdLoadPage() · FD_HFC.C"
+description: "FdLoadPage (voidPtr FdLoadPage (PFONT pfnt, unsigned Start)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 801-860. `FdLoadPage` is a function defined in"
+keywords: ["FdLoadPage", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c"
+sidebar_label: "FdLoadPage"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdLoadPage() · FD_HFC.C\", \"description\": \"FdLoadPage (voidPtr FdLoadPage (PFONT pfnt, unsigned Start)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 801-860. `FdLoadPage` is a function defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdLoadPage\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdLoadPage\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c\"}]}]}'}} />
+</Head>
+
+# FdLoadPage
+
+`FdLoadPage` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C`, lines 801-860. It calls `FdAllocSeg`, `FdReAllocSeg`, `FdLockSeg`, `GetPSP` and 9 more (16 call sites). It writes `fpFont`, `szFontFile`.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L801) |
+| Lines | 801–860 (60 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+
+## Signature
+
+```c
+voidPtr FdLoadPage (PFONT pfnt, unsigned Start)
+```
+
+
+## Full definition
+
+```c
+voidPtr FdLoadPage (PFONT pfnt, unsigned Start)
+{
+  PSZ   pch;
+  short uPSP;
+
+#ifdef ROM
+  // should never happen...
+  if (!pfnt->cPages)
+    return NULL;
+#endif
+
+    // Allocate first the data segment
+  if ((pfnt->paSel [Start] = (pfnt->paSel [Start] == NULL ? FdAllocSeg (PAGE_SIZE) : FdReAllocSeg (pfnt->paSel [Start], PAGE_SIZE))) == NULL)
+    return NULL;
+
+    // Then lock it
+  if ((pch = FdLockSeg (pfnt->paSel [Start])) == NULL)
+    return NULL;
+
+    // Now set the PSP to the system one.
+  uPSP = GetPSP ();
+  SetPSP (SystemPSP);
+
+    // Cache the file name
+  if (fpFont == -1 || strcmp (szFontFile, pfnt->achFileName) != 0)
+  {
+    unsigned  uFileLen = strlen (pfnt->achFileName) + 1;
+
+      //Close the file
+    if (fpFont != -1)
+    {
+      close (fpFont);
+      fpFont = -1;
+    }
+
+      // delete the memory allocated for the filename
+    if (szFontFile)
+      fs_free (szFontFile);
+
+      // allocate some memory for the filename
+    if (szFontFile = fs_malloc (uFileLen))
+      memcpy (szFontFile, pfnt->achFileName, uFileLen);
+    else
+      goto exit_lp;
+
+    if ((fpFont = open (pfnt->achFileName, 0x80 | O_RDONLY | OF_SHARE_DENY_WRITE)) == -1)
+    {
+      fs_free (szFontFile);
+exit_lp:
+      SetPSP (uPSP);
+      FdUnlockSeg (pfnt->paSel [Start]);
+      return NULL;
+    }
+  }
+
+  lseek (fpFont, PAGE_SIZE * (long) Start, SEEK_SET);
+  read (fpFont, pch, PAGE_SIZE);
+  SetPSP (uPSP);
+  return pch;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pfnt` | `PFONT` | `PFONT` — passed as argument 1 of `FdLoadPage()` at line 801; passed as argument 1 of `if()` at line 808; passed as argument 1 of `FdReAllocSeg()` at line 813; passed as argument 1 of `FdLockSeg()` at line 817. |
+| 2 | `Start` | `unsigned` | `unsigned` — passed as argument 2 of `FdLoadPage()` at line 801; passed as argument 1 of `FdReAllocSeg()` at line 813; passed as argument 1 of `FdLockSeg()` at line 817; passed as argument 1 of `FdUnlockSeg()` at line 851. |
+
+### Returns
+
+Returns at 5 points: `NULL`, `pch`. The values `NULL` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- Modifies module-level state: `fpFont`, `szFontFile`.
+- Calls allocation routines: `FdAllocSeg`, `FdReAllocSeg`, `fs_malloc`.
+- Calls deallocation routines: `fs_free`.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- **Inferred**: both allocation and deallocation appear in the body; ownership transfers are not documented in the source.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L907) | 907 | direct call | confirmed |
+| [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L926) | 926 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:907
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 907
+      // Load the segment if necessary
+    if (pfnt->paSel [Start] == NULL || (pch = FdLockSeg (pfnt->paSel [Start])) == NULL)
+      if ((pch = FdLoadPage (pfnt, Start)) == NULL)
+        return NULL;
+    return (pch + PAGE (offset));
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:926
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 926
+    {
+      if (pfnt->paSel [Start] == NULL || (pch = FdLockSeg (pfnt->paSel [Start])) == NULL)
+        if ((pch = FdLoadPage (pfnt, Start)) == NULL)
+        {
+          // Need to Unlock all the previous pages and deallocate the memory
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| FdAllocSeg _(outside the documented scope of this build)_ | macro expansion | 813 | confirmed |
+| FdReAllocSeg _(outside the documented scope of this build)_ | macro expansion | 813 | confirmed |
+| FdLockSeg _(outside the documented scope of this build)_ | macro expansion | 817 | confirmed |
+| GetPSP _(outside the documented scope of this build)_ | direct call | 821 | confirmed |
+| SetPSP _(outside the documented scope of this build)_ | direct call | 822 | confirmed |
+| StrCmp _(outside the documented scope of this build)_ | direct call | 825 | possible |
+| strlen _(outside the documented scope of this build)_ | direct call | 827 | confirmed |
+| fs_free _(outside the documented scope of this build)_ | direct call | 838 | confirmed |
+| fs_malloc _(outside the documented scope of this build)_ | direct call | 841 | confirmed |
+| memcpy _(outside the documented scope of this build)_ | direct call | 842 | confirmed |
+| fs_free _(outside the documented scope of this build)_ | direct call | 848 | confirmed |
+| SetPSP _(outside the documented scope of this build)_ | direct call | 850 | confirmed |
+| FdUnlockSeg _(outside the documented scope of this build)_ | macro expansion | 851 | confirmed |
+| lseek _(outside the documented scope of this build)_ | macro expansion | 856 | confirmed |
+| read _(outside the documented scope of this build)_ | macro expansion | 857 | confirmed |
+| SetPSP _(outside the documented scope of this build)_ | direct call | 858 | confirmed |
+
+## Related
+
+- [Everything in FD_HFC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) — line 91
+- [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) — line 123
+- [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) — line 179
+- [FdCloseFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc/) — line 319
+- [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) — line 392
+- [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) — line 532
+- [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) — line 691
+- [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) — line 765
+- [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) — line 865
+- [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) — line 952
+- [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) — line 958
+- [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) — line 997
+- …and 1 more symbols in the same file.

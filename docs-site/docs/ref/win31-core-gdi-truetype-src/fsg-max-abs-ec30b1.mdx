@@ -1,0 +1,129 @@
+---
+title: "fsg_max_abs() · FSGLUE.C"
+description: "fsg_max_abs (static Fixed fsg_max_abs (Fixed a, Fixed b)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 521-528. `fsg_max_abs` is a file-local function"
+keywords: ["fsg_max_abs", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-max-abs-ec30b1"
+sidebar_label: "fsg_max_abs"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_max_abs() · FSGLUE.C\", \"description\": \"fsg_max_abs (static Fixed fsg_max_abs (Fixed a, Fixed b)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 521-528. `fsg_max_abs` is a file-local function\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max-abs-ec30b1\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_max_abs\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_max_abs\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max-abs-ec30b1\"}]}]}'}} />
+</Head>
+
+# fsg_max_abs
+
+`fsg_max_abs` is a  file-local function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C`, lines 521-528. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L521) |
+| Lines | 521–528 (8 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | internal |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+
+## Signature
+
+```c
+static Fixed fsg_max_abs (Fixed a, Fixed b)
+```
+
+
+## Full definition
+
+```c
+static Fixed fsg_max_abs (Fixed a, Fixed b)
+{
+  if (a < 0)
+    a = -a;
+  if (b < 0)
+    b = -b;
+  return (a > b ? a : b);
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `a` | `Fixed` | `Fixed` — passed as argument 1 of `fsg_max_abs()` at line 521; passed as argument 1 of `if()` at line 523; passed as argument 1 of `return()` at line 527; tested by the condition at line 523. |
+| 2 | `b` | `Fixed` | `Fixed` — passed as argument 2 of `fsg_max_abs()` at line 521; passed as argument 1 of `if()` at line 525; passed as argument 1 of `return()` at line 527; tested by the condition at line 525. |
+
+### Returns
+
+Returns at 1 point: `(a &gt; b ? a : b)`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_InitInterpreterTrans](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L594) | 594 | direct call | confirmed |
+| [fsg_InitInterpreterTrans](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L595) | 595 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:594
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 594
+ */
+    {
+      interpScalarX = metricScalarX = fsg_max_abs (trans->transform[0][0], trans->transform[0][1]);
+      interpScalarY = metricScalarY = fsg_max_abs (trans->transform[1][0], trans->transform[1][1]);
+      if (key->fontFlags & USE_INTEGER_SCALING)
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:595
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 595
+    {
+      interpScalarX = metricScalarX = fsg_max_abs (trans->transform[0][0], trans->transform[0][1]);
+      interpScalarY = metricScalarY = fsg_max_abs (trans->transform[1][0], trans->transform[1][1]);
+      if (key->fontFlags & USE_INTEGER_SCALING)
+      {
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 34 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) — line 312
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- …and 21 more symbols in the same file.

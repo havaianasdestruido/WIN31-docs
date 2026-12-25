@@ -1,0 +1,173 @@
+---
+title: "FILLONEROW() · SC.C (SC 2)"
+description: "FILLONEROW (#define FILLONEROW(row, longsWide, line, lineWide…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 528-586. `FILLONEROW` is a function-like macro"
+keywords: ["FILLONEROW", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-fillonerow-87e773"
+sidebar_label: "FILLONEROW"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FILLONEROW() · SC.C (SC 2)\", \"description\": \"FILLONEROW (#define FILLONEROW(row, longsWide, line, lineWide…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 528-586. `FILLONEROW` is a function-like macro\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fillonerow-87e773\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FILLONEROW\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FILLONEROW\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fillonerow-87e773\"}]}]}'}} />
+</Head>
+
+# FILLONEROW
+
+`FILLONEROW` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines 528-586. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L528) |
+| Lines | 528–586 (59 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | #if 0 |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define FILLONEROW(row, longsWide, line, lineWide, xMin)
+```
+
+
+Macro parameters: `row`, `longsWide`, `line`, `lineWide`, `xMin`.
+
+## Full definition
+
+```c
+#define FILLONEROW( row, longsWide, line, lineWide, xMin )                      \
+/* do a winding number fill of one row of a bitmap from two sorted arrays   \
+of onTransitions and offTransitions.                                                \
+*/                                                                                              \
+{                                                                                               \
+  register int16 moreOns, moreOffs;                                                     \
+  register int16 *onTp, *offTp;                                                         \
+  register uint32 temp;                                                                     \
+  uint32 *rowEnd = row + longsWide;                                                     \
+  int  windNbr, lastBit, on, off;                                                       \
+                                                                                                    \
+  lastBit = 32 + xMin;                                                                      \
+  windNbr  = 0;                                                                                 \
+  temp = 0;                                                                                     \
+  moreOns = *line;                                                                              \
+  onTp = line+1;                                                                                \
+  offTp = line + lineWide - 1;                                                          \
+  moreOffs = *offTp;                                                                            \
+  offTp -= moreOffs;                                                                            \
+                                                                                                    \
+  while (moreOns || moreOffs)                                                           \
+  {                                                                                         \
+    if (moreOns)                                                                        \
+    {                                                                                           \
+      on = *onTp;                                                                       \
+      if (moreOffs)                                                                         \
+      {                                                                                         \
+        off = *offTp;                                                                   \
+        if (on < off)                                                                   \
+        {                                                                                   \
+          --moreOns;                                                                        \
+          ++onTp;                                                                           \
+          ++windNbr;                                                                        \
+          if (windNbr == 1)                                                             \
+              CLEARUpToAndSetLoOrder (on, lastBit, row, temp)                   \
+          else                                                                              \
+            if (windNbr == 0)                                                           \
+              SETUpToAndClearLoOrder (on, lastBit, row, temp)                   \
+        }                                                                                   \
+        else if (on > off)                                                              \
+        {                                                                                   \
+          --moreOffs;                                                                       \
+          ++offTp;                                                                          \
+          --windNbr;                                                                        \
+          if (windNbr == 0)                                                             \
+            SETUpToAndClearLoOrder (off, lastBit, row, temp)                    \
+          else                                                                              \
+            if (windNbr == -1)                                                          \
+              CLEARUpToAndSetLoOrder (off, lastBit, row, temp)                  \
+        }                                                                                   \
+        else                                                                            \
+        {                                                                                   \
+          --moreOns;                                                                        \
+          ++onTp;                                                                           \
+          --moreOffs;                                                                       \
+          ++offTp;                                                                          \
+        }                                                                                   \
+      }                                                                                         \
+      else                                 /* no more offs left */         \
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `row` | `—` | `unspecified type` — passed as argument 1 of `FILLONEROW()` at line 528; passed as argument 3 of `CLEARUpToAndSetLoOrder()` at line 562; passed as argument 3 of `SETUpToAndClearLoOrder()` at line 565; passed as argument 3 of `SETUpToAndClearLoOrder()` at line 573. |
+| 2 | `longsWide` | `—` | `unspecified type` — passed as argument 2 of `FILLONEROW()` at line 528. |
+| 3 | `line` | `—` | `unspecified type` — passed as argument 3 of `FILLONEROW()` at line 528. |
+| 4 | `lineWide` | `—` | `unspecified type` — passed as argument 4 of `FILLONEROW()` at line 528. |
+| 5 | `xMin` | `—` | `unspecified type` — passed as argument 5 of `FILLONEROW()` at line 528. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#if 0`.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L631) | 631 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:631
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 631
+    uint32 * row = rowB;
+    int16 * line = lineB;
+    FILLONEROW (row, longsWide, line, lineWide, xMin)   
+    rowB += longsWide;
+    lineB -= lineWide;
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in SC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) — the file page lists all 23 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) — line 161
+- [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) — line 620
+- [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) — line 662
+- [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) — line 679
+- [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) — line 770
+- [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) — line 1179
+- [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) — line 1206
+- [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) — line 1233
+- [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) — line 1260
+- [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) — line 1287
+- [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) — line 1322
+- [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) — line 1357
+- …and 10 more symbols in the same file.

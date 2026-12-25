@@ -1,0 +1,493 @@
+---
+title: "CHECK_PUSH() · FNT.C (FNT 2)"
+description: "CHECK_PUSH (#define CHECK_PUSH(s, v)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 956-957. `CHECK_PUSH` is a function-like macro defined in"
+keywords: ["CHECK_PUSH", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525"
+sidebar_label: "CHECK_PUSH"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"CHECK_PUSH() · FNT.C (FNT 2)\", \"description\": \"CHECK_PUSH (#define CHECK_PUSH(s, v)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 956-957. `CHECK_PUSH` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"CHECK_PUSH\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"CHECK_PUSH\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525\"}]}]}'}} />
+</Head>
+
+# CHECK_PUSH
+
+`CHECK_PUSH` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 956-957. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L956) |
+| Lines | 956–957 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | #ifdef DEBUG, else branch |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define CHECK_PUSH(s, v)
+```
+
+
+Macro parameters: `s`, `v`.
+
+## Full definition
+
+```c
+#define CHECK_PUSH(s, v)    PUSH(s, v)
+#endif
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `s` | `—` | `unspecified type` — passed as argument 1 of `CHECK_PUSH()` at line 956; passed as argument 1 of `PUSH()` at line 956. |
+| 2 | `v` | `—` | `unspecified type` — passed as argument 2 of `CHECK_PUSH()` at line 956; passed as argument 2 of `PUSH()` at line 956. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifdef DEBUG`, `else branch`.
+
+## Used by
+
+31 references found: 31 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_RPV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rpv-c622eb/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1998) | 1998 | macro expansion | confirmed |
+| [fnt_RPV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rpv-c622eb/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1999) | 1999 | macro expansion | confirmed |
+| [fnt_RFV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rfv-97b352/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2008) | 2008 | macro expansion | confirmed |
+| [fnt_RFV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rfv-97b352/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2009) | 2009 | macro expansion | confirmed |
+| [fnt_RAW](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-raw-92f84a/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2363) | 2363 | macro expansion | confirmed |
+| [fnt_DUP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-dup-78684e/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2372) | 2372 | macro expansion | confirmed |
+| [fnt_SWAP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-swap-f2f8cc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2393) | 2393 | macro expansion | confirmed |
+| [fnt_SWAP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-swap-f2f8cc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2394) | 2394 | macro expansion | confirmed |
+| [fnt_DEPTH](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-depth-31c917/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2404) | 2404 | macro expansion | confirmed |
+| [fnt_CINDEX](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-cindex-777f7b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2418) | 2418 | macro expansion | confirmed |
+| [fnt_MINDEX](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mindex-0ba602/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2441) | 2441 | macro expansion | confirmed |
+| [fnt_PushSomeStuff](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-pushsomestuff-02e3dd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3331) | 3331 | macro expansion | confirmed |
+| [fnt_PushSomeStuff](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-pushsomestuff-02e3dd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3338) | 3338 | macro expansion | confirmed |
+| [fnt_RS](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rs-f1d9f8/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3402) | 3402 | macro expansion | confirmed |
+| [fnt_RCVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rcvt-c695e0/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3449) | 3449 | macro expansion | confirmed |
+| [fnt_RC](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rc-946adf/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3469) | 3469 | macro expansion | confirmed |
+| [fnt_MD](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-md-a53fba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3513) | 3513 | macro expansion | confirmed |
+| [fnt_MPPEM](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mppem-1dcdb9/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3530) | 3530 | macro expansion | confirmed |
+| [fnt_MPS](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mps-a2f091/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3538) | 3538 | macro expansion | confirmed |
+| [fnt_GETINFO](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getinfo-e0d3f2/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3559) | 3559 | macro expansion | confirmed |
+| [fnt_BinaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3684) | 3684 | macro expansion | confirmed |
+| [fnt_BinaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3687) | 3687 | macro expansion | confirmed |
+| [fnt_BinaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3690) | 3690 | macro expansion | confirmed |
+| [fnt_BinaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3693) | 3693 | macro expansion | confirmed |
+| [fnt_BinaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3698) | 3698 | macro expansion | confirmed |
+| [fnt_BinaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3703) | 3703 | macro expansion | confirmed |
+| [fnt_UnaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-unaryoperand-1f4c91/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3736) | 3736 | macro expansion | confirmed |
+| [fnt_UnaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-unaryoperand-1f4c91/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3739) | 3739 | macro expansion | confirmed |
+| [fnt_UnaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-unaryoperand-1f4c91/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3746) | 3746 | macro expansion | confirmed |
+| [fnt_ROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-round-a3e6ab/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3930) | 3930 | macro expansion | confirmed |
+| [fnt_NROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nround-d8a305/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3945) | 3945 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1998
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1998
+  PRIVATE void fnt_RPV ()
+  {
+    CHECK_PUSH (LocalGS.stackPointer, LocalGS.proj.x);
+    CHECK_PUSH (LocalGS.stackPointer, LocalGS.proj.y);
+  }
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1999
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1999
+  {
+    CHECK_PUSH (LocalGS.stackPointer, LocalGS.proj.x);
+    CHECK_PUSH (LocalGS.stackPointer, LocalGS.proj.y);
+  }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2008
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2008
+  {
+
+     CHECK_PUSH (LocalGS.stackPointer, LocalGS.free.x);
+    CHECK_PUSH (LocalGS.stackPointer, LocalGS.free.y);
+  }
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2009
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2009
+
+     CHECK_PUSH (LocalGS.stackPointer, LocalGS.free.x);
+    CHECK_PUSH (LocalGS.stackPointer, LocalGS.free.y);
+  }
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2363
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2363
+    ArrayIndex index = LocalGS.elements[1].ep[LocalGS.elements[1].nc - 1] + 1;      /* lsb point */
+
+    CHECK_PUSH( LocalGS.stackPointer, ox[index+1] - ox[index] );
+  }
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2372
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2372
+  {
+    F26Dot6 top = LocalGS.stackPointer[-1];
+    CHECK_PUSH (LocalGS.stackPointer, top);
+  }
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2393
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2393
+    register F26Dot6 arg1 = CHECK_POP (stack);
+
+    CHECK_PUSH (stack, arg2);
+    CHECK_PUSH (stack, arg1);
+  }
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2394
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2394
+
+    CHECK_PUSH (stack, arg2);
+    CHECK_PUSH (stack, arg1);
+  }
+#endif
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2404
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2404
+  {
+    F26Dot6 depth = LocalGS.stackPointer - LocalGS.globalGS->stackBase;
+    CHECK_PUSH (LocalGS.stackPointer, depth);
+  }
+```
+
+
+### Use 10: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2418
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2418
+    arg1 = (ArrayIndex)CHECK_POP (stack);
+    tmp = * (stack - arg1);
+    CHECK_PUSH (stack , tmp);
+  }
+```
+
+
+### Use 11: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2441
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2441
+      CHECK_POP (stack);
+    }
+    CHECK_PUSH (stack, tmp);
+    LocalGS.stackPointer = stack;
+  }
+```
+
+
+### Use 12: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3331
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3331
+      for (--count; count >= 0; --count)
+      {
+        CHECK_PUSH (stack, GETBYTE (instr));
+      }
+    else
+```
+
+
+### Use 13: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3338
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3338
+      {
+	int16 word = *instr++;
+        CHECK_PUSH (stack, (int16) ((word << 8) + *instr++));
+      }
+    }
+```
+
+
+### Use 14: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3402
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3402
+    storeIndex = (ArrayIndex)CHECK_POP (LocalGS.stackPointer);
+    CHECK_STORAGE (storeIndex);
+    CHECK_PUSH (LocalGS.stackPointer, LocalGS.globalGS->store[storeIndex]);
+  }
+```
+
+
+### Use 15: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3449
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3449
+
+    cvtIndex = (ArrayIndex)CHECK_POP (LocalGS.stackPointer);
+    CHECK_PUSH (LocalGS.stackPointer, LocalGS.GetCVTEntry (cvtIndex));
+  }
+```
+
+
+### Use 16: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3469
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3469
+      proj = (*LocalGS.Project) (element->x[pt], element->y[pt]);
+
+    CHECK_PUSH (LocalGS.stackPointer, proj);
+  }
+```
+
+
+### Use 17: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3513
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3513
+    else
+      proj  = (*LocalGS.Project) (LocalGS.CE0->x[pt1] - LocalGS.CE1->x[pt2], LocalGS.CE0->y[pt1] - LocalGS.CE1->y[pt2]);
+    CHECK_PUSH (stack, proj);
+    LocalGS.stackPointer = stack;
+  }
+```
+
+
+### Use 18: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3530
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3530
+      ppem = (uint16)FixMul (ppem, fnt_GetCVTScale ());
+
+    CHECK_PUSH (LocalGS.stackPointer, ppem);
+  }
+```
+
+
+### Use 19: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3538
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3538
+  PRIVATE void fnt_MPS ()
+  {
+    CHECK_PUSH (LocalGS.stackPointer, LocalGS.globalGS->pointSize);
+  }
+```
+
+
+### Use 20: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3559
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3559
+    if ((selector & 4) && (globalGS->non90DegreeTransformation & 0x2))
+      info |= STRETCHEDGLYPH;
+    CHECK_PUSH (LocalGS.stackPointer, info);
+  }
+```
+
+
+<details>
+<summary>11 further use sites</summary>
+
+#### Use 21: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3684
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3684
+
+    case ADD_CODE:	
+      CHECK_PUSH (stack, arg1 + arg2);
+      break;
+    case SUB_CODE:	
+```
+
+
+#### Use 22: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3687
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3687
+      break;
+    case SUB_CODE:	
+      CHECK_PUSH (stack, arg1 - arg2);
+      break;
+    case MUL_CODE:	
+```
+
+
+#### Use 23: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3690
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3690
+      break;
+    case MUL_CODE:	
+      CHECK_PUSH (stack, Mul26Dot6 (arg1, arg2));
+      break;
+    case DIV_CODE:
+```
+
+
+#### Use 24: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3693
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3693
+      break;
+    case DIV_CODE:
+      CHECK_PUSH (stack, (int)(((long) arg1 << 6) / arg2));
+      break;
+    case MAX_CODE:	
+```
+
+
+#### Use 25: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3698
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3698
+      if (arg1 < arg2) 
+	arg1 = arg2; 
+      CHECK_PUSH (stack, arg1);
+      break;
+    case MIN_CODE:	
+```
+
+
+#### Use 26: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3703
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3703
+      if (arg1 > arg2) 
+	arg1 = arg2; 
+      CHECK_PUSH (stack, arg1);
+      break;
+#ifdef DEBUG
+```
+
+
+#### Use 27: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3736
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3736
+
+    case ABS_CODE:	
+      CHECK_PUSH (stack, arg > 0 ? arg : -arg);
+      break;
+    case NEG_CODE:	
+```
+
+
+#### Use 28: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3739
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3739
+      break;
+    case NEG_CODE:	
+      CHECK_PUSH (stack, -arg);
+      break;
+```
+
+
+#### Use 29: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3746
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3746
+    case FLOOR_CODE:
+      arg &= ~ (fnt_pixelSize - 1);
+      CHECK_PUSH (stack, arg);
+      break;
+#ifdef DEBUG
+```
+
+
+#### Use 30: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3930
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3930
+
+    arg1 = pb->RoundValue (arg1, LocalGS.globalGS->engine[LocalGS.opCode - 0x68]);
+    CHECK_PUSH (LocalGS.stackPointer , arg1);
+  }
+```
+
+
+#### Use 31: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3945
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3945
+
+    arg1 = fnt_RoundOff (arg1, LocalGS.globalGS->engine[LocalGS.opCode - 0x6c]);
+    CHECK_PUSH (LocalGS.stackPointer , arg1);
+  }
+```
+
+
+</details>
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 164 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 151 more symbols in the same file.

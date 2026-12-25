@@ -1,0 +1,199 @@
+---
+title: "fs_NewGlyph() · FSCALER.C"
+description: "fs_NewGlyph (FS_ENTRY fs_NewGlyph (fs_GlyphInputType *inputPtr…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 479-515."
+keywords: ["fs_NewGlyph", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba"
+sidebar_label: "fs_NewGlyph"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fs_NewGlyph() · FSCALER.C\", \"description\": \"fs_NewGlyph (FS_ENTRY fs_NewGlyph (fs_GlyphInputType *inputPtr…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 479-515.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fs_NewGlyph\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fs_NewGlyph\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba\"}]}]}'}} />
+</Head>
+
+# fs_NewGlyph
+
+Compute the glyph index from the character code.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L479) |
+| Lines | 479–515 (37 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.H:284 |
+
+## Signature
+
+```c
+FS_ENTRY fs_NewGlyph (fs_GlyphInputType *inputPtr, fs_GlyphInfoType *outputPtr)
+```
+
+
+## Full definition
+
+```c
+FS_ENTRY fs_NewGlyph (fs_GlyphInputType *inputPtr, fs_GlyphInfoType *outputPtr)
+{
+  int	error;
+  FS_SETUPKEY (0);
+  SETJUMP (key, error);
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+  SET_STATE (INITIALIZED | NEWSFNT | NEWTRANS);        /* clear all other bits */
+
+  if (inputPtr->param.newglyph.characterCode != NONVALID)
+  {
+    uint8 FAR * mappingPtr = (uint8 FAR *)sfnt_GetTablePtr (key, sfnt_charToIndexMap, true);
+
+    uint16 glyphIndex = key->mappingF (mappingPtr + key->mappOffset, inputPtr->param.newglyph.characterCode);
+    outputPtr->glyphIndex = glyphIndex;
+    key->glyphIndex = glyphIndex;
+
+    RELEASESFNTFRAG(key, mappingPtr);
+  }
+  else
+  {
+    key->glyphIndex = outputPtr->glyphIndex = inputPtr->param.newglyph.glyphIndex;
+  }
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+  return NO_ERR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*inputPtr` | `fs_GlyphInputType` | `fs_GlyphInputType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*outputPtr` | `fs_GlyphInfoType` | `fs_GlyphInfoType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+Returns at 1 point: `NO_ERR`.
+
+### Side effects
+
+- Calls allocation routines: `fs_NewGlyph`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred**: memory is allocated here and not released in this routine, so the caller owns the result unless a later call frees it.
+
+## Used by
+
+4 references found: 4 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L429) | 429 | direct call | confirmed |
+| [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L559) | 559 | direct call | confirmed |
+| [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L724) | 724 | direct call | confirmed |
+| [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L745) | 745 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:429
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 429
+          pfc->fgo.metricInfo.advanceWidth.x = 0x80000000;
+
+          if (fs_NewGlyph (&pfc->fgi, &pfc->fgo) == 0)
+            if (fs_GetAdvanceWidth (&pfc->fgi, &pfc->fgo))
+              return ERROR;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:559
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 559
+      pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, pcat->gi);
+
+    if (fs_NewGlyph (&pfc->fgi, &pfc->fgo))
+      return ERROR;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:724
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 724
+      }
+
+      if (fs_NewGlyph (&pfc->fgi, &pfc->fgo))
+      {
+        Ret = FALSE;
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:745
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 745
+    }
+
+    if (fs_NewGlyph (&pfc->fgi, &pfc->fgo))
+      return FALSE;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) | direct call | 482 | possible |
+| [SETJUMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-setjump-fec0e8/) | macro expansion | 483 | confirmed |
+| error _(outside the documented scope of this build)_ | address taken | 483 | possible |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 486 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 487 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 488 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 489 | confirmed |
+| [SET_STATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-set-state-81615a/) | macro expansion | 491 | confirmed |
+| [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) | direct call | 495 | confirmed |
+| [RELEASESFNTFRAG](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-releasesfntfrag-169fd3/) | macro expansion | 501 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 509 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 510 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 511 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 512 | confirmed |
+
+## Related
+
+- [Everything in FSCALER.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649/) — the file page lists all 18 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) — line 151
+- [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) — line 157
+- [dummyReleaseSfntFrag](/WIN31-docs/ref/win31-core-gdi-truetype-src/dummyreleasesfntfrag-4f27ff/) — line 184
+- [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) — line 195
+- [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) — line 230
+- [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) — line 238
+- [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) — line 265
+- [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) — line 350
+- [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) — line 523
+- [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) — line 548
+- [fs_ContourNoGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contournogridfit-0d746e/) — line 616
+- [fs_ContourGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contourgridfit-a13dbd/) — line 622
+- …and 5 more symbols in the same file.

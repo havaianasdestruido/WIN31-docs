@@ -1,0 +1,269 @@
+---
+title: "fnt_MovePoint() · FNT.C"
+description: "fnt_MovePoint (PRIVATE void fnt_MovePoint ( register fnt_Element…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1377-1414."
+keywords: ["fnt_MovePoint", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-movepoint-30deb5"
+sidebar_label: "fnt_MovePoint"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_MovePoint() · FNT.C\", \"description\": \"fnt_MovePoint (PRIVATE void fnt_MovePoint ( register fnt_Element…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1377-1414.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-movepoint-30deb5\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_MovePoint\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_MovePoint\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-movepoint-30deb5\"}]}]}'}} />
+</Head>
+
+# fnt_MovePoint
+
+Moves one point of a glyph element by a distance measured along the projection vector, displacing it along the freedom vector and setting the moved flags for each axis.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1377) |
+| Lines | 1377–1414 (38 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:217 |
+| Description | curated (docgen curated) |
+
+## Signature
+
+```c
+PRIVATE void fnt_MovePoint ( register fnt_ElementType *element, register ArrayIndex point, register F26Dot6 delta)
+```
+
+
+## Full definition
+
+```c
+PRIVATE void fnt_MovePoint (
+register fnt_ElementType *element,
+register ArrayIndex point,
+register F26Dot6 delta)
+{
+  register VECTORTYPE pfProj = LocalGS.pfProj;
+  register VECTORTYPE fx = LocalGS.free.x;
+  register VECTORTYPE fy = LocalGS.free.y;
+
+  CHECK_POINT (element, point);
+
+  if (pfProj != ONEVECTOR)
+  {
+    if (fx) 
+    {
+      element->x[point] += VECTORMULDIV (delta, fx, pfProj);
+      element->f[point] |= XMOVED;
+    }
+    if (fy) 
+    {
+      element->y[point] += VECTORMULDIV (delta, fy, pfProj);
+      element->f[point] |= YMOVED;
+    }
+  }
+  else
+  {
+    if (fx) 
+    {
+      element->x[point] += VECTORMUL (delta, fx);
+      element->f[point] |= XMOVED;
+    }
+    if (fy) 
+    {
+      element->y[point] += VECTORMUL (delta, fy);
+      element->f[point] |= YMOVED;
+    }
+  }
+}
+```
+
+
+## Description
+
+The projection and freedom components are copied out of `LocalGS` first, so the arithmetic uses one consistent transform even if the graphics state changes later in the instruction.
+
+`CHECK_POINT (element, point)` validates the index before any write.
+
+When the projection vector is `ONEVECTOR` the distance is used unchanged and applied with `VECTORMUL`; otherwise the distance is scaled by the freedom component divided by the projection length with `VECTORMULDIV`.
+
+The x displacement is applied only when the freedom x component is non-zero, and the same for y; each write also sets `XMOVED` or `YMOVED` in `element-&gt;f[point]`, which is how later instructions know the point has been touched.
+
+The comment above the routine states the same contract in one sentence; the body shows no rounding, so callers are expected to move on the 26.6 grid.
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*element` | `fnt_ElementType` | `fnt_ElementType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `point` | `ArrayIndex` | Index into the element's point arrays; validated with `CHECK_POINT`. |
+| 3 | `delta` | `F26Dot6` | Displacement in 26.6 fixed point, interpreted along the projection vector. |
+
+### Returns
+
+Nothing.
+
+### Side effects
+
+- Writes `element-&gt;x[point]`, `element-&gt;y[point]` and the `XMOVED`/`YMOVED` flags.
+
+### Notes
+
+- The projection/freedom vectors are read once at entry, not per axis.
+
+## Used by
+
+9 references found: 1 confirmed, 8 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_SPVTCA](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-spvtca-bfe31c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1849) | 1849 | address taken | possible |
+| [fnt_SFVTCA](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sfvtca-49d03e/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1871) | 1871 | address taken | possible |
+| [fnt_SPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-spvtl-73f2b7/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1896) | 1896 | address taken | possible |
+| [fnt_SDPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sdpvtl-1004a2/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1934) | 1934 | address taken | possible |
+| [fnt_SFVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sfvtl-2d913d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1961) | 1961 | address taken | possible |
+| [fnt_WPV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-wpv-ac1a26/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1975) | 1975 | address taken | possible |
+| [fnt_WFV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-wfv-65baf3/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1990) | 1990 | address taken | possible |
+| [fnt_SFVTPV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sfvtpv-77a9b5/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2019) | 2019 | address taken | possible |
+| [fnt_AA](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-aa-3c773f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3312) | 3312 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1849
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1849
+    }
+    fnt_Check_PF_Proj ();
+    LocalGS.MovePoint = fnt_MovePoint;
+    LocalGS.OldProject = LocalGS.Project;
+  }
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1871
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1871
+    }
+    fnt_Check_PF_Proj ();
+    LocalGS.MovePoint = fnt_MovePoint;
+  }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1896
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1896
+    }
+    fnt_ComputeAndCheck_PF_Proj ();
+    LocalGS.MovePoint = fnt_MovePoint;
+    LocalGS.Project = fnt_Project;
+    LocalGS.OldProject = LocalGS.Project;
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1934
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1934
+    fnt_ComputeAndCheck_PF_Proj ();
+
+    LocalGS.MovePoint = fnt_MovePoint;
+    LocalGS.Project = fnt_Project;
+    LocalGS.OldProject = fnt_OldProject;
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1961
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1961
+    }
+    fnt_ComputeAndCheck_PF_Proj ();
+    LocalGS.MovePoint = fnt_MovePoint;
+  }
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1975
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1975
+    fnt_ComputeAndCheck_PF_Proj ();
+
+    LocalGS.MovePoint = fnt_MovePoint;
+    LocalGS.Project = fnt_Project;
+    LocalGS.OldProject = LocalGS.Project;
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1990
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1990
+    fnt_ComputeAndCheck_PF_Proj ();
+
+    LocalGS.MovePoint = fnt_MovePoint;
+  }
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2019
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2019
+    LocalGS.free = LocalGS.proj;
+    LocalGS.pfProj = ONEVECTOR;
+    LocalGS.MovePoint = fnt_MovePoint;
+  }
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3312
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3312
+      tmp32 = fnt_Project (LocalGS.CE1->x[LocalGS.Pt0] - LocalGS.CE0->x[ptNum], LocalGS.CE1->y[LocalGS.Pt0] - LocalGS.CE0->y[ptNum]);
+    }
+    fnt_MovePoint (LocalGS.CE1, ptNum, tmp32);
+
+    LocalGS.proj.x = pvx; /* restore the projection vector */
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_POINT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-point-32f42e/) | macro expansion | 1386 | confirmed |
+| [ShortFracMulDiv](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-shortfracmuldiv-c017dc/) | macro expansion | 1392 | confirmed |
+| [VECTORMULDIV](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormuldiv-eca135/) | macro expansion | 1392 | confirmed |
+| [ShortFracMulDiv](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-shortfracmuldiv-c017dc/) | macro expansion | 1397 | confirmed |
+| [VECTORMULDIV](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormuldiv-eca135/) | macro expansion | 1397 | confirmed |
+| [ShortFracMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1405 | confirmed |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | macro expansion | 1405 | confirmed |
+| [ShortFracMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1410 | confirmed |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | macro expansion | 1410 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

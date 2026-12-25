@@ -1,0 +1,169 @@
+---
+title: "fnt_PushSomeStuff() · FNT.C"
+description: "fnt_PushSomeStuff (PRIVATE void fnt_PushSomeStuff (register LoopCoun…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 3324-3343."
+keywords: ["fnt_PushSomeStuff", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-pushsomestuff-02e3dd"
+sidebar_label: "fnt_PushSomeStuff"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_PushSomeStuff() · FNT.C\", \"description\": \"fnt_PushSomeStuff (PRIVATE void fnt_PushSomeStuff (register LoopCoun…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 3324-3343.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-pushsomestuff-02e3dd\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_PushSomeStuff\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_PushSomeStuff\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-pushsomestuff-02e3dd\"}]}]}'}} />
+</Head>
+
+# fnt_PushSomeStuff
+
+`fnt_PushSomeStuff` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3324-3343. It calls `CHECK_PUSH`, `GETBYTE` (3 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3324) |
+| Lines | 3324–3343 (20 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | libclang, treesitter |
+
+## Signature
+
+```c
+PRIVATE void fnt_PushSomeStuff (register LoopCount count, boolean pushBytes)
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_PushSomeStuff (register LoopCount count, boolean pushBytes)
+  {
+    register F26Dot6*stack = LocalGS.stackPointer;
+    register uint8*instr = LocalGS.insPtr;
+    if (pushBytes)
+      for (--count; count >= 0; --count)
+      {
+        CHECK_PUSH (stack, GETBYTE (instr));
+      }
+    else
+    {
+      for (--count; count >= 0; --count)
+      {
+	int16 word = *instr++;
+        CHECK_PUSH (stack, (int16) ((word << 8) + *instr++));
+      }
+    }
+    LocalGS.stackPointer = stack;
+    LocalGS.insPtr = instr;
+  }
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `count` | `LoopCount` | `LoopCount` — passed as argument 1 of `fnt_PushSomeStuff()` at line 3324; passed as argument 1 of `for()` at line 3329; passed as argument 1 of `for()` at line 3335. |
+| 2 | `pushBytes` | `boolean` | `boolean` — passed as argument 2 of `fnt_PushSomeStuff()` at line 3324; passed as argument 1 of `if()` at line 3328; tested by the condition at line 3328. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifndef IN_ASM`.
+
+## Used by
+
+4 references found: 4 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_PUSHB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-pushb-872f32/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3350) | 3350 | direct call | confirmed |
+| [fnt_NPUSHB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-npushb-621603/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3358) | 3358 | direct call | confirmed |
+| [fnt_PUSHW](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-pushw-51497a/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3366) | 3366 | direct call | confirmed |
+| [fnt_NPUSHW](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-npushw-a97267/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3374) | 3374 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3350
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3350
+  PRIVATE void fnt_PUSHB ()
+  {
+    fnt_PushSomeStuff (LocalGS.opCode - 0xb0 + 1, true);
+  }
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3358
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3358
+  PRIVATE void fnt_NPUSHB ()
+  {
+    fnt_PushSomeStuff (GETBYTE (LocalGS.insPtr), true);
+  }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3366
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3366
+  PRIVATE void fnt_PUSHW ()
+  {
+    fnt_PushSomeStuff (LocalGS.opCode - 0xb8 + 1, false);
+  }
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3374
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3374
+  PRIVATE void fnt_NPUSHW ()
+  {
+    fnt_PushSomeStuff (GETBYTE (LocalGS.insPtr), false);
+  }
+#endif
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525/) | macro expansion | 3331 | confirmed |
+| [GETBYTE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-getbyte-5c63b3/) | macro expansion | 3331 | confirmed |
+| [CHECK_PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525/) | macro expansion | 3338 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

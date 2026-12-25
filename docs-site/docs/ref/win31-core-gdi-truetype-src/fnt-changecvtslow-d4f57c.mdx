@@ -1,0 +1,120 @@
+---
+title: "fnt_ChangeCvtSlow() · FNT.C"
+description: "fnt_ChangeCvtSlow (PRIVATE void fnt_ChangeCvtSlow (fnt_ElementType*e…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1570-1576."
+keywords: ["fnt_ChangeCvtSlow", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-changecvtslow-d4f57c"
+sidebar_label: "fnt_ChangeCvtSlow"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_ChangeCvtSlow() · FNT.C\", \"description\": \"fnt_ChangeCvtSlow (PRIVATE void fnt_ChangeCvtSlow (fnt_ElementType*e…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1570-1576.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-changecvtslow-d4f57c\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_ChangeCvtSlow\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_ChangeCvtSlow\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-changecvtslow-d4f57c\"}]}]}'}} />
+</Head>
+
+# fnt_ChangeCvtSlow
+
+`fnt_ChangeCvtSlow` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 1570-1576. It calls `CHECK_CVT`, `FixDiv`, `fnt_GetCVTScale` (3 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1570) |
+| Lines | 1570–1576 (7 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:229 |
+
+## Signature
+
+```c
+PRIVATE void fnt_ChangeCvtSlow (fnt_ElementType*elem, ArrayIndex number, F26Dot6 delta)
+```
+
+
+## Full definition
+
+```c
+PRIVATE void fnt_ChangeCvtSlow (fnt_ElementType*elem, ArrayIndex number, F26Dot6 delta)
+{
+  CHECK_CVT (number);
+
+  delta = (F26Dot6) FixDiv (delta, fnt_GetCVTScale());
+  LocalGS.globalGS->controlValueTable[ number ] += delta;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*elem` | `fnt_ElementType` | `fnt_ElementType` — passed as argument 1 of `fnt_ChangeCvtSlow()` at line 1570. |
+| 2 | `number` | `ArrayIndex` | `ArrayIndex` — passed as argument 2 of `fnt_ChangeCvtSlow()` at line 1570; passed as argument 1 of `CHECK_CVT()` at line 1572. |
+| 3 | `delta` | `F26Dot6` | `F26Dot6` — passed as argument 3 of `fnt_ChangeCvtSlow()` at line 1570; assigned a new value at line 1574; returned to the caller (line 1575). |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+1 reference found: 0 confirmed, 1 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_Execute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-execute-cb589f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1744) | 1744 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1744
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1744
+    LocalGS.GetCVTEntry = fnt_GetCVTEntrySlow;
+    LocalGS.GetSingleWidth = fnt_GetSingleWidthSlow;
+    LocalGS.ChangeCvt = fnt_ChangeCvtSlow;
+  }
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-cvt-05e21a/) | macro expansion | 1572 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1574 | confirmed |
+| [fnt_GetCVTScale](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtscale-e0a2dc/) | direct call | 1574 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

@@ -1,0 +1,44 @@
+---
+title: "Build and regeneration guide"
+description: "How to build the original Windows 3.1 sources with MASM and 16-bit CL, and how to regenerate and rebuild this documentation site with docgen and Docusaurus."
+keywords: ["build", "toolchain", "regenerate", "docusaurus"]
+slug: "/build"
+sidebar_label: "Build guide"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"Build and regeneration guide\", \"description\": \"How to build the original Windows 3.1 sources with MASM and 16-bit CL, and how to regenerate and rebuild this documentation site with docgen and Docusaurus.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/build\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Build guide\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/build\"}]}]}'}} />
+</Head>
+
+# Build and regeneration guide
+
+## Building the original code
+
+The tree is built with MS-DOS tooling: `NMAKE` driving **MASM 5.1/6.0** and the **16-bit Microsoft C compiler**, wrapped in `.BAT` drivers such as `WIN31/BUILD.BAT`. `docgen` could not run any of it, so no translation unit was compiled on the machine that generated this site, and every libclang parse used synthesised flags (see the [coverage report](/coverage) and `ASSUMPTIONS.md`).
+
+```batch
+REM from a DOS box with MASM 5.1 and CL 6.0 on PATH
+SETENV.BAT
+BUILD.BAT
+```
+
+## Regenerating this site
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r tools/docgen/requirements.txt
+cd tools/docgen
+python -m docgen --config docgen.yaml          # index, render, validate
+python -m pytest docgen/tests -q                 # parser unit tests
+cd ../../docs-site
+npm ci
+npm run build
+```
+
+To document the whole tree instead of the configured scope, run `python -m docgen --config docgen.yaml --all`. That generates roughly 23,000 pages and is not what CI publishes; see the coverage report for the numbers.
+
+## Determinism
+
+The pipeline writes files in sorted order, embeds no timestamps or machine paths, and keys every page on a content hash. Running it twice on the same commit produces byte-identical output; CI re-runs it and fails on any diff.

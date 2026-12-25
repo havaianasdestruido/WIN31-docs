@@ -1,0 +1,97 @@
+---
+title: "sfnt_maxProfileTable() · SFNT.H"
+description: "sfnt_maxProfileTable (typedef struct { Fixed version; /* for this table…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.H, lines 142-158."
+keywords: ["sfnt_maxProfileTable", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "type alias", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/type-sfnt-maxprofiletable-c98c79"
+sidebar_label: "sfnt_maxProfileTable"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sfnt_maxProfileTable() · SFNT.H\", \"description\": \"sfnt_maxProfileTable (typedef struct { Fixed version; /* for this table…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.H, lines 142-158.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-maxprofiletable-c98c79\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sfnt_maxProfileTable\", \"codeSampleType\": \"type alias\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sfnt_maxProfileTable\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-maxprofiletable-c98c79\"}]}]}'}} />
+</Head>
+
+# sfnt_maxProfileTable
+
+`sfnt_maxProfileTable` is a  type alias defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.H`, lines 142-158. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.H#L142) |
+| Lines | 142–158 (17 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | type alias |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+typedef struct { Fixed version; /* for this table, set to 1.0 */ uint16 numGlyphs; uint16 maxPoints; /* in an individual glyph */ uint16 maxContours; /* in an individual glyph */ uint16 maxCompositePoints; /* in an composite glyph */ uint16 maxCompositeContours; /* in an composite glyph */ uint16 maxElements; /* set to 2, or 1 if no twilightzone points */ uint16 maxTwilightPoints; /* max points in
+```
+
+
+## Full definition
+
+```c
+typedef struct {
+    Fixed       version;                /* for this table, set to 1.0 */
+    uint16      numGlyphs;
+    uint16      maxPoints;              /* in an individual glyph */
+    uint16      maxContours;            /* in an individual glyph */
+    uint16      maxCompositePoints;     /* in an composite glyph */
+    uint16      maxCompositeContours;   /* in an composite glyph */
+    uint16      maxElements;            /* set to 2, or 1 if no twilightzone points */
+    uint16      maxTwilightPoints;      /* max points in element zero */
+    uint16      maxStorage;             /* max number of storage locations */
+    uint16      maxFunctionDefs;        /* max number of FDEFs in any preprogram */
+    uint16      maxInstructionDefs;     /* max number of IDEFs in any preprogram */
+    uint16      maxStackElements;       /* max number of stack elements for any individual glyph */
+    uint16      maxSizeOfInstructions;  /* max size in bytes for any individual glyph */
+    uint16      maxComponentElements;   /* number of glyphs referenced at top level */
+    uint16      maxComponentDepth;      /* levels of recursion, 1 for simple components */
+} sfnt_maxProfileTable;
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in SFNT.H](/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-ad01e5/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

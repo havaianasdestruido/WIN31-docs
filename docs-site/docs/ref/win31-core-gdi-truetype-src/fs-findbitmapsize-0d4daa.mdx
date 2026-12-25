@@ -1,0 +1,272 @@
+---
+title: "fs_FindBitMapSize() · FSCALER.C"
+description: "fs_FindBitMapSize (FS_ENTRY fs_FindBitMapSize (fs_GlyphInputType *in…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 629-763."
+keywords: ["fs_FindBitMapSize", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa"
+sidebar_label: "fs_FindBitMapSize"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fs_FindBitMapSize() · FSCALER.C\", \"description\": \"fs_FindBitMapSize (FS_ENTRY fs_FindBitMapSize (fs_GlyphInputType *in…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 629-763.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fs_FindBitMapSize\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fs_FindBitMapSize\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa\"}]}]}'}} />
+</Head>
+
+# fs_FindBitMapSize
+
+`fs_FindBitMapSize` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`, lines 629-763. It calls `FS_SETUPKEY`, `SETJUMP`, `error`, `CHECKSTAMP` and 8 more (28 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L629) |
+| Lines | 629–763 (135 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.H:288 |
+
+## Signature
+
+```c
+FS_ENTRY fs_FindBitMapSize (fs_GlyphInputType *inputPtr, fs_GlyphInfoType *outputPtr)
+```
+
+
+## Full definition
+
+```c
+FS_ENTRY fs_FindBitMapSize (fs_GlyphInputType *inputPtr, fs_GlyphInfoType *outputPtr)
+{
+  register fnt_ElementType  *elementPtr;
+  register int8             *workSpacePtr;
+  sc_CharDataType           charData;
+  register sc_BitMapData    *bitRecPtr;
+  uint16                    scan, byteWidth;
+  unsigned                  numPts;
+  int                       nx;
+  uint32                    size;
+  int                       error;
+
+  FS_SETUPKEY (INITIALIZED | NEWSFNT | NEWTRANS | GOTGLYPH);
+  SETJUMP (key, error);
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+#ifdef USE_OUTLINE_CACHE
+  key->outlineIsCached = false;
+#endif
+
+  elementPtr    = & (key->elementInfoRec.interpreterElements[GLYPHELEMENT]);
+  workSpacePtr  = key->memoryBases[WORK_SPACE_BASE];
+  bitRecPtr     = & (key->bitMapInfo);
+
+  charData      = *elementPtr;
+
+  if (key->phaseShift)
+    fs_45DegreePhaseShift (&charData);
+
+  sc_FindExtrema (&charData,  bitRecPtr);
+
+  scan          = bitRecPtr->high;
+  byteWidth     = bitRecPtr->wide >> 3;
+
+  {
+    BitMap * bm  = &outputPtr->bitMapInfo;
+    bm->baseAddr = 0;
+    bm->rowBytes = byteWidth;
+    bm->bounds   = bitRecPtr->bounds;
+    bm->bounds_26dot6    = bitRecPtr->bounds_26dot6;
+  }
+
+  numPts = charData.ep[charData.nc-1] + 1 + PHANTOMCOUNT;
+  {
+    register metricsType*metric = &outputPtr->metricInfo;
+    register unsigned index1 = numPts-PHANTOMCOUNT + RIGHTSIDEBEARING;
+    register unsigned index2 = numPts-PHANTOMCOUNT + LEFTSIDEBEARING;
+    register Fixed    tmp32;
+
+    metric->devAdvanceWidth.x     = DOT6TOFIX (charData.x[index1] - charData.x[index2]);
+    metric->devAdvanceWidth.y     = DOT6TOFIX (charData.y[index1] - charData.y[index2]);
+    index1 = numPts - PHANTOMCOUNT + LEFTEDGEPOINT;
+    metric->devLeftSideBearing.x  = DOT6TOFIX (charData.x[index1] - charData.x[index2]);
+    metric->devLeftSideBearing.y  = DOT6TOFIX (charData.y[index1] - charData.y[index2]);
+
+#ifndef PC_OS
+    metric->advanceWidth.x        = ShortMulDiv (key->metricScalarX, key->nonScaledAW, key->emResolution);
+    metric->advanceWidth.y 	  = 0;
+    if (!key->identityTransformation)
+      fsg_FixXYMul (&metric->advanceWidth.x, &metric->advanceWidth.y, &key->currentTMatrix);
+#endif
+
+    index2 = numPts - PHANTOMCOUNT + ORIGINPOINT;
+#ifndef PC_OS
+    metric->leftSideBearing.x = DOT6TOFIX (charData.x[index1] - charData.x[index2]);
+    metric->leftSideBearing.y = DOT6TOFIX (charData.y[index1] - charData.y[index2]);
+
+/* store away sidebearing along the advance width vector */
+    metric->leftSideBearingLine = metric->leftSideBearing;
+    metric->devLeftSideBearingLine = metric->devLeftSideBearing;
+#endif
+
+/* Add vector to left upper edge of bitmap for ease of positioning by client */
+    tmp32 = ((Fixed) (bitRecPtr->bounds.xMin) << 16) - DOT6TOFIX (charData.x[index1]);
+#ifndef PC_OS
+    metric->leftSideBearing.x            += tmp32;
+#endif
+    metric->devLeftSideBearing.x         += tmp32;
+    tmp32 = ((Fixed) (bitRecPtr->bounds.yMax) << 16) - DOT6TOFIX (charData.y[index1]);
+#ifndef PC_OS
+    metric->leftSideBearing.y		 += tmp32;
+#endif
+    metric->devLeftSideBearing.y	 += tmp32;
+  }
+
+  SET_STATE (INITIALIZED | NEWSFNT | NEWTRANS | GOTGLYPH | SIZEKNOWN);
+
+/* get memory for bitmap in bitMapRecord */
+  if (scan == 0) 
+    ++scan;
+
+  outputPtr->memorySizes[BITMAP_PTR_1] = (int) SHORTMUL (scan, byteWidth) + STAMPEXTRA;
+
+/* get memory for yLines & yBase in bitMapRecord */
+  size = (uint32) scan * ((bitRecPtr->nYchanges + 2) * sizeof (int16) + sizeof (int16 *));
+  outputPtr->memorySizes[BITMAP_PTR_2] = (int) size;
+
+#ifdef WINDOWS
+  if (size > 0x0ffffL)
+    return 1;
+#endif
+
+  if (fs_dropOutVal (key))
+  {
+/* get memory for xLines and xBase - used only for dropout control */
+    nx           = bitRecPtr->bounds.xMax - bitRecPtr->bounds.xMin;
+    if (nx == 0) 
+      ++nx;
+    size	 = (uint32) nx * ((bitRecPtr->nXchanges + 2) * sizeof (int16) + sizeof (int16 *));
+  }
+  else 
+    size = 0;
+
+#ifdef WINDOWS
+  if (size > 0x0ffffL)
+    return 1;
+#endif
+
+  outputPtr->memorySizes[BITMAP_PTR_3] = (int) size;
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+  return NO_ERR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*inputPtr` | `fs_GlyphInputType` | `fs_GlyphInputType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*outputPtr` | `fs_GlyphInfoType` | `fs_GlyphInfoType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+Returns at 3 points: `1`, `NO_ERR`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L584) | 584 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:584
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 584
+    if ((pfc->fStatus & FD_STATUS_BITMAPSIZE) == 0)
+    {
+      if (fs_FindBitMapSize (&pfc->fgi, &pfc->fgo))
+        return ERROR;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) | direct call | 641 | possible |
+| [SETJUMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-setjump-fec0e8/) | macro expansion | 642 | confirmed |
+| error _(outside the documented scope of this build)_ | address taken | 642 | possible |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 645 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 646 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 647 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 648 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 649 | confirmed |
+| [fs_45DegreePhaseShift](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-45degreephaseshift-191174/) | direct call | 662 | confirmed |
+| sc_FindExtrema _(outside the documented scope of this build)_ | direct call | 664 | confirmed |
+| [DOT6TOFIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735/) | macro expansion | 684 | confirmed |
+| [DOT6TOFIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735/) | macro expansion | 685 | confirmed |
+| [DOT6TOFIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735/) | macro expansion | 687 | confirmed |
+| [DOT6TOFIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735/) | macro expansion | 688 | confirmed |
+| [ShortMulDiv](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-shortmuldiv-3e559a/) | macro expansion | 691 | confirmed |
+| [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) | direct call | 694 | confirmed |
+| [DOT6TOFIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735/) | macro expansion | 699 | confirmed |
+| [DOT6TOFIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735/) | macro expansion | 700 | confirmed |
+| [DOT6TOFIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735/) | macro expansion | 708 | confirmed |
+| [DOT6TOFIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735/) | macro expansion | 713 | confirmed |
+| [SET_STATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-set-state-81615a/) | macro expansion | 720 | confirmed |
+| SHORTMUL _(outside the documented scope of this build)_ | macro expansion | 726 | confirmed |
+| [fs_dropOutVal](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-dropoutval-02dc40/) | direct call | 737 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 756 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 757 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 758 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 759 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 760 | confirmed |
+
+## Related
+
+- [Everything in FSCALER.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649/) — the file page lists all 18 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) — line 151
+- [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) — line 157
+- [dummyReleaseSfntFrag](/WIN31-docs/ref/win31-core-gdi-truetype-src/dummyreleasesfntfrag-4f27ff/) — line 184
+- [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) — line 195
+- [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) — line 230
+- [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) — line 238
+- [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) — line 265
+- [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) — line 350
+- [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) — line 479
+- [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) — line 523
+- [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) — line 548
+- [fs_ContourNoGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contournogridfit-0d746e/) — line 616
+- …and 5 more symbols in the same file.

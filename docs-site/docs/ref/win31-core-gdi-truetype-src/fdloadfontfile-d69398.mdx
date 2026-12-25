@@ -1,0 +1,180 @@
+---
+title: "FdLoadFontFile() · FD_FNT.C"
+description: "FdLoadFontFile (HFF FDENTRY FdLoadFontFile (PSZ pszFile, ULONG ul…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 97-110."
+keywords: ["FdLoadFontFile", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdloadfontfile-d69398"
+sidebar_label: "FdLoadFontFile"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdLoadFontFile() · FD_FNT.C\", \"description\": \"FdLoadFontFile (HFF FDENTRY FdLoadFontFile (PSZ pszFile, ULONG ul…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 97-110.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadfontfile-d69398\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdLoadFontFile\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdLoadFontFile\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadfontfile-d69398\"}]}]}'}} />
+</Head>
+
+# FdLoadFontFile
+
+HFF FDENTRY FdLoadFontFile (PSZ pszFileName) Add a font file to the list of the available font files.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L97) |
+| Lines | 97–110 (14 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:196, WIN31/CORE/INC/WIFE.H:449 |
+
+## Signature
+
+```c
+HFF FDENTRY FdLoadFontFile (PSZ pszFile, ULONG ulLangageID)
+```
+
+
+## Full definition
+
+```c
+HFF FDENTRY FdLoadFontFile (PSZ pszFile, ULONG ulLangageID)
+{
+  PFONT   pfnt;
+
+    // Check the file name
+  if (pfnt = CreateFnt (pszFile))
+  {
+      // fill in one
+    pfnt->uLangageID = CV_LANG ((unsigned) ulLangageID);
+    pfnt->uLangageID = SWAPW (pfnt->uLangageID);
+    return (HFF) pfnt;
+  }
+  return (HFF) ERROR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pszFile` | `PSZ` | `PSZ` — passed as argument 1 of `FdLoadFontFile()` at line 97; passed as argument 1 of `CreateFnt()` at line 102. |
+| 2 | `ulLangageID` | `ULONG` | `ULONG` — passed as argument 2 of `FdLoadFontFile()` at line 97. |
+
+### Returns
+
+Returns at 2 points: `(HFF) pfnt`, `(HFF) ERROR`.
+
+### Side effects
+
+- Calls allocation routines: `CreateFnt`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred**: memory is allocated here and not released in this routine, so the caller owns the result unless a later call frees it.
+- Source comment block lists calls to `fs_malloc`, `fs_free`. **Inferred** the parser did not see a direct call to `fs_malloc`, `fs_free`, which usually means the call is inside a macro expansion, a jump table or a call the compiler emitted.
+- History recorded in the source comment block: Fri Dec 08 11:28:35 1989 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+6 references found: 6 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/FONTENG1.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG1.ASM) | 0 | external declaration | confirmed |
+| — (file level) | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM) | 0 | external declaration | confirmed |
+| EngineMakeFontDir _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L1254) | 1254 | assembly call | confirmed |
+| LoadScalableFontFile _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L2842) | 2842 | assembly call | confirmed |
+| LoadScalableFontFile _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L2862) | 2862 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM) | 0 | external declaration | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/FONTENG1.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG1.ASM, line 0
+title	Font Engine Top Level Module
+if1
+```
+
+
+### Use 2: WIN31/CORE/GDI/FONTENG2.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 0
+title	Font Engine Top Level Module--exported functions/entry points
+if1
+```
+
+
+### Use 3: WIN31/CORE/GDI/FONTENG2.ASM:1254
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 1254
+	cCall	lpfnLoadFontFile
+else
+	cCall	FdLoadFontFile
+endif
+	mov	bx, ax			;if return value==-1L then this is not
+```
+
+
+### Use 4: WIN31/CORE/GDI/FONTENG2.ASM:2842
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 2842
+	push	0
+	push	nLanguageCode
+	cCall	FdLoadFontFile
+	mov	bx, ax
+	and	bx, dx
+```
+
+
+### Use 5: WIN31/CORE/GDI/FONTENG2.ASM:2862
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 2862
+	cCall	lpfnLoadFontFile
+else
+	cCall	FdLoadFontFile
+endif
+LFFHaveFontFileHandle:
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM, line 0
+	page	,132
+;------------------------------Module-Header--------------------------------;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CreateFnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/createfnt-64d1e3/) | direct call | 102 | confirmed |
+| [CV_LANG](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-cv-lang-765aa3/) | macro expansion | 105 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 106 | confirmed |
+
+## Related
+
+- [Everything in FD_FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe/) — the file page lists all 8 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdUnloadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdunloadfontfile-e421b1/) — line 124
+- [FdQueryMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerymetrics-9f005a/) — line 178
+- [FdQueryFaces](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e/) — line 289
+- [GetIfiMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-3700de/) — line 335
+- [FillIFIName](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b/) — line 466
+- [CreateFnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/createfnt-64d1e3/) — line 489
+- [ReleaseSFNT2](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt2-24b186/) — line 657

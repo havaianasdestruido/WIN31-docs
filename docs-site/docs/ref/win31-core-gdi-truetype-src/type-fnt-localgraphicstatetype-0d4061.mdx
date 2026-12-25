@@ -1,0 +1,116 @@
+---
+title: "fnt_LocalGraphicStateType() · FNT.H"
+description: "fnt_LocalGraphicStateType (typedef struct fnt_LocalGraphicStateType { fnt_El…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 222-257."
+keywords: ["fnt_LocalGraphicStateType", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "type alias", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/type-fnt-localgraphicstatetype-0d4061"
+sidebar_label: "fnt_LocalGraphicStateType"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_LocalGraphicStateType() · FNT.H\", \"description\": \"fnt_LocalGraphicStateType (typedef struct fnt_LocalGraphicStateType { fnt_El…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 222-257.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-localgraphicstatetype-0d4061\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_LocalGraphicStateType\", \"codeSampleType\": \"type alias\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_LocalGraphicStateType\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-localgraphicstatetype-0d4061\"}]}]}'}} />
+</Head>
+
+# fnt_LocalGraphicStateType
+
+This is the local graphics state
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H#L222) |
+| Lines | 222–257 (36 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | type alias |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+typedef struct fnt_LocalGraphicStateType { fnt_ElementType *CE0, *CE1, *CE2; /* The character element pointers */ VECTOR proj; /* Projection Vector */ VECTOR free; /* Freedom Vector */ VECTOR oldProj; /* Old Projection Vector */ F26Dot6 *stackPointer; uint8 *insPtr; /* Pointer to the instruction we are about to execute */ fnt_ElementType *elements; fnt_GlobalGraphicStateType *globalGS; FntTraceFun
+```
+
+
+## Full definition
+
+```c
+typedef struct fnt_LocalGraphicStateType {
+	fnt_ElementType *CE0, *CE1, *CE2; 	/* The character element pointers */
+	VECTOR proj; 						/* Projection Vector */
+	VECTOR free;						/* Freedom Vector */
+	VECTOR oldProj; 					/* Old Projection Vector */
+	F26Dot6 *stackPointer;
+
+	uint8 *insPtr; 						/* Pointer to the instruction we are about to execute */
+    fnt_ElementType *elements;
+    fnt_GlobalGraphicStateType *globalGS;
+        FntTraceFunc TraceFunc;
+
+    ArrayIndex Pt0, Pt1, Pt2; 			/* The internal reference points */
+	int16   roundToGrid;			
+	LoopCount loop; 					/* The loop variable */	
+	uint8 opCode; 						/* The instruction we are executing */
+	uint8 padByte;
+	int16 padWord;
+
+	/* Above is exported to client in FontScaler.h */
+
+	VECTORTYPE pfProj; /* = pvx * fvx + pvy * fvy */
+
+	FntMoveFunc MovePoint;
+	FntProject Project;
+	FntProject OldProject;
+	InterpreterFunc Interpreter;
+        F26Dot6 (*GetCVTEntry) (ArrayIndex n);
+        F26Dot6 (*GetSingleWidth) (void);
+
+        FntMoveFunc ChangeCvt;
+        Fixed       cvtDiagonalStretch;
+
+	jmp_buf	env;		/* always be at the end, since it is unknown size */
+
+} fnt_LocalGraphicStateType;
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-94e60c/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

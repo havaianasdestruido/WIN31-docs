@@ -1,0 +1,128 @@
+---
+title: "sc_wnNrowFill() · SC.C"
+description: "sc_wnNrowFill (PRIVATE void sc_wnNrowFill (int rowM, int nRows,…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 620-635. `sc_wnNrowFill` is a function defined"
+keywords: ["sc_wnNrowFill", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105"
+sidebar_label: "sc_wnNrowFill"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sc_wnNrowFill() · SC.C\", \"description\": \"sc_wnNrowFill (PRIVATE void sc_wnNrowFill (int rowM, int nRows,…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 620-635. `sc_wnNrowFill` is a function defined\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sc_wnNrowFill\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sc_wnNrowFill\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105\"}]}]}'}} />
+</Head>
+
+# sc_wnNrowFill
+
+`sc_wnNrowFill` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines 620-635. It calls `FILLONEROW` (1 call site).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L620) |
+| Lines | 620–635 (16 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:88 |
+
+## Signature
+
+```c
+PRIVATE void sc_wnNrowFill (int rowM, int nRows, sc_BitMapData *bbox)
+```
+
+
+## Full definition
+
+```c
+PRIVATE void sc_wnNrowFill (int rowM, int nRows, sc_BitMapData *bbox)
+{
+  uint32  longsWide = bbox->wide >> 5;
+  uint32  lineWide = bbox->nYchanges + 2;
+  uint32 * rowB = bbox->bitMap;
+  int16  * lineB = * (bbox->yBase + rowM + nRows - 1);
+  int     xMin = bbox->bounds.xMin;
+  while (nRows-- > 0)
+  {
+    uint32 * row = rowB;
+    int16 * line = lineB;
+    FILLONEROW (row, longsWide, line, lineWide, xMin)   
+    rowB += longsWide;
+    lineB -= lineWide;
+  }
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `rowM` | `int` | `int` — passed as argument 1 of `sc_wnNrowFill()` at line 620. |
+| 2 | `nRows` | `int` | `int` — passed as argument 2 of `sc_wnNrowFill()` at line 620; passed as argument 1 of `while()` at line 627. |
+| 3 | `*bbox` | `sc_BitMapData` | `sc_BitMapData` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L374) | 374 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:374
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 374
+  }
+
+  sc_wnNrowFill (lowBand, highBand - lowBand , bbox);
+
+  if (scanKind)
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [FILLONEROW](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fillonerow-87e773/) | macro expansion | 631 | confirmed |
+
+## Related
+
+- [Everything in SC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) — the file page lists all 22 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) — line 161
+- [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) — line 662
+- [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) — line 679
+- [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) — line 770
+- [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) — line 1179
+- [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) — line 1206
+- [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) — line 1233
+- [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) — line 1260
+- [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) — line 1287
+- [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) — line 1322
+- [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) — line 1357
+- [DDA_4_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-y-b6c7eb/) — line 1391
+- …and 9 more symbols in the same file.

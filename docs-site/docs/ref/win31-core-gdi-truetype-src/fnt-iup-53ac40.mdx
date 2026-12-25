@@ -1,0 +1,294 @@
+---
+title: "fnt_IUP() · FNT.C"
+description: "fnt_IUP (PRIVATE void fnt_IUP ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 2529-2677. `fnt_IUP` is a function defined in"
+keywords: ["fnt_IUP", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-iup-53ac40"
+sidebar_label: "fnt_IUP"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_IUP() · FNT.C\", \"description\": \"fnt_IUP (PRIVATE void fnt_IUP ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 2529-2677. `fnt_IUP` is a function defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-iup-53ac40\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_IUP\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_IUP\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-iup-53ac40\"}]}]}'}} />
+</Head>
+
+# fnt_IUP
+
+`fnt_IUP` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 2529-2677. It calls `start`, `fnt_NextPt1`, `SHORTMUL`, `FixDiv` and 1 more (11 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2529) |
+| Lines | 2529–2677 (149 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:276 |
+
+## Signature
+
+```c
+PRIVATE void fnt_IUP ()
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_IUP ()
+  {
+    register ArrayIndex pt;
+    register F26Dot6 *ooCoord;          /* Jean made me lie, these are really ints */
+    LoopCount ctr;
+    F26Dot6 * coord, *oCoord;
+    int mask;
+    ArrayIndex ptOrg, end;
+    ArrayIndex ep_ctr, sp_ctr;
+    fnt_ElementType *pCE2 = LocalGS.CE2;
+    int8  *pFlags = pCE2->f;
+
+    if (LocalGS.opCode & 0x01)
+    {
+        /* do x */
+      coord = pCE2->x;
+      oCoord = pCE2->ox;
+      ooCoord = pCE2->oox;
+      mask = XMOVED;
+    } 
+    else 
+    {
+        /* do y */
+      coord = pCE2->y;
+      oCoord = pCE2->oy;
+      ooCoord = pCE2->ooy;
+      mask = YMOVED;
+    }
+
+      /* loop through contours */
+    for (ctr = 0; ctr < pCE2->nc; ctr++)
+    {
+      sp_ctr = pt = pCE2->sp[ctr];
+      ep_ctr = pCE2->ep[ctr];
+      while (! (pFlags[pt] & mask) && pt <= ep_ctr)
+        pt++;
+      if (pt > ep_ctr)
+	continue;
+      ptOrg = pt;
+      do 
+      {
+        ArrayIndex start;
+        ArrayIndex ptMin, ptMax;
+        F26Dot6 _min, o_min, oo_min, dmin, oo_delta;
+
+        do
+        {
+          start = pt;
+          pt = fnt_NextPt1 (pt);
+        }
+        while (ptOrg != pt && (pFlags[pt] & mask));
+
+        if (ptOrg == pt)
+          break;
+
+        end = pt;
+        do
+          end = fnt_NextPt1 (end);
+        while (!(pFlags[end] & mask));
+
+        if (ooCoord[start] < ooCoord[end])
+        {
+          ptMin = start;
+          ptMax = end;
+        }
+        else
+        {
+          ptMin = end;
+          ptMax = start;
+        }
+
+        _min  = coord[ptMin];
+        o_min = oCoord[ptMin];
+        dmin  = _min - o_min;
+        oo_delta = ooCoord[ptMax] - (oo_min = ooCoord[ptMin]);
+
+        if (oo_delta)
+        {
+          F26Dot6 dmax;
+          F26Dot6 _delta, o_max, corr, oCoord_pt;
+          register int32 tmp;
+
+          o_max = oCoord[ptMax];
+          dmax = _delta  = coord[ptMax];
+          dmax -= o_max;
+          _delta -= _min;
+
+          if (oo_delta < 32768 && _delta < 32768)
+          {
+            corr = oo_delta >> 1;
+            for (; pt != end; pt = fnt_NextPt1 (pt))
+            {
+              oCoord_pt = oCoord[pt];
+              if (oCoord_pt > o_min && oCoord_pt < o_max)
+              {
+                tmp = SHORTMUL (ooCoord[pt] - oo_min, _delta);
+                tmp += corr;
+                tmp /= oo_delta;
+                coord[pt] = (F26Dot6) tmp + _min;
+              }
+              else
+              {
+                if (oCoord_pt >= o_max)
+                  oCoord_pt += dmax;
+                else
+                  oCoord_pt += dmin;
+                coord[pt] = oCoord_pt;
+              }
+            }
+          }
+          else
+          {
+            Fixed ratio;
+            int firstTime;
+
+            firstTime = true;
+            for (; pt != end; pt = fnt_NextPt1 (pt))
+            {
+              tmp = oCoord[pt];
+              if (tmp <= o_min)
+                tmp += dmin;
+              else
+                if (tmp >= o_max)
+                  tmp += dmax;
+                else
+                {
+                  if (firstTime)
+                  {
+                    ratio = FixDiv (_delta, oo_delta);
+                    firstTime = 0;
+                  }
+                  tmp = ooCoord[pt];
+                  tmp -= oo_min;
+                  tmp = FixMul (tmp, ratio);
+                  tmp += _min;
+                }
+              coord[pt] = (F26Dot6) tmp;
+            }
+          }
+        }
+        else
+          while (pt != end)
+          {
+            coord[pt] += dmin;
+            pt = fnt_NextPt1 (pt);
+          }
+      } while (pt != ptOrg);
+    }
+  }
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifndef IN_ASM`.
+
+## Used by
+
+3 references found: 0 confirmed, 3 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L392) | 392 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L557) | 557 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L558) | 558 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:392
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 392
+  fnt_DUP, fnt_SetLocalGraphicState, fnt_CLEAR, fnt_SWAP, fnt_DEPTH, fnt_CINDEX, fnt_MINDEX, fnt_ALIGNPTS,
+  fnt_RAW, fnt_UTP, fnt_LOOPCALL, fnt_CALL, fnt_FDEF, fnt_IllegalInstruction, fnt_MDAP, fnt_MDAP,
+  fnt_IUP, fnt_IUP, fnt_SHP, fnt_SHP, fnt_SHC, fnt_SHC, fnt_SHE, fnt_SHE,
+  fnt_SHPIX, fnt_IP, fnt_MSIRP, fnt_MSIRP, fnt_ALIGNRP, fnt_SetRoundState, fnt_MIAP, fnt_MIAP,
+  fnt_NPUSHB, fnt_NPUSHW, fnt_WS, fnt_RS, fnt_WCVT, fnt_RCVT, fnt_RC, fnt_RC,
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:557
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 557
+
+        /***** 0x30 - 0x3f *****/
+        *function++ = fnt_IUP;
+        *function++ = fnt_IUP;
+        *function++ = fnt_SHP;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:558
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 558
+        /***** 0x30 - 0x3f *****/
+        *function++ = fnt_IUP;
+        *function++ = fnt_IUP;
+        *function++ = fnt_SHP;
+        *function++ = fnt_SHP;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [start](/WIN31-docs/ref/win31-core-gdi-truetype-src/start-7e0482/) | address taken | 2576 | possible |
+| [fnt_NextPt1](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fnt-nextpt1-5dded8/) | macro expansion | 2577 | confirmed |
+| [fnt_NextPt1](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fnt-nextpt1-5dded8/) | macro expansion | 2586 | confirmed |
+| [start](/WIN31-docs/ref/win31-core-gdi-truetype-src/start-7e0482/) | address taken | 2591 | possible |
+| [start](/WIN31-docs/ref/win31-core-gdi-truetype-src/start-7e0482/) | address taken | 2597 | possible |
+| [fnt_NextPt1](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fnt-nextpt1-5dded8/) | macro expansion | 2619 | confirmed |
+| SHORTMUL _(outside the documented scope of this build)_ | macro expansion | 2624 | confirmed |
+| [fnt_NextPt1](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fnt-nextpt1-5dded8/) | macro expansion | 2645 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 2657 | confirmed |
+| [FixMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 2662 | confirmed |
+| [fnt_NextPt1](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fnt-nextpt1-5dded8/) | macro expansion | 2673 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

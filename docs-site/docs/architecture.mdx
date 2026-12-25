@@ -1,0 +1,129 @@
+---
+title: "Architecture of Windows 3.1 Source"
+description: "Module map of the Windows 3.1 Source: 417 modules, 6,060 source files and the measured call graph between them. Documented from the source tree with"
+keywords: ["architecture", "module map", "Windows 3.1"]
+slug: "/architecture"
+sidebar_label: "Architecture"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"Architecture of Windows 3.1 Source\", \"description\": \"Module map of the Windows 3.1 Source: 417 modules, 6,060 source files and the measured call graph between them. Documented from the source tree with\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/architecture\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Architecture\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/architecture\"}]}]}'}} />
+</Head>
+
+# Architecture
+
+The tree is organised by product, then by component. The diagram below is built from the directories actually present on disk.
+
+```mermaid
+flowchart TD
+  r_DOS["DOS (143 files)"]
+  r_SONIC["SONIC (358 files)"]
+  r_WIN31["WIN31 (5002 files)"]
+  r_WINHELP["WINHELP (557 files)"]
+  r_DOS --> m_DOS_DEV_EMM386["EMM386 (70)"]
+  r_DOS --> m_DOS_TOOLS_INCLUDE["INCLUDE (35)"]
+  r_DOS --> m_DOS_DEV_EMM386_LHVXD["LHVXD (12)"]
+  r_DOS --> m_DOS_DEV_RAMDRIVE["RAMDRIVE (11)"]
+  r_DOS --> m_DOS_DEV_HIMEM["HIMEM (9)"]
+  r_DOS --> m_DOS_TOOLS_BIN["BIN (5)"]
+  r_DOS --> m_DOS_INC["INC (1)"]
+  r_SONIC --> m_SONIC["SONIC (103)"]
+  r_SONIC --> m_SONIC_MMSYSTEM["MMSYSTEM (45)"]
+  r_SONIC --> m_SONIC_SOUNDREC["SOUNDREC (20)"]
+  r_SONIC --> m_SONIC_CPL_MIDI["MIDI (17)"]
+  r_SONIC --> m_SONIC_SNDBLST1["SNDBLST1 (17)"]
+  r_SONIC --> m_SONIC_SNDBLST2["SNDBLST2 (17)"]
+  r_SONIC --> m_SONIC_MPLAYER["MPLAYER (16)"]
+  r_SONIC --> m_SONIC_MCISEQ["MCISEQ (15)"]
+  r_SONIC --> m_SONIC_MCICDA["MCICDA (12)"]
+  r_SONIC --> m_SONIC_MPU401["MPU401 (12)"]
+  r_SONIC --> m_SONIC_MCIWAVE["MCIWAVE (11)"]
+  r_SONIC --> m_SONIC_CPL_DRIVERS["DRIVERS (9)"]
+  r_SONIC --> m_SONIC_MMSOUND["MMSOUND (9)"]
+  r_SONIC --> m_SONIC_ADLIB["ADLIB (8)"]
+  r_WIN31 --> m_WIN31_CORE_USER["USER (193)"]
+  r_WIN31 --> m_WIN31_CORE_GDI["GDI (174)"]
+  r_WIN31 --> m_WIN31_APPS_WRITE["WRITE (142)"]
+  r_WIN31 --> m_WIN31_DRIVERS_PRINTERS_FINSTALL["FINSTALL (115)"]
+  r_WIN31 --> m_WIN31_DRIVERS_DISPLAY_8PLANE_V7VGA["V7VGA (105)"]
+  r_WIN31 --> m_WIN31_APPS_PBRUSH["PBRUSH (104)"]
+  r_WIN31 --> m_WIN31_CORE_KERNEL["KERNEL (95)"]
+  r_WIN31 --> m_WIN31_DRIVERS_DISPLAY_8PLANE_XGA["XGA (92)"]
+  r_WIN31 --> m_WIN31_DRIVERS_PRINTERS_PSTT["PSTT (87)"]
+  r_WIN31 --> m_WIN31_DRIVERS_DISPLAY_4PLANE["4PLANE (84)"]
+  r_WIN31 --> m_WIN31_DRIVERS_DISPLAY_8PLANE_8514_SOURCE["SOURCE (83)"]
+  r_WIN31 --> m_WIN31_CORE_WINOLDAP_GRABBERS["GRABBERS (79)"]
+  r_WIN31 --> m_WIN31_DRIVERS_PRINTERS["PRINTERS (73)"]
+  r_WIN31 --> m_WIN31_WIN386D_INCLUDE["INCLUDE (73)"]
+  r_WINHELP --> m_WINHELP["WINHELP (161)"]
+  r_WINHELP --> m_WINHELP_HELP3_1["HELP3.1 (84)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_WINAPP["WINAPP (62)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_FRAME["FRAME (34)"]
+  r_WINHELP --> m_WINHELP_THCTOOLS_SRC_DOCTOOLS["DOCTOOLS (28)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_WINPMLYR["WINPMLYR (26)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_FS["FS (25)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_NAV["NAV (19)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_BTREE["BTREE (14)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_OS2LAYER["OS2LAYER (14)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_WINLAYER["WINLAYER (11)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_SORT["SORT (9)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_ZECK["ZECK (9)"]
+  r_WINHELP --> m_WINHELP_HELP3_1_SRC_ADT["ADT (8)"]
+```
+
+The tree parses into **417 modules** and **6,060 source files**. Modules are the deepest directory that owns a build file (`MAKEFILE`, `*.MAK`, `BUILD.BAT`), so they follow the original build structure rather than an arbitrary folder depth.
+
+## Largest modules
+
+| Module | Files | Lines | Documented here |
+| --- | --- | --- | --- |
+| WIN31/CORE/USER | 193 | 106,864 | index only |
+| WIN31/CORE/GDI | 174 | 117,538 | index only |
+| WINHELP | 161 | 57,479 | index only |
+| WIN31/APPS/WRITE | 142 | 77,793 | index only |
+| WIN31/DRIVERS/PRINTERS/FINSTALL | 115 | 48,824 | index only |
+| WIN31/DRIVERS/DISPLAY/8PLANE/V7VGA | 105 | 55,666 | index only |
+| WIN31/APPS/PBRUSH | 104 | 26,269 | index only |
+| SONIC | 103 | 34,183 | index only |
+| WIN31/CORE/KERNEL | 95 | 73,706 | index only |
+| WIN31/DRIVERS/DISPLAY/8PLANE/XGA | 92 | 44,539 | index only |
+| WIN31/DRIVERS/PRINTERS/PSTT | 87 | 26,704 | index only |
+| WIN31/DRIVERS/DISPLAY/4PLANE | 84 | 72,810 | index only |
+| WINHELP/HELP3.1 | 84 | 11,320 | index only |
+| WIN31/DRIVERS/DISPLAY/8PLANE/8514/SOURCE | 83 | 45,182 | index only |
+| WIN31/CORE/WINOLDAP/GRABBERS | 79 | 49,257 | index only |
+| WIN31/DRIVERS/PRINTERS | 73 | 17,233 | index only |
+| WIN31/WIN386D/INCLUDE | 73 | 23,933 | index only |
+| WIN31/WIN386R/INCLUDE | 73 | 23,933 | index only |
+| DOS/DEV/EMM386 | 70 | 52,229 | index only |
+| WIN31/DRIVERS/DISPLAY/8PLANE/TIGA | 65 | 29,143 | index only |
+
+## Cross-module call graph (documented scope)
+
+```mermaid
+flowchart LR
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|109| WIN31_CORE_SHELL_CONTROL["CONTROL"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|88| WIN31_CORE_GDI["GDI"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|61| WIN31_CORE_GDI_TRUETYPE_FD_LIB["FD_LIB"]
+  WIN31_CORE_GDI["GDI"] -->|32| WIN31_CORE_GDI_TRUETYPE_SRC["SRC"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|25| WINHELP["WINHELP"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|20| WIN31_APPS_SETUP_WIN_RTF["RTF"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|14| WIN31_CORE_KERNEL["KERNEL"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|11| DOS_TOOLS_INCLUDE["INCLUDE"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|11| WIN31_CORE_SHELL_PRINTMAN["PRINTMAN"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|10| SONIC_MCIPIONR["MCIPIONR"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|6| SONIC_CPL_DRIVERS_SULIB["SULIB"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|6| WIN31_CORE_GDI_TRUETYPE["TRUETYPE"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|6| WIN31_DRIVERS_PRINTERS_TTY["TTY"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|4| WIN31_CORE_LIBW["LIBW"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|3| SONIC["SONIC"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|2| WIN31_CORE_KERNEL_SWAPPRO["SWAPPRO"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|2| WIN31_DRIVERS_DISPLAY_8PLANE_XGA["XGA"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|1| WIN31_APPS_CARDFILE["CARDFILE"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|1| WIN31_CORE_DOSX["DOSX"]
+  WIN31_CORE_GDI_TRUETYPE_SRC["SRC"] -->|1| WINHELP_HELP3_1_SRC_WINAPP["WINAPP"]
+```
+
+**Inferred** from 20 module pairs with at least one resolved call site. Edges are the number of confirmed call sites.

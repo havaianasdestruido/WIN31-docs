@@ -1,0 +1,129 @@
+---
+title: "sortRows() · SC.C"
+description: "sortRows (PRIVATE void sortRows (sc_BitMapData *bbox, int16…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 679-695. rwb 4/5/90 Sort OnTransition and"
+keywords: ["sortRows", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sortrows-870ec6"
+sidebar_label: "sortRows"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sortRows() · SC.C\", \"description\": \"sortRows (PRIVATE void sortRows (sc_BitMapData *bbox, int16…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 679-695. rwb 4/5/90 Sort OnTransition and\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sortRows\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sortRows\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6\"}]}]}'}} />
+</Head>
+
+# sortRows
+
+rwb 4/5/90 Sort OnTransition and OffTransitions in Ylines arrays
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L679) |
+| Lines | 679–695 (17 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+
+## Signature
+
+```c
+PRIVATE void sortRows (sc_BitMapData *bbox, int16**lowRowP, int16**highRowP)
+```
+
+
+## Full definition
+
+```c
+PRIVATE void sortRows (sc_BitMapData *bbox, int16**lowRowP, int16**highRowP)
+{
+  register uint16 n = bbox->nYchanges + 1;                        /*<9>*/
+  int16 * p, *pend;
+
+  if (highRowP < lowRowP) 
+    return;
+  p = *lowRowP;
+  pend = *highRowP;
+  do
+  {
+    ISORT (p + 1, p);
+    p += n;                                                                                 /*<9>*/
+    ISORT (p - *p, p);
+    ++p;
+  } while (p <= pend);
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*bbox` | `sc_BitMapData` | `sc_BitMapData` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `**lowRowP` | `int16` | `int16` — passed as argument 2 of `sortRows()` at line 679. |
+| 3 | `**highRowP` | `int16` | `int16` — passed as argument 3 of `sortRows()` at line 679. |
+
+### Returns
+
+Returns at 1 point: `void`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L344) | 344 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:344
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 344
+  }
+
+  sortRows (bbox, lowRowP, highRowP);
+  if (scanKind) 
+    sortCols (bbox);
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| ISORT _(outside the documented scope of this build)_ | macro expansion | 690 | confirmed |
+| ISORT _(outside the documented scope of this build)_ | macro expansion | 692 | confirmed |
+
+## Related
+
+- [Everything in SC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) — the file page lists all 22 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) — line 161
+- [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) — line 620
+- [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) — line 662
+- [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) — line 770
+- [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) — line 1179
+- [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) — line 1206
+- [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) — line 1233
+- [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) — line 1260
+- [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) — line 1287
+- [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) — line 1322
+- [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) — line 1357
+- [DDA_4_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-y-b6c7eb/) — line 1391
+- …and 9 more symbols in the same file.

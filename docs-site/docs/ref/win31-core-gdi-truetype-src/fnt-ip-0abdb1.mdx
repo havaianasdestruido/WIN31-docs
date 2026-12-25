@@ -1,0 +1,459 @@
+---
+title: "@fnt_IP() · ACCEL.ASM"
+description: "@fnt_IP (@fnt_IP proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 1814-2175. `@fnt_IP` is a public assembly procedure defined in"
+keywords: ["@fnt_IP", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-ip-0abdb1"
+sidebar_label: "@fnt_IP"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"@fnt_IP() · ACCEL.ASM\", \"description\": \"@fnt_IP (@fnt_IP proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 1814-2175. `@fnt_IP` is a public assembly procedure defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ip-0abdb1\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"@fnt_IP\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"@fnt_IP\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ip-0abdb1\"}]}]}'}} />
+</Head>
+
+# @fnt_IP
+
+`@fnt_IP` is a  public assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM`, lines 1814-2175. It calls `@MulDivShorts` (3 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM#L1814) |
+| Lines | 1814–2175 (362 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+@fnt_IP proc _near
+```
+
+
+## Full definition
+
+```nasm
+@fnt_IP proc _near
+
+        push    bp
+        sub     sp, 30
+        mov     bp, sp
+
+        xor     dx, dx
+        mov     di, offset _LocalGS         ;DI=gs->CE0
+
+;   twilight = pCE0 == gs->elements || gs->CE1 == gs->elements || pCE2 == gs->elements;
+;   int o_oo = twilight ? 0 : pCE2->oox - pCE2->ox;
+
+        mov     ax, _LocalGS.elements
+        mov     cx, 3
+        repne scasw
+        je      short ip_save_CE2
+        mov     di, [word ptr di-2]         ;DI = pCE2
+        mov     dx, [di].ET.oox
+        sub     dx, [di].ET.ox
+
+        .errnz  LG.CE0
+        .errnz  LG.CE1 - 2
+        .errnz  LG.CE2 - 4
+
+ip_save_CE2:
+        mov     si, _LocalGS.CE2            ;gs->CE2
+        mov     ip_pCE2, si
+        lea     di, ip_pCE2_x
+        movsw                               ;pCE2_x =  pCE2->x
+        movsw                               ;pCE2_y =  pCE2->y
+        lodsw                               ;pCE2->ox + o_oo
+        add     ax, dx
+        stosw
+        lodsw                               ;pCE2->oy + o_oo
+        add     ax, dx
+        stosw
+
+        .errnz  ET.x
+        .errnz  ET.y-2
+        .errnz  ET.ox-4
+        .errnz  ET.oy-6
+
+        lea     si, _LocalGS.MovePoint      ;MovePoint = gs->MovePoint
+        movsw
+        lodsw                               ;Project    = gs->Project
+        stosw
+        mov     cx, word ptr [si]           ;OldProject = gs->OldProject
+        mov     word ptr [di], cx           ;ax = Project
+
+        .errnz  LG.Project - LG.MovePoint - 2
+        .errnz  LG.OldProject - LG.MovePoint - 4
+
+        mov     cx, _LocalGS.loop_
+        inc     cx                          ;loop till cLoop > 0
+        mov     ip_cloop, cx
+        mov     _LocalGS.loop_, 0
+        mov     si, _LocalGS.CE0            ;gs->CE0
+        mov     cx, _LocalGS.Pt1            ;BX=gs->Pt1
+        shl     cx, 1
+
+;       Test if this is one of the fast case ?.
+
+        mov     bx, IP_ACCEL_X              ;Flags
+        cmp     ax, offset @fnt_XProject    ;ax = Project
+        jz      short ip_init
+        mov     bx, IP_ACCEL_Y
+        cmp     ax, offset @fnt_YProject    ;ax = Project
+        jz      short ip_init_y
+        xor     bx, bx
+
+ip_init:
+        mov     di, word ptr [si].ET.x      ;gs->CE0->x
+        add     di, cx                      ;&gs->CE0->x[gs->Pt1]
+        mov     ax, word ptr [di]           ;gs->CE0->x[gs->Pt1]
+        mov     ip_x_RP1, ax                ;x_RP1 = gs->CE0->x[gs->Pt1]
+
+        mov     di, word ptr [si].ET.ox     ;gs->CE0->ox
+        add     di, cx                      ;&(gs->CE0->ox)[gs->Pt1]
+        add     di, dx                      ;&(gs->CE0->ox + o_oo)[gs->Pt1]
+        mov     ax, word ptr [di]           ;(gs->CE0->ox + o_oo)[gs->Pt1]
+        mov     ip_ox_RP1, ax               ;ox_RP1 = (gs->CE0->ox + o_oo)[gs->Pt1]
+        test    bx, IP_ACCEL_X
+        jnz     short ip_init_end
+
+ip_init_y:
+        mov     di, word ptr [si].ET.y      ;gs->CE0->y
+        add     di, cx                      ;&gs->CE0->y[gs->Pt1]
+        mov     ax, word ptr [di]           ;gs->CE0->y[gs->Pt1]
+        mov     ip_y_RP1, ax                ;y_RP1 = gs->CE0->y[gs->Pt1]
+
+        mov     di, word ptr [si].ET.oy     ;gs->CE0->oy
+        add     di, cx                      ;&(gs->CE0->oy)[gs->Pt1]
+        add     di, dx                      ;&(gs->CE0->oy + o_oo)[gs->Pt1]
+        mov     ax, word ptr [di]           ;(gs->CE0->oy + o_oo)[gs->Pt1]
+        mov     ip_oy_RP1, ax               ;oy_RP1 = (gs->CE0->oy + o_oo)[gs->Pt1]
+
+ip_init_end:
+        mov     ax, bx
+        mov     si, _LocalGS.CE1
+        mov     cx, _LocalGS.Pt2
+        shl     cx, 1
+
+        test    ax, IP_ACCEL_X
+        jnz     short ip_x
+        test    ax, IP_ACCEL_Y
+        jnz     short ip_y
+        jmp     ip_xy
+
+
+;
+;       Projection on the X only
+;
+
+;       SI      pCE1
+;       CX      RP2 >> 1
+;       DX      o_oo
+;
+;   if (oldRange = (pCE1->ox + o_oo)[RP2] - ox_RP1)
+;     proj = pCE1->x[RP2] - x_RP1;
+
+ip_x:
+        mov     di, [si].ET.ox              ;pCE1->ox
+        add     di, cx
+        add     di, dx                      ;&(pCE1->ox + o_oo)[RP2]
+        mov     ax, word ptr [di]           ;(pCE1->ox + o_oo)[RP2]
+        sub     ax, ip_ox_RP1               ;(pCE1->ox + o_oo)[RP2] - ox_RP1
+        mov     ip_OldRange, ax
+        mov     di, [si].ET.x               ;pCE1->x
+        add     di, cx                      ;&pCE1->x[RP2]
+        mov     ax, word ptr [di]           ;pCE1->x[RP2]
+        sub     ax, ip_x_RP1                ;pCE1->x[RP2] - x_RP1
+        mov     ip_proj, ax
+
+;       SI      arg1 * 2
+;       DI      gs
+;
+;   for (; cLoop >= 0; cLoop--)
+;   {
+;     arg1 = (ArrayIndex)CHECK_POP (gs->stackPointer);
+;     MovePoint(pCE2, arg1, (oldRange ? (F26Dot6) MulDiv26Dot6( proj, pCE2_ox[arg1] - ox_RP1, oldRange ) : pCE2_ox[arg1] - ox_RP1)
+;         -(pCE2_x[arg1] - x_RP1), gs);
+;   }
+
+ip_loop_x:
+        dec     ip_cLoop
+        js      short ip_loop_x_exit
+
+ip_inner_loop_x:
+        sub     _LocalGS.stackPointer, 2
+        mov     bx, _LocalGS.stackPointer
+        mov     si, word ptr [bx]           ;CHECK_POP (gs->stackPointer)
+        shl     si, 1
+
+        mov     bx, ip_pCE2_ox
+        add     bx, si                      ;&pCE2_ox[arg1]
+        mov     ax, word ptr [bx]           ;pCE2_ox[arg1]
+        sub     ax, ip_ox_RP1               ;pCE2_ox[arg1] - ox_RP1
+        mov     bx, ip_oldRange
+        or      bx, bx
+        jz      short ip_loop_nofix_x
+
+        mov     dx, ip_Proj
+        call    @MulDivShorts               ;ax = oy[], dx = ip_proj, bx = oldRange
+
+ip_loop_nofix_x:                            ;Project (pCE2_x[arg1] - x_RP1, pCE2_y[arg1] - y_RP1)
+        mov     dx, ax
+        mov     bx, ip_pCE2_x
+        add     bx, si                      ;&pCE2_x[arg1]
+        mov     ax, word ptr [bx]           ;pCE2_x[arg1]
+        sub     ax, ip_x_RP1                ;pCE2_x[arg1] - x_RP1
+        sub     dx, ax
+        mov     bx, ip_pCE2
+        mov     ax, si
+        shr     ax, 1
+        call    ip_MovePoint
+
+
+ip_loop_test_x:
+        dec     ip_cLoop
+        jns     short ip_inner_loop_x
+
+ip_loop_x_exit:
+        add     sp, 30
+        pop     bp
+        ret
+
+;       SI      pCE1
+;       CX      RP2 >> 1
+;       DX      o_oo
+;
+;   if (oldRange = (pCE1->oy + o_oo)[RP2] - oy_RP1)
+;     proj = pCE1->y[RP2] - y_RP1;
+
+ip_y:
+
+        mov     di, [si].ET.oy              ;pCE1->oy
+        add     di, cx                      ;
+        add     di, dx                      ;&(pCE1->oy + o_oo)[RP2]
+        mov     ax, word ptr [di]           ;(pCE1->oy + o_oo)[RP2]
+        sub     ax, ip_oy_RP1               ;(pCE1->oy + o_oo)[RP2] - oy_RP1
+        mov     ip_OldRange, ax
+        mov     di, [si].ET.y               ;pCE1->y
+        add     di, cx                      ;&pCE1->y[RP2]
+        mov     ax, word ptr [di]           ;pCE1->y[RP2]
+        sub     ax, ip_y_RP1                ;pCE1->y[RP2] - y_RP1
+        mov     ip_proj, ax
+
+;       SI      arg1 * 2
+;       DI      gs
+;
+;   for (; cLoop >= 0; cLoop--)
+;   {
+;     for (; cLoop >= 0; cLoop--)
+;     {
+;       arg1 = (ArrayIndex)CHECK_POP (gs->stackPointer);
+;       MovePoint ( pCE2, arg1, (oldRange ? (F26Dot6) MulDiv26Dot6(proj, pCE2_oy[arg1] - oy_RP1, oldRange) : pCE2_oy[arg1] - oy_RP1)
+;           -(pCE2_y[arg1] - y_RP1), gs);
+;     }
+
+ip_loop_y:
+        dec     ip_cLoop
+        js      short ip_loop_y_exit
+
+ip_inner_loop_y:
+        sub     _LocalGS.stackPointer, 2
+        mov     bx, _LocalGS.stackPointer
+        mov     si, word ptr [bx]           ;CHECK_POP (gs->stackPointer)
+        shl     si, 1
+
+        mov     bx, ip_pCE2_oy
+        add     bx, si                      ;&pCE2_oy
+        mov     ax, word ptr [bx]           ;pCE2_oy[arg1]
+        sub     ax, ip_oy_RP1               ;pCE2_oy[arg1] - oy_RP1
+        mov     bx, ip_oldRange
+        or      bx, bx
+        jz      short ip_loop_nofix_y
+
+        mov     dx, ip_Proj
+        call    @MulDivShorts               ;ax = oy[], dx = ip_proj, bx = oldRange
+
+ip_loop_nofix_y:                            ;Project (pCE2_x[arg1] - x_RP1, pCE2_y[arg1] - y_RP1)
+        mov     dx, ax
+        mov     bx, ip_pCE2_y
+        add     bx, si                      ;&pCE2_oy
+        mov     ax, word ptr [bx]           ;pCE2_oy[arg1]
+        sub     ax, ip_y_RP1                ;pCE2_oy[arg1] - oy_RP1
+        sub     dx, ax
+        mov     bx, ip_pCE2
+        mov     ax, si
+        shr     ax, 1
+        call    ip_MovePoint
+
+
+ip_loop_test_y:
+        dec     ip_cLoop
+        jns     short ip_inner_loop_y
+
+ip_loop_y_exit:
+        add     sp, 30
+        pop     bp
+        ret
+
+;       SI      pCE1
+;       CX      RP2 >> 1
+;       DX      o_oo
+;
+;   if (oldRange = OldProject ((pCE1->ox + o_oo)[RP2] - ox_RP1, (pCE1->oy + o_oo)[RP2] - oy_RP1))
+;     proj = Project (pCE1->x[RP2] - x_RP1, pCE1->y[RP2] - y_RP1);
+
+ip_xy:
+        mov     di, [si].ET.ox              ;pCE1->ox
+        add     di, cx                      ;&pCE1->ox[RP2]
+        add     di, dx
+        mov     ax, word ptr [di]           ;pCE1->ox[RP2]
+        sub     ax, ip_ox_RP1               ;pCE1->ox[RP2] - ox_RP1
+        mov     di, [si].ET.oy              ;&pCE1->oy[RP2]
+        add     di, cx                      ;&pCE1->ox[RP2]
+        add     di, dx
+        mov     dx, word ptr [di]           ;pCE1->ox[RP2]
+        sub     dx, ip_oy_RP1               ;pCE1->oy[RP2] - oy_RP1
+        mov     di, cx
+        call    ip_OldProject
+        mov     ip_OldRange, ax
+        test    ax, ax
+        jz      short ip_loop
+
+        mov     cx, di
+        mov     di, [si].ET.x               ;pCE1->x
+        add     di, cx                      ;&pCE1->x[RP2]
+        mov     ax, word ptr [di]           ;pCE1->x[RP2]
+        sub     ax, ip_x_RP1                ;pCE1->x[RP2] - x_RP1
+        mov     di, [si].ET.y               ;&pCE1->y[RP2]
+        add     di, cx                      ;&pCE1->x[RP2]
+        mov     dx, word ptr [di]           ;pCE1->x[RP2]
+        sub     dx, ip_y_RP1                ;pCE1->y[RP2] - y_RP1
+        call    ip_Project
+        mov     ip_proj, ax
+
+;       SI      arg1 * 2
+;       DI      gs
+;
+;   for (; cLoop >= 0; cLoop--)
+;   {
+;     arg1 = (ArrayIndex)CHECK_POP (gs->stackPointer);
+;     MovePoint ( pCE2, arg1, (oldRange ? (F26Dot6) MulDiv26Dot6(proj, Project (pCE2_ox[arg1] - ox_RP1, pCE2_oy[arg1] -
+;         oy_RP1), oldRange) : Project (pCE2_ox[arg1] - ox_RP1, pCE2_oy[arg1] - oy_RP1)) - Project (pCE2_x[arg1] - x_RP1,
+;          pCE2_y[arg1] - y_RP1), gs);
+;   }
+
+ip_loop:
+        jmp     short ip_loop_test
+
+ip_inner_loop:
+        sub     _LocalGS.stackPointer, 2
+        mov     bx, _LocalGS.stackPointer
+        mov     si, word ptr [bx]           ;CHECK_POP (gs->stackPointer)
+        shl     si, 1
+
+        mov     bx, ip_pCE2_ox
+        add     bx, si                      ;&pCE2_ox[arg1]
+        mov     ax, word ptr [bx]           ;pCE2_ox[arg1]
+        sub     ax, ip_ox_RP1               ;pCE2_ox[arg1] - ox_RP1
+        mov     bx, ip_pCE2_oy
+        add     bx, si                      ;&pCE2_oy
+        mov     dx, word ptr [bx]           ;pCE2_oy[arg1]
+        sub     dx, ip_oy_RP1               ;pCE2_oy[arg1] - oy_RP1
+        call    ip_Project
+        mov     bx, ip_oldRange
+        or      bx, bx
+        jz      short ip_loop_nofix
+
+        mov     dx, ip_Proj
+        call    @MulDivShorts               ;ax = oy[], dx = ip_proj, bx = oldRange
+
+ip_loop_nofix:                              ;Project (pCE2_x[arg1] - x_RP1, pCE2_y[arg1] - y_RP1)
+        push    ax
+        mov     bx, ip_pCE2_x
+        add     bx, si                      ;&pCE2_x[arg1]
+        mov     ax, word ptr [bx]           ;pCE2_x[arg1]
+        sub     ax, ip_x_RP1                ;pCE2_x[arg1] - x_RP1
+        mov     bx, ip_pCE2_y
+        add     bx, si                      ;&pCE2_oy
+        mov     dx, word ptr [bx]           ;pCE2_oy[arg1]
+        sub     dx, ip_y_RP1                ;pCE2_oy[arg1] - oy_RP1
+        call    ip_Project
+        pop     dx
+        sub     dx, ax
+        mov     bx, ip_pCE2
+        mov     ax, si
+        shr     ax, 1
+        call    ip_MovePoint
+
+
+ip_loop_test:
+        dec     ip_cLoop
+        jns     short ip_inner_loop
+
+        add     sp, 30
+        pop     bp
+        ret
+
+@fnt_IP endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| @MulDivShorts _(outside the documented scope of this build)_ | assembly call | 1976 | confirmed |
+| @MulDivShorts _(outside the documented scope of this build)_ | assembly call | 2052 | confirmed |
+| @MulDivShorts _(outside the documented scope of this build)_ | assembly call | 2146 | confirmed |
+
+## Related
+
+- [Everything in ACCEL.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-97f32a/) — the file page lists all 20 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4/) — line 269
+- [@sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-5a231a/) — line 662
+- [@sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-44d2bd/) — line 745
+- [@sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740/) — line 788
+- [@sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-ffd724/) — line 911
+- [@sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96/) — line 1007
+- [@sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c/) — line 1164
+- [@FastScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fastscalechar-5f1279/) — line 1271
+- [@fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-d1351c/) — line 1363
+- [@fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-82d428/) — line 1446
+- [@fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-abe2af/) — line 1467
+- [@fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-39ef88/) — line 1512
+- …and 7 more symbols in the same file.

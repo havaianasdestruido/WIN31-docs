@@ -1,0 +1,148 @@
+---
+title: "fnt_Super45Round() · FNT.C"
+description: "fnt_Super45Round (F26Dot6 fnt_Super45Round (register F26Dot6 xin, F…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1335-1365."
+keywords: ["fnt_Super45Round", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-super45round-d9a8e4"
+sidebar_label: "fnt_Super45Round"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_Super45Round() · FNT.C\", \"description\": \"fnt_Super45Round (F26Dot6 fnt_Super45Round (register F26Dot6 xin, F…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1335-1365.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-super45round-d9a8e4\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_Super45Round\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_Super45Round\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-super45round-d9a8e4\"}]}]}'}} />
+</Head>
+
+# fnt_Super45Round
+
+Internal rounding routine
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1335) |
+| Lines | 1335–1365 (31 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:212 |
+
+## Signature
+
+```c
+F26Dot6 fnt_Super45Round (register F26Dot6 xin, F26Dot6 engine)
+```
+
+
+## Full definition
+
+```c
+F26Dot6 fnt_Super45Round (register F26Dot6 xin, F26Dot6 engine)
+{
+  register F26Dot6 x = xin;
+  register fnt_ParameterBlock *pb = &LocalGS.globalGS->localParBlock;
+
+  if (x >= 0) 
+  {
+    x += engine;
+    x += pb->threshold - pb->phase;
+    x = (F26Dot6) VECTORDIV (x, pb->period45);
+    x  &= ~ (fnt_pixelSize - 1);
+    x = (F26Dot6) VECTORMUL (x, pb->period45);
+    x += pb->phase;
+  } 
+  else 
+  {
+    x = -x;
+    x += engine;
+    x += pb->threshold - pb->phase;
+    x = (F26Dot6) VECTORDIV (x, pb->period45);
+    x  &= ~ (fnt_pixelSize - 1);
+    x = (F26Dot6) VECTORMUL (x, pb->period45);
+    x += pb->phase;
+    x = -x;
+  }
+  if (((xin ^ x)) < 0 && xin)
+  {
+    x = xin > 0 ? pb->phase : -pb->phase; /* The sign flipped, make equal to smallest phase */
+  }
+  return x;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `xin` | `F26Dot6` | `F26Dot6` — passed as argument 1 of `fnt_Super45Round()` at line 1335; returned to the caller (line 1337). |
+| 2 | `engine` | `F26Dot6` | `F26Dot6` — passed as argument 2 of `fnt_Super45Round()` at line 1335; returned to the caller (line 1342); returned to the caller (line 1352). |
+
+### Returns
+
+Returns at 1 point: `x`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+1 reference found: 0 confirmed, 1 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_S45ROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-s45round-35322f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2239) | 2239 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2239
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2239
+
+    fnt_SetRoundValues (arg1, false);
+    pb->RoundValue = fnt_Super45Round;
+  }
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [ShortFracDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1344 | confirmed |
+| [VECTORDIV](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectordiv-15f814/) | macro expansion | 1344 | confirmed |
+| [ShortFracMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1346 | confirmed |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | macro expansion | 1346 | confirmed |
+| [ShortFracDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1354 | confirmed |
+| [VECTORDIV](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectordiv-15f814/) | macro expansion | 1354 | confirmed |
+| [ShortFracMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1356 | confirmed |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | macro expansion | 1356 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

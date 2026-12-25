@@ -1,0 +1,220 @@
+---
+title: "FdQueryFaceAttr() · FD_HFC.C"
+description: "FdQueryFaceAttr (LONG FDENTRY FdQueryFaceAttr (hfc, iQuery, pBuffe…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 392-455. Coordinates."
+keywords: ["FdQueryFaceAttr", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f"
+sidebar_label: "FdQueryFaceAttr"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdQueryFaceAttr() · FD_HFC.C\", \"description\": \"FdQueryFaceAttr (LONG FDENTRY FdQueryFaceAttr (hfc, iQuery, pBuffe…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 392-455. Coordinates.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdQueryFaceAttr\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdQueryFaceAttr\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f\"}]}]}'}} />
+</Head>
+
+# FdQueryFaceAttr
+
+Coordinates. Flags: FD_QUERY_GLYPHS If set, the pagi parameter is a array of glyph indices otherwise, it is a array of character codes in the Unicode character set.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L392) |
+| Lines | 392–455 (64 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/GDI.H:350, WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:203, WIN31/CORE/INC/WIFE.H:470 |
+
+## Signature
+
+```c
+LONG FDENTRY FdQueryFaceAttr (hfc, iQuery, pBuffer, cb, pagi, giStart)
+```
+
+
+## Full definition
+
+```c
+LONG FDENTRY FdQueryFaceAttr (hfc, iQuery, pBuffer, cb, pagi, giStart)
+HFC      hfc;
+ULONG    iQuery;
+PBYTE    pBuffer;
+ULONG    cb;
+PGLYPH   pagi;
+GLYPH    giStart;
+{
+  PFC	    pfc = MAKE_PFC (hfc);
+  PFONT     pfnt = pfc->pfnt;
+  unsigned  cgi = 0;
+
+    // Get the currently selected font
+  CHECK_HFC (hfc);
+
+    // Invalidate the current glyph
+  pfc->giLast = -1;
+
+  switch ((short) iQuery)
+  {
+#ifndef WINDOWS
+    case FD_QUERY_ABC_WIDTHS:
+      {
+        GLYPH     gi;
+          // compute the number of widths to provide
+        cgi =  (unsigned) cb / sizeof (ABC_TRIPLETS);
+
+        for (gi = 0; gi < cgi; gi++)
+        {
+          if (pagi == NULL)
+            pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, gi + giStart);
+          else
+            pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, pagi [gi]);
+
+          pfc->fgo.metricInfo.leftSideBearing.x = 0;
+          pfc->fgo.metricInfo.advanceWidth.x = 0x80000000;
+
+          if (fs_NewGlyph (&pfc->fgi, &pfc->fgo) == 0)
+            if (fs_GetAdvanceWidth (&pfc->fgi, &pfc->fgo))
+              return ERROR;
+
+          *((PSHORT) pBuffer)++ = (SHORT) pfc->fgo.metricInfo.leftSideBearing.x;
+          *((PSHORT) pBuffer)++ = (SHORT) (pfc->fgo.metricInfo.advanceWidth.x - pfc->fgo.metricInfo.devLeftSideBearing.x);
+          *((PSHORT) pBuffer)++ = 0;
+        }
+      }
+
+      break;
+#endif
+    case FD_QUERY_KERNPAIRS:
+        // Fill in some kerning pairs
+      cgi =  (unsigned) cb / sizeof (SHORT);
+      return ComputeKernPairs (pfc, pBuffer, (unsigned) cb, pagi, giStart);
+      break;
+
+    case FD_QUERY_WIDTHTABLE:
+        // compute the number of widths to provide
+      cgi =  (unsigned) cb / sizeof (SHORT);
+      if (!ComputeWidthTable (pfc, pBuffer, (unsigned) cb, pagi, giStart))
+        cgi = ERROR;
+      break;
+  }
+  return (LONG)(ULONG) cgi;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `hfc` | `—` | `unspecified type` — passed as argument 1 of `FdQueryFaceAttr()` at line 392; passed as argument 1 of `MAKE_PFC()` at line 400; passed as argument 1 of `CHECK_HFC()` at line 405. |
+| 2 | `iQuery` | `—` | `unspecified type` — passed as argument 2 of `FdQueryFaceAttr()` at line 392. |
+| 3 | `pBuffer` | `—` | `unspecified type` — passed as argument 3 of `FdQueryFaceAttr()` at line 392. |
+| 4 | `cb` | `—` | `unspecified type` — passed as argument 4 of `FdQueryFaceAttr()` at line 392. |
+| 5 | `pagi` | `—` | `unspecified type` — passed as argument 5 of `FdQueryFaceAttr()` at line 392; passed as argument 1 of `if()` at line 421; passed as argument 2 of `UNICODE()` at line 424; tested by the condition at line 421. |
+| 6 | `giStart` | `—` | `unspecified type` — passed as argument 6 of `FdQueryFaceAttr()` at line 392; passed as argument 2 of `UNICODE()` at line 422. |
+
+### Returns
+
+Documented return: DX\:AX = Number of items filled. DX\:AX = -1 Error. Quoted from the source comment block. Returns at 3 points: `ERROR`, `ComputeKernPairs (pfc, pBuffer, (unsigned) cb, pagi, giStart`, `(LONG)(ULONG) cgi`.
+
+### Side effects
+
+- Calls allocation routines: `fs_NewGlyph`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred**: memory is allocated here and not released in this routine, so the caller owns the result unless a later call frees it.
+- History recorded in the source comment block: Fri Dec 08 11:28:35 1989 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+4 references found: 4 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| GetKerningPairsGut _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG.C#L181) | 181 | direct call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM) | 0 | external declaration | confirmed |
+| LoadCharWidth _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM#L1095) | 1095 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM) | 0 | external declaration | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/FONTENG.C:181
+
+```c
+// File: WIN31/CORE/GDI/FONTENG.C, line 181
+	SetFontContextFar(pDC->lpPFont, 0);
+
+	n = FdQueryFaceAttr(hFontContext, FD_QUERY_KERNINGPAIRS, (LPSTR)lpKpEntries,
+		nNumPairs * sizeof(KERNPAIR), NULL, NULL);
+```
+
+
+### Use 2: WIN31/CORE/GDI/FONTENG4.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 0
+title   Font Engine Top Level Module--Fixed segment stuff
+if1
+```
+
+
+### Use 3: WIN31/CORE/GDI/FONTENG4.ASM:1095
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 1095
+	cCall	lpfnQueryFaceAttr	;get the width table
+else
+	cCall	FdQueryFaceAttr       ;get the width table
+endif
+	and	ax, dx			;make sure there was no error
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM, line 0
+	page	,132
+;------------------------------Module-Header--------------------------------;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [MAKE_PFC](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-make-pfc-b8f7f2/) | macro expansion | 400 | confirmed |
+| [CHECK_HFC](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-hfc-448f0a/) | macro expansion | 405 | confirmed |
+| [UNICODE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-unicode-9b75ba/) | macro expansion | 422 | confirmed |
+| [UNICODE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-unicode-9b75ba/) | macro expansion | 424 | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | direct call | 429 | confirmed |
+| [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) | direct call | 430 | confirmed |
+| [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) | direct call | 444 | confirmed |
+| [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) | direct call | 450 | confirmed |
+
+## Related
+
+- [Everything in FD_HFC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) — line 91
+- [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) — line 123
+- [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) — line 179
+- [FdCloseFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc/) — line 319
+- [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) — line 532
+- [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) — line 691
+- [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) — line 765
+- [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) — line 801
+- [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) — line 865
+- [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) — line 952
+- [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) — line 958
+- [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) — line 997
+- …and 1 more symbols in the same file.

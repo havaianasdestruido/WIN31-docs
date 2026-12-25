@@ -1,0 +1,202 @@
+---
+title: "ShortMulDiv() · FONTMATH.H"
+description: "ShortMulDiv (#define ShortMulDiv(a, b, c)) in WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H, lines 48-49. `ShortMulDiv` is a function-like macro defined in"
+keywords: ["ShortMulDiv", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-shortmuldiv-3e559a"
+sidebar_label: "ShortMulDiv"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"ShortMulDiv() · FONTMATH.H\", \"description\": \"ShortMulDiv (#define ShortMulDiv(a, b, c)) in WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H, lines 48-49. `ShortMulDiv` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-shortmuldiv-3e559a\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"ShortMulDiv\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"ShortMulDiv\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-shortmuldiv-3e559a\"}]}]}'}} />
+</Head>
+
+# ShortMulDiv
+
+`ShortMulDiv` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H`, lines 48-49. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H#L48) |
+| Lines | 48–49 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define ShortMulDiv(a, b, c)
+```
+
+
+Macro parameters: `a`, `b`, `c`.
+
+## Full definition
+
+```c
+#define ShortMulDiv(a,b,c)     FixMulDiv((Fixed) a, (Fixed) b, (Fixed) c)
+#define LongMulDiv(a,b,c)      FixMulDiv((Fixed) a, (Fixed) b, (Fixed) c)
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `a` | `—` | `unspecified type` — passed as argument 1 of `ShortMulDiv()` at line 48; passed as argument 1 of `LongMulDiv()` at line 49. |
+| 2 | `b` | `—` | `unspecified type` — passed as argument 2 of `ShortMulDiv()` at line 48; passed as argument 2 of `LongMulDiv()` at line 49. |
+| 3 | `c` | `—` | `unspecified type` — passed as argument 3 of `ShortMulDiv()` at line 48; passed as argument 3 of `LongMulDiv()` at line 49. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+9 references found: 9 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L408) | 408 | macro expansion | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L409) | 409 | macro expansion | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L410) | 410 | macro expansion | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L417) | 417 | macro expansion | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L418) | 418 | macro expansion | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L419) | 419 | macro expansion | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L426) | 426 | macro expansion | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L691) | 691 | macro expansion | confirmed |
+| [fsg_InnerGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L1052) | 1052 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:408
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 408
+      if (resolution != yRes)
+      {
+        key->currentTMatrix.transform[0][1] = ShortMulDiv (key->currentTMatrix.transform[0][1], yRes, resolution);
+        key->currentTMatrix.transform[1][1] = ShortMulDiv (key->currentTMatrix.transform[1][1], yRes, resolution);
+        key->currentTMatrix.transform[2][1] = ShortMulDiv (key->currentTMatrix.transform[2][1], yRes, resolution);
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:409
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 409
+      {
+        key->currentTMatrix.transform[0][1] = ShortMulDiv (key->currentTMatrix.transform[0][1], yRes, resolution);
+        key->currentTMatrix.transform[1][1] = ShortMulDiv (key->currentTMatrix.transform[1][1], yRes, resolution);
+        key->currentTMatrix.transform[2][1] = ShortMulDiv (key->currentTMatrix.transform[2][1], yRes, resolution);
+      }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:410
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 410
+        key->currentTMatrix.transform[0][1] = ShortMulDiv (key->currentTMatrix.transform[0][1], yRes, resolution);
+        key->currentTMatrix.transform[1][1] = ShortMulDiv (key->currentTMatrix.transform[1][1], yRes, resolution);
+        key->currentTMatrix.transform[2][1] = ShortMulDiv (key->currentTMatrix.transform[2][1], yRes, resolution);
+      }
+    }
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:417
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 417
+      short       xRes = inputPtr->param.newtrans.xResolution;
+      resolution = inputPtr->param.newtrans.yResolution;
+      key->currentTMatrix.transform[0][0] = ShortMulDiv (key->currentTMatrix.transform[0][0], xRes, resolution);
+      key->currentTMatrix.transform[1][0] = ShortMulDiv (key->currentTMatrix.transform[1][0], xRes, resolution);
+      key->currentTMatrix.transform[2][0] = ShortMulDiv (key->currentTMatrix.transform[2][0], xRes, resolution);
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:418
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 418
+      resolution = inputPtr->param.newtrans.yResolution;
+      key->currentTMatrix.transform[0][0] = ShortMulDiv (key->currentTMatrix.transform[0][0], xRes, resolution);
+      key->currentTMatrix.transform[1][0] = ShortMulDiv (key->currentTMatrix.transform[1][0], xRes, resolution);
+      key->currentTMatrix.transform[2][0] = ShortMulDiv (key->currentTMatrix.transform[2][0], xRes, resolution);
+    }
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:419
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 419
+      key->currentTMatrix.transform[0][0] = ShortMulDiv (key->currentTMatrix.transform[0][0], xRes, resolution);
+      key->currentTMatrix.transform[1][0] = ShortMulDiv (key->currentTMatrix.transform[1][0], xRes, resolution);
+      key->currentTMatrix.transform[2][0] = ShortMulDiv (key->currentTMatrix.transform[2][0], xRes, resolution);
+    }
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:426
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 426
+*/
+
+    fsg_ReduceMatrix (key, ShortMulDiv (key->fixedPointSize, resolution, POINTSPERINCH));
+  }
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:691
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 691
+
+#ifndef PC_OS
+    metric->advanceWidth.x        = ShortMulDiv (key->metricScalarX, key->nonScaledAW, key->emResolution);
+    metric->advanceWidth.y 	  = 0;
+    if (!key->identityTransformation)
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:1052
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 1052
+    {
+          /* autoround the right side bearing */
+        F26Dot6 width = FIXEDTODOT6 (ShortMulDiv( key->interpScalarX,
+                        elementPtr->oox[PtsRightSideBearing]
+                        - elementPtr->oox[PtsLeftSideBearing],
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FONTMATH.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

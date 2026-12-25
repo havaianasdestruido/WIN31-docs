@@ -1,0 +1,116 @@
+---
+title: "fnt_NilCVT() · FNT.C"
+description: "fnt_NilCVT (PRIVATE F26Dot6 fnt_NilCVT (ArrayIndex n)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1659-1663. `fnt_NilCVT` is a function defined in"
+keywords: ["fnt_NilCVT", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-nilcvt-8fda0e"
+sidebar_label: "fnt_NilCVT"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_NilCVT() · FNT.C\", \"description\": \"fnt_NilCVT (PRIVATE F26Dot6 fnt_NilCVT (ArrayIndex n)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1659-1663. `fnt_NilCVT` is a function defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilcvt-8fda0e\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_NilCVT\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_NilCVT\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilcvt-8fda0e\"}]}]}'}} />
+</Head>
+
+# fnt_NilCVT
+
+`fnt_NilCVT` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 1659-1663. It calls `Debugger` (1 call site).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1659) |
+| Lines | 1659–1663 (5 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifdef DEBUG |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1658 |
+
+## Signature
+
+```c
+PRIVATE F26Dot6 fnt_NilCVT (ArrayIndex n)
+```
+
+
+## Full definition
+
+```c
+PRIVATE F26Dot6 fnt_NilCVT (ArrayIndex n)
+{
+  Debugger ();
+  return 0;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `n` | `ArrayIndex` | `ArrayIndex` — passed as argument 1 of `fnt_NilCVT()` at line 1659. |
+
+### Returns
+
+Returns at 1 point: `0`. The values `0` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifdef DEBUG`.
+
+## Used by
+
+1 reference found: 0 confirmed, 1 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_Execute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-execute-cb589f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1725) | 1725 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1725
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1725
+  {
+#ifdef DEBUG
+    LocalGS.GetCVTEntry = fnt_NilCVT;
+    LocalGS.GetSingleWidth = fnt_NilGetSingleWidth;
+    LocalGS.ChangeCvt = fnt_NilChangeCvt;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [Debugger](/WIN31-docs/ref/win31-core-gdi-truetype-src/debugger-4be5e5/) | direct call | 1661 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

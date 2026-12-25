@@ -1,0 +1,52 @@
+{
+  "module": "WIN31/CORE/GDI — regions",
+  "note": "Hand-written descriptions for region construction and traversal. Source hash guarded.",
+  "symbols": {
+    "64e647508418": {
+      "hash": "00a1591b6dd31054",
+      "summary": "Creates a rectangular region by reordering the four coordinates into a RECT on the stack and calling RGRect with a pointer to it.",
+      "detail": [
+        "The `cProc` declares four word parameters, `x1 y1 x2 y2`, described in the source as 'Coordinates defining rectangle'.",
+        "The first six instructions reorder the parameter block in place: `mov ax,x1 / xchg ax,y2 / mov x1,ax` then `mov ax,y1 / xchg ax,x2 / mov y1,ax`, which turns the incoming `y2,x2,y1,x1` layout into `x1,y1,x2,y2`.",
+        "`lea di,y2` plus the `regptr lpRgnRect,ss,di` macro makes `lpRgnRect` point at the corrected pair of pairs on the stack, so both coordinates are contiguous.",
+        "`cCall RGRect,<lpRgnRect>` builds the region and leaves its handle in `ax`; `cEnd` restores the registers listed in the `cProc` (`di`) and returns."
+      ],
+      "params": {
+        "x1": "Left edge; swapped into place before the region is built.",
+        "y1": "Top edge; swapped into place.",
+        "x2": "Right edge; arrives in the position of `y1` and is exchanged with it.",
+        "y2": "Bottom edge; arrives first and ends up last in the RECT."
+      },
+      "returns": "The `HRGN` returned by `RGRect` in `ax`. The source comment block only says 'See SDK Reference for further info.'",
+      "side_effects": ["Allocates a new GDI region object through `RGRect`."],
+      "notes": [
+        "This is the classic 16-bit calling-convention trick: parameters are pushed right-to-left, so the four words already form a RECT once reversed, and the routine rewrites them rather than copying to a local.",
+        "`LOADDS` in the `cProc` tells the loader to reload `ds` with the GDI data segment on entry."
+      ],
+      "author": "hand-written (from the source of REGION.ASM:747-766)"
+    },
+    "93307c93f6cb": {
+      "hash": "fd6750c57e03fa25",
+      "summary": "State-machine iterator over the scan-line intervals of a region, returning TRUE for each interval that intersects the requested rectangle.",
+      "detail": [
+        "The first call must have `STARTWALK` set in `rgsFlags`; the routine clears that bit, resolves the handle to a region object (`_movzx _esi,<word ptr [si]>` under flat 32-bit allocation) and validates the object type against `OBJ_RGN` with an `int 3` breakpoint on mismatch.",
+        "An empty region (`rgnSCnt == 0`) jumps straight to `AllDone`, and when `doIntersect` is requested a zero overlap is handled the same way.",
+        "Subsequent calls (without `STARTWALK`) re-enter at `ContinueWalk` and continue from the state stored in the caller's `RGNSTATE` block, which is why the state is a caller-owned structure rather than static data.",
+        "The macros at the top of the file (`_movzx`, the scan-node helpers) generate the 16-bit/32-bit variants selected by the `?PLM`-style switches, so the same source serves both memory models."
+      ],
+      "params": {
+        "pState": "Pointer to the caller's `RGNSTATE`: input flags (`STARTWALK`, `doIntersect`, walk direction) and output interval. It is the only parameter and is addressed as `[bp+6]`."
+      },
+      "returns": "`BOOL`: `TRUE` while an interval was produced for this call, `FALSE` when the walk is finished (`AllDone:`).",
+      "side_effects": [
+        "Writes the current interval and the updated walk state into the caller's `RGNSTATE`.",
+        "Uses `_esi`/`_edi` directly (pushed and popped in the prologue) and calls `svupds ax` to load `ds` with the region data segment."
+      ],
+      "notes": [
+        "The prologue is written out by hand (`push bp / mov bp,sp / push _esi / push _edi / svupds ax`) with a comment `;;;cBegin RgnWalk nogen`, i.e. the `cmacros` prologue was expanded manually to control the frame.",
+        "The validation block carries the source comment 'The following validation needs to be eliminated for real retail', so the `int 3` type check is debug scaffolding that shipped anyway."
+      ],
+      "author": "hand-written (from the source of RGNWALK.ASM:139-353)"
+    }
+  }
+}

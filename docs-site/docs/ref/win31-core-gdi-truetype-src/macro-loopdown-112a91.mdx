@@ -1,0 +1,149 @@
+---
+title: "LOOPDOWN() · FSCALER.C"
+description: "LOOPDOWN (#define LOOPDOWN(n)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 125-126. #include 'fontmath.h'/* use '--' since not part of library on eg."
+keywords: ["LOOPDOWN", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-loopdown-112a91"
+sidebar_label: "LOOPDOWN"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"LOOPDOWN() · FSCALER.C\", \"description\": \"LOOPDOWN (#define LOOPDOWN(n)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 125-126. #include \\\"fontmath.h\\\"/* use \\\"--\\\" since not part of library on eg.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-loopdown-112a91\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"LOOPDOWN\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"LOOPDOWN\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-loopdown-112a91\"}]}]}'}} />
+</Head>
+
+# LOOPDOWN
+
+#include "fontmath.h"/* use "--" since not part of library on eg.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L125) |
+| Lines | 125–126 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define LOOPDOWN(n)
+```
+
+
+Macro parameters: `n`.
+
+## Full definition
+
+```c
+#define LOOPDOWN(n)		for (--n; n >= 0; --n)
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `n` | `—` | `unspecified type` — passed as argument 1 of `LOOPDOWN()` at line 125; passed as argument 1 of `for()` at line 125. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+4 references found: 4 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_Scale](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-scale-761517/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L688) | 688 | macro expansion | confirmed |
+| [fsg_Scale](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-scale-761517/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L710) | 710 | macro expansion | confirmed |
+| [fsg_IntelMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-intelmul-da6ff6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L36) | 36 | macro expansion | confirmed |
+| [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-86b3a7/) | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L137) | 137 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:688
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 688
+    register int    D = sr->denom >> 1;
+
+    LOOPDOWN (count)
+      *p++ = (F26Dot6) FROUND (*oop++, N, D, shift);
+#else
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:710
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 710
+    {
+      register Fixed N = sr->fixedScale;
+      LOOPDOWN (count)
+        *p++ = (F26Dot6) FixMul (*oop++, N);
+    }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C:36
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, line 36
+  if (xStretch == 0L || yStretch == 0L)
+  {
+    LOOPDOWN (numPts)
+      *y++ = *x++ = 0;
+  }
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C:137
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, line 137
+  {
+    register F26Dot6 zero = 0;
+    LOOPDOWN (numPts)
+    *x++ = *y++ = zero;
+  }
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FSCALER.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649/) — the file page lists all 19 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) — line 151
+- [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) — line 157
+- [dummyReleaseSfntFrag](/WIN31-docs/ref/win31-core-gdi-truetype-src/dummyreleasesfntfrag-4f27ff/) — line 184
+- [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) — line 195
+- [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) — line 230
+- [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) — line 238
+- [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) — line 265
+- [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) — line 350
+- [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) — line 479
+- [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) — line 523
+- [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) — line 548
+- [fs_ContourNoGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contournogridfit-0d746e/) — line 616
+- …and 6 more symbols in the same file.

@@ -1,0 +1,161 @@
+---
+title: "NUMBEROFPOINTS() · FSGLUE.C"
+description: "NUMBEROFPOINTS (#define NUMBEROFPOINTS(elementPtr)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 147-148. `NUMBEROFPOINTS` is a function-like macro defined"
+keywords: ["NUMBEROFPOINTS", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-numberofpoints-6379e2"
+sidebar_label: "NUMBEROFPOINTS"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"NUMBEROFPOINTS() · FSGLUE.C\", \"description\": \"NUMBEROFPOINTS (#define NUMBEROFPOINTS(elementPtr)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 147-148. `NUMBEROFPOINTS` is a function-like macro defined\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-numberofpoints-6379e2\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"NUMBEROFPOINTS\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"NUMBEROFPOINTS\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-numberofpoints-6379e2\"}]}]}'}} />
+</Head>
+
+# NUMBEROFPOINTS
+
+`NUMBEROFPOINTS` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C`, lines 147-148. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L147) |
+| Lines | 147–148 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define NUMBEROFPOINTS(elementPtr)
+```
+
+
+Macro parameters: `elementPtr`.
+
+## Full definition
+
+```c
+#define NUMBEROFPOINTS(elementPtr)  (elementPtr->ep[elementPtr->nc - 1] + 1 + PHANTOMCOUNT)
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `elementPtr` | `—` | `unspecified type` — passed as argument 1 of `NUMBEROFPOINTS()` at line 147; dereferenced to read field `ep` at line 147. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+5 references found: 5 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L297) | 297 | macro expansion | confirmed |
+| [fsg_InnerGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L1001) | 1001 | macro expansion | confirmed |
+| [fsg_PostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-posttransformglyph-526d2b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L29) | 29 | macro expansion | confirmed |
+| [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-417d35/) | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L105) | 105 | macro expansion | confirmed |
+| [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-86b3a7/) | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L129) | 129 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:297
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 297
+
+/* Update the point arrays. */
+  i = NUMBEROFPOINTS (elementPtr);
+  LOOPDOWN (i)
+  {
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:1001
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 1001
+
+  key->elementNumber = GLYPHELEMENT;
+  numPts = (unsigned) NUMBEROFPOINTS (elementPtr);
+
+/* zero'd the y direction */
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C:29
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, line 29
+  fnt_ElementType * elementPtr = & (key->elementInfoRec.interpreterElements[key->elementNumber]);
+
+  fsg_IntelMul (NUMBEROFPOINTS (elementPtr), elementPtr->x, elementPtr->y, trans, key->metricScalarX, key->metricScalarY);
+}
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C:105
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, line 105
+  fnt_ElementType*        elementPtr = &(key->elementInfoRec.interpreterElements[key->elementNumber]);
+
+  count = NUMBEROFPOINTS(elementPtr);
+
+  fsg_IntelMul (count, elementPtr->x, elementPtr->y, trans, ONEFIX, ONEFIX);
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C:129
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, line 129
+  fnt_ElementType *    elementPtr = & (key->elementInfoRec.interpreterElements[key->elementNumber]);
+
+  numPts = count = NUMBEROFPOINTS (elementPtr);
+
+  x = elementPtr->x;
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 35 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) — line 312
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- …and 22 more symbols in the same file.

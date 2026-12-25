@@ -1,0 +1,154 @@
+{
+ "generated_by": "hand-written against the sources listed in each entry",
+ "scope": "WIN31/CORE/GDI/TRUETYPE/SRC",
+ "symbols": {
+  "1f4c91dc1dc2": {
+   "author": "docgen curated",
+   "detail": [
+    "The operand is popped with `CHECK_POP` and the opcode is latched into a `uint8` before the switch, because the switch itself does not modify `LocalGS.opCode`.",
+    "`CEILING` and `FLOOR` finish in `arg &= ~(fnt_pixelSize - 1)`: both round to the pixel grid, and `CEILING` first adds `fnt_pixelSize - 1` so that the mask rounds upward. The two cases share one `CHECK_PUSH` because `CEILING` falls through into `FLOOR`.",
+    "`ODD` and `EVEN` round through `fnt_RoundToGrid`, shift right by `fnt_pixelShift` to get a pixel index and push a boolean; the `ODD` case adds one before the test so that the parity check applies to the rounded pixel.",
+    "`NOT` uses `BOOLEANPUSH` to keep the interpreter's boolean encoding; `ABS` and `NEG` use `CHECK_PUSH`.",
+    "As with the binary operators, the stack pointer is written back at the end and `CHECK_STACK ()` verifies the depth, with `Debugger ()` for an unknown opcode under `DEBUG`."
+   ],
+   "hash": "ed8709778e1ac3f3",
+   "notes": [
+    "`CEILING` deliberately falls through into `FLOOR`."
+   ],
+   "params": {
+    "(none)": "No C parameters; the opcode and the operand stack come from the interpreter's global state."
+   },
+   "returns": "Nothing; the result is pushed back on the interpreter stack.",
+   "side_effects": [
+    "Mutates the interpreter stack and `LocalGS.stackPointer`.",
+    "`Debugger()` for unknown opcodes in debug builds."
+   ],
+   "summary": "Implements the single-argument TrueType instructions (ODD, EVEN, NOT, ABS, NEG, CEILING and FLOOR) on one value popped from the interpreter stack."
+  },
+  "30deb51091c3": {
+   "author": "docgen curated",
+   "detail": [
+    "The projection and freedom components are copied out of `LocalGS` first, so the arithmetic uses one consistent transform even if the graphics state changes later in the instruction.",
+    "`CHECK_POINT (element, point)` validates the index before any write.",
+    "When the projection vector is `ONEVECTOR` the distance is used unchanged and applied with `VECTORMUL`; otherwise the distance is scaled by the freedom component divided by the projection length with `VECTORMULDIV`.",
+    "The x displacement is applied only when the freedom x component is non-zero, and the same for y; each write also sets `XMOVED` or `YMOVED` in `element->f[point]`, which is how later instructions know the point has been touched.",
+    "The comment above the routine states the same contract in one sentence; the body shows no rounding, so callers are expected to move on the 26.6 grid."
+   ],
+   "hash": "b29201543ec9cf22",
+   "notes": [
+    "The projection/freedom vectors are read once at entry, not per axis."
+   ],
+   "params": {
+    "delta": "Displacement in 26.6 fixed point, interpreted along the projection vector.",
+    "element": "Glyph element whose point array and per-point flags are updated.",
+    "point": "Index into the element's point arrays; validated with `CHECK_POINT`."
+   },
+   "returns": "Nothing.",
+   "side_effects": [
+    "Writes `element->x[point]`, `element->y[point]` and the `XMOVED`/`YMOVED` flags."
+   ],
+   "summary": "Moves one point of a glyph element by a distance measured along the projection vector, displacing it along the freedom vector and setting the moved flags for each axis."
+  },
+  "3bef791b29be": {
+   "author": "docgen curated",
+   "detail": [
+    "The function is compiled only when the debug stamping configuration is active; in a retail build `FSCALER.C` defines `CHECKSTAMP(p)` as an empty macro instead, so no code is generated.",
+    "It reads the 32-bit value at `p - STAMPEXTRA` and compares it with the constant `STAMP`. `SETSTAMP` is the writer of that word and is called by the allocation sites that hand out the font scaler's memory blocks.",
+    "The value is read through an `int32 *` cast of a raw `Ptr`, so callers must only pass pointers that were themselves stamped; there is no range or null check.",
+    "Nothing is repaired when the check fails: the routine calls `Debugger()` and then returns, so the corruption is reported but not corrected.",
+    "The page records this as **Inferred** where the comment is absent: the file contains no prose around the routine, so the behaviour above is read from the two lines of its body and from the `SETSTAMP` counterpart."
+   ],
+   "hash": "0d032b709a58d22c",
+   "notes": [
+    "Compiled out in retail builds, where `CHECKSTAMP` is an empty macro.",
+    "Pairs with `SETSTAMP` in the same file."
+   ],
+   "params": {
+    "p": "Pointer to a stamped font-scaler structure; the routine looks `STAMPEXTRA` bytes before it."
+   },
+   "returns": "Nothing; a stamp mismatch traps in the debugger.",
+   "side_effects": [
+    "Calls `Debugger()` when the stamp is wrong.",
+    "Reads free memory immediately before the passed pointer."
+   ],
+   "summary": "Debug-only guard that verifies the 32-bit stamp word stored immediately before a font-engine pointer, and traps through Debugger() when the stamp is missing or overwritten."
+  },
+  "74f5bbedbd7f": {
+   "author": "docgen curated",
+   "detail": [
+    "The table length comes from the cached offset table (`key->offsetTableMap[n].Length`), so the routine never trusts the caller for a size.",
+    "A non-zero length asks the client for the bytes with `GETSFNTFRAG (key, key->clientID, offset, length)`. A NULL answer is fatal when `mustHaveTable` is true and is reported as `CLIENT_RETURNED_NULL`; otherwise the routine returns 0 and the caller continues without the table.",
+    "A zero length means the table is not in the font at all: `mustHaveTable` turns that into `MISSING_SFNT_TABLE`, otherwise the routine returns 0.",
+    "Both error paths end in `fs_longjmp (key->env, Ret)`, which is the font engines structured-exception mechanism; the `Ret` variable is only assigned on the fatal paths, and control never returns to this frame after the long jump.",
+    "The comment above the routine documents the intended use: fetch part of a table when only part is needed, and pass `length = -1` to read a whole table."
+   ],
+   "hash": "f72036856430ab2a",
+   "notes": [
+    "The declared return type is `voidPtr`; on a fatal path the compiler still expects an assignment, which is why `Ret` exists."
+   ],
+   "params": {
+    "key": "Open font key holding the offset table map, the client id and the longjmp environment.",
+    "mustHaveTable": "When true, a missing or unreadable table aborts the operations instead of returning NULL.",
+    "n": "Table number (`sfnt_tableIndex`) used to index `offsetTableMap`."
+   },
+   "returns": "Pointer to the table fragment, or NULL when the table is absent and `mustHaveTable` is false. Fatal cases do not return: they long-jump to `key->env`.",
+   "side_effects": [
+    "Calls into the font client through `GETSFNTFRAG`.",
+    "Long-jumps out of the current call frame on fatal errors."
+   ],
+   "summary": "Returns a pointer to one of the sfnt tables of the open font, fetching the table fragment from the client through GETSFNTFRAG and long-jumping on failure."
+  },
+  "a15b2dcbf38e": {
+   "author": "docgen curated",
+   "detail": [
+    "Two values are popped from `LocalGS.stackPointer` with `CHECK_POP` and dispatched on `LocalGS.opCode`.",
+    "Comparisons (`LT`, `LTEQ`, `GT`, `GTEQ`, `EQ`, `NEQ`) and the logical operators (`AND`, `OR`) do not push the numeric result: they call `BOOLEANPUSH`, which normalises the value to the interpreter's boolean encoding.",
+    "`ADD` and `SUB` use `CHECK_PUSH`; `MUL` goes through `Mul26Dot6` so the fixed-point product keeps the 26.6 scale.",
+    "`DIV` shifts the dividend left by six and divides by the 26.6 divisor in one `long` expression, and is the only operator that can divide by zero; the code performs no guard before the division.",
+    "`MAX` and `MIN` are written as a conditional move on `arg1` and then a single push.",
+    "The routine ends by storing the reduced stack pointer back into `LocalGS.stackPointer` and calling `CHECK_STACK ()`; under `DEBUG` any other opcode reaches `Debugger ()`.",
+    "This body is excluded from the assembly translation unit: the whole function sits inside `#ifndef IN_ASM`, and the assembly version lives in the corresponding `.asm` module."
+   ],
+   "hash": "2d2c0539e50ef5e2",
+   "notes": [
+    "Compiled only when `IN_ASM` is undefined.",
+    "`DIV` has no zero-divisor check in this source."
+   ],
+   "params": {
+    "(none)": "The routine takes no C parameters; it reads the opcode and the stack from the interpreter's global state (`LocalGS`)."
+   },
+   "returns": "Nothing; the result is pushed back on the TrueType interpreter stack.",
+   "side_effects": [
+    "Mutates the interpreter stack and `LocalGS.stackPointer`.",
+    "Calls `Debugger()` for unknown opcodes in debug builds."
+   ],
+   "summary": "Implements every two-argument instruction of the TrueType interpreter (comparisons, logical AND/OR, add, subtract, multiply, divide, min and max) on the interpreter stack."
+  },
+  "c54cf4b549cc": {
+   "author": "docgen curated",
+   "detail": [
+    "`pcat->iQuery` selects the query. The header comment documents the contract of each: `FD_QUERY_LINEAR_THRESHOLD` always reports the character increment as an integer, and `FD_QUERY_CHARIMAGE` draws a single character into a supplied top-to-bottom monochrome bitmap padded to 32-bit scan lines.",
+    "The handle is validated with `CHECK_HFC (hfc)` and the font context is unpacked through `MAKE_PFC`, giving `pfnt` and the cached `Shifts`; the current font, transform and cell size all come from that context.",
+    "The documented return values are the number of bytes written, 0 for a codepoint that is not in the font, and -1 for an error; a null bitmap buffer is a size query only.",
+    "The routine is the single entry point that the display driver and GDI use for both metrics and images, so the same function covers the metric-only path and the rendering path.",
+    "The header comment is a full specification block dated 1989 (Jean-Francois Peyroux) and is reproduced verbatim on this page."
+   ],
+   "hash": "7ac33599c7b05323",
+   "notes": [
+    "The specification block in the source lists every query in detail and is quoted on the page.",
+    "Requires `FD_QUERY_LINEAR_THRESHOLD` callers to expect an integer increment."
+   ],
+   "params": {
+    "hfc": "Font context handle for the selected face, transform and cell size.",
+    "pbmm": "Bitmap and metrics buffer; on a size query with a zero `cb` only the required size is reported.",
+    "pcat": "Query descriptor: `iQuery` selects the operation and the remaining fields carry the character code and options."
+   },
+   "returns": "Bytes in the buffer, 0 when the codepoint is not in the font, -1 on error.",
+   "side_effects": [
+    "Renders into the caller's bitmap buffer.",
+    "Traps through the font-driver error path for an invalid handle."
+   ],
+   "summary": "Answers one of the font-driver queries (linear threshold, char image, char metrics) for a character, or returns the character bitmap and metrics into caller buffers."
+  }
+ }
+}

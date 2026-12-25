@@ -1,0 +1,96 @@
+---
+title: "ACCEL.INC — TRUETYPE/SRC source file"
+description: "ACCEL.INC in WIN31/CORE/GDI/TRUETYPE/SRC: 0 functions, 0 macros and 0 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["ACCEL.INC", "WIN31/CORE/GDI/TRUETYPE/SRC", "asm", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/accel-f6d369"
+sidebar_label: "ACCEL.INC"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"ACCEL.INC — TRUETYPE/SRC source file\", \"description\": \"ACCEL.INC in WIN31/CORE/GDI/TRUETYPE/SRC: 0 functions, 0 macros and 0 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"ACCEL.INC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369\"}]}]}'}} />
+</Head>
+
+# ACCEL.INC
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.INC` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| Assembly dialect | masm |
+| Lines | 406 |
+| Bytes | 16,109 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.INC) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | clean |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Globals and constants (56)
+
+| Symbol | Kind | Line | Declaration |
+| --- | --- | --- | --- |
+| [XMOVED](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 16 | XMOVED equ 1 |
+| [YMOVED](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 17 | YMOVED equ 2 |
+| [ON_CURVE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 20 | ON_CURVE equ 1 |
+| [XSHORT](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 21 | XSHORT equ 2 |
+| [YSHORT](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 22 | YSHORT equ 4 |
+| [REPEAT_FLAGS](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 23 | REPEAT_FLAGS equ 8 |
+| [SHORT_X_IS_POS](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 24 | SHORT_X_IS_POS equ 10h |
+| [NEXT_X_IS_ZERO](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 25 | NEXT_X_IS_ZERO equ 10h |
+| [SHORT_Y_IS_POS](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 26 | SHORT_Y_IS_POS equ 20h |
+| [NEXT_Y_IS_ZERO](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 27 | NEXT_Y_IS_ZERO equ 20h |
+| [NON_OVERLAPPING](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 29 | NON_OVERLAPPING equ 10h |
+| [OVERLAP](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 30 | OVERLAP equ 2 |
+| [MAX_ELEMENTS](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 32 | MAX_ELEMENTS equ 2 |
+| [TWILIGHTZONE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 33 | TWILIGHTZONE equ 0 |
+| [GLYPHELEMENT](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 34 | GLYPHELEMENT equ 1 |
+| [IF_CODE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 38 | IF_CODE equ 58h |
+| [ELSE_CODE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 39 | ELSE_CODE equ 1Bh |
+| [EIF_CODE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 40 | EIF_CODE equ 59h |
+| [ENDF_CODE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 41 | ENDF_CODE equ 2dh |
+| [MD_CODE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 42 | MD_CODE equ 49h |
+| [NPUSHB_CODE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 43 | NPUSHB_CODE equ 40h |
+| [NPUSHW_CODE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 44 | NPUSHW_CODE equ 41h |
+| [PUSHB_START](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 46 | PUSHB_START equ 0b0h |
+| [PUSHB_END](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 47 | PUSHB_END equ 0b7h |
+| [PUSHW_START](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 48 | PUSHW_START equ 0b8h |
+| [PUSHW_END](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 49 | PUSHW_END equ 0bfh |
+| [PREPROGRAM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 53 | PREPROGRAM equ 0t |
+| [FONTPROGRAM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 54 | FONTPROGRAM equ 1t |
+| [MAXPREPROGRAMS](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 55 | MAXPREPROGRAMS equ 2t |
+| [SFNT_DATA_ERR](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 59 | SFNT_DATA_ERR equ 1400h |
+| [POINTS_DATA_ERR](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 60 | POINTS_DATA_ERR equ 1401h |
+| [INSTRUCTION_SIZE_ERR](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 61 | INSTRUCTION_SIZE_ERR equ 1402h |
+| [CONTOUR_DATA_ERR](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 62 | CONTOUR_DATA_ERR equ 1403h |
+| [GLYPH_INDEX_ERR](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 63 | GLYPH_INDEX_ERR equ 1404h |
+| [BAD_MAGIC_ERR](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 64 | BAD_MAGIC_ERR equ 1405h |
+| [OUT_OF_RANGE_SUBTABLE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 65 | OUT_OF_RANGE_SUBTABLE equ 1406h |
+| [UNKNOWN_COMPOSITE_VERSION](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 66 | UNKNOWN_COMPOSITE_VERSION equ 1407h |
+| [CLIENT_RETURNED_NULL](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 67 | CLIENT_RETURNED_NULL equ 1408h |
+| [MISSING_SFNT_TABLE](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 68 | MISSING_SFNT_TABLE equ 1409h |
+| [sfnt_fontHeader](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 72 | sfnt_fontHeader equ 0 |
+| [sfnt_horiHeader](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 73 | sfnt_horiHeader equ 1 |
+| [sfnt_indexToLoc](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 74 | sfnt_indexToLoc equ 2 |
+| [sfnt_maxProfile](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 75 | sfnt_maxProfile equ 3 |
+| [sfnt_controlValue](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 76 | sfnt_controlValue equ 4 |
+| [sfnt_preProgram](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 77 | sfnt_preProgram equ 5 |
+| [sfnt_glyphData](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 78 | sfnt_glyphData equ 6 |
+| [sfnt_horizontalMetrics](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 79 | sfnt_horizontalMetrics equ 7 |
+| [sfnt_charToIndexMap](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 80 | sfnt_charToIndexMap equ 8 |
+| [sfnt_fontProgram](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 81 | sfnt_fontProgram equ 9 |
+| [sfnt_Postscript](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 82 | sfnt_Postscript equ 10 |
+| [sfnt_HoriDeviceMetrics](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 83 | sfnt_HoriDeviceMetrics equ 11 |
+| [sfnt_LinearThreeShold](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 84 | sfnt_LinearThreeShold equ 12 |
+| [sfnt_Names](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 85 | sfnt_Names equ 13 |
+| [sfnt_OS2](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 86 | sfnt_OS2 equ 14 |
+| [sfnt_Vdmx](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 87 | sfnt_Vdmx equ 15 |
+| [sfnt_NUMTABLEINDEX](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-f6d369/) | constant | 88 | sfnt_NUMTABLEINDEX equ 16 |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

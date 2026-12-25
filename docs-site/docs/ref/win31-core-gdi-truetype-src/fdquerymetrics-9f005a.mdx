@@ -1,0 +1,250 @@
+---
+title: "FdQueryMetrics() · FD_FNT.C"
+description: "FdQueryMetrics (LONG FDENTRY FdQueryMetrics (HFF hff, ULONG ulTab…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 178-263."
+keywords: ["FdQueryMetrics", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdquerymetrics-9f005a"
+sidebar_label: "FdQueryMetrics"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdQueryMetrics() · FD_FNT.C\", \"description\": \"FdQueryMetrics (LONG FDENTRY FdQueryMetrics (HFF hff, ULONG ulTab…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 178-263.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerymetrics-9f005a\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdQueryMetrics\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdQueryMetrics\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerymetrics-9f005a\"}]}]}'}} />
+</Head>
+
+# FdQueryMetrics
+
+LONG FDENTRY FdQueryMetrics (HFF hff, ULONG ulTable, ULONG ulStart, PBYTE pb, ULONG cb) .
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L178) |
+| Lines | 178–263 (86 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:199 |
+
+## Signature
+
+```c
+LONG FDENTRY FdQueryMetrics (HFF hff, ULONG ulTable, ULONG ulStart, PBYTE pb, ULONG cb)
+```
+
+
+## Full definition
+
+```c
+LONG FDENTRY FdQueryMetrics (HFF hff, ULONG ulTable, ULONG ulStart, PBYTE pb, ULONG cb)
+{
+  PFONT               pfnt = MAKE_PFONT (hff);
+  ULONG               ulTableSize, ulOffset = ulStart;
+  sfnt_DirectoryEntry FAR *dirStart, FAR *dir;
+  BOOL                bTableFound=FALSE;
+
+
+    // always returns the buffer length if the pointer to the buffer is NULL
+  if (!pb)
+    cb = -1L;
+
+    // Find out the offset of the table and the length of the table
+  if (ulTable == NULL) {
+       // Easy case offset == 0 and length is the file size length
+    bTableFound=TRUE;
+    ulTableSize = pfnt->ulFileSize;
+  }
+  else
+  {
+    PSZ pchFile = (PSZ) SfntReadFragmentFar (CLIENTID (pfnt), 0, pfnt->cSizeTables);
+
+      // Find out the offset of the table and the length of the table
+    dirStart = (sfnt_DirectoryEntry FAR *) ((sfnt_OffsetTable FAR *) pchFile)->table;
+    dir = (sfnt_DirectoryEntry FAR *) (pchFile + pfnt->cSizeTables);
+
+      // Loop in the table directory
+    for (; dirStart < dir; dirStart++)
+    {
+      if (dirStart->tag == (sfnt_TableTag) ulTable)
+      {
+	ulTableSize = FSWAPL (dirStart->length);
+        ulOffset += FSWAPL (dirStart->offset);
+	bTableFound=TRUE;
+        break;
+      }
+    }
+    ReleaseSFNT2 (pchFile);
+  }
+
+  ulTableSize -= ulStart;
+
+    // Check if the client ask for a length
+  if ((long) ulTableSize > 0 && bTableFound)
+  {
+      // Check the buffer length to fill
+    if (ulTableSize > cb)
+      ulTableSize = cb;
+
+      // Check if we can copy the data.
+    if (pb != NULL)
+    {
+      PFILE     fpFont = -1;
+      unsigned  uSize;
+#ifndef WINDOWS
+      DosGetHugeShift (&_AHSHIFT);
+#endif
+
+        // We now what part of the font file we want, ow read it
+        // straight from the font file.
+      if ((fpFont = open (pfnt->achFileName, O_RDONLY | OF_SHARE_DENY_WRITE)) != -1)
+      {
+        ULONG  ulTableSize2 = ulTableSize;
+
+        lseek (fpFont, ulOffset, SEEK_SET);
+
+        for (; ulTableSize2; ulTableSize2 -= uSize, pb = (char _huge *) pb + uSize)
+        {
+          uSize = ((((short *) &ulTableSize2) [1]) != 0) ? (unsigned) -1 : (unsigned) ulTableSize2;
+          if (read (fpFont, pb, uSize) != uSize)
+          {
+            ulTableSize = -1;
+            break;
+          }
+        }
+        close (fpFont);
+      }
+      else
+        ulTableSize = -1L;
+    }
+  }
+  else
+    ulTableSize = -1L;
+
+  return ulTableSize;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `hff` | `HFF` | `HFF` — passed as argument 1 of `FdQueryMetrics()` at line 178; passed as argument 1 of `MAKE_PFONT()` at line 180. |
+| 2 | `ulTable` | `ULONG` | `ULONG` — passed as argument 2 of `FdQueryMetrics()` at line 178; passed as argument 1 of `if()` at line 191; tested by the condition at line 191. |
+| 3 | `ulStart` | `ULONG` | `ULONG` — passed as argument 3 of `FdQueryMetrics()` at line 178; returned to the caller (line 181); returned to the caller (line 218). |
+| 4 | `pb` | `PBYTE` | `PBYTE` — passed as argument 4 of `FdQueryMetrics()` at line 178; passed as argument 1 of `if()` at line 187; passed as argument 1 of `if()` at line 228; passed as argument 2 of `read()` at line 247. |
+| 5 | `cb` | `ULONG` | `ULONG` — passed as argument 5 of `FdQueryMetrics()` at line 178; passed as argument 1 of `if()` at line 224; assigned a new value at line 188; returned to the caller (line 225). |
+
+### Returns
+
+Returns at 1 point: `ulTableSize`.
+
+### Side effects
+
+- Modifies module-level state: `fpFont`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+- History recorded in the source comment block: Fri Nov 06 11:28:35 1990 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+5 references found: 5 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM) | 0 | external declaration | confirmed |
+| IGetFontData _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L653) | 653 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM) | 0 | external declaration | confirmed |
+| [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L1016) | 1016 | direct call | confirmed |
+| [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L1021) | 1021 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/FONTENG2.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 0
+title	Font Engine Top Level Module--exported functions/entry points
+if1
+```
+
+
+### Use 2: WIN31/CORE/GDI/FONTENG2.ASM:653
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 653
+	cCall	lpfnQueryMetrics, <dwTable, dwStart, lpDataBuffer, dwCount>
+else
+	cCall	FdQueryMetrics, <dwTable, dwStart, lpDataBuffer, dwCount>
+endif
+GODExit:
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM, line 0
+	page	,132
+;------------------------------Module-Header--------------------------------;
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:1016
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 1016
+
+    // retreive the kerning table, test for Error or null table
+  if ((cKernTable = (unsigned) FdQueryMetrics ((HFF) pfnt, tag_Kerning, 0, NULL, -1)) != (unsigned) ERROR)
+  {
+      // Allocate a buffer for the kerning table
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:1021
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 1021
+    if ((pKernTable = fs_malloc (cKernTable)) != NULL)
+    {
+      if ((unsigned) FdQueryMetrics ((HFF) pfnt, tag_Kerning, 0, (PVOID) pKernTable, cKernTable) == cKernTable)
+      {
+          // Read version 0 only
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [MAKE_PFONT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-make-pfont-c89ddf/) | macro expansion | 180 | confirmed |
+| [CLIENTID](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-clientid-1247f9/) | macro expansion | 198 | confirmed |
+| [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) | direct call | 198 | confirmed |
+| [FSWAPL](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-royal-49e671/) | direct call | 209 | confirmed |
+| [FSWAPL](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-royal-49e671/) | direct call | 210 | confirmed |
+| [ReleaseSFNT2](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt2-24b186/) | direct call | 215 | confirmed |
+| DosGetHugeShift _(outside the documented scope of this build)_ | direct call | 233 | confirmed |
+| lseek _(outside the documented scope of this build)_ | macro expansion | 242 | confirmed |
+| read _(outside the documented scope of this build)_ | macro expansion | 247 | confirmed |
+
+## Related
+
+- [Everything in FD_FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe/) — the file page lists all 8 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdLoadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadfontfile-d69398/) — line 97
+- [FdUnloadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdunloadfontfile-e421b1/) — line 124
+- [FdQueryFaces](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e/) — line 289
+- [GetIfiMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-3700de/) — line 335
+- [FillIFIName](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b/) — line 466
+- [CreateFnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/createfnt-64d1e3/) — line 489
+- [ReleaseSFNT2](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt2-24b186/) — line 657

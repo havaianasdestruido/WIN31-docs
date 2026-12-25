@@ -1,0 +1,131 @@
+---
+title: "fnt_GlobalGraphicStateType() · FNT.H"
+description: "fnt_GlobalGraphicStateType (typedef struct fnt_GlobalGraphicStateType { F26Do…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 167-217."
+keywords: ["fnt_GlobalGraphicStateType", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "type alias", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/type-fnt-globalgraphicstatetype-d12f6e"
+sidebar_label: "fnt_GlobalGraphicStateType"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_GlobalGraphicStateType() · FNT.H\", \"description\": \"fnt_GlobalGraphicStateType (typedef struct fnt_GlobalGraphicStateType { F26Do…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 167-217.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-globalgraphicstatetype-d12f6e\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_GlobalGraphicStateType\", \"codeSampleType\": \"type alias\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_GlobalGraphicStateType\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-globalgraphicstatetype-d12f6e\"}]}]}'}} />
+</Head>
+
+# fnt_GlobalGraphicStateType
+
+`fnt_GlobalGraphicStateType` is a  type alias defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H`, lines 167-217. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H#L167) |
+| Lines | 167–217 (51 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | type alias |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+typedef struct fnt_GlobalGraphicStateType { F26Dot6* stackBase; /* the stack area */ F26Dot6* store; /* the storage area */ F26Dot6* controlValueTable; /* the control value table */ uint16 pixelsPerEm; /* number of pixels per em as an integer */ uint16 pointSize; /* the requested point size as an integer */ Fixed fpem; /* fractional pixels per em <3> */ F26Dot6 engine[4]; /* Engine Characteristics
+```
+
+
+## Full definition
+
+```c
+typedef struct fnt_GlobalGraphicStateType {
+	F26Dot6* stackBase; 			/* the stack area */
+	F26Dot6* store; 				/* the storage area */
+	F26Dot6* controlValueTable; 	/* the control value table */
+	
+	uint16	pixelsPerEm; 			/* number of pixels per em as an integer */
+	uint16	pointSize; 				/* the requested point size as an integer */
+	Fixed	fpem;					/* fractional pixels per em    <3> */
+	F26Dot6 engine[4]; 				/* Engine Characteristics */
+	
+	fnt_ParameterBlock defaultParBlock;	/* variables settable by TT instructions */
+	fnt_ParameterBlock localParBlock;
+
+	/* Only the above is exported to Client throught FontScaler.h */
+
+/* VARIABLES NOT DIRECTLY MANIPULABLE BY TT INSTRUCTIONS  */
+	
+	fnt_funcDef* funcDef; 			/* function Definitions identifiers */
+	fnt_instrDef* instrDef;			/* instruction Definitions identifiers */
+        GlobalGSScaleFunc ScaleFuncXBase;
+        GlobalGSScaleFunc ScaleFuncYBase;
+        GlobalGSScaleFunc ScaleFuncX;
+        GlobalGSScaleFunc ScaleFuncY;
+        GlobalGSScaleFunc ScaleFuncCVT;
+        fnt_pgmList pgmList[MAXPREPROGRAMS];  /* each program ptr is in here */
+	
+/* These are parameters used by the call back function */
+        fnt_ScaleRecord   scaleXBase;
+        fnt_ScaleRecord   scaleYBase;
+        fnt_ScaleRecord   scaleX;
+        fnt_ScaleRecord   scaleY;
+        fnt_ScaleRecord   scaleCVT;
+
+        Fixed  cvtStretchX;
+        Fixed  cvtStretchY;
+
+	int8   identityTransformation; 	/* true/false  (does not mean identity from a global sense) */
+	int8   non90DegreeTransformation; /* bit 0 is 1 if non-90 degree, bit 1 is 1 if x scale doesn't equal y scale */
+	Fixed  xStretch; 			/* Tweaking for glyphs under transformational stress <4> */
+        Fixed  yStretch;                        /* Tweaking for glyphs under transformational stress <4> */
+	
+    int8 init; 						/* executing preprogram ?? */
+	uint8 pgmIndex;					/* which preprogram is current */
+	LoopCount instrDefCount;		/* number of currently defined IDefs */
+        int    squareScale;
+#ifdef DEBUG
+	sfnt_maxProfileTable*	maxp;
+	uint16					cvtCount;
+#endif
+
+} fnt_GlobalGraphicStateType;
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-94e60c/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

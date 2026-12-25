@@ -1,0 +1,254 @@
+---
+title: "sfnt_GetTablePtr() · SFNT.C"
+description: "sfnt_GetTablePtr (voidPtr sfnt_GetTablePtr (register fsg_SplineKey…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 393-418."
+keywords: ["sfnt_GetTablePtr", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb"
+sidebar_label: "sfnt_GetTablePtr"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sfnt_GetTablePtr() · SFNT.C\", \"description\": \"sfnt_GetTablePtr (voidPtr sfnt_GetTablePtr (register fsg_SplineKey…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 393-418.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sfnt_GetTablePtr\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sfnt_GetTablePtr\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb\"}]}]}'}} />
+</Head>
+
+# sfnt_GetTablePtr
+
+Returns a pointer to one of the sfnt tables of the open font, fetching the table fragment from the client through GETSFNTFRAG and long-jumping on failure.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L393) |
+| Lines | 393–418 (26 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/PRIVSFNT.H:28 |
+| Description | curated (docgen curated) |
+
+## Signature
+
+```c
+voidPtr sfnt_GetTablePtr (register fsg_SplineKey *key, register sfnt_tableIndex n, register boolean mustHaveTable)
+```
+
+
+## Full definition
+
+```c
+voidPtr sfnt_GetTablePtr (register fsg_SplineKey *key, register sfnt_tableIndex n, register boolean mustHaveTable)
+{
+  unsigned      length = key->offsetTableMap[n].Length;
+  register voidPtr fragment;
+  int           Ret;
+
+  if (length)
+  {
+    if (fragment = GETSFNTFRAG (key, key->clientID, key->offsetTableMap[n].Offset, length))
+      return fragment;
+    else
+      if (mustHaveTable)
+        Ret = CLIENT_RETURNED_NULL;
+      else
+        return (voidPtr) 0;
+  } 
+  else 
+  {
+    if (mustHaveTable)
+      Ret = MISSING_SFNT_TABLE; /* Do a gracefull recovery  */
+    else
+      return (voidPtr) 0;
+  }
+
+  fs_longjmp (key->env, Ret); /* Do a gracefull recovery  */
+}
+```
+
+
+## Description
+
+The table length comes from the cached offset table (`key-&gt;offsetTableMap[n].Length`), so the routine never trusts the caller for a size.
+
+A non-zero length asks the client for the bytes with `GETSFNTFRAG (key, key-&gt;clientID, offset, length)`. A NULL answer is fatal when `mustHaveTable` is true and is reported as `CLIENT_RETURNED_NULL`; otherwise the routine returns 0 and the caller continues without the table.
+
+A zero length means the table is not in the font at all: `mustHaveTable` turns that into `MISSING_SFNT_TABLE`, otherwise the routine returns 0.
+
+Both error paths end in `fs_longjmp (key-&gt;env, Ret)`, which is the font engines structured-exception mechanism; the `Ret` variable is only assigned on the fatal paths, and control never returns to this frame after the long jump.
+
+The comment above the routine documents the intended use: fetch part of a table when only part is needed, and pass `length = -1` to read a whole table.
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `n` | `sfnt_tableIndex` | Table number (`sfnt_tableIndex`) used to index `offsetTableMap`. |
+| 3 | `mustHaveTable` | `boolean` | When true, a missing or unreadable table aborts the operations instead of returning NULL. |
+
+### Returns
+
+Pointer to the table fragment, or NULL when the table is absent and `mustHaveTable` is false. Fatal cases do not return: they long-jump to `key-&gt;env`.
+
+### Side effects
+
+- Calls into the font client through `GETSFNTFRAG`.
+- Long-jumps out of the current call frame on fatal errors.
+
+### Notes
+
+- The declared return type is `voidPtr`; on a fatal path the compiler still expects an assignment, which is why `Ret` exists.
+
+## Used by
+
+9 references found: 9 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [InitGi2Code](/WIN31-docs/ref/win31-core-gdi-truetype-src/initgi2code-316b85/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L1098) | 1098 | direct call | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L285) | 285 | direct call | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L286) | 286 | direct call | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L313) | 313 | direct call | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L495) | 495 | direct call | confirmed |
+| [fsg_RunPreProgram](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runpreprogram-0ab47f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L909) | 909 | direct call | confirmed |
+| [sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L653) | 653 | direct call | confirmed |
+| [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L729) | 729 | direct call | confirmed |
+| [sfnt_GetGlyphLocation](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getglyphlocation-c16795/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L749) | 749 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:1098
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 1098
+PRIVATE int FAR InitGi2Code (PFONT pfnt, GLYPH *pGi2Code, fsg_SplineKey *key)
+{
+  uint8 FAR *mappingPtrOrg = (uint8 FAR *)sfnt_GetTablePtr (key, sfnt_charToIndexMap, false);
+  uint8 FAR *mapping    = mappingPtrOrg + key->mappOffset;
+  int       i;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:285
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 285
+
+  {
+    sfnt_FontHeaderPtr fontHead = (sfnt_FontHeaderPtr)sfnt_GetTablePtr (key, sfnt_fontHeader, true);
+    sfnt_HorizontalHeaderPtr horiHead = (sfnt_HorizontalHeaderPtr)sfnt_GetTablePtr (key, sfnt_horiHeader, true);
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:286
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 286
+  {
+    sfnt_FontHeaderPtr fontHead = (sfnt_FontHeaderPtr)sfnt_GetTablePtr (key, sfnt_fontHeader, true);
+    sfnt_HorizontalHeaderPtr horiHead = (sfnt_HorizontalHeaderPtr)sfnt_GetTablePtr (key, sfnt_horiHeader, true);
+
+    if (fontHead->magicNumber != SFNT_MAGIC)
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:313
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 313
+  }
+  {
+    voidPtr p = sfnt_GetTablePtr (key, sfnt_maxProfile, true);
+    key->maxProfile = * ((sfnt_maxProfileTablePtr) p);
+#ifdef INTEL
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:495
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 495
+  if (inputPtr->param.newglyph.characterCode != NONVALID)
+  {
+    uint8 FAR * mappingPtr = (uint8 FAR *)sfnt_GetTablePtr (key, sfnt_charToIndexMap, true);
+
+    uint16 glyphIndex = key->mappingF (mappingPtr + key->mappOffset, inputPtr->param.newglyph.characterCode);
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:909
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 909
+  fnt_pgmList                *ppgmList = &globalGS->pgmList[PREPROGRAM];
+  int numCvt;
+  sfnt_ControlValuePtr cvtSrc = (sfnt_ControlValuePtr) sfnt_GetTablePtr (key, sfnt_controlValue, false);
+
+  if (result = fnt_SetDefaults (globalGS))
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:653
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 653
+int	sfnt_ComputeMapping (register fsg_SplineKey *key, uint16 platformID, uint16 specificID)
+{
+  sfnt_char2IndexDirectoryPtr table = (sfnt_char2IndexDirectoryPtr)sfnt_GetTablePtr (key, sfnt_charToIndexMap, true);
+  uint8 FAR * mapping = (uint8 FAR *)table;
+  uint16 format;
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:729
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 729
+  register uint16                     numberOf_LongHorMetrics = key->numberOf_LongHorMetrics;
+
+  horizMetricPtr  = (sfnt_HorizontalMetricsPtr)sfnt_GetTablePtr (key, sfnt_horizontalMetrics, true);
+
+  if (glyphIndex < numberOf_LongHorMetrics) 
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:749
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 749
+static void sfnt_GetGlyphLocation (fsg_SplineKey*key, uint16 gIndex, uint32*offset, unsigned *length)
+{
+  void FAR* indexPtr = sfnt_GetTablePtr (key, sfnt_indexToLoc, true);
+
+  if (SWAPW (key->indexToLocFormat) == SHORT_INDEX_TO_LOC_FORMAT)
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [GETSFNTFRAG](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-getsfntfrag-53a379/) | macro expansion | 401 | confirmed |
+| fs_longjmp _(outside the documented scope of this build)_ | direct call | 417 | confirmed |
+
+## Related
+
+- [Everything in SFNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-7a62c5/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-4b0d22/) — line 136
+- [sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-a8ef09/) — line 286
+- [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) — line 357
+- [sfnt_GetDataPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getdataptr-4ef333/) — line 420
+- [sfnt_ComputeUnkownIndex](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeunkownindex-f5b7a8/) — line 445
+- [sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-1f348a/) — line 455
+- [sfnt_ComputeIndex2](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex2-4a0dae/) — line 487
+- [sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-3382eb/) — line 529
+- [sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-f72509/) — line 633
+- [sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df/) — line 651
+- [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) — line 724
+- [sfnt_GetGlyphLocation](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getglyphlocation-c16795/) — line 747
+- …and 1 more symbols in the same file.

@@ -1,0 +1,131 @@
+---
+title: "fnt_FindIDef() · FNT.C"
+description: "fnt_FindIDef (PRIVATE fnt_instrDef*fnt_FindIDef (register uint8…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 4222-4231. This guy returns the index of the"
+keywords: ["fnt_FindIDef", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-findidef-9d5ded"
+sidebar_label: "fnt_FindIDef"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_FindIDef() · FNT.C\", \"description\": \"fnt_FindIDef (PRIVATE fnt_instrDef*fnt_FindIDef (register uint8…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 4222-4231. This guy returns the index of the\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-findidef-9d5ded\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_FindIDef\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_FindIDef\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-findidef-9d5ded\"}]}]}'}} />
+</Head>
+
+# fnt_FindIDef
+
+This guy returns the index of the given opCode, or 0 if not found &lt;4&gt;
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4222) |
+| Lines | 4222–4231 (10 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:237 |
+
+## Signature
+
+```c
+PRIVATE fnt_instrDef*fnt_FindIDef (register uint8 opCode)
+```
+
+
+## Full definition
+
+```c
+  PRIVATE fnt_instrDef*fnt_FindIDef (register uint8 opCode)
+  {
+    register fnt_GlobalGraphicStateType*globalGS = LocalGS.globalGS;
+    register LoopCount count = globalGS->instrDefCount;
+    register fnt_instrDef*instrDef = globalGS->instrDef;
+    for (--count; count >= 0; instrDef++, --count)
+      if (instrDef->opCode == opCode)
+	return instrDef;
+    return 0;
+  }
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `opCode` | `uint8` | `uint8` — passed as argument 1 of `fnt_FindIDef()` at line 4222; passed as argument 1 of `if()` at line 4228; returned to the caller (line 4228). |
+
+### Returns
+
+Returns at 2 points: `instrDef`, `0`. The values `0` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_IDefPatch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-idefpatch-654518/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4240) | 4240 | direct call | confirmed |
+| [fnt_IDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-idef-d929a8/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4261) | 4261 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4240
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4240
+  PRIVATE void fnt_IDefPatch ()
+  {
+    register fnt_instrDef*instrDef = fnt_FindIDef (LocalGS.opCode);
+    if (instrDef == 0)
+      fnt_IllegalInstruction ();
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4261
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4261
+  {
+    register uint8 opCode = (uint8)CHECK_POP (LocalGS.stackPointer);
+    register fnt_instrDef*instrDef = fnt_FindIDef (opCode);
+    register ArrayIndex pgmIndex = (ArrayIndex)LocalGS.globalGS->pgmIndex;
+    uint8 * program = LocalGS.globalGS->pgmList[ pgmIndex ].Instruction;
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

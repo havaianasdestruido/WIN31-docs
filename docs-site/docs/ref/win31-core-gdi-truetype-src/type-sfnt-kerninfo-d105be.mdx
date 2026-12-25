@@ -1,0 +1,85 @@
+---
+title: "sfnt_KernInfo() · SFNT.H"
+description: "sfnt_KernInfo (typedef struct { int16 version; /* 0 */ uint16 nT…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.H, lines 248-252. `sfnt_KernInfo` is a type alias"
+keywords: ["sfnt_KernInfo", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "type alias", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/type-sfnt-kerninfo-d105be"
+sidebar_label: "sfnt_KernInfo"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sfnt_KernInfo() · SFNT.H\", \"description\": \"sfnt_KernInfo (typedef struct { int16 version; /* 0 */ uint16 nT…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.H, lines 248-252. `sfnt_KernInfo` is a type alias\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-kerninfo-d105be\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sfnt_KernInfo\", \"codeSampleType\": \"type alias\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sfnt_KernInfo\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-kerninfo-d105be\"}]}]}'}} />
+</Head>
+
+# sfnt_KernInfo
+
+`sfnt_KernInfo` is a  type alias defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.H`, lines 248-252. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.H#L248) |
+| Lines | 248–252 (5 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | type alias |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+typedef struct { int16 version; /* 0 */ uint16 nTables; sfnt_KernSubTable SubTable[0]; } sfnt_KernInfo;
+```
+
+
+## Full definition
+
+```c
+typedef struct {
+    int16   version;                /* 0 */
+    uint16  nTables;
+    sfnt_KernSubTable  SubTable[0];
+} sfnt_KernInfo;
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in SFNT.H](/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-ad01e5/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

@@ -1,0 +1,79 @@
+---
+title: "Functions with no detected referenc…"
+description: "Documented functions and procedures for which no confirmed or possible reference was found in this tree, with the reason to treat that carefully."
+keywords: ["unreferenced", "dead code", "index"]
+slug: "/index/unreferenced"
+sidebar_label: "No references"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"Functions with no detected referenc…\", \"description\": \"Documented functions and procedures for which no confirmed or possible reference was found in this tree, with the reason to treat that carefully.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/index/unreferenced\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"No references\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/index/unreferenced\"}]}]}'}} />
+</Head>
+
+# Functions with no detected references
+
+59 of 342 documented functions have no reference inside this repository. **They are not claimed to be dead code**: this tree does not contain every consumer (SDK samples, applications and the 32-bit subsystem call some of these through function pointers, message tables or interrupt vectors), and indirect calls cannot always be attributed to a single symbol.
+
+| Symbol | Module | Lines | Reason it may still be used |
+| --- | --- | --- | --- |
+| [@DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-f5af4b/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1371–1449 | public entry point |
+| [@DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-1ebda1/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1674–1741 | public entry point |
+| [@DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-66eecd/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1451–1524 | public entry point |
+| [@DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3f1729/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1743–1809 | public entry point |
+| [@DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-5644d4/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1526–1597 | public entry point |
+| [@DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-9dc635/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1811–1877 | public entry point |
+| [@DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-d15296/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1599–1672 | public entry point |
+| [@DDA_4_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-y-c9b215/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1879–1945 | public entry point |
+| [@FastScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fastscalechar-5f1279/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1271–1315 | public entry point |
+| [@fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-39ef88/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1512–1521 | public entry point |
+| [@fnt_IF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-if-e13b25/) | WIN31/CORE/GDI/TRUETYPE/SRC | 3195–3282 | public entry point |
+| [@fnt_InnerExecute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innerexecute-91c530/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1560–1651 | public entry point |
+| [@fnt_IP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ip-0abdb1/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1814–2175 | public entry point |
+| [@fnt_IUP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-iup-bba72f/) | WIN31/CORE/GDI/TRUETYPE/SRC | 2721–3137 | public entry point |
+| [@fnt_MIRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mirp-754d03/) | WIN31/CORE/GDI/TRUETYPE/SRC | 3397–3727 | public entry point |
+| [@fnt_NPUSHB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-npushb-405f05/) | WIN31/CORE/GDI/TRUETYPE/SRC | 2212–2240 | public entry point |
+| [@fnt_NPUSHW](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-npushw-46da99/) | WIN31/CORE/GDI/TRUETYPE/SRC | 2279–2308 | public entry point |
+| [@fnt_SWAP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-swap-a71945/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1685–1693 | public entry point |
+| [@fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-82d428/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1446–1462 | public entry point |
+| [@fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-abe2af/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1467–1482 | public entry point |
+| [@fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-d1351c/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1363–1399 | public entry point |
+| [@GetIFIMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-366793/) | WIN31/CORE/GDI/TRUETYPE/SRC | 190–624 | public entry point |
+| [@sc_DrawParabola](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola-3a66e9/) | WIN31/CORE/GDI/TRUETYPE/SRC | 79–102 | public entry point |
+| [@sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-a419c4/) | WIN31/CORE/GDI/TRUETYPE/SRC | 332–1367 | public entry point |
+| [@SetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setpsp-c0f337/) | WIN31/CORE/GDI/TRUETYPE/SRC | 576–582 | local linkage |
+| [@sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-5a231a/) | WIN31/CORE/GDI/TRUETYPE/SRC | 662–715 | public entry point |
+| [@sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-44d2bd/) | WIN31/CORE/GDI/TRUETYPE/SRC | 745–762 | public entry point |
+| [@sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740/) | WIN31/CORE/GDI/TRUETYPE/SRC | 788–877 | public entry point |
+| [@sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-ffd724/) | WIN31/CORE/GDI/TRUETYPE/SRC | 911–936 | public entry point |
+| [@sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1007–1117 | public entry point |
+| [@sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1164–1235 | public entry point |
+| [@sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4/) | WIN31/CORE/GDI/TRUETYPE/SRC | 269–635 | public entry point |
+| [@Thunk16Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/thunk16init-afc35e/) | WIN31/CORE/GDI/TRUETYPE/SRC | 472–561 | public entry point |
+| [Debug](/WIN31-docs/ref/win31-core-gdi-truetype-src/debug-ae53dd/) | WIN31/CORE/GDI/TRUETYPE/SRC | 89–95 | public entry point |
+| [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) | WIN31/CORE/GDI/TRUETYPE/SRC | 91–103 | public entry point |
+| [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-4003a4/) | WIN31/CORE/GDI/TRUETYPE/SRC | 249–267 | public entry point |
+| [FdFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdfunc-0e1f9a/) | WIN31/CORE/GDI/TRUETYPE/SRC | 131–138 | local linkage |
+| [FdQueryCharAttr32](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr32-96c411/) | WIN31/CORE/GDI/TRUETYPE/SRC | 126–151 | local linkage |
+| [fnt_DEBUG](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-debug-13103a/) | WIN31/CORE/GDI/TRUETYPE/SRC | 3583–3624 | public entry point |
+| [fnt_DEBUG](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-debug-13103a/) | WIN31/CORE/GDI/TRUETYPE/SRC | 3628–3631 | public entry point |
+| [fnt_DEBUG](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-debug-13103a/) | WIN31/CORE/GDI/TRUETYPE/SRC | 3636–3639 | public entry point |
+| [fnt_InnerExecute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innerexecute-fff637/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1626–1651 | public entry point |
+| [fnt_InnerTraceExecute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innertraceexecute-a8b38a/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1582–1618 | public entry point |
+| [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) | WIN31/CORE/GDI/TRUETYPE/SRC | 344–347 | public entry point |
+| [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-86b3a7/) | WIN31/CORE/GDI/TRUETYPE/SRC | 121–155 | public entry point |
+| [fs_CloseFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-closefonts-f636be/) | WIN31/CORE/GDI/TRUETYPE/SRC | 949–952 | public entry point |
+| [fs_ContourGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contourgridfit-a13dbd/) | WIN31/CORE/GDI/TRUETYPE/SRC | 622–625 | public entry point |
+| [fs_ContourNoGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contournogridfit-0d746e/) | WIN31/CORE/GDI/TRUETYPE/SRC | 616–619 | public entry point |
+| [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) | WIN31/CORE/GDI/TRUETYPE/SRC | 238–258 | public entry point |
+| [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) | WIN31/CORE/GDI/TRUETYPE/SRC | 230–236 | public entry point |
+| [Function](/WIN31-docs/ref/win31-core-gdi-truetype-src/function-5482bb/) | WIN31/CORE/GDI/TRUETYPE/SRC | 348–368 | local linkage |
+| [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-74d0d8/) | WIN31/CORE/GDI/TRUETYPE/SRC | 64–69 | local linkage |
+| [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-30f24a/) | WIN31/CORE/GDI/TRUETYPE/SRC | 70–130 | local linkage |
+| [Scale_](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-17ad1c/) | WIN31/CORE/GDI/TRUETYPE/SRC | 68–93 | public entry point |
+| [Scale_None](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-none-94b0dc/) | WIN31/CORE/GDI/TRUETYPE/SRC | 95–98 | public entry point |
+| [sc_FindExtrema](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-findextrema-a3ad88/) | WIN31/CORE/GDI/TRUETYPE/SRC | 1761–1901 | public entry point |
+| [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) | WIN31/CORE/GDI/TRUETYPE/SRC | 161–380 | public entry point |
+| [_FdCheckSelector](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdcheckselector-1a4bba/) | WIN31/CORE/GDI/TRUETYPE/SRC | 168–173 | public entry point |
+| [_SWAPL](/WIN31-docs/ref/win31-core-gdi-truetype-src/swapl-bc1f0d/) | WIN31/CORE/GDI/TRUETYPE/SRC | 183–192 | public entry point |

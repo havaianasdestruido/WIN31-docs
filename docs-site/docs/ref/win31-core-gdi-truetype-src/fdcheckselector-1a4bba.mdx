@@ -1,0 +1,90 @@
+---
+title: "_FdCheckSelector() · THUNK32.ASM"
+description: "_FdCheckSelector (_FdCheckSelector proc near) in WIN31/CORE/GDI/TRUETYPE/SRC/THUNK32.ASM, lines 168-173. `_FdCheckSelector` is a public assembly procedure"
+keywords: ["_FdCheckSelector", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdcheckselector-1a4bba"
+sidebar_label: "_FdCheckSelector"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"_FdCheckSelector() · THUNK32.ASM\", \"description\": \"_FdCheckSelector (_FdCheckSelector proc near) in WIN31/CORE/GDI/TRUETYPE/SRC/THUNK32.ASM, lines 168-173. `_FdCheckSelector` is a public assembly procedure\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdcheckselector-1a4bba\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"_FdCheckSelector\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"_FdCheckSelector\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdcheckselector-1a4bba\"}]}]}'}} />
+</Head>
+
+# _FdCheckSelector
+
+`_FdCheckSelector` is a  public assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/THUNK32.ASM`, lines 168-173. It makes no call to another documented routine. Entered with a near call.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/THUNK32.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/THUNK32.ASM#L168) |
+| Lines | 168–173 (6 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Calling convention | near |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+_FdCheckSelector proc near
+```
+
+
+## Full definition
+
+```nasm
+_FdCheckSelector proc near
+
+csl_exit:
+        ret
+
+_FdCheckSelector endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in THUNK32.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk32-b88fe0/) — the file page lists all 4 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdQueryCharAttr32](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr32-96c411/) — line 126
+- [Debugger](/WIN31-docs/ref/win31-core-gdi-truetype-src/debugger-4be5e5/) — line 176
+- [_SWAPL](/WIN31-docs/ref/win31-core-gdi-truetype-src/swapl-bc1f0d/) — line 183

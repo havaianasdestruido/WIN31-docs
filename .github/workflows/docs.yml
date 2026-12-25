@@ -1,0 +1,127 @@
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      scope_all:
+        description: "Document the whole tree instead of doc_scope (very large)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Generate, validate and build the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tools/docgen/requirements.txt
+
+      - name: Install pipeline dependencies
+        run: pip install -r tools/docgen/requirements.txt
+
+      - name: Parser unit tests
+        run: python -m pytest tools/docgen/docgen/tests -q
+
+      - name: Generate documentation
+        working-directory: tools/docgen
+        run: |
+          if [ "${{ inputs.scope_all }}" = "true" ]; then
+            python -m docgen --config docgen.yaml --all
+          else
+            python -m docgen --config docgen.yaml
+          fi
+
+      - name: Check the output is deterministic
+        run: |
+          git add -A docs-site tools/docgen/INVENTORY.md tools/docgen/COVERAGE.md
+          git stash list
+          # regenerate and confirm nothing changed
+          ( cd tools/docgen && python -m docgen --config docgen.yaml --quiet )
+          if ! git diff --cached --quiet --exit-code; then
+            echo "::error::docgen output is not deterministic: a second run produced changes"
+            git diff --cached --stat
+            exit 1
+          fi
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+
+      - name: Install site dependencies
+        working-directory: docs-site
+        run: npm ci
+
+      - name: Type-check the Docusaurus config
+        working-directory: docs-site
+        run: npm run typecheck
+
+      - name: Build the site
+        working-directory: docs-site
+        # 3 GB is enough for the configured scope; a whole-tree run needs more
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: npm run build
+
+      - name: Lighthouse (SEO and accessibility budget)
+        # Runs against the production build; fails the job below the thresholds.
+        env:
+          LHCI_BUILD_CONTEXT__CURRENT_BRANCH: ${{ github.ref_name }}
+        run: |
+          npx --yes @lhci/cli@0.14.0 autorun \
+            --collect.staticDistDir=docs-site/build \
+            --collect.numberOfRuns=1 \
+            --assert.assertions.categories:seo=0.95 \
+            --assert.assertions.categories:accessibility=0.95 \
+            --assert.assertions.categories:best-practices=0.9 \
+            --upload.target=temporary-public-storage
+
+      - name: Upload the coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: |
+            tools/docgen/COVERAGE.md
+            tools/docgen/INVENTORY.md
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs-site/build
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

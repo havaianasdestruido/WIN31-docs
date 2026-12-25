@@ -1,0 +1,212 @@
+---
+title: "DOT6TOFIX() · FONTMATH.H"
+description: "DOT6TOFIX (#define DOT6TOFIX(n)) in WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H, lines 28-29. `DOT6TOFIX` is a function-like macro defined in"
+keywords: ["DOT6TOFIX", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735"
+sidebar_label: "DOT6TOFIX"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"DOT6TOFIX() · FONTMATH.H\", \"description\": \"DOT6TOFIX (#define DOT6TOFIX(n)) in WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H, lines 28-29. `DOT6TOFIX` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"DOT6TOFIX\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"DOT6TOFIX\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735\"}]}]}'}} />
+</Head>
+
+# DOT6TOFIX
+
+`DOT6TOFIX` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H`, lines 28-29. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H#L28) |
+| Lines | 28–29 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define DOT6TOFIX(n)
+```
+
+
+Macro parameters: `n`.
+
+## Full definition
+
+```c
+#define DOT6TOFIX(n)            ((Fixed) (n) << 10)
+#define HIWORD(n)               ((uint16)((uint32)(n) >> 16))
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `n` | `—` | `unspecified type` — passed as argument 1 of `DOT6TOFIX()` at line 28; passed as argument 1 of `HIWORD()` at line 29. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+10 references found: 10 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L592) | 592 | macro expansion | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L593) | 593 | macro expansion | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L684) | 684 | macro expansion | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L685) | 685 | macro expansion | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L687) | 687 | macro expansion | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L688) | 688 | macro expansion | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L699) | 699 | macro expansion | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L700) | 700 | macro expansion | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L708) | 708 | macro expansion | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L713) | 713 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:592
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 592
+    register unsigned index2 = numPts-PHANTOMCOUNT + LEFTSIDEBEARING;
+
+    metric->devAdvanceWidth.x     = DOT6TOFIX (outputPtr->xPtr[index1] - outputPtr->xPtr[index2]);
+    metric->devAdvanceWidth.y     = DOT6TOFIX (outputPtr->yPtr[index1] - outputPtr->yPtr[index2]);
+  }
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:593
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 593
+
+    metric->devAdvanceWidth.x     = DOT6TOFIX (outputPtr->xPtr[index1] - outputPtr->xPtr[index2]);
+    metric->devAdvanceWidth.y     = DOT6TOFIX (outputPtr->yPtr[index1] - outputPtr->yPtr[index2]);
+  }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:684
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 684
+    register Fixed    tmp32;
+
+    metric->devAdvanceWidth.x     = DOT6TOFIX (charData.x[index1] - charData.x[index2]);
+    metric->devAdvanceWidth.y     = DOT6TOFIX (charData.y[index1] - charData.y[index2]);
+    index1 = numPts - PHANTOMCOUNT + LEFTEDGEPOINT;
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:685
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 685
+
+    metric->devAdvanceWidth.x     = DOT6TOFIX (charData.x[index1] - charData.x[index2]);
+    metric->devAdvanceWidth.y     = DOT6TOFIX (charData.y[index1] - charData.y[index2]);
+    index1 = numPts - PHANTOMCOUNT + LEFTEDGEPOINT;
+    metric->devLeftSideBearing.x  = DOT6TOFIX (charData.x[index1] - charData.x[index2]);
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:687
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 687
+    metric->devAdvanceWidth.y     = DOT6TOFIX (charData.y[index1] - charData.y[index2]);
+    index1 = numPts - PHANTOMCOUNT + LEFTEDGEPOINT;
+    metric->devLeftSideBearing.x  = DOT6TOFIX (charData.x[index1] - charData.x[index2]);
+    metric->devLeftSideBearing.y  = DOT6TOFIX (charData.y[index1] - charData.y[index2]);
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:688
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 688
+    index1 = numPts - PHANTOMCOUNT + LEFTEDGEPOINT;
+    metric->devLeftSideBearing.x  = DOT6TOFIX (charData.x[index1] - charData.x[index2]);
+    metric->devLeftSideBearing.y  = DOT6TOFIX (charData.y[index1] - charData.y[index2]);
+
+#ifndef PC_OS
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:699
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 699
+    index2 = numPts - PHANTOMCOUNT + ORIGINPOINT;
+#ifndef PC_OS
+    metric->leftSideBearing.x = DOT6TOFIX (charData.x[index1] - charData.x[index2]);
+    metric->leftSideBearing.y = DOT6TOFIX (charData.y[index1] - charData.y[index2]);
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:700
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 700
+#ifndef PC_OS
+    metric->leftSideBearing.x = DOT6TOFIX (charData.x[index1] - charData.x[index2]);
+    metric->leftSideBearing.y = DOT6TOFIX (charData.y[index1] - charData.y[index2]);
+
+/* store away sidebearing along the advance width vector */
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:708
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 708
+
+/* Add vector to left upper edge of bitmap for ease of positioning by client */
+    tmp32 = ((Fixed) (bitRecPtr->bounds.xMin) << 16) - DOT6TOFIX (charData.x[index1]);
+#ifndef PC_OS
+    metric->leftSideBearing.x            += tmp32;
+```
+
+
+### Use 10: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:713
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 713
+#endif
+    metric->devLeftSideBearing.x         += tmp32;
+    tmp32 = ((Fixed) (bitRecPtr->bounds.yMax) << 16) - DOT6TOFIX (charData.y[index1]);
+#ifndef PC_OS
+    metric->leftSideBearing.y		 += tmp32;
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FONTMATH.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

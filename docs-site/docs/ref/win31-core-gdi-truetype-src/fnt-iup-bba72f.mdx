@@ -1,0 +1,510 @@
+---
+title: "@fnt_IUP() · ACCEL.ASM"
+description: "@fnt_IUP (@fnt_IUP proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 2721-3137. `@fnt_IUP` is a public assembly procedure defined in"
+keywords: ["@fnt_IUP", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-iup-bba72f"
+sidebar_label: "@fnt_IUP"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"@fnt_IUP() · ACCEL.ASM\", \"description\": \"@fnt_IUP (@fnt_IUP proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 2721-3137. `@fnt_IUP` is a public assembly procedure defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-iup-bba72f\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"@fnt_IUP\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"@fnt_IUP\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-iup-bba72f\"}]}]}'}} />
+</Head>
+
+# @fnt_IUP
+
+`@fnt_IUP` is a  public assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM`, lines 2721-3137. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM#L2721) |
+| Lines | 2721–3137 (417 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+@fnt_IUP proc _near
+```
+
+
+## Full definition
+
+```nasm
+@fnt_IUP proc _near
+
+        push    bp
+        sub     sp, 38
+        mov     bp, sp
+
+;  if (gs->opCode & 0x01)
+;  {
+;      /* do x */
+;    coord = pCE2->x;
+;    oCoord = pCE2->ox;
+;    ooCoord = pCE2->oox;
+;    mask = XMOVED;
+;  }
+;  else
+;  {
+;      /* do y */
+;    coord = pCE2->y;
+;    oCoord = pCE2->oy;
+;    ooCoord = pCE2->ooy;
+;    mask = YMOVED;
+;  }
+
+        mov     si,_LocalGS.CE2
+        mov     iup_pCE2, si
+
+;       SI      pCE2
+;       BX      gs
+
+        xor     dx, dx                      ;mask = YMOVED
+        mov     ax, XMOVED                  ;increment to get the Y
+        test    _LocalGS.opCode, 1          ;if (gs->opCode & 1)
+        jnz     short iup_prep_xy
+
+        inc     ax                          ;mask = YMOVED
+        mov     dx, ET.y - ET.x ;increment to get the Y
+
+        .errnz  (YMOVED-XMOVED-1)
+
+iup_prep_xy:
+        lea     di, iup_mask
+        stosw                               ;mask
+        add     si, dx                      ;dx selector x/y
+        mov     ax, [si]                    ;pCE2->x/y
+        add     si, 4
+        stosw                               ;iup_Coord
+        mov     ax, [si]                    ;pCE2->ox/oy
+        add     si, 4
+        stosw                               ;iup_oCoord
+        mov     ax, [si]                    ;pCE2->oox/ooy
+        add     si, 4
+        stosw                               ;iup_ooCoord
+
+        .errnz  ET.x
+        .errnz  (ET.oy-ET.ox)-(ET.y-ET.x)
+        .errnz  (ET.ooy-ET.oox)-(ET.y-ET.x)
+        .errnz  (ET.ox-ET.x-4)
+        .errnz  (ET.oox-ET.ox-4)
+
+;    /* loop through contours */
+;  for (ctr = 0; ctr < pCE2->nc; ctr++)
+;  {
+;    sp_ctr = pt = pCE2->sp[ctr];
+;    ep_ctr = pCE2->ep[ctr];
+;    while (! (pCE2->f[pt] & mask) && pt <= ep_ctr)
+;      pt++;
+;    if (pt > ep_ctr)
+;      continue;
+;    ptOrg = pt;
+
+        xor     bx, bx
+        mov     iup_ctr, bx
+        jmp     iup_test_ctr2
+
+;       Code standing here to perform the NextPt macro for the bad case
+;       pt = ep_ctr
+
+        even
+iup_lpWrapPt:
+        mov     bx, iup_sp_ctr
+        jmp     short iup_lpInner2
+
+        even
+iup_lpWrapPt2:
+        mov     bx, iup_sp_ctr
+        jmp     short iup_lpEndInner2
+
+iup_test_ctr_relay:
+        jmp     iup_test_ctr
+
+;;;;
+;       SI      pCE2->f
+;       BX      ctr
+
+iup_loop_ctr:
+        shl     bx, 1
+        mov     di, [si].ET.ep_             ;pCE2->ep
+        mov     cx, [di+bx]                 ;CX = pCE2->ep[ctr]
+        add     bx, [si].ET.sp_             ;pCE2->sp
+        mov     bx, [bx]                    ;BX = pCE2->sp[ctr]
+        mov     dx, iup_mask
+        mov     si, [si].ET.flags_
+
+;       SI      pCE2->f
+;       BX      pt
+;       CX      ep_ctr
+;       DX      mask
+
+        mov     iup_sp_ctr, bx              ;Save the world
+        mov     iup_ep_ctr, cx
+
+iup_first_touched:
+        cmp     bx, cx                      ;while (pt <= ep_ctr
+        ja      short iup_test_ctr_relay
+        inc     bx                          ;pt++;
+        test    byte ptr [si+bx-1], dl      ;     && ! (pCE2->f[pt] & mask)
+        jz      short iup_first_touched
+
+
+iup_set_ptOrg:
+        dec     bx
+        mov     iup_ptOrg, bx
+        mov     iup_pt, bx
+
+;    do
+;    {
+;      ArrayIndex ptMin, ptMax;
+;
+;      do
+;      {
+;        start = pt;
+;        pt = ((start) == ep_ctr ? sp_ctr : start+1);
+;      }
+;      while ((pCE2->f[pt] & mask) && ptOrg != pt);
+;
+;      if (ptOrg == pt)
+;        break;
+;      end = pt;
+
+iup_loop_points:
+        mov     cx, iup_ep_ctr
+        mov     dx, iup_mask
+        mov     di, iup_ptOrg
+
+;       SI      pCE2->f
+;       DI      ptOrg
+;       AX      start
+;       BX      pt
+;       CX      ep_ctr
+;       DX      mask
+
+iup_lpInner:                                ;{
+        mov     ax, bx                      ;  start = pt
+        cmp     bx, cx                      ;  pt == ep_ptr
+        jz      short iup_lpWrapPt          ;       ? pt = sp_ctr
+        inc     bx                          ;       : pt + 1
+iup_lpInner2:
+        cmp     bx, di                      ;} while ((pt != ptOrg)
+        jz      short iup_test_ctr_relay
+        test    byte ptr [si+bx], dl        ;    && (CE2->f[pt] & mask))
+        jnz     short iup_lpInner
+
+        mov     iup_pt, bx
+
+;      do
+;        end = ((end) == ep_ctr ? sp_ctr : end+1);
+;      while (!(pCE2->f[end] & mask));
+;
+
+;       SI      pCE2->f
+;       AX      start*2
+;       BX      end*2
+;       CX      ep_ctr*2
+;       DX      mask
+
+iup_lpEndInner:                             ;
+        cmp     bx, cx                      ;  pt == ep_ptr
+        jz      short iup_lpWrapPt2         ;     ? pt = sp_ctr
+        inc     bx                          ;       : pt + 1
+iup_lpEndInner2:
+        test    byte ptr [si+bx], dl        ;    && (CE2->f[pt] & mask))
+        jz      short iup_lpEndInner
+
+        mov     iup_end, bx                 ;end = pt
+
+;      if (ooCoord[start] < ooCoord[end])
+;      {
+;        ptMin = start;
+;        ptMax = end;
+;      }
+;      else
+;      {
+;        ptMin = end;
+;        ptMax = start;
+;      }
+;
+;      _min  = coord[ptMin];
+;      o_min = oCoord[ptMin];
+;      dmin  = _min - o_min;
+;      oo_delta = ooCoord[ptMax] - (oo_min = ooCoord[ptMin]);
+
+        mov     si, iup_ooCoord
+        shl     ax, 1
+        shl     bx, 1
+
+;       SI      ooCoord
+;       AX      start*2
+;       BX      end*2
+
+        mov     dx, [si+bx]                 ;ooCoord[end]
+        xchg    bx, ax                      ;bx=start, ax=end
+        cmp     [si+bx], dx                 ;if (ooCoord[start] < ooCoord[end])
+        jg      iup_ptMinMax2
+
+        mov     si, bx                      ;ptMin = start
+        mov     di, ax                      ;ptMax = end
+        jmp     short iup_comp_min_max
+
+iup_ptMinMax2:
+        mov     si, ax                      ;ptMin = start
+        mov     di, bx                      ;ptMax = end
+
+;       SI      ptMin
+;       DI      ptMax
+
+iup_comp_min_max:
+        mov     bx, iup_Coord
+        mov     ax, [si+bx]                 ;_min =Coord [ptMin]
+        mov     bx, iup_oCoord
+        mov     cx, [si+bx]                 ;o_min = oCoord [ptMin]
+        mov     iup_min, ax
+        sub     ax, cx
+        mov     iup_dmin, ax                ;dmin = _min - o_min
+        mov     bx, iup_ooCoord
+        mov     dx, [si+bx]                 ;ooCoord [ptMin]
+        mov     iup_oo_min, dx              ;oo_min = ooCoord [ptMin]
+        mov     bx, [di+bx]                 ;ooCoord [ptMax]
+        sub     bx, dx                      ;ooCoord [ptMax] - ooCoord [ptMin]
+
+;      if (oo_delta)
+
+       jz       iup_oo_delta_zero
+
+;        corr = oo_delta >> 1;
+;        dmax = _delta  = coord[ptMax];
+;        o_max = oCoord[ptMax];
+;        dmax -= o_max;
+;        _delta -= _min;
+
+iup_oo_delta_not_zero:
+
+;       SI      ptMin
+;       DI      ptMax
+;       BX      oo_delta
+;       CX      o_min
+;       DX      oo_min
+
+        mov     iup_oo_delta, bx
+        shr     bx, 1
+        mov     iup_corr, bx                ;corr = oo_delta >> 1
+        mov     bx, iup_coord
+        mov     dx, [di+bx]                 ;dmax = _delta = coord [ptMax]
+        mov     bx, di
+        mov     si, iup_oCoord              ;SI = oCoord
+        mov     di, [si+bx]                 ;oCoord[ptMax];
+        mov     iup_o_max, di               ;o_max = oCoord[ptMax];
+        mov     bx, dx
+        sub     bx, di                      ;coord [ptMax] - o_max
+        mov     iup_dmax, bx                ;dmax = coord [ptMax] - o_max
+        sub     dx, iup_min                 ;_delta -= _min
+        mov     iup_delta, dx
+
+;        for (; pt != end; pt = ((pt) == ep_ctr ? sp_ctr : pt+1))
+;        {
+;          oCoord_pt = oCoord[pt];
+;          if (oCoord_pt > o_min && oCoord_pt < o_max)
+
+
+        mov     bx, iup_pt
+        cmp     bx, iup_end
+        je      iup_end_oo_delta_loop
+
+;       SI      oCoord
+;       BX      pt
+;       CX      o_min
+
+
+iup_nz:
+        shl     bx, 1
+        mov     ax, [si+bx]                 ;oCoord [pt]
+        cmp     ax, cx                      ;if (oCoord_pt > o_min
+        jle     iup_nz_off_range
+        cmp     ax, iup_o_max               ;  && oCoord_pt < o_max)
+        jge     iup_nz_off_range
+
+;          {
+;            tmp = SHORTMUL (ooCoord[pt] - oo_min, _delta);
+;            tmp += corr;
+;            tmp = tmp / oo_delta;
+;            coord[pt] = (F26Dot6) tmp + _min;
+;          }
+
+        mov     di, iup_ooCoord
+        mov     ax, [di+bx]                 ;ooCoord [pt]
+        sub     ax, iup_oo_min              ;ooCoord [pt] - oo_min
+        imul    iup_delta                   ;tmp =(ooCoord [pt] - oo_min) * delta
+        add     ax, iup_corr                ;tmp += coor
+        adc     dx, 0
+        idiv    iup_oo_delta                ; tmp /= oo_delta
+        add     ax, iup_min                 ;tmp += _min
+
+iup_nz_test:
+        mov     di, iup_Coord
+        mov     [di+bx], ax                 ; coord [pt] = tmp
+        shr     bx, 1
+        cmp     bx, iup_ep_ctr              ;  pt == ep_ptr
+        jz      short iup_lpWrapPt4         ;       ? pt = sp_ctr
+        inc     bx                          ;       : pt + 1
+iup_nzTest2:
+        cmp     bx, iup_end
+        jnz     short iup_nz
+
+iup_end_oo_delta_loop:
+        cmp     bx, iup_ptOrg                   ;while (pt != ptOrg)
+        jz      short iup_test_ctr
+        mov     si, iup_pCE2                    ;AX = start * 2
+        mov     si, [si].ET.flags_                 ;SI = pCE2->f
+        jmp     iup_loop_points
+
+;        while (pt != end)
+;        {
+;          coord[pt] += dmin;
+;          pt = ((pt) == ep_ctr ? sp_ctr : pt+1);
+;        }
+
+iup_oo_delta_zero:
+        mov     si, iup_Coord
+        mov     bx, iup_pt
+        mov     cx, iup_ep_ctr
+        mov     dx, iup_end
+
+;       SI      Coord
+;       AX      dmin
+;       BX      pt
+;       CX      ep_ctr
+;       DX      end
+
+        cmp     bx, dx
+        jz      short iup_end_oo_delta_loop
+
+iup_z:
+        shl     bx, 1
+        add     [si+bx], ax                 ;coord[pt] += dmin;
+        shr     bx, 1
+        cmp     bx, cx                      ;  pt == ep_ptr
+        jz      short iup_lpWrapPt3         ;       ? pt = sp_ctr
+        inc     bx                          ;       : pt + 1
+iup_z2:
+        cmp     bx, dx                      ;while (pt != end)
+        jnz     short iup_z
+        jmp     short iup_end_oo_delta_loop
+
+        even
+iup_lpWrapPt3:
+        mov     bx, iup_sp_ctr
+        jmp     short iup_z2
+
+;
+;       Spaguetti call because of the jump conditionnal.
+;
+        even
+;          else
+;          {
+;            if (oCoord_pt >= o_max)
+;              oCoord_pt += dmax;
+;            else
+;              oCoord_pt += dmin;
+;            coord[pt] = oCoord_pt;
+;          }
+;        }
+
+iup_nz_off_range:
+        cmp     ax, iup_o_max               ;if (oCoord [pt] >= o_max)
+        jl      iup_nz_off_range_below      ;{
+        add     ax, iup_dmax                ;  oCoord [pt] + dmax
+        jmp     short iup_nz_test           ;}
+
+        even                                ;else
+iup_nz_off_range_below:                     ;{
+        add     ax, iup_dmin                ;  oCoord [pt] + dmin
+        jmp     short iup_nz_test           ;}
+
+;
+;
+;
+iup_test_ctr:
+        inc     iup_ctr
+        mov     bx, iup_ctr
+
+iup_test_ctr2:
+        mov     si, iup_pCE2
+        cmp     bx, [si].ET.nc
+        jnb     short fnt_iup_exit
+        jmp     iup_loop_ctr
+
+fnt_iup_exit:
+        add     sp, 38
+        pop     bp
+        ret
+
+        even
+iup_lpWrapPt4:
+        mov     bx, iup_sp_ctr
+        jmp     short iup_nzTest2
+
+
+@fnt_IUP endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in ACCEL.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-97f32a/) — the file page lists all 20 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4/) — line 269
+- [@sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-5a231a/) — line 662
+- [@sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-44d2bd/) — line 745
+- [@sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740/) — line 788
+- [@sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-ffd724/) — line 911
+- [@sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96/) — line 1007
+- [@sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c/) — line 1164
+- [@FastScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fastscalechar-5f1279/) — line 1271
+- [@fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-d1351c/) — line 1363
+- [@fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-82d428/) — line 1446
+- [@fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-abe2af/) — line 1467
+- [@fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-39ef88/) — line 1512
+- …and 7 more symbols in the same file.

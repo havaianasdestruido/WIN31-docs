@@ -1,0 +1,56 @@
+---
+title: "FD_FNT.C — TRUETYPE/SRC source file"
+description: "FD_FNT.C in WIN31/CORE/GDI/TRUETYPE/SRC: 8 functions, 0 macros and 0 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["FD_FNT.C", "WIN31/CORE/GDI/TRUETYPE/SRC", "c", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe"
+sidebar_label: "FD_FNT.C"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FD_FNT.C — TRUETYPE/SRC source file\", \"description\": \"FD_FNT.C in WIN31/CORE/GDI/TRUETYPE/SRC: 8 functions, 0 macros and 0 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FD_FNT.C\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe\"}]}]}'}} />
+</Head>
+
+# FD_FNT.C
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| Lines | 667 |
+| Bytes | 20,013 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | degraded (diagnostics present) |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Functions and procedures (8)
+
+| Symbol | Kind | Lines | Summary |
+| --- | --- | --- | --- |
+| [FdLoadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadfontfile-d69398/) | function | 97–110 | HFF FDENTRY FdLoadFontFile (PSZ pszFileName) Add a font file to the list of the available… |
+| [FdUnloadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdunloadfontfile-e421b1/) | function | 124–165 | LONG FDENTRY FdUnloadFontFile (HFF hff) Unload a font |
+| [FdQueryMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerymetrics-9f005a/) | function | 178–263 | LONG FDENTRY FdQueryMetrics (HFF hff, ULONG ulTable, ULONG ulStart, PBYTE pb, ULONG cb) |
+| [FdQueryFaces](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e/) | function | 289–330 | `FdQueryFaces` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C`, lines… |
+| [GetIfiMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-3700de/) | function | 335–464 | `GetIfiMetrics` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C`, lines… |
+| [FillIFIName](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b/) | function | 466–484 | `FillIFIName` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C`, lines… |
+| [CreateFnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/createfnt-64d1e3/) | function | 489–655 | Check the file |
+| [ReleaseSFNT2](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt2-24b186/) | function | 657–666 | `ReleaseSFNT2` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C`, lines… |
+
+## Globals and constants (4)
+
+| Symbol | Kind | Line | Declaration |
+| --- | --- | --- | --- |
+| [far](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe/) | global variable | 42 | USHORT far |
+| [SystemPSP](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe/) | global variable | 50 | short SystemPSP |
+| [fpFont](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe/) | global variable | 51 | PFILE fpFont |
+| [szFontFile](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe/) | global variable | 52 | char *szFontFile |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

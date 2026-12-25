@@ -1,0 +1,136 @@
+---
+title: "fnt_InnerTraceExecute() · FNT.C"
+description: "fnt_InnerTraceExecute (PRIVATE void fnt_InnerTraceExecute (register uint…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1582-1618."
+keywords: ["fnt_InnerTraceExecute", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-innertraceexecute-a8b38a"
+sidebar_label: "fnt_InnerTraceExecute"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_InnerTraceExecute() · FNT.C\", \"description\": \"fnt_InnerTraceExecute (PRIVATE void fnt_InnerTraceExecute (register uint…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1582-1618.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innertraceexecute-a8b38a\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_InnerTraceExecute\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_InnerTraceExecute\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innertraceexecute-a8b38a\"}]}]}'}} />
+</Head>
+
+# fnt_InnerTraceExecute
+
+This is the tracing interpreter.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1582) |
+| Lines | 1582–1618 (37 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:231 |
+
+## Signature
+
+```c
+PRIVATE void fnt_InnerTraceExecute (register uint8 *ptr, register uint8 *eptr)
+```
+
+
+## Full definition
+
+```c
+PRIVATE void fnt_InnerTraceExecute (register uint8 *ptr, register uint8 *eptr)
+{
+  register uint8 *oldInsPtr;
+  register fnt_ParameterBlock *pb = &LocalGS.globalGS->localParBlock;
+
+#ifdef DEBUG
+  iLevel++;
+#endif
+
+  oldInsPtr = LocalGS.insPtr;
+  LocalGS.insPtr = ptr;
+
+  if (LocalGS.insPtr < eptr) /* so we exit properly out of CALL () */
+  {
+      /* in case the editor wants to exit */
+    while (LocalGS.insPtr < eptr && LocalGS.TraceFunc)
+    {
+      LocalGS.TraceFunc (&LocalGS, eptr);
+
+#ifdef DEBUG
+      if (fTrace)
+        DebugOutput (0x4400, "[%d] %s", iLevel, (char FAR *) szfunction [*LocalGS.insPtr], 0);
+#endif
+      function[ LocalGS.opCode = *LocalGS.insPtr++ ] ();
+
+    }
+
+    if (LocalGS.TraceFunc)
+      LocalGS.TraceFunc (&LocalGS, eptr);
+  }
+
+#ifdef DEBUG
+  iLevel--;
+#endif
+
+  LocalGS.insPtr = oldInsPtr;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*ptr` | `uint8` | `uint8` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*eptr` | `uint8` | `uint8` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| DebugOutput _(outside the documented scope of this build)_ | direct call | 1603 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

@@ -1,0 +1,138 @@
+---
+title: "CHECK_FDEF() · FNT.C (FNT 2)"
+description: "CHECK_FDEF (#define CHECK_FDEF(b)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 949-950. `CHECK_FDEF` is a function-like macro defined in"
+keywords: ["CHECK_FDEF", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-check-fdef-f0d2e1"
+sidebar_label: "CHECK_FDEF"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"CHECK_FDEF() · FNT.C (FNT 2)\", \"description\": \"CHECK_FDEF (#define CHECK_FDEF(b)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 949-950. `CHECK_FDEF` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-fdef-f0d2e1\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"CHECK_FDEF\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"CHECK_FDEF\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-fdef-f0d2e1\"}]}]}'}} />
+</Head>
+
+# CHECK_FDEF
+
+`CHECK_FDEF` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 949-950. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L949) |
+| Lines | 949–950 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | #ifdef DEBUG, else branch |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define CHECK_FDEF(b)
+```
+
+
+Macro parameters: `b`.
+
+## Full definition
+
+```c
+#define CHECK_FDEF(b)
+#define CHECK_PROGRAM(a)
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `b` | `—` | `unspecified type` — passed as argument 1 of `CHECK_FDEF()` at line 949. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifdef DEBUG`, `else branch`.
+
+## Used by
+
+3 references found: 3 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_CALL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-call-b08762/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4151) | 4151 | macro expansion | confirmed |
+| [fnt_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-fdef-bd3471/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4173) | 4173 | macro expansion | confirmed |
+| [fnt_LOOPCALL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-loopcall-f349cd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4201) | 4201 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4151
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4151
+    ArrayIndex arg = (ArrayIndex)CHECK_POP (LocalGS.stackPointer);
+
+    CHECK_FDEF (arg);
+    funcDef = &globalGS->funcDef[ arg ];
+    CHECK_PROGRAM (funcDef->pgmIndex);
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4173
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4173
+    ArrayIndex arg = (ArrayIndex)CHECK_POP (LocalGS.stackPointer);
+
+    CHECK_FDEF (arg);
+
+    funcDef = &globalGS->funcDef[ arg ];
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4201
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4201
+    register LoopCount loop;
+
+    CHECK_FDEF (arg);
+
+    funcDef      = & (LocalGS.globalGS->funcDef[ arg ]);
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 164 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 151 more symbols in the same file.

@@ -1,0 +1,577 @@
+---
+title: "@sc_DrawParabola16() · SCP.ASM"
+description: "@sc_DrawParabola16 (@sc_DrawParabola16 proc far PASCAL PUBLIC uses di…) in WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM, lines 565-1017."
+keywords: ["@sc_DrawParabola16", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sc-drawparabola16-69dc0f"
+sidebar_label: "@sc_DrawParabola16"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"@sc_DrawParabola16() · SCP.ASM\", \"description\": \"@sc_DrawParabola16 (@sc_DrawParabola16 proc far PASCAL PUBLIC uses di…) in WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM, lines 565-1017.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola16-69dc0f\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"@sc_DrawParabola16\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"@sc_DrawParabola16\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola16-69dc0f\"}]}]}'}} />
+</Head>
+
+# @sc_DrawParabola16
+
+The first three parameters are passed in registers as : AX has rxl DX has ryl BX has sxl
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM#L565) |
+| Lines | 565–1017 (453 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Calling convention | far |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+@sc_DrawParabola16 proc far PASCAL PUBLIC uses di si, syl:word, txl:word,
+```
+
+
+## Full definition
+
+```nasm
+@sc_DrawParabola16 proc far PASCAL PUBLIC uses di si, syl:word, txl:word,
+		tyl:word, ppx:near ptr word, ppy:near ptr word,
+		pcount:near ptr word, inGy: word 
+
+;----------------------------------------------------------------------------------
+; declare local variables
+
+	local rx		: dword		;point R {presumably on the curve}
+	local ry		: dword		
+	local sx		: dword		;point S {control point}
+	local sy		: dword
+	local tx		: dword		;point T {on curve}
+	local ty		: dword
+
+	local gx		: dword		;value of function G
+	local gy		: dword
+	local dgx		: dword		;1st order difference DG
+	local dgy		: dword
+	local ddx		: dword		;2nd order difference DD
+	local ddy		: dword
+
+	local mmx		: dword		;midpoint x coord
+	local mmy		: dword		;midpoint y coord
+
+	local csub		: word		;count of subdivisions
+	local cvec		: word		;count of vectors
+	local nsq		: word		;N squared {expl. above.}
+	
+
+;----------------------------------------------------------------------------------
+
+.286
+
+; save values passed in registers as 32 bit variables
+; start calculating the 1st and 2nd order differences
+; do partial equations:
+;   DGx = Rx - Sx
+;   DDx = Rx - 2Sx + Tx
+
+	mov	WORD PTR rx,ax		;save low Rx
+	mov	WORD PTR ry,dx		;save low Ry
+
+	mov	ax,bx			;get Sx
+	cwd
+	mov	WORD PTR sx,ax		;save Sx
+	mov	WORD PTR sx+2,dx
+	mov	ax,txl		   	;get Tx
+	cwd
+	mov	WORD PTR tx,ax		;save Tx
+	mov	WORD PTR tx+2,dx
+	mov	ax,WORD PTR rx 		;get Rx
+	cwd
+	mov	WORD PTR rx+2,dx	;save Rx
+	sub	ax,WORD PTR sx
+	sbb	dx,WORD PTR sx+2
+	mov	WORD PTR dgx,ax		;DGx=Rx-Sx 
+	mov	WORD PTR dgx+2,dx
+	sub	ax,WORD PTR sx
+	sbb	dx,WORD PTR sx+2
+	add	ax,WORD PTR tx
+	adc	dx,WORD PTR tx+2
+	mov	WORD PTR ddx,ax		;DDx=Rx-2Sx+Tx
+	mov	WORD PTR ddx+2,dx
+
+; do equations:
+; DGy = Ry - Sy
+; DDy = Ry - 2Sy + Ty
+
+	mov	ax,tyl			;get Ty
+	cwd
+	mov	WORD PTR ty,ax		;save Ty
+	mov	WORD PTR ty+2,dx
+	mov	ax,syl			;get Sy
+	cwd
+	mov	WORD PTR sy,ax		;save Sy
+	mov	WORD PTR sy+2,dx	
+	mov	ax,WORD PTR ry		;get Ry
+	cwd
+	mov	WORD PTR ry+2,dx	;save Ry
+	sub	ax,WORD PTR sy
+	sbb	dx,WORD PTR sy+2
+	mov	WORD PTR dgy,ax		;DGy=Ry-Sy
+	mov	WORD PTR dgy+2,dx
+	sub	ax,WORD PTR sy
+	sbb	dx,WORD PTR sy+2
+	add	ax,WORD PTR ty
+	adc	dx,WORD PTR ty+2	
+	mov	WORD PTR ddy,ax		;DDy=Ry-2Sy+Ty
+	mov	WORD PTR ddy+2,dx
+
+; The equations calculated above are useful intermediate results.
+; They will be finished later if necessary.
+
+; Check if the number of subdivisions (inGy) has been specified.
+; Default value -1 means it has not and it must be determined.
+; Else assume the current value of inGy is valid.
+
+	cmp	WORD PTR inGy,0		;is inGy<0
+	jl	Setup286		;setup inGy
+	jmp	Use_inGy286		;use current val of inGy
+
+; Setup is going to calculate:
+;   csub : the number of subdivisions needed
+;   cvec : the number of vectors needed (1 << csub)
+; gx and gy will be used as temporary variables to hold
+; the absolute values of ddx and ddy.
+
+Setup286:
+	or	dx,dx			;is ddy>0  {ddy is in DX:AX}
+	jge	Pos_ddy286		;already positive
+	neg	ax
+	adc	dx,0
+	neg	dx
+Pos_ddy286:
+	mov	WORD PTR gy,ax		;gy=abs(ddy)
+	mov	WORD PTR gy+2,dx
+	mov	bx,ax			;put gy in CX:BX for optimization
+	mov	cx,dx
+
+	mov	ax,WORD PTR ddx
+	mov	dx,WORD PTR ddx+2
+	or	dx,dx			;is ddx > 0
+	jge	Pos_ddx286		;already positive
+	neg	ax
+	adc	dx,0
+	neg	dx
+Pos_ddx286:
+	mov	WORD PTR gx,ax		;gx=abs(ddx)
+	mov	WORD PTR gx+2,dx
+
+; gx is again used as a temporary to approximate
+;   sqrt(ddx*ddx + ddy*ddy) = Euclidean distance
+; Remember, ddx is only half of its full value here.  {full = 2(R-2S+T)}
+
+	cmp	cx,dx		;is abs(ddy)>abs(ddx)
+	jg	Gr_y286		;ddy is greater
+	jl	Gr_x286		;ddx is greater
+	cmp	bx,ax
+	jae	Gr_y286
+Gr_x286:
+	shl	ax,1
+	rcl	dx,1	      
+	add	ax,bx
+	adc	dx,cx
+	mov	WORD PTR gx,ax		;gx=2gx+gy
+	mov	WORD PTR gx+2,dx
+	jmp	Gr_done286
+Gr_y286:
+	shl	bx,1
+	rcl	cx,1
+	add	WORD PTR gx,bx		;gx=gx+2gy
+	adc	WORD PTR gx+2,cx
+	mov	ax,WORD PTR gx
+	mov	dx,WORD PTR gx+2
+Gr_done286:
+
+; ORIGINAL COMMENTS: 
+; the error involved is gx/8 
+; but since csub = 1 below, error = gx/8/4 = gx >> 5
+; therefore gx = error << 5
+
+	mov	cx,1			;initialize number of subdivisions
+Subdiv_lp286:				;the Subdivision loop
+ifdef		ERRSHIFT
+	cmp	dx,0			;0 because of .errnz above
+	jl	Subdiv_done286
+	jg	Subdiv_work286
+	cmp	ax,(PIXELSIZE SHL (5-ERRSHIFT))		
+	jbe	Subdiv_done286
+else
+	cmp	dx,0
+	jl	Subdiv_done286
+	jg	Subdiv_work286
+	cmp	ax,((PIXELSIZE SHL 5)/ERRDIV)	       
+	jbe	Subdiv_done286
+endif
+Subdiv_work286:
+	inc	cx			;will become csub when loop is done			
+	sar	dx,1			
+	rcr	ax,1   
+	sar	dx,1			
+	rcr	ax,1
+	jmp	short Subdiv_lp286	;gx >>= 2 until csub established
+Subdiv_done286:
+
+; Now cx (csub) contains the amount of subdivisions necessary.
+; Number of vectors = (1 << gy).
+
+; cap csub at MAXMAXGY and check for pcount overflow
+	
+	cmp	cx,MAXMAXGY		;cap csub
+	jle	Cap_done286
+	mov	cx,MAXMAXGY
+Cap_done286:	
+
+	mov	csub,cx			;actually save csub
+	mov	ax,1
+	shl	ax,cl			;cvec=1<<csub
+	mov	cvec,ax			
+	mov	di,pcount		;di=pcount
+	add	ax,[di]			;count+=vec
+	mov	[di],ax
+	cmp	ax,MAXVECTORS
+	jbe	Subdivide286		;low enough so skip to subdivision
+	mov	ax,1			
+	jmp	Return			;else return failure
+	
+; use inGy as the number of subdivisions
+
+Use_inGy286:
+	mov	cx,WORD PTR inGy
+	mov	csub,cx
+
+	mov	ax,1
+	shl	ax,cl			;cvec=1<<csub
+	mov	cvec,ax	
+
+; do we need to subdivide the curve?
+
+Subdivide286:
+	cmp	csub,MAXGY		;is csub>MAXGY
+	jle	Iterate286		;csub is low enough to iterate
+
+; The curve will be split as follows
+;   sc_DrawParabola(Rx,Ry,MRSx,MRSy,MMx,MMy,ppx,ppy,pcount,csub-1);
+;   sc_DrawParabola(MMx,MMy,MSTx,MSTy,Tx,Ty,ppx,ppy,pcount,csub-1);
+
+	mov	ax,WORD PTR rx
+	mov	dx,WORD PTR rx+2
+	add	ax,WORD PTR sx
+	adc	dx,WORD PTR sx+2
+	add	ax,1	   		;the 1 is for rounding
+	adc	dx,0
+	mov	WORD PTR mmx,ax		;save partial mmx=rx+sx+1
+	mov	WORD PTR mmx+2,dx	
+	sar	dx,1
+	rcr	ax,1
+	mov	cx,ax			;save mrsx=(rx+sx+1)>>1 in cx
+
+	mov	ax,WORD PTR ry
+	mov	dx,WORD PTR ry+2
+	add	ax,WORD PTR sy
+	adc	dx,WORD PTR sy+2
+	add	ax,1
+	adc	dx,0
+	mov	WORD PTR mmy,ax		;save partial mmy=ry+sy+1
+	mov	WORD PTR mmy+2,dx
+	sar	dx,1
+	rcr	ax,1
+	push	ax			;push mrsy=(ry+sy+1)>>1
+
+	mov	ax,WORD PTR mmx
+	mov	dx,WORD PTR mmx+2
+	add	ax,WORD PTR sx
+	adc	dx,WORD PTR sx+2
+	add	ax,WORD PTR tx
+	adc	dx,WORD PTR tx+2
+	add	ax,1
+	adc	dx,0
+	sar	dx,1
+	rcr	ax,1
+	sar	dx,1
+	rcr	ax,1
+	push	ax			;push mmx=(rx+2sx+tx+2)>>2
+	mov	WORD PTR mmx,ax		;also save mmx for 2nd call
+
+	mov	ax,WORD PTR mmy
+	mov	dx,WORD PTR mmy+2
+	add	ax,WORD PTR sy
+	adc	dx,WORD PTR sy+2
+	add	ax,WORD PTR ty
+	adc	dx,WORD PTR ty+2
+	add	ax,1
+	adc	dx,0
+	sar	dx,1
+	rcr	ax,1
+	sar	dx,1
+	rcr	ax,1
+	push	ax			;push mmy=(ry+2sy+ty+2)>>2
+	mov	WORD PTR mmy,ax		;also save mmy for 2nd call
+
+	push	ppx
+	push	ppy
+	push	pcount
+	dec	csub			;pass csub-1 to recursive calls
+	push	csub			
+	mov	ax,WORD PTR rx
+	mov	dx,WORD PTR ry
+	mov	bx,cx
+	call	@sc_DrawParabola16	;first call with (R,MRS,MM)
+
+	mov	ax,WORD PTR sy
+	mov	dx,WORD PTR sy+2
+	add	ax,WORD PTR ty
+	adc	dx,WORD PTR ty+2
+	add	ax,1
+	adc	dx,0
+	sar	dx,1
+	rcr	ax,1
+	push	ax			;push msty=(sy+ty+1)>>1
+
+	push	WORD PTR tx
+	push	WORD PTR ty
+	push	ppx
+	push	ppy
+	push	pcount
+	push	csub
+	mov	ax,WORD PTR sx 
+	mov	dx,WORD PTR sx+2
+	add	ax,WORD PTR tx
+	adc	dx,WORD PTR tx+2
+	add	ax,1
+	adc	dx,0
+	sar	dx,1
+	rcr	ax,1
+	mov	bx,ax			;now bx has MSTx=(Sx+Tx+1)>>1
+	mov	ax,WORD PTR mmx
+	mov	dx,WORD PTR mmy
+	call	@sc_DrawParabola16	;second half with (mm,mst,t)
+	xor	ax,ax
+	jmp	Return			;return success
+
+Iterate286:
+	mov	ax,csub			;shifting by csub = multiplying by n
+	shl	ax,1
+	mov	nsq,ax			;shifting by nsq = mult. by n*n
+	inc	csub
+
+; The 1st and 2nd order differences are finished now.
+; They will have
+;   DG = (R - 2*S + T) + 2*N*(S - R)
+;   DD = 2*(R -2*S + T)
+
+	mov	ax,WORD PTR dgx
+	mov	dx,WORD PTR dgx+2
+	mov	cx,csub
+	SHL_CX
+	mov	bx,WORD PTR ddx
+	mov	cx,WORD PTR ddx+2
+	sub	bx,ax
+	sbb	cx,dx
+	mov	WORD PTR dgx,bx		;dx=ddx-(dx<<csub)
+	mov	WORD PTR dgx+2,cx
+
+	shl	WORD PTR ddx,1		;ddx+=ddx
+	rcl	WORD PTR ddx+2,1	
+
+	mov	ax,WORD PTR dgy
+	mov	dx,WORD PTR dgy+2
+	mov	cx,csub
+	SHL_CX
+	mov	bx,WORD PTR ddy
+	mov	cx,WORD PTR ddy+2
+	sub	bx,ax
+	sbb	cx,dx
+	mov	WORD PTR dgy,bx		;dy=ddy-(dy<<csub)
+	mov	WORD PTR dgy+2,cx
+
+	shl	WORD PTR ddy,1		;ddy+=ddy
+	rcl	WORD PTR ddy+2,1
+
+; Set up the arrays to store the points.
+	
+	mov	di,ppx			;word **ppx
+	mov	di,[di]			;DI -> X array
+	mov	si,ppy
+	mov	si,[si]			;SI -> Y array
+
+; Initialize variables for the iterate loop.
+
+	mov	ax,WORD PTR rx
+	mov	dx,WORD PTR rx+2
+	mov	cx,nsq
+	SHL_CX
+	mov	WORD PTR gx,ax		;gx=rx<<nsq
+	mov	WORD PTR gx+2,dx
+
+	mov	ax,WORD PTR ry
+	mov	dx,WORD PTR ry+2
+	mov	cx,nsq
+	SHL_CX
+	mov	WORD PTR gy,ax		;gy=ry<<nsq
+	mov	WORD PTR gy+2,dx
+
+; now we have finished calculating the 1st and 2nd order differences
+; and can proceed with the forward differencing loop.
+
+	mov	ax,1
+	cwd
+	mov	cx,nsq
+	dec	cx		      
+	SHL_CX				;tmp = 1<<(nsq-1)
+	mov	bx,ax			;put tmp in CX:BX for the loop
+	mov	cx,dx
+
+IterLp286:
+	mov	ax,WORD PTR gx
+	mov	dx,WORD PTR gx+2
+	add	ax,WORD PTR dgx
+	adc	dx,WORD PTR dgx+2
+	mov	WORD PTR gx,ax		;gx+=dgx
+	mov	WORD PTR gx+2,dx
+	
+	add	ax,bx
+	adc	dx,cx
+	push	cx			;save cx before macro
+	mov	cx,nsq
+	SAR_CX
+	pop	cx			;restore cx
+	stosw				;**ppx = (gx+tmp)>>nsq
+					;stosw = [di]+ax,add si,2
+	mov	ax,WORD PTR ddx
+	mov	dx,WORD PTR ddx+2
+	add	WORD PTR dgx,ax
+	adc	WORD PTR dgx+2,dx	;dgx+=ddx
+
+	mov	ax,WORD PTR gy
+	mov	dx,WORD PTR gy+2
+	add	ax,WORD PTR dgy
+	adc	dx,WORD PTR dgy+2
+	mov	WORD PTR gy,ax		;gy+=dgy
+	mov	WORD PTR gy+2,dx	
+
+	add	ax,bx
+	adc	dx,cx
+	push	cx			;store cx before macro
+	mov	cx,nsq
+	SAR_CX
+	pop	cx			;restore cx
+	mov	[si],ax			;**ppy = (gy+tmp)>>nsq
+	add	si,2			;inc ptr to next word
+	
+	mov	ax,WORD PTR ddy
+	mov	dx,WORD PTR ddy+2
+	add	WORD PTR dgy,ax		;dgy+=ddy
+	adc	WORD PTR dgy+2,dx
+
+	dec	cvec  			;dec # of vectors
+	jne	IterLp286		;iterate again if not 0
+
+; update pointers and return.
+
+	mov	bx,ppx
+	mov	[bx],di			;update x pointer
+	mov	bx,ppy
+	mov	[bx],si			;update y pointer
+	
+	xor	ax,ax			;return value in ax (0=success)
+
+Return:
+	ret
+
+@sc_DrawParabola16 endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+3 references found: 3 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [@sc_DrawParabola](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola-3a66e9/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM#L100) | 100 | assembly jump | confirmed |
+| [@sc_DrawParabola16](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola16-69dc0f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM#L854) | 854 | assembly call | confirmed |
+| [@sc_DrawParabola16](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola16-69dc0f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM#L883) | 883 | assembly call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM:100
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM, line 100
+
+Slow286:
+	jmp	@sc_DrawParabola16	;use 16 bit code.
+
+@sc_DrawParabola endp
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM:854
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM, line 854
+	mov	dx,WORD PTR ry
+	mov	bx,cx
+	call	@sc_DrawParabola16	;first call with (R,MRS,MM)
+
+	mov	ax,WORD PTR sy
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM:883
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM, line 883
+	mov	ax,WORD PTR mmx
+	mov	dx,WORD PTR mmy
+	call	@sc_DrawParabola16	;second half with (mm,mst,t)
+	xor	ax,ax
+	jmp	Return			;return success
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [@sc_DrawParabola16](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola16-69dc0f/) | assembly call | 854 | confirmed |
+| [@sc_DrawParabola16](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola16-69dc0f/) | assembly call | 883 | confirmed |
+
+## Related
+
+- [Everything in SCP.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/scp-a44658/) — the file page lists all 3 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sc_DrawParabola](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola-3a66e9/) — line 79
+- [@sc_DrawParabola32](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola32-2c44fd/) — line 232

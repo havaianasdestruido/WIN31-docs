@@ -1,0 +1,340 @@
+---
+title: "fsg_InnerGridFit() · FSGLUE.C"
+description: "fsg_InnerGridFit (int fsg_InnerGridFit (register fsg_SplineKey *key…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 979-1176. fsg_InnerGridFit Signature,"
+keywords: ["fsg_InnerGridFit", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388"
+sidebar_label: "fsg_InnerGridFit"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_InnerGridFit() · FSGLUE.C\", \"description\": \"fsg_InnerGridFit (int fsg_InnerGridFit (register fsg_SplineKey *key…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 979-1176. fsg_InnerGridFit Signature,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_InnerGridFit\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_InnerGridFit\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388\"}]}]}'}} />
+</Head>
+
+# fsg_InnerGridFit
+
+fsg_InnerGridFit
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L979) |
+| Lines | 979–1176 (198 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H:333 |
+
+## Signature
+
+```c
+int fsg_InnerGridFit (register fsg_SplineKey *key, boolean useHints, voidFunc traceFunc, BBOX *bbox, unsigned sizeOfInstructions, uint8 *instructionPtr, boolean finalCompositePass)
+```
+
+
+## Full definition
+
+```c
+int     fsg_InnerGridFit (register fsg_SplineKey *key, boolean useHints, voidFunc traceFunc,
+BBOX *bbox, unsigned sizeOfInstructions, uint8 *instructionPtr, boolean finalCompositePass)
+{
+  fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+
+  register fnt_ElementType 	*elementPtr;
+  F26Dot6                     xMinMinusLSB;
+/* this is so we can allow recursion */
+  fnt_ElementType elementSave, elementCur;
+  unsigned numPts, PtsRightSideBearing, PtsLeftSideBearing;
+
+  elementPtr = & (key->elementInfoRec.interpreterElements[GLYPHELEMENT]);
+/* save stuff we are going to muck up below, so we can recurse */
+  if (finalCompositePass) 
+  {
+    elementSave = *elementPtr;
+    elementPtr->nc = key->totalContours;
+    fsg_SetUpElement (key, GLYPHELEMENT); /* Set it up again so we can process as one glyph */
+  }
+  elementCur = *elementPtr;
+
+  key->elementNumber = GLYPHELEMENT;
+  numPts = (unsigned) NUMBEROFPOINTS (elementPtr);
+
+/* zero'd the y direction */
+  memset (&elementCur.ooy [numPts-PHANTOMCOUNT], '\0', PHANTOMCOUNT * sizeof (elementCur.ooy [0]));
+
+  PtsRightSideBearing = numPts - PHANTOMCOUNT + RIGHTSIDEBEARING;
+  PtsLeftSideBearing = numPts - PHANTOMCOUNT + LEFTSIDEBEARING;
+
+  xMinMinusLSB = bbox->xMin - key->nonScaledLSB;
+  {
+
+    F26Dot6 *poo = &elementCur.oox [numPts - PHANTOMCOUNT];
+
+    *poo++ = xMinMinusLSB;                    /* left side bearing point */
+    *poo++ = xMinMinusLSB + key->nonScaledAW; /* right side bearing point */
+    *poo++ = xMinMinusLSB;                    /* origin left side bearing */
+    *poo++ = bbox->xMin;                      /* left edge point */
+  }
+
+/* Pretransform, scale, and copy */
+  if (finalCompositePass)
+  {
+    register  startPoint = numPts - PHANTOMCOUNT;
+
+    fsg_Scale (&globalGS->scaleX, globalGS->ScaleFuncX, &elementCur.oox[startPoint], &elementCur.x[startPoint], PHANTOMCOUNT);
+    fsg_Scale (&globalGS->scaleY, globalGS->ScaleFuncY, &elementCur.ooy[startPoint], &elementCur.y[startPoint], PHANTOMCOUNT);
+  }
+  else
+    fsg_ScaleChar (elementPtr, globalGS, numPts);
+
+  if (useHints )
+  {
+      /* AutoRound */
+    F26Dot6 oldLeftOrigin, newLeftOrigin;
+
+    newLeftOrigin = oldLeftOrigin = elementPtr->x[PtsLeftSideBearing];
+    newLeftOrigin += fnt_pixelSize/2; /* round to a pixel boundary */
+    newLeftOrigin &= ~(fnt_pixelSize-1);
+
+       /* We can't shift if it is the final composite pass */
+    if (!finalCompositePass) 
+      fsg_ShiftChar (key, newLeftOrigin - oldLeftOrigin, 0, numPts - 1);
+
+      /* Now the distance from the left origin point to the character is exactly lsb */
+    fsg_CopyElementBackwards( elementPtr );
+
+      /* Fill in after fsg_ShiftChar(), since this point should not be shifted. */
+    elementPtr->x[PtsLeftSideBearing]  = newLeftOrigin;
+    elementPtr->ox[PtsLeftSideBearing] = newLeftOrigin;
+    {
+          /* autoround the right side bearing */
+        F26Dot6 width = FIXEDTODOT6 (ShortMulDiv( key->interpScalarX,
+                        elementPtr->oox[PtsRightSideBearing]
+                        - elementPtr->oox[PtsLeftSideBearing],
+                        key->emResolution ));
+        elementPtr->x[PtsRightSideBearing] =
+        elementPtr->x[PtsLeftSideBearing] + (width + (1 << 5)) & ~63;
+    }
+  }
+
+  globalGS->init          = false;
+  {
+    int32 existingScanControl;	
+/* DO NOT reset scanControl between elements of composites! */
+
+    existingScanControl = globalGS->localParBlock.scanControl;
+    globalGS->localParBlock = globalGS->defaultParBlock;    /* default parameters for glyphs */
+    globalGS->localParBlock.scanControl = existingScanControl;
+  }
+
+  if (useHints && sizeOfInstructions > 0)
+  {
+    int result;
+
+    if ( finalCompositePass )
+    {
+      /* fsg_SnapShotOutline( key, elementPtr, numPts ); */
+      elementPtr->oox = elementPtr->ox;
+      elementPtr->ooy = elementPtr->oy;
+    }
+
+    if (result = fnt_Execute (key->elementInfoRec.interpreterElements, instructionPtr,  instructionPtr + sizeOfInstructions,
+        globalGS, traceFunc))
+      return result;
+  }
+/* Now make everything into one big glyph. */
+  if (key->weGotComponents  && !finalCompositePass) 
+  {
+    int n, ctr;
+    F26Dot6 xOffset, yOffset;
+
+/* Fix start points and end points */
+    n = 0;
+    if (key->totalComponents != GLYPHELEMENT) 
+    {
+      n += elementPtr->ep[-1] + 1; /* number of points */
+    }
+
+
+    if (!key->localTIsIdentity) 
+      fsg_LocalPostTransformGlyph (key, &key->localTMatrix);
+
+    if (key->compFlags & ARGS_ARE_XY_VALUES) 
+    {
+      xOffset = globalGS->ScaleFuncXBase (&globalGS->scaleXBase, key->arg1);
+      yOffset = globalGS->ScaleFuncYBase (&globalGS->scaleYBase, key->arg2);
+
+
+      if (key->compFlags & ROUND_XY_TO_GRID) 
+      {
+	xOffset += fnt_pixelSize / 2; 
+	xOffset &= ~ (fnt_pixelSize - 1);
+	yOffset += fnt_pixelSize / 2; 
+	yOffset &= ~ (fnt_pixelSize - 1);
+      }
+    } 
+    else 
+    {
+      xOffset = elementPtr->x[ key->arg1 - n ] - elementPtr->x[ key->arg2 ];
+      yOffset = elementPtr->y[ key->arg1 - n ] - elementPtr->y[ key->arg2 ];
+    }
+
+/* shift all the points == Align the component */
+    fsg_ShiftChar (key, xOffset, yOffset, elementPtr->ep[elementPtr->nc - 1]);
+
+        /*
+         *  Remember this component's phantom points after we've munged it
+	 *  3 jan 92 DNW added from the apple code of dec 1990
+         */
+        if (key->compFlags & USE_MY_METRICS)
+        {
+            ArrayIndex index = elementPtr->ep[ elementPtr->nc - 1 ] + 1;
+            F26Dot6* x = &elementPtr->x[ index ];
+            F26Dot6* y = &elementPtr->y[ index ];
+            key->devLSB.x = *x++;
+            key->devLSB.y = *y++;
+            key->devRSB.x = *x;
+            key->devRSB.y = *y;
+            key->useMyMetrics = true;
+        }
+
+    if (key->totalComponents != GLYPHELEMENT) 
+    {
+/* Fix start points and end points */
+      for (ctr = 0; ctr < elementPtr->nc; ctr++) 
+      {
+	elementPtr->sp[ctr] += n;
+	elementPtr->ep[ctr] += n;
+      }
+    }
+  }
+
+  if (finalCompositePass) 
+    {
+        /*
+         *  This doesn't work recursively yet, but then again, nothing does.
+	 *  3 jan 92 DNW added from the apple code of dec 1990
+         */
+        if (key->useMyMetrics)
+        {
+            ArrayIndex index = elementPtr->ep[ elementPtr->nc - 1 ] + 1;
+            F26Dot6* x = &elementPtr->x[ index ];
+            F26Dot6* y = &elementPtr->y[ index ];
+            *x++ = key->devLSB.x;
+            *y++ = key->devLSB.y;
+            *x = key->devRSB.x;
+            *y = key->devRSB.y;
+            key->useMyMetrics = false;
+        }
+        *elementPtr = elementSave;
+    }
+
+  if (!key->weGotComponents  || finalCompositePass)
+    key->scanControl = globalGS->localParBlock.scanControl;
+  return NO_ERR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `useHints` | `boolean` | `boolean` — passed as argument 1 of `if()` at line 1031; passed as argument 1 of `if()` at line 1071; tested by the condition at line 1031; tested by the condition at line 1071. |
+| 3 | `traceFunc` | `voidFunc` | `voidFunc` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 4 | `*bbox` | `BBOX` | `BBOX` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 5 | `sizeOfInstructions` | `unsigned` | `unsigned` — passed as argument 1 of `if()` at line 1071. |
+| 6 | `*instructionPtr` | `uint8` | `uint8` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 7 | `finalCompositePass` | `boolean` | `boolean` — passed as argument 1 of `if()` at line 992; passed as argument 1 of `if()` at line 1021; passed as argument 1 of `if()` at line 1041; passed as argument 1 of `if()` at line 1075. |
+
+### Returns
+
+Returns at 2 points: `result`, `NO_ERR`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L826) | 826 | direct call | confirmed |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L840) | 840 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:826
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 826
+#ifdef M_I386
+do_grid_fit:
+      result = fsg_InnerGridFit (key, useHints, traceFunc, &charData.bbox, sizeOfInstructions, instructionPtr, charData.numberContours < 0))
+#else
+      extern char *FAR fs_malloc (int);
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:840
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 840
+          sizeOfInstructions = 0;
+      }
+      result = fsg_InnerGridFit (key, useHints, traceFunc, &charData.bbox, sizeOfInstructions, p, charData.numberContours < 0);
+      if (sizeOfInstructions)
+        fs_free (p);
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [GLOBALGSTATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-globalgstate-3c2c40/) | macro expansion | 982 | confirmed |
+| [fsg_SetUpElement](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setupelement-490544/) | direct call | 996 | confirmed |
+| [NUMBEROFPOINTS](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-numberofpoints-6379e2/) | macro expansion | 1001 | confirmed |
+| memset _(outside the documented scope of this build)_ | direct call | 1004 | confirmed |
+| [fsg_Scale](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-scale-761517/) | direct call | 1025 | confirmed |
+| [fsg_Scale](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-scale-761517/) | direct call | 1026 | confirmed |
+| [fsg_ScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-scalechar-b5e7ac/) | direct call | 1029 | confirmed |
+| [fsg_ShiftChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-shiftchar-96f213/) | direct call | 1042 | confirmed |
+| [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) | direct call | 1045 | confirmed |
+| [FIXEDTODOT6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fixedtodot6-c18e62/) | macro expansion | 1052 | confirmed |
+| [ShortMulDiv](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-shortmuldiv-3e559a/) | macro expansion | 1052 | confirmed |
+| [fnt_Execute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-execute-cb589f/) | direct call | 1082 | confirmed |
+| [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-417d35/) | direct call | 1101 | confirmed |
+| [fsg_ShiftChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-shiftchar-96f213/) | direct call | 1124 | confirmed |
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 34 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) — line 312
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- …and 21 more symbols in the same file.

@@ -1,0 +1,251 @@
+---
+title: "RELEASESFNTFRAG() · FSGL… (FSGLUE 3)"
+description: "RELEASESFNTFRAG (#define RELEASESFNTFRAG(key, data)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H, lines 98-99. `RELEASESFNTFRAG` is a function-like macro defined"
+keywords: ["RELEASESFNTFRAG", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-releasesfntfrag-169fd3"
+sidebar_label: "RELEASESFNTFRAG"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"RELEASESFNTFRAG() · FSGL… (FSGLUE 3)\", \"description\": \"RELEASESFNTFRAG (#define RELEASESFNTFRAG(key, data)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H, lines 98-99. `RELEASESFNTFRAG` is a function-like macro defined\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-releasesfntfrag-169fd3\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"RELEASESFNTFRAG\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"RELEASESFNTFRAG\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-releasesfntfrag-169fd3\"}]}]}'}} />
+</Head>
+
+# RELEASESFNTFRAG
+
+`RELEASESFNTFRAG` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H`, lines 98-99. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H#L98) |
+| Lines | 98–99 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | #ifdef PC_OS, else branch, #ifdef RELEASE_MEM_FRAG, else branch |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define RELEASESFNTFRAG(key, data)
+```
+
+
+Macro parameters: `key`, `data`.
+
+## Full definition
+
+```c
+            #define RELEASESFNTFRAG(key,data)
+    #endif
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `key` | `—` | `unspecified type` — passed as argument 1 of `RELEASESFNTFRAG()` at line 98. |
+| 2 | `data` | `—` | `unspecified type` — passed as argument 2 of `RELEASESFNTFRAG()` at line 98. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifdef PC_OS`, `else branch`, `#ifdef RELEASE_MEM_FRAG`, `else branch`.
+
+## Used by
+
+13 references found: 13 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [InitGi2Code](/WIN31-docs/ref/win31-core-gdi-truetype-src/initgi2code-316b85/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L1150) | 1150 | macro expansion | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L309) | 309 | macro expansion | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L310) | 310 | macro expansion | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L323) | 323 | macro expansion | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L501) | 501 | macro expansion | confirmed |
+| [fsg_SetUpProgramPtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setupprogramptrs-30365c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L867) | 867 | macro expansion | confirmed |
+| [fsg_RunPreProgram](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runpreprogram-0ab47f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L934) | 934 | macro expansion | confirmed |
+| [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L366) | 366 | macro expansion | confirmed |
+| [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L381) | 381 | macro expansion | confirmed |
+| [sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L712) | 712 | macro expansion | confirmed |
+| [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L743) | 743 | macro expansion | confirmed |
+| [sfnt_GetGlyphLocation](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getglyphlocation-c16795/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L765) | 765 | macro expansion | confirmed |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L965) | 965 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:1150
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 1150
+      }
+
+  RELEASESFNTFRAG(key, mappingPtrOrg);
+  return 1;
+}
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:309
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 309
+#endif
+
+    RELEASESFNTFRAG(key, horiHead);
+    RELEASESFNTFRAG(key, fontHead);
+  }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:310
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 310
+
+    RELEASESFNTFRAG(key, horiHead);
+    RELEASESFNTFRAG(key, fontHead);
+  }
+  {
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:323
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 323
+#endif
+
+    RELEASESFNTFRAG(key, p);
+  }
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:501
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 501
+    key->glyphIndex = glyphIndex;
+
+    RELEASESFNTFRAG(key, mappingPtr);
+  }
+  else
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:867
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 867
+    ppgmList->Length = length;
+    memcpy ((char FAR *) ppgmList->Instruction, pFragment, length);
+    RELEASESFNTFRAG(key, pFragment);
+  }
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:934
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 934
+    fsg_ScaleCVT (key, numCvt, cvt, cvtSrc);
+
+    RELEASESFNTFRAG(key, cvtSrc);
+  }
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:366
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 366
+  {
+    cTables = (LoopCount) SWAPW (sfntDirectory->numOffsets) - 1;
+    RELEASESFNTFRAG(key, sfntDirectory);
+    sfntDirectory = (sfnt_OffsetTablePtr) GETSFNTFRAG (key, key->clientID, 0, sizeof (sfnt_OffsetTable) + sizeof (sfnt_DirectoryEntry) * cTables);
+  }
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:381
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 381
+  }
+
+  RELEASESFNTFRAG(key, sfntDirectory);
+}
+```
+
+
+### Use 10: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:712
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 712
+  key->mappingF = format <= 6 ? sfnt_Format2Proc [format]: sfnt_ComputeUnkownIndex;
+#endif
+  RELEASESFNTFRAG(key, table);
+  return Ret;
+}
+```
+
+
+### Use 11: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:743
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 743
+    key->nonScaledLSB   = SWAPW (lsb[glyphIndex - numberOf_LongHorMetrics]);
+  }
+  RELEASESFNTFRAG(key, horizMetricPtr);
+}
+#endif
+```
+
+
+### Use 12: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:765
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 765
+    *length = (unsigned) (SWAPL (*longIndexToLoc) - *offset);
+  }
+  RELEASESFNTFRAG(key, indexPtr);
+}
+```
+
+
+### Use 13: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:965
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 965
+
+  if (glyphDataPtr)
+    RELEASESFNTFRAG(key, glyphDataPtr);
+
+  return result;
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FSGLUE.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-db86e5/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

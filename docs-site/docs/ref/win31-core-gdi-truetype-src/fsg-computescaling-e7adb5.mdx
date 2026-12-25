@@ -1,0 +1,162 @@
+---
+title: "fsg_ComputeScaling() · FSGLUE.C"
+description: "fsg_ComputeScaling (static GlobalGSScaleFunc fsg_ComputeScaling(fnt_S…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 530-562."
+keywords: ["fsg_ComputeScaling", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-computescaling-e7adb5"
+sidebar_label: "fsg_ComputeScaling"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_ComputeScaling() · FSGLUE.C\", \"description\": \"fsg_ComputeScaling (static GlobalGSScaleFunc fsg_ComputeScaling(fnt_S…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 530-562.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-computescaling-e7adb5\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_ComputeScaling\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_ComputeScaling\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-computescaling-e7adb5\"}]}]}'}} />
+</Head>
+
+# fsg_ComputeScaling
+
+`fsg_ComputeScaling` is a  file-local function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C`, lines 530-562. It calls `fsg_CountLowZeros`, `FITSINAWORD`, `fsg_GetShift`, `fsg_FRound` and 3 more (7 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L530) |
+| Lines | 530–562 (33 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | internal |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+
+## Signature
+
+```c
+static GlobalGSScaleFunc fsg_ComputeScaling(fnt_ScaleRecord* rec, Fixed N, Fixed D)
+```
+
+
+## Full definition
+
+```c
+static GlobalGSScaleFunc fsg_ComputeScaling(fnt_ScaleRecord* rec, Fixed N, Fixed D)
+{
+#define CANTAKESHIFT    0x02000000
+
+  {   int shift = fsg_CountLowZeros( N | D ) - 1;
+      if (shift > 0) {
+          N >>= shift;
+          D >>= shift;
+      }
+  }
+
+  if ( N < CANTAKESHIFT )
+      N <<= fnt_pixelShift;
+  else
+      D >>= fnt_pixelShift;
+
+  if (FITSINAWORD(N)) {
+      register int shift = fsg_GetShift ((unsigned) D);
+      rec->numer = (int)N;
+      rec->denom = (int)D;
+
+      if ( shift >= 0 ) {                 /* FAST SCALE */
+          rec->shift = shift;
+          return fsg_FRound;
+      }
+      else                                /* MEDIUM SCALE */
+          return fsg_SRound;
+  }
+  else {                                  /* SLOW SCALE */
+      rec->fixedScale = FixDiv(N, D);
+      return fsg_FixRound;
+  }
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `* rec` | `fnt_ScaleRecord` | `fnt_ScaleRecord` — passed as argument 1 of `fsg_ComputeScaling()` at line 530. |
+| 2 | `N` | `Fixed` | `Fixed` — passed as argument 2 of `fsg_ComputeScaling()` at line 530; passed as argument 1 of `fsg_CountLowZeros()` at line 534; passed as argument 1 of `if()` at line 541; passed as argument 1 of `FITSINAWORD()` at line 546. |
+| 3 | `D` | `Fixed` | `Fixed` — passed as argument 3 of `fsg_ComputeScaling()` at line 530; passed as argument 1 of `fsg_CountLowZeros()` at line 534; passed as argument 2 of `FixDiv()` at line 559. |
+
+### Returns
+
+Returns at 3 points: `fsg_FRound`, `fsg_SRound`, `fsg_FixRound`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_InitInterpreterTrans](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L606) | 606 | direct call | confirmed |
+| [fsg_InitInterpreterTrans](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L607) | 607 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:606
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 606
+      *pmetricScalarY = metricScalarY;
+
+      globalGS->ScaleFuncX = fsg_ComputeScaling(&globalGS->scaleX, interpScalarX, fixedUpem);
+      globalGS->ScaleFuncY = fsg_ComputeScaling(&globalGS->scaleY, interpScalarY, fixedUpem);
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:607
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 607
+
+      globalGS->ScaleFuncX = fsg_ComputeScaling(&globalGS->scaleX, interpScalarX, fixedUpem);
+      globalGS->ScaleFuncY = fsg_ComputeScaling(&globalGS->scaleY, interpScalarY, fixedUpem);
+
+      if (interpScalarX >= interpScalarY)
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [fsg_CountLowZeros](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-countlowzeros-c06b1c/) | direct call | 534 | confirmed |
+| [FITSINAWORD](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fitsinaword-edcdf3/) | macro expansion | 546 | confirmed |
+| [fsg_GetShift](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getshift-ac749a/) | direct call | 547 | confirmed |
+| [fsg_FRound](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fround-f6c4aa/) | address taken | 553 | possible |
+| [fsg_SRound](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-sround-b6325b/) | address taken | 556 | possible |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 559 | confirmed |
+| [fsg_FixRound](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixround-838473/) | address taken | 560 | possible |
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 34 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) — line 312
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- …and 21 more symbols in the same file.

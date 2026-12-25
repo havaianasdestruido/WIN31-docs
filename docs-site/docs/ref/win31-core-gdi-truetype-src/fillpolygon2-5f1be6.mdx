@@ -1,0 +1,168 @@
+---
+title: "FillPolygon2() · FD_POLY.C"
+description: "FillPolygon2 (unsigned FAR FillPolygon2 (PFC pfc, PBYTE pBuffer…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C, lines 227-283."
+keywords: ["FillPolygon2", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fillpolygon2-5f1be6"
+sidebar_label: "FillPolygon2"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FillPolygon2() · FD_POLY.C\", \"description\": \"FillPolygon2 (unsigned FAR FillPolygon2 (PFC pfc, PBYTE pBuffer…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C, lines 227-283.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fillpolygon2-5f1be6\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FillPolygon2\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FillPolygon2\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fillpolygon2-5f1be6\"}]}]}'}} />
+</Head>
+
+# FillPolygon2
+
+`FillPolygon2` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C`, lines 227-283. It calls `LONG_ALIGN`, `Length`, `memcpy` (8 call sites). It writes `xLsb2Org`, `yLsb2Org`.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C#L227) |
+| Lines | 227–283 (57 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:75, WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:103 |
+
+## Signature
+
+```c
+unsigned FAR FillPolygon2 (PFC pfc, PBYTE pBuffer, unsigned cb)
+```
+
+
+## Full definition
+
+```c
+unsigned FAR FillPolygon2 (PFC pfc, PBYTE pBuffer, unsigned cb)
+{
+  unsigned        i;
+  unsigned        Length;
+  unsigned        cuPts;
+  unsigned        uSpEpSize, uOnCurveSize;
+  unsigned        nc = (unsigned) pfc->fgo.numberOfContours;
+  F26Dot6         *x = pfc->fgo.xPtr;
+  F26Dot6         *y = pfc->fgo.yPtr;
+  int             xLsb2Org;
+  int             yLsb2Org;
+
+  cuPts = pfc->fgo.endPtr [nc - 1] + 1;
+  uSpEpSize = LONG_ALIGN (nc * sizeof (int16));
+  uOnCurveSize = LONG_ALIGN (cuPts * sizeof (int8));
+  Length =   sizeof (OUTLINE2TYPE)      // Structure itself
+           + 2 * uSpEpSize              // Start and end points
+           + 1 * uOnCurveSize           // on curve
+           + 2 * cuPts * sizeof (LONG); // X and Y array in 26dot6
+
+    // Just return the length
+  if (pBuffer == NULL)
+    return cb > Length ? Length : cb;
+
+    // If buffer too small, don't return anything but don't return an error either
+  if (cb < Length)
+    return 0;
+
+   // First fill in number of contours
+  * ((ULONG FAR *) pBuffer)++ = nc;
+
+    // start point
+  memcpy (pBuffer, pfc->fgo.startPtr, nc * sizeof (int16));
+  pBuffer += uSpEpSize;
+
+
+    // end point
+  memcpy (pBuffer, pfc->fgo.endPtr, nc * sizeof (int16));
+  pBuffer += uSpEpSize;
+
+    // on curve
+  memcpy (pBuffer, pfc->fgo.onCurve, cuPts);
+  pBuffer += LONG_ALIGN (cuPts);
+
+  xLsb2Org = x [cuPts + LEFTSIDEBEARING];
+  yLsb2Org = y [cuPts + LEFTSIDEBEARING];
+
+    // x points
+  for (i = 0; i < cuPts; i++)
+    * ((LONG FAR *) pBuffer)++ = (LONG) (*x++ - xLsb2Org) << pfc->Shifts;
+
+    // y points
+  for (i = 0; i < cuPts; i++)
+    * ((LONG FAR *) pBuffer)++ = (LONG) (*y++ - yLsb2Org) << pfc->Shifts;
+
+  return Length;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pfc` | `PFC` | `PFC` — passed as argument 1 of `FillPolygon2()` at line 227; passed as argument 2 of `memcpy()` at line 268; dereferenced to read field `fgo` at line 233; dereferenced to read field `fgo` at line 234. |
+| 2 | `pBuffer` | `PBYTE` | `PBYTE` — passed as argument 2 of `FillPolygon2()` at line 227; passed as argument 1 of `if()` at line 248; passed as argument 1 of `memcpy()` at line 268; tested by the condition at line 248. |
+| 3 | `cb` | `unsigned` | `unsigned` — passed as argument 3 of `FillPolygon2()` at line 227; passed as argument 1 of `if()` at line 252; tested by the condition at line 252. |
+
+### Returns
+
+Returns at 3 points: `cb &gt; Length ? Length : cb`, `0`, `Length`. The values `0` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- Modifies module-level state: `xLsb2Org`, `yLsb2Org`.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L675) | 675 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:675
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 675
+
+  if (iQuery & 0x20)
+    cCharSize = FillPolygon2 (pfc, pcat->pBuffer, (unsigned) pcat->cbLen);
+
+  return cCharSize;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [LONG_ALIGN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-long-align-7f4035/) | macro expansion | 240 | confirmed |
+| [LONG_ALIGN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-long-align-7f4035/) | macro expansion | 241 | confirmed |
+| Length _(outside the documented scope of this build)_ | address taken | 242 | possible |
+| memcpy _(outside the documented scope of this build)_ | direct call | 259 | confirmed |
+| memcpy _(outside the documented scope of this build)_ | direct call | 264 | confirmed |
+| memcpy _(outside the documented scope of this build)_ | direct call | 268 | confirmed |
+| [LONG_ALIGN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-long-align-7f4035/) | macro expansion | 269 | confirmed |
+| Length _(outside the documented scope of this build)_ | address taken | 282 | possible |
+
+## Related
+
+- [Everything in FD_POLY.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-poly-020255/) — the file page lists all 5 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [Scale_o](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-o-aee81e/) — line 30
+- [Scale_](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-17ad1c/) — line 68
+- [Scale_None](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-none-94b0dc/) — line 95
+- [FillPolygon](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillpolygon-a9d3d0/) — line 101

@@ -1,0 +1,163 @@
+---
+title: "SET_STATE() · FSCALER.C (FSCALER 2)"
+description: "SET_STATE (#define SET_STATE(state)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 188-189. `SET_STATE` is a function-like macro defined in"
+keywords: ["SET_STATE", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-set-state-81615a"
+sidebar_label: "SET_STATE"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"SET_STATE() · FSCALER.C (FSCALER 2)\", \"description\": \"SET_STATE (#define SET_STATE(state)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 188-189. `SET_STATE` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-set-state-81615a\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"SET_STATE\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"SET_STATE\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-set-state-81615a\"}]}]}'}} />
+</Head>
+
+# SET_STATE
+
+`SET_STATE` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`, lines 188-189. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L188) |
+| Lines | 188–189 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | #ifdef PC_OS, else branch |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define SET_STATE(state)
+```
+
+
+Macro parameters: `state`.
+
+## Full definition
+
+```c
+#define SET_STATE(state)  key->state = state
+#endif
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `state` | `—` | `unspecified type` — passed as argument 1 of `SET_STATE()` at line 188; assigned a new value at line 188. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifdef PC_OS`, `else branch`.
+
+## Used by
+
+5 references found: 5 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L332) | 332 | macro expansion | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L462) | 462 | macro expansion | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L491) | 491 | macro expansion | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L602) | 602 | macro expansion | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L720) | 720 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:332
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 332
+    return error;
+
+  SET_STATE (INITIALIZED | NEWSFNT);
+  key->scanControl = 0;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:462
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 462
+  }
+
+  SET_STATE (INITIALIZED | NEWSFNT | NEWTRANS);
+
+  outputPtr->scaledCVT = (F26Dot6 *) FONT_OFFSET (key->memoryBases[PRIVATE_FONT_SPACE_BASE], key->offset_controlValues);
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:491
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 491
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+  SET_STATE (INITIALIZED | NEWSFNT | NEWTRANS);        /* clear all other bits */
+
+  if (inputPtr->param.newglyph.characterCode != NONVALID)
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:602
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 602
+  outputPtr->outlinesExist = (uint16) (key->glyphLength != 0);
+
+  SET_STATE (INITIALIZED | NEWSFNT | NEWTRANS | GOTGLYPH);
+
+#ifdef DEBUGSTAMP
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:720
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 720
+  }
+
+  SET_STATE (INITIALIZED | NEWSFNT | NEWTRANS | GOTGLYPH | SIZEKNOWN);
+
+/* get memory for bitmap in bitMapRecord */
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FSCALER.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649/) — the file page lists all 19 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) — line 151
+- [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) — line 157
+- [dummyReleaseSfntFrag](/WIN31-docs/ref/win31-core-gdi-truetype-src/dummyreleasesfntfrag-4f27ff/) — line 184
+- [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) — line 195
+- [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) — line 230
+- [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) — line 238
+- [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) — line 265
+- [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) — line 350
+- [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) — line 479
+- [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) — line 523
+- [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) — line 548
+- [fs_ContourNoGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contournogridfit-0d746e/) — line 616
+- …and 6 more symbols in the same file.

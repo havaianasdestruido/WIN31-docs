@@ -1,0 +1,126 @@
+---
+title: "fs_Initialize() · FSCALER.C"
+description: "fs_Initialize (FS_ENTRY fs_Initialize (fs_GlyphInputType *inputP…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 238-258."
+keywords: ["fs_Initialize", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91"
+sidebar_label: "fs_Initialize"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fs_Initialize() · FSCALER.C\", \"description\": \"fs_Initialize (FS_ENTRY fs_Initialize (fs_GlyphInputType *inputP…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 238-258.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fs_Initialize\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fs_Initialize\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91\"}]}]}'}} />
+</Head>
+
+# fs_Initialize
+
+`fs_Initialize` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`, lines 238-258. It calls `SETSTAMP`, `fnt_Init`, `CHECKSTAMP` (5 call sites). It writes `function`.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L238) |
+| Lines | 238–258 (21 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifndef NOT_ON_THE_MAC |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.H:281 |
+
+## Signature
+
+```c
+FS_ENTRY fs_Initialize (fs_GlyphInputType *inputPtr, fs_GlyphInfoType *outputPtr)
+```
+
+
+## Full definition
+
+```c
+FS_ENTRY fs_Initialize (fs_GlyphInputType *inputPtr, fs_GlyphInfoType *outputPtr)
+{
+  register fsg_SplineKey 			*key;
+
+    SETSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+    SETSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+
+    key = (fsg_SplineKey *)inputPtr->memoryBases[KEY_PTR_BASE];
+    key->memoryBases = inputPtr->memoryBases;
+    if (tmpGS.function = (FntFunc*)key->memoryBases[VOID_FUNC_PTR_BASE])
+    {
+      fnt_Init( &tmpGS );
+      SET_SET (INITIALIZED);
+    }
+    else
+      return VOID_FUNC_PTR_BASE_ERR;
+
+    CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+    CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+    return NO_ERR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*inputPtr` | `fs_GlyphInputType` | `fs_GlyphInputType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*outputPtr` | `fs_GlyphInfoType` | `fs_GlyphInfoType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+Returns at 2 points: `VOID_FUNC_PTR_BASE_ERR`, `NO_ERR`.
+
+### Side effects
+
+- Modifies module-level state: `function`.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+- Compiled only under: `#ifndef NOT_ON_THE_MAC`.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) | direct call | 242 | confirmed |
+| [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) | direct call | 243 | confirmed |
+| [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) | direct call | 249 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 255 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 256 | confirmed |
+
+## Related
+
+- [Everything in FSCALER.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649/) — the file page lists all 18 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) — line 151
+- [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) — line 157
+- [dummyReleaseSfntFrag](/WIN31-docs/ref/win31-core-gdi-truetype-src/dummyreleasesfntfrag-4f27ff/) — line 184
+- [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) — line 195
+- [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) — line 230
+- [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) — line 265
+- [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) — line 350
+- [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) — line 479
+- [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) — line 523
+- [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) — line 548
+- [fs_ContourNoGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contournogridfit-0d746e/) — line 616
+- [fs_ContourGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contourgridfit-a13dbd/) — line 622
+- …and 5 more symbols in the same file.

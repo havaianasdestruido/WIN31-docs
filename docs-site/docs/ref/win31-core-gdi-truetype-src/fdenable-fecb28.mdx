@@ -1,0 +1,109 @@
+---
+title: "FdEnable() · FD_HFC.C"
+description: "FdEnable (LONG FDENTRY FdEnable ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 91-103. LONG FDENTRY FdEnable () Init time initialisation. Signature,"
+keywords: ["FdEnable", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdenable-fecb28"
+sidebar_label: "FdEnable"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdEnable() · FD_HFC.C\", \"description\": \"FdEnable (LONG FDENTRY FdEnable ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 91-103. LONG FDENTRY FdEnable () Init time initialisation. Signature,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdEnable\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdEnable\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28\"}]}]}'}} />
+</Head>
+
+# FdEnable
+
+LONG FDENTRY FdEnable () Init time initialisation.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L91) |
+| Lines | 91–103 (13 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+LONG FDENTRY FdEnable ()
+```
+
+
+## Full definition
+
+```c
+LONG FDENTRY FdEnable ()
+{
+#ifdef WINDOWS
+  {
+    extern void Thunk16Init (void);
+
+    Thunk16Init();
+  }
+#endif
+
+  InitHeap ();
+  return(OK);
+}
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+Documented return: Ok. Quoted from the source comment block. Returns at 1 point: `(OK)`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- History recorded in the source comment block: Fri Dec 08 11:28:35 1989 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| InitHeap _(outside the documented scope of this build)_ | direct call | 101 | confirmed |
+
+## Related
+
+- [Everything in FD_HFC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) — line 123
+- [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) — line 179
+- [FdCloseFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc/) — line 319
+- [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) — line 392
+- [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) — line 532
+- [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) — line 691
+- [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) — line 765
+- [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) — line 801
+- [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) — line 865
+- [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) — line 952
+- [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) — line 958
+- [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) — line 997
+- …and 1 more symbols in the same file.

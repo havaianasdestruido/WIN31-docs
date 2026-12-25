@@ -1,0 +1,149 @@
+---
+title: "nLowerXings() · SC.C"
+description: "nLowerXings (PRIVATE int nLowerXings (int16**lineBase, int16**…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 1734-1749. See if the 3 line segments on the edge"
+keywords: ["nLowerXings", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/nlowerxings-2045b6"
+sidebar_label: "nLowerXings"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"nLowerXings() · SC.C\", \"description\": \"nLowerXings (PRIVATE int nLowerXings (int16**lineBase, int16**…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 1734-1749. See if the 3 line segments on the edge\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/nlowerxings-2045b6\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"nLowerXings\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"nLowerXings\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/nlowerxings-2045b6\"}]}]}'}} />
+</Head>
+
+# nLowerXings
+
+See if the 3 line segments on the edge of the more negative quadrant are cut by at least 2 contour lines.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1734) |
+| Lines | 1734–1749 (16 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:97 |
+
+## Signature
+
+```c
+PRIVATE int nLowerXings (int16**lineBase, int16**valBase, int line, int16 val, int lineChanges, int valChanges, int valMin, int valMax, int lineMin)
+```
+
+
+## Full definition
+
+```c
+PRIVATE int nLowerXings (int16**lineBase, int16**valBase, int line, int16 val, int lineChanges, int valChanges, int valMin, int valMax, int lineMin)
+{
+  register int32 count = 0;
+
+  if (line > lineMin) 
+    count += nOnOff (lineBase, line - 1, val, lineChanges);     /*<14>*/
+  if (count > 1) 
+    return (int) count;
+  if (val > valMin) 
+    count += nOnOff (valBase, val - 1, line, valChanges);
+  if (count > 1) 
+    return (int) count;
+  if (val < valMax) 
+    count += nOnOff (valBase, val, line, valChanges);
+  return (int) count;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `**lineBase` | `int16` | `int16` — passed as argument 1 of `nLowerXings()` at line 1734. |
+| 2 | `**valBase` | `int16` | `int16` — passed as argument 2 of `nLowerXings()` at line 1734. |
+| 3 | `line` | `int` | `int` — passed as argument 3 of `nLowerXings()` at line 1734; passed as argument 1 of `if()` at line 1738; passed as argument 2 of `nOnOff()` at line 1739; passed as argument 3 of `nOnOff()` at line 1743. |
+| 4 | `val` | `int16` | `int16` — passed as argument 4 of `nLowerXings()` at line 1734; passed as argument 3 of `nOnOff()` at line 1739; passed as argument 1 of `if()` at line 1742; passed as argument 2 of `nOnOff()` at line 1743. |
+| 5 | `lineChanges` | `int` | `int` — passed as argument 5 of `nLowerXings()` at line 1734; passed as argument 4 of `nOnOff()` at line 1739. |
+| 6 | `valChanges` | `int` | `int` — passed as argument 6 of `nLowerXings()` at line 1734; passed as argument 4 of `nOnOff()` at line 1743; passed as argument 4 of `nOnOff()` at line 1747. |
+| 7 | `valMin` | `int` | `int` — passed as argument 7 of `nLowerXings()` at line 1734; passed as argument 1 of `if()` at line 1742. |
+| 8 | `valMax` | `int` | `int` — passed as argument 8 of `nLowerXings()` at line 1734; passed as argument 1 of `if()` at line 1746. |
+| 9 | `lineMin` | `int` | `int` — passed as argument 9 of `nLowerXings()` at line 1734; passed as argument 1 of `if()` at line 1738. |
+
+### Returns
+
+Returns at 3 points: `(int) count`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [sc_orSomeBits](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-orsomebits-158e62/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1501) | 1501 | direct call | confirmed |
+| [sc_orSomeBits](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-orsomebits-158e62/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1536) | 1536 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:1501
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 1501
+            {
+                upper = nUpperXings (yBase, xBase, scanline, coordOn, incY - 2, incX - 2,  xmin, xmax + 1, ymax);
+                lower = nLowerXings (yBase, xBase, scanline, coordOn, incY - 2, incX - 2,  xmin, xmax + 1, ymin);
+                if (upper < 2 || lower < 2) 
+                    continue;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:1536
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 1536
+            {
+                upper = nUpperXings (xBase, yBase, scanline, coordOn, incX - 2, incY - 2, ymin, ymax + 1, xmax);
+                lower = nLowerXings (xBase, yBase, scanline, coordOn, incX - 2, incY - 2,  ymin, ymax + 1, xmin);
+                if (upper < 2 || lower < 2) 
+                    continue;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [nOnOff](/WIN31-docs/ref/win31-core-gdi-truetype-src/nonoff-514128/) | direct call | 1739 | confirmed |
+| [nOnOff](/WIN31-docs/ref/win31-core-gdi-truetype-src/nonoff-514128/) | direct call | 1743 | confirmed |
+| [nOnOff](/WIN31-docs/ref/win31-core-gdi-truetype-src/nonoff-514128/) | direct call | 1747 | confirmed |
+
+## Related
+
+- [Everything in SC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) — the file page lists all 22 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) — line 161
+- [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) — line 620
+- [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) — line 662
+- [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) — line 679
+- [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) — line 770
+- [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) — line 1179
+- [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) — line 1206
+- [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) — line 1233
+- [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) — line 1260
+- [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) — line 1287
+- [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) — line 1322
+- [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) — line 1357
+- …and 9 more symbols in the same file.

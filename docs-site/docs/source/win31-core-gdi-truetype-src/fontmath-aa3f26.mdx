@@ -1,0 +1,68 @@
+---
+title: "FONTMATH.H — TRUETYPE/SRC source fi…"
+description: "FONTMATH.H in WIN31/CORE/GDI/TRUETYPE/SRC: 0 functions, 9 macros and 0 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["FONTMATH.H", "WIN31/CORE/GDI/TRUETYPE/SRC", "c", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/fontmath-aa3f26"
+sidebar_label: "FONTMATH.H"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FONTMATH.H — TRUETYPE/SRC source fi…\", \"description\": \"FONTMATH.H in WIN31/CORE/GDI/TRUETYPE/SRC: 0 functions, 9 macros and 0 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FONTMATH.H\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26\"}]}]}'}} />
+</Head>
+
+# FONTMATH.H
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| Lines | 49 |
+| Bytes | 1,639 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FONTMATH.H) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | degraded (diagnostics present) |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Macros (9)
+
+| Macro | Line | Definition |
+| --- | --- | --- |
+| [FIXROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fixround-d16ab0/) | 26 | #define FIXROUND(x) |
+| [ROUNDFIXED](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-roundfixed-b1d25d/) | 27 | #define ROUNDFIXED(x) |
+| [DOT6TOFIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dot6tofix-cae735/) | 28 | #define DOT6TOFIX(n) |
+| [HIWORD](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-hiword-da481b/) | 29 | #define HIWORD(n) |
+| [LOWORD](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-loword-f65906/) | 30 | #define LOWORD(n) |
+| [USHORTMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-ushortmul-7e5f3c/) | 34 | #define USHORTMUL(a, b) |
+| [SHORTMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-shortmul-bcfa02/) | 35 | #define SHORTMUL(a, b) |
+| [ShortMulDiv](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-shortmuldiv-3e559a/) | 48 | #define ShortMulDiv(a, b, c) |
+| [LongMulDiv](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-longmuldiv-25cf56/) | 49 | #define LongMulDiv(a, b, c) |
+
+## Globals and constants (2)
+
+| Symbol | Kind | Line | Declaration |
+| --- | --- | --- | --- |
+| [TMP_CONV](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | global variable | 45 | F26Dot6 TMP_CONV |
+| [TMP_CONV](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | global variable | 46 | F26Dot6 TMP_CONV |
+
+## External declarations (8)
+
+| Symbol | Line | Signature |
+| --- | --- | --- |
+| [FixMulDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | 37 | Fixed FixMulDiv(Fixed a, Fixed b, Fixed c) |
+| [ShortFracMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | 38 | long ShortFracMul(long a, ShortFrac b) |
+| [ShortFracDot](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | 39 | ShortFrac ShortFracDot(ShortFrac a, ShortFrac b) |
+| [Mul26Dot6](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | 40 | F26Dot6 Mul26Dot6(F26Dot6 a, F26Dot6 b) |
+| [Div26Dot6](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | 41 | F26Dot6 Div26Dot6(F26Dot6 a, F26Dot6 b) |
+| [MulDiv26Dot6](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | 42 | F26Dot6 MulDiv26Dot6(F26Dot6 a, F26Dot6 b, F26Dot6 c) |
+| [Mul26Dot6](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | 45 | NEAR Mul26Dot6 (F26Dot6 a, F26Dot6 b) |
+| [Div26Dot6](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | 46 | NEAR Div26Dot6 (F26Dot6 num, F26Dot6 den) |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

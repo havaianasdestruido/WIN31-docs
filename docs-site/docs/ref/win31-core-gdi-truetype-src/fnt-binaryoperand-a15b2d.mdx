@@ -1,0 +1,428 @@
+---
+title: "fnt_BinaryOperand() · FNT.C"
+description: "fnt_BinaryOperand (PRIVATE void fnt_BinaryOperand ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 3649-3712. Implements every two-argument instruction of the"
+keywords: ["fnt_BinaryOperand", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d"
+sidebar_label: "fnt_BinaryOperand"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_BinaryOperand() · FNT.C\", \"description\": \"fnt_BinaryOperand (PRIVATE void fnt_BinaryOperand ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 3649-3712. Implements every two-argument instruction of the\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_BinaryOperand\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_BinaryOperand\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d\"}]}]}'}} />
+</Head>
+
+# fnt_BinaryOperand
+
+Implements every two-argument instruction of the TrueType interpreter (comparisons, logical AND/OR, add, subtract, multiply, divide, min and max) on the interpreter stack.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3649) |
+| Lines | 3649–3712 (64 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:321 |
+| Description | curated (docgen curated) |
+
+## Signature
+
+```c
+PRIVATE void fnt_BinaryOperand ()
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_BinaryOperand ()
+  {
+    F26Dot6 * stack = LocalGS.stackPointer;
+    F26Dot6 arg2 = CHECK_POP (stack);
+    F26Dot6 arg1 = CHECK_POP (stack);
+
+    switch (LocalGS.opCode)
+    {
+    case LT_CODE:	
+      BOOLEANPUSH (stack, arg1 < arg2);  
+      break;
+    case LTEQ_CODE:	
+      BOOLEANPUSH (stack, arg1 <= arg2); 
+      break;
+    case GT_CODE:	
+      BOOLEANPUSH (stack, arg1 > arg2);  
+      break;
+    case GTEQ_CODE:	
+      BOOLEANPUSH (stack, arg1 >= arg2); 
+      break;
+    case EQ_CODE:	
+      BOOLEANPUSH (stack, arg1 == arg2); 
+      break;
+    case NEQ_CODE:	
+      BOOLEANPUSH (stack, arg1 != arg2); 
+      break;
+
+    case AND_CODE:	
+      BOOLEANPUSH (stack, arg1 && arg2); 
+      break;
+    case OR_CODE:	
+      BOOLEANPUSH (stack, arg1 || arg2); 
+      break;
+
+    case ADD_CODE:	
+      CHECK_PUSH (stack, arg1 + arg2);
+      break;
+    case SUB_CODE:	
+      CHECK_PUSH (stack, arg1 - arg2);
+      break;
+    case MUL_CODE:	
+      CHECK_PUSH (stack, Mul26Dot6 (arg1, arg2));
+      break;
+    case DIV_CODE:
+      CHECK_PUSH (stack, (int)(((long) arg1 << 6) / arg2));
+      break;
+    case MAX_CODE:	
+      if (arg1 < arg2) 
+	arg1 = arg2; 
+      CHECK_PUSH (stack, arg1);
+      break;
+    case MIN_CODE:	
+      if (arg1 > arg2) 
+	arg1 = arg2; 
+      CHECK_PUSH (stack, arg1);
+      break;
+#ifdef DEBUG
+    default:
+      Debugger ();
+#endif
+    }
+    LocalGS.stackPointer = stack;
+    CHECK_STACK ();
+  }
+```
+
+
+## Description
+
+Two values are popped from `LocalGS.stackPointer` with `CHECK_POP` and dispatched on `LocalGS.opCode`.
+
+Comparisons (`LT`, `LTEQ`, `GT`, `GTEQ`, `EQ`, `NEQ`) and the logical operators (`AND`, `OR`) do not push the numeric result: they call `BOOLEANPUSH`, which normalises the value to the interpreter's boolean encoding.
+
+`ADD` and `SUB` use `CHECK_PUSH`; `MUL` goes through `Mul26Dot6` so the fixed-point product keeps the 26.6 scale.
+
+`DIV` shifts the dividend left by six and divides by the 26.6 divisor in one `long` expression, and is the only operator that can divide by zero; the code performs no guard before the division.
+
+`MAX` and `MIN` are written as a conditional move on `arg1` and then a single push.
+
+The routine ends by storing the reduced stack pointer back into `LocalGS.stackPointer` and calling `CHECK_STACK ()`; under `DEBUG` any other opcode reaches `Debugger ()`.
+
+This body is excluded from the assembly translation unit: the whole function sits inside `#ifndef IN_ASM`, and the assembly version lives in the corresponding `.asm` module.
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+Nothing; the result is pushed back on the TrueType interpreter stack.
+
+### Side effects
+
+- Mutates the interpreter stack and `LocalGS.stackPointer`.
+- Calls `Debugger()` for unknown opcodes in debug builds.
+
+### Notes
+
+- Compiled only when `IN_ASM` is undefined.
+- `DIV` has no zero-divisor check in this source.
+
+## Used by
+
+18 references found: 0 confirmed, 18 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L401) | 401 | address taken | possible |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L402) | 402 | address taken | possible |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L403) | 403 | address taken | possible |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L413) | 413 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L593) | 593 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L594) | 594 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L595) | 595 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L596) | 596 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L597) | 597 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L598) | 598 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L603) | 603 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L604) | 604 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L611) | 611 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L612) | 612 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L613) | 613 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L614) | 614 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L658) | 658 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L659) | 659 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:401
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 401
+  fnt_ADD, fnt_SUB, fnt_DIV, fnt_MUL, fnt_UnaryOperand, fnt_UnaryOperand, fnt_UnaryOperand, fnt_UnaryOperand,
+#else
+fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_UnaryOperand, fnt_UnaryOperand,
+  fnt_IF, fnt_EIF, fnt_BinaryOperand, fnt_BinaryOperand, fnt_UnaryOperand, fnt_DELTAP1, fnt_SDB, fnt_SDS,
+fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_UnaryOperand, fnt_UnaryOperand, fnt_UnaryOperand, fnt_UnaryOperand,
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:402
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 402
+#else
+fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_UnaryOperand, fnt_UnaryOperand,
+  fnt_IF, fnt_EIF, fnt_BinaryOperand, fnt_BinaryOperand, fnt_UnaryOperand, fnt_DELTAP1, fnt_SDB, fnt_SDS,
+fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_UnaryOperand, fnt_UnaryOperand, fnt_UnaryOperand, fnt_UnaryOperand,
+#endif
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:403
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 403
+fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_UnaryOperand, fnt_UnaryOperand,
+  fnt_IF, fnt_EIF, fnt_BinaryOperand, fnt_BinaryOperand, fnt_UnaryOperand, fnt_DELTAP1, fnt_SDB, fnt_SDS,
+fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_BinaryOperand, fnt_UnaryOperand, fnt_UnaryOperand, fnt_UnaryOperand, fnt_UnaryOperand,
+#endif
+  fnt_ROUND, fnt_ROUND, fnt_ROUND, fnt_ROUND, fnt_NROUND, fnt_NROUND, fnt_NROUND, fnt_NROUND,
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:413
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 413
+  fnt_GETINFO, fnt_IDEF, fnt_ROTATE, fnt_MAX, fnt_MIN, fnt_SCANTYPE, fnt_INSTCTRL, fnt_IDefPatch,
+#else
+  fnt_GETINFO, fnt_IDEF, fnt_ROTATE, fnt_BinaryOperand, fnt_BinaryOperand, fnt_SCANTYPE, fnt_INSTCTRL, fnt_IDefPatch,
+#endif
+  fnt_IDefPatch, fnt_IDefPatch, fnt_IDefPatch, fnt_IDefPatch, fnt_IDefPatch, fnt_IDefPatch, fnt_IDefPatch, fnt_IDefPatch,
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:593
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 593
+
+        /***** 0x50 - 0x5f *****/
+        *function++ = fnt_BinaryOperand;        /* fnt_LT; */
+        *function++ = fnt_BinaryOperand;        /* fnt_LTEQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_GT; */
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:594
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 594
+        /***** 0x50 - 0x5f *****/
+        *function++ = fnt_BinaryOperand;        /* fnt_LT; */
+        *function++ = fnt_BinaryOperand;        /* fnt_LTEQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_GT; */
+        *function++ = fnt_BinaryOperand;        /* fnt_GTEQ; */
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:595
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 595
+        *function++ = fnt_BinaryOperand;        /* fnt_LT; */
+        *function++ = fnt_BinaryOperand;        /* fnt_LTEQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_GT; */
+        *function++ = fnt_BinaryOperand;        /* fnt_GTEQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_EQ; */
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:596
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 596
+        *function++ = fnt_BinaryOperand;        /* fnt_LTEQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_GT; */
+        *function++ = fnt_BinaryOperand;        /* fnt_GTEQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_EQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_NEQ; */
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:597
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 597
+        *function++ = fnt_BinaryOperand;        /* fnt_GT; */
+        *function++ = fnt_BinaryOperand;        /* fnt_GTEQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_EQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_NEQ; */
+        *function++ = fnt_UnaryOperand;         /* fnt_ODD; */
+```
+
+
+### Use 10: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:598
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 598
+        *function++ = fnt_BinaryOperand;        /* fnt_GTEQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_EQ; */
+        *function++ = fnt_BinaryOperand;        /* fnt_NEQ; */
+        *function++ = fnt_UnaryOperand;         /* fnt_ODD; */
+        *function++ = fnt_UnaryOperand;         /* fnt_EVEN; */
+```
+
+
+### Use 11: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:603
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 603
+        *function++ = fnt_IF;
+        *function++ = fnt_EIF;          /* should this guy be an illegal instruction??? */
+        *function++ = fnt_BinaryOperand;        /* fnt_AND; */
+        *function++ = fnt_BinaryOperand;        /* fnt_OR; */
+        *function++ = fnt_UnaryOperand;         /* fnt_NOT; */
+```
+
+
+### Use 12: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:604
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 604
+        *function++ = fnt_EIF;          /* should this guy be an illegal instruction??? */
+        *function++ = fnt_BinaryOperand;        /* fnt_AND; */
+        *function++ = fnt_BinaryOperand;        /* fnt_OR; */
+        *function++ = fnt_UnaryOperand;         /* fnt_NOT; */
+        *function++ = fnt_DELTAP1;
+```
+
+
+### Use 13: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:611
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 611
+
+        /***** 0x60 - 0x6f *****/
+        *function++ = fnt_BinaryOperand;        /* fnt_ADD; */
+        *function++ = fnt_BinaryOperand;        /* fnt_SUB; */
+        *function++ = fnt_BinaryOperand;        /* fnt_DIV;  */
+```
+
+
+### Use 14: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:612
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 612
+        /***** 0x60 - 0x6f *****/
+        *function++ = fnt_BinaryOperand;        /* fnt_ADD; */
+        *function++ = fnt_BinaryOperand;        /* fnt_SUB; */
+        *function++ = fnt_BinaryOperand;        /* fnt_DIV;  */
+        *function++ = fnt_BinaryOperand;        /* fnt_MUL; */
+```
+
+
+### Use 15: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:613
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 613
+        *function++ = fnt_BinaryOperand;        /* fnt_ADD; */
+        *function++ = fnt_BinaryOperand;        /* fnt_SUB; */
+        *function++ = fnt_BinaryOperand;        /* fnt_DIV;  */
+        *function++ = fnt_BinaryOperand;        /* fnt_MUL; */
+        *function++ = fnt_UnaryOperand;         /* fnt_ABS; */
+```
+
+
+### Use 16: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:614
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 614
+        *function++ = fnt_BinaryOperand;        /* fnt_SUB; */
+        *function++ = fnt_BinaryOperand;        /* fnt_DIV;  */
+        *function++ = fnt_BinaryOperand;        /* fnt_MUL; */
+        *function++ = fnt_UnaryOperand;         /* fnt_ABS; */
+        *function++ = fnt_UnaryOperand;         /* fnt_NEG; */
+```
+
+
+### Use 17: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:658
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 658
+        *function++ = fnt_IDEF;
+        *function++ = fnt_ROTATE;
+        *function++ = fnt_BinaryOperand;        /* fnt_MAX; */
+        *function++ = fnt_BinaryOperand;        /* fnt_MIN; */
+        *function++ = fnt_SCANTYPE;                     /* <7> */
+```
+
+
+### Use 18: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:659
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 659
+        *function++ = fnt_ROTATE;
+        *function++ = fnt_BinaryOperand;        /* fnt_MAX; */
+        *function++ = fnt_BinaryOperand;        /* fnt_MIN; */
+        *function++ = fnt_SCANTYPE;                     /* <7> */
+        *function++ = fnt_INSTCTRL;                     /* <13> */
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 3652 | confirmed |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 3653 | confirmed |
+| [BOOLEANPUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-booleanpush-a83d7a/) | macro expansion | 3658 | confirmed |
+| [BOOLEANPUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-booleanpush-a83d7a/) | macro expansion | 3661 | confirmed |
+| [BOOLEANPUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-booleanpush-a83d7a/) | macro expansion | 3664 | confirmed |
+| [BOOLEANPUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-booleanpush-a83d7a/) | macro expansion | 3667 | confirmed |
+| [BOOLEANPUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-booleanpush-a83d7a/) | macro expansion | 3670 | confirmed |
+| [BOOLEANPUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-booleanpush-a83d7a/) | macro expansion | 3673 | confirmed |
+| [BOOLEANPUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-booleanpush-a83d7a/) | macro expansion | 3677 | confirmed |
+| [BOOLEANPUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-booleanpush-a83d7a/) | macro expansion | 3680 | confirmed |
+| [CHECK_PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525/) | macro expansion | 3684 | confirmed |
+| [CHECK_PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525/) | macro expansion | 3687 | confirmed |
+| [CHECK_PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525/) | macro expansion | 3690 | confirmed |
+| [Mul26Dot6](/WIN31-docs/source/win31-core-gdi-truetype-src/fontmath-aa3f26/) | direct call | 3690 | confirmed |
+| [CHECK_PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525/) | macro expansion | 3693 | confirmed |
+| [CHECK_PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525/) | macro expansion | 3698 | confirmed |
+| [CHECK_PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525/) | macro expansion | 3703 | confirmed |
+| [Debugger](/WIN31-docs/ref/win31-core-gdi-truetype-src/debugger-4be5e5/) | direct call | 3707 | confirmed |
+| [CHECK_STACK](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-stack-88e04b/) | macro expansion | 3711 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

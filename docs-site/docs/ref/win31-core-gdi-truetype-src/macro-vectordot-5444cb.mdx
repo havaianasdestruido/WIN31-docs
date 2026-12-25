@@ -1,0 +1,125 @@
+---
+title: "VECTORDOT() · FNT.H"
+description: "VECTORDOT (#define VECTORDOT(a, b)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 58-59. `VECTORDOT` is a function-like macro defined in"
+keywords: ["VECTORDOT", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-vectordot-5444cb"
+sidebar_label: "VECTORDOT"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"VECTORDOT() · FNT.H\", \"description\": \"VECTORDOT (#define VECTORDOT(a, b)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 58-59. `VECTORDOT` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectordot-5444cb\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"VECTORDOT\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"VECTORDOT\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectordot-5444cb\"}]}]}'}} />
+</Head>
+
+# VECTORDOT
+
+`VECTORDOT` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H`, lines 58-59. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H#L58) |
+| Lines | 58–59 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define VECTORDOT(a, b)
+```
+
+
+Macro parameters: `a`, `b`.
+
+## Full definition
+
+```c
+#define VECTORDOT(a,b)                  ShortFracMul(a,b)
+#define VECTORDIV(num,denum)            ShortFracDiv(num,denum)
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `a` | `—` | `unspecified type` — passed as argument 1 of `VECTORDOT()` at line 58; passed as argument 1 of `ShortFracMul()` at line 58. |
+| 2 | `b` | `—` | `unspecified type` — passed as argument 2 of `VECTORDOT()` at line 58; passed as argument 2 of `ShortFracMul()` at line 58. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+3 references found: 3 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_GetCVTScale](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtscale-e0a2dc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1501) | 1501 | macro expansion | confirmed |
+| [fnt_GetCVTScale](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtscale-e0a2dc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1502) | 1502 | macro expansion | confirmed |
+| [fnt_ComputeAndCheck_PF_Proj](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-computeandcheck-pf-proj-a9f2da/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1787) | 1787 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1501
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1501
+      if (LocalGS.cvtDiagonalStretch == 0)    /* cache is now invalid */
+      {
+        pvy = VECTORDOT (pvy, pvy);
+        pvx = VECTORDOT (pvx, pvx);
+        sySq = FixMul (globalGS->cvtStretchY, globalGS->cvtStretchY);
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1502
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1502
+      {
+        pvy = VECTORDOT (pvy, pvy);
+        pvx = VECTORDOT (pvx, pvx);
+        sySq = FixMul (globalGS->cvtStretchY, globalGS->cvtStretchY);
+        sxSq = FixMul (globalGS->cvtStretchX, globalGS->cvtStretchX);
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1787
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1787
+    register VECTORTYPE pfProj;
+
+    pfProj = VECTORDOT (LocalGS.proj.x, LocalGS.free.x) + VECTORDOT (LocalGS.proj.y, LocalGS.free.y);
+    if (pfProj > -ONESIXTEENTHVECTOR && pfProj < ONESIXTEENTHVECTOR) 
+    {
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-94e60c/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

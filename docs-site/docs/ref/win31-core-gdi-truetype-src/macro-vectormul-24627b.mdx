@@ -1,0 +1,290 @@
+---
+title: "VECTORMUL() · FNT.H"
+description: "VECTORMUL (#define VECTORMUL(value, component)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 57-58. `VECTORMUL` is a function-like macro defined in"
+keywords: ["VECTORMUL", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b"
+sidebar_label: "VECTORMUL"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"VECTORMUL() · FNT.H\", \"description\": \"VECTORMUL (#define VECTORMUL(value, component)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 57-58. `VECTORMUL` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"VECTORMUL\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"VECTORMUL\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b\"}]}]}'}} />
+</Head>
+
+# VECTORMUL
+
+`VECTORMUL` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H`, lines 57-58. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H#L57) |
+| Lines | 57–58 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define VECTORMUL(value, component)
+```
+
+
+Macro parameters: `value`, `component`.
+
+## Full definition
+
+```c
+#define VECTORMUL(value, component)     ShortFracMul(value, component)
+#define VECTORDOT(a,b)                  ShortFracMul(a,b)
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `value` | `—` | `unspecified type` — passed as argument 1 of `VECTORMUL()` at line 57; passed as argument 1 of `ShortFracMul()` at line 57. |
+| 2 | `component` | `—` | `unspecified type` — passed as argument 2 of `VECTORMUL()` at line 57; passed as argument 2 of `ShortFracMul()` at line 57. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+16 references found: 16 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_Super45Round](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-super45round-d9a8e4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1346) | 1346 | macro expansion | confirmed |
+| [fnt_Super45Round](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-super45round-d9a8e4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1356) | 1356 | macro expansion | confirmed |
+| [fnt_MovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-movepoint-30deb5/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1405) | 1405 | macro expansion | confirmed |
+| [fnt_MovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-movepoint-30deb5/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1410) | 1410 | macro expansion | confirmed |
+| [fnt_Project](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-project-f30b50/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1447) | 1447 | macro expansion | confirmed |
+| [fnt_OldProject](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-oldproject-63b6e0/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1456) | 1456 | macro expansion | confirmed |
+| [fnt_MIAP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-miap-b7903f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2502) | 2502 | macro expansion | confirmed |
+| [fnt_MIAP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-miap-b7903f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2503) | 2503 | macro expansion | confirmed |
+| [fnt_SH_Common](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sh-common-21e6db/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2709) | 2709 | macro expansion | confirmed |
+| [fnt_SH_Common](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sh-common-21e6db/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2711) | 2711 | macro expansion | confirmed |
+| [fnt_SHPIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-shpix-8aad5d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2897) | 2897 | macro expansion | confirmed |
+| [fnt_SHPIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-shpix-8aad5d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2899) | 2899 | macro expansion | confirmed |
+| [fnt_MSIRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-msirp-62c8ae/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3001) | 3001 | macro expansion | confirmed |
+| [fnt_MSIRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-msirp-62c8ae/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3002) | 3002 | macro expansion | confirmed |
+| [fnt_MIRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mirp-84cc11/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4083) | 4083 | macro expansion | confirmed |
+| [fnt_MIRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mirp-84cc11/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4084) | 4084 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1346
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1346
+    x = (F26Dot6) VECTORDIV (x, pb->period45);
+    x  &= ~ (fnt_pixelSize - 1);
+    x = (F26Dot6) VECTORMUL (x, pb->period45);
+    x += pb->phase;
+  } 
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1356
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1356
+    x = (F26Dot6) VECTORDIV (x, pb->period45);
+    x  &= ~ (fnt_pixelSize - 1);
+    x = (F26Dot6) VECTORMUL (x, pb->period45);
+    x += pb->phase;
+    x = -x;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1405
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1405
+    if (fx) 
+    {
+      element->x[point] += VECTORMUL (delta, fx);
+      element->f[point] |= XMOVED;
+    }
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1410
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1410
+    if (fy) 
+    {
+      element->y[point] += VECTORMUL (delta, fy);
+      element->f[point] |= YMOVED;
+    }
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1447
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1447
+PRIVATE F26Dot6 fnt_Project (F26Dot6 x, F26Dot6 y)
+{
+  return (F26Dot6) (VECTORMUL (x, LocalGS.proj.x) + VECTORMUL (y, LocalGS.proj.y));
+}
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1456
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1456
+PRIVATE F26Dot6 fnt_OldProject (F26Dot6 x, F26Dot6 y)
+{
+  return (F26Dot6) (VECTORMUL (x, LocalGS.oldProj.x) + VECTORMUL (y, LocalGS.oldProj.y));
+}
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2502
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2502
+    if (ce0 == LocalGS.elements)            /* twilightzone */
+    {
+      ce0->x[ptNum] = ce0->ox[ptNum] = (F26Dot6) VECTORMUL (newProj, LocalGS.proj.x);
+      ce0->y[ptNum] = ce0->oy[ptNum] = (F26Dot6) VECTORMUL (newProj, LocalGS.proj.y);
+    }
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2503
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2503
+    {
+      ce0->x[ptNum] = ce0->ox[ptNum] = (F26Dot6) VECTORMUL (newProj, LocalGS.proj.x);
+      ce0->y[ptNum] = ce0->oy[ptNum] = (F26Dot6) VECTORMUL (newProj, LocalGS.proj.y);
+    }
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2709
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2709
+    {
+      if (LocalGS.free.x)
+        *dx = (F26Dot6) VECTORMUL (proj, LocalGS.free.x);
+      if (LocalGS.free.y)
+        *dy = (F26Dot6) VECTORMUL (proj, LocalGS.free.y);
+```
+
+
+### Use 10: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2711
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2711
+        *dx = (F26Dot6) VECTORMUL (proj, LocalGS.free.x);
+      if (LocalGS.free.y)
+        *dy = (F26Dot6) VECTORMUL (proj, LocalGS.free.y);
+    }
+    *point = pt;
+```
+
+
+### Use 11: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2897
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2897
+    proj = CHECK_POP (LocalGS.stackPointer);
+    if (LocalGS.free.x)
+      dx = (F26Dot6) VECTORMUL (proj, LocalGS.free.x);
+    if (LocalGS.free.y)
+      dy = (F26Dot6) VECTORMUL (proj, LocalGS.free.y);
+```
+
+
+### Use 12: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2899
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2899
+      dx = (F26Dot6) VECTORMUL (proj, LocalGS.free.x);
+    if (LocalGS.free.y)
+      dy = (F26Dot6) VECTORMUL (proj, LocalGS.free.y);
+
+    fnt_SHP_Common (dx, dy);
+```
+
+
+### Use 13: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3001
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3001
+    if (CE1 == LocalGS.elements)
+    {
+      CE1->ox[pt2] = CE0->ox[Pt0] + (F26Dot6) VECTORMUL (dist, LocalGS.proj.x);
+      CE1->oy[pt2] = CE0->oy[Pt0] + (F26Dot6) VECTORMUL (dist, LocalGS.proj.y);
+      CE1->x[pt2] = CE1->ox[pt2];
+```
+
+
+### Use 14: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3002
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3002
+    {
+      CE1->ox[pt2] = CE0->ox[Pt0] + (F26Dot6) VECTORMUL (dist, LocalGS.proj.x);
+      CE1->oy[pt2] = CE0->oy[Pt0] + (F26Dot6) VECTORMUL (dist, LocalGS.proj.y);
+      CE1->x[pt2] = CE1->ox[pt2];
+      CE1->y[pt2] = CE1->oy[pt2];
+```
+
+
+### Use 15: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4083
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4083
+    if (pCE1 == LocalGS.elements)
+    {
+      pCE1->x [ptNum] = pCE1->ox[ptNum] = pCE0->ox [Pt0] + (F26Dot6) VECTORMUL (tmp, LocalGS.proj.x);
+      pCE1->y [ptNum] = pCE1->oy[ptNum] = pCE0->oy [Pt0] + (F26Dot6) VECTORMUL (tmp, LocalGS.proj.y);
+    }
+```
+
+
+### Use 16: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4084
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4084
+    {
+      pCE1->x [ptNum] = pCE1->ox[ptNum] = pCE0->ox [Pt0] + (F26Dot6) VECTORMUL (tmp, LocalGS.proj.x);
+      pCE1->y [ptNum] = pCE1->oy[ptNum] = pCE0->oy [Pt0] + (F26Dot6) VECTORMUL (tmp, LocalGS.proj.y);
+    }
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-94e60c/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

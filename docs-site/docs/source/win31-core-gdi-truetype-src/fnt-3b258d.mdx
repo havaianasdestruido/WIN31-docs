@@ -1,0 +1,308 @@
+---
+title: "FNT.C — TRUETYPE/SRC source file"
+description: "FNT.C in WIN31/CORE/GDI/TRUETYPE/SRC: 163 functions, 45 macros and 1 type documented. Documented from the source tree with generated call graphs,"
+keywords: ["FNT.C", "WIN31/CORE/GDI/TRUETYPE/SRC", "c", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/fnt-3b258d"
+sidebar_label: "FNT.C"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FNT.C — TRUETYPE/SRC source file\", \"description\": \"FNT.C in WIN31/CORE/GDI/TRUETYPE/SRC: 163 functions, 45 macros and 1 type documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FNT.C\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d\"}]}]}'}} />
+</Head>
+
+# FNT.C
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| Lines | 4,433 |
+| Bytes | 122,188 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | degraded (diagnostics present) |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Functions and procedures (163)
+
+| Symbol | Kind | Lines | Summary |
+| --- | --- | --- | --- |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | function | 497–682 | Rebuild the jump table |
+| [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) | function | 693–732 | Init routine, to be called at boot |
+| [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) | function | 789–796 | `Range` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 789-796. |
+| [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) | function | 799–799 | `CK_RANGE_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) | function | 800–807 | `CK_RANGE` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 800-807. |
+| [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) | function | 809–809 | `CK_ASSERTION_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) | function | 810–817 | `CK_ASSERTION` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) | function | 820–820 | `CK_CVT_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 820-820. |
+| [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) | function | 821–824 | `CK_CVT` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 821-824. |
+| [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) | function | 827–827 | `CK_FDEF_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 827-827. |
+| [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) | function | 828–831 | `CK_FDEF` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 828-831. |
+| [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) | function | 834–834 | `CK_PROGRAM_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_PROGRAM](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-028fc6/) | function | 835–835 | `CK_PROGRAM` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 835-835. |
+| [CK_ELEMENT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-element-nil-8b24aa/) | function | 838–838 | `CK_ELEMENT_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_ELEMENT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-element-34d29c/) | function | 839–842 | `CK_ELEMENT` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 839-842. |
+| [CK_ELEMENTPTR_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-elementptr-nil-a36864/) | function | 845–845 | `CK_ELEMENTPTR_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_ELEMENTPTR](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-elementptr-14b4ba/) | function | 846–863 | `CK_ELEMENTPTR` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_STORAGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-storage-nil-94748f/) | function | 866–866 | `CK_STORAGE_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_STORAGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-storage-73bec5/) | function | 867–870 | `CK_STORAGE` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 867-870. |
+| [CK_STACK_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-stack-nil-48f806/) | function | 873–873 | `CK_STACK_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_STACK](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-stack-514926/) | function | 874–877 | `CK_STACK` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 874-877. |
+| [CK_POINT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-point-nil-6f9a4a/) | function | 880–880 | `CK_POINT_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_POINT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-point-2b495d/) | function | 881–888 | `CK_POINT` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 881-888. |
+| [CK_CONTOUR_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-contour-nil-543bdf/) | function | 891–891 | `CK_CONTOUR_NIL` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [CK_CONTOUR](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-contour-768937/) | function | 892–896 | `CK_CONTOUR` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 892-896. |
+| [fnt_SetDefaults](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setdefaults-e86dcb/) | function | 1033–1049 | Set default values for all variables in globalGraphicsState DefaultParameterBlock… |
+| [fnt_Panic](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-panic-fa94bd/) | function | 1055–1058 | We exit through here, when we detect serious |
+| [fnt_IllegalInstruction](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-illegalinstruction-85b497/) | function | 1068–1071 | Illegal instruction |
+| [fnt_Normalize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-normalize-fa9074/) | function | 1089–1129 | Since x and y are 26.6, and currently that means they are really 16.6, when treated as… |
+| [fnt_RoundToDoubleGrid](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundtodoublegrid-cf1d9a/) | function | 1137–1160 | Internal rounding |
+| [fnt_RoundDownToGrid](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rounddowntogrid-73dca0/) | function | 1166–1187 | Internal rounding |
+| [fnt_RoundUpToGrid](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rounduptogrid-e02f8d/) | function | 1193–1216 | Internal rounding |
+| [fnt_RoundToGrid](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundtogrid-cc4a81/) | function | 1222–1245 | Internal rounding |
+| [fnt_RoundToHalfGrid](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundtohalfgrid-801450/) | function | 1251–1274 | Internal rounding |
+| [fnt_RoundOff](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundoff-8f57eb/) | function | 1280–1297 | Internal rounding |
+| [fnt_SuperRound](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-superround-600f39/) | function | 1303–1329 | Internal rounding |
+| [fnt_Super45Round](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-super45round-d9a8e4/) | function | 1335–1365 | Internal rounding |
+| [fnt_MovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-movepoint-30deb5/) | function | 1377–1414 | Moves one point of a glyph element by a distance measured along the projection vector,… |
+| [fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-3f19ab/) | function | 1422–1427 | `fnt_XMovePoint` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-f8d79a/) | function | 1433–1438 | For use when the projection and freedom vectors coincide along the |
+| [fnt_Project](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-project-f30b50/) | function | 1445–1448 | projects x and y into the projection |
+| [fnt_OldProject](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-oldproject-63b6e0/) | function | 1454–1457 | projects x and y into the old projection |
+| [fnt_XProject](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xproject-65d81c/) | function | 1463–1466 | Projects when the projection vector is along the |
+| [fnt_YProject](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-yproject-46364b/) | function | 1472–1475 | Projects when the projection vector is along the |
+| [fnt_GetCVTScale](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtscale-e0a2dc/) | function | 1485–1520 | Internal support routine, keep this guy |
+| [fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-80d8b1/) | function | 1526–1530 | `fnt_GetCVTEntryFast` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_GetCVTEntrySlow](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryslow-66dfcf/) | function | 1533–1540 | `fnt_GetCVTEntrySlow` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_GetSingleWidthFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getsinglewidthfast-72b376/) | function | 1543–1546 | `fnt_GetSingleWidthFast` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`,… |
+| [fnt_GetSingleWidthSlow](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getsinglewidthslow-02ebfe/) | function | 1552–1558 | `fnt_GetSingleWidthSlow` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`,… |
+| [fnt_ChangeCvtFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-changecvtfast-c22046/) | function | 1564–1568 | `fnt_ChangeCvtFast` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_ChangeCvtSlow](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-changecvtslow-d4f57c/) | function | 1570–1576 | `fnt_ChangeCvtSlow` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_InnerTraceExecute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innertraceexecute-a8b38a/) | function | 1582–1618 | This is the tracing |
+| [fnt_InnerExecute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innerexecute-fff637/) | function | 1626–1651 | `fnt_InnerExecute` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_NilCVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilcvt-8fda0e/) | function | 1659–1663 | `fnt_NilCVT` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_NilGetSingleWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilgetsinglewidth-8e0437/) | function | 1666–1670 | `fnt_NilGetSingleWidth` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`,… |
+| [fnt_NilChangeCvt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilchangecvt-0cec6c/) | function | 1673–1676 | `fnt_NilChangeCvt` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_Execute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-execute-cb589f/) | function | 1700–1759 | Executes the font |
+| [fnt_Check_PF_Proj](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-check-pf-proj-2fef97/) | function | 1769–1777 | Only does the check of |
+| [fnt_ComputeAndCheck_PF_Proj](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-computeandcheck-pf-proj-a9f2da/) | function | 1783–1795 | Computes LocalGS.pfProj and then does the |
+| [fnt_SVTCA_0](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-svtca-0-c3c178/) | function | 1806–1814 | Set Vectors To Coordinate Axis - |
+| [fnt_SVTCA_1](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-svtca-1-d25513/) | function | 1819–1827 | Set Vectors To Coordinate Axis - |
+| [fnt_SPVTCA](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-spvtca-bfe31c/) | function | 1832–1851 | Set Projection Vector To Coordinate |
+| [fnt_SFVTCA](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sfvtca-49d03e/) | function | 1856–1872 | Set Freedom Vector to Coordinate |
+| [fnt_SPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-spvtl-73f2b7/) | function | 1877–1899 | Set Projection Vector To |
+| [fnt_SDPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sdpvtl-1004a2/) | function | 1905–1937 | Set Dual Projection Vector To |
+| [fnt_SFVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sfvtl-2d913d/) | function | 1942–1962 | Set Freedom Vector To |
+| [fnt_WPV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-wpv-ac1a26/) | function | 1968–1978 | Write Projection |
+| [fnt_WFV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-wfv-65baf3/) | function | 1983–1991 | Write Freedom |
+| [fnt_RPV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rpv-c622eb/) | function | 1996–2000 | Read Projection |
+| [fnt_RFV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rfv-97b352/) | function | 2005–2010 | Read Freedom |
+| [fnt_SFVTPV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sfvtpv-77a9b5/) | function | 2015–2020 | Set Freedom Vector To Projection |
+| [fnt_ISECT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755/) | function | 2045–2120 | fnt_ISECT () Computes the intersection of two lines without using floating |
+| [fnt_LMD](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-lmd-a387f1/) | function | 2125–2128 | Load Minimum |
+| [fnt_LWTCI](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-lwtci-c959b8/) | function | 2133–2136 | Load Control Value Table Cut |
+| [fnt_LSWCI](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-lswci-fca645/) | function | 2141–2144 | Load Single Width Cut |
+| [fnt_LSW](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-lsw-449708/) | function | 2149–2157 | Load Single Width , assumes value comes from the original domain, not the cvt or |
+| [fnt_SetLocalGraphicState](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setlocalgraphicstate-14bbc1/) | function | 2159–2187 | `fnt_SetLocalGraphicState` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`,… |
+| [fnt_SetElementPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setelementptr-4b953f/) | function | 2189–2216 | `fnt_SetElementPtr` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_SROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sround-429977/) | function | 2221–2228 | `fnt_SROUND` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_S45ROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-s45round-35322f/) | function | 2233–2240 | `fnt_S45ROUND` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_SetRoundState](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setroundstate-4b6472/) | function | 2246–2276 | These functions just set a field of the graphics state They pop no |
+| [fnt_SetRoundValues](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setroundvalues-01db5b/) | function | 2283–2353 | Internal support routine for the super rounding |
+| [fnt_RAW](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-raw-92f84a/) | function | 2358–2364 | Read Advance |
+| [fnt_DUP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-dup-78684e/) | function | 2369–2373 | `fnt_DUP` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 2369-2373. |
+| [fnt_CLEAR](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-clear-8438da/) | function | 2378–2381 | `fnt_CLEAR` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 2378-2381. |
+| [fnt_SWAP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-swap-f2f8cc/) | function | 2387–2395 | `fnt_SWAP` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 2387-2395. |
+| [fnt_DEPTH](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-depth-31c917/) | function | 2401–2405 | `fnt_DEPTH` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 2401-2405. |
+| [fnt_CINDEX](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-cindex-777f7b/) | function | 2410–2419 | Copy INDEXed |
+| [fnt_MINDEX](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mindex-0ba602/) | function | 2424–2443 | Move INDEXed |
+| [fnt_ROTATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rotate-6fba92/) | function | 2449–2458 | Rotate element 3 to the top of the stack &lt;4&gt; Thanks to Oliver for the obscure |
+| [fnt_MDAP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mdap-6507f2/) | function | 2463–2482 | Move Direct Absolute |
+| [fnt_MIAP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-miap-b7903f/) | function | 2487–2520 | Move Indirect Absolute |
+| [fnt_IUP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-iup-53ac40/) | function | 2529–2677 | `fnt_IUP` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 2529-2677. |
+| [fnt_SH_Common](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sh-common-21e6db/) | function | 2681–2715 | `fnt_SH_Common` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_SHP_Common](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-shp-common-8421ae/) | function | 2717–2736 | `fnt_SHP_Common` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_SHP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-shp-8b305a/) | function | 2741–2748 | `fnt_SHP` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 2741-2748. |
+| [fnt_SHC](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-shc-349489/) | function | 2753–2796 | `fnt_SHC` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 2753-2796. |
+| [fnt_SHE](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-she-b14f6f/) | function | 2801–2886 | SHift Element |
+| [fnt_SHPIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-shpix-8aad5d/) | function | 2891–2902 | SHift point by PIXel |
+| [fnt_IP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ip-c77b8b/) | function | 2909–2985 | `fnt_IP` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 2909-2985. |
+| [fnt_MSIRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-msirp-62c8ae/) | function | 2991–3014 | Move Stack Indirect Relative |
+| [fnt_ALIGNRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-alignrp-dbcbd8/) | function | 3019–3032 | Align Relative |
+| [fnt_ALIGNPTS](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-alignpts-1c2b04/) | function | 3038–3060 | Align Two Points (by moving both of |
+| [fnt_SANGW](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sangw-01aa99/) | function | 3065–3068 | Set Angle |
+| [fnt_FLIPPT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-flippt-101bc5/) | function | 3073–3087 | `fnt_FLIPPT` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_FLIPRGON](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-fliprgon-c43e0e/) | function | 3092–3108 | Flip On a |
+| [fnt_FLIPRGOFF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-fliprgoff-c5b136/) | function | 3113–3127 | Flip On a |
+| [fnt_SCANCTRL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-scanctrl-5118e1/) | function | 3136–3142 | 4/22/90 rwb - made more general Sets lower 16 flag bits of ScanControl |
+| [fnt_SCANTYPE](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-scantype-d1e035/) | function | 3149–3161 | 5/24/90 rwb Sets upper 16 bits of ScanControl |
+| [fnt_INSTCTRL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-instctrl-2229a8/) | function | 3177–3192 | 6/28/90 rwb Sets instructControl flags in global graphic |
+| [fnt_QuickDist](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-quickdist-045ed2/) | function | 3198–3206 | `fnt_QuickDist` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_AA](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-aa-3c773f/) | function | 3212–3318 | AdjustAngle |
+| [fnt_PushSomeStuff](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-pushsomestuff-02e3dd/) | function | 3324–3343 | `fnt_PushSomeStuff` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_PUSHB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-pushb-872f32/) | function | 3348–3351 | `fnt_PUSHB` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3348-3351. |
+| [fnt_NPUSHB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-npushb-621603/) | function | 3356–3359 | `fnt_NPUSHB` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_PUSHW](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-pushw-51497a/) | function | 3364–3367 | `fnt_PUSHW` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3364-3367. |
+| [fnt_NPUSHW](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-npushw-a97267/) | function | 3372–3375 | `fnt_NPUSHW` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_WS](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ws-137e4b/) | function | 3380–3391 | `fnt_WS` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3380-3391. |
+| [fnt_RS](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rs-f1d9f8/) | function | 3396–3403 | `fnt_RS` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3396-3403. |
+| [fnt_WCVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-wcvt-49168c/) | function | 3408–3422 | Write Control Value Table from outLine, assumes the value comes form the outline |
+| [fnt_WCVTFOD](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-wcvtfod-7a228e/) | function | 3427–3437 | Write Control Value Table From Original Domain, assumes the value comes from the original… |
+| [fnt_RCVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rcvt-c695e0/) | function | 3444–3450 | Read Control Value |
+| [fnt_RC](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rc-946adf/) | function | 3455–3470 | Read |
+| [fnt_WC](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-wc-4f832a/) | function | 3475–3495 | Write |
+| [fnt_MD](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-md-a53fba/) | function | 3501–3515 | Measure |
+| [fnt_MPPEM](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mppem-1dcdb9/) | function | 3520–3531 | Measure Pixels Per |
+| [fnt_MPS](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mps-a2f091/) | function | 3536–3539 | Measure Point |
+| [fnt_GETINFO](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getinfo-e0d3f2/) | function | 3547–3560 | Get Miscellaneous info: version number, rotated, stretched &lt;6&gt; Version number is 8 |
+| [fnt_FLIPON](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-flipon-c55e21/) | function | 3565–3568 | `fnt_FLIPON` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_FLIPOFF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-flipoff-8115b4/) | function | 3573–3576 | `fnt_FLIPOFF` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_DEBUG](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-debug-13103a/) | function | 3583–3624 | `fnt_DEBUG` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3636-3639. |
+| [fnt_DEBUG](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-debug-13103a/) | function | 3628–3631 | `fnt_DEBUG` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3636-3639. |
+| [fnt_DEBUG](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-debug-13103a/) | function | 3636–3639 | `fnt_DEBUG` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3636-3639. |
+| [fnt_BinaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-binaryoperand-a15b2d/) | function | 3649–3712 | Implements every two-argument instruction of the TrueType interpreter (comparisons,… |
+| [fnt_UnaryOperand](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-unaryoperand-1f4c91/) | function | 3715–3755 | Implements the single-argument TrueType instructions (ODD, EVEN, NOT, ABS, NEG, CEILING… |
+| [fnt_SkipPushCrap](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-skippushcrap-c055a7/) | function | 3768–3795 | Internal function for fnt_IF (), and fnt_FDEF |
+| [fnt_IF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-if-587cf7/) | function | 3801–3829 | `fnt_IF` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3801-3829. |
+| [fnt_ELSE](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-else-568d62/) | function | 3835–3854 | ELSE for the |
+| [fnt_EIF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-eif-fb4421/) | function | 3859–3861 | `fnt_EIF` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3859-3861. |
+| [fnt_JMPR](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-jmpr-bfd8e2/) | function | 3866–3873 | `fnt_JMPR` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3866-3873. |
+| [fnt_JROT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-jrot-1a3921/) | function | 3878–3894 | Jump Relative On |
+| [fnt_JROF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-jrof-788b9c/) | function | 3899–3915 | Jump Relative On |
+| [fnt_ROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-round-a3e6ab/) | function | 3920–3931 | `fnt_ROUND` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 3920-3931. |
+| [fnt_NROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nround-d8a305/) | function | 3936–3946 | `fnt_NROUND` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_CheckSingleWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-checksinglewidth-79a0b2/) | function | 3951–3977 | An internal function used by MIRP an |
+| [fnt_MDRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mdrp-ae0649/) | function | 3983–4052 | Move Direct Relative |
+| [fnt_MIRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mirp-84cc11/) | function | 4058–4138 | `fnt_MIRP` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 4058-4138. |
+| [fnt_CALL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-call-b08762/) | function | 4144–4161 | CALL a |
+| [fnt_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-fdef-bd3471/) | function | 4166–4188 | Function |
+| [fnt_LOOPCALL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-loopcall-f349cd/) | function | 4193–4217 | LOOP while CALLing a |
+| [fnt_FindIDef](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-findidef-9d5ded/) | function | 4222–4231 | This guy returns the index of the given opCode, or 0 if not found |
+| [fnt_IDefPatch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-idefpatch-654518/) | function | 4238–4253 | This guy gets called for opCodes that has been patch by the font's IDEF &lt;4&gt; or if they… |
+| [fnt_IDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-idef-d929a8/) | function | 4258–4279 | Instruction DEFinition |
+| [fnt_UTP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-utp-884248/) | function | 4284–4297 | `fnt_UTP` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 4284-4297. |
+| [fnt_SDB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sdb-5f91b5/) | function | 4302–4305 | `fnt_SDB` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 4302-4305. |
+| [fnt_SDS](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sds-ce2e34/) | function | 4310–4313 | Set Delta |
+| [fnt_DeltaEngine](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltaengine-b1408b/) | function | 4318–4375 | DeltaEngine, internal support |
+| [fnt_DELTAP1](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltap1-207ce1/) | function | 4382–4386 | `fnt_DELTAP1` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_DELTAP2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltap2-0b0ccd/) | function | 4391–4395 | `fnt_DELTAP2` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_DELTAP3](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltap3-505cd2/) | function | 4400–4404 | `fnt_DELTAP3` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_DELTAC1](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltac1-24dbbe/) | function | 4409–4413 | `fnt_DELTAC1` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_DELTAC2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltac2-63185a/) | function | 4418–4422 | `fnt_DELTAC2` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+| [fnt_DELTAC3](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltac3-77d309/) | function | 4427–4431 | `fnt_DELTAC3` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines… |
+
+## Macros (45)
+
+| Macro | Line | Definition |
+| --- | --- | --- |
+| [PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-push-50461e/) | 738 | #define PUSH(p, x) |
+| [PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-push-50461e/) | 746 | #define PUSH(p, x) |
+| [POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-pop-c04a10/) | 748 | #define POP(p) |
+| [BOOLEANPUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-booleanpush-a83d7a/) | 753 | #define BOOLEANPUSH(p, x) |
+| [BOOLEANPUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-booleanpush-a83d7a/) | 755 | #define BOOLEANPUSH(p, x) |
+| [MAX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-max-b414b7/) | 758 | #define MAX(a, b) |
+| [DebugOutput](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-debugoutput-52dfdb/) | 784 | #define DebugOutput(flags, lpszFmt, iLevel, sz, int) |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | 898 | #define CHECK_POP(s) |
+| [CHECK_PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525/) | 899 | #define CHECK_PUSH(s, v) |
+| [CHECK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-range-06b28e/) | 931 | #define CHECK_RANGE(a, b, c) |
+| [CHECK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-assertion-84e9c5/) | 932 | #define CHECK_ASSERTION(a) |
+| [CHECK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-cvt-05e21a/) | 933 | #define CHECK_CVT(b) |
+| [CHECK_POINT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-point-32f42e/) | 934 | #define CHECK_POINT(b, c) |
+| [CHECK_CONTOUR](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-contour-4a6aba/) | 935 | #define CHECK_CONTOUR(b, c) |
+| [CHECK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-fdef-f0d2e1/) | 936 | #define CHECK_FDEF(b) |
+| [CHECK_PROGRAM](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-program-bafc57/) | 937 | #define CHECK_PROGRAM(a) |
+| [CHECK_ELEMENT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-element-8e309d/) | 938 | #define CHECK_ELEMENT(b) |
+| [CHECK_ELEMENTPTR](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-elementptr-fe540a/) | 939 | #define CHECK_ELEMENTPTR(b) |
+| [CHECK_STORAGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-storage-64b69b/) | 940 | #define CHECK_STORAGE(b) |
+| [CHECK_STACK](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-stack-88e04b/) | 941 | #define CHECK_STACK() |
+| [CHECK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-range-06b28e/) | 944 | #define CHECK_RANGE(a, b, c) |
+| [CHECK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-assertion-84e9c5/) | 945 | #define CHECK_ASSERTION(a) |
+| [CHECK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-cvt-05e21a/) | 946 | #define CHECK_CVT(b) |
+| [CHECK_POINT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-point-32f42e/) | 947 | #define CHECK_POINT(b, c) |
+| [CHECK_CONTOUR](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-contour-4a6aba/) | 948 | #define CHECK_CONTOUR(b, c) |
+| [CHECK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-fdef-f0d2e1/) | 949 | #define CHECK_FDEF(b) |
+| [CHECK_PROGRAM](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-program-bafc57/) | 950 | #define CHECK_PROGRAM(a) |
+| [CHECK_ELEMENT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-element-8e309d/) | 951 | #define CHECK_ELEMENT(b) |
+| [CHECK_ELEMENTPTR](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-elementptr-fe540a/) | 952 | #define CHECK_ELEMENTPTR(b) |
+| [CHECK_STORAGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-storage-64b69b/) | 953 | #define CHECK_STORAGE(b) |
+| [CHECK_STACK](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-stack-88e04b/) | 954 | #define CHECK_STACK() |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | 955 | #define CHECK_POP(s) |
+| [CHECK_PUSH](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-push-6f6525/) | 956 | #define CHECK_PUSH(s, v) |
+| [GETBYTE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-getbyte-5c63b3/) | 959 | #define GETBYTE(ptr) |
+| [MABS](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mabs-ec99d2/) | 960 | #define MABS(x) |
+| [BIT0](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit0-84b1f4/) | 962 | #define BIT0(t) |
+| [BIT1](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit1-c73789/) | 963 | #define BIT1(t) |
+| [BIT2](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit2-01f9fb/) | 964 | #define BIT2(t) |
+| [BIT3](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit3-62c83e/) | 965 | #define BIT3(t) |
+| [BIT4](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit4-530caf/) | 966 | #define BIT4(t) |
+| [BIT5](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit5-58af71/) | 967 | #define BIT5(t) |
+| [BIT6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit6-c1e55b/) | 968 | #define BIT6(t) |
+| [BIT7](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit7-290c46/) | 969 | #define BIT7(t) |
+| [bitcount](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bitcount-fcbdcc/) | 1074 | #define bitcount(a, count) |
+| [fnt_NextPt1](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fnt-nextpt1-5dded8/) | 2527 | #define fnt_NextPt1(pt) |
+
+## Types (1)
+
+| Type | Kind | Line |
+| --- | --- | --- |
+| [PARM_CHECKER](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-parm-checker-b27d2b/) | type alias | 762 |
+
+## Globals and constants (7)
+
+| Symbol | Kind | Line | Declaration |
+| --- | --- | --- | --- |
+| [LocalGS](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | global variable | 382 | fnt_LocalGraphicStateType LocalGS |
+| [function](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | global variable | 384 | FntFunc function [MAXBYTE_INSTRUCTIONS] |
+| [szfunction](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | global variable | 438 | char *szfunction [MAXBYTE_INSTRUCTIONS] |
+| [fTrace](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | global variable | 777 | int fTrace |
+| [iLevel](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | global variable | 778 | int iLevel |
+| [Checker](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | global variable | 901 | PARM_CHECKER Checker |
+| [Checker_full](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | global variable | 916 | PARM_CHECKER Checker_full |
+
+## External declarations (33)
+
+| Symbol | Line | Signature |
+| --- | --- | --- |
+| [fnt_WLSB](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 262 | void fnt_WLSB (void) |
+| [fnt_POP](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 267 | void fnt_POP (void) |
+| [fnt_DDT](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 310 | void fnt_DDT (int8 c, int32 n) |
+| [fnt_PUSHB1](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 344 | void fnt_PUSHB1 (void) |
+| [fnt_PUSHB2](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 345 | void fnt_PUSHB2 (void) |
+| [fnt_PUSHB3](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 346 | void fnt_PUSHB3 (void) |
+| [fnt_PUSHB4](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 347 | void fnt_PUSHB4 (void) |
+| [fnt_PUSHB5](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 348 | void fnt_PUSHB5 (void) |
+| [fnt_PUSHB6](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 349 | void fnt_PUSHB6 (void) |
+| [fnt_PUSHB7](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 350 | void fnt_PUSHB7 (void) |
+| [fnt_PUSHB8](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 351 | void fnt_PUSHB8 (void) |
+| [fnt_PUSHW1](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 352 | void fnt_PUSHW1 (void) |
+| [fnt_PUSHW2](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 353 | void fnt_PUSHW2 (void) |
+| [fnt_PUSHW3](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 354 | void fnt_PUSHW3 (void) |
+| [fnt_PUSHW4](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 355 | void fnt_PUSHW4 (void) |
+| [fnt_PUSHW5](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 356 | void fnt_PUSHW5 (void) |
+| [fnt_PUSHW6](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 357 | void fnt_PUSHW6 (void) |
+| [fnt_PUSHW7](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 358 | void fnt_PUSHW7 (void) |
+| [fnt_PUSHW8](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 359 | void fnt_PUSHW8 (void) |
+| [fnt_LT](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 361 | void fnt_LT (void) |
+| [fnt_LTEQ](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 362 | void fnt_LTEQ (void) |
+| [fnt_GT](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 363 | void fnt_GT (void) |
+| [fnt_GTEQ](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 364 | void fnt_GTEQ (void) |
+| [fnt_EQ](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 365 | void fnt_EQ (void) |
+| [fnt_NEQ](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 366 | void fnt_NEQ (void) |
+| [fnt_AND](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 367 | void fnt_AND (void) |
+| [fnt_OR](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 368 | void fnt_OR (void) |
+| [fnt_ADD](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 369 | void fnt_ADD (void) |
+| [fnt_SUB](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 370 | void fnt_SUB (void) |
+| [fnt_DIV](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 371 | void fnt_DIV (void) |
+| [fnt_MUL](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 372 | void fnt_MUL (void) |
+| [fnt_MAX](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 373 | void fnt_MAX (void) |
+| [fnt_MIN](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) | 374 | void fnt_MIN (void) |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

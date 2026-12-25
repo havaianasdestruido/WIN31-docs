@@ -1,0 +1,114 @@
+---
+title: "Scale_() · FD_POLY.C"
+description: "Scale_ (void Scale_ (POINTFX _based (sBuf) *ppte, F26Dot6…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C, lines 68-93. `Scale_` is a function defined in"
+keywords: ["Scale_", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/scale-17ad1c"
+sidebar_label: "Scale_"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"Scale_() · FD_POLY.C\", \"description\": \"Scale_ (void Scale_ (POINTFX _based (sBuf) *ppte, F26Dot6…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C, lines 68-93. `Scale_` is a function defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-17ad1c\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Scale_\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Scale_\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-17ad1c\"}]}]}'}} />
+</Head>
+
+# Scale_
+
+`Scale_` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C`, lines 68-93. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_POLY.C#L68) |
+| Lines | 68–93 (26 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+
+## Signature
+
+```c
+void Scale_ (POINTFX _based (sBuf) *ppte, F26Dot6 x, F26Dot6 y)
+```
+
+
+## Full definition
+
+```c
+void Scale_ (POINTFX _based (sBuf) *ppte, F26Dot6 x, F26Dot6 y)
+{
+#if defined (IN_ASM) && !defined (M_I386)
+  _asm  {
+        sub     ax, xLsb2Org              // (ox - xLsb2Org)
+        sub     dx, yLsb2Org              // (oy - yLsb2Org)
+
+        mov     es, sBuf
+
+        mov     cx, ax
+        shl     ax, 10
+        sar     cx, 6
+        mov     word ptr es:[bx+0], ax    //ppte->x
+        mov     word ptr es:[bx+2], cx    //ppte->x
+
+        mov     ax, dx
+        shl     ax, 10
+        sar     dx, 6
+        mov     word ptr es:[bx+4], ax    //ppte->y
+        mov     word ptr es:[bx+6], dx    //ppte->y
+  }
+#else
+  ppte->x = (Fixed) (x - xLsb2Org) << 10;
+  ppte->y = (Fixed) (y - yLsb2Org) << 10;
+#endif
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `_based (sBuf) *ppte` | `POINTFX` | `POINTFX` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `x` | `F26Dot6` | `F26Dot6` — assigned a new value at line 90. |
+| 3 | `y` | `F26Dot6` | `F26Dot6` — assigned a new value at line 91. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FD_POLY.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-poly-020255/) — the file page lists all 5 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [Scale_o](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-o-aee81e/) — line 30
+- [Scale_None](/WIN31-docs/ref/win31-core-gdi-truetype-src/scale-none-94b0dc/) — line 95
+- [FillPolygon](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillpolygon-a9d3d0/) — line 101
+- [FillPolygon2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillpolygon2-5f1be6/) — line 227

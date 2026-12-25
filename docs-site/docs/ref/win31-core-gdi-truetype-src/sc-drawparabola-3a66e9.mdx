@@ -1,0 +1,109 @@
+---
+title: "@sc_DrawParabola() · SCP.ASM"
+description: "@sc_DrawParabola (@sc_DrawParabola proc _near PASCAL PUBLIC) in WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM, lines 79-102. `@sc_DrawParabola` is a public assembly"
+keywords: ["@sc_DrawParabola", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sc-drawparabola-3a66e9"
+sidebar_label: "@sc_DrawParabola"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"@sc_DrawParabola() · SCP.ASM\", \"description\": \"@sc_DrawParabola (@sc_DrawParabola proc _near PASCAL PUBLIC) in WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM, lines 79-102. `@sc_DrawParabola` is a public assembly\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola-3a66e9\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"@sc_DrawParabola\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"@sc_DrawParabola\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola-3a66e9\"}]}]}'}} />
+</Head>
+
+# @sc_DrawParabola
+
+`@sc_DrawParabola` is a  public assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM`, lines 79-102. It calls `@sc_DrawParabola32`, `@sc_DrawParabola16` (2 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SCP.ASM#L79) |
+| Lines | 79–102 (24 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+@sc_DrawParabola proc _near PASCAL PUBLIC
+```
+
+
+## Full definition
+
+```nasm
+@sc_DrawParabola proc _near PASCAL PUBLIC 
+
+	push	ds
+	pop	es			;set ES and DS to be same
+	cld				;set proper direction flag
+
+; set up a far return frame.
+
+	pop	cx			;get the return address
+	push	cs
+	push	cx			;put far return address on stack.
+
+; based on the type of the processor jump to appropriate code.
+
+
+	cmp	IsNot386,0		;extern flag
+	jnz	Slow286			;have to use 286 code
+
+	jmp	@sc_DrawParabola32	;use 32 bit code
+
+Slow286:
+	jmp	@sc_DrawParabola16	;use 16 bit code.
+
+@sc_DrawParabola endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [@sc_DrawParabola32](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola32-2c44fd/) | assembly jump | 97 | confirmed |
+| [@sc_DrawParabola16](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola16-69dc0f/) | assembly jump | 100 | confirmed |
+
+## Related
+
+- [Everything in SCP.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/scp-a44658/) — the file page lists all 3 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sc_DrawParabola32](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola32-2c44fd/) — line 232
+- [@sc_DrawParabola16](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-drawparabola16-69dc0f/) — line 565

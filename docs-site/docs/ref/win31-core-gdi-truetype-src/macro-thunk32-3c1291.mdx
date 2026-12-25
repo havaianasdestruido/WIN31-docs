@@ -1,0 +1,113 @@
+---
+title: "Thunk32() · FD_THK.INC"
+description: "Thunk32 (Thunk32 MACRO Function, ArgsList, loc_def) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_THK.INC, lines 272-294. Thunk32 32 bit code part of a thunk The 32 bit"
+keywords: ["Thunk32", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-thunk32-3c1291"
+sidebar_label: "Thunk32"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"Thunk32() · FD_THK.INC\", \"description\": \"Thunk32 (Thunk32 MACRO Function, ArgsList, loc_def) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_THK.INC, lines 272-294. Thunk32 32 bit code part of a thunk The 32 bit\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-thunk32-3c1291\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Thunk32\", \"codeSampleType\": \"assembly macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Thunk32\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-thunk32-3c1291\"}]}]}'}} />
+</Head>
+
+# Thunk32
+
+Thunk32 32 bit code part of a thunk The 32 bit part of the thunk, create a new stack frame then copies the parameters from the original caller stack frame to the new stack frame making required adjust
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_THK.INC](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_THK.INC#L272) |
+| Lines | 272–294 (23 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly macro |
+| Linkage | macro |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+Thunk32 MACRO Function, ArgsList, loc_def
+```
+
+
+Macro parameters: `Function`, `ArgsList`, `loc_def`.
+
+## Full definition
+
+```nasm
+Thunk32 macro Function,ArgsList,loc_def
+
+ife loc_def
+
+EXTRN	&Function&32:near
+
+endif
+
+&Function&_T:
+
+; Get a 0:32 stack
+
+; Compute the caller stack Frame
+
+        BuildFlatStack                      ; [esp] originel ss:esp
+
+        &Function&Frame = 0                 ; Compute the caller stack space
+
+        IRP     NbArgs,<ArgsList>
+
+        &Function&Frame = &Function&Frame+LENGTH_&&NbArgs
+
+        endm
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `Function` | `—` | `argument` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `ArgsList` | `—` | `argument` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 3 | `loc_def` | `—` | `argument` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+Documented return: none. Quoted from the source comment block.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- Source comment block: registers preserved not stated, destroyed `none`.
+- Linkage/entry notes from the source comment block: Function Function to call. ArgsList List of args for this function loc_def Set to 1 if the function is defined in the thunk source
+- History recorded in the source comment block: Monday Oct 30, 1989 19:23:00 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FD_THK.INC](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-thk-dc93b4/) — the file page lists all 2 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [Function](/WIN31-docs/ref/win31-core-gdi-truetype-src/function-5482bb/) — line 348

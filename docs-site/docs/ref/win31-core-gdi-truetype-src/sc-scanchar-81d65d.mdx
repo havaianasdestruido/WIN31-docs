@@ -1,0 +1,337 @@
+---
+title: "sc_ScanChar() · SC.C"
+description: "sc_ScanChar (int FAR sc_ScanChar (sc_CharDataType *glyphPtr, s…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 161-380. Returns the bitmap This is the top level"
+keywords: ["sc_ScanChar", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d"
+sidebar_label: "sc_ScanChar"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sc_ScanChar() · SC.C\", \"description\": \"sc_ScanChar (int FAR sc_ScanChar (sc_CharDataType *glyphPtr, s…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 161-380. Returns the bitmap This is the top level\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sc_ScanChar\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sc_ScanChar\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d\"}]}]}'}} />
+</Head>
+
+# sc_ScanChar
+
+Returns the bitmap This is the top level call to the scan converter.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L161) |
+| Lines | 161–380 (220 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+int FAR sc_ScanChar (sc_CharDataType *glyphPtr, sc_GlobalData *scPtr, sc_BitMapData *bbox, int16 lowBand, int16 highBand, int32 scanKind)
+```
+
+
+## Full definition
+
+```c
+int FAR sc_ScanChar (sc_CharDataType *glyphPtr, sc_GlobalData *scPtr, sc_BitMapData *bbox,
+int16 lowBand, int16 highBand, int32 scanKind)
+{
+  register F26Dot6 *x = glyphPtr->x;
+  register F26Dot6 *y = glyphPtr->y;
+  register ArrayIndex i, endPt, nextPt;
+  register uint8 *onCurve = glyphPtr->onCurve;
+  ArrayIndex startPt, j;
+  LoopCount ctr;
+  sc_GlobalData * p;
+  F26Dot6 * xp, *yp, *x0p, *y0p;
+  register F26Dot6 xx, yy, xx0, yy0;
+  int   quit;
+  unsigned vecCount;
+
+/*---------------------------------------------------------------------------------
+** For the PC, we will exclude all banding specific code. We will still include
+** the banding code for the Mac and other platforms.
+**--------------------------------------------------------------------------------*/
+
+#ifdef PC_OS
+
+  bbox->yBase = sc_lineInit (bbox->yLines, bbox->yBase, bbox->bounds.yMax - bbox->bounds.yMin, bbox->nYchanges, bbox->bounds.yMin);
+  if (scanKind)
+    bbox->xBase = sc_lineInit (bbox->xLines, bbox->xBase, bbox->bounds.xMax - bbox->bounds.xMin, bbox->nXchanges, bbox->bounds.xMin);
+
+#else
+
+  if (scanKind)
+  {
+    bbox->xBase = sc_lineInit (bbox->xLines, bbox->xBase, bbox->bounds.xMax - bbox->bounds.xMin, bbox->nXchanges, bbox->bounds.xMin);
+    bbox->yBase = sc_lineInit (bbox->yLines, bbox->yBase, bbox->bounds.yMax - bbox->bounds.yMin, bbox->nYchanges, bbox->bounds.yMin);
+  }
+  else
+    bbox->yBase = sc_lineInit (bbox->yLines, bbox->yBase, highBand - lowBand, bbox->nYchanges, lowBand);
+
+#endif
+/*--------------------------------------------------------------------------------- */
+/* at this time set up yBase, xBase, marktype, wideX and wideY in static  */
+/* varialbles. This will save us from passing these parameters to sc_mark */
+/*--------------------------------------------------------------------------------- */
+
+  yBase = bbox->yBase ;
+  xBase = bbox->xBase ;
+  marktype = (scanKind > 0) ? DO_STUBS : 0 ; /* just a boolean value */
+
+#ifdef IN_ASM
+  wideX = (bbox->nXchanges + 1) << 1;           /* premultiply by two for word access */
+  wideY = (bbox->nYchanges + 1) << 1;           /* premultiply by two for word access */
+#else
+  wideX = bbox->nXchanges + 1 ;
+  wideY = bbox->nYchanges + 1   ;
+#endif
+/*--------------------------------------------------------------------------------- */
+
+  lowRowP = bbox->yBase + lowBand;
+  highRowP = bbox->yBase + highBand - 1;
+
+  if (glyphPtr->nc == 0)
+    return NO_ERR;
+  p = scPtr;
+  for (ctr = 0; ctr < glyphPtr->nc; ctr++)
+  {
+    x0p = xp = p->xPoints;
+    y0p = yp = p->yPoints;
+    startPt = i = glyphPtr->sp[ctr];
+    endPt = glyphPtr->ep[ctr];
+
+    if (startPt == endPt) 
+      continue;
+    quit = 0;
+    vecCount = 1;
+    if (onCurve[i] & ONCURVE) 
+    {
+      *xp++ = xx = x[i];
+      *yp++ = yy = y[i++];
+    } 
+    else 
+    {
+      if (onCurve[endPt] & ONCURVE) 
+      {
+    startPt = endPt--;
+    *xp++ = xx = x[startPt];
+    *yp++ = yy = y[startPt];
+      } 
+      else 
+      {
+        *xp++ = xx = (F26Dot6) (((long) x[i] + x[endPt] + 1) >> 1);
+        *yp++ = yy = (F26Dot6) (((long) y[i] + y[endPt] + 1) >> 1);
+    goto Offcurve;
+      }
+    }
+    while (true) 
+    {
+      while (onCurve[i] & ONCURVE)
+      {
+    if (++vecCount > MAXVECTORS)
+    { /*Ran out of local memory. Consume data and continue. */
+      if (!sc_mark (x0p, y0p, x0p+1, y0p+1, yp-1))
+         return SCAN_ERR;
+
+      x0p = p->xPoints + 2;           /* save data in points 0 and 1 for final */
+      y0p = p->yPoints + 2;
+      *x0p++ = * (xp - 2);                       /* save last vector to be future previous vector */
+      *x0p++ = * (xp - 1);
+      *y0p++ = * (yp - 2);
+      *y0p++ = * (yp - 1);
+      xp = x0p;                                       /* start next processing with last vector */
+      x0p = p->xPoints + 2;
+      yp = y0p;
+      y0p = p->yPoints + 2;
+      vecCount = 5;
+    }
+    *xp++ = xx = x[i];
+    *yp++ = yy = y[i];
+    if (quit) 
+    {
+      goto sc_exit;
+    } 
+    else 
+    {
+      i = i == endPt ? quit = 1, startPt : i + 1;
+    }
+      }
+
+      do 
+      {
+Offcurve:               
+    xx0 = xx;
+    yy0 = yy;
+/* nextPt = (j = i) + 1; */
+    j = i;
+    nextPt = i == endPt ? quit = 1, startPt : i + 1;
+    if (onCurve[nextPt] & ONCURVE) 
+    {
+      xx = x[nextPt];
+      yy = y[nextPt];
+      i = nextPt;
+    } 
+    else 
+    {
+          xx = (F26Dot6) (((long) x[i] + x[nextPt] + 1) >> 1);
+          yy = (F26Dot6) (((long) y[i] + y[nextPt] + 1) >> 1);
+    }
+    if (sc_DrawParabola (xx0, yy0, x[j], y[j], xx, yy, &xp, &yp, &vecCount, -1))
+    { /* not enough room to create parabola vectors  */
+      if (!sc_mark (x0p, y0p, x0p+1, y0p+1, yp-1))
+         return SCAN_ERR;
+
+      x0p = p->xPoints + 2;
+      y0p = p->yPoints + 2;
+      *x0p++ = * (xp - 2);
+      *x0p++ = * (xp - 1);
+      *y0p++ = * (yp - 2);
+      *y0p++ = * (yp - 1);
+      xp = x0p;
+      x0p = p->xPoints + 2;
+      yp = y0p;
+      y0p = p->yPoints + 2;
+      vecCount = 5;
+/* recaptured some memory, try again, if still wont work, MAXVEC is too small */
+      if (sc_DrawParabola (xx0, yy0, x[j], y[j], xx, yy, &xp, &yp, &vecCount, -1)) 
+        return SCAN_ERR;
+    }
+    if (quit) 
+    {
+      goto sc_exit;
+    } 
+    else 
+    {
+      i = i == endPt ? quit = 1, startPt : i + 1;
+    }
+      } while (! (onCurve[i] & ONCURVE));
+
+    }
+sc_exit:
+
+    if (!sc_mark (x0p, y0p, x0p+1, y0p+1, yp-1))
+       return SCAN_ERR;
+    if (!sc_mark (xp-2, yp-2, p->xPoints, p->yPoints, p->yPoints+1))
+       return SCAN_ERR;
+  }
+
+  sortRows (bbox, lowRowP, highRowP);
+  if (scanKind) 
+    sortCols (bbox);
+
+/* Take care of problem of very small thin glyphs - always fill at least one pixel
+   Should this only be turned on if dropout control ?? 
+ */
+  if (highRowP < lowRowP)
+  {
+    register int16 *p = *lowRowP;
+    register int16 *s = p + bbox->nYchanges + 1;
+    ++ * p; 
+    * (p + *p) = bbox->bounds.xMin;
+    ++ * s; 
+    * (s - *s) = bbox->bounds.xMax == bbox->bounds.xMin ? bbox->bounds.xMin + 1 : bbox->bounds.xMax;
+    highBand = lowBand + 1;
+  }
+  else if (bbox->bounds.xMin == bbox->bounds.xMax)
+  {
+    register int16 *p;
+    register int16 inc = bbox->nYchanges;
+    for (p = *lowRowP; p <= *highRowP; p += inc + 1)
+    {
+      *p = 1;
+      * (p + inc) = bbox->bounds.xMin + 1;
+      * (++p) = bbox->bounds.xMin;
+      * (p + inc) = 1;
+    }
+  }
+
+  sc_wnNrowFill (lowBand, highBand - lowBand , bbox);
+
+  if (scanKind)
+    sc_orSomeBits (bbox, scanKind);
+
+  return NO_ERR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*glyphPtr` | `sc_CharDataType` | `sc_CharDataType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*scPtr` | `sc_GlobalData` | `sc_GlobalData` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 3 | `*bbox` | `sc_BitMapData` | `sc_BitMapData` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 4 | `lowBand` | `int16` | `int16` — passed as argument 3 of `sc_lineInit()` at line 195; passed as argument 1 of `sc_wnNrowFill()` at line 374. |
+| 5 | `highBand` | `int16` | `int16` — passed as argument 3 of `sc_lineInit()` at line 195; passed as argument 2 of `sc_wnNrowFill()` at line 374; assigned a new value at line 359. |
+| 6 | `scanKind` | `int32` | `int32` — passed as argument 1 of `if()` at line 184; passed as argument 1 of `if()` at line 189; passed as argument 1 of `if()` at line 345; passed as argument 1 of `if()` at line 376. |
+
+### Returns
+
+Returns at 7 points: `NO_ERR`, `SCAN_ERR`.
+
+### Side effects
+
+- Modifies module-level state: `yBase`, `xBase`, `marktype`, `wideX`, `wideY`, `lowRowP`, `highRowP`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [sc_lineInit](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-lineinit-3310f7/) | direct call | 183 | confirmed |
+| [sc_lineInit](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-lineinit-3310f7/) | direct call | 185 | confirmed |
+| [sc_lineInit](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-lineinit-3310f7/) | direct call | 191 | confirmed |
+| [sc_lineInit](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-lineinit-3310f7/) | direct call | 192 | confirmed |
+| [sc_lineInit](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-lineinit-3310f7/) | direct call | 195 | confirmed |
+| [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) | direct call | 259 | confirmed |
+| sc_DrawParabola _(outside the documented scope of this build)_ | direct call | 305 | confirmed |
+| [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) | direct call | 307 | confirmed |
+| sc_DrawParabola _(outside the documented scope of this build)_ | direct call | 322 | confirmed |
+| [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) | direct call | 338 | confirmed |
+| [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) | direct call | 340 | confirmed |
+| [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) | direct call | 344 | confirmed |
+| [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) | direct call | 346 | confirmed |
+| [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) | direct call | 374 | confirmed |
+| [sc_orSomeBits](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-orsomebits-158e62/) | direct call | 377 | confirmed |
+
+## Related
+
+- [Everything in SC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) — the file page lists all 22 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) — line 620
+- [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) — line 662
+- [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) — line 679
+- [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) — line 770
+- [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) — line 1179
+- [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) — line 1206
+- [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) — line 1233
+- [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) — line 1260
+- [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) — line 1287
+- [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) — line 1322
+- [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) — line 1357
+- [DDA_4_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-y-b6c7eb/) — line 1391
+- …and 9 more symbols in the same file.

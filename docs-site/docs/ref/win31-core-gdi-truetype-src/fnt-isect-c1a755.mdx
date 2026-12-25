@@ -1,0 +1,208 @@
+---
+title: "fnt_ISECT() · FNT.C"
+description: "fnt_ISECT (PRIVATE void fnt_ISECT ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 2045-2120. fnt_ISECT () Computes the intersection of two lines without"
+keywords: ["fnt_ISECT", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755"
+sidebar_label: "fnt_ISECT"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_ISECT() · FNT.C\", \"description\": \"fnt_ISECT (PRIVATE void fnt_ISECT ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 2045-2120. fnt_ISECT () Computes the intersection of two lines without\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_ISECT\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_ISECT\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755\"}]}]}'}} />
+</Head>
+
+# fnt_ISECT
+
+fnt_ISECT () Computes the intersection of two lines without using floating point!!
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2045) |
+| Lines | 2045–2120 (76 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:254 |
+
+## Signature
+
+```c
+PRIVATE void fnt_ISECT ()
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_ISECT ()
+  {
+    register F26Dot6 N, D;
+    register ArrayIndex arg1, arg2;
+    F26Dot6 Bx, By, Ax, Ay;
+    F26Dot6 dBx, dBy, dAx, dAy;
+
+    {
+      register fnt_ElementType*element = LocalGS.CE0;
+      register F26Dot6*stack = LocalGS.stackPointer;
+
+      arg2 = (ArrayIndex)CHECK_POP (stack); /* get one line */
+      arg1 = (ArrayIndex)CHECK_POP (stack);
+      dAx = element->x[arg2] - (Ax = element->x[arg1]);
+      dAy = element->y[arg2] - (Ay = element->y[arg1]);
+
+      element = LocalGS.CE1;
+      arg2 = (ArrayIndex)CHECK_POP (stack); /* get the other line */
+      arg1 = (ArrayIndex)CHECK_POP (stack);
+      dBx = element->x[arg2] - (Bx = element->x[arg1]);
+      dBy = element->y[arg2] - (By = element->y[arg1]);
+
+      arg1 = (ArrayIndex)CHECK_POP (stack); /* get the point number */
+      LocalGS.stackPointer = stack;
+    }
+    LocalGS.CE2->f[arg1] |= XMOVED | YMOVED;
+    {
+      register F26Dot6*elementx = LocalGS.CE2->x;
+      register F26Dot6*elementy = LocalGS.CE2->y;
+      if (dAy == 0) 
+      {
+	if (dBx == 0) 
+	{
+	  elementx[arg1] = Bx;
+	  elementy[arg1] = Ay;
+	  return;
+	}
+	N = By - Ay;
+	D = -dBy;
+      } 
+      else if (dAx == 0) 
+      {
+	if (dBy == 0) 
+	{
+	  elementx[arg1] = Ax;
+	  elementy[arg1] = By;
+	  return;
+	}
+	N = Bx - Ax;
+	D = -dBx;
+      } 
+      else if (MABS (dAx) >= MABS (dAy))
+      {
+/* To prevent out of range problems divide both N and D with the max */
+        N = (By - Ay) - MulDiv26Dot6 (Bx - Ax, dAy, dAx);
+        D = MulDiv26Dot6 (dBx, dAy, dAx) - dBy;
+      } 
+      else 
+      {
+        N = MulDiv26Dot6 (By - Ay, dAx, dAy) - (Bx - Ax);
+        D = dBx - MulDiv26Dot6 (dBy, dAx, dAy);
+      }
+
+      if (D) 
+      {
+	elementx[arg1] = Bx + (F26Dot6) MulDiv26Dot6 (dBx, N, D);
+	elementy[arg1] = By + (F26Dot6) MulDiv26Dot6 (dBy, N, D);
+      } 
+      else 
+      {
+/* degenerate case: parallell lines, put point in the middle */
+	elementx[arg1] = (Bx + (dBx >> 1) + Ax + (dAx >> 1)) >> 1;
+	elementy[arg1] = (By + (dBy >> 1) + Ay + (dAy >> 1)) >> 1;
+      }
+    }
+  }
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+Returns at 2 points: `void`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+2 references found: 0 confirmed, 2 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L387) | 387 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L517) | 517 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:387
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 387
+{
+  fnt_SVTCA_0, fnt_SVTCA_1, fnt_SPVTCA, fnt_SPVTCA, fnt_SFVTCA, fnt_SFVTCA, fnt_SPVTL, fnt_SPVTL,
+  fnt_SFVTL, fnt_SFVTL, fnt_WPV, fnt_WFV, fnt_RPV, fnt_RFV, fnt_SFVTPV, fnt_ISECT,
+  fnt_SetLocalGraphicState, fnt_SetLocalGraphicState, fnt_SetLocalGraphicState, fnt_SetElementPtr, fnt_SetElementPtr, fnt_SetElementPtr, fnt_SetElementPtr, fnt_SetLocalGraphicState,
+  fnt_SetRoundState, fnt_SetRoundState, fnt_LMD, fnt_ELSE, fnt_JMPR, fnt_LWTCI, fnt_LSWCI, fnt_LSW,
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:517
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 517
+        *function++ = fnt_RFV;
+        *function++ = fnt_SFVTPV;
+        *function++ = fnt_ISECT;
+
+        /***** 0x10 - 0x1f *****/
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 2056 | confirmed |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 2057 | confirmed |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 2062 | confirmed |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 2063 | confirmed |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 2067 | confirmed |
+| [MABS](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mabs-ec99d2/) | macro expansion | 2096 | confirmed |
+| [MulDiv26Dot6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d/) | macro expansion | 2099 | confirmed |
+| [MulDiv26Dot6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d/) | macro expansion | 2100 | confirmed |
+| [MulDiv26Dot6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d/) | macro expansion | 2104 | confirmed |
+| [MulDiv26Dot6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d/) | macro expansion | 2105 | confirmed |
+| [MulDiv26Dot6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d/) | macro expansion | 2110 | confirmed |
+| [MulDiv26Dot6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d/) | macro expansion | 2111 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

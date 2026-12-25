@@ -1,0 +1,112 @@
+---
+title: "VECTORDIV() · FNT.H"
+description: "VECTORDIV (#define VECTORDIV(num, denum)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 59-60. `VECTORDIV` is a function-like macro defined in"
+keywords: ["VECTORDIV", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-vectordiv-15f814"
+sidebar_label: "VECTORDIV"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"VECTORDIV() · FNT.H\", \"description\": \"VECTORDIV (#define VECTORDIV(num, denum)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 59-60. `VECTORDIV` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectordiv-15f814\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"VECTORDIV\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"VECTORDIV\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectordiv-15f814\"}]}]}'}} />
+</Head>
+
+# VECTORDIV
+
+`VECTORDIV` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H`, lines 59-60. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H#L59) |
+| Lines | 59–60 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define VECTORDIV(num, denum)
+```
+
+
+Macro parameters: `num`, `denum`.
+
+## Full definition
+
+```c
+#define VECTORDIV(num,denum)            ShortFracDiv(num,denum)
+#define VECTORMULDIV(a,b,c)             ShortFracMulDiv(a,b,c)
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `num` | `—` | `unspecified type` — passed as argument 1 of `VECTORDIV()` at line 59; passed as argument 1 of `ShortFracDiv()` at line 59. |
+| 2 | `denum` | `—` | `unspecified type` — passed as argument 2 of `VECTORDIV()` at line 59; passed as argument 2 of `ShortFracDiv()` at line 59. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_Super45Round](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-super45round-d9a8e4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1344) | 1344 | macro expansion | confirmed |
+| [fnt_Super45Round](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-super45round-d9a8e4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1354) | 1354 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1344
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1344
+    x += engine;
+    x += pb->threshold - pb->phase;
+    x = (F26Dot6) VECTORDIV (x, pb->period45);
+    x  &= ~ (fnt_pixelSize - 1);
+    x = (F26Dot6) VECTORMUL (x, pb->period45);
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1354
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1354
+    x += engine;
+    x += pb->threshold - pb->phase;
+    x = (F26Dot6) VECTORDIV (x, pb->period45);
+    x  &= ~ (fnt_pixelSize - 1);
+    x = (F26Dot6) VECTORMUL (x, pb->period45);
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-94e60c/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

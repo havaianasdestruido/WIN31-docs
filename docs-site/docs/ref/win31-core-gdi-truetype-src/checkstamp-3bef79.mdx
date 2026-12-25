@@ -1,0 +1,650 @@
+---
+title: "CHECKSTAMP() · FSCALER.C"
+description: "CHECKSTAMP (void CHECKSTAMP (Ptr p)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 157-161. Debug-only guard that verifies the 32-bit stamp word stored"
+keywords: ["CHECKSTAMP", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/checkstamp-3bef79"
+sidebar_label: "CHECKSTAMP"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"CHECKSTAMP() · FSCALER.C\", \"description\": \"CHECKSTAMP (void CHECKSTAMP (Ptr p)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 157-161. Debug-only guard that verifies the 32-bit stamp word stored\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"CHECKSTAMP\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"CHECKSTAMP\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79\"}]}]}'}} />
+</Head>
+
+# CHECKSTAMP
+
+Debug-only guard that verifies the 32-bit stamp word stored immediately before a font-engine pointer, and traps through Debugger() when the stamp is missing or overwritten.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L157) |
+| Lines | 157–161 (5 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifdef DEBUGSTAMP |
+| Parsed by | treesitter |
+| Description | curated (docgen curated) |
+
+## Signature
+
+```c
+void CHECKSTAMP (Ptr p)
+```
+
+
+## Full definition
+
+```c
+  void CHECKSTAMP (Ptr p)
+  {
+    if (* ((int32 *) ((p) - STAMPEXTRA)) != STAMP)
+      Debugger ();
+  }
+```
+
+
+## Description
+
+The function is compiled only when the debug stamping configuration is active; in a retail build `FSCALER.C` defines `CHECKSTAMP(p)` as an empty macro instead, so no code is generated.
+
+It reads the 32-bit value at `p - STAMPEXTRA` and compares it with the constant `STAMP`. `SETSTAMP` is the writer of that word and is called by the allocation sites that hand out the font scaler's memory blocks.
+
+The value is read through an `int32 *` cast of a raw `Ptr`, so callers must only pass pointers that were themselves stamped; there is no range or null check.
+
+Nothing is repaired when the check fails: the routine calls `Debugger()` and then returns, so the corruption is reported but not corrected.
+
+The page records this as **Inferred** where the comment is absent: the file contains no prose around the routine, so the behaviour above is read from the two lines of its body and from the `SETSTAMP` counterpart.
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `p` | `Ptr` | Pointer to a stamped font-scaler structure; the routine looks `STAMPEXTRA` bytes before it. |
+
+### Returns
+
+Nothing; a stamp mismatch traps in the debugger.
+
+### Side effects
+
+- Calls `Debugger()` when the stamp is wrong.
+- Reads free memory immediately before the passed pointer.
+
+### Notes
+
+- Compiled out in retail builds, where `CHECKSTAMP` is an empty macro.
+- Pairs with `SETSTAMP` in the same file.
+
+## Used by
+
+41 references found: 41 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L255) | 255 | direct call | confirmed |
+| [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L256) | 256 | direct call | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L278) | 278 | direct call | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L279) | 279 | direct call | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L280) | 280 | direct call | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L342) | 342 | direct call | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L343) | 343 | direct call | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L344) | 344 | direct call | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L359) | 359 | direct call | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L360) | 360 | direct call | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L467) | 467 | direct call | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L468) | 468 | direct call | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L469) | 469 | direct call | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L470) | 470 | direct call | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L486) | 486 | direct call | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L487) | 487 | direct call | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L488) | 488 | direct call | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L489) | 489 | direct call | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L509) | 509 | direct call | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L510) | 510 | direct call | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L511) | 511 | direct call | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L512) | 512 | direct call | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L558) | 558 | direct call | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L559) | 559 | direct call | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L560) | 560 | direct call | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L561) | 561 | direct call | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L605) | 605 | direct call | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L606) | 606 | direct call | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L607) | 607 | direct call | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L608) | 608 | direct call | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L609) | 609 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L645) | 645 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L646) | 646 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L647) | 647 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L648) | 648 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L649) | 649 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L756) | 756 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L757) | 757 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L758) | 758 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L759) | 759 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L760) | 760 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:255
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 255
+      return VOID_FUNC_PTR_BASE_ERR;
+
+    CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+    CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+    return NO_ERR;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:256
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 256
+
+    CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+    CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+    return NO_ERR;
+}
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:278
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 278
+  SETJUMP (key, error);
+
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:279
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 279
+
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:280
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 280
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+
+  sfnt_DoOffsetTableMap (key);					/* Map offset and length table */
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:342
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 342
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:343
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 343
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+#endif
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:344
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 344
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+#endif
+  return NO_ERR;
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:359
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 359
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+```
+
+
+### Use 10: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:360
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 360
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+
+  SETSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+```
+
+
+### Use 11: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:467
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 467
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+```
+
+
+### Use 12: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:468
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 468
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+```
+
+
+### Use 13: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:469
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 469
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif		
+```
+
+
+### Use 14: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:470
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 470
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif		
+  return NO_ERR;
+```
+
+
+### Use 15: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:486
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 486
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+```
+
+
+### Use 16: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:487
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 487
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+```
+
+
+### Use 17: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:488
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 488
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+```
+
+
+### Use 18: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:489
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 489
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+  SET_STATE (INITIALIZED | NEWSFNT | NEWTRANS);        /* clear all other bits */
+```
+
+
+### Use 19: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:509
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 509
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+```
+
+
+### Use 20: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:510
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 510
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+```
+
+
+<details>
+<summary>21 further use sites</summary>
+
+#### Use 21: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:511
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 511
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+```
+
+
+#### Use 22: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:512
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 512
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+  return NO_ERR;
+```
+
+
+#### Use 23: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:558
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 558
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+```
+
+
+#### Use 24: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:559
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 559
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+```
+
+
+#### Use 25: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:560
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 560
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+```
+
+
+#### Use 26: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:561
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 561
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+/* potentially do delayed pre program execution */
+```
+
+
+#### Use 27: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:605
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 605
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+```
+
+
+#### Use 28: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:606
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 606
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+```
+
+
+#### Use 29: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:607
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 607
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+```
+
+
+#### Use 30: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:608
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 608
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+```
+
+
+#### Use 31: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:609
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 609
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+  return NO_ERR;
+```
+
+
+#### Use 32: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:645
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 645
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+```
+
+
+#### Use 33: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:646
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 646
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+```
+
+
+#### Use 34: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:647
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 647
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+```
+
+
+#### Use 35: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:648
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 648
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+```
+
+
+#### Use 36: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:649
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 649
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+#ifdef USE_OUTLINE_CACHE
+```
+
+
+#### Use 37: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:756
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 756
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+```
+
+
+#### Use 38: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:757
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 757
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+```
+
+
+#### Use 39: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:758
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 758
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+```
+
+
+#### Use 40: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:759
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 759
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+```
+
+
+#### Use 41: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:760
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 760
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+  return NO_ERR;
+```
+
+
+</details>
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [Debugger](/WIN31-docs/ref/win31-core-gdi-truetype-src/debugger-4be5e5/) | direct call | 160 | confirmed |
+
+## Related
+
+- [Everything in FSCALER.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649/) — the file page lists all 18 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) — line 151
+- [dummyReleaseSfntFrag](/WIN31-docs/ref/win31-core-gdi-truetype-src/dummyreleasesfntfrag-4f27ff/) — line 184
+- [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) — line 195
+- [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) — line 230
+- [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) — line 238
+- [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) — line 265
+- [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) — line 350
+- [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) — line 479
+- [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) — line 523
+- [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) — line 548
+- [fs_ContourNoGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contournogridfit-0d746e/) — line 616
+- [fs_ContourGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contourgridfit-a13dbd/) — line 622
+- …and 5 more symbols in the same file.

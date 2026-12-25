@@ -1,0 +1,190 @@
+---
+title: "sfnt_ComputeMapping() · SFNT.C"
+description: "sfnt_ComputeMapping (int sfnt_ComputeMapping (register fsg_SplineKey *…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 651-714."
+keywords: ["sfnt_ComputeMapping", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df"
+sidebar_label: "sfnt_ComputeMapping"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sfnt_ComputeMapping() · SFNT.C\", \"description\": \"sfnt_ComputeMapping (int sfnt_ComputeMapping (register fsg_SplineKey *…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 651-714.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sfnt_ComputeMapping\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sfnt_ComputeMapping\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df\"}]}]}'}} />
+</Head>
+
+# sfnt_ComputeMapping
+
+`sfnt_ComputeMapping` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C`, lines 651-714. It calls `sfnt_GetTablePtr`, `table`, `SWAPW`, `SWAPL` and 6 more (15 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L651) |
+| Lines | 651–714 (64 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/PRIVSFNT.H:44 |
+
+## Signature
+
+```c
+int sfnt_ComputeMapping (register fsg_SplineKey *key, uint16 platformID, uint16 specificID)
+```
+
+
+## Full definition
+
+```c
+int	sfnt_ComputeMapping (register fsg_SplineKey *key, uint16 platformID, uint16 specificID)
+{
+  sfnt_char2IndexDirectoryPtr table = (sfnt_char2IndexDirectoryPtr)sfnt_GetTablePtr (key, sfnt_charToIndexMap, true);
+  uint8 FAR * mapping = (uint8 FAR *)table;
+  uint16 format;
+  boolean found = false;
+  int   Ret = NO_ERR;
+
+  platformID = (uint16) SWAPW (platformID);
+  specificID = (uint16) SWAPW (specificID);
+
+/* mapping */
+  {
+    register sfnt_platformEntryPtr plat = (sfnt_platformEntryPtr) table->platform;    /* <4> */
+    for (; plat < &table->platform [SWAPW (table->numTables)]; ++plat)
+    {
+      if (plat->platformID == platformID && plat->specificID == specificID)
+      {
+        found = true;
+        key->mappOffset = (unsigned) SWAPL (plat->offset);  /* skip header */
+        break;
+      }
+    }
+  }
+
+  if (!found)
+  {
+    Ret = OUT_OF_RANGE_SUBTABLE;
+    format = (uint16) -1;
+  }
+  else
+  {
+    format = * (uint16 FAR *)(mapping + key->mappOffset);     /* back up for header */
+    format = SWAPW (format);
+    key->mappOffset += sizeof (sfnt_mappingTable);
+  }
+
+#ifndef NOT_ON_THE_MAC
+  switch (SWAPW (format))
+  {
+  case 0:
+    key->mappingF = sfnt_ComputeIndex0;
+    break;
+#if 0
+  case 2:
+    key->mappingF = sfnt_ComputeIndex2;
+    break;
+#endif
+  case 4:
+    key->mappingF = sfnt_ComputeIndex4;
+    break;
+  case 6:
+    key->mappingF = sfnt_ComputeIndex6;
+    break;
+  default:
+    key->mappingF = sfnt_ComputeUnkownIndex;
+    break;
+  }
+#else
+  key->mappingF = format <= 6 ? sfnt_Format2Proc [format]: sfnt_ComputeUnkownIndex;
+#endif
+  RELEASESFNTFRAG(key, table);
+  return Ret;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `platformID` | `uint16` | `uint16` — passed as argument 2 of `sfnt_ComputeMapping()` at line 651; passed as argument 1 of `SWAPW()` at line 659; passed as argument 1 of `if()` at line 667; assigned a new value at line 659. |
+| 3 | `specificID` | `uint16` | `uint16` — passed as argument 3 of `sfnt_ComputeMapping()` at line 651; passed as argument 1 of `SWAPW()` at line 660; passed as argument 1 of `if()` at line 667; assigned a new value at line 660. |
+
+### Returns
+
+Returns at 1 point: `Ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifndef IN_ASM`.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L329) | 329 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:329
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 329
+  outputPtr->memorySizes[WORK_SPACE_BASE]                = fsg_WorkSpaceSetOffsets (key) + STAMPEXTRA;
+
+  if (error = sfnt_ComputeMapping (key, inputPtr->param.newsfnt.platformID, inputPtr->param.newsfnt.specificID))
+    return error;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) | direct call | 653 | confirmed |
+| table _(outside the documented scope of this build)_ | address taken | 654 | possible |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 659 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 660 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 665 | confirmed |
+| SWAPL _(outside the documented scope of this build)_ | direct call | 670 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 684 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 689 | confirmed |
+| [sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-1f348a/) | address taken | 692 | possible |
+| [sfnt_ComputeIndex2](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex2-4a0dae/) | address taken | 696 | possible |
+| [sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-3382eb/) | address taken | 700 | possible |
+| [sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-f72509/) | address taken | 703 | possible |
+| [sfnt_ComputeUnkownIndex](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeunkownindex-f5b7a8/) | address taken | 706 | possible |
+| [RELEASESFNTFRAG](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-releasesfntfrag-169fd3/) | macro expansion | 712 | confirmed |
+| table _(outside the documented scope of this build)_ | address taken | 712 | possible |
+
+## Related
+
+- [Everything in SFNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-7a62c5/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-4b0d22/) — line 136
+- [sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-a8ef09/) — line 286
+- [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) — line 357
+- [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) — line 393
+- [sfnt_GetDataPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getdataptr-4ef333/) — line 420
+- [sfnt_ComputeUnkownIndex](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeunkownindex-f5b7a8/) — line 445
+- [sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-1f348a/) — line 455
+- [sfnt_ComputeIndex2](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex2-4a0dae/) — line 487
+- [sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-3382eb/) — line 529
+- [sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-f72509/) — line 633
+- [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) — line 724
+- [sfnt_GetGlyphLocation](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getglyphlocation-c16795/) — line 747
+- …and 1 more symbols in the same file.

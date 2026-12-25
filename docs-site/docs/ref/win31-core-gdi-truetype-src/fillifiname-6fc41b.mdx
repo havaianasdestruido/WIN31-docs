@@ -1,0 +1,129 @@
+---
+title: "FillIFIName() · FD_FNT.C"
+description: "FillIFIName (void FillIFIName (unsigned PlatformID, unsigned i…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 466-484. `FillIFIName` is a function defined"
+keywords: ["FillIFIName", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b"
+sidebar_label: "FillIFIName"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FillIFIName() · FD_FNT.C\", \"description\": \"FillIFIName (void FillIFIName (unsigned PlatformID, unsigned i…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 466-484. `FillIFIName` is a function defined\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FillIFIName\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FillIFIName\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b\"}]}]}'}} />
+</Head>
+
+# FillIFIName
+
+`FillIFIName` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C`, lines 466-484. It calls `memcpy`, `SWAPW`, `Unicode2Mac` (3 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L466) |
+| Lines | 466–484 (19 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C:61 |
+
+## Signature
+
+```c
+void FillIFIName (unsigned PlatformID, unsigned igi, PCHAR pStringArea, PGLYPH pgi)
+```
+
+
+## Full definition
+
+```c
+void FillIFIName (unsigned PlatformID, unsigned igi, PCHAR pStringArea, PGLYPH pgi)
+{
+  if (PlatformID == 0x300)
+  {
+      //Unicode font
+    memcpy (pgi, pStringArea, igi);
+    igi >>= 1;       // Number of characters
+    pgi [igi] = 0;
+    while (igi--)
+      pgi [igi] = SWAPW (pgi [igi]);
+  }
+  else
+  {
+      //Mac font
+    pgi [igi] = 0;
+    while (igi--)
+      pgi [igi] = Unicode2Mac (pStringArea [igi]);
+  }
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `PlatformID` | `unsigned` | `unsigned` — passed as argument 1 of `FillIFIName()` at line 466; passed as argument 1 of `if()` at line 468; tested by the condition at line 468. |
+| 2 | `igi` | `unsigned` | `unsigned` — passed as argument 2 of `FillIFIName()` at line 466; passed as argument 3 of `memcpy()` at line 471; passed as argument 1 of `while()` at line 474; passed as argument 1 of `SWAPW()` at line 475. |
+| 3 | `pStringArea` | `PCHAR` | `PCHAR` — passed as argument 3 of `FillIFIName()` at line 466; passed as argument 2 of `memcpy()` at line 471; passed as argument 1 of `Unicode2Mac()` at line 482; used as an index into a table at line 482. |
+| 4 | `pgi` | `PGLYPH` | `PGLYPH` — passed as argument 4 of `FillIFIName()` at line 466; passed as argument 1 of `memcpy()` at line 471; passed as argument 1 of `SWAPW()` at line 475; used as an index into a table at line 473. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifndef IN_ASM`.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [GetIfiMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-3700de/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L384) | 384 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C:384
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, line 384
+          uString += (pIfiName->Length += 2);
+          if (Offset >= 0 && cb > (unsigned) Offset + pIfiName->Length)
+            FillIFIName (PlatformID, igi, pStringArea + SWAPW (pNameRecord->offset), (PGLYPH)(pfm + Offset));
+        }
+      }
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| memcpy _(outside the documented scope of this build)_ | direct call | 471 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 475 | confirmed |
+| [Unicode2Mac](/WIN31-docs/ref/win31-core-gdi-truetype-src/unicode2mac-985ac7/) | direct call | 482 | confirmed |
+
+## Related
+
+- [Everything in FD_FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe/) — the file page lists all 8 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdLoadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadfontfile-d69398/) — line 97
+- [FdUnloadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdunloadfontfile-e421b1/) — line 124
+- [FdQueryMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerymetrics-9f005a/) — line 178
+- [FdQueryFaces](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e/) — line 289
+- [GetIfiMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-3700de/) — line 335
+- [CreateFnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/createfnt-64d1e3/) — line 489
+- [ReleaseSFNT2](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt2-24b186/) — line 657

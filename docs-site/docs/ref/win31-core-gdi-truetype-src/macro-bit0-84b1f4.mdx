@@ -1,0 +1,241 @@
+---
+title: "BIT0() · FNT.C"
+description: "BIT0 (#define BIT0(t)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 962-963. `BIT0` is a function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`,"
+keywords: ["BIT0", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-bit0-84b1f4"
+sidebar_label: "BIT0"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"BIT0() · FNT.C\", \"description\": \"BIT0 (#define BIT0(t)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 962-963. `BIT0` is a function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit0-84b1f4\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"BIT0\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"BIT0\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit0-84b1f4\"}]}]}'}} />
+</Head>
+
+# BIT0
+
+`BIT0` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 962-963. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L962) |
+| Lines | 962–963 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define BIT0(t)
+```
+
+
+Macro parameters: `t`.
+
+## Full definition
+
+```c
+#define BIT0( t ) ( (t) & 0x01 )
+#define BIT1( t ) ( (t) & 0x02 )
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `t` | `—` | `unspecified type` — passed as argument 1 of `BIT0()` at line 962; passed as argument 1 of `BIT1()` at line 963. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+11 references found: 11 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_SPVTCA](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-spvtca-bfe31c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1834) | 1834 | macro expansion | confirmed |
+| [fnt_SFVTCA](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sfvtca-49d03e/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1858) | 1858 | macro expansion | confirmed |
+| [fnt_SPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-spvtl-73f2b7/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1888) | 1888 | macro expansion | confirmed |
+| [fnt_SDPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sdpvtl-1004a2/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1921) | 1921 | macro expansion | confirmed |
+| [fnt_SFVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sfvtl-2d913d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1953) | 1953 | macro expansion | confirmed |
+| [fnt_MDAP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mdap-6507f2/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2473) | 2473 | macro expansion | confirmed |
+| [fnt_MIAP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-miap-b7903f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2508) | 2508 | macro expansion | confirmed |
+| [fnt_SH_Common](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sh-common-21e6db/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2687) | 2687 | macro expansion | confirmed |
+| [fnt_MSIRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-msirp-62c8ae/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3010) | 3010 | macro expansion | confirmed |
+| [fnt_RC](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rc-946adf/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3464) | 3464 | macro expansion | confirmed |
+| [fnt_MD](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-md-a53fba/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3509) | 3509 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1834
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1834
+  PRIVATE void fnt_SPVTCA ()
+  {
+    if (BIT0 (LocalGS.opCode))
+    {
+      LocalGS.proj.x = ONEVECTOR;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1858
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1858
+  PRIVATE void fnt_SFVTCA ()
+  {
+    if (BIT0 (LocalGS.opCode))
+    {
+      LocalGS.free.x = ONEVECTOR;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1888
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1888
+
+    fnt_Normalize (LocalGS.CE1->x[arg1] - LocalGS.CE2->x[arg2], LocalGS.CE1->y[arg1] - LocalGS.CE2->y[arg2], &LocalGS.proj);
+    if (BIT0 (LocalGS.opCode))
+    {
+/* rotate 90 degrees */
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1921
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1921
+    fnt_Normalize (LocalGS.CE1->ox[arg1] - LocalGS.CE2->ox[arg2], LocalGS.CE1->oy[arg1] - LocalGS.CE2->oy[arg2], &LocalGS.oldProj);
+
+    if (BIT0 (LocalGS.opCode))
+    {
+/* rotate 90 degrees */
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1953
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1953
+
+    fnt_Normalize (LocalGS.CE1->x[arg1] - LocalGS.CE2->x[arg2], LocalGS.CE1->y[arg1] - LocalGS.CE2->y[arg2], &LocalGS.free);
+    if (BIT0 (LocalGS.opCode))
+    {
+/* rotate 90 degrees */
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2473
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2473
+    LocalGS.Pt0 = LocalGS.Pt1 = ptNum;
+
+    if (BIT0 (LocalGS.opCode))
+    {
+      proj = (*LocalGS.Project) (ce0->x[ptNum], ce0->y[ptNum]);
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2508
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2508
+    origProj = (*LocalGS.Project) (ce0->x[ptNum], ce0->y[ptNum]);
+
+    if (BIT0 (LocalGS.opCode))
+    {
+      register F26Dot6 tmp = newProj -origProj;
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2687
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2687
+    fnt_ElementType * element;
+
+    if (BIT0 (LocalGS.opCode))
+    {
+      pt = LocalGS.Pt1;
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3010
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3010
+    LocalGS.Pt1 = Pt0;
+    LocalGS.Pt2 = pt2;
+    if (BIT0 (LocalGS.opCode))
+    {
+      LocalGS.Pt0 = pt2; /* move the reference point */
+```
+
+
+### Use 10: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3464
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3464
+    element = LocalGS.CE2;
+
+    if (BIT0 (LocalGS.opCode))
+      proj = (*LocalGS.OldProject) (element->ox[pt], element->oy[pt]);
+    else
+```
+
+
+### Use 11: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3509
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3509
+    pt2 = (ArrayIndex)CHECK_POP (stack);
+    pt1 = (ArrayIndex)CHECK_POP (stack);
+    if (BIT0 (LocalGS.opCode - MD_CODE))
+      proj  = (*LocalGS.OldProject) (LocalGS.CE0->ox[pt1] - LocalGS.CE1->ox[pt2], LocalGS.CE0->oy[pt1] - LocalGS.CE1->oy[pt2]);
+    else
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 164 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 151 more symbols in the same file.

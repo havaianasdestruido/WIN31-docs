@@ -1,0 +1,366 @@
+---
+title: "sfnt_ReadSFNT() · SFNT.C"
+description: "sfnt_ReadSFNT (int sfnt_ReadSFNT (register fsg_SplineKey *key, u…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 772-968. `sfnt_ReadSFNT` is a function"
+keywords: ["sfnt_ReadSFNT", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6"
+sidebar_label: "sfnt_ReadSFNT"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sfnt_ReadSFNT() · SFNT.C\", \"description\": \"sfnt_ReadSFNT (int sfnt_ReadSFNT (register fsg_SplineKey *key, u…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 772-968. `sfnt_ReadSFNT` is a function\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sfnt_ReadSFNT\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sfnt_ReadSFNT\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6\"}]}]}'}} />
+</Head>
+
+# sfnt_ReadSFNT
+
+`sfnt_ReadSFNT` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C`, lines 772-968. It calls `sfnt_ReadSFNTMetrics`, `sfnt_GetGlyphLocation`, `sfnt_GetDataPtr`, `SWAPWINC` and 13 more (41 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L772) |
+| Lines | 772–968 (197 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/PRIVSFNT.H:48 |
+
+## Signature
+
+```c
+int sfnt_ReadSFNT (register fsg_SplineKey *key, unsigned *elementCount, register uint16 gIndex, boolean useHints, voidFunc traceFunc)
+```
+
+
+## Full definition
+
+```c
+int	sfnt_ReadSFNT (register fsg_SplineKey *key,
+unsigned   *elementCount,
+register uint16 gIndex,
+boolean useHints,
+voidFunc traceFunc)
+{
+  unsigned    sizeOfInstructions = 0;
+  uint8 FAR * instructionPtr;
+  unsigned    length;
+  uint32      offset;
+  int	result  = NO_ERR;
+  int16 FAR *      shortP;
+  void FAR *       glyphDataPtr = 0;       /* to signal ReleaseSfntFrag if we never asked for it */
+  sfnt_PackedSplineFormat charData;
+  Fixed  ignoreX, ignoreY;
+
+  sfnt_ReadSFNTMetrics (key, gIndex);
+  sfnt_GetGlyphLocation (key, gIndex, &offset, &length);
+  if (length > 0)
+  {
+    glyphDataPtr = sfnt_GetDataPtr (key, offset, length, sfnt_glyphData);
+
+    shortP = (int16 FAR *)glyphDataPtr;
+
+    charData.numberContours = SWAPWINC (shortP);
+    charData.bbox.xMin = SWAPWINC (shortP);
+    charData.bbox.yMin = SWAPWINC (shortP);
+    charData.bbox.xMax = SWAPWINC (shortP);
+    charData.bbox.yMax = SWAPWINC (shortP);
+  }
+  else
+  {
+    charData.numberContours = 1;
+    memset (&charData.bbox, 0, sizeof (charData.bbox));
+  }
+
+  if (charData.numberContours >= 0) /* Not a component glyph */
+  {
+    key->lastGlyph = ! (key->weGotComponents && (key->compFlags & MORE_COMPONENTS));
+
+    if (length > 0)
+    {
+      charData.endPoints = shortP;
+      shortP += charData.numberContours;
+      sizeOfInstructions = SWAPWINC (shortP);
+      instructionPtr = (uint8 FAR *)shortP;
+      charData.flags = (uint8 FAR *)shortP + sizeOfInstructions;
+    }
+
+    if (!(result = sfnt_UnfoldCurve (key, &charData, length, elementCount)))
+    {
+
+#ifdef M_I386
+do_grid_fit:
+      result = fsg_InnerGridFit (key, useHints, traceFunc, &charData.bbox, sizeOfInstructions, instructionPtr, charData.numberContours < 0))
+#else
+      extern char *FAR fs_malloc (int);
+      extern void FAR fs_free (char *);
+      char * p;
+
+do_grid_fit:
+      if (sizeOfInstructions)
+      {
+        if (p = fs_malloc (sizeOfInstructions))
+          memcpy ((char FAR *) p, instructionPtr, sizeOfInstructions);
+        else
+          sizeOfInstructions = 0;
+      }
+      result = fsg_InnerGridFit (key, useHints, traceFunc, &charData.bbox, sizeOfInstructions, p, charData.numberContours < 0);
+      if (sizeOfInstructions)
+        fs_free (p);
+#endif
+    }
+  }
+  else
+    if (key->weGotComponents = (charData.numberContours == -1))
+    {
+      uint16 flags;
+      boolean transformTrashed = false;
+      fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+
+        /* save the base scaling factors in case it will be used */
+      globalGS->scaleXBase = globalGS->scaleX;
+      globalGS->scaleYBase = globalGS->scaleY;
+      globalGS->ScaleFuncXBase = globalGS->ScaleFuncX;
+      globalGS->ScaleFuncYBase = globalGS->ScaleFuncY;
+      do
+      {
+        transMatrix ctmSaveT, localSaveT;
+        uint16 glyphIndex;
+        int16 arg1, arg2;
+
+        flags       = (uint16)SWAPWINC (shortP);
+        glyphIndex  = (uint16)SWAPWINC (shortP);
+
+        if (flags & ARG_1_AND_2_ARE_WORDS)
+        {
+          arg1    = SWAPWINC (shortP);
+          arg2    = SWAPWINC (shortP);
+        }
+        else
+        {
+          int8 FAR * byteP = (int8 FAR *)shortP;
+          if (flags & ARGS_ARE_XY_VALUES)
+          {
+  /* offsets are signed */
+            arg1 = *byteP++;
+            arg2 = *byteP;
+          }
+          else
+          {
+  /* anchor points are unsigned */
+            arg1 = (uint8) * byteP++;
+            arg2 = (uint8) * byteP;
+          }
+          ++shortP;
+        }
+
+        if (flags & (WE_HAVE_A_SCALE | WE_HAVE_AN_X_AND_Y_SCALE | WE_HAVE_A_TWO_BY_TWO))
+        {
+          fsg_MxCopy (&key->currentTMatrix, &ctmSaveT);
+          fsg_MxCopy (&key->localTMatrix, &localSaveT);
+          transformTrashed = true;
+          if (flags & WE_HAVE_A_TWO_BY_TWO)
+          {
+            register Fixed multiplier;
+            transMatrix mulT;
+
+            multiplier  = SWAPWINC (shortP); /* read 2.14 */
+            mulT.transform[0][0] = (multiplier << 2); /* turn into 16.16 */
+
+            multiplier  = SWAPWINC (shortP); /* read 2.14 */
+            mulT.transform[0][1] = (multiplier << 2); /* turn into 16.16 */
+
+            multiplier  = SWAPWINC (shortP); /* read 2.14 */
+            mulT.transform[1][0] = (multiplier << 2); /* turn into 16.16 */
+
+            multiplier  = SWAPWINC (shortP); /* read 2.14 */
+            mulT.transform[1][1] = (multiplier << 2); /* turn into 16.16 */
+
+            fsg_MxConcat2x2 (&mulT, &key->currentTMatrix);
+            fsg_MxConcat2x2 (&mulT, &key->localTMatrix);
+          }
+          else
+          {
+            Fixed xScale, yScale;
+
+            xScale  = (Fixed)SWAPWINC (shortP); /* read 2.14 */
+            xScale <<= 2; /* turn into 16.16 */
+
+            if (flags & WE_HAVE_AN_X_AND_Y_SCALE)
+            {
+              yScale  = (Fixed)SWAPWINC (shortP); /* read 2.14 */
+              yScale <<= 2; /* turn into 16.16 */
+            }
+            else
+              yScale = xScale;
+
+            fsg_MxScaleAB (xScale, yScale, &key->currentTMatrix);
+            fsg_MxScaleAB (xScale, yScale, &key->localTMatrix);
+          }
+          fsg_InitInterpreterTrans (key, &key->interpLocalScalarX, &key->interpLocalScalarY, &ignoreX, &ignoreY); /*** Compute global stretch etc. ***/
+          key->localTIsIdentity = false;
+        }
+        key->compFlags = flags;
+        key->arg1 = arg1;
+        key->arg2 = arg2;
+
+        result = sfnt_ReadSFNT (key, elementCount, glyphIndex, useHints, traceFunc);
+
+        if (transformTrashed)
+        {
+          fsg_MxCopy (&ctmSaveT, &key->currentTMatrix);
+          fsg_InitInterpreterTrans (key, &key->interpLocalScalarX, &key->interpLocalScalarY, &ignoreX, &ignoreY); /*** Compute global stretch etc. ***/
+
+          fsg_MxCopy (&localSaveT, &key->localTMatrix);
+          transformTrashed = false;
+        }
+      } while (flags & MORE_COMPONENTS && result == NO_ERR);
+
+  /* Do Final Composite Pass */
+      sfnt_ReadSFNTMetrics (key, gIndex); /* read metrics again */
+      if (flags & WE_HAVE_INSTRUCTIONS)
+      {
+        sizeOfInstructions = (int) SWAPWINC ((uint16 FAR *)shortP);
+        instructionPtr = (uint8 FAR *)shortP;
+      }
+      goto do_grid_fit;
+    }
+    else
+      result = UNKNOWN_COMPOSITE_VERSION;
+
+  if (glyphDataPtr)
+    RELEASESFNTFRAG(key, glyphDataPtr);
+
+  return result;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*elementCount` | `unsigned` | `unsigned` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 3 | `gIndex` | `uint16` | `uint16` — passed as argument 2 of `sfnt_ReadSFNTMetrics()` at line 788; passed as argument 2 of `sfnt_GetGlyphLocation()` at line 789; passed as argument 2 of `sfnt_ReadSFNTMetrics()` at line 953. |
+| 4 | `useHints` | `boolean` | `boolean` — passed as argument 2 of `fsg_InnerGridFit()` at line 826; passed as argument 2 of `fsg_InnerGridFit()` at line 840; passed as argument 4 of `sfnt_ReadSFNT()` at line 940. |
+| 5 | `traceFunc` | `voidFunc` | `voidFunc` — passed as argument 3 of `fsg_InnerGridFit()` at line 826; passed as argument 3 of `fsg_InnerGridFit()` at line 840; passed as argument 5 of `sfnt_ReadSFNT()` at line 940. |
+
+### Returns
+
+Returns at 1 point: `result`.
+
+### Side effects
+
+- Calls allocation routines: `fs_malloc`.
+- Calls deallocation routines: `fs_free`.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- **Inferred**: both allocation and deallocation appear in the body; ownership transfers are not documented in the source.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_GridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-gridfit-04f8df/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L1243) | 1243 | direct call | confirmed |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L940) | 940 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:1243
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 1243
+  globalGS->localParBlock.scanControl = globalGS->defaultParBlock.scanControl;
+
+  if ((result = sfnt_ReadSFNT (key, &elementCount, key->glyphIndex, useHints, traceFunc)) == NO_ERR)
+  {
+    key->elementInfoRec.interpreterElements[GLYPHELEMENT].nc = key->totalContours;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:940
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 940
+        key->arg2 = arg2;
+
+        result = sfnt_ReadSFNT (key, elementCount, glyphIndex, useHints, traceFunc);
+
+        if (transformTrashed)
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) | direct call | 788 | confirmed |
+| [sfnt_GetGlyphLocation](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getglyphlocation-c16795/) | direct call | 789 | confirmed |
+| [sfnt_GetDataPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getdataptr-4ef333/) | direct call | 792 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 796 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 797 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 798 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 799 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 800 | confirmed |
+| memset _(outside the documented scope of this build)_ | direct call | 805 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 816 | confirmed |
+| [sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-4b0d22/) | direct call | 821 | confirmed |
+| [fsg_InnerGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388/) | direct call | 826 | confirmed |
+| fs_malloc _(outside the documented scope of this build)_ | direct call | 835 | confirmed |
+| memcpy _(outside the documented scope of this build)_ | direct call | 836 | confirmed |
+| [fsg_InnerGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388/) | direct call | 840 | confirmed |
+| fs_free _(outside the documented scope of this build)_ | direct call | 842 | confirmed |
+| [GLOBALGSTATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-globalgstate-3c2c40/) | macro expansion | 851 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 864 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 865 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 869 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 870 | confirmed |
+| [fsg_MxCopy](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-mxcopy-9cde03/) | macro expansion | 892 | confirmed |
+| [fsg_MxCopy](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-mxcopy-9cde03/) | macro expansion | 893 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 900 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 903 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 906 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 909 | confirmed |
+| [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) | direct call | 912 | confirmed |
+| [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) | direct call | 913 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 919 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 924 | confirmed |
+| [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) | direct call | 930 | confirmed |
+| [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) | direct call | 931 | confirmed |
+| [fsg_InitInterpreterTrans](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b/) | direct call | 933 | confirmed |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | direct call | 940 | confirmed |
+| [fsg_MxCopy](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-mxcopy-9cde03/) | macro expansion | 944 | confirmed |
+| [fsg_InitInterpreterTrans](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b/) | direct call | 945 | confirmed |
+| [fsg_MxCopy](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-mxcopy-9cde03/) | macro expansion | 947 | confirmed |
+| [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) | direct call | 953 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 956 | confirmed |
+| [RELEASESFNTFRAG](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-releasesfntfrag-169fd3/) | macro expansion | 965 | confirmed |
+
+## Related
+
+- [Everything in SFNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-7a62c5/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-4b0d22/) — line 136
+- [sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-a8ef09/) — line 286
+- [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) — line 357
+- [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) — line 393
+- [sfnt_GetDataPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getdataptr-4ef333/) — line 420
+- [sfnt_ComputeUnkownIndex](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeunkownindex-f5b7a8/) — line 445
+- [sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-1f348a/) — line 455
+- [sfnt_ComputeIndex2](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex2-4a0dae/) — line 487
+- [sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-3382eb/) — line 529
+- [sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-f72509/) — line 633
+- [sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df/) — line 651
+- [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) — line 724
+- …and 1 more symbols in the same file.

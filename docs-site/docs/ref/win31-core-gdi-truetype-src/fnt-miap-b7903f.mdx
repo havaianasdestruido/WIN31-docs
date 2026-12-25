@@ -1,0 +1,172 @@
+---
+title: "fnt_MIAP() · FNT.C"
+description: "fnt_MIAP (PRIVATE void fnt_MIAP ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 2487-2520. Move Indirect Absolute Point Signature, callers and call sites,"
+keywords: ["fnt_MIAP", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-miap-b7903f"
+sidebar_label: "fnt_MIAP"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_MIAP() · FNT.C\", \"description\": \"fnt_MIAP (PRIVATE void fnt_MIAP ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 2487-2520. Move Indirect Absolute Point Signature, callers and call sites,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-miap-b7903f\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_MIAP\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_MIAP\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-miap-b7903f\"}]}]}'}} />
+</Head>
+
+# fnt_MIAP
+
+Move Indirect Absolute Point
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2487) |
+| Lines | 2487–2520 (34 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:275 |
+
+## Signature
+
+```c
+PRIVATE void fnt_MIAP ()
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_MIAP ()
+  {
+    register ArrayIndex ptNum;
+    register F26Dot6 newProj, origProj;
+    register fnt_ElementType*ce0 = LocalGS.CE0;
+    register fnt_ParameterBlock *pb = &LocalGS.globalGS->localParBlock;
+
+    newProj = LocalGS.GetCVTEntry (CHECK_POP (LocalGS.stackPointer));
+    ptNum = (ArrayIndex)CHECK_POP (LocalGS.stackPointer);
+
+    CHECK_POINT (ce0, ptNum);
+    LocalGS.Pt0 = LocalGS.Pt1 = ptNum;
+
+    if (ce0 == LocalGS.elements)            /* twilightzone */
+    {
+      ce0->x[ptNum] = ce0->ox[ptNum] = (F26Dot6) VECTORMUL (newProj, LocalGS.proj.x);
+      ce0->y[ptNum] = ce0->oy[ptNum] = (F26Dot6) VECTORMUL (newProj, LocalGS.proj.y);
+    }
+
+    origProj = (*LocalGS.Project) (ce0->x[ptNum], ce0->y[ptNum]);
+
+    if (BIT0 (LocalGS.opCode))
+    {
+      register F26Dot6 tmp = newProj -origProj;
+      if (tmp < 0)
+	tmp = -tmp;
+      if (tmp > pb->wTCI)
+	newProj = origProj;
+      newProj = pb->RoundValue (newProj, LocalGS.globalGS->engine[0]);
+    }
+
+    newProj -= origProj;
+    (*LocalGS.MovePoint) (ce0, ptNum, newProj);
+  }
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+3 references found: 0 confirmed, 3 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L393) | 393 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L571) | 571 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L572) | 572 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:393
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 393
+  fnt_RAW, fnt_UTP, fnt_LOOPCALL, fnt_CALL, fnt_FDEF, fnt_IllegalInstruction, fnt_MDAP, fnt_MDAP,
+  fnt_IUP, fnt_IUP, fnt_SHP, fnt_SHP, fnt_SHC, fnt_SHC, fnt_SHE, fnt_SHE,
+  fnt_SHPIX, fnt_IP, fnt_MSIRP, fnt_MSIRP, fnt_ALIGNRP, fnt_SetRoundState, fnt_MIAP, fnt_MIAP,
+  fnt_NPUSHB, fnt_NPUSHW, fnt_WS, fnt_RS, fnt_WCVT, fnt_RCVT, fnt_RC, fnt_RC,
+  fnt_WC, fnt_MD, fnt_MD, fnt_MPPEM, fnt_MPS, fnt_FLIPON, fnt_FLIPOFF, fnt_DEBUG,
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:571
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 571
+        *function++ = fnt_ALIGNRP;
+        *function++ = fnt_SetRoundState;        /* fnt_RTDG; */
+        *function++ = fnt_MIAP;
+        *function++ = fnt_MIAP;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:572
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 572
+        *function++ = fnt_SetRoundState;        /* fnt_RTDG; */
+        *function++ = fnt_MIAP;
+        *function++ = fnt_MIAP;
+
+        /***** 0x40 - 0x4f *****/
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 2494 | confirmed |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 2495 | confirmed |
+| [CHECK_POINT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-point-32f42e/) | macro expansion | 2497 | confirmed |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | macro expansion | 2502 | confirmed |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | macro expansion | 2503 | confirmed |
+| [BIT0](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit0-84b1f4/) | macro expansion | 2508 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

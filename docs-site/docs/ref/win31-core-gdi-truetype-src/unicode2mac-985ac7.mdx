@@ -1,0 +1,226 @@
+---
+title: "Unicode2Mac() · FD_MAC.C"
+description: "Unicode2Mac (GLYPH far Unicode2Mac (int ch)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_MAC.C, lines 105-129. GLYPH far Unicode2Mac (int ch) Map a Unicode code point"
+keywords: ["Unicode2Mac", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/unicode2mac-985ac7"
+sidebar_label: "Unicode2Mac"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"Unicode2Mac() · FD_MAC.C\", \"description\": \"Unicode2Mac (GLYPH far Unicode2Mac (int ch)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_MAC.C, lines 105-129. GLYPH far Unicode2Mac (int ch) Map a Unicode code point\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/unicode2mac-985ac7\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Unicode2Mac\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Unicode2Mac\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/unicode2mac-985ac7\"}]}]}'}} />
+</Head>
+
+# Unicode2Mac
+
+GLYPH far Unicode2Mac (int ch) Map a Unicode code point to a Mac code point.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_MAC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_MAC.C#L105) |
+| Lines | 105–129 (25 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:81 |
+
+## Signature
+
+```c
+GLYPH far Unicode2Mac (int ch)
+```
+
+
+## Full definition
+
+```c
+GLYPH far Unicode2Mac (int ch)
+{
+    // easy case Unicode == Mac
+  if (ch >= 160)
+  {
+      // Not to bad 160 <= Unicode < 256, Mac = achUnicode2Mac [Unicode]
+    if (ch < 256)
+      ch = achUnicode2Mac [ch-160];
+    else
+    {
+        // Worst case Unicode >=256
+      register i;
+
+      for (i = 0 ; i < sizeof (achMacCharExtra) / sizeof (achMacCharExtra [0]); i++)
+        if (achExtraUnicodeInMac [i] == (GLYPH) ch)
+        {
+          ch = achMacCharExtra [i];
+          goto U2M_Exit;
+        }
+      ch = 127;
+    }
+  }
+U2M_Exit:
+  return ch;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `ch` | `int` | `int` — passed as argument 1 of `Unicode2Mac()` at line 105; passed as argument 1 of `if()` at line 108; passed as argument 1 of `if()` at line 111; tested by the condition at line 108. |
+
+### Returns
+
+Returns at 1 point: `ch`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- History recorded in the source comment block: Fri Dec 08 11:28:35 1990 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+9 references found: 9 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FillIFIName](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L482) | 482 | direct call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L422) | 422 | direct call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L424) | 424 | direct call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L557) | 557 | direct call | confirmed |
+| [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L715) | 715 | direct call | confirmed |
+| [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L720) | 720 | direct call | confirmed |
+| [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L738) | 738 | direct call | confirmed |
+| [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L741) | 741 | direct call | confirmed |
+| [InitGi2Code](/WIN31-docs/ref/win31-core-gdi-truetype-src/initgi2code-316b85/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L1118) | 1118 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C:482
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, line 482
+    pgi [igi] = 0;
+    while (igi--)
+      pgi [igi] = Unicode2Mac (pStringArea [igi]);
+  }
+}
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:422
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 422
+        {
+          if (pagi == NULL)
+            pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, gi + giStart);
+          else
+            pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, pagi [gi]);
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:424
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 424
+            pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, gi + giStart);
+          else
+            pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, pagi [gi]);
+
+          pfc->fgo.metricInfo.leftSideBearing.x = 0;
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:557
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 557
+    else
+#endif
+      pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, pcat->gi);
+
+    if (fs_NewGlyph (&pfc->fgi, &pfc->fgo))
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:715
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 715
+      if (pagi == NULL)
+      {
+        pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, giStart);
+        giStart++;
+      }
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:720
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 720
+      else
+      {
+        pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, *pagi);
+        pagi++;
+      }
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:738
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 738
+  {
+    if (pagi == NULL)
+      pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, gi);
+    else
+    {
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:741
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 741
+    else
+    {
+      pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, *pagi);
+      pagi++;
+    }
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:1118
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 1118
+
+      for (i = SWAPW (Table6->firstCode); i < SWAPW (Table6->entryCount); i++)
+        pGi2Code [SWAPW (Table6->glyphIdArray [i])] = UNICODE (pfnt->fCvMac, i);
+    }
+    else
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FD_MAC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-mac-b51529/) — the file page lists all 2 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [Mac2Lang](/WIN31-docs/ref/win31-core-gdi-truetype-src/mac2lang-43929b/) — line 141

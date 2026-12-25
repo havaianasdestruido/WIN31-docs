@@ -1,0 +1,88 @@
+---
+title: "VDMX_HDR() · VDMX.C"
+description: "VDMX_HDR (typedef struct { USHORT version; /* Version numbe…) in WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C, lines 36-41. `VDMX_HDR` is a type alias defined in"
+keywords: ["VDMX_HDR", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "type alias", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/type-vdmx-hdr-95b226"
+sidebar_label: "VDMX_HDR"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"VDMX_HDR() · VDMX.C\", \"description\": \"VDMX_HDR (typedef struct { USHORT version; /* Version numbe…) in WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C, lines 36-41. `VDMX_HDR` is a type alias defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-vdmx-hdr-95b226\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"VDMX_HDR\", \"codeSampleType\": \"type alias\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"VDMX_HDR\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-vdmx-hdr-95b226\"}]}]}'}} />
+</Head>
+
+# VDMX_HDR
+
+`VDMX_HDR` is a  type alias defined in `WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C`, lines 36-41. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C#L36) |
+| Lines | 36–41 (6 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | type alias |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+typedef struct { USHORT version; /* Version number for table (starts at 0) */ USHORT numRecs; /* Number of VDMX groups present */ USHORT numRatios; /* Number of aspect ratio groupings */ } VDMX_HDR;
+```
+
+
+## Full definition
+
+```c
+typedef struct
+{
+  USHORT  version;        /* Version number for table (starts at 0) */
+  USHORT  numRecs;        /* Number of VDMX groups present */
+  USHORT  numRatios;      /* Number of aspect ratio groupings */
+} VDMX_HDR;
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in VDMX.C](/WIN31-docs/source/win31-core-gdi-truetype-src/vdmx-4f381f/) — the file page lists all 3 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [Em2FontHeight](/WIN31-docs/ref/win31-core-gdi-truetype-src/em2fontheight-56335b/) — line 78
+- [ReleaseSFNT3](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt3-5d8f3e/) — line 178

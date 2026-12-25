@@ -1,0 +1,161 @@
+---
+title: "fsg_IntelMul() · ROTATE.C"
+description: "fsg_IntelMul (static void fsg_IntelMul (int numPts, F26Dot6*x,…) in WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, lines 32-55. `fsg_IntelMul` is a file-local"
+keywords: ["fsg_IntelMul", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-intelmul-da6ff6"
+sidebar_label: "fsg_IntelMul"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_IntelMul() · ROTATE.C\", \"description\": \"fsg_IntelMul (static void fsg_IntelMul (int numPts, F26Dot6*x,…) in WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, lines 32-55. `fsg_IntelMul` is a file-local\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-intelmul-da6ff6\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_IntelMul\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_IntelMul\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-intelmul-da6ff6\"}]}]}'}} />
+</Head>
+
+# fsg_IntelMul
+
+`fsg_IntelMul` is a  file-local function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C`, lines 32-55. It calls `LOOPDOWN`, `FixDiv`, `FixMul` (7 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L32) |
+| Lines | 32–55 (24 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | internal |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C:21 |
+
+## Signature
+
+```c
+static void fsg_IntelMul (int numPts, F26Dot6*x, F26Dot6*y, transMatrix *trans, Fixed xStretch, Fixed yStretch)
+```
+
+
+## Full definition
+
+```c
+static void fsg_IntelMul (int numPts, F26Dot6*x, F26Dot6*y, transMatrix *trans, Fixed xStretch, Fixed yStretch)
+{
+  if (xStretch == 0L || yStretch == 0L)
+  {
+    LOOPDOWN (numPts)
+      *y++ = *x++ = 0;
+  }
+  else
+  {
+    Fixed m00 = FixDiv (trans->transform[0][0], xStretch);
+    Fixed m01 = FixDiv (trans->transform[0][1], xStretch);
+    Fixed m10 = FixDiv (trans->transform[1][0], yStretch);
+    Fixed m11 = FixDiv (trans->transform[1][1], yStretch);
+
+    LOOPDOWN (numPts)
+    {
+      register Fixed origx = *x;
+      register Fixed origy = *y;
+
+      *x++ = (F26Dot6) (FixMul (m00, origx) + FixMul (m10, origy));
+      *y++ = (F26Dot6) (FixMul (m01, origx) + FixMul (m11, origy));
+    }
+  }
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `numPts` | `int` | `int` — passed as argument 1 of `fsg_IntelMul()` at line 32; passed as argument 1 of `LOOPDOWN()` at line 36; passed as argument 1 of `LOOPDOWN()` at line 46. |
+| 2 | `*x` | `F26Dot6` | `F26Dot6` — passed as argument 2 of `fsg_IntelMul()` at line 32; returned to the caller (line 48). |
+| 3 | `*y` | `F26Dot6` | `F26Dot6` — passed as argument 3 of `fsg_IntelMul()` at line 32; returned to the caller (line 49). |
+| 4 | `*trans` | `transMatrix` | `transMatrix` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 5 | `xStretch` | `Fixed` | `Fixed` — passed as argument 5 of `fsg_IntelMul()` at line 32; passed as argument 1 of `if()` at line 34; passed as argument 2 of `FixDiv()` at line 41; passed as argument 2 of `FixDiv()` at line 42. |
+| 6 | `yStretch` | `Fixed` | `Fixed` — passed as argument 6 of `fsg_IntelMul()` at line 32; passed as argument 1 of `if()` at line 34; passed as argument 2 of `FixDiv()` at line 43; passed as argument 2 of `FixDiv()` at line 44. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+3 references found: 3 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_PostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-posttransformglyph-526d2b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L29) | 29 | direct call | confirmed |
+| [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-417d35/) | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L107) | 107 | direct call | confirmed |
+| [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-417d35/) | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L108) | 108 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C:29
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, line 29
+  fnt_ElementType * elementPtr = & (key->elementInfoRec.interpreterElements[key->elementNumber]);
+
+  fsg_IntelMul (NUMBEROFPOINTS (elementPtr), elementPtr->x, elementPtr->y, trans, key->metricScalarX, key->metricScalarY);
+}
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C:107
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, line 107
+  count = NUMBEROFPOINTS(elementPtr);
+
+  fsg_IntelMul (count, elementPtr->x, elementPtr->y, trans, ONEFIX, ONEFIX);
+  fsg_IntelMul (count, elementPtr->oox, elementPtr->ooy, trans, ONEFIX, ONEFIX);
+  fsg_CopyElementBackwards( &(key->elementInfoRec.interpreterElements[GLYPHELEMENT]) );
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C:108
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, line 108
+
+  fsg_IntelMul (count, elementPtr->x, elementPtr->y, trans, ONEFIX, ONEFIX);
+  fsg_IntelMul (count, elementPtr->oox, elementPtr->ooy, trans, ONEFIX, ONEFIX);
+  fsg_CopyElementBackwards( &(key->elementInfoRec.interpreterElements[GLYPHELEMENT]) );
+}
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [LOOPDOWN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-loopdown-112a91/) | macro expansion | 36 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 41 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 42 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 43 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 44 | confirmed |
+| [FixMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 51 | confirmed |
+| [FixMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 52 | confirmed |
+
+## Related
+
+- [Everything in ROTATE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/rotate-1e77b5/) — the file page lists all 5 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-posttransformglyph-526d2b/) — line 25
+- [fsg_Dot6XYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-dot6xymul-68161b/) — line 63
+- [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-417d35/) — line 100
+- [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-86b3a7/) — line 121

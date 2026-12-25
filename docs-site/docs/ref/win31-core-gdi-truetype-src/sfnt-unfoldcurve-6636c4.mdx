@@ -1,0 +1,460 @@
+---
+title: "@sfnt_UnfoldCurve() · ACCEL.ASM"
+description: "@sfnt_UnfoldCurve (@sfnt_UnfoldCurve proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 269-635. `@sfnt_UnfoldCurve` is a public assembly procedure"
+keywords: ["@sfnt_UnfoldCurve", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4"
+sidebar_label: "@sfnt_UnfoldCurve"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"@sfnt_UnfoldCurve() · ACCEL.ASM\", \"description\": \"@sfnt_UnfoldCurve (@sfnt_UnfoldCurve proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 269-635. `@sfnt_UnfoldCurve` is a public assembly procedure\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"@sfnt_UnfoldCurve\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"@sfnt_UnfoldCurve\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4\"}]}]}'}} />
+</Head>
+
+# @sfnt_UnfoldCurve
+
+`@sfnt_UnfoldCurve` is a  public assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM`, lines 269-635. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM#L269) |
+| Lines | 269–635 (367 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+@sfnt_UnfoldCurve proc _near
+```
+
+
+## Full definition
+
+```nasm
+@sfnt_UnfoldCurve proc _near
+
+        push    bp
+        mov     bp, sp
+        push    si
+        push    di
+
+;       BX      key
+;       SI      charData
+;       DI      elementPtr
+;       DX      Length
+
+        mov     di, bx              ;elementPtr = &(key->elementInfoRec.interpreterElements[GLYPHELEMENT]);
+        add     di, SK.elementInfoRec + fsg_ElementInfo.interpreterElements + (size ET) * GLYPHELEMENT
+
+        push    dx                  ;Length
+        push    bx                  ;lost throught C calling convention
+
+        mov     si, word ptr [bp+4]
+        mov     cx, word ptr [si]   ;CX = *elementCount
+        mov     [bx].SK.totalComponents, cx ;key->totalComponents = *elementCount
+        inc     word ptr [si]       ;(*elementCount)++
+
+        mov     si, ax              ;SI = charData
+
+        mov     ax, GLYPHELEMENT
+        cmp     cx, ax              ;if (*elementCount == GLYPHELEMENT)
+        jne     short suc_inc_element
+
+        mov     [bx].SK.totalContours, 0
+        call    @fsg_SetUpElement
+        jmp     short suc_restore_key
+
+        even
+suc_inc_element:
+        mov     dx, [bx].SK.numberOfRealPointsInComponent
+        push    [di].ET.nc
+        call    @fsg_IncrementElement
+
+suc_restore_key:
+        pop     bx
+        pop     dx
+
+;  key->glyphLength = length;
+;  if (length <= 0)
+;  {
+;    elementPtr->nc = 1;
+;    key->totalContours += 1;
+;
+;    elementPtr->sp[0] = 0;
+;    elementPtr->ep[0] = 0;
+;
+;    elementPtr->onCurve[0] = ON_CURVE;
+;    elementPtr->oox[0] = 0;
+;    elementPtr->ooy[0] = 0;
+;    return NO_ERR; /***************** exit here ! *****************/
+;  }
+
+        mov     [bx].SK.glyphLength, dx
+        test    dx, dx
+        jg      short suc_get_contour
+
+        mov     [di].ET.nc, 1       ;elementPtr->nc = 1
+        inc     [bx].SK.totalContours  ;key->totalContours += 1
+
+        xor     ax, ax
+        mov     bx, [di].ET.sp_
+        mov     word ptr [bx], ax   ;elementPtr->sp[0] = 0
+        mov     bx, [di].ET.ep_
+        mov     word ptr [bx], ax   ;elementPtr->ep[0] = 0
+        mov     bx, [di].ET.onCurve
+        mov     word ptr [bx], ON_CURVE ;elementPtr->onCurve[0] = ON_CURVE
+        mov     bx, [di].ET.oox
+        mov     word ptr [bx], ax   ;elementPtr->oox[0] = 0
+        mov     bx, [di].ET.ooy
+        mov     word ptr [bx], ax   ;elementPtr->ooy[0] = 0
+
+        jmp     suc_exit
+
+;  elementPtr->nc = charData->numberContours;
+;  z = (int) elementPtr->nc;
+;  key->totalContours += z;
+
+        even
+suc_get_contour:
+        mov     cx, [si].PackedSpline.numberContours
+        mov     [di].ET.nc, cx
+        add     [bx].SK.totalContours, cx
+
+
+;       Save ds and key
+
+        push    bx
+        push    ds
+
+;  {   /* <4> */
+;    register int16*sp = elementPtr->sp;
+;    register int16*ep = elementPtr->ep;
+;    int16 FAR * charDataEP = charData->endPoints;
+;    register LoopCount i;
+;    *sp++ = 0;
+;    *ep = SWAPWINC (charDataEP);
+;    for (i = z - 2; i >= 0; --i)
+;    {
+;      *sp++ = *ep++ + 1;
+;      *ep = SWAPWINC (charDataEP);
+;    }
+;    numPoints = *ep + 1;
+;  }
+
+;       SI      charDataEP
+;       DI      ep
+;       BX      sp
+;       CX      nc
+
+        push    di                  ;push elementPtr
+        mov     bx, [di].ET.sp_
+        mov     di, [di].ET.ep_
+        push    si                  ;push charData
+        push    word ptr [si].PackedSpline.endPoints+2
+        mov     si,word ptr [si].PackedSpline.endPoints
+
+        mov     word ptr [bx], 0    ;*sp++ = 0;
+        add     bx, 2
+
+        push    ds                  ;Setup es=_DATA_T2
+        pop     es                  ;Setup ds=raw data
+        pop     ds
+
+        lodsw                       ;*ep = SWAPWINC (charDataEP);
+        xchg    ah, al
+        stosw
+
+        sub     cx, 2               ;for (i = z - 2; i >= 0; --i)
+        js      short suc_do_flags
+
+        ;even
+suc_next_sp:
+        inc     ax                  ;*sp++ = *ep++ + 1;
+        mov     es:[bx], ax
+        add     bx, 2
+
+        lodsw                       ;*ep = SWAPWINC (charDataEP);
+        xchg    ah, al
+        stosw
+        dec     cx
+        jns     short suc_next_sp
+
+suc_do_flags:
+        inc     ax                  ;ax = numPoints
+        mov     es:NUMPOINT, ax
+
+;/* Do flags */
+;  p = charData->flags;
+;  byteP = elementPtr->onCurve;
+;  byteP2 = byteP + numPoints;         /* only need to set this guy once */
+;  while (byteP < byteP2)
+;  {
+;    *byteP++ = flag = GetUnsignedByte (p);
+;    if (flag & REPEAT_FLAGS)
+;    {
+;      register LoopCount count = GetUnsignedByte (p);
+;      while (count--)
+;        *byteP++ = flag;
+;    }
+;  }
+
+;       SI      p
+;       DI      byteP
+;       BP      byteP2
+;       AL      flag
+;       CX      count
+
+        xor     ch, ch              ;hiword of count is always 0
+        pop     bx                  ;charData
+        mov     si, word ptr es:[bx].PackedSpline.flags ;p
+        pop     bx                  ;ElementPtr
+        push    bx
+        mov     di, es:[bx].ET.onCurve ;byteP
+        mov     bp, di
+        add     bp, ax              ;byteP2
+
+
+        even
+suc_next_flags:
+        lodsb                       ;*byteP++ = GetUnsignedByte (p)
+        stosb
+        test    al, REPEAT_FLAGS    ;if (flag & REPEAT_FLAGS)
+        jnz     short suc_flag_loop
+        cmp     di, bp
+        jb      short suc_next_flags
+        jmp     short suc_do_x
+
+        even
+suc_flag_loop:
+        mov     cl, byte ptr [si]   ;count = GetUnsignedByte (p);
+        inc     si                  ;while (count--)
+        rep     stosb               ;  *byteP++ = flag;
+        cmp     di, bp              ;
+        jb      short suc_next_flags
+
+
+;  z = 0;
+;  byteP = elementPtr->onCurve;
+;  cpPtr = elementPtr->oox;
+;  while (byteP < byteP2)
+;  {
+;    if ((flag = *byteP++) & XSHORT)
+;    {
+;      if (flag & SHORT_X_IS_POS)
+;        z += GetUnsignedByte (p);
+;      else
+;        z -= GetUnsignedByte (p);
+;    }
+;    else
+;      if (! (flag & NEXT_X_IS_ZERO))
+;      { /* This means we have a int32 (2 byte) vector */
+;        z += SWAPW (* ((int16 FAR *)p));
+;        p += sizeof (int16);
+;      }
+;    *cpPtr++ = (F26Dot6) z;
+;  }
+
+;       AX      z
+;       DL      flag
+;       SI      p
+;       DI      cpPtr
+;       BX      byteP
+;       BP      byteP2
+
+suc_do_x:
+        xor     ax, ax              ;z = 0
+        pop     bx                  ;ElementPtr
+        push    bx                  ;resave it for later
+        mov     di, es:[bx].ET.oox  ;elementPtr->oox
+        mov     bx, es:[bx].ET.onCurve ;elementPtr->onCurve
+        jmp     short suc_more_x
+
+        even
+suc_x_next:
+        mov     dx, ax
+        mov     cl, es:[bx]
+        inc     bx                  ;flag = *byteP++
+        test    cl, XSHORT
+        jz      short suc_x_not_xshort
+
+        lodsb                       ;GetUnsigned
+        xor     ah, ah
+        test    cl, SHORT_X_IS_POS
+        jnz     short suc_x_pos
+        neg     ax
+
+suc_x_pos:
+        add     ax, dx
+        stosw
+        cmp     bx, bp              ;while (byteP < byteP2)
+        jb      short suc_x_next
+        jmp     short suc_do_y
+
+        even
+suc_x_not_xshort:
+        test    cl, NEXT_X_IS_ZERO
+        jnz     short suc_x_is_zero
+        lodsw
+        xchg    al,ah
+        add     ax, dx
+        stosw
+        cmp     bx, bp
+        jb      short suc_x_next
+        jmp     short suc_do_y
+
+        even
+suc_x_is_zero:
+        mov     ax, dx
+        stosw
+
+suc_more_x:
+        cmp     bx, bp
+        jb      short suc_x_next
+
+
+;
+;       Same deal in the y as with the x direction
+;
+
+suc_do_y:
+        xor     ax, ax              ;z = 0
+        pop     bx                  ;ElementPtr
+        mov     di, es:[bx].ET.ooy  ;elementPtr->ooy
+        mov     bx, es:[bx].ET.onCurve ;elementPtr->onCurve
+        push    bx
+        jmp     short suc_more_y
+
+        even
+suc_y_next:
+        mov     dx, ax
+        mov     cl, es:[bx]
+        and     byte ptr es:[bx], ON_CURVE ;filter out unwanted stuff
+        inc     bx                  ;flag = *byteP++
+        test    cl, YSHORT
+        jz      short suc_y_not_yshort
+
+        lodsb                       ;GetUnsigned
+        xor     ah, ah
+        test    cl, SHORT_Y_IS_POS
+        jnz     short suc_y_pos
+        neg     ax
+
+        even
+suc_y_pos:
+        add     ax, dx
+        stosw
+        cmp     bx, bp              ;while (byteP < byteP2)
+        jb      short suc_y_next
+        jmp     short suc_last_stuff
+
+        even
+suc_y_not_yshort:
+        test    cl, NEXT_Y_IS_ZERO
+        jnz     short suc_y_is_zero
+        lodsw
+        xchg    al,ah
+        add     ax, dx
+        stosw
+        cmp     bx, bp
+        jb      short suc_y_next
+        jmp     short suc_last_stuff
+
+        even
+suc_y_is_zero:
+        mov     ax, dx
+        stosw
+
+suc_more_y:
+        cmp     bx, bp
+        jb      short suc_y_next
+
+;  key->numberOfRealPointsInComponent = numPoints;
+;
+;  if (! (key->compFlags & NON_OVERLAPPING))
+;    elementPtr->onCurve[0] |= OVERLAP;
+;
+
+;       SI      key
+;       BX      elementPtr->onCurve
+
+suc_last_stuff:
+        pop     bx
+        pop     ds
+        pop     si
+
+        mov     ax, NUMPOINT
+        mov     [si].SK.numberOfRealPointsInComponent, ax
+        mov     ax, [si].SK.compFlags
+        test    ax, NON_OVERLAPPING
+        jnz     short suc_exit
+
+        or      byte ptr [bx], OVERLAP
+
+suc_exit:
+        xor     ax, ax              ;No error
+        pop     di
+        pop     si
+        pop     bp
+        ret     2
+
+@sfnt_UnfoldCurve endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+Returns at 1 point: `NO_ERR`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in ACCEL.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-97f32a/) — the file page lists all 20 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-5a231a/) — line 662
+- [@sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-44d2bd/) — line 745
+- [@sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740/) — line 788
+- [@sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-ffd724/) — line 911
+- [@sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96/) — line 1007
+- [@sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c/) — line 1164
+- [@FastScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fastscalechar-5f1279/) — line 1271
+- [@fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-d1351c/) — line 1363
+- [@fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-82d428/) — line 1446
+- [@fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-abe2af/) — line 1467
+- [@fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-39ef88/) — line 1512
+- [@fnt_InnerExecute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innerexecute-91c530/) — line 1560
+- …and 7 more symbols in the same file.

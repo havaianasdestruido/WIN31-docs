@@ -1,0 +1,167 @@
+---
+title: "fsg_FixXYMul() · FSGLUE.C"
+description: "fsg_FixXYMul (void fsg_FixXYMul (Fixed*x, Fixed*y, transMatrix*…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 312-338."
+keywords: ["fsg_FixXYMul", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da"
+sidebar_label: "fsg_FixXYMul"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_FixXYMul() · FSGLUE.C\", \"description\": \"fsg_FixXYMul (void fsg_FixXYMul (Fixed*x, Fixed*y, transMatrix*…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 312-338.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_FixXYMul\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_FixXYMul\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da\"}]}]}'}} />
+</Head>
+
+# fsg_FixXYMul
+
+Good for transforming fixed point values.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L312) |
+| Lines | 312–338 (27 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifndef PC_OS |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H:297 |
+
+## Signature
+
+```c
+void fsg_FixXYMul (Fixed*x, Fixed*y, transMatrix*matrix)
+```
+
+
+## Full definition
+
+```c
+void fsg_FixXYMul (Fixed*x, Fixed*y, transMatrix*matrix)
+{
+  register Fixed xTemp, yTemp;
+  register Fixed *m0, *m1;
+
+  m0 = (Fixed *) & matrix->transform[0][0];
+  m1 = (Fixed *) & matrix->transform[1][0];
+
+  xTemp = *x;
+  yTemp = *y;
+  *x = FixMul (*m0++, xTemp) + FixMul (*m1++, yTemp);
+  *y = FixMul (*m0++, xTemp) + FixMul (*m1++, yTemp);
+
+#ifndef PC_OS   /* Never a perspecitive with Windows */
+
+  if (*m0 || *m1)     /* these two are Fracts */
+  {
+    Fixed tmp = FracMul (*m0, xTemp) + FracMul (*m1, yTemp);
+    tmp += matrix->transform[2][2];
+    if (tmp && tmp != ONEFIX)
+    {
+      *x = FixDiv (*x, tmp);
+      *y = FixDiv (*y, tmp);
+    }
+  }
+#endif
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*x` | `Fixed` | `Fixed` — passed as argument 1 of `fsg_FixXYMul()` at line 312; returned to the caller (line 320). |
+| 2 | `*y` | `Fixed` | `Fixed` — passed as argument 2 of `fsg_FixXYMul()` at line 312; returned to the caller (line 321). |
+| 3 | `*matrix` | `transMatrix` | `transMatrix` — passed as argument 3 of `fsg_FixXYMul()` at line 312. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- Compiled only under: `#ifndef PC_OS`.
+
+## Used by
+
+3 references found: 3 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L540) | 540 | direct call | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L694) | 694 | direct call | confirmed |
+| [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L346) | 346 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:540
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 540
+
+  if (!key->identityTransformation)
+    fsg_FixXYMul (&outputPtr->metricInfo.advanceWidth.x, &outputPtr->metricInfo.advanceWidth.y, &key->currentTMatrix);
+
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:694
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 694
+    metric->advanceWidth.y 	  = 0;
+    if (!key->identityTransformation)
+      fsg_FixXYMul (&metric->advanceWidth.x, &metric->advanceWidth.y, &key->currentTMatrix);
+#endif
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:346
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 346
+void fsg_FixVectorMul (vectorType*v, transMatrix*matrix)
+{
+  fsg_FixXYMul (&v->x, &v->y, matrix);
+}
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [FixMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 322 | confirmed |
+| [FixMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 323 | confirmed |
+| [FracMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 329 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 333 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 334 | confirmed |
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 34 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- [fsg_FRound](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fround-f6c4aa/) — line 463
+- …and 21 more symbols in the same file.

@@ -1,0 +1,254 @@
+---
+title: "MulDiv26Dot6() · FIXMAT… (FIXMATH 2)"
+description: "MulDiv26Dot6 (#define MulDiv26Dot6(a, b, c)) in WIN31/CORE/GDI/TRUETYPE/SRC/FIXMATH.H, lines 15-16. `MulDiv26Dot6` is a function-like macro defined in"
+keywords: ["MulDiv26Dot6", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d"
+sidebar_label: "MulDiv26Dot6"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"MulDiv26Dot6() · FIXMAT… (FIXMATH 2)\", \"description\": \"MulDiv26Dot6 (#define MulDiv26Dot6(a, b, c)) in WIN31/CORE/GDI/TRUETYPE/SRC/FIXMATH.H, lines 15-16. `MulDiv26Dot6` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"MulDiv26Dot6\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"MulDiv26Dot6\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-muldiv26dot6-d2eb2d\"}]}]}'}} />
+</Head>
+
+# MulDiv26Dot6
+
+`MulDiv26Dot6` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FIXMATH.H`, lines 15-16. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FIXMATH.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FIXMATH.H#L15) |
+| Lines | 15–16 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | #ifdef M_I386, else branch |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define MulDiv26Dot6(a, b, c)
+```
+
+
+Macro parameters: `a`, `b`, `c`.
+
+## Full definition
+
+```c
+  #define       MulDiv26Dot6(a,b,c) MulDivShorts(a,b,c)
+#endif
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `a` | `—` | `unspecified type` — passed as argument 1 of `MulDiv26Dot6()` at line 15; passed as argument 1 of `MulDivShorts()` at line 15. |
+| 2 | `b` | `—` | `unspecified type` — passed as argument 2 of `MulDiv26Dot6()` at line 15; passed as argument 2 of `MulDivShorts()` at line 15. |
+| 3 | `c` | `—` | `unspecified type` — passed as argument 3 of `MulDiv26Dot6()` at line 15; passed as argument 3 of `MulDivShorts()` at line 15. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifdef M_I386`, `else branch`.
+
+## Used by
+
+13 references found: 13 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L219) | 219 | macro expansion | confirmed |
+| [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L220) | 220 | macro expansion | confirmed |
+| [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L225) | 225 | macro expansion | confirmed |
+| [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L226) | 226 | macro expansion | confirmed |
+| [fnt_ISECT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2099) | 2099 | macro expansion | confirmed |
+| [fnt_ISECT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2100) | 2100 | macro expansion | confirmed |
+| [fnt_ISECT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2104) | 2104 | macro expansion | confirmed |
+| [fnt_ISECT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2105) | 2105 | macro expansion | confirmed |
+| [fnt_ISECT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2110) | 2110 | macro expansion | confirmed |
+| [fnt_ISECT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-isect-c1a755/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2111) | 2111 | macro expansion | confirmed |
+| [fnt_IP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ip-c77b8b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2938) | 2938 | macro expansion | confirmed |
+| [fnt_IP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ip-c77b8b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2962) | 2962 | macro expansion | confirmed |
+| [fnt_IP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ip-c77b8b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2979) | 2979 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:219
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 219
+
+      // compute the widest point in the font.
+    xMax = MulDiv26Dot6 (pfc->Mx00, pfnt->xFontBoundMax , pfnt->sEmSquareSize);
+    yMax = MulDiv26Dot6 (pfc->Mx11, pfnt->yFontBoundMax , pfnt->sEmSquareSize);
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:220
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 220
+      // compute the widest point in the font.
+    xMax = MulDiv26Dot6 (pfc->Mx00, pfnt->xFontBoundMax , pfnt->sEmSquareSize);
+    yMax = MulDiv26Dot6 (pfc->Mx11, pfnt->yFontBoundMax , pfnt->sEmSquareSize);
+
+      // non identity transform ?
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:225
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 225
+    if (pfc->fStatus & FD_MORE_THAN_STRETCH)
+    {
+      xMax += MulDiv26Dot6 (HIWORD (transformMatrix.transform [0][1]), pfnt->yFontBoundMax, pfnt->sEmSquareSize);
+      yMax += MulDiv26Dot6 (HIWORD (transformMatrix.transform [1][0]), pfnt->xFontBoundMax, pfnt->sEmSquareSize);
+    }
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:226
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 226
+    {
+      xMax += MulDiv26Dot6 (HIWORD (transformMatrix.transform [0][1]), pfnt->yFontBoundMax, pfnt->sEmSquareSize);
+      yMax += MulDiv26Dot6 (HIWORD (transformMatrix.transform [1][0]), pfnt->xFontBoundMax, pfnt->sEmSquareSize);
+    }
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2099
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2099
+      {
+/* To prevent out of range problems divide both N and D with the max */
+        N = (By - Ay) - MulDiv26Dot6 (Bx - Ax, dAy, dAx);
+        D = MulDiv26Dot6 (dBx, dAy, dAx) - dBy;
+      } 
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2100
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2100
+/* To prevent out of range problems divide both N and D with the max */
+        N = (By - Ay) - MulDiv26Dot6 (Bx - Ax, dAy, dAx);
+        D = MulDiv26Dot6 (dBx, dAy, dAx) - dBy;
+      } 
+      else 
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2104
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2104
+      else 
+      {
+        N = MulDiv26Dot6 (By - Ay, dAx, dAy) - (Bx - Ax);
+        D = dBx - MulDiv26Dot6 (dBy, dAx, dAy);
+      }
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2105
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2105
+      {
+        N = MulDiv26Dot6 (By - Ay, dAx, dAy) - (Bx - Ax);
+        D = dBx - MulDiv26Dot6 (dBy, dAx, dAy);
+      }
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2110
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2110
+      if (D) 
+      {
+	elementx[arg1] = Bx + (F26Dot6) MulDiv26Dot6 (dBx, N, D);
+	elementy[arg1] = By + (F26Dot6) MulDiv26Dot6 (dBy, N, D);
+      } 
+```
+
+
+### Use 10: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2111
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2111
+      {
+	elementx[arg1] = Bx + (F26Dot6) MulDiv26Dot6 (dBx, N, D);
+	elementy[arg1] = By + (F26Dot6) MulDiv26Dot6 (dBy, N, D);
+      } 
+      else 
+```
+
+
+### Use 11: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2938
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2938
+        /* Otherwise => desired projection = old projection */
+      arg1 = (ArrayIndex)CHECK_POP (LocalGS.stackPointer);
+      MovePoint(pCE2, arg1, (oldRange ? (F26Dot6) MulDiv26Dot6( proj, pCE2_ox[arg1] - ox_RP1, oldRange ) : pCE2_ox[arg1] - ox_RP1)
+          -(pCE2_x[arg1] - x_RP1));
+    }
+```
+
+
+### Use 12: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2962
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2962
+  /* Otherwise => desired projection = old projection */
+        arg1 = (ArrayIndex)CHECK_POP (LocalGS.stackPointer);
+        MovePoint ( pCE2, arg1, (oldRange ? (F26Dot6) MulDiv26Dot6(proj, pCE2_oy[arg1] - oy_RP1, oldRange) : pCE2_oy[arg1] - oy_RP1)
+            -(pCE2_y[arg1] - y_RP1));
+      }
+```
+
+
+### Use 13: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2979
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2979
+  /* Otherwise => desired projection = old projection */
+        arg1 = (ArrayIndex)CHECK_POP (LocalGS.stackPointer);
+        MovePoint ( pCE2, arg1, (oldRange ? (F26Dot6) MulDiv26Dot6(proj, Project (pCE2_ox[arg1] - ox_RP1, pCE2_oy[arg1] -
+            oy_RP1), oldRange) : Project (pCE2_ox[arg1] - ox_RP1, pCE2_oy[arg1] - oy_RP1)) - Project (pCE2_x[arg1] - x_RP1,
+             pCE2_y[arg1] - y_RP1));
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FIXMATH.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

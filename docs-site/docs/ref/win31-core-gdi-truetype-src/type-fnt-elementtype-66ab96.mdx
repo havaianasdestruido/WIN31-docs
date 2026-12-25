@@ -1,0 +1,93 @@
+---
+title: "fnt_ElementType() · FNT.H"
+description: "fnt_ElementType (typedef struct { F26Dot6 *x; /* The Points the In…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 69-81. `fnt_ElementType` is a type alias"
+keywords: ["fnt_ElementType", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "type alias", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/type-fnt-elementtype-66ab96"
+sidebar_label: "fnt_ElementType"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_ElementType() · FNT.H\", \"description\": \"fnt_ElementType (typedef struct { F26Dot6 *x; /* The Points the In…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 69-81. `fnt_ElementType` is a type alias\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-elementtype-66ab96\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_ElementType\", \"codeSampleType\": \"type alias\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_ElementType\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fnt-elementtype-66ab96\"}]}]}'}} />
+</Head>
+
+# fnt_ElementType
+
+`fnt_ElementType` is a  type alias defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H`, lines 69-81. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H#L69) |
+| Lines | 69–81 (13 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | type alias |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+typedef struct { F26Dot6 *x; /* The Points the Interpreter modifies */ F26Dot6 *y; /* The Points the Interpreter modifies */ F26Dot6 *ox; /* Old Points */ F26Dot6 *oy; /* Old Points */ F26Dot6 *oox; /* Old Unscaled Points, really ints */ F26Dot6 *ooy; /* Old Unscaled Points, really ints */ int8 *onCurve; /* indicates if a point is on or off the curve */ int16 *sp; /* Start points */ int16 *ep; /* 
+```
+
+
+## Full definition
+
+```c
+typedef struct {
+    F26Dot6  *x; /* The Points the Interpreter modifies */
+    F26Dot6  *y; /* The Points the Interpreter modifies */
+    F26Dot6  *ox; /* Old Points */
+    F26Dot6  *oy; /* Old Points */
+    F26Dot6  *oox; /* Old Unscaled Points, really ints */
+    F26Dot6  *ooy; /* Old Unscaled Points, really ints */
+    int8 *onCurve; /* indicates if a point is on or off the curve */
+    int16 *sp;  /* Start points */
+    int16 *ep;  /* End points */
+    int8  *f;  /* Internal flags, one byte for every point */
+    int16 nc;  /* Number of contours */
+} fnt_ElementType;
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-94e60c/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

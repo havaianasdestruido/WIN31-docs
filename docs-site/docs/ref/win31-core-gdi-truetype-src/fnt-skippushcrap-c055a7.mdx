@@ -1,0 +1,173 @@
+---
+title: "fnt_SkipPushCrap() · FNT.C"
+description: "fnt_SkipPushCrap (PRIVATE void fnt_SkipPushCrap ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 3768-3795. Internal function for fnt_IF (),"
+keywords: ["fnt_SkipPushCrap", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-skippushcrap-c055a7"
+sidebar_label: "fnt_SkipPushCrap"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_SkipPushCrap() · FNT.C\", \"description\": \"fnt_SkipPushCrap (PRIVATE void fnt_SkipPushCrap ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 3768-3795. Internal function for fnt_IF (),\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-skippushcrap-c055a7\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_SkipPushCrap\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_SkipPushCrap\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-skippushcrap-c055a7\"}]}]}'}} />
+</Head>
+
+# fnt_SkipPushCrap
+
+Internal function for fnt_IF (), and fnt_FDEF ()
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3768) |
+| Lines | 3768–3795 (28 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:314 |
+
+## Signature
+
+```c
+PRIVATE void fnt_SkipPushCrap ()
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_SkipPushCrap ()
+  {
+    register uint8 opCode = LocalGS.opCode;
+    register uint8*instr = LocalGS.insPtr;
+    register ArrayIndex count;
+
+    if (opCode == NPUSHB_CODE) 
+    {
+      count = (ArrayIndex) * instr++;
+      instr += count;
+    } 
+    else if (opCode == NPUSHW_CODE) 
+    {
+      count = (ArrayIndex) * instr++;
+      instr += count + count;
+    } 
+    else if (opCode >= PUSHB_START && opCode <= PUSHB_END) 
+    {
+      count = (ArrayIndex) (opCode - PUSHB_START + 1);
+      instr += count;
+    } 
+    else if (opCode >= PUSHW_START && opCode <= PUSHW_END) 
+    {
+      count = (ArrayIndex) (opCode - PUSHW_START + 1);
+      instr += count + count;
+    }
+    LocalGS.insPtr = instr;
+  }
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+4 references found: 4 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_IF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-if-587cf7/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3826) | 3826 | direct call | confirmed |
+| [fnt_ELSE](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-else-568d62/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3852) | 3852 | direct call | confirmed |
+| [fnt_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-fdef-bd3471/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4185) | 4185 | direct call | confirmed |
+| [fnt_IDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-idef-d929a8/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4276) | 4276 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3826
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3826
+	} 
+	else
+          fnt_SkipPushCrap ();
+      }
+    }
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3852
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3852
+      } 
+      else
+        fnt_SkipPushCrap ();
+    }
+  }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4185
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4185
+    funcStart = LocalGS.insPtr;
+    while ((LocalGS.opCode = *LocalGS.insPtr++) != ENDF_CODE)
+      fnt_SkipPushCrap ();
+
+    funcDef->length = LocalGS.insPtr - funcStart - 1; /* don't execute ENDF */
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4276
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4276
+
+    while ((LocalGS.opCode = *LocalGS.insPtr++) != ENDF_CODE)
+      fnt_SkipPushCrap ();
+
+    instrDef->length = LocalGS.insPtr - instrStart - 1; /* don't execute ENDF */
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

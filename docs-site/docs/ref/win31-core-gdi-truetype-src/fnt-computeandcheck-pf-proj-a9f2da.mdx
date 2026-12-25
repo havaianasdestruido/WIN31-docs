@@ -1,0 +1,186 @@
+---
+title: "fnt_ComputeAndCheck_PF_Proj() · fun…"
+description: "fnt_ComputeAndCheck_PF_Proj (PRIVATE void fnt_ComputeAndCheck_PF_Proj ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1783-1795."
+keywords: ["fnt_ComputeAndCheck_PF_Proj", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-computeandcheck-pf-proj-a9f2da"
+sidebar_label: "fnt_ComputeAndCheck_PF_Proj"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_ComputeAndCheck_PF_Proj() · fun…\", \"description\": \"fnt_ComputeAndCheck_PF_Proj (PRIVATE void fnt_ComputeAndCheck_PF_Proj ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1783-1795.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-computeandcheck-pf-proj-a9f2da\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_ComputeAndCheck_PF_Proj\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_ComputeAndCheck_PF_Proj\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-computeandcheck-pf-proj-a9f2da\"}]}]}'}} />
+</Head>
+
+# fnt_ComputeAndCheck_PF_Proj
+
+Computes LocalGS.pfProj and then does the check
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1783) |
+| Lines | 1783–1795 (13 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:234 |
+
+## Signature
+
+```c
+PRIVATE void fnt_ComputeAndCheck_PF_Proj ()
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_ComputeAndCheck_PF_Proj ()
+  {
+    register VECTORTYPE pfProj;
+
+    pfProj = VECTORDOT (LocalGS.proj.x, LocalGS.free.x) + VECTORDOT (LocalGS.proj.y, LocalGS.free.y);
+    if (pfProj > -ONESIXTEENTHVECTOR && pfProj < ONESIXTEENTHVECTOR) 
+    {
+      pfProj = pfProj < 0 ? -ONEVECTOR : ONEVECTOR; /* Prevent divide by small number */
+    }
+    LocalGS.pfProj = pfProj;
+
+    LocalGS.cvtDiagonalStretch = 0;      /* invalidate cache */ 
+  }
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+6 references found: 6 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_SPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-spvtl-73f2b7/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1895) | 1895 | direct call | confirmed |
+| [fnt_SDPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sdpvtl-1004a2/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1932) | 1932 | direct call | confirmed |
+| [fnt_SFVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sfvtl-2d913d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1960) | 1960 | direct call | confirmed |
+| [fnt_WPV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-wpv-ac1a26/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1973) | 1973 | direct call | confirmed |
+| [fnt_WFV](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-wfv-65baf3/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1988) | 1988 | direct call | confirmed |
+| [fnt_AA](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-aa-3c773f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3308) | 3308 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1895
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1895
+      LocalGS.proj.x                 = -tmp;
+    }
+    fnt_ComputeAndCheck_PF_Proj ();
+    LocalGS.MovePoint = fnt_MovePoint;
+    LocalGS.Project = fnt_Project;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1932
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1932
+      LocalGS.oldProj.x      = -tmp;
+    }
+    fnt_ComputeAndCheck_PF_Proj ();
+
+    LocalGS.MovePoint = fnt_MovePoint;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1960
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1960
+      LocalGS.free.x     = -tmp;
+    }
+    fnt_ComputeAndCheck_PF_Proj ();
+    LocalGS.MovePoint = fnt_MovePoint;
+  }
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1973
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1973
+    LocalGS.proj.x = (VECTORTYPE) CHECK_POP (LocalGS.stackPointer);
+
+    fnt_ComputeAndCheck_PF_Proj ();
+
+    LocalGS.MovePoint = fnt_MovePoint;
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1988
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1988
+    LocalGS.free.x = (VECTORTYPE) CHECK_POP (LocalGS.stackPointer);
+
+    fnt_ComputeAndCheck_PF_Proj ();
+
+    LocalGS.MovePoint = fnt_MovePoint;
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3308
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3308
+        LocalGS.proj.y = -LocalGS.proj.y;
+      }
+      fnt_ComputeAndCheck_PF_Proj ();
+
+      tmp32 = fnt_Project (LocalGS.CE1->x[LocalGS.Pt0] - LocalGS.CE0->x[ptNum], LocalGS.CE1->y[LocalGS.Pt0] - LocalGS.CE0->y[ptNum]);
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [VECTORDOT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectordot-5444cb/) | macro expansion | 1787 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

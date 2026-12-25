@@ -1,0 +1,268 @@
+---
+title: "sfnt_UnfoldCurve() · SFNT.C"
+description: "sfnt_UnfoldCurve (static int sfnt_UnfoldCurve (fsg_SplineKey*key, s…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 136-280."
+keywords: ["sfnt_UnfoldCurve", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-4b0d22"
+sidebar_label: "sfnt_UnfoldCurve"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sfnt_UnfoldCurve() · SFNT.C\", \"description\": \"sfnt_UnfoldCurve (static int sfnt_UnfoldCurve (fsg_SplineKey*key, s…) in WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, lines 136-280.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-4b0d22\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sfnt_UnfoldCurve\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sfnt_UnfoldCurve\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-4b0d22\"}]}]}'}} />
+</Head>
+
+# sfnt_UnfoldCurve
+
+`sfnt_UnfoldCurve` is a  file-local function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C`, lines 136-280. It calls `fsg_SetUpElement`, `fsg_IncrementElement`, `SWAPWINC`, `GetUnsignedByte` (10 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L136) |
+| Lines | 136–280 (145 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | internal |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:107 |
+
+## Signature
+
+```c
+static int sfnt_UnfoldCurve (fsg_SplineKey*key, sfnt_PackedSplineFormat*charData, unsigned length, unsigned *elementCount)
+```
+
+
+## Full definition
+
+```c
+static int	sfnt_UnfoldCurve (fsg_SplineKey*key,
+sfnt_PackedSplineFormat*charData,
+unsigned length,
+unsigned *elementCount)
+{
+  register int z;
+  register uint8 flag, *byteP, *byteP2;
+  register uint8  FAR *p;
+  register F26Dot6 *cpPtr;
+  fnt_ElementType * elementPtr;
+  int numPoints;
+
+  elementPtr  = & (key->elementInfoRec.interpreterElements[GLYPHELEMENT]);
+
+  if (*elementCount == GLYPHELEMENT) 
+  {
+    key->totalContours = 0;
+    fsg_SetUpElement (key, GLYPHELEMENT);
+  } 
+  else 
+  {
+      /* # of points in previous component */
+    fsg_IncrementElement (key, GLYPHELEMENT, key->numberOfRealPointsInComponent, elementPtr->nc);
+  }
+  key->totalComponents = *elementCount;
+
+ (*elementCount)++;
+  key->glyphLength = length;
+  if (length <= 0) 
+  {
+    elementPtr->nc = 1;
+    key->totalContours += 1;
+
+    elementPtr->sp[0] = 0;
+    elementPtr->ep[0] = 0;
+
+    elementPtr->onCurve[0] = ONCURVE;
+    elementPtr->oox[0] = 0;
+    elementPtr->ooy[0] = 0;
+    return NO_ERR; /***************** exit here ! *****************/
+  }
+
+  elementPtr->nc = charData->numberContours;
+  z = (int) elementPtr->nc;
+  key->totalContours += z;
+  if (z < 0 || z > (int)key->maxProfile.maxContours)
+    return CONTOUR_DATA_ERR;
+
+  {   /* <4> */
+    register int16*sp = elementPtr->sp;
+    register int16*ep = elementPtr->ep;
+    int16 FAR * charDataEP = charData->endPoints;
+    register LoopCount i;
+    *sp++ = 0;
+    *ep = SWAPWINC (charDataEP);
+    for (i = z - 2; i >= 0; --i)
+    {
+      *sp++ = *ep++ + 1;
+      *ep = SWAPWINC (charDataEP);
+    }
+    numPoints = *ep + 1;
+  }
+
+/* Do flags */
+  p = charData->flags;
+  byteP = elementPtr->onCurve;
+  byteP2 = byteP + numPoints;         /* only need to set this guy once */
+  while (byteP < byteP2)
+  {
+    *byteP++ = flag = GetUnsignedByte (p);
+    if (flag & REPEAT_FLAGS) 
+    {
+      register LoopCount count = GetUnsignedByte (p);
+      while (count--) 
+      {
+	*byteP++ = flag;
+      }
+    }
+  }
+
+/* Do X first */
+  z = 0;
+  byteP = elementPtr->onCurve;
+  cpPtr = elementPtr->oox;
+  while (byteP < byteP2)
+  {
+    if ((flag = *byteP++) & XSHORT) 
+    {
+      if (flag & SHORT_X_IS_POS)
+	z += GetUnsignedByte (p);
+      else
+	z -= GetUnsignedByte (p);
+    } 
+    else if (! (flag & NEXT_X_IS_ZERO)) 
+    { /* This means we have a int32 (2 byte) vector */
+#ifdef BYTEREAD
+      z += (int) ((int8)(*p++) << 8);
+      z += (uint8) * p++;
+#else
+      z += * ((int16 FAR *)p);
+      p += sizeof (int16);
+#endif
+    }
+    *cpPtr++ = (F26Dot6) z;
+  }
+
+/* Now Do Y */
+  z = 0;
+  byteP = elementPtr->onCurve;
+  cpPtr = elementPtr->ooy;
+  while (byteP < byteP2)
+  {
+    if ((flag = *byteP) & YSHORT) 
+    {
+      if (flag & SHORT_Y_IS_POS)
+	z += GetUnsignedByte (p);
+      else
+	z -= GetUnsignedByte (p);
+    } 
+    else if (! (flag & NEXT_Y_IS_ZERO)) 
+    { /* This means we have a int32 (2 byte) vector */
+#ifdef BYTEREAD
+      z += (int) ((int8)(*p++) << 8);
+      z += (uint8) * p++;
+#else
+      z += * ((int16 FAR *)p);
+      p += sizeof (int16);
+#endif
+    }
+    *cpPtr++ = z;
+
+    *byteP++ = flag & (uint8)ONCURVE; /* Filter out unwanted stuff */
+  }
+
+  key->numberOfRealPointsInComponent = numPoints;
+  if (numPoints > (int) key->maxProfile.maxPoints)
+    return POINTS_DATA_ERR;
+
+  if (! (key->compFlags & NON_OVERLAPPING)) 
+  {
+    elementPtr->onCurve[0] |= OVERLAP;
+  }
+
+  return NO_ERR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*charData` | `sfnt_PackedSplineFormat` | `sfnt_PackedSplineFormat` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 3 | `length` | `unsigned` | `unsigned` — passed as argument 1 of `if()` at line 164; returned to the caller (line 163); tested by the condition at line 164. |
+| 4 | `*elementCount` | `unsigned` | `unsigned` — tested by the condition at line 150; returned to the caller (line 160). |
+
+### Returns
+
+Returns at 4 points: `NO_ERR`, `CONTOUR_DATA_ERR`, `POINTS_DATA_ERR`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Declared in the module header as `int sfnt_UnfoldCurve (fsg_SplineKey*key, sfnt_PackedSplineFormat*charData, unsigned length, unsigned *elementCount);`.
+- Compiled only under: `#ifndef IN_ASM`.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L821) | 821 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:821
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 821
+    }
+
+    if (!(result = sfnt_UnfoldCurve (key, &charData, length, elementCount)))
+    {
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [fsg_SetUpElement](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setupelement-490544/) | direct call | 153 | confirmed |
+| [fsg_IncrementElement](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-incrementelement-7da4aa/) | direct call | 158 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 190 | confirmed |
+| SWAPWINC _(outside the documented scope of this build)_ | macro expansion | 194 | confirmed |
+| [GetUnsignedByte](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-getunsignedbyte-21aac3/) | macro expansion | 205 | confirmed |
+| [GetUnsignedByte](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-getunsignedbyte-21aac3/) | macro expansion | 208 | confirmed |
+| [GetUnsignedByte](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-getunsignedbyte-21aac3/) | macro expansion | 225 | confirmed |
+| [GetUnsignedByte](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-getunsignedbyte-21aac3/) | macro expansion | 227 | confirmed |
+| [GetUnsignedByte](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-getunsignedbyte-21aac3/) | macro expansion | 251 | confirmed |
+| [GetUnsignedByte](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-getunsignedbyte-21aac3/) | macro expansion | 253 | confirmed |
+
+## Related
+
+- [Everything in SFNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-7a62c5/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-a8ef09/) — line 286
+- [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) — line 357
+- [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) — line 393
+- [sfnt_GetDataPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getdataptr-4ef333/) — line 420
+- [sfnt_ComputeUnkownIndex](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeunkownindex-f5b7a8/) — line 445
+- [sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-1f348a/) — line 455
+- [sfnt_ComputeIndex2](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex2-4a0dae/) — line 487
+- [sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-3382eb/) — line 529
+- [sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-f72509/) — line 633
+- [sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df/) — line 651
+- [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) — line 724
+- [sfnt_GetGlyphLocation](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getglyphlocation-c16795/) — line 747
+- …and 1 more symbols in the same file.

@@ -1,0 +1,164 @@
+---
+title: "fnt_RoundOff() · FNT.C"
+description: "fnt_RoundOff (F26Dot6 fnt_RoundOff (register F26Dot6 xin, F26Do…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1280-1297. Internal rounding routine Signature,"
+keywords: ["fnt_RoundOff", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-roundoff-8f57eb"
+sidebar_label: "fnt_RoundOff"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_RoundOff() · FNT.C\", \"description\": \"fnt_RoundOff (F26Dot6 fnt_RoundOff (register F26Dot6 xin, F26Do…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1280-1297. Internal rounding routine Signature,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundoff-8f57eb\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_RoundOff\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_RoundOff\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundoff-8f57eb\"}]}]}'}} />
+</Head>
+
+# fnt_RoundOff
+
+Internal rounding routine
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1280) |
+| Lines | 1280–1297 (18 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:210 |
+
+## Signature
+
+```c
+F26Dot6 fnt_RoundOff (register F26Dot6 xin, F26Dot6 engine)
+```
+
+
+## Full definition
+
+```c
+F26Dot6 fnt_RoundOff (register F26Dot6 xin, F26Dot6 engine)
+{
+  register F26Dot6 x = xin;
+
+  if (x >= 0) 
+  {
+    x += engine;
+  } 
+  else 
+  {
+    x -= engine;
+  }
+  if (( (int32) (xin ^ x)) < 0 && xin) 
+  {
+    x = 0; /* The sign flipped, make zero */
+  }
+  return x;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `xin` | `F26Dot6` | `F26Dot6` — passed as argument 1 of `fnt_RoundOff()` at line 1280; returned to the caller (line 1282). |
+| 2 | `engine` | `F26Dot6` | `F26Dot6` — passed as argument 2 of `fnt_RoundOff()` at line 1280; returned to the caller (line 1286); returned to the caller (line 1290). |
+
+### Returns
+
+Returns at 1 point: `x`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+4 references found: 3 confirmed, 1 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_SetRoundState](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setroundstate-4b6472/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2262) | 2262 | address taken | possible |
+| [fnt_NROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nround-d8a305/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3944) | 3944 | direct call | confirmed |
+| [fnt_MDRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mdrp-ae0649/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4019) | 4019 | direct call | confirmed |
+| [fnt_MIRP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mirp-84cc11/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4118) | 4118 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2262
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2262
+      break;
+    case ROFF_CODE: 
+      *rndFunc = fnt_RoundOff; 
+      break;
+    case RDTG_CODE: 
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3944
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3944
+    CHECK_RANGE (LocalGS.opCode, 0x6C, 0x6F);
+
+    arg1 = fnt_RoundOff (arg1, LocalGS.globalGS->engine[LocalGS.opCode - 0x6c]);
+    CHECK_PUSH (LocalGS.stackPointer , arg1);
+  }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4019
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4019
+    else 
+    {
+      tmp = fnt_RoundOff (tmp, globalGS->engine[LocalGS.opCode & 0x03]);
+    }
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4118
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4118
+    } 
+    else 
+      tmp = fnt_RoundOff (tmp, engine[opCode & 0x03]);
+
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

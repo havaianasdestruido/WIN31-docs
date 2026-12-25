@@ -1,0 +1,237 @@
+---
+title: "fs_NewSfnt() · FSCALER.C"
+description: "fs_NewSfnt (FS_ENTRY FAR fs_NewSfnt (fs_GlyphInputType *input…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 265-347. This guy asks for memmory for points,"
+keywords: ["fs_NewSfnt", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc"
+sidebar_label: "fs_NewSfnt"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fs_NewSfnt() · FSCALER.C\", \"description\": \"fs_NewSfnt (FS_ENTRY FAR fs_NewSfnt (fs_GlyphInputType *input…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 265-347. This guy asks for memmory for points,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fs_NewSfnt\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fs_NewSfnt\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc\"}]}]}'}} />
+</Head>
+
+# fs_NewSfnt
+
+This guy asks for memmory for points, instructions, fdefs and idefs
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L265) |
+| Lines | 265–347 (83 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.H:282 |
+
+## Signature
+
+```c
+FS_ENTRY FAR fs_NewSfnt (fs_GlyphInputType *inputPtr, fs_GlyphInfoType *outputPtr)
+```
+
+
+## Full definition
+
+```c
+FS_ENTRY FAR fs_NewSfnt (fs_GlyphInputType *inputPtr, fs_GlyphInfoType *outputPtr)
+{
+  int   error;
+
+  FS_SETUPKEY (INITIALIZED);
+
+#ifdef PC_OS
+  key->clientID = inputPtr->clientID;
+  key->memoryBases = inputPtr->memoryBases;
+#endif
+
+  SETJUMP (key, error);
+
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+
+  sfnt_DoOffsetTableMap (key);					/* Map offset and length table */
+
+  {
+    sfnt_FontHeaderPtr fontHead = (sfnt_FontHeaderPtr)sfnt_GetTablePtr (key, sfnt_fontHeader, true);
+    sfnt_HorizontalHeaderPtr horiHead = (sfnt_HorizontalHeaderPtr)sfnt_GetTablePtr (key, sfnt_horiHeader, true);
+
+    if (fontHead->magicNumber != SFNT_MAGIC)
+    { 
+      return BAD_MAGIC_ERR; 
+    }
+    key->emResolution            = SWAPW (fontHead->unitsPerEm);
+    key->fontFlags               = SWAPW (fontHead->flags);
+    key->numberOf_LongHorMetrics = SWAPW (horiHead->numberOf_LongHorMetrics);
+    key->indexToLocFormat        = fontHead->indexToLocFormat;
+
+#ifdef PC_OS
+    {
+      FUnit xMax = SWAPW (fontHead->xMax);
+      FUnit yMax = SWAPW (fontHead->yMax);
+      FUnit xMin = - SWAPW (fontHead->xMin);
+      FUnit yMin = - SWAPW (fontHead->yMin);
+
+      key->xFontBoundMax = xMax >= xMin ? xMax : xMin;
+      key->yFontBoundMax = yMax >= yMin ? yMax : yMin;
+    }
+#endif
+
+    RELEASESFNTFRAG(key, horiHead);
+    RELEASESFNTFRAG(key, fontHead);
+  }
+  {
+    voidPtr p = sfnt_GetTablePtr (key, sfnt_maxProfile, true);
+    key->maxProfile = * ((sfnt_maxProfileTablePtr) p);
+#ifdef INTEL
+    {
+      int16 * p;
+      for (p = (int16 *) & key->maxProfile; p < (int16 *) & key->maxProfile + sizeof (key->maxProfile) / sizeof (int16); p++)
+	*p = SWAPW (*p);
+    }
+#endif
+
+    RELEASESFNTFRAG(key, p);
+  }
+
+  outputPtr->memorySizes[PRIVATE_FONT_SPACE_BASE]	 = fsg_PrivateFontSpaceSize (key) + STAMPEXTRA;
+  outputPtr->memorySizes[WORK_SPACE_BASE]                = fsg_WorkSpaceSetOffsets (key) + STAMPEXTRA;
+
+  if (error = sfnt_ComputeMapping (key, inputPtr->param.newsfnt.platformID, inputPtr->param.newsfnt.specificID))
+    return error;
+
+  SET_STATE (INITIALIZED | NEWSFNT);
+  key->scanControl = 0;
+
+/*
+	 *	Can't run font program yet, we don't have any memmory for the graphic state
+	 *	Mark it to be run in NewTransformation.
+	 */
+  key->executeFontPgm = true;
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[1] + outputPtr->memorySizes[1]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+#endif
+  return NO_ERR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*inputPtr` | `fs_GlyphInputType` | `fs_GlyphInputType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*outputPtr` | `fs_GlyphInfoType` | `fs_GlyphInfoType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+Returns at 3 points: `BAD_MAGIC_ERR`, `error`, `NO_ERR`.
+
+### Side effects
+
+- Calls allocation routines: `fs_NewSfnt`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred**: memory is allocated here and not released in this routine, so the caller owns the result unless a later call frees it.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [CreateFnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/createfnt-64d1e3/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L584) | 584 | direct call | confirmed |
+| [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L147) | 147 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C:584
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, line 584
+
+    // Fill in the Directory table, check that the font is valid flags+cmap
+  if (fs_NewSfnt  (&inputPtr, &outputPtr) != OUT_OF_RANGE_SUBTABLE || key.offsetTableMap[sfnt_charToIndexMap].Length == 0)
+  {
+    FdUnloadFontFile ((HFF) pfnt);
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:147
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 147
+    pfc->fgi.clientID = CLIENTID (pfnt);
+
+    if (!fs_NewSfnt (&pfc->fgi, &pfc->fgo))
+    {
+        // alloc the memory segment
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) | direct call | 269 | possible |
+| [SETJUMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-setjump-fec0e8/) | macro expansion | 276 | confirmed |
+| error _(outside the documented scope of this build)_ | address taken | 276 | possible |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 278 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 279 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 280 | confirmed |
+| [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) | direct call | 282 | confirmed |
+| [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) | direct call | 285 | confirmed |
+| [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) | direct call | 286 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 292 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 293 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 294 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 299 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 300 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 301 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 302 | confirmed |
+| [RELEASESFNTFRAG](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-releasesfntfrag-169fd3/) | macro expansion | 309 | confirmed |
+| [RELEASESFNTFRAG](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-releasesfntfrag-169fd3/) | macro expansion | 310 | confirmed |
+| [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) | direct call | 313 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 319 | confirmed |
+| [RELEASESFNTFRAG](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-releasesfntfrag-169fd3/) | macro expansion | 323 | confirmed |
+| [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) | direct call | 326 | confirmed |
+| [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) | direct call | 327 | confirmed |
+| error _(outside the documented scope of this build)_ | address taken | 329 | possible |
+| [sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df/) | direct call | 329 | confirmed |
+| error _(outside the documented scope of this build)_ | address taken | 330 | possible |
+| [SET_STATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-set-state-81615a/) | macro expansion | 332 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 342 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 343 | confirmed |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | direct call | 344 | confirmed |
+
+## Related
+
+- [Everything in FSCALER.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649/) — the file page lists all 18 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) — line 151
+- [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) — line 157
+- [dummyReleaseSfntFrag](/WIN31-docs/ref/win31-core-gdi-truetype-src/dummyreleasesfntfrag-4f27ff/) — line 184
+- [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) — line 195
+- [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) — line 230
+- [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) — line 238
+- [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) — line 350
+- [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) — line 479
+- [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) — line 523
+- [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) — line 548
+- [fs_ContourNoGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contournogridfit-0d746e/) — line 616
+- [fs_ContourGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contourgridfit-a13dbd/) — line 622
+- …and 5 more symbols in the same file.

@@ -1,0 +1,109 @@
+---
+title: "FSGLUE.C — TRUETYPE/SRC source file"
+description: "FSGLUE.C in WIN31/CORE/GDI/TRUETYPE/SRC: 34 functions, 19 macros and 0 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["FSGLUE.C", "WIN31/CORE/GDI/TRUETYPE/SRC", "c", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/fsglue-118d26"
+sidebar_label: "FSGLUE.C"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FSGLUE.C — TRUETYPE/SRC source file\", \"description\": \"FSGLUE.C in WIN31/CORE/GDI/TRUETYPE/SRC: 34 functions, 19 macros and 0 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FSGLUE.C\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26\"}]}]}'}} />
+</Head>
+
+# FSGLUE.C
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| Lines | 1,253 |
+| Bytes | 42,948 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | degraded (diagnostics present) |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Functions and procedures (34)
+
+| Symbol | Kind | Lines | Summary |
+| --- | --- | --- | --- |
+| [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) | function | 203–218 | fsg_PrivateFontSpaceSize : This data should remain intact for the life of the sfnt… |
+| [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) | function | 227–241 | fsg_WorkSpaceSetOffsets : This stuff changes with each glyph Computes the workspace size… |
+| [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) | function | 243–275 | `fsg_SetOffestPtr` is a file-local function defined in… |
+| [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) | function | 282–304 | `fsg_CopyElementBackwards` is a file-local function defined in… |
+| [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) | function | 312–338 | Good for transforming fixed point |
+| [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) | function | 344–347 | This could be faster |
+| [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) | function | 358–375 | B = A * B; &lt;4&gt; \| a b 0 \| B = \| c d 0 \| * B; \| 0 0 1 |
+| [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) | function | 387–397 | scales a matrix by sx and |
+| [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) | function | 404–417 | `fsg_Max45Trick` is a file-local function defined in… |
+| [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) | function | 429–441 | Sets key-&gt;phaseShift to true if X or Y are at 45 degrees, flaging the outline to be moved… |
+| [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) | function | 447–450 | Returns true if we have the identity |
+| [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) | function | 453–456 | `fsg_Non90Degrees` is a file-local function defined in… |
+| [fsg_FRound](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fround-f6c4aa/) | function | 463–466 | `fsg_FRound` is a file-local function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C`,… |
+| [fsg_SRound](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-sround-b6325b/) | function | 471–476 | Medium |
+| [fsg_FixRound](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixround-838473/) | function | 481–484 | Fixed Rounding (scaling), really |
+| [fsg_CountLowZeros](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-countlowzeros-c06b1c/) | function | 497–504 | fsg_GetShift return 2log of n if the log is an integer otherwise -1; counts number of low… |
+| [fsg_GetShift](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getshift-ac749a/) | function | 513–519 | fsg_GetShift return 2log of n if n is a power of 2 otherwise |
+| [fsg_max_abs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max-abs-ec30b1/) | function | 521–528 | `fsg_max_abs` is a file-local function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C`,… |
+| [fsg_ComputeScaling](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-computescaling-e7adb5/) | function | 530–562 | `fsg_ComputeScaling` is a file-local function defined in… |
+| [fsg_InitInterpreterTrans](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b/) | function | 580–647 | `fsg_InitInterpreterTrans` is a function defined in… |
+| [fsg_ShiftChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-shiftchar-96f213/) | function | 655–675 | fsg_ShiftChar Shifts a character |
+| [fsg_Scale](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-scale-761517/) | function | 677–713 | `fsg_Scale` is a file-local function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C`,… |
+| [fsg_ScaleCVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-scalecvt-453e14/) | function | 719–728 | `fsg_ScaleCVT` is a file-local function defined in… |
+| [fsg_ScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-scalechar-b5e7ac/) | function | 737–741 | fsg_ScaleChar &lt;3&gt; Scales a character and the advancewidth + |
+| [fsg_SetUpElement](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setupelement-490544/) | function | 747–778 | fsg_SetUpElement |
+| [fsg_IncrementElement](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-incrementelement-7da4aa/) | function | 784–798 | fsg_IncrementElement |
+| [fsg_ZeroOutTwilightZone](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-zeroouttwilightzone-0d3dc6/) | function | 804–841 | fsg_ZeroOutTwilightZone |
+| [fsg_SetUpProgramPtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setupprogramptrs-30365c/) | function | 847–874 | Assign pgmList[] for each pre |
+| [fsg_SetUpTablePtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setuptableptrs-b9f9a0/) | function | 877–892 | `fsg_SetUpTablePtrs` is a file-local function defined in… |
+| [fsg_RunPreProgram](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runpreprogram-0ab47f/) | function | 901–952 | fsg_RunPreProgram Runs the pre-program and scales the control value |
+| [fsg_RunFontProgram](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runfontprogram-d978be/) | function | 958–973 | All this guy does is record FDEFs and IDEFs, anything else is |
+| [fsg_InnerGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388/) | function | 979–1176 | fsg_InnerGridFit |
+| [fsg_InitLocalT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initlocalt-d645f8/) | function | 1185–1202 | `fsg_InitLocalT` is a file-local function defined in… |
+| [fsg_GridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-gridfit-04f8df/) | function | 1215–1253 | `fsg_GridFit` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C`, lines… |
+
+## Macros (19)
+
+| Macro | Line | Definition |
+| --- | --- | --- |
+| [WORD_ALIGN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-word-align-d2e976/) | 132 | #define WORD_ALIGN(n) |
+| [LONG_WORD_ALIGN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-long-word-align-754c07/) | 133 | #define LONG_WORD_ALIGN(n) |
+| [FIXEDTODOT6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fixedtodot6-c18e62/) | 139 | #define FIXEDTODOT6(n) |
+| [FRACT2FIX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fract2fix-02131a/) | 140 | #define FRACT2FIX(n) |
+| [CLOSETOONE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-closetoone-3e3663/) | 142 | #define CLOSETOONE(x) |
+| [MAKEABS](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-makeabs-8b5823/) | 144 | #define MAKEABS(x) |
+| [MAX](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-max-b861a3/) | 145 | #define MAX(a, b) |
+| [NUMBEROFPOINTS](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-numberofpoints-6379e2/) | 147 | #define NUMBEROFPOINTS(elementPtr) |
+| [LOOPDOWN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-loopdown-b432fc/) | 149 | #define LOOPDOWN(n) |
+| [ULOOPDOWN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-uloopdown-e8077a/) | 150 | #define ULOOPDOWN(n) |
+| [fsg_MxCopy](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-mxcopy-9cde03/) | 152 | #define fsg_MxCopy(a, b) |
+| [FROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fround-d9d056/) | 155 | #define FROUND(x, n, d, s) |
+| [SROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-sround-553de8/) | 158 | #define SROUND(x, n, d, halfd) |
+| [sfnt_Length](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-sfnt-length-f5fb30/) | 161 | #define sfnt_Length(key, Table) |
+| [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-max45trick-e3851e/) | 419 | #define fsg_Max45Trick(x, y) |
+| [ISNOTPOWEROF2](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-isnotpowerof2-8609b8/) | 506 | #define ISNOTPOWEROF2(n) |
+| [FITSINAWORD](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fitsinaword-edcdf3/) | 507 | #define FITSINAWORD(n) |
+| [IS_STRETCHED](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-is-stretched-beec12/) | 578 | #define IS_STRETCHED(t) |
+| [fsg_InitLocalT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-initlocalt-4b9431/) | 1208 | #define fsg_InitLocalT(key) |
+
+## Globals and constants (1)
+
+| Symbol | Kind | Line | Declaration |
+| --- | --- | --- | --- |
+| [IdMatrix](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) | global variable | 1206 | transMatrix IdMatrix |
+
+## External declarations (1)
+
+| Symbol | Line | Signature |
+| --- | --- | --- |
+| [FastScaleChar](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) | 171 | void FastScaleChar (fnt_ScaleRecord *sc, F26Dot6 *oop, F26Dot6 *p, int numPts) |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

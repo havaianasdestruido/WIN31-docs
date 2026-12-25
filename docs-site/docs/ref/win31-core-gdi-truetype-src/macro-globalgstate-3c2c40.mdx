@@ -1,0 +1,186 @@
+---
+title: "GLOBALGSTATE() · FNT.H"
+description: "GLOBALGSTATE (#define GLOBALGSTATE(key)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 285-286. `GLOBALGSTATE` is a function-like macro defined in"
+keywords: ["GLOBALGSTATE", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-globalgstate-3c2c40"
+sidebar_label: "GLOBALGSTATE"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"GLOBALGSTATE() · FNT.H\", \"description\": \"GLOBALGSTATE (#define GLOBALGSTATE(key)) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H, lines 285-286. `GLOBALGSTATE` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-globalgstate-3c2c40\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"GLOBALGSTATE\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"GLOBALGSTATE\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-globalgstate-3c2c40\"}]}]}'}} />
+</Head>
+
+# GLOBALGSTATE
+
+`GLOBALGSTATE` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H`, lines 285-286. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H#L285) |
+| Lines | 285–286 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define GLOBALGSTATE(key)
+```
+
+
+Macro parameters: `key`.
+
+## Full definition
+
+```c
+#define GLOBALGSTATE(key)           (fnt_GlobalGraphicStateType*) FONT_OFFSET (key->memoryBases[PRIVATE_FONT_SPACE_BASE], key->offset_globalGS)
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `key` | `—` | `unspecified type` — passed as argument 1 of `GLOBALGSTATE()` at line 285; passed as argument 1 of `FONT_OFFSET()` at line 285; dereferenced to read field `memoryBases` at line 285. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+8 references found: 8 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_InitInterpreterTrans](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L582) | 582 | macro expansion | confirmed |
+| [fsg_ScaleCVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-scalecvt-453e14/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L721) | 721 | macro expansion | confirmed |
+| [fsg_SetUpTablePtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setuptableptrs-b9f9a0/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L880) | 880 | macro expansion | confirmed |
+| [fsg_RunPreProgram](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runpreprogram-0ab47f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L906) | 906 | macro expansion | confirmed |
+| [fsg_RunFontProgram](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runfontprogram-d978be/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L960) | 960 | macro expansion | confirmed |
+| [fsg_InnerGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L982) | 982 | macro expansion | confirmed |
+| [fsg_GridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-gridfit-04f8df/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L1219) | 1219 | macro expansion | confirmed |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L851) | 851 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:582
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 582
+void fsg_InitInterpreterTrans (register fsg_SplineKey *key, Fixed *pinterpScalarX, Fixed *pinterpScalarY, Fixed *pmetricScalarX, Fixed *pmetricScalarY)
+{
+  register fnt_GlobalGraphicStateType *globalGS = GLOBALGSTATE(key);
+  transMatrix  *trans    = &key->currentTMatrix;
+  int          pixelsPerEm;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:721
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 721
+static void fsg_ScaleCVT( register fsg_SplineKey *key, LoopCount numCVT, register F26Dot6 *cvt, register sfnt_ControlValuePtr srcCVT )
+{
+  register fnt_GlobalGraphicStateType *globalGS = GLOBALGSTATE(key);
+  register F26Dot6  *cvt2;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:880
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 880
+{
+  uint8 * private_FontSpacePtr = key->memoryBases[PRIVATE_FONT_SPACE_BASE];
+  fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+
+  switch (pgmIndex) 
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:906
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 906
+  F26Dot6 * cvt = (F26Dot6 *) FONT_OFFSET (key->memoryBases[PRIVATE_FONT_SPACE_BASE], key->offset_controlValues);
+
+  fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+  fnt_pgmList                *ppgmList = &globalGS->pgmList[PREPROGRAM];
+  int numCvt;
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:960
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 960
+int     fsg_RunFontProgram (fsg_SplineKey*key)
+{
+  fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+  fnt_pgmList                *ppgmList = &globalGS->pgmList[FONTPROGRAM];
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:982
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 982
+BBOX *bbox, unsigned sizeOfInstructions, uint8 *instructionPtr, boolean finalCompositePass)
+{
+  fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+
+  register fnt_ElementType 	*elementPtr;
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:1219
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 1219
+  int	result;
+  unsigned elementCount;
+  fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+
+  fsg_SetUpElement (key, TWILIGHTZONE);/* TWILIGHT ZONE ELEMENT */
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:851
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 851
+      uint16 flags;
+      boolean transformTrashed = false;
+      fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+
+        /* save the base scaling factors in case it will be used */
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FNT.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-94e60c/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

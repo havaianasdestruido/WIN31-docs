@@ -1,0 +1,82 @@
+---
+title: "THUNK16.ASM — TRUETYPE/SRC source f…"
+description: "THUNK16.ASM in WIN31/CORE/GDI/TRUETYPE/SRC: 10 functions, 4 macros and 0 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["THUNK16.ASM", "WIN31/CORE/GDI/TRUETYPE/SRC", "asm", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/thunk16-fd5bf7"
+sidebar_label: "THUNK16.ASM"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"THUNK16.ASM — TRUETYPE/SRC source f…\", \"description\": \"THUNK16.ASM in WIN31/CORE/GDI/TRUETYPE/SRC: 10 functions, 4 macros and 0 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"THUNK16.ASM\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7\"}]}]}'}} />
+</Head>
+
+# THUNK16.ASM
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| Assembly dialect | masm |
+| Lines | 686 |
+| Bytes | 15,485 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | clean |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Functions and procedures (10)
+
+| Symbol | Kind | Lines | Summary |
+| --- | --- | --- | --- |
+| [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-74d0d8/) | assembly procedure | 64–69 | `ProcName` is a file-local assembly procedure defined in… |
+| [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-30f24a/) | assembly procedure | 70–130 | `ProcName` is a file-local assembly procedure defined in… |
+| [FdFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdfunc-0e1f9a/) | assembly procedure | 131–138 | `FdFunc` is a file-local assembly procedure defined in… |
+| [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-4003a4/) | assembly procedure | 249–267 | `FdEnable` is a public assembly procedure defined in… |
+| [CallFD](/WIN31-docs/ref/win31-core-gdi-truetype-src/callfd-d62eb8/) | assembly procedure | 292–387 | `CallFD` is a file-local assembly procedure defined in… |
+| [routine](/WIN31-docs/ref/win31-core-gdi-truetype-src/routine-6a4ac6/) | assembly procedure | 405–416 | `routine` is a file-local assembly procedure defined in… |
+| [FracSqrtFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fracsqrtfar-d8b4d1/) | assembly procedure | 429–436 | `FracSqrtFar` is a public assembly procedure defined in… |
+| [@Thunk16Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/thunk16init-afc35e/) | assembly procedure | 472–561 | `@Thunk16Init` is a public assembly procedure defined in… |
+| [@SetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setpsp-c0f337/) | assembly procedure | 576–582 | SetPSP and GetPSP ; Set/Get a |
+| [@GetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/getpsp-21f735/) | assembly procedure | 585–591 | `@GetPSP` is a file-local assembly procedure defined in… |
+
+## Macros (4)
+
+| Macro | Line | Definition |
+| --- | --- | --- |
+| [fd_proc](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fd-proc-26f9a2/) | 63 | fd_proc MACRO ProcName, attrib |
+| [fd_proc](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fd-proc-26f9a2/) | 69 | fd_proc MACRO ProcName, attrib |
+| [MkFdProc](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mkfdproc-304695/) | 128 | MkFdProc MACRO FdFunc, n, argc |
+| [mathText](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mathtext-d031db/) | 399 | mathText MACRO routine |
+
+## Globals and constants (18)
+
+| Symbol | Kind | Line | Declaration |
+| --- | --- | --- | --- |
+| [ExitRasterizer](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | global variable | 1 | ExitRasterizer: (public data label) |
+| [IsNot386](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | global variable | 1 | IsNot386: (public data label) |
+| [_StartHeap](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | global variable | 1 | _StartHeap: (public data label) |
+| [SEG_TEXT_NAME](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 27 | SEG_TEXT_NAME equ _TEXT_T2 |
+| [SEG_DATA_NAME](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 28 | SEG_DATA_NAME equ _DATA_T2 |
+| [CLASS_DATA](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 29 | CLASS_DATA equ WORD PUBLIC 'FAR_DATA' |
+| [SEG_TEXT_NAME](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 41 | SEG_TEXT_NAME equ _TEXT |
+| [SEG_DATA_NAME](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 42 | SEG_DATA_NAME equ _DATA |
+| [CLASS_DATA](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 43 | CLASS_DATA equ WORD PUBLIC 'DATA' |
+| [WF_CPU086](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 50 | WF_CPU086 equ 40h |
+| [WF_CPU186](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 51 | WF_CPU186 equ 80h |
+| [WF_CPU286](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 52 | WF_CPU286 equ 02h |
+| [WF_CPU386](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 53 | WF_CPU386 equ 04h |
+| [WF_CPU486](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 54 | WF_CPU486 equ 08h |
+| [SIZE_STACK](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 246 | SIZE_STACK equ (4*1024) |
+| [DBF_GDI](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 645 | DBF_GDI equ 00400h |
+| [DBF_ERROR](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 646 | DBF_ERROR equ 08000h |
+| [DBF_FATAL](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) | constant | 647 | DBF_FATAL equ 0c000h |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

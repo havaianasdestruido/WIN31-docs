@@ -1,0 +1,264 @@
+---
+title: "SfntReadFragment() · FD_HFC.C"
+description: "SfntReadFragment (voidPtr SfntReadFragment (long ulClientID, long o…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 865-949."
+keywords: ["SfntReadFragment", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c"
+sidebar_label: "SfntReadFragment"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"SfntReadFragment() · FD_HFC.C\", \"description\": \"SfntReadFragment (voidPtr SfntReadFragment (long ulClientID, long o…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 865-949.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"SfntReadFragment\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"SfntReadFragment\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c\"}]}]}'}} />
+</Head>
+
+# SfntReadFragment
+
+`SfntReadFragment` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C`, lines 865-949. It calls `MAKE_PFONT`, `MAKELONG`, `fs_malloc`, `FdLockSeg` and 5 more (15 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L865) |
+| Lines | 865–949 (85 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:107, WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H:89 |
+
+## Signature
+
+```c
+voidPtr SfntReadFragment (long ulClientID, long offset, long length)
+```
+
+
+## Full definition
+
+```c
+voidPtr SfntReadFragment (long ulClientID, long offset, long length)
+{
+  PFONT     pfnt = MAKE_PFONT (ulClientID);
+  PSZ       pch;
+  unsigned  Start, Start2, End;
+
+#ifdef ROM
+  if (!pfnt->cPages)
+    {
+      char huge * lpT;
+      char * pchAlloc, * pchT;
+
+      lpT = (char huge *)MAKELONG(0,pfnt->paSel) + offset;
+
+      Start = (USHORT)(offset / 65536L);
+      End = (USHORT)((offset + length) / 65536L);
+
+      if (Start == End)
+	{
+	  return lpT;
+	}
+
+      pchT = pchAlloc = fs_malloc((unsigned)length);
+      if (!pchAlloc)
+	  return NULL;
+
+      while (length--)
+	  *pchT++ = *lpT++;
+
+      return pchAlloc;
+    }
+#endif
+
+    // Get the first page and last page the memory block fits in.
+  Start = Start2 = (USHORT) ((offset) / PAGE_SIZE);
+  End            = (USHORT) ((offset + length) / PAGE_SIZE);
+
+    // Fast case return the address in the segment
+  if (Start == End)
+  {
+      // Load the segment if necessary
+    if (pfnt->paSel [Start] == NULL || (pch = FdLockSeg (pfnt->paSel [Start])) == NULL)
+      if ((pch = FdLoadPage (pfnt, Start)) == NULL)
+        return NULL;
+    return (pch + PAGE (offset));
+  }
+    // Slow Case
+  else
+  {
+    char      *pchAlloc, *pchAlloc2;
+    unsigned  off, len;   // Offset and length within a page
+
+    if ((pchAlloc = pchAlloc2 = fs_malloc ((unsigned) length)) == NULL)
+      return NULL;
+
+    off = PAGE (offset);
+    len = PAGE_SIZE - PAGE (offset);
+
+    while (Start <= End)
+    {
+      if (pfnt->paSel [Start] == NULL || (pch = FdLockSeg (pfnt->paSel [Start])) == NULL)
+        if ((pch = FdLoadPage (pfnt, Start)) == NULL)
+        {
+          // Need to Unlock all the previous pages and deallocate the memory
+          while (Start2 < Start)
+            FdUnlockSeg (pfnt->paSel [Start2++]);
+          fs_free (pchAlloc2);
+          return NULL;
+        }
+
+        // copy the bytes
+      memcpy (pchAlloc, pch + off, len);
+
+        // Unlock the seg
+      FdUnlockSeg (pfnt->paSel [Start]);
+
+        // Advance all the positions
+      pchAlloc += len;
+      length -= len;
+      off = 0;
+      len = (++Start != End) ? PAGE_SIZE : (unsigned) length;
+    }
+    return pchAlloc2;
+  }
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `ulClientID` | `long` | `long` — passed as argument 1 of `SfntReadFragment()` at line 865; passed as argument 1 of `MAKE_PFONT()` at line 867. |
+| 2 | `offset` | `long` | `long` — passed as argument 2 of `SfntReadFragment()` at line 865; passed as argument 1 of `PAGE()` at line 909; passed as argument 1 of `PAGE()` at line 920; passed as argument 1 of `PAGE()` at line 921. |
+| 3 | `length` | `long` | `long` — passed as argument 3 of `SfntReadFragment()` at line 865; passed as argument 1 of `while()` at line 891. |
+
+### Returns
+
+Returns at 8 points: `lpT`, `NULL`, `pchAlloc`, `(pch + PAGE (offset))`, `pchAlloc2`. The values `NULL` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- Calls allocation routines: `fs_malloc`.
+- Calls deallocation routines: `fs_free`.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- **Inferred**: both allocation and deallocation appear in the body; ownership transfers are not documented in the source.
+
+## Used by
+
+5 references found: 5 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdQueryFaces](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L312) | 312 | direct call | confirmed |
+| [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L278) | 278 | direct call | confirmed |
+| [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L709) | 709 | direct call | confirmed |
+| [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L774) | 774 | direct call | confirmed |
+| [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L954) | 954 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C:312
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, line 312
+    unsigned  Length = key.offsetTableMap[aiSfnt[i]].Length;
+
+    apTable [i]  = Length == 0 ? NULL : SfntReadFragment (CLIENTID (pfnt), key.offsetTableMap[aiSfnt[i]].Offset, Length);
+  }
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:278
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 278
+      HDMXTABLE   FAR *pHdmxTable;
+
+      if (pHdmx = (HDMXHEADER  FAR *) SfntReadFragment (pfc->fgi.clientID, pfnt->ulHdmxPos, pfnt->uHdmxSize))
+      {
+        if (pHdmx->Version == 0)
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:709
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 709
+
+    // Easy case if the width Table is already available
+  if (pfc->ulHdmxPosTable && (pHdmxTable = (HDMXTABLE FAR *) SfntReadFragment (pfc->fgi.clientID, pfc->ulHdmxPosTable, pfc->cHdmxRecord)))
+  {
+    for (cb /= sizeof (USHORT); cb; cb--)
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:774
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 774
+    if (pfnt->ulAdvanceWidthPos != (ULONG) -1)
+    {
+      if (pch = (unsigned char FAR *) SfntReadFragment (pfc->fgi.clientID, pfnt->ulAdvanceWidthPos + gi, 1))
+      {
+        Height = (unsigned) *pch;
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:954
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 954
+char FAR * far SfntReadFragmentFar (long ulClientID, long offset, long length)
+{
+  return SfntReadFragment (ulClientID, offset, length);
+}
+#endif
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [MAKE_PFONT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-make-pfont-c89ddf/) | macro expansion | 867 | confirmed |
+| MAKELONG _(outside the documented scope of this build)_ | macro expansion | 877 | confirmed |
+| fs_malloc _(outside the documented scope of this build)_ | direct call | 887 | confirmed |
+| FdLockSeg _(outside the documented scope of this build)_ | macro expansion | 906 | confirmed |
+| [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) | direct call | 907 | confirmed |
+| [PAGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-page-215e17/) | macro expansion | 909 | confirmed |
+| fs_malloc _(outside the documented scope of this build)_ | direct call | 917 | confirmed |
+| [PAGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-page-215e17/) | macro expansion | 920 | confirmed |
+| [PAGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-page-215e17/) | macro expansion | 921 | confirmed |
+| FdLockSeg _(outside the documented scope of this build)_ | macro expansion | 925 | confirmed |
+| [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) | direct call | 926 | confirmed |
+| FdUnlockSeg _(outside the documented scope of this build)_ | macro expansion | 930 | confirmed |
+| fs_free _(outside the documented scope of this build)_ | direct call | 931 | confirmed |
+| memcpy _(outside the documented scope of this build)_ | direct call | 936 | confirmed |
+| FdUnlockSeg _(outside the documented scope of this build)_ | macro expansion | 939 | confirmed |
+
+## Related
+
+- [Everything in FD_HFC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) — line 91
+- [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) — line 123
+- [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) — line 179
+- [FdCloseFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc/) — line 319
+- [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) — line 392
+- [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) — line 532
+- [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) — line 691
+- [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) — line 765
+- [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) — line 801
+- [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) — line 952
+- [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) — line 958
+- [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) — line 997
+- …and 1 more symbols in the same file.

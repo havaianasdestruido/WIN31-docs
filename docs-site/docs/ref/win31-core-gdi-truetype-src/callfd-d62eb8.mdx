@@ -1,0 +1,200 @@
+---
+title: "CallFD() · THUNK16.ASM"
+description: "CallFD (CallFD proc near) in WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM, lines 292-387. `CallFD` is a file-local assembly procedure defined in"
+keywords: ["CallFD", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/callfd-d62eb8"
+sidebar_label: "CallFD"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"CallFD() · THUNK16.ASM\", \"description\": \"CallFD (CallFD proc near) in WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM, lines 292-387. `CallFD` is a file-local assembly procedure defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/callfd-d62eb8\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"CallFD\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"CallFD\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/callfd-d62eb8\"}]}]}'}} />
+</Head>
+
+# CallFD
+
+`CallFD` is a  file-local assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM`, lines 292-387. It calls `ProfStart`, `ProfStop` (2 call sites). Entered with a near call.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM#L292) |
+| Lines | 292–387 (96 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | local |
+| Calling convention | near |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+CallFD proc near
+```
+
+
+## Full definition
+
+```nasm
+CallFD	    proc near
+
+;??? Needs to put semaphores here for OS/2
+
+; Save the world
+
+	    push    si
+	    push    di
+	    push    es
+	    push    ds
+
+ifdef       WINDOWS
+ifdef       PROFILE
+
+extrn       ProfStart :far
+
+            push    ax
+            push    bx
+            push    cx
+            push    dx
+            call ProfStart
+            pop     dx
+            pop     cx
+            pop     bx
+            pop     ax
+endif
+endif
+
+; set the DS (_loadds feature)
+
+            mov     ax, SEG_DATA_NAME
+	    mov     es, ax
+	    mov     dx, ss
+	    mov	    es:saved_bp,bp
+	    mov	    es:saved_si,si
+	    mov	    es:saved_di,di
+	    mov     es:saved_sp+2, dx
+	    mov     ds, dx
+
+; Switch  stack in the same way as a call gate
+
+	    mov     si, sp
+	    mov     es:saved_sp, si
+	    add     si, 6 + 8		    ; 2 Ret addr + 4 push
+	    mov     di, es:original_sp
+	    mov     ss, ax
+	    mov     sp, di
+
+            cld                             ;all the rasterizer will assume cld
+	    rep     movsw
+
+	    mov     ax, ss
+	    mov     ds, ax
+
+cfd_dispatch:
+	    shl     bx, 1
+            call    dword ptr [Dispatch16+bx]
+
+; If we GP fault in the rasterizer, the handler will return at this point
+; with DX:AX set to -1. (The handler will also restore DS)
+
+ExitRasterizer label far
+
+	    mov     ss, saved_sp+2
+	    mov     sp, saved_sp
+	    mov	    bp, saved_bp
+	    mov	    di, saved_di
+	    mov	    si, saved_si
+
+ifdef       WINDOWS
+ifdef       PROFILE
+
+extrn       ProfStop :far
+
+            push    ax
+            push    bx
+            push    cx
+            push    dx
+            call ProfStop
+            pop     dx
+            pop     cx
+            pop     bx
+            pop     ax
+endif
+endif
+
+; restore the world
+
+	    pop     ds
+	    pop     es
+	    pop     di
+	    pop     si
+
+	    ret
+
+CallFD	    endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdfunc-0e1f9a/) | [WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM#L135) | 135 | assembly call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM:135
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM, line 135
+	    mov   bx, n
+	    mov   cx, argc
+            call  CallFD
+	    ret   2*argc
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| ProfStart _(outside the documented scope of this build)_ | assembly call | 312 | confirmed |
+| ProfStop _(outside the documented scope of this build)_ | assembly call | 370 | confirmed |
+
+## Related
+
+- [Everything in THUNK16.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) — the file page lists all 10 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-74d0d8/) — line 64
+- [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-30f24a/) — line 70
+- [FdFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdfunc-0e1f9a/) — line 131
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-4003a4/) — line 249
+- [routine](/WIN31-docs/ref/win31-core-gdi-truetype-src/routine-6a4ac6/) — line 405
+- [FracSqrtFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fracsqrtfar-d8b4d1/) — line 429
+- [@Thunk16Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/thunk16init-afc35e/) — line 472
+- [@SetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setpsp-c0f337/) — line 576
+- [@GetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/getpsp-21f735/) — line 585

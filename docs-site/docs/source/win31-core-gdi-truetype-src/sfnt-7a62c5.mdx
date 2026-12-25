@@ -1,0 +1,75 @@
+---
+title: "SFNT.C — TRUETYPE/SRC source file"
+description: "SFNT.C in WIN31/CORE/GDI/TRUETYPE/SRC: 14 functions, 2 macros and 4 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["SFNT.C", "WIN31/CORE/GDI/TRUETYPE/SRC", "c", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/sfnt-7a62c5"
+sidebar_label: "SFNT.C"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"SFNT.C — TRUETYPE/SRC source file\", \"description\": \"SFNT.C in WIN31/CORE/GDI/TRUETYPE/SRC: 14 functions, 2 macros and 4 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-7a62c5\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"SFNT.C\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-7a62c5\"}]}]}'}} />
+</Head>
+
+# SFNT.C
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| Lines | 968 |
+| Bytes | 29,103 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | degraded (diagnostics present) |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Functions and procedures (14)
+
+| Symbol | Kind | Lines | Summary |
+| --- | --- | --- | --- |
+| [sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-4b0d22/) | function | 136–280 | `sfnt_UnfoldCurve` is a file-local function defined in… |
+| [sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-a8ef09/) | function | 286–349 | Internal routine (make this an array and do a look |
+| [sfnt_DoOffsetTableMap](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-dooffsettablemap-946847/) | function | 357–382 | Creates mapping for finding offset table |
+| [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) | function | 393–418 | Returns a pointer to one of the sfnt tables of the open font, fetching the table fragment… |
+| [sfnt_GetDataPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getdataptr-4ef333/) | function | 420–439 | `sfnt_GetDataPtr` is a file-local function defined in… |
+| [sfnt_ComputeUnkownIndex](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeunkownindex-f5b7a8/) | function | 445–448 | This, is when we don't know what is going |
+| [sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-1f348a/) | function | 455–458 | `sfnt_ComputeIndex0` is a file-local function defined in… |
+| [sfnt_ComputeIndex2](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex2-4a0dae/) | function | 487–514 | `sfnt_ComputeIndex2` is a file-local function defined in… |
+| [sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-3382eb/) | function | 529–620 | Segment mapping to delta values, |
+| [sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-f72509/) | function | 633–640 | `sfnt_ComputeIndex6` is a file-local function defined in… |
+| [sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-fb23df/) | function | 651–714 | `sfnt_ComputeMapping` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C`,… |
+| [sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-15356d/) | function | 724–744 | `sfnt_ReadSFNTMetrics` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C`,… |
+| [sfnt_GetGlyphLocation](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-getglyphlocation-c16795/) | function | 747–766 | `sfnt_GetGlyphLocation` is a file-local function defined in… |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | function | 772–968 | `sfnt_ReadSFNT` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C`, lines… |
+
+## Macros (2)
+
+| Macro | Line | Definition |
+| --- | --- | --- |
+| [GetUnsignedByte](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-getunsignedbyte-21aac3/) | 98 | #define GetUnsignedByte(p) |
+| [fsg_MxCopy](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-mxcopy-645686/) | 101 | #define fsg_MxCopy(a, b) |
+
+## Types (4)
+
+| Type | Kind | Line |
+| --- | --- | --- |
+| [sfnt_PackedSplineFormat](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-packedsplineformat-89d892/) | type alias | 89 |
+| [sfnt_subHeader](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-subheader-4f5894/) | type alias | 475 |
+| [sfnt_mappingTable2](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-mappingtable2-390454/) | type alias | 482 |
+| [sfnt_mappingTable6](/WIN31-docs/ref/win31-core-gdi-truetype-src/type-sfnt-mappingtable6-f7c14e/) | type alias | 627 |
+
+## External declarations (1)
+
+| Symbol | Line | Signature |
+| --- | --- | --- |
+| [sfnt_Format2Proc](/WIN31-docs/source/win31-core-gdi-truetype-src/sfnt-7a62c5/) | 119 | uint16 (*sfnt_Format2Proc [])(uint8 FAR * mapping, uint16 charCode) = &#123; sfnt_ComputeIndex0, sfnt_ComputeUnkownIndex, sfnt_ComputeUnkownIndex, sfnt_ComputeUnkownIndex, sfnt_ComputeIndex4, sfnt_ComputeUnkownIndex, sfnt_ComputeIndex6 &#125; |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

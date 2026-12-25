@@ -1,0 +1,234 @@
+---
+title: "fnt_AA() · FNT.C"
+description: "fnt_AA (PRIVATE void fnt_AA ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 3212-3318. AdjustAngle <4> Signature, callers and call sites,"
+keywords: ["fnt_AA", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-aa-3c773f"
+sidebar_label: "fnt_AA"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_AA() · FNT.C\", \"description\": \"fnt_AA (PRIVATE void fnt_AA ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 3212-3318. AdjustAngle <4> Signature, callers and call sites,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-aa-3c773f\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_AA\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_AA\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-aa-3c773f\"}]}]}'}} />
+</Head>
+
+# fnt_AA
+
+AdjustAngle &lt;4&gt;
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3212) |
+| Lines | 3212–3318 (107 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:292 |
+
+## Signature
+
+```c
+PRIVATE void fnt_AA ()
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_AA ()
+  {
+    /* This is a NOP now. However, do pop the argument off the stack 
+       -amitc- 9/11/91. */
+    ArrayIndex ptNum = (ArrayIndex)CHECK_POP (LocalGS.stackPointer);
+    return;
+
+#if 0
+    register fnt_GlobalGraphicStateType *globalGS = LocalGS.globalGS;
+    ArrayIndex bestAngle;
+    F26Dot6 dx, dy, tmp32;
+    VECTOR pvx, pvy; /* Projection Vector */
+    VECTOR pfProj;
+    VECTOR tpvx, tpvy;
+    Fract * anglePoint;		/* x,y, x,y, x,y, ... */
+    int16 distance, *angleDistance;
+    int32 minPenalty;			/* should this be the same as distance??? mrr-7/17/90 */
+    LoopCount i;
+    int	yFlip, xFlip, xySwap;		/* boolean */
+
+
+/*   ptNum = (ArrayIndex)CHECK_POP (LocalGS.stackPointer); */
+/* save the projection vector */
+    pvx = LocalGS.proj.x;
+    pvy = LocalGS.proj.y;
+    pfProj = LocalGS.pfProj;
+
+    dx = LocalGS.CE1->x[ptNum] - LocalGS.CE0->x[LocalGS.Pt0];
+    dy = LocalGS.CE1->y[ptNum] - LocalGS.CE0->y[LocalGS.Pt0];
+
+/* map to the first and second quadrant */
+    yFlip = dy < 0 ? dy = -dy, 1 : 0;
+
+/* map to the first quadrant */
+    xFlip = dx < 0 ? dx = -dx, 1 : 0;
+
+/* map to the first octant */
+    xySwap = dy > dx ? tmp32 = dy, dy = dx, dx = tmp32, 1 : 0;
+
+/* Now tpvy, tpvx contains the line rotated by 90 degrees, so it is in the 3rd octant */
+    {
+      VECTOR v;
+      fnt_Normalize (-dy, dx, &v);
+      tpvx = v.x;
+      tpvy = v.y;
+    }
+
+/* find the best angle */
+    minPenalty = 10 * fnt_pixelSize; 
+    bestAngle = -1;
+    anglePoint = &globalGS->anglePoint[0].x;		/* x,y, x,y, x,y, ... */
+    angleDistance = globalGS->angleDistance;
+    for (i = 0; i < MAXANGLES; i++)
+    {
+      if ((distance = *angleDistance++) >= minPenalty)
+	break; /* No more improvement is possible */
+      LocalGS.proj.x = *anglePoint++;
+      LocalGS.proj.y = *anglePoint++;
+/* Now find the distance between these vectors, this will help us gain speed */
+      if (fnt_QuickDist (LocalGS.proj.x - tpvx, LocalGS.proj.y - tpvy) > (210831287)) /* 2PI / 32 */
+	continue; /* Difference is to big, we will at most change the angle +- 360/32 = +- 11.25 degrees */
+
+      tmp32 = fnt_Project (dx, dy); /* Calculate the projection */
+      if (tmp32 < 0) 
+	tmp32 = -tmp32;
+
+      tmp32 = (globalGS->localParBlock.angleWeight * tmp32) >> fnt_pixelShift;
+      tmp32 +=  distance;
+      if (tmp32 < minPenalty) 
+      {
+	minPenalty = tmp32;
+	bestAngle = i;
+      }
+    }
+
+    tmp32 = 0;
+    if (bestAngle >= 0) 
+    {
+/* OK, we found a good angle */
+      LocalGS.proj.x = globalGS->anglePoint[bestAngle].x;
+      LocalGS.proj.y = globalGS->anglePoint[bestAngle].y;
+/* Fold the projection vector back into the full coordinate plane. */
+      if (xySwap) 
+      {
+        tmp32 = LocalGS.proj.y;
+        LocalGS.proj.y = LocalGS.proj.x;
+        LocalGS.proj.x = tmp32;
+      }
+      if (xFlip) 
+      {
+        LocalGS.proj.x = -LocalGS.proj.x;
+      }
+      if (yFlip) 
+      {
+        LocalGS.proj.y = -LocalGS.proj.y;
+      }
+      fnt_ComputeAndCheck_PF_Proj ();
+
+      tmp32 = fnt_Project (LocalGS.CE1->x[LocalGS.Pt0] - LocalGS.CE0->x[ptNum], LocalGS.CE1->y[LocalGS.Pt0] - LocalGS.CE0->y[ptNum]);
+    }
+    fnt_MovePoint (LocalGS.CE1, ptNum, tmp32);
+
+    LocalGS.proj.x = pvx; /* restore the projection vector */
+    LocalGS.proj.y = pvy;
+    LocalGS.pfProj = pfProj;
+#endif
+  }
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+Returns at 1 point: `void`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+2 references found: 0 confirmed, 2 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L407) | 407 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L644) | 644 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:407
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 407
+  fnt_ROUND, fnt_ROUND, fnt_ROUND, fnt_ROUND, fnt_NROUND, fnt_NROUND, fnt_NROUND, fnt_NROUND,
+  fnt_WCVTFOD, fnt_DELTAP2, fnt_DELTAP3, fnt_DELTAC1, fnt_DELTAC2, fnt_DELTAC3, fnt_SROUND, fnt_S45ROUND,
+  fnt_JROT, fnt_JROF, fnt_SetRoundState, fnt_IllegalInstruction, fnt_SetRoundState, fnt_SetRoundState, fnt_SANGW, fnt_AA,
+
+  fnt_FLIPPT, fnt_FLIPRGON, fnt_FLIPRGOFF, fnt_IDefPatch, fnt_IDefPatch, fnt_SCANCTRL, fnt_SDPVTL, fnt_SDPVTL,
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:644
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 644
+        *function++ = fnt_SetRoundState;        /* fnt_RDTG; */
+        *function++ = fnt_SANGW;
+        *function++ = fnt_AA;
+
+        /***** 0x80 - 0x8d *****/
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 3216 | confirmed |
+| [fnt_Normalize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-normalize-fa9074/) | direct call | 3254 | confirmed |
+| [fnt_QuickDist](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-quickdist-045ed2/) | direct call | 3271 | confirmed |
+| [fnt_Project](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-project-f30b50/) | direct call | 3274 | confirmed |
+| [fnt_ComputeAndCheck_PF_Proj](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-computeandcheck-pf-proj-a9f2da/) | direct call | 3308 | confirmed |
+| [fnt_Project](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-project-f30b50/) | direct call | 3310 | confirmed |
+| [fnt_MovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-movepoint-30deb5/) | direct call | 3312 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

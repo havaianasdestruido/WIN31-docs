@@ -1,0 +1,68 @@
+# docgen - configuration for the WIN31-docs documentation pipeline
+#
+# Facts inferred from the repository (see ASSUMPTIONS.md for the evidence):
+#  * the tree is the Microsoft Windows 3.1 source distribution, so the "build
+#    command" is MS-DOS NMAKE + MASM 5.1 + 16-bit CL and cannot run here;
+#  * the site is published from GitHub Pages under /WIN31-docs.
+project_name: "Windows 3.1 Source"
+repo_root: "../.."
+
+source_dirs:
+  - "WIN31"
+  - "SONIC"
+  - "DOS"
+  - "WINHELP"
+
+exclude:
+  - "build/"
+  - "third_party/"
+  - "vendor/"
+  - ".git/"
+  - ".venv/"
+  - "docs-site/"
+  - "tools/"
+  - "node_modules/"
+
+site_url: "https://havaianasdestruido.github.io"
+base_url: "/WIN31-docs/"
+repo_url: "https://github.com/havaianasdestruido/WIN31-docs"
+branch: "main"
+site_language: "en"
+
+build_command: "unknown"
+
+# Directories that receive full per-symbol documentation.  Everything else is
+# still parsed, cross-referenced and listed in the indexes (see --all).
+doc_scope:
+  - "WIN31/CORE/GDI/TRUETYPE/SRC"
+scope_label: "TrueType font engine (WIN31/CORE/GDI/TRUETYPE/SRC)"
+
+docs_dir: "docs-site/docs"
+tools_dir: "tools/docgen"
+
+# Kinds that get their own page.  Callables (functions, procedures, macros) and
+# named types do; prototypes, plain globals, constants and typedefs are listed
+# in their file page, in the A-Z index and in the "Globals and constants" tables
+# (see ASSUMPTIONS.md - one page per such symbol pushes the site past the memory
+# budget of a 2 vCPU / 4 GB CI runner).
+page_kinds:
+  - function
+  - method
+  - constructor
+  - destructor
+  - operator
+  - template
+  - template_specialization
+  - asm_proc
+  - asm_macro
+  - macro
+  - struct
+  - union
+  - enum
+  - class
+  - typedef
+
+# parser tuning
+enable_libclang: true
+max_inline_uses: 20
+snippet_context: 2

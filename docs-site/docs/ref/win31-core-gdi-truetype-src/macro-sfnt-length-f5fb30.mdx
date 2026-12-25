@@ -1,0 +1,174 @@
+---
+title: "sfnt_Length() · FSGLUE.C"
+description: "sfnt_Length (#define sfnt_Length(key, Table)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 161-162. `sfnt_Length` is a function-like macro defined in"
+keywords: ["sfnt_Length", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-sfnt-length-f5fb30"
+sidebar_label: "sfnt_Length"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sfnt_Length() · FSGLUE.C\", \"description\": \"sfnt_Length (#define sfnt_Length(key, Table)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 161-162. `sfnt_Length` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-sfnt-length-f5fb30\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sfnt_Length\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sfnt_Length\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-sfnt-length-f5fb30\"}]}]}'}} />
+</Head>
+
+# sfnt_Length
+
+`sfnt_Length` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C`, lines 161-162. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L161) |
+| Lines | 161–162 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define sfnt_Length(key, Table)
+```
+
+
+Macro parameters: `key`, `Table`.
+
+## Full definition
+
+```c
+#define sfnt_Length(key,Table)  key->offsetTableMap[Table].Length
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `key` | `—` | `unspecified type` — passed as argument 1 of `sfnt_Length()` at line 161; dereferenced to read field `offsetTableMap` at line 161. |
+| 2 | `Table` | `—` | `unspecified type` — passed as argument 2 of `sfnt_Length()` at line 161. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+6 references found: 6 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L206) | 206 | macro expansion | confirmed |
+| [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L213) | 213 | macro expansion | confirmed |
+| [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L215) | 215 | macro expansion | confirmed |
+| [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L217) | 217 | macro expansion | confirmed |
+| [fsg_SetUpProgramPtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setupprogramptrs-30365c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L857) | 857 | macro expansion | confirmed |
+| [fsg_RunPreProgram](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runpreprogram-0ab47f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L914) | 914 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:206
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 206
+{
+#ifdef DEBUG
+  key->cvtCount = sfnt_Length (key, sfnt_controlValue) / sizeof (sfnt_ControlValue);
+#endif
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:213
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 213
+  key->offset_instrDefs     = key->offset_functions     + sizeof (fnt_funcDef) * key->maxProfile.maxFunctionDefs;
+  key->offset_controlValues = key->offset_instrDefs     + sizeof (fnt_instrDef) * key->maxProfile.maxInstructionDefs;   /* <4> */
+  key->offset_globalGS      = key->offset_controlValues + sizeof (F26Dot6) * (sfnt_Length (key, sfnt_controlValue) / sizeof (sfnt_ControlValue));
+  key->offset_FontProgram   = key->offset_globalGS      + sizeof (fnt_GlobalGraphicStateType);
+  key->offset_PreProgram    = key->offset_FontProgram   + sfnt_Length (key, sfnt_fontProgram);
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:215
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 215
+  key->offset_globalGS      = key->offset_controlValues + sizeof (F26Dot6) * (sfnt_Length (key, sfnt_controlValue) / sizeof (sfnt_ControlValue));
+  key->offset_FontProgram   = key->offset_globalGS      + sizeof (fnt_GlobalGraphicStateType);
+  key->offset_PreProgram    = key->offset_FontProgram   + sfnt_Length (key, sfnt_fontProgram);
+
+  return ((key->offset_PreProgram + sfnt_Length (key, sfnt_preProgram)) - key->offset_storage);
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:217
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 217
+  key->offset_PreProgram    = key->offset_FontProgram   + sfnt_Length (key, sfnt_fontProgram);
+
+  return ((key->offset_PreProgram + sfnt_Length (key, sfnt_preProgram)) - key->offset_storage);
+}
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:857
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 857
+  ppgmList->Length = 0;
+
+  length = sfnt_Length (key, pgmIndex2);
+  if (length)
+  {
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:914
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 914
+    return result;
+
+  numCvt = sfnt_Length (key, sfnt_controlValue) / sizeof (sfnt_ControlValue);
+
+    /* check if the table was properly loaded */
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 35 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) — line 312
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- …and 22 more symbols in the same file.

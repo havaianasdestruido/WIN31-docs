@@ -1,0 +1,280 @@
+---
+title: "CreateFnt() · FD_FNT.C"
+description: "CreateFnt (PFONT CreateFnt (PSZ pszFile)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 489-655. Check the file name Signature, callers and call sites,"
+keywords: ["CreateFnt", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/createfnt-64d1e3"
+sidebar_label: "CreateFnt"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"CreateFnt() · FD_FNT.C\", \"description\": \"CreateFnt (PFONT CreateFnt (PSZ pszFile)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, lines 489-655. Check the file name Signature, callers and call sites,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/createfnt-64d1e3\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"CreateFnt\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"CreateFnt\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/createfnt-64d1e3\"}]}]}'}} />
+</Head>
+
+# CreateFnt
+
+Check the file name
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L489) |
+| Lines | 489–655 (167 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, regex-rescue |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C:63 |
+
+## Signature
+
+```c
+PFONT CreateFnt (PSZ pszFile)
+```
+
+
+## Full definition
+
+```c
+PFONT CreateFnt (PSZ pszFile)
+{
+  PFONT             pfnt;
+  PFILE             fp;
+  fs_GlyphInputType inputPtr;
+  fs_GlyphInfoType  outputPtr;
+  fsg_SplineKey     key;
+  unsigned          cPages, usOffSel;
+  ULONG             ulFileSize;
+  sfnt_OffsetTable  sfntDirectory;
+#ifdef ROM
+  USHORT	    selROMFile;
+  PSZ		    lpROMData,lpT;
+#endif
+
+#ifdef ROM
+  for (lpT = lpROMData = pszFile; *lpT; lpT++)
+      if (*lpT == ':' || *lpT == '\\')
+	  lpROMData = lpT+1;
+
+  selROMFile = IsROMFile(lpROMData,&ulFileSize,TRUE);
+
+  if (selROMFile)
+    {
+      if (selROMFile == 1)
+	  return NULL;
+
+      lpROMData = (PSZ)(((ULONG)selROMFile)<<16);
+      memcpy(&sfntDirectory,lpROMData,sizeof(sfnt_OffsetTable));
+      cPages = 0;
+      goto foundROMfnt;
+    }
+#endif
+
+    // First try to open the File
+  if ((fp = open (pszFile, O_RDONLY | OF_SHARE_DENY_WRITE)) == -1)
+    return NULL;
+
+  read (fp, (void *) &sfntDirectory, sizeof (sfnt_OffsetTable));
+  ulFileSize = tell (fp);
+  close (fp);
+
+    // table of selectors. Makes it word aligned
+#ifndef M_I386
+  _asm {
+      //the compiler is going to generate a call a invalid __anshr call
+      // use inline instead
+    mov   dx, word ptr [ulFileSize + 2]
+    mov   ax, word ptr [ulFileSize + 0]
+    dec   ax
+    sbb   dx, 0                     //
+    shr   ax, 12
+    shl   dx, 4
+    or    ax, dx
+    inc   ax
+    mov   cPages, ax
+  }
+#else
+  cPages   = (USHORT) (((ulFileSize - 1) / PAGE_SIZE) + 1);
+#endif
+
+#ifdef ROM
+foundROMfnt:
+#endif
+
+  usOffSel = MEM_ALIGN ((sizeof (FONT) + strlen (pszFile) + 1));
+
+    // Allocate the space for this font file
+  if ((pfnt = (PFONT) fs_malloc (usOffSel + sizeof (SEL) * cPages)) == NULL)
+    return NULL;
+
+  pfnt->cSizeTables = sizeof (sfnt_OffsetTable) + sizeof (sfnt_DirectoryEntry) * (unsigned) (SWAPW (sfntDirectory.numOffsets) - 1);
+  pfnt->ulFileSize  = ulFileSize;
+  pfnt->cPages	    = cPages;
+
+#ifdef ROM
+  if (cPages)
+    {
+      pfnt->paSel = (SEL *) ((char *) pfnt + usOffSel);
+      memset (pfnt->paSel, 0, sizeof (SEL) * cPages);
+    }
+  else
+      pfnt->paSel = (SEL *)selROMFile;
+#else
+  pfnt->paSel	    = (SEL *) ((char *) pfnt + usOffSel);
+  memset (pfnt->paSel, 0, sizeof (SEL) * cPages);
+#endif
+
+  strcpy (pfnt->achFileName, pszFile);
+
+  inputPtr.clientID = CLIENTID (pfnt);
+  inputPtr.memoryBases[KEY_PTR_BASE] = (char *) &key;
+  inputPtr.platformID = -1;
+
+    // Fill in the Directory table, check that the font is valid flags+cmap
+  if (fs_NewSfnt  (&inputPtr, &outputPtr) != OUT_OF_RANGE_SUBTABLE || key.offsetTableMap[sfnt_charToIndexMap].Length == 0)
+  {
+    FdUnloadFontFile ((HFF) pfnt);
+    return FALSE;
+  }
+
+  pfnt->xFontBoundMax = key.xFontBoundMax;
+  pfnt->yFontBoundMax = key.yFontBoundMax;
+
+  pfnt->sEmSquareSize = key.emResolution;
+  if (pfnt->ulAdvanceWidthPos = key.offsetTableMap[sfnt_LinearThreeShold].Offset)
+     pfnt->ulAdvanceWidthPos += sizeof (LTSHHEADER);
+  pfnt->ulHdmxPos = key.offsetTableMap[sfnt_HoriDeviceMetrics].Offset;
+  pfnt->uHdmxSize = key.offsetTableMap[sfnt_HoriDeviceMetrics].Length;
+  pfnt->ulVdmxPos = key.offsetTableMap[sfnt_Vdmx].Offset;
+  pfnt->uVdmxSize = key.offsetTableMap[sfnt_Vdmx].Length;
+
+  if ((key.fontFlags & 0x14) == 0)
+    pfnt->ulAdvanceWidthPos = (ULONG) -1;
+
+    // Find out the platform and platform specific ID to choose from
+  {
+    sfnt_char2IndexDirectory  FAR *pCmap;
+    sfnt_platformEntry        FAR *pPlat;
+    unsigned cTables;
+
+    pCmap = (sfnt_char2IndexDirectory FAR *) SfntReadFragmentFar (CLIENTID (pfnt), key.offsetTableMap[sfnt_charToIndexMap].Offset, key.offsetTableMap[sfnt_charToIndexMap].Length);
+
+    cTables = SWAPW (pCmap->numTables);
+
+    for (pPlat = pCmap->platform; pPlat < &pCmap->platform[cTables]; pPlat++)
+    {
+        // Unicode don't bother about the specificID and quit
+      if (pPlat->platformID == 0x300)
+      {
+        pfnt->PlatformID = pPlat->platformID;
+        pfnt->SpecificID = pPlat->specificID;
+        break;
+      }
+        // Mac get it, hope the Unicode platform will come
+      if (pPlat->platformID == 0x100 && pPlat->specificID == 0)
+      {
+        pfnt->PlatformID = 0x100;
+        pfnt->SpecificID = 0;
+      }
+    }
+    ReleaseSFNT2 (pCmap);
+  }
+
+    // Find out if we have a Mac font if the Mac charset translation is needed
+  pfnt->fCvMac = pfnt->PlatformID == 0x100;
+  if (pfnt->PlatformID == 0x100 && key.offsetTableMap[sfnt_Postscript].Length)
+  {
+    sfnt_PostScriptInfoPtr  pPost;
+
+    pPost = (sfnt_PostScriptInfo FAR *) SfntReadFragmentFar (CLIENTID (pfnt), key.offsetTableMap[sfnt_Postscript].Offset, key.offsetTableMap[sfnt_Postscript].Length);
+    if (pPost->version == 0x00000200)
+    {
+      unsigned  i, cGlyphs;
+
+      for (i = 0, cGlyphs = SWAPW (pPost->numberGlyphs); i < cGlyphs; i++)
+        if (((char) pPost->glyphNameIndex [i] & 0xff) && ((char) (pPost->glyphNameIndex [i] >> 8) > 1))
+          break;
+
+      if (i < cGlyphs)
+        pfnt->fCvMac = 0;
+    }
+    ReleaseSFNT2 (pPost);
+  }
+
+  return pfnt;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pszFile` | `PSZ` | `PSZ` — passed as argument 1 of `CreateFnt()` at line 489; passed as argument 1 of `for()` at line 505; passed as argument 1 of `open()` at line 524; passed as argument 1 of `strlen()` at line 554. |
+
+### Returns
+
+Returns at 5 points: `NULL`, `FALSE`, `pfnt`. The values `NULL`, `FALSE` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- Calls allocation routines: `CreateFnt`, `fs_malloc`, `fs_NewSfnt`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred**: memory is allocated here and not released in this routine, so the caller owns the result unless a later call frees it.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdLoadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadfontfile-d69398/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C#L102) | 102 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C:102
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNT.C, line 102
+
+    // Check the file name
+  if (pfnt = CreateFnt (pszFile))
+  {
+      // fill in one
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| MEM_ALIGN _(outside the documented scope of this build)_ | macro expansion | 554 | confirmed |
+| strlen _(outside the documented scope of this build)_ | direct call | 554 | confirmed |
+| fs_malloc _(outside the documented scope of this build)_ | direct call | 557 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 560 | confirmed |
+| memset _(outside the documented scope of this build)_ | direct call | 574 | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | direct call | 584 | confirmed |
+| [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) | direct call | 610 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 612 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 644 | confirmed |
+
+## Related
+
+- [Everything in FD_FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnt-ad70fe/) — the file page lists all 8 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdLoadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadfontfile-d69398/) — line 97
+- [FdUnloadFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdunloadfontfile-e421b1/) — line 124
+- [FdQueryMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerymetrics-9f005a/) — line 178
+- [FdQueryFaces](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaces-65bf2e/) — line 289
+- [GetIfiMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-3700de/) — line 335
+- [FillIFIName](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-6fc41b/) — line 466
+- [ReleaseSFNT2](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt2-24b186/) — line 657

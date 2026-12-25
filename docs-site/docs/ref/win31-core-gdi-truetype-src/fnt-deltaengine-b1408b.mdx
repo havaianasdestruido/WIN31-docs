@@ -1,0 +1,232 @@
+---
+title: "fnt_DeltaEngine() · FNT.C"
+description: "fnt_DeltaEngine (PRIVATE void fnt_DeltaEngine (register FntMoveFun…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 4318-4375. DeltaEngine,"
+keywords: ["fnt_DeltaEngine", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-deltaengine-b1408b"
+sidebar_label: "fnt_DeltaEngine"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_DeltaEngine() · FNT.C\", \"description\": \"fnt_DeltaEngine (PRIVATE void fnt_DeltaEngine (register FntMoveFun…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 4318-4375. DeltaEngine,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltaengine-b1408b\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_DeltaEngine\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_DeltaEngine\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltaengine-b1408b\"}]}]}'}} />
+</Head>
+
+# fnt_DeltaEngine
+
+DeltaEngine, internal support routine
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4318) |
+| Lines | 4318–4375 (58 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:238 |
+
+## Signature
+
+```c
+PRIVATE void fnt_DeltaEngine (register FntMoveFunc doIt, int16 base, int16 shift)
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_DeltaEngine (register FntMoveFunc doIt, int16 base, int16 shift)
+  {
+    register ArrayIndex tmp;
+    register ArrayIndex aim, high;
+    register int   fakePixelsPerEm, ppem;
+    register F26Dot6 tmp32;
+
+/* Find the beginning of data pairs for this particular size */
+    high = CHECK_POP (LocalGS.stackPointer) << 1; /* -= number of pops required */
+    LocalGS.stackPointer -= high;
+
+/* same as fnt_MPPEM () */
+    tmp = LocalGS.globalGS->pixelsPerEm;
+
+    if (!LocalGS.globalGS->identityTransformation)
+      tmp = (ArrayIndex) FixMul (tmp, fnt_GetCVTScale ());
+
+    fakePixelsPerEm = tmp - base;
+
+
+
+    if (fakePixelsPerEm >= 16 || fakePixelsPerEm < 0) 
+      return; /* Not within exception range */
+    fakePixelsPerEm = fakePixelsPerEm << 4;
+
+    aim = 0;
+    tmp = high >> 1; 
+    tmp &= ~1;
+    while (tmp > 2) 
+    {
+      ppem  = LocalGS.stackPointer[ aim + tmp ]; /* [ ppem << 4 | exception ] */
+      if ((ppem & ~0x0f) < fakePixelsPerEm) 
+      {
+	aim += tmp;
+      }
+      tmp >>= 1; 
+      tmp &= ~1;
+    }
+
+    while (aim < high) 
+    {
+      ppem  = LocalGS.stackPointer[ aim ]; /* [ ppem << 4 | exception ] */
+      if ((tmp32 = (ppem & ~0x0f)) == fakePixelsPerEm)
+      {
+/* We found an exception, go ahead and apply it */
+        tmp32  = ppem & 0xf; /* 0 ... 15 */
+        tmp32 -= tmp32 >= 8 ? 7 : 8; /* -8 ... -1, 1 ... 8 */
+        tmp32 <<= fnt_pixelShift; /* convert to pixels */
+        tmp32 >>= shift; /* scale to right size */
+        doIt (LocalGS.CE0, LocalGS.stackPointer[aim+1] /* point number */, (F26Dot6) tmp32 /* the delta */);
+      } 
+      else if (tmp32 > fakePixelsPerEm)
+      {
+	break; /* we passed the data */
+      }
+      aim += 2;
+    }
+  }
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `doIt` | `FntMoveFunc` | `FntMoveFunc` — passed as argument 1 of `fnt_DeltaEngine()` at line 4318. |
+| 2 | `base` | `int16` | `int16` — passed as argument 2 of `fnt_DeltaEngine()` at line 4318. |
+| 3 | `shift` | `int16` | `int16` — passed as argument 3 of `fnt_DeltaEngine()` at line 4318; returned to the caller (line 4366). |
+
+### Returns
+
+Returns at 1 point: `void`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+6 references found: 6 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_DELTAP1](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltap1-207ce1/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4385) | 4385 | direct call | confirmed |
+| [fnt_DELTAP2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltap2-0b0ccd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4394) | 4394 | direct call | confirmed |
+| [fnt_DELTAP3](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltap3-505cd2/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4403) | 4403 | direct call | confirmed |
+| [fnt_DELTAC1](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltac1-24dbbe/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4412) | 4412 | direct call | confirmed |
+| [fnt_DELTAC2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltac2-63185a/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4421) | 4421 | direct call | confirmed |
+| [fnt_DELTAC3](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-deltac3-77d309/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4430) | 4430 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4385
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4385
+  {
+    register fnt_ParameterBlock *pb = &LocalGS.globalGS->localParBlock;
+    fnt_DeltaEngine (LocalGS.MovePoint, pb->deltaBase, pb->deltaShift);
+  }
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4394
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4394
+  {
+    register fnt_ParameterBlock *pb = &LocalGS.globalGS->localParBlock;
+    fnt_DeltaEngine (LocalGS.MovePoint, pb->deltaBase + 16, pb->deltaShift);
+  }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4403
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4403
+  {
+    register fnt_ParameterBlock *pb = &LocalGS.globalGS->localParBlock;
+    fnt_DeltaEngine (LocalGS.MovePoint, pb->deltaBase + 32, pb->deltaShift);
+  }
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4412
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4412
+  {
+    register fnt_ParameterBlock *pb = &LocalGS.globalGS->localParBlock;
+    fnt_DeltaEngine (LocalGS.ChangeCvt, pb->deltaBase, pb->deltaShift);
+  }
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4421
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4421
+  {
+    register fnt_ParameterBlock *pb = &LocalGS.globalGS->localParBlock;
+    fnt_DeltaEngine (LocalGS.ChangeCvt, pb->deltaBase + 16, pb->deltaShift);
+  }
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:4430
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 4430
+  {
+    register fnt_ParameterBlock *pb = &LocalGS.globalGS->localParBlock;
+    fnt_DeltaEngine (LocalGS.ChangeCvt, pb->deltaBase + 32, pb->deltaShift);
+  }
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 4326 | confirmed |
+| [FixMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 4333 | confirmed |
+| [fnt_GetCVTScale](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtscale-e0a2dc/) | direct call | 4333 | confirmed |
+| doit _(outside the documented scope of this build)_ | direct call | 4367 | possible |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

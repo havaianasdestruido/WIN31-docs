@@ -1,0 +1,243 @@
+---
+title: "Em2FontHeight() · VDMX.C"
+description: "Em2FontHeight (long FDENTRY Em2FontHeight (HFF hff, short ResX,…) in WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C, lines 78-169. long FDENTRY Em2FontHeight(HFF hff,"
+keywords: ["Em2FontHeight", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/em2fontheight-56335b"
+sidebar_label: "Em2FontHeight"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"Em2FontHeight() · VDMX.C\", \"description\": \"Em2FontHeight (long FDENTRY Em2FontHeight (HFF hff, short ResX,…) in WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C, lines 78-169. long FDENTRY Em2FontHeight(HFF hff,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/em2fontheight-56335b\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Em2FontHeight\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Em2FontHeight\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/em2fontheight-56335b\"}]}]}'}} />
+</Head>
+
+# Em2FontHeight
+
+long FDENTRY Em2FontHeight(HFF hff, short ResX, short ResY, int EM) Description
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C#L78) |
+| Lines | 78–169 (92 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:205 |
+
+## Signature
+
+```c
+long FDENTRY Em2FontHeight (HFF hff, short ResX, short ResY, int EM)
+```
+
+
+## Full definition
+
+```c
+long FDENTRY Em2FontHeight (HFF hff, short ResX, short ResY, int EM)
+{
+  PFONT	    pfnt = MAKE_PFONT(hff);	/* needed for SfntReadFragmentFar call */
+  PSZ	    pchFile;			/* return of SfntReadFragmentFar call */
+  USHORT    numRatios;			/* VDMX_HDR.numRatios */
+  USHORT    numVtable;			/* VDMX.recs, not VDMX_HDR.numRecs */
+
+  RATIOS    FAR *pRatios;
+  VDMX      FAR *pVdmx;
+  VTABLE    FAR *pVtable;
+  long      lRet, lRet2;
+  unsigned  i;	
+  BYTE      Abs_EM;
+
+if (EM < 255 && EM >-255) {		/* assume EM > 255 scales linearly */
+
+if (pfnt->uVdmxSize) {		    	/* make sure table is there */
+					/* load the whole VDMX table */
+	pchFile = (PSZ) SfntReadFragmentFar(CLIENTID(pfnt),
+				pfnt->ulVdmxPos, (ULONG)pfnt->uVdmxSize);
+	if (pchFile == NULL) 
+		return 0;
+
+	numRatios = SWAPW(((VDMX_HDR FAR *) pchFile)->numRatios);
+	pRatios = (RATIOS FAR *) &((VDMX_HDR FAR *) pchFile)[1];
+
+	for(i=0; i<numRatios; i++) {
+		if (pRatios[i].bCharSet == 1) {			/* must be Windows ANSI subset */
+			if (pRatios[i].xRatio == 0) break;	/* auto match if 0 */
+			else {					/* is it within aspect ratios */
+				lRet = ResY * pRatios[i].xRatio;
+				lRet2= ResX * pRatios[i].yStartRatio;
+				if (lRet >= lRet2) {
+					lRet2 = ResX * pRatios[i].yEndRatio;
+					if (lRet <= lRet2) break;
+	}	}	}	}
+
+if (i<numRatios) {			/* found an aspect ratio match */
+
+	pVdmx = (VDMX FAR *) (pchFile + SWAPW(((USHORT FAR *) &pRatios[numRatios])[i]));
+	Abs_EM = (BYTE) (EM >=0 ? EM : - EM);
+
+if (EM > 0 || Abs_EM >= pVdmx->startsz && Abs_EM <= pVdmx->endsz) {	/* is there a Vtable for this EM */
+
+	pVtable = (VTABLE FAR *) &pVdmx[1];
+	numVtable = SWAPW(pVdmx->recs);
+
+#ifdef	IN_ASM
+	lRet2 = SearchVtable(numVtable, EM, pVtable);
+	ReleaseSFNT3(pchFile);
+	return lRet2;	
+#else
+if (EM > 0) {		/* return the original yPelHeight */
+	for (i = 0; i < numVtable; i++) {
+		if (SWAPW(pVtable[i].yMax) - SWAPW(pVtable[i].yMin) == EM) {
+			lRet2 = ((long) (SWAPW(pVtable[i].yMax)) << 16) + SWAPW(pVtable[i].yPelHeight);
+			break;
+		}
+		else if (SWAPW(pVtable[i].yMax) - SWAPW(pVtable[i].yMin) > EM) {
+			i = numVtable;
+			break;
+		}
+			
+	}
+}
+else {			/* return the actual height */
+	for (i = 0; i < numVtable; i++) {
+		if (SWAPW(pVtable[i].yPelHeight) == -EM) {
+			lRet2 = ((long) (SWAPW(pVtable[i].yMax)) << 16) - SWAPW(pVtable[i].yMin);
+			break;
+		}
+		else if (SWAPW(pVtable[i].yPelHeight) > -EM) {
+			i = numVtable;
+			break;
+		}
+	}
+}
+if (i < numVtable) {
+	ReleaseSFNT3(pchFile);
+	return lRet2;
+}
+#endif	/* IN_ASM */
+
+}
+}
+ReleaseSFNT3(pchFile);
+}
+}
+
+return 0;
+
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `hff` | `HFF` | `HFF` — passed as argument 1 of `Em2FontHeight()` at line 78; passed as argument 1 of `MAKE_PFONT()` at line 80. |
+| 2 | `ResX` | `short` | `short` — passed as argument 2 of `Em2FontHeight()` at line 78. |
+| 3 | `ResY` | `short` | `short` — passed as argument 3 of `Em2FontHeight()` at line 78. |
+| 4 | `EM` | `int` | `int` — passed as argument 4 of `Em2FontHeight()` at line 78; passed as argument 1 of `if()` at line 92; passed as argument 1 of `if()` at line 120; passed as argument 2 of `SearchVtable()` at line 126. |
+
+### Returns
+
+Returns at 4 points: `0`, `lRet2`. The values `0` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- Source comment block lists calls to `SfntReadFragmentFar`, `FSWAPL`, `SWAPW`. **Inferred** the parser did not see a direct call to `FSWAPL`, which usually means the call is inside a macro expansion, a jump table or a call the compiler emitted.
+- History recorded in the source comment block: 15 Nov 1991 -by- Raymond E. Endres [rayen] Added aspect ratio option and optimized the function. 3 Oct 1991 -by- Jean-francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+4 references found: 4 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/FONTENG1.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG1.ASM) | 0 | external declaration | confirmed |
+| RealizeEngineFont _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG1.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG1.ASM#L1835) | 1835 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM) | 0 | external declaration | confirmed |
+| CheckVdmx _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L3261) | 3261 | assembly call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/FONTENG1.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG1.ASM, line 0
+title	Font Engine Top Level Module
+if1
+```
+
+
+### Use 2: WIN31/CORE/GDI/FONTENG1.ASM:1835
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG1.ASM, line 1835
+	push	wVertRes
+	push	pEFTStuff.eftLogHeight
+	cCall	Em2FontHeight
+	pop	es			;DX: YMax, AX: yMin/Em, ES:DI-->EFont
+	mov	cx, ax			;check if successful
+```
+
+
+### Use 3: WIN31/CORE/GDI/FONTENG2.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 0
+title	Font Engine Top Level Module--exported functions/entry points
+if1
+```
+
+
+### Use 4: WIN31/CORE/GDI/FONTENG2.ASM:3261
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 3261
+	push	[si].PhysGDIInfo.dpLogPixelsY
+	push	ax
+	cCall	Em2FontHeight
+	les	bx, lpFEData
+	ret
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [MAKE_PFONT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-make-pfont-c89ddf/) | macro expansion | 80 | confirmed |
+| [CLIENTID](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-clientid-1247f9/) | macro expansion | 96 | confirmed |
+| [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) | direct call | 96 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 101 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 117 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 123 | confirmed |
+| [SearchVtable](/WIN31-docs/ref/win31-core-gdi-truetype-src/searchvtable-9ebaaf/) | direct call | 126 | confirmed |
+| [ReleaseSFNT3](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt3-5d8f3e/) | direct call | 127 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 132 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 133 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 136 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 145 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 146 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 149 | confirmed |
+| [ReleaseSFNT3](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt3-5d8f3e/) | direct call | 156 | confirmed |
+| [ReleaseSFNT3](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt3-5d8f3e/) | direct call | 163 | confirmed |
+
+## Related
+
+- [Everything in VDMX.C](/WIN31-docs/source/win31-core-gdi-truetype-src/vdmx-4f381f/) — the file page lists all 2 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [ReleaseSFNT3](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt3-5d8f3e/) — line 178

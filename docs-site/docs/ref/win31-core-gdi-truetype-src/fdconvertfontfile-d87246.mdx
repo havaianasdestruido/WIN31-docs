@@ -1,0 +1,165 @@
+---
+title: "FdConvertFontFile() · FD_CV.C"
+description: "FdConvertFontFile (LONG FDENTRY2 FdConvertFontFile (PSZ pszSrc, PSZ…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C, lines 60-111."
+keywords: ["FdConvertFontFile", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdconvertfontfile-d87246"
+sidebar_label: "FdConvertFontFile"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdConvertFontFile() · FD_CV.C\", \"description\": \"FdConvertFontFile (LONG FDENTRY2 FdConvertFontFile (PSZ pszSrc, PSZ…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C, lines 60-111.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdconvertfontfile-d87246\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdConvertFontFile\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdConvertFontFile\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdconvertfontfile-d87246\"}]}]}'}} />
+</Head>
+
+# FdConvertFontFile
+
+Requests that the font driver install the distribution font data file to the directory specified in pszDestDir.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C#L60) |
+| Lines | 60–111 (52 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:211, WIN31/CORE/INC/WIFE.H:444 |
+
+## Signature
+
+```c
+LONG FDENTRY2 FdConvertFontFile (PSZ pszSrc, PSZ pszDestDir, PSZ pszName)
+```
+
+
+## Full definition
+
+```c
+LONG FDENTRY2 FdConvertFontFile (PSZ pszSrc, PSZ pszDestDir, PSZ pszName)
+{
+  PFILE                 fpSrc, fpDest;
+  unsigned int          Size, cFileName, cFileName2;
+  char                  *pDatas;
+  PSZ                   psz;
+  PSZ                   psz2;
+
+    // Add or remove the font
+  if (!pszDestDir)
+    return remove (pszSrc) ? -1 : 0;
+
+    // Check the file name
+  if ((fpSrc = CheckHeader (pszSrc)) == NULL)
+    RET_ERROR (ERROR, PMERR_NOT_A_FONT_FILE, LONG);
+
+    // build the target file name
+  strcpy (pszName, pszDestDir);
+  for (psz = psz2 = pszSrc + strlen (pszSrc) - 1; *psz != '\\'; psz--)
+    if (*psz == '.')
+      psz2 = psz;
+  cFileName = (psz2 - psz);
+  cFileName2 = strlen (pszName);
+  memcpy (pszName + cFileName2, psz, cFileName);
+  *(pszName + (cFileName + cFileName2)) = '\0';
+  strcat (pszName, ".ttf");
+
+    // Open the destination font file
+  if ((fpDest = open (pszName, O_RDWR | OF_SHARE_EXCLUSIVE)) == NULL)
+    RET_ERROR (ERROR, PMERR_BASE_ERROR, LONG);
+
+    // Allocate the space for this font file
+  if ((pDatas = fs_malloc (CONVERT_BUFSIZE)) == NULL)
+  {
+    close (fpSrc);
+    RET_ERROR (ERROR, PMERR_BASE_ERROR, LONG);
+  }
+
+    // copy the source file onto the destination
+  lseek (fpDest, 0, SEEK_SET);
+
+  for (Size = CONVERT_BUFSIZE; Size; )
+  {
+    Size = read (fpSrc, pDatas, Size);
+    Size = write (fpDest, pDatas, Size);
+  }
+
+  fs_free (pDatas);
+  close (fpSrc);
+  close (fpDest);
+  return 0;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pszSrc` | `PSZ` | `PSZ` — passed as argument 1 of `FdConvertFontFile()` at line 60; passed as argument 1 of `remove()` at line 70; passed as argument 1 of `CheckHeader()` at line 73; passed as argument 1 of `strlen()` at line 78. |
+| 2 | `pszDestDir` | `PSZ` | `PSZ` — passed as argument 2 of `FdConvertFontFile()` at line 60; passed as argument 1 of `if()` at line 69; passed as argument 2 of `strcpy()` at line 77; tested by the condition at line 69. |
+| 3 | `pszName` | `PSZ` | `PSZ` — passed as argument 3 of `FdConvertFontFile()` at line 60; passed as argument 1 of `strcpy()` at line 77; passed as argument 1 of `strlen()` at line 82; passed as argument 1 of `memcpy()` at line 83. |
+
+### Returns
+
+Returns at 2 points: `remove (pszSrc) ? -1 : 0`, `0`. The values `0` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- Calls allocation routines: `fs_malloc`.
+- Calls deallocation routines: `fs_free`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred**: both allocation and deallocation appear in the body; ownership transfers are not documented in the source.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM) | 0 | external declaration | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM, line 0
+	page	,132
+;------------------------------Module-Header--------------------------------;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| remove _(outside the documented scope of this build)_ | macro expansion | 70 | confirmed |
+| [CheckHeader](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkheader-75c8cf/) | direct call | 73 | confirmed |
+| [RET_ERROR](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-ret-error-d5d751/) | macro expansion | 74 | confirmed |
+| strlen _(outside the documented scope of this build)_ | direct call | 78 | confirmed |
+| strlen _(outside the documented scope of this build)_ | direct call | 82 | confirmed |
+| memcpy _(outside the documented scope of this build)_ | direct call | 83 | confirmed |
+| StrCat _(outside the documented scope of this build)_ | direct call | 85 | possible |
+| [RET_ERROR](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-ret-error-d5d751/) | macro expansion | 89 | confirmed |
+| fs_malloc _(outside the documented scope of this build)_ | direct call | 92 | confirmed |
+| [RET_ERROR](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-ret-error-d5d751/) | macro expansion | 95 | confirmed |
+| lseek _(outside the documented scope of this build)_ | macro expansion | 99 | confirmed |
+| read _(outside the documented scope of this build)_ | macro expansion | 103 | confirmed |
+| write _(outside the documented scope of this build)_ | macro expansion | 104 | confirmed |
+| fs_free _(outside the documented scope of this build)_ | direct call | 107 | confirmed |
+
+## Related
+
+- [Everything in FD_CV.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-cv-489b54/) — the file page lists all 3 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdClaimFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclaimfontfile-1a2417/) — line 34
+- [CheckHeader](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkheader-75c8cf/) — line 114

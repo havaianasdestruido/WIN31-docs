@@ -1,0 +1,77 @@
+---
+title: "FSCALER.C — TRUETYPE/SRC source file"
+description: "FSCALER.C in WIN31/CORE/GDI/TRUETYPE/SRC: 18 functions, 8 macros and 0 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["FSCALER.C", "WIN31/CORE/GDI/TRUETYPE/SRC", "c", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/fscaler-261649"
+sidebar_label: "FSCALER.C"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FSCALER.C — TRUETYPE/SRC source file\", \"description\": \"FSCALER.C in WIN31/CORE/GDI/TRUETYPE/SRC: 18 functions, 8 macros and 0 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FSCALER.C\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649\"}]}]}'}} />
+</Head>
+
+# FSCALER.C
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| Lines | 1,032 |
+| Bytes | 36,316 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | degraded (diagnostics present) |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Functions and procedures (18)
+
+| Symbol | Kind | Lines | Summary |
+| --- | --- | --- | --- |
+| [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) | function | 151–154 | `SETSTAMP` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`, lines… |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) | function | 157–161 | Debug-only guard that verifies the 32-bit stamp word stored immediately before a… |
+| [dummyReleaseSfntFrag](/WIN31-docs/ref/win31-core-gdi-truetype-src/dummyreleasesfntfrag-4f27ff/) | function | 184–186 | `dummyReleaseSfntFrag` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`,… |
+| [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) | function | 195–219 | `fs_SetUpKey` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`, lines… |
+| [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) | function | 230–236 | `fs_OpenFonts` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`, lines… |
+| [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) | function | 238–258 | `fs_Initialize` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`, lines… |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | function | 265–347 | This guy asks for memmory for points, instructions, fdefs and |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | function | 350–473 | `fs_NewTransformation` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`,… |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | function | 479–515 | Compute the glyph index from the character |
+| [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) | function | 523–545 | this call is |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | function | 548–612 | `fs__Contour` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`, lines… |
+| [fs_ContourNoGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contournogridfit-0d746e/) | function | 616–619 | `fs_ContourNoGridFit` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`,… |
+| [fs_ContourGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contourgridfit-a13dbd/) | function | 622–625 | `fs_ContourGridFit` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`,… |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | function | 629–763 | `fs_FindBitMapSize` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`,… |
+| [fs_ContourScan](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contourscan-054123/) | function | 766–945 | rwb - 4/21/90 - fixed to better work with |
+| [fs_CloseFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-closefonts-f636be/) | function | 949–952 | `fs_CloseFonts` is a function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C`, lines… |
+| [fs_45DegreePhaseShift](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-45degreephaseshift-191174/) | function | 957–966 | `fs_45DegreePhaseShift` is a file-local function defined in… |
+| [fs_dropOutVal](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-dropoutval-02dc40/) | function | 1007–1032 | `fs_dropOutVal` is a file-local function defined in… |
+
+## Macros (8)
+
+| Macro | Line | Definition |
+| --- | --- | --- |
+| [LOOPDOWN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-loopdown-112a91/) | 125 | #define LOOPDOWN(n) |
+| [SETJUMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-setjump-fec0e8/) | 129 | #define SETJUMP(key, error) |
+| [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-setstamp-b90042/) | 166 | #define SETSTAMP(p) |
+| [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-checkstamp-b0674f/) | 167 | #define CHECKSTAMP(p) |
+| [FS_SETUPKEY](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fs-setupkey-297f60/) | 173 | #define FS_SETUPKEY(state) |
+| [SET_STATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-set-state-81615a/) | 174 | #define SET_STATE(state) |
+| [FS_SETUPKEY](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fs-setupkey-297f60/) | 178 | #define FS_SETUPKEY(state) |
+| [SET_STATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-set-state-81615a/) | 188 | #define SET_STATE(state) |
+
+## External declarations (2)
+
+| Symbol | Line | Signature |
+| --- | --- | --- |
+| [fs_SetSplineDataPtrs](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649/) | 141 | int32 fs_SetSplineDataPtrs (fs_GlyphInputType*inputPtr, fs_GlyphInfoType *outputPtr) |
+| [fs_SetInternalOffsets](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649/) | 142 | int32 fs_SetInternalOffsets (fs_GlyphInputType*inputPtr, fs_GlyphInfoType *outputPtr) |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

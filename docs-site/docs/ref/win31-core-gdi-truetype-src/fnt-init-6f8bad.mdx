@@ -1,0 +1,150 @@
+---
+title: "fnt_Init() · FNT.C"
+description: "fnt_Init (void fnt_Init( fnt_GlobalGraphicStateType* global…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 693-732. Init routine, to be called at boot time."
+keywords: ["fnt_Init", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad"
+sidebar_label: "fnt_Init"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_Init() · FNT.C\", \"description\": \"fnt_Init (void fnt_Init( fnt_GlobalGraphicStateType* global…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 693-732. Init routine, to be called at boot time.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_Init\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_Init\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad\"}]}]}'}} />
+</Head>
+
+# fnt_Init
+
+Init routine, to be called at boot time.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L693) |
+| Lines | 693–732 (40 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifdef NOT_ON_THE_MAC, else branch |
+| Parsed by | libclang, treesitter |
+
+## Signature
+
+```c
+void fnt_Init( fnt_GlobalGraphicStateType* globalGS )
+```
+
+
+## Full definition
+
+```c
+void fnt_Init( fnt_GlobalGraphicStateType* globalGS )
+{
+        fnt_DefaultJumpTable( globalGS->function );
+
+        /* These 20 x and y pairs are all stepping patterns that have a repetition period of less than 9 pixels.
+           They are sorted in order according to increasing period (distance). The period is expressed in
+                pixels * fnt_pixelSize, and is a simple Euclidian distance. The x and y values are Fracts and they are
+                at a 90 degree angle to the stepping pattern. Only stepping patterns for the first octant are stored.
+                This means that we can derrive (20-1) * 8 = 152 different angles from this data base */
+
+        globalGS->anglePoint = (fnt_FractPoint *)((char*)globalGS->function + MAXBYTE_INSTRUCTIONS * sizeof(voidFunc));
+        globalGS->angleDistance = (int16*)(globalGS->anglePoint + MAXANGLES);
+        {
+                register Fract* coord = (Fract*)globalGS->anglePoint;
+                register int16* dist = globalGS->angleDistance;
+
+                /**              x                                               y                                              d       **/
+
+                *coord++ = 0L;                  *coord++ = 1073741824L; *dist++ = 64;
+                *coord++ = -759250125L; *coord++ = 759250125L;  *dist++ = 91;
+                *coord++ = -480191942L; *coord++ = 960383883L;  *dist++ = 143;
+                *coord++ = -339546978L; *coord++ = 1018640935L; *dist++ = 202;
+                *coord++ = -595604800L; *coord++ = 893407201L;  *dist++ = 231;
+                *coord++ = -260420644L; *coord++ = 1041682578L; *dist++ = 264;
+                *coord++ = -644245094L; *coord++ = 858993459L;  *dist++ = 320;
+                *coord++ = -210578097L; *coord++ = 1052890483L; *dist++ = 326;
+                *coord++ = -398777702L; *coord++ = 996944256L;  *dist++ = 345;
+                *coord++ = -552435611L; *coord++ = 920726018L;  *dist++ = 373;
+                *coord++ = -176522068L; *coord++ = 1059132411L; *dist++ = 389;
+                *coord++ = -670761200L; *coord++ = 838451500L;  *dist++ = 410;
+                *coord++ = -151850025L; *coord++ = 1062950175L; *dist++ = 453;
+                *coord++ = -294979565L; *coord++ = 1032428477L; *dist++ = 466;
+                *coord++ = -422967626L; *coord++ = 986924461L;  *dist++ = 487;
+                *coord++ = -687392765L; *coord++ = 824871318L;  *dist++ = 500;
+                *coord++ = -532725129L; *coord++ = 932268975L;  *dist++ = 516;
+                *coord++ = -133181282L; *coord++ = 1065450257L; *dist++ = 516;
+                *coord++ = -377015925L; *coord++ = 1005375799L; *dist++ = 547;
+                *coord   = -624099758L; *coord   = 873739662L;  *dist   = 551;
+        }
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `* globalGS` | `fnt_GlobalGraphicStateType` | `fnt_GlobalGraphicStateType` — passed as argument 1 of `fnt_Init()` at line 693. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- Compiled only under: `#ifdef NOT_ON_THE_MAC`, `else branch`.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L249) | 249 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:249
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 249
+    if (tmpGS.function = (FntFunc*)key->memoryBases[VOID_FUNC_PTR_BASE])
+    {
+      fnt_Init( &tmpGS );
+      SET_SET (INITIALIZED);
+    }
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | direct call | 695 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- [CK_PROGRAM](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-028fc6/) — line 835
+- …and 150 more symbols in the same file.

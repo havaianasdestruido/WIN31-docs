@@ -1,0 +1,248 @@
+---
+title: "fnt_MIRP() · FNT.C"
+description: "fnt_MIRP (PRIVATE void fnt_MIRP ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 4058-4138. `fnt_MIRP` is a function defined in"
+keywords: ["fnt_MIRP", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-mirp-84cc11"
+sidebar_label: "fnt_MIRP"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_MIRP() · FNT.C\", \"description\": \"fnt_MIRP (PRIVATE void fnt_MIRP ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 4058-4138. `fnt_MIRP` is a function defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mirp-84cc11\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_MIRP\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_MIRP\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mirp-84cc11\"}]}]}'}} />
+</Head>
+
+# fnt_MIRP
+
+`fnt_MIRP` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 4058-4138. It calls `CHECK_POP`, `fnt_CheckSingleWidth`, `BIT4`, `VECTORMUL` and 3 more (9 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L4058) |
+| Lines | 4058–4138 (81 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #ifndef IN_ASM |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:328 |
+
+## Signature
+
+```c
+PRIVATE void fnt_MIRP ()
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_MIRP ()
+  {
+    register ArrayIndex ptNum;
+             ArrayIndex Pt0;
+    register F26Dot6 tmp, tmpB, tmpC, tmpProj;
+    register F26Dot6 *engine = LocalGS.globalGS->engine;
+    register fnt_ParameterBlock *pb = &LocalGS.globalGS->localParBlock;
+    fnt_ElementType *pCE0 = LocalGS.CE0;
+    fnt_ElementType *pCE1 = LocalGS.CE1;
+    unsigned opCode = (unsigned) LocalGS.opCode;
+
+    tmp = LocalGS.GetCVTEntry ((ArrayIndex)CHECK_POP (LocalGS.stackPointer));
+
+    if (pb->sWCI) 
+      tmp = fnt_CheckSingleWidth (tmp);
+
+    ptNum = (ArrayIndex)CHECK_POP (LocalGS.stackPointer);
+    LocalGS.Pt1 = Pt0 = LocalGS.Pt0;
+    LocalGS.Pt2 = ptNum;
+
+    if (BIT4 (opCode))
+      LocalGS.Pt0 = ptNum; /* move the reference point */
+
+    if (pCE1 == LocalGS.elements)
+    {
+      pCE1->x [ptNum] = pCE1->ox[ptNum] = pCE0->ox [Pt0] + (F26Dot6) VECTORMUL (tmp, LocalGS.proj.x);
+      pCE1->y [ptNum] = pCE1->oy[ptNum] = pCE0->oy [Pt0] + (F26Dot6) VECTORMUL (tmp, LocalGS.proj.y);
+    }
+
+    if (LocalGS.OldProject == fnt_XProject)
+      tmpC = pCE1->ox[ptNum] - pCE0->ox[Pt0];
+    else
+      if (LocalGS.OldProject == fnt_YProject)
+        tmpC = pCE1->oy[ptNum] - pCE0->oy[Pt0];
+      else
+        tmpC  = (*LocalGS.OldProject) (pCE1->ox[ptNum] - pCE0->ox[Pt0], pCE1->oy[ptNum] - pCE0->oy[Pt0]);
+
+    if (LocalGS.Project == fnt_XProject)
+      tmpProj = pCE1->x[ptNum] - pCE0->x[Pt0];
+    else
+      if (LocalGS.Project == fnt_YProject)
+        tmpProj = pCE1->y[ptNum] - pCE0->y[Pt0];
+      else
+    tmpProj  = (*LocalGS.Project) (pCE1->x[ptNum] - pCE0->x[Pt0], pCE1->y[ptNum] - pCE0->y[Pt0]);
+
+
+    if (pb->autoFlip) 
+      if (((tmpC ^ tmp)) < 0)
+	tmp = -tmp; /* Do the auto flip */
+
+    if (BIT2 (opCode))
+    {
+      tmpB = tmp - tmpC;
+      if (tmpB < 0)    
+	tmpB = -tmpB;
+      if (tmpB > pb->wTCI)    
+	tmp = tmpC;
+      tmp = pb->RoundValue (tmp, engine[opCode & 0x03]);
+    } 
+    else 
+      tmp = fnt_RoundOff (tmp, engine[opCode & 0x03]);
+
+
+    if (BIT3 (opCode))
+    {
+      tmpB = pb->minimumDistance;
+      if (tmpC >= 0)
+      {
+        if (tmp < tmpB)
+          tmp = tmpB;
+      }
+      else
+      {
+        tmpB = -tmpB;
+        if (tmp > tmpB)
+          tmp = tmpB;
+      }
+    }
+
+    (*LocalGS.MovePoint) (pCE1, ptNum, tmp - tmpProj);
+  }
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifndef IN_ASM`.
+
+## Used by
+
+5 references found: 0 confirmed, 5 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L430) | 430 | address taken | possible |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L431) | 431 | address taken | possible |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L432) | 432 | address taken | possible |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L433) | 433 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L681) | 681 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:430
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 430
+  fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP,
+  fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:431
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 431
+  fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP, fnt_MDRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:432
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 432
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP
+};
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:433
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 433
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP,
+  fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP, fnt_MIRP
+};
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:681
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 681
+        /***** 0xe0 - 0xff *****/
+        for ( i = 31; i >= 0; --i )
+            *function++ = fnt_MIRP;
+}
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 4069 | confirmed |
+| [fnt_CheckSingleWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-checksinglewidth-79a0b2/) | direct call | 4072 | confirmed |
+| [CHECK_POP](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-pop-4b4a1a/) | macro expansion | 4074 | confirmed |
+| [BIT4](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit4-530caf/) | macro expansion | 4078 | confirmed |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | macro expansion | 4083 | confirmed |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | macro expansion | 4084 | confirmed |
+| [BIT2](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit2-01f9fb/) | macro expansion | 4108 | confirmed |
+| [fnt_RoundOff](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundoff-8f57eb/) | direct call | 4118 | confirmed |
+| [BIT3](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit3-62c83e/) | macro expansion | 4121 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

@@ -1,0 +1,204 @@
+---
+title: "nOnOff() · SC.C"
+description: "nOnOff (PRIVATE int nOnOff (int16**base, int k, int16 val…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 1677-1704. Check the kth scanline (indexed from base)"
+keywords: ["nOnOff", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/nonoff-514128"
+sidebar_label: "nOnOff"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"nOnOff() · SC.C\", \"description\": \"nOnOff (PRIVATE int nOnOff (int16**base, int k, int16 val…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 1677-1704. Check the kth scanline (indexed from base)\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/nonoff-514128\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"nOnOff\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"nOnOff\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/nonoff-514128\"}]}]}'}} />
+</Head>
+
+# nOnOff
+
+Check the kth scanline (indexed from base) and count the number of onTransition and offTransition contour crossings at the line segment val.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1677) |
+| Lines | 1677–1704 (28 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:94 |
+
+## Signature
+
+```c
+PRIVATE int nOnOff (int16**base, int k, int16 val, int nChanges)
+```
+
+
+## Full definition
+
+```c
+PRIVATE int nOnOff (int16**base, int k, int16 val, int nChanges)
+{
+  register int16*rowP = * (base + k);
+  register int16*endP = (rowP + *rowP + 1);
+  register int count = 0;
+  register int16 v;
+
+  while (++rowP < endP)
+  {
+    if ((v = *rowP) == val)
+    {
+      ++count;
+      break;
+    }
+    if (v > val) 
+      break;
+  }
+  rowP = * (base + k) + nChanges + 1;
+  endP = (rowP - *rowP - 1);
+  while (--rowP > endP)
+  {
+    if ((v = *rowP) == val) 
+      return ++count;
+    if (v < val) 
+      break;
+  }
+  return count;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `**base` | `int16` | `int16` — passed as argument 1 of `nOnOff()` at line 1677. |
+| 2 | `k` | `int` | `int` — passed as argument 2 of `nOnOff()` at line 1677. |
+| 3 | `val` | `int16` | `int16` — passed as argument 3 of `nOnOff()` at line 1677; passed as argument 1 of `if()` at line 1691; passed as argument 1 of `if()` at line 1700; returned to the caller (line 1686). |
+| 4 | `nChanges` | `int` | `int` — passed as argument 4 of `nOnOff()` at line 1677. |
+
+### Returns
+
+Returns at 2 points: `++count`, `count`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+6 references found: 6 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [nUpperXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nupperxings-5e8242/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1717) | 1717 | direct call | confirmed |
+| [nUpperXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nupperxings-5e8242/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1721) | 1721 | direct call | confirmed |
+| [nUpperXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nupperxings-5e8242/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1725) | 1725 | direct call | confirmed |
+| [nLowerXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nlowerxings-2045b6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1739) | 1739 | direct call | confirmed |
+| [nLowerXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nlowerxings-2045b6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1743) | 1743 | direct call | confirmed |
+| [nLowerXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nlowerxings-2045b6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1747) | 1747 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:1717
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 1717
+
+  if (line < lineMax) 
+    count += nOnOff (lineBase, line + 1, val, lineChanges);     /*<14>*/
+  if (count > 1) 
+    return (int) count;
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:1721
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 1721
+    return (int) count;
+  else if (val > valMin) 
+    count += nOnOff (valBase, val - 1, line + 1, valChanges);
+  if (count > 1) 
+    return (int) count;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:1725
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 1725
+    return (int) count;
+  else if (val < valMax) 
+    count += nOnOff (valBase, val, line + 1, valChanges);
+  return (int) count;
+}
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:1739
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 1739
+
+  if (line > lineMin) 
+    count += nOnOff (lineBase, line - 1, val, lineChanges);     /*<14>*/
+  if (count > 1) 
+    return (int) count;
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:1743
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 1743
+    return (int) count;
+  if (val > valMin) 
+    count += nOnOff (valBase, val - 1, line, valChanges);
+  if (count > 1) 
+    return (int) count;
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:1747
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 1747
+    return (int) count;
+  if (val < valMax) 
+    count += nOnOff (valBase, val, line, valChanges);
+  return (int) count;
+}
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in SC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) — the file page lists all 22 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) — line 161
+- [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) — line 620
+- [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) — line 662
+- [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) — line 679
+- [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) — line 770
+- [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) — line 1179
+- [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) — line 1206
+- [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) — line 1233
+- [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) — line 1260
+- [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) — line 1287
+- [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) — line 1322
+- [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) — line 1357
+- …and 9 more symbols in the same file.

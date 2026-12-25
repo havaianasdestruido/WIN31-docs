@@ -1,0 +1,204 @@
+---
+title: "@sfnt_ComputeMapping() · ACCEL.ASM"
+description: "@sfnt_ComputeMapping (@sfnt_ComputeMapping proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 1007-1117. `@sfnt_ComputeMapping` is a public assembly"
+keywords: ["@sfnt_ComputeMapping", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96"
+sidebar_label: "@sfnt_ComputeMapping"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"@sfnt_ComputeMapping() · ACCEL.ASM\", \"description\": \"@sfnt_ComputeMapping (@sfnt_ComputeMapping proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 1007-1117. `@sfnt_ComputeMapping` is a public assembly\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"@sfnt_ComputeMapping\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"@sfnt_ComputeMapping\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96\"}]}]}'}} />
+</Head>
+
+# @sfnt_ComputeMapping
+
+`@sfnt_ComputeMapping` is a  public assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM`, lines 1007-1117. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM#L1007) |
+| Lines | 1007–1117 (111 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+@sfnt_ComputeMapping proc _near
+```
+
+
+## Full definition
+
+```nasm
+@sfnt_ComputeMapping proc _near
+
+        push    si
+        push    di
+
+        xchg    ah, al              ;platformID = (uint16) SWAPW (platformID)
+        xchg    dh, dl              ;specificID = (uint16) SWAPW (specificID)
+
+        mov     si, ax
+        mov     di, dx
+
+        push    bx                  ;save bx
+        mov     ax, sfnt_charToIndexMap
+        mov     dx, 1
+        call    @sfnt_GetTablePtr
+        push    ds
+        mov     ds, dx
+        mov     bx, ax
+
+        mov     ax, si              ;ax    = platformID
+        mov     si, bx              ;si = plat
+        add     si, sfnt_char2IndexDirectory.platform
+        mov     cx, [bx].sfnt_char2IndexDirectory.numTables
+        xchg    ch, cl
+        shl     cx, 3
+        add     cx, si              ;table->platform [table->numTable]
+        mov     dx, bx
+        jmp     short scm_test_exit
+
+        .errnz  (size sfnt_platformEntry) - 8
+
+;       ES:SI   plat
+;       CX      table->platform [table->numTable]
+;       AX      platformID
+;       DI      specificID
+;       ES:DX,BX mapping and table
+
+;    for (; plat < &table->platform [SWAPW (table->numTables)]; ++plat)
+;    {
+;      if (plat->platformID == platformID && plat->specificID == specificID)
+;      {
+;        found = true;
+;        key->mappOffset = SWAPL (plat->offset);  /* skip header */
+;        break;
+;      }
+
+scm_testIDs:
+        cmp     [si].sfnt_platformEntry.platformID, ax
+        jnz     scm_test_exit_add
+        cmp     [si].sfnt_platformEntry.specificID, di
+        jz      short scm_found
+
+scm_test_exit_add:
+        add     si, size sfnt_platformEntry
+scm_test_exit:
+        cmp     si, cx
+        jb      short scm_testIDs
+
+;  if (!found)
+;  {
+;    Ret = OUT_OF_RANGE_SUBTABLE;
+;    format = (uint16) -1;
+;  }
+
+        mov     di, OUT_OF_RANGE_SUBTABLE       ;Ret
+        mov     bx, -1                          ;format
+        jmp     short scm_get_proc
+
+;  {
+;    format = * (uint16 FAR *)(mapping + key->mappOffset);     /* back up for header */
+;    format = SWAPW (format);
+;    key->mappOffset += sizeof (sfnt_mappingTable);
+;  }
+scm_found:
+        xor     di, di              ;Ret
+        mov     cx, word ptr [si+2].sfnt_platformEntry.offset_pfe  ;assume < 64 Kb
+        xchg    ch, cl              ;SWAPL (plat->offset)
+        add     bx, cx                          ;
+        mov     bx, word ptr [bx]   ;format
+        xchg    bh, bl
+        add     cx, size sfnt_mappingTable      ;key->mappOffset += sizeof (sfnt_mappingTable)
+
+;       DS:DX   table
+;       BX      format
+;       CX      mappOffset
+;       DI      Ret
+
+;   key->mappingF = format <= 6 ? sfnt_Format2Proc [format]: sfnt_ComputeUnkownIndex;
+
+scm_get_proc:
+        mov     ax, ds
+        pop     ds
+        pop     si                          ;ds:si key
+        mov     [si].SK.mappOffset, cx      ;set key->mappOffset
+        cmp     bx, 6                       ;if (format <= 6)
+        ja      short scm_exit
+        shl     bx, 1                       ;  _sfnt_Format2Proc [format]
+        mov     bx, _sfnt_Format2Proc [bx]  ;
+        mov     [si].SK.mappingF, bx ;
+
+scm_exit:
+        push    ax                          ;ax:dx table
+        push    dx
+        call    @ReleaseSFNT
+
+        mov     ax, di
+        pop     di
+        pop     si
+        ret
+
+@sfnt_ComputeMapping endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in ACCEL.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-97f32a/) — the file page lists all 20 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4/) — line 269
+- [@sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-5a231a/) — line 662
+- [@sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-44d2bd/) — line 745
+- [@sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740/) — line 788
+- [@sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-ffd724/) — line 911
+- [@sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c/) — line 1164
+- [@FastScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fastscalechar-5f1279/) — line 1271
+- [@fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-d1351c/) — line 1363
+- [@fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-82d428/) — line 1446
+- [@fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-abe2af/) — line 1467
+- [@fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-39ef88/) — line 1512
+- [@fnt_InnerExecute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innerexecute-91c530/) — line 1560
+- …and 7 more symbols in the same file.

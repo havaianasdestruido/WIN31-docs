@@ -1,0 +1,427 @@
+---
+title: "@fnt_MIRP() · ACCEL.ASM"
+description: "@fnt_MIRP (@fnt_MIRP proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 3397-3727. `@fnt_MIRP` is a public assembly procedure defined in"
+keywords: ["@fnt_MIRP", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-mirp-754d03"
+sidebar_label: "@fnt_MIRP"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"@fnt_MIRP() · ACCEL.ASM\", \"description\": \"@fnt_MIRP (@fnt_MIRP proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 3397-3727. `@fnt_MIRP` is a public assembly procedure defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mirp-754d03\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"@fnt_MIRP\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"@fnt_MIRP\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-mirp-754d03\"}]}]}'}} />
+</Head>
+
+# @fnt_MIRP
+
+`@fnt_MIRP` is a  public assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM`, lines 3397-3727. It calls `@ShortFracMul` (2 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM#L3397) |
+| Lines | 3397–3727 (331 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+@fnt_MIRP proc _near
+```
+
+
+## Full definition
+
+```nasm
+@fnt_MIRP proc _near
+
+        push    bp
+        sub     sp, 18
+        mov     bp, sp
+
+        xor     ah, ah
+        mov     al, _LocalGS.opCode
+        mov     mi_opcode, ax               ;opCode = (unsigned) gs->opCode
+        mov     si, _LocalGS.globalGS
+        lea     di, [si].GG.localParBlock
+        mov     mi_pb, di                   ;pb = &gs->globalGS->localParBlock
+        lea     ax, [si].GG.engine          ;DI == pb
+        mov     mi_engine, ax               ;engine = gs->globalGS->engine
+        mov     ax, _LocalGS.OldProject
+        mov     mi_OldProject, ax           ;OldProject = gs->OldProject
+        mov     ax, _LocalGS.Project
+        mov     mi_Project, ax              ;Project = gs->Project
+
+;  tmp = gs->GetCVTEntry (gs, (ArrayIndex)CHECK_POP (gs, gs->stackPointer));
+;  if (pb->sWCI)
+;    tmp = fnt_CheckSingleWidth (tmp, gs);
+;
+        sub     _LocalGS.stackPointer, 4
+        mov     si, _LocalGS.stackPointer
+        mov     ax, word ptr [si+2]         ;CHECK_POP (gs, gs->stackPointer)
+        call    _LocalGS.GetCVTEntry        ;tmp = fs->GetCVTEntry (gs, ax)
+
+        test    [di].PB.sWCI, -1
+        jz      short mi_fill_CE1
+        call    @fnt_CheckSingleWidth       ;  tmp = fnt_CheckSingleWidth (tmp, gs);
+
+;  ptNum = (ArrayIndex)CHECK_POP (gs, gs->stackPointer);
+;  gs->Pt1 = Pt0 = gs->Pt0;
+;  gs->Pt2 = ptNum;
+;
+;  if (BIT4 (opCode))
+;    gs->Pt0 = ptNum; /* move the reference point */
+;
+;  if (pCE1 == gs->elements)
+;  {
+;    pCE1->x [ptNum] = pCE1->ox[ptNum] = pCE0->ox [Pt0] + (F26Dot6) VECTORMUL (tmp, gs->pvx);
+;    pCE1->y [ptNum] = pCE1->oy[ptNum] = pCE0->oy [Pt0] + (F26Dot6) VECTORMUL (tmp, gs->pvy);
+;  }
+
+;       SI      pCE0
+;       DI      pCE1
+;       CX      ptNum * 2
+;       DX      pt0 * 2
+
+mi_fill_CE1:
+        mov     mi_tmp, ax                  ;save tmp
+        mov     cx, word ptr [si]           ;ptNum = CHECK_POP ();
+        mov     _LocalGS.Pt2, cx            ;gs->Pt2 = ptNum;
+        push    cx                          ;save ptnum for MovePoint
+        mov     dx, _LocalGS.Pt0            ;DX = gs->Pt0
+        test    mi_opcode, 10h              ;
+        jz      short mi_no_bit4            ;if (BIT4 (opCode))
+        mov     _LocalGS.Pt0, cx            ;  gs->Pt0 = ptNum;
+
+mi_no_bit4:
+        shl     cx, 1                       ;CX = ptNum * 2
+
+        mov     si, _LocalGS.CE0
+        mov     di, _LocalGS.CE1
+        mov     _LocalGS.Pt1, dx            ;gs->Pt1 = Pt0
+        shl     dx, 1                       ;DX = gs->Pt0 * 2
+
+        cmp     di, _LocalGS.elements
+        jnz     short mi_do_oldproj
+
+        push    _LocalGS.pvy                ;save gs->pvy
+        push    dx
+        mov     dx, _LocalGS.pvx            ;DX = gs->pvx
+        call    @ShortFracMul               ;VECTORMUL (tmp, gs->pvx)
+
+        pop     dx                          ;DX = gs->Pt0 * 2
+        mov     bx, [si].ET.ox              ;&gs->CE0->ox
+        add     bx, dx                      ;&gs->CE0->ox [Pt0]
+        add     ax, word ptr [bx]           ;gs->CE0->ox [Pt0] + VECTORMUL (tmp, gs->pvx)
+
+        mov     bx, [di].ET.ox
+        add     bx, cx
+        mov     word ptr [bx], ax           ;pCE1->ox = ax
+        mov     bx, [di].ET.x
+        add     bx, cx
+        mov     word ptr [bx], ax           ;pCE1->x = ax
+
+        mov     bx, dx
+        pop     dx
+        mov     ax, mi_tmp
+        call    @ShortFracMul
+
+        mov     dx, bx                      ;DX = gs->Pt0 * 2
+        mov     bx, [si].ET.oy              ;&gs->CE0->oy
+        add     bx, dx                      ;&gs->CE0->oy [Pt0]
+        add     ax, word ptr [bx]           ;gs->CE0->oy [Pt0] + VECTORMUL (tmp, gs->pvy)
+
+        mov     bx, [di].ET.oy
+        add     bx, cx
+        mov     word ptr [bx], ax           ;pCE1->oy = ax
+        mov     bx, [di].ET.y
+        add     bx, cx
+        mov     word ptr [bx], ax           ;pCE1->y = ax
+
+;  if (gs->OldProject == fnt_XProject)
+;    tmpC = pCE1->ox[ptNum] - pCE0->ox[Pt0];
+;  else
+;    if (gs->OldProject == fnt_YProject)
+;      tmpC = pCE1->oy[ptNum] - pCE0->oy[Pt0];
+;    else
+;      tmpC  = gs->OldProject (gs, pCE1->ox[ptNum] - pCE0->ox[Pt0], pCE1->oy[ptNum] - pCE0->o
+
+mi_do_oldproj:
+        mov     ax, mi_OldProject
+        cmp     ax, offset @fnt_XProject
+        jz      short mi_OldProj_X
+        cmp     ax, offset @fnt_YProject
+        jnz     short mi_OldProj_XY
+
+        mov     bx, [di].ET.oy
+        add     bx, cx
+        mov     ax, word ptr [bx]           ;pCE1->oy[ptNum]
+        mov     bx, [si].ET.oy
+        add     bx, dx
+        sub     ax, word ptr [bx]           ;pCE1->oy[ptNum] - pCE0->oy[Pt0]
+        jmp     short mi_do_project
+
+        even
+mi_OldProj_X:
+        mov     bx, [di].ET.ox
+        add     bx, cx
+        mov     ax, word ptr [bx]           ;pCE1->ox[ptNum]
+        mov     bx, [si].ET.ox
+        add     bx, dx
+        sub     ax, word ptr [bx]           ;pCE1->ox[ptNum] - pCE0->ox[Pt0]
+        jmp     short mi_do_project
+
+        even
+mi_OldProj_XY:
+        push    cx
+        push    dx
+        mov     bx, [di].ET.ox
+        add     bx, cx
+        mov     ax, word ptr [bx]           ;pCE1->ox[ptNum]
+        mov     bx, [si].ET.ox
+        add     bx, dx
+        sub     ax, word ptr [bx]           ;pCE1->ox[ptNum] - pCE0->ox[Pt0]
+        push    ax
+        mov     bx, [di].ET.oy
+        add     bx, cx
+        mov     ax, word ptr [bx]           ;pCE1->oy[ptNum]
+        mov     bx, [si].ET.oy
+        add     bx, dx
+        sub     ax, word ptr [bx]           ;pCE1->oy[ptNum] - pCE0->oy[Pt0]
+        mov     dx, ax
+        pop     ax
+        call    mi_OldProject
+        pop     dx
+        pop     cx
+
+;  if (gs->Project == fnt_XProject)
+;    tmpProj = pCE1->x[ptNum] - pCE0->x[Pt0];
+;  else
+;    if (gs->Project == fnt_YProject)
+;      tmpProj = pCE1->y[ptNum] - pCE0->y[Pt0];
+;    else
+;  tmpProj  = gs->Project (gs, pCE1->x[ptNum] - pCE0->x[Pt0], pCE1->y[ptNum] - pCE0->y[Pt0]);
+
+        even
+mi_do_project:
+        mov     mi_tmpC, ax
+
+        mov     ax, mi_Project
+        cmp     ax, offset @fnt_XProject
+        jz      short mi_Proj_X
+        cmp     ax, offset @fnt_YProject
+        jnz     short mi_Proj_XY
+
+        mov     bx, [di].ET.y
+        add     bx, cx
+        mov     ax, word ptr [bx]           ;pCE1->y[ptNum]
+        mov     bx, [si].ET.y
+        add     bx, dx
+        sub     ax, word ptr [bx]           ;pCE1->y[ptNum] - pCE0->y[Pt0]
+        jmp     short mi_autoflip
+
+        even
+mi_Proj_X:
+        mov     bx, [di].ET.x
+        add     bx, cx
+        mov     ax, word ptr [bx]           ;pCE1->x[ptNum]
+        mov     bx, [si].ET.x
+        add     bx, dx
+        sub     ax, word ptr [bx]           ;pCE1->x[ptNum] - pCE0->x[Pt0]
+        jmp     short mi_autoflip
+
+        even
+mi_Proj_XY:
+        mov     bx, [di].ET.x
+        add     bx, cx
+        mov     ax, word ptr [bx]           ;pCE1->x[ptNum]
+        mov     bx, [si].ET.x
+        add     bx, dx
+        sub     ax, word ptr [bx]           ;pCE1->x[ptNum] - pCE0->x[Pt0]
+        push    ax
+        mov     bx, [di].ET.y
+        add     bx, cx
+        mov     ax, word ptr [bx]           ;pCE1->y[ptNum]
+        mov     bx, [si].ET.y
+        add     bx, dx
+        sub     ax, word ptr [bx]           ;pCE1->y[ptNum] - pCE0->y[Pt0]
+        mov     dx, ax
+        pop     ax
+        call    mi_Project
+
+        even
+
+;  if (pb->autoFlip)
+;    if (((tmpC ^ tmp)) < 0)
+;      tmp = -tmp; /* Do the auto flip */
+
+;       SI      pb
+;       DI      pCE1
+;       AX      tmp
+;       DX      tmpC
+;       CX      tmpB
+
+mi_autoflip:
+        mov     mi_tmpProj, ax
+
+        mov     ax, mi_tmp
+        mov     dx, mi_tmpC
+        mov     si, mi_pb
+        test    [si].PB.autoFlip, -1
+        jz      short mi_bit2
+
+        mov     cx, ax
+        xor     cx, dx
+        jns     short mi_bit2
+        neg     ax
+
+;
+;  if (BIT2 (opCode))
+;  {
+;    tmpB = tmp - tmpC;
+;    if (tmpB < 0)
+;      tmpB = -tmpB;
+;    if (tmpB > pb->wTCI)
+;      tmp = tmpC;
+;    tmp = pb->RoundValue (tmp, engine[opCode & 0x03], gs);
+;  }
+;  else
+;    tmp = fnt_RoundOff (tmp, engine[opCode & 0x03], 0);
+
+mi_bit2:
+        mov     bx, mi_opcode
+        mov     cx, bx
+        and     bx, 3
+        shl     bx, 1
+        add     bx, mi_engine
+        test    cx, 4
+        lea     cx, @fnt_RoundOff
+        jz      short mi_bit3
+
+        mov     cx, ax
+        sub     cx, dx
+        jns     short mi_bit2_wTCI
+        neg     cx
+
+mi_bit2_wTCI:
+        cmp     cx, [si].PB.wTCI
+        jle     short mi_bit2_RoundValue
+        mov     ax, dx
+mi_bit2_RoundValue:
+        mov     cx, [si].PB.RoundValue
+
+mi_bit3:
+        push    dx
+        mov     dx, word ptr [bx]
+        call    cx
+        pop     dx
+
+;
+;
+;  if (BIT3 (opCode))
+;  {
+;    tmpB = pb->minimumDistance;
+;    if (tmpC >= 0)
+;    {
+;      if (tmp < tmpB)
+;        tmp = tmpB;
+;    }
+;    else
+;    {
+;      tmpB = -tmpB;
+;      if (tmp > tmpB)
+;        tmp = tmpB;
+;    }
+;  }
+
+        test    mi_opcode, 8
+        jz      short mi_move_point
+        mov     cx, [si].PB.minimumDistance ;tmpB = pb->minimumDistance
+        test    dx, dx
+        js      short mi_bit3_2             ;if (tmpC >= 0)
+        cmp     ax, cx                      ;if (tmp < tmpB)
+        jge     short mi_move_point
+        mov     ax, cx
+        jmp     short mi_move_point
+
+mi_bit3_2:
+        neg     cx
+        cmp     cx, ax
+        jge     short mi_move_point
+        mov     ax, cx
+
+;  gs->MovePoint (pCE1, ptNum, tmp - tmpProj, gs);
+
+mi_move_point:
+        mov     bx, di                      ;pCE1
+        sub     ax, mi_tmpProj
+        mov     dx, ax                      ;tmp - tmpProj
+        pop     ax                          ;ptNum
+        call    _LocalGS.MovePoint          ;gs->MovePoint (pCE1, ptNum, tmp - tmpProj)
+
+        add     sp, 18
+        pop     bp
+        ret
+
+@fnt_MIRP endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| @ShortFracMul _(outside the documented scope of this build)_ | assembly call | 3471 | confirmed |
+| @ShortFracMul _(outside the documented scope of this build)_ | assembly call | 3488 | confirmed |
+
+## Related
+
+- [Everything in ACCEL.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-97f32a/) — the file page lists all 20 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4/) — line 269
+- [@sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-5a231a/) — line 662
+- [@sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-44d2bd/) — line 745
+- [@sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740/) — line 788
+- [@sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-ffd724/) — line 911
+- [@sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96/) — line 1007
+- [@sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c/) — line 1164
+- [@FastScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fastscalechar-5f1279/) — line 1271
+- [@fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-d1351c/) — line 1363
+- [@fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-82d428/) — line 1446
+- [@fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-abe2af/) — line 1467
+- [@fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-39ef88/) — line 1512
+- …and 7 more symbols in the same file.

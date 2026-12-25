@@ -1,0 +1,112 @@
+---
+title: "SCA.ASM — TRUETYPE/SRC source file"
+description: "SCA.ASM in WIN31/CORE/GDI/TRUETYPE/SRC: 9 functions, 8 macros and 0 types documented. Documented from the source tree with generated call graphs,"
+keywords: ["SCA.ASM", "WIN31/CORE/GDI/TRUETYPE/SRC", "asm", "source file", "Windows 3.1"]
+slug: "/source/win31-core-gdi-truetype-src/sca-eed202"
+sidebar_label: "SCA.ASM"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"SCA.ASM — TRUETYPE/SRC source file\", \"description\": \"SCA.ASM in WIN31/CORE/GDI/TRUETYPE/SRC: 9 functions, 8 macros and 0 types documented. Documented from the source tree with generated call graphs,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C\", \"Assembly\"]}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"SCA.ASM\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202\"}]}]}'}} />
+</Head>
+
+# SCA.ASM
+
+Source file `WIN31/CORE/GDI/TRUETYPE/SRC/SCA.ASM` of module [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| Assembly dialect | masm |
+| Lines | 1,955 |
+| Bytes | 48,906 |
+| Repository link | [view on GitHub](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SCA.ASM) |
+| Build file | `WIN31/CORE/GDI/TRUETYPE/SRC/MAKEFILE` |
+| libclang parse | clean |
+| Encoding assumed | latin-1 (byte-for-byte, DOS code page) |
+
+## Functions and procedures (9)
+
+| Symbol | Kind | Lines | Summary |
+| --- | --- | --- | --- |
+| [@sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-a419c4/) | assembly procedure | 332–1367 | The first three parameters are passed in registers as : BX has pntbx ; AX has pntby ; DX… |
+| [@DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-f5af4b/) | assembly procedure | 1371–1449 | `@DDA_1_XY` is a public assembly procedure defined in… |
+| [@DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-66eecd/) | assembly procedure | 1451–1524 | `@DDA_2_XY` is a public assembly procedure defined in… |
+| [@DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-5644d4/) | assembly procedure | 1526–1597 | `@DDA_3_XY` is a public assembly procedure defined in… |
+| [@DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-d15296/) | assembly procedure | 1599–1672 | `@DDA_4_XY` is a public assembly procedure defined in… |
+| [@DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-1ebda1/) | assembly procedure | 1674–1741 | `@DDA_1_Y` is a public assembly procedure defined in… |
+| [@DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3f1729/) | assembly procedure | 1743–1809 | `@DDA_2_Y` is a public assembly procedure defined in… |
+| [@DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-9dc635/) | assembly procedure | 1811–1877 | `@DDA_3_Y` is a public assembly procedure defined in… |
+| [@DDA_4_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-y-c9b215/) | assembly procedure | 1879–1945 | `@DDA_4_Y` is a public assembly procedure defined in… |
+
+## Macros (8)
+
+| Macro | Line | Definition |
+| --- | --- | --- |
+| [ON](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-on-e31a49/) | 172 | ON MACRO pntr, value |
+| [ON_R](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-on-r-0bab47/) | 191 | ON_R MACRO pntr, reg |
+| [OFF](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-off-ca4fa0/) | 210 | OFF MACRO pntr, width, value |
+| [OFF_R](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-off-r-afeadf/) | 231 | OFF_R MACRO pntr, width, reg |
+| [DROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dround-e42970/) | 249 | DROUND MACRO reg |
+| [LINE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-line-ce6b28/) | 263 | LINE MACRO val |
+| [SHIFTL6](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-shiftl6-be34f5/) | 277 | SHIFTL6 MACRO |
+| [DSTOS](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-dstos-345884/) | 291 | DSTOS MACRO mem |
+
+## Globals and constants (45)
+
+| Symbol | Kind | Line | Declaration |
+| --- | --- | --- | --- |
+| [SCM_Profile_1](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_1: (public data label) |
+| [SCM_Profile_10](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_10: (public data label) |
+| [SCM_Profile_11](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_11: (public data label) |
+| [SCM_Profile_12](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_12: (public data label) |
+| [SCM_Profile_13](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_13: (public data label) |
+| [SCM_Profile_14](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_14: (public data label) |
+| [SCM_Profile_15](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_15: (public data label) |
+| [SCM_Profile_16](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_16: (public data label) |
+| [SCM_Profile_17](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_17: (public data label) |
+| [SCM_Profile_18](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_18: (public data label) |
+| [SCM_Profile_19](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_19: (public data label) |
+| [SCM_Profile_2](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_2: (public data label) |
+| [SCM_Profile_20](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_20: (public data label) |
+| [SCM_Profile_21](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_21: (public data label) |
+| [SCM_Profile_22](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_22: (public data label) |
+| [SCM_Profile_3](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_3: (public data label) |
+| [SCM_Profile_4](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_4: (public data label) |
+| [SCM_Profile_5](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_5: (public data label) |
+| [SCM_Profile_6](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_6: (public data label) |
+| [SCM_Profile_7](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_7: (public data label) |
+| [SCM_Profile_8](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_8: (public data label) |
+| [SCM_Profile_9](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | global variable | 1 | SCM_Profile_9: (public data label) |
+| [_near](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 52 | _near equ &lt;far&gt; |
+| [_near](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 54 | _near equ &lt;near&gt; |
+| [SEG_TEXT_NAME](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 62 | SEG_TEXT_NAME equ _SCAN_T2 |
+| [SEG_DATA_NAME](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 63 | SEG_DATA_NAME equ _DATA_T2 |
+| [CLASS_DATA](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 64 | CLASS_DATA equ WORD PUBLIC 'FAR_DATA' |
+| [SEG_TEXT_NAME](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 66 | SEG_TEXT_NAME equ _TEXT |
+| [SEG_DATA_NAME](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 67 | SEG_DATA_NAME equ _DATA |
+| [CLASS_DATA](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 68 | CLASS_DATA equ WORD PUBLIC 'DATA' |
+| [HALF](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 138 | HALF equ 020h |
+| [HALFM](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 139 | HALFM equ 01Fh |
+| [FRACPART](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 140 | FRACPART equ 03Fh |
+| [INTPART](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 141 | INTPART equ -64 |
+| [DO_STUBS](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 147 | DO_STUBS equ 10 |
+| [F_Q1](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 149 | F_Q1 equ 0001h |
+| [F_Q2](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 150 | F_Q2 equ 0002h |
+| [F_Q3](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 151 | F_Q3 equ 0004h |
+| [F_Q4](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 152 | F_Q4 equ 0008h |
+| [F_INTERIOR](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 153 | F_INTERIOR equ 0010h |
+| [F_V_LINEAR](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 154 | F_V_LINEAR equ 0020h |
+| [F_H_LINEAR](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 155 | F_H_LINEAR equ 0040h |
+| [F_ONCOL](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 156 | F_ONCOL equ 0080h |
+| [F_ONROW](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 157 | F_ONROW equ 0100h |
+| [QUADRANT_BITS](/WIN31-docs/source/win31-core-gdi-truetype-src/sca-eed202/) | constant | 159 | QUADRANT_BITS equ F_Q1+F_Q2+F_Q3+F_Q4 |
+
+## Related
+
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [All files](/WIN31-docs/index/files/)

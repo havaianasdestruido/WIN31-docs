@@ -1,0 +1,160 @@
+---
+title: "QueryLinearAdvanceWidth() · FD_HFC.C"
+description: "QueryLinearAdvanceWidth (PRIVATE int QueryLinearAdvanceWidth (PFC pfc, PFO…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 765-795. a, b,"
+keywords: ["QueryLinearAdvanceWidth", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15"
+sidebar_label: "QueryLinearAdvanceWidth"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"QueryLinearAdvanceWidth() · FD_HFC.C\", \"description\": \"QueryLinearAdvanceWidth (PRIVATE int QueryLinearAdvanceWidth (PFC pfc, PFO…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 765-795. a, b,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"QueryLinearAdvanceWidth\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"QueryLinearAdvanceWidth\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15\"}]}]}'}} />
+</Head>
+
+# QueryLinearAdvanceWidth
+
+a, b, c always &gt; 0)
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L765) |
+| Lines | 765–795 (31 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:71 |
+
+## Signature
+
+```c
+PRIVATE int QueryLinearAdvanceWidth (PFC pfc, PFONT pfnt, unsigned gi, PBITMAPMETRICS pbmm)
+```
+
+
+## Full definition
+
+```c
+PRIVATE int QueryLinearAdvanceWidth (PFC pfc, PFONT pfnt, unsigned gi, PBITMAPMETRICS pbmm)
+{
+  unsigned char FAR *pch;
+  unsigned          Height;
+
+  if ((pfc->fStatus & FD_MORE_THAN_STRETCH) == 0)
+  {
+    if (pfnt->ulAdvanceWidthPos != (ULONG) -1)
+    {
+      if (pch = (unsigned char FAR *) SfntReadFragment (pfc->fgi.clientID, pfnt->ulAdvanceWidthPos + gi, 1))
+      {
+        Height = (unsigned) *pch;
+        ReleaseSFNT (pch);
+      }
+
+      if (pch == NULL || (int) Height > pfc->Mx11)
+        return FALSE;
+    }
+
+    if (fs_GetAdvanceWidth (&pfc->fgi, &pfc->fgo) == 0)
+    {
+      pbmm->pfxCharInc.y = 0;
+#ifndef M_I86LM /* Hack, if large model means special test case don't need that line */
+      pbmm->pfxCharInc.x = (FIXED) MulDivShorts ((short) pfc->fgo.metricInfo.advanceWidth.x, pfc->Mx00, pfnt->sEmSquareSize) << 16;
+#endif
+      return TRUE;
+    }
+  }
+
+  return FALSE;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pfc` | `PFC` | `PFC` — passed as argument 1 of `QueryLinearAdvanceWidth()` at line 765; passed as argument 1 of `SfntReadFragment()` at line 774; passed as argument 1 of `fs_GetAdvanceWidth()` at line 784; dereferenced to read field `fStatus` at line 770. |
+| 2 | `pfnt` | `PFONT` | `PFONT` — passed as argument 2 of `QueryLinearAdvanceWidth()` at line 765; passed as argument 2 of `SfntReadFragment()` at line 774; tested by the condition at line 772; dereferenced to read field `ulAdvanceWidthPos` at line 772. |
+| 3 | `gi` | `unsigned` | `unsigned` — passed as argument 3 of `QueryLinearAdvanceWidth()` at line 765; passed as argument 2 of `SfntReadFragment()` at line 774. |
+| 4 | `pbmm` | `PBITMAPMETRICS` | `PBITMAPMETRICS` — passed as argument 4 of `QueryLinearAdvanceWidth()` at line 765; dereferenced to read field `pfxCharInc` at line 786; dereferenced to read field `pfxCharInc` at line 788. |
+
+### Returns
+
+Returns at 3 points: `FALSE`, `TRUE`. The values `FALSE` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+2 references found: 2 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L568) | 568 | direct call | confirmed |
+| [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L749) | 749 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:568
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 568
+    // Get the advance width
+  if ((iQuery & FD_QUERY_LINEAR_THRESHOLD) && pfc->ulHdmxPosTable == 0 && pfnt->ulAdvanceWidthPos)
+    fLinearWidth = QueryLinearAdvanceWidth (pfc, pfnt, pfc->fgo.glyphIndex, pbmm);
+
+  if ((pfc->fStatus & FD_STATUS_GRID_FIT) == 0)
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:749
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 749
+
+      // Get the advance width
+    if (pfnt->ulAdvanceWidthPos == 0 || !QueryLinearAdvanceWidth (pfc, pfnt, pfc->fgo.glyphIndex, &bmm))
+    {
+        // Painfull stuff, gridfit
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) | direct call | 774 | confirmed |
+| [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) | direct call | 777 | confirmed |
+| [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) | direct call | 784 | confirmed |
+| [MulDivShorts](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 788 | confirmed |
+
+## Related
+
+- [Everything in FD_HFC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) — line 91
+- [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) — line 123
+- [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) — line 179
+- [FdCloseFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc/) — line 319
+- [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) — line 392
+- [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) — line 532
+- [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) — line 691
+- [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) — line 801
+- [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) — line 865
+- [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) — line 952
+- [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) — line 958
+- [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) — line 997
+- …and 1 more symbols in the same file.

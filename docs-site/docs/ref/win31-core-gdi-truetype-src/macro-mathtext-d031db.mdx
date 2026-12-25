@@ -1,0 +1,115 @@
+---
+title: "mathText() · THUNK16.ASM"
+description: "mathText (mathText MACRO routine) in WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM, lines 399-418. Math dispatch between 286 and 386 Signature,"
+keywords: ["mathText", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-mathtext-d031db"
+sidebar_label: "mathText"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"mathText() · THUNK16.ASM\", \"description\": \"mathText (mathText MACRO routine) in WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM, lines 399-418. Math dispatch between 286 and 386 Signature,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mathtext-d031db\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"mathText\", \"codeSampleType\": \"assembly macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"mathText\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-mathtext-d031db\"}]}]}'}} />
+</Head>
+
+# mathText
+
+Math dispatch between 286 and 386
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM#L399) |
+| Lines | 399–418 (20 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly macro |
+| Linkage | macro |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+mathText MACRO routine
+```
+
+
+Macro parameters: `routine`.
+
+## Full definition
+
+```nasm
+mathText    macro   routine
+            local   Slow286
+
+            even
+
+            public  routine
+routine     proc    near
+
+	    cmp     IsNot386, 0 	    ;;test if it is a 386+ CPU
+	    jnz     short Slow286
+
+	    jmp     &routine&32		    ;;Fast case
+Slow286:
+            pop     ax                      ;;286, slow case
+            push    cs                      ;;Fake a far call
+            push    ax
+            jmp     &routine&16
+routine     endp
+
+            endm
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `routine` | `—` | `argument` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+No return statement was found in the body.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- History recorded in the source comment block: ; Monday Nov 30, 1989 -by- Jean-Francois Peyroux [jeanp] ; Wrote it. ;
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in THUNK16.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) — the file page lists all 11 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-74d0d8/) — line 64
+- [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-30f24a/) — line 70
+- [FdFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdfunc-0e1f9a/) — line 131
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-4003a4/) — line 249
+- [CallFD](/WIN31-docs/ref/win31-core-gdi-truetype-src/callfd-d62eb8/) — line 292
+- [routine](/WIN31-docs/ref/win31-core-gdi-truetype-src/routine-6a4ac6/) — line 405
+- [FracSqrtFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fracsqrtfar-d8b4d1/) — line 429
+- [@Thunk16Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/thunk16init-afc35e/) — line 472
+- [@SetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setpsp-c0f337/) — line 576
+- [@GetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/getpsp-21f735/) — line 585

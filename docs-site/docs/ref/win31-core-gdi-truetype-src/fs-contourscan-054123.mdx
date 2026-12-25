@@ -1,0 +1,294 @@
+---
+title: "fs_ContourScan() · FSCALER.C"
+description: "fs_ContourScan (FS_ENTRY fs_ContourScan (fs_GlyphInputType *input…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 766-945."
+keywords: ["fs_ContourScan", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fs-contourscan-054123"
+sidebar_label: "fs_ContourScan"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fs_ContourScan() · FSCALER.C\", \"description\": \"fs_ContourScan (FS_ENTRY fs_ContourScan (fs_GlyphInputType *input…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, lines 766-945.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contourscan-054123\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fs_ContourScan\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fs_ContourScan\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contourscan-054123\"}]}]}'}} />
+</Head>
+
+# fs_ContourScan
+
+rwb - 4/21/90 - fixed to better work with caching
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L766) |
+| Lines | 766–945 (180 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, regex-rescue |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.H:295 |
+
+## Signature
+
+```c
+FS_ENTRY fs_ContourScan (fs_GlyphInputType *inputPtr, fs_GlyphInfoType *outputPtr)
+```
+
+
+## Full definition
+
+```c
+FS_ENTRY fs_ContourScan (fs_GlyphInputType *inputPtr, fs_GlyphInfoType *outputPtr)
+{
+  register sc_BitMapData        *bitRecPtr;
+  register fnt_ElementType 	*elementPtr;
+  sc_GlobalData                 * scPtr;
+  sc_CharDataType               charData;
+  int32                         scanControl;
+  int16                         lowBand, highBand;
+  uint16                        nx, ny;
+  int                           error;
+
+  FS_SETUPKEY (INITIALIZED | NEWSFNT | NEWTRANS | GOTGLYPH | SIZEKNOWN);
+  SETJUMP (key, error);
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+  bitRecPtr = &key->bitMapInfo;
+
+#ifdef USE_OUTLINE_CACHE
+  if (!key->outlineIsCached)
+#endif
+  {
+    register int8 *workSpacePtr  = key->memoryBases[WORK_SPACE_BASE];
+    elementPtr			 = & (key->elementInfoRec.interpreterElements[GLYPHELEMENT]);
+
+    charData                     = *elementPtr;
+  }
+#ifdef USE_OUTLINE_CACHE
+  else
+  {
+    register int32 *src = inputPtr->param.scan.outlineCache;
+    register int32 numPoints;
+
+    if (*src != OUTLINESTAMP) 
+      return TRASHED_OUTLINE_CACHE;
+    src	 += 4;		/* skip over stamp and 3 bitmap memory areas  */
+
+    bitRecPtr->wide = *src++;
+    bitRecPtr->high = *src++;
+    bitRecPtr->bounds.xMin = *src++;
+    bitRecPtr->bounds.yMin = *src++;
+    bitRecPtr->bounds.xMax = *src++;
+    bitRecPtr->bounds.yMax = *src++;
+    bitRecPtr->nXchanges =  *src++;
+    bitRecPtr->nYchanges =  *src++;
+    key->scanControl = 		*src++;
+    key->imageState  = 		*src++;
+
+    {
+      int16* wordptr = (int16*)src;
+
+        /* # of contours */
+      charData.nc = *wordptr++;
+
+        /* start points */
+      charData.sp = wordptr;
+      wordptr += charData.nc;
+
+        /* end points */
+      charData.ep = wordptr;
+      wordptr += charData.nc;
+
+      src = (int32*)wordptr;
+    }
+
+    numPoints = charData.ep[charData.nc-1] + 1;
+
+/* x coordinates */
+    charData.x = src;
+    src += numPoints;
+
+/* y coordinates */
+    charData.y = src;
+    src += numPoints;
+
+/* on curve flags */
+    {
+      int8* byteptr = (int8*)src;
+      charData.onCurve = byteptr;
+      byteptr += numPoints;
+      if (*byteptr != (int8) OUTLINESTAMP2)
+        return TRASHED_OUTLINE_CACHE;
+    }
+  }
+#endif		/* use outline cache */
+
+  scPtr				 = (sc_GlobalData *)key->memoryBases[SCAN_PTR_BASE];
+
+  nx                                     = bitRecPtr->bounds.xMax - bitRecPtr->bounds.xMin;
+  if (nx == 0) 
+    ++nx;
+
+  scanControl = fs_dropOutVal( key );
+
+/* 	If topclip <= bottom clip there is no banding by convention  */
+  highBand = inputPtr->param.scan.topClip;
+  lowBand  = inputPtr->param.scan.bottomClip;
+
+#ifndef PC_OS
+  if (highBand <= lowBand)
+  {
+    highBand = bitRecPtr->bounds.yMax;
+    lowBand = bitRecPtr->bounds.yMin;
+  }
+    /* check for out of bounds band request                                                         <10> */
+  if (highBand > bitRecPtr->bounds.yMax)
+    highBand = bitRecPtr->bounds.yMax;
+  if (lowBand < bitRecPtr->bounds.yMin)
+    lowBand = bitRecPtr->bounds.yMin;
+
+/* 11/16/90 rwb - We now allow the client to turn off DOControl by returning a NIL pointer
+to the memory area used by DOC.  This is done so that in low memory conditions, the
+client can get enough memory to print something.  We also always turn off DOC if the client
+has requested banding.  Both of these conditions may change in the future.  Some versions
+of TT may simply return an error condition when the NIL pointer to memoryarea 7 is
+provided.  We also need to rewrite the scan converter routines that fill the bitmap 
+under dropout conditions so that they use noncontiguous memory for the border scanlines
+that need to be present for doing DOC.  This will allow us to do DOC even though we are
+banding, providing there is enough memory.  By preflighting the fonts so that the request
+for memory for areas 6 and 7 from findBitMapSize is based on actual need rather than
+worse case analysis, we may also be able to reduce the memory required to do DOC in all
+cases and particulary during banding.
+*/
+    /* inhibit DOControl if banding */
+  if (highBand < bitRecPtr->bounds.yMax || lowBand > bitRecPtr->bounds.yMin)
+    scanControl = 0;
+
+    /* Allow client to turn off DOControl */
+  if (key->memoryBases[BITMAP_PTR_3] == 0)
+    scanControl = 0;
+
+#else
+
+  highBand = bitRecPtr->bounds.yMax;
+  lowBand = bitRecPtr->bounds.yMin;
+
+#endif
+
+  bitRecPtr->bitMap       = (uint32 *)key->memoryBases[BITMAP_PTR_1];
+
+  if( scanControl )
+  {
+    bitRecPtr->xLines    = (int16 *) key->memoryBases[BITMAP_PTR_3];
+    bitRecPtr->xBase     = (int16 * *)((char *) bitRecPtr->xLines + (bitRecPtr->nXchanges + 2) * nx * sizeof (int16));
+
+    ny                   = bitRecPtr->bounds.yMax - bitRecPtr->bounds.yMin;
+  }
+  else
+    ny                   = highBand - lowBand;
+
+  if (ny == 0)
+    ++ny;
+
+  bitRecPtr->yLines    = (int16 *) key->memoryBases[BITMAP_PTR_2];
+  bitRecPtr->yBase     = (int16 * *) ((char *) bitRecPtr->yLines + (bitRecPtr->nYchanges + 2) * ny * sizeof (int16));
+
+  if (error = sc_ScanChar (&charData, scPtr, bitRecPtr, lowBand, highBand, scanControl))
+    return error;
+  {
+    register BitMap*bm = &outputPtr->bitMapInfo;
+    bm->baseAddr         = (int8 *)bitRecPtr->bitMap;
+    bm->rowBytes         = bitRecPtr->wide >> 3;
+    bm->bounds           = bitRecPtr->bounds;
+    bm->bounds_26dot6    = bitRecPtr->bounds_26dot6;
+    bitRecPtr->bounds.yMin += ny;
+    bitRecPtr->bounds.xMin += nx;
+  }
+
+#ifdef DEBUGSTAMP
+  CHECKSTAMP (inputPtr->memoryBases[0] + outputPtr->memorySizes[0]);
+  CHECKSTAMP (inputPtr->memoryBases[2] + outputPtr->memorySizes[2]);
+  CHECKSTAMP (inputPtr->memoryBases[3] + outputPtr->memorySizes[3]);
+  CHECKSTAMP (inputPtr->memoryBases[4] + outputPtr->memorySizes[4]);
+#endif
+  return NO_ERR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `inputPtr` | `fs_GlyphInputType *` | `fs_GlyphInputType *` — passed as argument 1 of `fs_ContourScan()` at line 766; passed as argument 1 of `CHECKSTAMP()` at line 781; passed as argument 1 of `CHECKSTAMP()` at line 782; passed as argument 1 of `CHECKSTAMP()` at line 783. |
+| 2 | `outputPtr` | `fs_GlyphInfoType *` | `fs_GlyphInfoType *` — passed as argument 2 of `fs_ContourScan()` at line 766; passed as argument 1 of `CHECKSTAMP()` at line 781; passed as argument 1 of `CHECKSTAMP()` at line 782; passed as argument 1 of `CHECKSTAMP()` at line 783. |
+
+### Returns
+
+Returns at 4 points: `TRASHED_OUTLINE_CACHE`, `error`, `NO_ERR`.
+
+### Side effects
+
+- Modifies module-level state: `xBase`, `yBase`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L603) | 603 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:603
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 603
+    pfc->fgi.memoryBases [7] = pfc->fgi.memoryBases [6] + (unsigned) pfc->fgo.memorySizes [6];
+
+    if (!pfc->fgi.memoryBases [5] || fs_ContourScan (&pfc->fgi, &pfc->fgo))
+    {
+      if (pfc->fgi.memoryBases [5])
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| error _(outside the documented scope of this build)_ | address taken | 778 | possible |
+| error _(outside the documented scope of this build)_ | address taken | 926 | possible |
+| error _(outside the documented scope of this build)_ | address taken | 927 | possible |
+
+## Related
+
+- [Everything in FSCALER.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-261649/) — the file page lists all 18 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [SETSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setstamp-14b2d1/) — line 151
+- [CHECKSTAMP](/WIN31-docs/ref/win31-core-gdi-truetype-src/checkstamp-3bef79/) — line 157
+- [dummyReleaseSfntFrag](/WIN31-docs/ref/win31-core-gdi-truetype-src/dummyreleasesfntfrag-4f27ff/) — line 184
+- [fs_SetUpKey](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-setupkey-1517d1/) — line 195
+- [fs_OpenFonts](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-openfonts-39c61c/) — line 230
+- [fs_Initialize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-initialize-0c9f91/) — line 238
+- [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) — line 265
+- [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) — line 350
+- [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) — line 479
+- [fs_GetAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-getadvancewidth-280773/) — line 523
+- [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) — line 548
+- [fs_ContourNoGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contournogridfit-0d746e/) — line 616
+- …and 5 more symbols in the same file.

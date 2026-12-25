@@ -1,0 +1,100 @@
+---
+title: "FdFunc() · THUNK16.ASM"
+description: "FdFunc (FdFunc proc far) in WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM, lines 131-138. `FdFunc` is a file-local assembly procedure defined in"
+keywords: ["FdFunc", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdfunc-0e1f9a"
+sidebar_label: "FdFunc"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdFunc() · THUNK16.ASM\", \"description\": \"FdFunc (FdFunc proc far) in WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM, lines 131-138. `FdFunc` is a file-local assembly procedure defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdfunc-0e1f9a\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdFunc\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdFunc\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdfunc-0e1f9a\"}]}]}'}} />
+</Head>
+
+# FdFunc
+
+`FdFunc` is a  file-local assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM`, lines 131-138. It calls `CallFD` (1 call site). Entered with a far call.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM#L131) |
+| Lines | 131–138 (8 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | local |
+| Calling convention | far |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+FdFunc proc far
+```
+
+
+## Full definition
+
+```nasm
+FdFunc	    proc  far
+
+	    mov   bx, n
+	    mov   cx, argc
+            call  CallFD
+	    ret   2*argc
+
+FdFunc	    endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret 2*argc`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CallFD](/WIN31-docs/ref/win31-core-gdi-truetype-src/callfd-d62eb8/) | assembly call | 135 | confirmed |
+
+## Related
+
+- [Everything in THUNK16.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) — the file page lists all 10 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-74d0d8/) — line 64
+- [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-30f24a/) — line 70
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-4003a4/) — line 249
+- [CallFD](/WIN31-docs/ref/win31-core-gdi-truetype-src/callfd-d62eb8/) — line 292
+- [routine](/WIN31-docs/ref/win31-core-gdi-truetype-src/routine-6a4ac6/) — line 405
+- [FracSqrtFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fracsqrtfar-d8b4d1/) — line 429
+- [@Thunk16Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/thunk16init-afc35e/) — line 472
+- [@SetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setpsp-c0f337/) — line 576
+- [@GetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/getpsp-21f735/) — line 585

@@ -1,0 +1,208 @@
+---
+title: "FdOpenFontContext() · FD_HFC.C"
+description: "FdOpenFontContext (HFC FDENTRY FdOpenFontContext (HFF hff, ULONG ulF…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 123-160."
+keywords: ["FdOpenFontContext", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d"
+sidebar_label: "FdOpenFontContext"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdOpenFontContext() · FD_HFC.C\", \"description\": \"FdOpenFontContext (HFC FDENTRY FdOpenFontContext (HFF hff, ULONG ulF…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 123-160.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdOpenFontContext\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdOpenFontContext\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d\"}]}]}'}} />
+</Head>
+
+# FdOpenFontContext
+
+HFC FDENTRY FdOpenFontContext (HFF hff, ULONG ulFont) Requests that a Font Context be opened.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L123) |
+| Lines | 123–160 (38 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:200, WIN31/CORE/INC/WIFE.H:461 |
+
+## Signature
+
+```c
+HFC FDENTRY FdOpenFontContext (HFF hff, ULONG ulFont)
+```
+
+
+## Full definition
+
+```c
+HFC FDENTRY FdOpenFontContext (HFF hff, ULONG ulFont)
+{
+  PFC             pfc;
+  PFONT           pfnt = MAKE_PFONT (hff);
+
+    // find a free hfc
+  if (pfc = fs_malloc (sizeof (FC) + fsg_KeySize () + fsg_InterPreterDataSize() + fsg_ScanDataSize ()))
+  {
+      // Init the Font context
+    memset (pfc, '\0', sizeof (*pfc));
+
+     // Init the memory pointers.
+    pfc->fgi.memoryBases [0] = (char *) pfc + sizeof (FC);
+    pfc->fgi.memoryBases [1] = pfc->fgi.memoryBases [0] + fsg_KeySize ();
+    pfc->fgi.memoryBases [2] = pfc->fgi.memoryBases [1] + fsg_InterPreterDataSize();
+
+      // fill in one and return the idx
+    pfc->pfnt = pfnt;
+
+      // setup the new Sfnt
+    pfc->fgi.platformID = SWAPW (pfnt->PlatformID);
+    pfc->fgi.specificID = SWAPW (pfnt->SpecificID);
+    pfc->fgi.clientID = CLIENTID (pfnt);
+
+    if (!fs_NewSfnt (&pfc->fgi, &pfc->fgo))
+    {
+        // alloc the memory segment
+      if ((pfc->fgi.memoryBases [3] = fs_malloc ((unsigned) pfc->fgo.memorySizes [3] + (unsigned) pfc->fgo.memorySizes [4])) != NULL)
+      {
+        pfc->fgi.memoryBases [4] = pfc->fgi.memoryBases [3] + (unsigned) pfc->fgo.memorySizes [3];
+        return (HFC) pfc;
+      }
+    }
+    fs_free (pfc);
+  }
+
+  return (HFC) ERROR;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `hff` | `HFF` | `HFF` — passed as argument 1 of `FdOpenFontContext()` at line 123; passed as argument 1 of `MAKE_PFONT()` at line 126. |
+| 2 | `ulFont` | `ULONG` | `ULONG` — passed as argument 2 of `FdOpenFontContext()` at line 123. |
+
+### Returns
+
+Documented return: HFC hfc or Fails. Quoted from the source comment block. Returns at 2 points: `(HFC) pfc`, `(HFC) ERROR`.
+
+### Side effects
+
+- Calls allocation routines: `fs_malloc`, `fs_NewSfnt`.
+- Calls deallocation routines: `fs_free`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred**: both allocation and deallocation appear in the body; ownership transfers are not documented in the source.
+- History recorded in the source comment block: Fri Dec 08 11:28:35 1989 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+5 references found: 5 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM) | 0 | external declaration | confirmed |
+| IGetGlyphOutline _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L852) | 852 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM) | 0 | external declaration | confirmed |
+| SetFontContext _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM#L1379) | 1379 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM) | 0 | external declaration | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/FONTENG2.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 0
+title	Font Engine Top Level Module--exported functions/entry points
+if1
+```
+
+
+### Use 2: WIN31/CORE/GDI/FONTENG2.ASM:852
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 852
+else
+	cCall	FdCloseFontContext, <hFontContext>
+	cCall	FdOpenFontContext
+endif
+	mov	hFontContext.hi, dx
+```
+
+
+### Use 3: WIN31/CORE/GDI/FONTENG4.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 0
+title   Font Engine Top Level Module--Fixed segment stuff
+if1
+```
+
+
+### Use 4: WIN31/CORE/GDI/FONTENG4.ASM:1379
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 1379
+	cCall	lpfnOpenFontContext
+else
+	cCall	FdOpenFontContext
+endif
+	mov	cx, ax
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM, line 0
+	page	,132
+;------------------------------Module-Header--------------------------------;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [MAKE_PFONT](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-make-pfont-c89ddf/) | macro expansion | 126 | confirmed |
+| fs_malloc _(outside the documented scope of this build)_ | direct call | 129 | confirmed |
+| [fsg_InterPreterDataSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-interpreterdatasize-0a0bba/) | macro expansion | 129 | confirmed |
+| [fsg_KeySize](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-keysize-3d5a49/) | macro expansion | 129 | confirmed |
+| [fsg_ScanDataSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-scandatasize-fa88aa/) | macro expansion | 129 | confirmed |
+| memset _(outside the documented scope of this build)_ | direct call | 132 | confirmed |
+| [fsg_KeySize](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-keysize-3d5a49/) | macro expansion | 136 | confirmed |
+| [fsg_InterPreterDataSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fsg-interpreterdatasize-0a0bba/) | macro expansion | 137 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 143 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 144 | confirmed |
+| [CLIENTID](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-clientid-1247f9/) | macro expansion | 145 | confirmed |
+| [fs_NewSfnt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newsfnt-c597bc/) | direct call | 147 | confirmed |
+| fs_malloc _(outside the documented scope of this build)_ | direct call | 150 | confirmed |
+| fs_free _(outside the documented scope of this build)_ | direct call | 156 | confirmed |
+
+## Related
+
+- [Everything in FD_HFC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) — line 91
+- [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) — line 179
+- [FdCloseFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc/) — line 319
+- [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) — line 392
+- [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) — line 532
+- [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) — line 691
+- [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) — line 765
+- [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) — line 801
+- [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) — line 865
+- [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) — line 952
+- [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) — line 958
+- [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) — line 997
+- …and 1 more symbols in the same file.

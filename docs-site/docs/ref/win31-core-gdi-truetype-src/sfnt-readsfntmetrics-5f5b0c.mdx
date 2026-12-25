@@ -1,0 +1,165 @@
+---
+title: "@sfnt_ReadSFNTMetrics() · ACCEL.ASM"
+description: "@sfnt_ReadSFNTMetrics (@sfnt_ReadSFNTMetrics proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 1164-1235. `@sfnt_ReadSFNTMetrics` is a public"
+keywords: ["@sfnt_ReadSFNTMetrics", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c"
+sidebar_label: "@sfnt_ReadSFNTMetrics"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"@sfnt_ReadSFNTMetrics() · ACCEL.ASM\", \"description\": \"@sfnt_ReadSFNTMetrics (@sfnt_ReadSFNTMetrics proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 1164-1235. `@sfnt_ReadSFNTMetrics` is a public\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"@sfnt_ReadSFNTMetrics\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"@sfnt_ReadSFNTMetrics\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c\"}]}]}'}} />
+</Head>
+
+# @sfnt_ReadSFNTMetrics
+
+`@sfnt_ReadSFNTMetrics` is a  public assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM`, lines 1164-1235. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM#L1164) |
+| Lines | 1164–1235 (72 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+@sfnt_ReadSFNTMetrics proc _near
+```
+
+
+## Full definition
+
+```nasm
+@sfnt_ReadSFNTMetrics proc _near
+
+        push    si
+        push    di
+
+        mov     si, bx              ;SI == key
+        mov     di, ax              ;DI == glyphIndex
+
+;  DS:BX  = sfnt_GetTablePtr (key, sfnt_horizontalMetrics, true);
+
+        mov     ax, sfnt_horizontalMetrics
+        mov     dx, 1
+        call    @sfnt_GetTablePtr
+
+        mov     cx, [si].SK.numberOf_LongHorMetrics ;CX = numberOf_LongHorMetrics
+        push    ds                  ;DS:BX horizontalMetrics
+        mov     ds, dx
+        mov     bx, ax
+
+;  if (glyphIndex < numberOf_LongHorMetrics)
+
+        cmp     di, cx
+        jae     srm_beyond_last
+
+;  {
+;    key->nonScaledAW    = SWAPW (horizMetricPtr[glyphIndex].advanceWidth);
+;    key->nonScaledLSB   = SWAPW (horizMetricPtr[glyphIndex].leftSideBearing);
+;  }
+
+        shl     di, 2
+        mov     ax, [bx+di].sfnt_HorizontalMetric.advanceWidth_srm    ;get dx on the LSB on the exit
+        jmp     short srm_exit
+
+        .errnz  size sfnt_HorizontalMetric - 4
+
+;  {
+;    int16 FAR * lsb = (int16 FAR *) & horizMetricPtr[numberOf_LongHorMetrics]; /* first entry after[AW,LSB] array */
+;
+;    key->nonScaledAW    = SWAPW (horizMetricPtr[numberOf_LongHorMetrics-1].advanceWidth);
+;    key->nonScaledLSB   = SWAPW (lsb[glyphIndex - numberOf_LongHorMetrics]);
+;  }
+
+srm_beyond_last:
+        sub     di, cx
+        dec     cx
+        shl     di, 2
+        shl     cx, 2
+        xchg    di, cx
+        mov     ax, [bx+di].sfnt_HorizontalMetric.advanceWidth_srm
+        xchg    di, cx
+        sub     di, cx
+
+        .errnz  size sfnt_HorizontalMetric - 4
+
+srm_exit:
+        mov     dx, [bx+di].sfnt_HorizontalMetric.leftSideBearing_srm
+        mov     di, ds               ;di:bx == horizontalMetrics
+        pop     ds
+        xchg    ah, al
+        xchg    dh, dl
+        mov     [si].SK.nonScaledAW, ax
+        mov     [si].SK.nonScaledLSB, dx
+
+        push    di                   ;di:bx table
+        push    bx
+        call    @ReleaseSFNT
+
+        pop     di
+        pop     si
+        ret
+
+@sfnt_ReadSFNTMetrics endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in ACCEL.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-97f32a/) — the file page lists all 20 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4/) — line 269
+- [@sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-5a231a/) — line 662
+- [@sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-44d2bd/) — line 745
+- [@sfnt_ComputeIndex4](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740/) — line 788
+- [@sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-ffd724/) — line 911
+- [@sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96/) — line 1007
+- [@FastScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fastscalechar-5f1279/) — line 1271
+- [@fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-d1351c/) — line 1363
+- [@fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-82d428/) — line 1446
+- [@fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-abe2af/) — line 1467
+- [@fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-39ef88/) — line 1512
+- [@fnt_InnerExecute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innerexecute-91c530/) — line 1560
+- …and 7 more symbols in the same file.

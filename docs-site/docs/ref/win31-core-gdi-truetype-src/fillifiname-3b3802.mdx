@@ -1,0 +1,152 @@
+---
+title: "@FillIFIName() · FD_FNTA.ASM"
+description: "@FillIFIName (@FillIFIName proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM, lines 671-729. `@FillIFIName` is a public assembly procedure defined in"
+keywords: ["@FillIFIName", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fillifiname-3b3802"
+sidebar_label: "@FillIFIName"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"@FillIFIName() · FD_FNTA.ASM\", \"description\": \"@FillIFIName (@FillIFIName proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM, lines 671-729. `@FillIFIName` is a public assembly procedure defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-3b3802\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"@FillIFIName\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"@FillIFIName\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fillifiname-3b3802\"}]}]}'}} />
+</Head>
+
+# @FillIFIName
+
+`@FillIFIName` is a  public assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM`, lines 671-729. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM#L671) |
+| Lines | 671–729 (59 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+@FillIFIName proc _near
+```
+
+
+## Full definition
+
+```nasm
+@FillIFIName proc _near
+
+        push    bp
+        mov     bp, sp
+        push    di
+        push    si
+
+        or      dx, dx              ;Check that the string is not empty
+        jz      fin_exit
+        les     di, [bp+4]          ;pgi
+        cmp     ax, 300h
+        jnz     fin_Mac
+
+;      //Unicode font                                                   ;
+;    memcpy (pgi, pStringArea, igi);                                    ;
+;    igi >>= 1;       // Number of characters                           ;
+;    pgi [igi] = 0;                                                     ;
+;    while (igi--)                                                      ;
+;      pgi [igi] = SWAPW (pgi [igi]);                                   ;
+
+        push    ds
+        mov     cx, dx
+        shr     cx, 1
+        lds     si, [bp+8]          ;pStringArea
+
+fin_Inner_Unicode:
+        lodsw
+        xchg    ah, al
+        stosw
+        loop    fin_Inner_Unicode
+        pop     ds
+        jmp     short fin_exit
+
+;      //Mac font
+;    pgi [igi] = 0;
+;    while (igi--)
+;      pgi [igi] = Unicode2Mac (pStringArea [igi]);
+
+fin_Mac:
+        mov     si, dx
+fin_Inner_Mac:
+        les     bx, [bp+8]          ;pStringArea
+        inc     word ptr [bp+8]     ;pStringArea++
+        mov     al, byte ptr es:[bx]
+        xor     ah, ah
+        call    @Unicode2Mac        ;Assume that ds is not used !!!
+        mov     es, word ptr [bp+6] ; (_segment) pgi
+        stosw
+        dec     si
+        jnz     short fin_Inner_Mac
+
+fin_exit:
+        mov     word ptr es:[di], 0 ;pgi [igi] = 0
+        pop     si
+        pop     di
+        pop     bp
+        ret     8
+
+@FillIFIName endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret 8`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [@GetIFIMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-366793/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM#L354) | 354 | assembly call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM:354
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_FNTA.ASM, line 354
+        push    cx
+        mov     ds, ds_save
+        call    @FillIFIName
+        pop     ds
+        pop     es
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FD_FNTA.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-fnta-aa26d1/) — the file page lists all 2 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@GetIFIMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/getifimetrics-366793/) — line 190

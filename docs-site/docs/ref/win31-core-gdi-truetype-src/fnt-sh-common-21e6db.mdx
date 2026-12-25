@@ -1,0 +1,176 @@
+---
+title: "fnt_SH_Common() · FNT.C"
+description: "fnt_SH_Common (PRIVATE fnt_ElementType*fnt_SH_Common (F26Dot6*dx…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 2681-2715."
+keywords: ["fnt_SH_Common", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-sh-common-21e6db"
+sidebar_label: "fnt_SH_Common"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_SH_Common() · FNT.C\", \"description\": \"fnt_SH_Common (PRIVATE fnt_ElementType*fnt_SH_Common (F26Dot6*dx…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 2681-2715.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sh-common-21e6db\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_SH_Common\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_SH_Common\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sh-common-21e6db\"}]}]}'}} />
+</Head>
+
+# fnt_SH_Common
+
+`fnt_SH_Common` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C`, lines 2681-2715. It calls `BIT0`, `VECTORMULDIV`, `VECTORMUL` (5 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2681) |
+| Lines | 2681–2715 (35 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+
+## Signature
+
+```c
+PRIVATE fnt_ElementType*fnt_SH_Common (F26Dot6*dx, F26Dot6*dy, ArrayIndex*point)
+```
+
+
+## Full definition
+
+```c
+  PRIVATE fnt_ElementType*fnt_SH_Common (F26Dot6*dx, F26Dot6*dy, ArrayIndex*point)
+  {
+    F26Dot6 proj;
+    ArrayIndex pt;
+    fnt_ElementType * element;
+
+    if (BIT0 (LocalGS.opCode))
+    {
+      pt = LocalGS.Pt1;
+      element = LocalGS.CE0;
+    } 
+    else 
+    {
+      pt = LocalGS.Pt2;
+      element = LocalGS.CE1;
+    }
+    proj = (*LocalGS.Project) (element->x[pt] - element->ox[pt], element->y[pt] - element->oy[pt]);
+
+    if (LocalGS.pfProj != ONEVECTOR)
+    {
+      if (LocalGS.free.x)
+        *dx = (F26Dot6) VECTORMULDIV (proj, LocalGS.free.x, LocalGS.pfProj);
+      if (LocalGS.free.y)
+        *dy = (F26Dot6) VECTORMULDIV (proj, LocalGS.free.y, LocalGS.pfProj);
+    }
+    else
+    {
+      if (LocalGS.free.x)
+        *dx = (F26Dot6) VECTORMUL (proj, LocalGS.free.x);
+      if (LocalGS.free.y)
+        *dy = (F26Dot6) VECTORMUL (proj, LocalGS.free.y);
+    }
+    *point = pt;
+    return element;
+  }
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*dx` | `F26Dot6` | `F26Dot6` — passed as argument 1 of `fnt_SH_Common()` at line 2681. |
+| 2 | `*dy` | `F26Dot6` | `F26Dot6` — passed as argument 2 of `fnt_SH_Common()` at line 2681. |
+| 3 | `*point` | `ArrayIndex` | `ArrayIndex` — passed as argument 3 of `fnt_SH_Common()` at line 2681. |
+
+### Returns
+
+Returns at 1 point: `element`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+3 references found: 3 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_SHP](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-shp-8b305a/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2746) | 2746 | direct call | confirmed |
+| [fnt_SHC](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-shc-349489/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2762) | 2762 | direct call | confirmed |
+| [fnt_SHE](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-she-b14f6f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2809) | 2809 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2746
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2746
+    ArrayIndex point;
+
+    fnt_SH_Common (&dx, &dy, &point);
+    fnt_SHP_Common (dx, dy);
+  }
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2762
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2762
+      F26Dot6 x, y;
+      ArrayIndex pt;
+      element = fnt_SH_Common (&x, &y, &pt);
+      point = pt;
+      dx = x;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:2809
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 2809
+    {
+      F26Dot6 x, y;
+      element = fnt_SH_Common (&x, &y, &origPoint);
+      dx = x;
+      dy = y;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [BIT0](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bit0-84b1f4/) | macro expansion | 2687 | confirmed |
+| [VECTORMULDIV](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormuldiv-eca135/) | macro expansion | 2702 | confirmed |
+| [VECTORMULDIV](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormuldiv-eca135/) | macro expansion | 2704 | confirmed |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | macro expansion | 2709 | confirmed |
+| [VECTORMUL](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-vectormul-24627b/) | macro expansion | 2711 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

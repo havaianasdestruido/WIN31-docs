@@ -1,0 +1,212 @@
+---
+title: "fnt_Execute() · FNT.C"
+description: "fnt_Execute (int FAR fnt_Execute (fnt_ElementType *elements, u…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1700-1759. Executes the font instructions."
+keywords: ["fnt_Execute", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-execute-cb589f"
+sidebar_label: "fnt_Execute"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_Execute() · FNT.C\", \"description\": \"fnt_Execute (int FAR fnt_Execute (fnt_ElementType *elements, u…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1700-1759. Executes the font instructions.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-execute-cb589f\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_Execute\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_Execute\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-execute-cb589f\"}]}]}'}} />
+</Head>
+
+# fnt_Execute
+
+Executes the font instructions.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1700) |
+| Lines | 1700–1759 (60 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.H:280 |
+
+## Signature
+
+```c
+int FAR fnt_Execute (fnt_ElementType *elements, uint8 *ptr, register uint8 *eptr, fnt_GlobalGraphicStateType *globalGS, voidFunc TraceFunc)
+```
+
+
+## Full definition
+
+```c
+int     FAR fnt_Execute (fnt_ElementType *elements, uint8 *ptr, register uint8 *eptr,
+fnt_GlobalGraphicStateType *globalGS, voidFunc TraceFunc)
+{
+#ifdef DEBUG
+  if (fTrace)
+    DebugOutput (0x4400, "======================================================================", 0, 0, 0);
+  iLevel = 0;
+#endif
+
+  LocalGS.globalGS = globalGS;
+
+  LocalGS.elements = elements;
+  LocalGS.Pt0 = LocalGS.Pt1 = LocalGS.Pt2 = 0;
+  LocalGS.CE0 = LocalGS.CE1 = LocalGS.CE2 = &elements[1];
+  LocalGS.free.x = LocalGS.proj.x = LocalGS.oldProj.x = ONEVECTOR;
+  LocalGS.free.y = LocalGS.proj.y = LocalGS.oldProj.y = 0;
+  LocalGS.pfProj = ONEVECTOR;
+  LocalGS.MovePoint = fnt_XMovePoint;
+  LocalGS.Project   = fnt_XProject;
+  LocalGS.OldProject = fnt_XProject;
+  LocalGS.loop = 0;         /* 1 less than count for faster loops. mrr */
+
+  if (globalGS->pgmIndex == FONTPROGRAM)
+  {
+#ifdef DEBUG
+    LocalGS.GetCVTEntry = fnt_NilCVT;
+    LocalGS.GetSingleWidth = fnt_NilGetSingleWidth;
+    LocalGS.ChangeCvt = fnt_NilChangeCvt;
+#endif
+    goto ASSIGN_POINTERS;
+  }
+
+  if (globalGS->pixelsPerEm <= 1)
+    return NO_ERR;
+  if (globalGS->identityTransformation) 
+  {
+    LocalGS.GetCVTEntry = fnt_GetCVTEntryFast;
+    LocalGS.GetSingleWidth = fnt_GetSingleWidthFast;
+    LocalGS.ChangeCvt = fnt_ChangeCvtFast;
+  } 
+  else 
+  {
+    LocalGS.GetCVTEntry = fnt_GetCVTEntrySlow;
+    LocalGS.GetSingleWidth = fnt_GetSingleWidthSlow;
+    LocalGS.ChangeCvt = fnt_ChangeCvtSlow;
+  }
+
+    if (globalGS->localParBlock.sW)
+    {
+/* We need to scale the single width for this size  */
+      globalGS->localParBlock.scaledSW = globalGS->ScaleFuncCVT (&globalGS->scaleCVT, globalGS->localParBlock.sW);
+    }
+
+ASSIGN_POINTERS:
+    LocalGS.stackPointer = globalGS->stackBase;
+
+ (LocalGS.Interpreter = (LocalGS.TraceFunc = TraceFunc) ?  fnt_InnerTraceExecute : fnt_InnerExecute) (ptr, eptr);
+
+    return NO_ERR;
+  }
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*elements` | `fnt_ElementType` | `fnt_ElementType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*ptr` | `uint8` | `uint8` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 3 | `*eptr` | `uint8` | `uint8` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 4 | `*globalGS` | `fnt_GlobalGraphicStateType` | `fnt_GlobalGraphicStateType` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 5 | `TraceFunc` | `voidFunc` | `voidFunc` — returned to the caller (line 1756); assigned a new value at line 1756. |
+
+### Returns
+
+Returns at 2 points: `NO_ERR`.
+
+### Side effects
+
+- Modifies module-level state: `iLevel`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+
+## Used by
+
+3 references found: 3 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_RunPreProgram](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runpreprogram-0ab47f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L945) | 945 | direct call | confirmed |
+| [fsg_RunFontProgram](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runfontprogram-d978be/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L970) | 970 | direct call | confirmed |
+| [fsg_InnerGridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-innergridfit-e6d388/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L1082) | 1082 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:945
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 945
+    globalGS->pgmIndex = PREPROGRAM;
+    fsg_SetUpTablePtrs (key, PREPROGRAM);
+    result = fnt_Execute (key->elementInfoRec.interpreterElements, ppgmList->Instruction, ppgmList->Instruction + ppgmList->Length, globalGS, traceFunc);
+  }
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:970
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 970
+    fsg_SetUpTablePtrs (key, FONTPROGRAM);
+
+    return fnt_Execute (key->elementInfoRec.interpreterElements, ppgmList->Instruction, ppgmList->Instruction + ppgmList->Length, globalGS, 0);
+  }
+  return NO_ERR;
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:1082
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 1082
+    }
+
+    if (result = fnt_Execute (key->elementInfoRec.interpreterElements, instructionPtr,  instructionPtr + sizeOfInstructions,
+        globalGS, traceFunc))
+      return result;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| DebugOutput _(outside the documented scope of this build)_ | direct call | 1705 | confirmed |
+| [fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-3f19ab/) | address taken | 1717 | possible |
+| [fnt_XProject](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xproject-65d81c/) | address taken | 1718 | possible |
+| [fnt_XProject](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xproject-65d81c/) | address taken | 1719 | possible |
+| [fnt_NilCVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilcvt-8fda0e/) | address taken | 1725 | possible |
+| [fnt_NilGetSingleWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilgetsinglewidth-8e0437/) | address taken | 1726 | possible |
+| [fnt_NilChangeCvt](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-nilchangecvt-0cec6c/) | address taken | 1727 | possible |
+| [fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-80d8b1/) | address taken | 1736 | possible |
+| [fnt_GetSingleWidthFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getsinglewidthfast-72b376/) | address taken | 1737 | possible |
+| [fnt_ChangeCvtFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-changecvtfast-c22046/) | address taken | 1738 | possible |
+| [fnt_GetCVTEntrySlow](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryslow-66dfcf/) | address taken | 1742 | possible |
+| [fnt_GetSingleWidthSlow](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getsinglewidthslow-02ebfe/) | address taken | 1743 | possible |
+| [fnt_ChangeCvtSlow](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-changecvtslow-d4f57c/) | address taken | 1744 | possible |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

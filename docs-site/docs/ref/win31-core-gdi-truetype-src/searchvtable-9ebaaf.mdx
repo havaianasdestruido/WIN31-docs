@@ -1,0 +1,152 @@
+---
+title: "SearchVtable() · VTABLE.ASM"
+description: "SearchVtable (SearchVtable proc NEAR PASCAL) in WIN31/CORE/GDI/TRUETYPE/SRC/VTABLE.ASM, lines 42-99. `SearchVtable` is a file-local assembly procedure"
+keywords: ["SearchVtable", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/searchvtable-9ebaaf"
+sidebar_label: "SearchVtable"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"SearchVtable() · VTABLE.ASM\", \"description\": \"SearchVtable (SearchVtable proc NEAR PASCAL) in WIN31/CORE/GDI/TRUETYPE/SRC/VTABLE.ASM, lines 42-99. `SearchVtable` is a file-local assembly procedure\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/searchvtable-9ebaaf\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"SearchVtable\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"SearchVtable\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/searchvtable-9ebaaf\"}]}]}'}} />
+</Head>
+
+# SearchVtable
+
+`SearchVtable` is a  file-local assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/VTABLE.ASM`, lines 42-99. It makes no call to another documented routine. Entered with a near call.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/VTABLE.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/VTABLE.ASM#L42) |
+| Lines | 42–99 (58 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | local |
+| Calling convention | near |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C:59 |
+
+## Signature
+
+```nasm
+SearchVtable proc NEAR PASCAL
+```
+
+
+## Full definition
+
+```nasm
+SearchVtable proc NEAR PASCAL
+
+	push	bp			;manual enter
+	mov	bp,sp
+	push	di
+
+	les	bx,pVtableOff		;load segment & offset
+	mov	di,numVtable		;load numVtable
+	xor	dx,dx			;zero the counter
+	mov	ax,EM			;load EM
+	or	ax,ax			;is EM > 0?
+	jle	NegEMLp
+PosEMLp:
+	cmp	di,dx			;is numVtable >= counter
+	jle	FailedSearch
+	mov	cx,WORD PTR es:[bx+2]	;yMax
+	xchg	cl,ch
+	sub	cl,BYTE PTR es:[bx+5]	;lo yMin
+	sbb	ch,BYTE PTR es:[bx+4]	;hi yMin
+	cmp	cx,ax			;(yMax - yMin) == EM
+	je	DonePosEM
+	jg	FailedSearch		;used ascending order to trap hole
+	add	bx,6			;size of Vtable
+	inc	dx
+	jmps	PosEMLp
+DonePosEM:
+	mov	dx,WORD PTR es:[bx+2]	;yMax
+	xchg	dl,dh
+	mov	ax,WORD PTR es:[bx]	;yPelHeight
+	xchg	al,ah
+	jmps	DoneEM	
+NegEMLp:
+	cmp	di,dx			;is numVtable >= counter?
+	jle	FailedSearch
+	mov	cx,WORD PTR es:[bx]	;yPelHeight
+	xchg	cl,ch
+	add	cx,ax			;yPelHeight + EM
+	je	DoneNegEM
+	jg	FailedSearch		;used ascending order to trap hole
+	add	bx,6			;size of Vtable
+	inc	dx
+	jmps	NegEMLp
+DoneNegEM:
+	mov	dx,WORD PTR es:[bx+2]	;yMax
+	xchg	dl,dh
+	mov	ax,WORD PTR es:[bx+4]	;yMin
+	xchg	al,ah
+	neg	ax			;wants a positive yMin
+	jmps	DoneEM	
+FailedSearch:
+	xor	ax,ax			;return 0 ptr
+	xor	dx,dx
+DoneEM:		
+	pop	di			;manual leave
+	mov	sp,bp
+	pop	bp
+	ret	8
+SearchVtable	endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret 8`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [Em2FontHeight](/WIN31-docs/ref/win31-core-gdi-truetype-src/em2fontheight-56335b/) | [WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C#L126) | 126 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C:126
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/VDMX.C, line 126
+
+#ifdef	IN_ASM
+	lRet2 = SearchVtable(numVtable, EM, pVtable);
+	ReleaseSFNT3(pchFile);
+	return lRet2;	
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in VTABLE.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/vtable-32189f/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

@@ -1,0 +1,5 @@
+# parse cache, symbol index and scratch output (regenerated on every run)
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/

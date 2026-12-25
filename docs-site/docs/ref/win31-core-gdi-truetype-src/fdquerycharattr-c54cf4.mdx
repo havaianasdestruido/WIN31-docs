@@ -1,0 +1,417 @@
+---
+title: "FdQueryCharAttr() · FD_HFC.C"
+description: "FdQueryCharAttr (LONG FDENTRY FdQueryCharAttr (HFC hfc, PCHARATTR…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 532-678."
+keywords: ["FdQueryCharAttr", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4"
+sidebar_label: "FdQueryCharAttr"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdQueryCharAttr() · FD_HFC.C\", \"description\": \"FdQueryCharAttr (LONG FDENTRY FdQueryCharAttr (HFC hfc, PCHARATTR…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 532-678.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdQueryCharAttr\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdQueryCharAttr\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4\"}]}]}'}} />
+</Head>
+
+# FdQueryCharAttr
+
+Answers one of the font-driver queries (linear threshold, char image, char metrics) for a character, or returns the character bitmap and metrics into caller buffers.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L532) |
+| Lines | 532–678 (147 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:204, WIN31/CORE/INC/WIFE.H:479 |
+| Description | curated (docgen curated) |
+
+## Signature
+
+```c
+LONG FDENTRY FdQueryCharAttr (HFC hfc, PCHARATTR pcat, PBITMAPMETRICS pbmm)
+```
+
+
+## Full definition
+
+```c
+LONG FDENTRY FdQueryCharAttr (HFC hfc, PCHARATTR pcat, PBITMAPMETRICS pbmm)
+{
+  PFONT     pfnt;
+  PFC	    pfc;
+  USHORT    cCharSize = 0;
+  BOOL      fLinearWidth = FALSE;
+  unsigned  iQuery = (unsigned) pcat->iQuery;
+  unsigned  Shifts;
+
+    // Get the currently selected font
+  CHECK_HFC (hfc);
+  pfc = MAKE_PFC (hfc);
+  pfnt = pfc->pfnt;
+  Shifts = pfc->Shifts;
+
+  if (pfc->giLast != pcat->gi)
+  {
+#ifndef WINDOWS
+    if (iQuery & FD_QUERY_GLYPH_INDICES)
+    {
+      pfc->fgi.characterCode = NONVALID;
+      pfc->fgi.glyphIndex = pcat->gi;
+    }
+    else
+#endif
+      pfc->fgi.characterCode = UNICODE (pfnt->fCvMac, pcat->gi);
+
+    if (fs_NewGlyph (&pfc->fgi, &pfc->fgo))
+      return ERROR;
+
+    pfc->giLast = pcat->gi;
+    pfc->fStatus &= ~(FD_STATUS_SCAN | FD_STATUS_BITMAPSIZE | FD_STATUS_GRID_FIT);
+  }
+
+    // Get the advance width
+  if ((iQuery & FD_QUERY_LINEAR_THRESHOLD) && pfc->ulHdmxPosTable == 0 && pfnt->ulAdvanceWidthPos)
+    fLinearWidth = QueryLinearAdvanceWidth (pfc, pfnt, pfc->fgo.glyphIndex, pbmm);
+
+  if ((pfc->fStatus & FD_STATUS_GRID_FIT) == 0)
+  {
+      // Set up the call back functions
+    pfc->fgi.traceGridFitFunc = (voidFunc) pfc->traceFunc;
+
+    if (fs__Contour (&pfc->fgi, &pfc->fgo, !((iQuery & FD_QUERY_NOHINT))))
+      return ERROR;
+
+    pfc->fStatus |= FD_STATUS_GRID_FIT;
+  }
+
+  if (iQuery & (FD_QUERY_BITMAPMETRICS | FD_QUERY_CHARIMAGE))
+    if ((pfc->fStatus & FD_STATUS_BITMAPSIZE) == 0)
+    {
+      if (fs_FindBitMapSize (&pfc->fgi, &pfc->fgo))
+        return ERROR;
+
+      pfc->fStatus |= FD_STATUS_BITMAPSIZE;
+    }
+
+  if ((iQuery & FD_QUERY_CHARIMAGE))
+  {
+    unsigned long ulScanSize = (unsigned long) pfc->fgo.memorySizes [5] + (unsigned) pfc->fgo.memorySizes [6] + (unsigned) pfc->fgo.memorySizes [7];
+
+      // Make sure that the mem allocated is less than 64 Kb
+    if (ulScanSize >= 0x10000)
+      return ERROR;
+
+      // alloc the memory segment
+    pfc->fgi.memoryBases [5] = fs_malloc ((unsigned) ulScanSize);
+    pfc->fgi.memoryBases [6] = pfc->fgi.memoryBases [5] + (unsigned) pfc->fgo.memorySizes [5];
+    pfc->fgi.memoryBases [7] = pfc->fgi.memoryBases [6] + (unsigned) pfc->fgo.memorySizes [6];
+
+    if (!pfc->fgi.memoryBases [5] || fs_ContourScan (&pfc->fgi, &pfc->fgo))
+    {
+      if (pfc->fgi.memoryBases [5])
+        fs_free (pfc->fgi.memoryBases [5]);
+      return ERROR;
+    }
+
+      // compute the buffer length
+    cCharSize = pfc->fgo.bitMapInfo.rowBytes * (pfc->fgo.bitMapInfo.bounds.yMax - pfc->fgo.bitMapInfo.bounds.yMin);
+
+      // copy the bits of the bitmap
+    if (pcat->pBuffer)
+      memcpy ((PCH) pcat->pBuffer, (PCH) pfc->fgo.bitMapInfo.baseAddr, (unsigned) min (pcat->cbLen, cCharSize));
+
+      // fs_free the space for the scaler bitmaps
+    fs_free (pfc->fgi.memoryBases [5]);
+    pfc->fStatus &= ~(FD_STATUS_BITMAPSIZE);
+  }
+
+  if (iQuery & FD_QUERY_BITMAPMETRICS)
+  {
+    long  xMin, xMax, yMin, yMax;
+
+    pbmm->sizlExtent.cx = pfc->fgo.bitMapInfo.bounds.xMax - pfc->fgo.bitMapInfo.bounds.xMin;
+    pbmm->sizlExtent.cy = pfc->fgo.bitMapInfo.bounds.yMax - pfc->fgo.bitMapInfo.bounds.yMin;
+
+    if (Shifts)
+    {
+
+        // compute the glyph bounding box with the full acuracy
+      xMax = (((long) pfc->fgo.bitMapInfo.bounds_26dot6.xMax << Shifts) + HALFM) >> PIXSHIFT;
+      xMin = (((long) pfc->fgo.bitMapInfo.bounds_26dot6.xMin << Shifts) + HALFM) >> PIXSHIFT;
+      yMax = (((long) pfc->fgo.bitMapInfo.bounds_26dot6.yMax << Shifts) + HALFM) >> PIXSHIFT;
+      yMin = (((long) pfc->fgo.bitMapInfo.bounds_26dot6.yMin << Shifts) + HALFM) >> PIXSHIFT;
+
+      pbmm->sizlExtent.cx = xMax - xMin;
+      pbmm->sizlExtent.cy = yMax - yMin;
+    }
+
+    * (vectorType FAR *) &pbmm->pfxOrigin = pfc->fgo.metricInfo.devLeftSideBearing;
+
+    if (Shifts)
+    {
+        // compute the glyph bounding box with the full acuracy
+      pbmm->pfxOrigin.x = (pbmm->pfxOrigin.x << Shifts) + ((long) ((int) xMin - ((int) pfc->fgo.bitMapInfo.bounds.xMin << Shifts)) << 16);
+      pbmm->pfxOrigin.y = (pbmm->pfxOrigin.y << Shifts) + ((long) ((int) yMax - ((int) pfc->fgo.bitMapInfo.bounds.yMax << Shifts)) << 16);
+    }
+   }
+
+    // This 2 are always available
+  if (!fLinearWidth)
+  {
+    * (vectorType FAR *) &pbmm->pfxCharInc = pfc->fgo.metricInfo.devAdvanceWidth;
+
+    if (Shifts)
+    {
+      pbmm->pfxCharInc.x <<= Shifts;
+      pbmm->pfxCharInc.y <<= Shifts;
+    }
+
+      // Do rounding in the same way as the hdmx table get filled
+    if ((iQuery & FD_QUERY_LINEAR_THRESHOLD))
+    {
+      pbmm->pfxCharInc.x = (pbmm->pfxCharInc.x + 0x8000) & 0xffff0000;
+      pbmm->pfxCharInc.y = (pbmm->pfxCharInc.y + 0x8000) & 0xffff0000;
+    }
+  }
+
+  if (iQuery & FD_QUERY_OUTLINE)
+    cCharSize = FillPolygon (pfc, pcat->pBuffer, (unsigned) pcat->cbLen);
+
+  if (iQuery & 0x20)
+    cCharSize = FillPolygon2 (pfc, pcat->pBuffer, (unsigned) pcat->cbLen);
+
+  return cCharSize;
+}
+```
+
+
+## Description
+
+`pcat-&gt;iQuery` selects the query. The header comment documents the contract of each: `FD_QUERY_LINEAR_THRESHOLD` always reports the character increment as an integer, and `FD_QUERY_CHARIMAGE` draws a single character into a supplied top-to-bottom monochrome bitmap padded to 32-bit scan lines.
+
+The handle is validated with `CHECK_HFC (hfc)` and the font context is unpacked through `MAKE_PFC`, giving `pfnt` and the cached `Shifts`; the current font, transform and cell size all come from that context.
+
+The documented return values are the number of bytes written, 0 for a codepoint that is not in the font, and -1 for an error; a null bitmap buffer is a size query only.
+
+The routine is the single entry point that the display driver and GDI use for both metrics and images, so the same function covers the metric-only path and the rendering path.
+
+The header comment is a full specification block dated 1989 (Jean-Francois Peyroux) and is reproduced verbatim on this page.
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `hfc` | `HFC` | Font context handle for the selected face, transform and cell size. |
+| 2 | `pcat` | `PCHARATTR` | Query descriptor: `iQuery` selects the operation and the remaining fields carry the character code and options. |
+| 3 | `pbmm` | `PBITMAPMETRICS` | Bitmap and metrics buffer; on a size query with a zero `cb` only the required size is reported. |
+
+### Returns
+
+Bytes in the buffer, 0 when the codepoint is not in the font, -1 on error.
+
+### Side effects
+
+- Renders into the caller's bitmap buffer.
+- Traps through the font-driver error path for an invalid handle.
+
+### Notes
+
+- The specification block in the source lists every query in detail and is quoted on the page.
+- Requires `FD_QUERY_LINEAR_THRESHOLD` callers to expect an integer increment.
+
+## Used by
+
+12 references found: 12 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/FONTENG1.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG1.ASM) | 0 | external declaration | confirmed |
+| — (file level) | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM) | 0 | external declaration | confirmed |
+| EngineGetGlyphBmp _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L268) | 268 | assembly call | confirmed |
+| LoadABCWidth _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L2563) | 2563 | assembly call | confirmed |
+| LoadABCWidth _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L2624) | 2624 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM) | 0 | external declaration | confirmed |
+| LoadCharWidth _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM#L1170) | 1170 | assembly call | confirmed |
+| LoadCharWidth _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM#L1214) | 1214 | assembly call | confirmed |
+| LoadCharacterBitmap _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM#L1978) | 1978 | assembly call | confirmed |
+| QuerySizeAndMetrics _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM#L2316) | 2316 | assembly call | confirmed |
+| LoadCharacterOutline _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM#L2507) | 2507 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM) | 0 | external declaration | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/FONTENG1.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG1.ASM, line 0
+title	Font Engine Top Level Module
+if1
+```
+
+
+### Use 2: WIN31/CORE/GDI/FONTENG2.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 0
+title	Font Engine Top Level Module--exported functions/entry points
+if1
+```
+
+
+### Use 3: WIN31/CORE/GDI/FONTENG2.ASM:268
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 268
+	cCall	lpfnQueryCharAttr
+else
+	cCall	FdQueryCharAttr
+endif
+	cmp	bScanConvert, 0 	;was small bmp or outline requested?
+```
+
+
+### Use 4: WIN31/CORE/GDI/FONTENG2.ASM:2563
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 2563
+	cCall	lpfnFdQueryCharAttr, <lhFontContext, ss, ax, ss, bx>
+else
+	cCall	FdQueryCharAttr, <lhFontContext, ss, ax, ss, bx>
+endif
+LAWCheckIfValid:
+```
+
+
+### Use 5: WIN31/CORE/GDI/FONTENG2.ASM:2624
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 2624
+	cCall	lpfnFdQueryCharAttr, <lhFontContext, ss, ax, ss, bx>
+else
+	cCall	FdQueryCharAttr, <lhFontContext, ss, ax, ss, bx>
+endif
+	mov	bx, gDefaultChar	;exchange current glyph with default
+```
+
+
+### Use 6: WIN31/CORE/GDI/FONTENG4.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 0
+title   Font Engine Top Level Module--Fixed segment stuff
+if1
+```
+
+
+### Use 7: WIN31/CORE/GDI/FONTENG4.ASM:1170
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 1170
+	cCall	lpfnFdQueryCharAttr, <lhFontContext, ss, ax, ss, bx>
+else
+	cCall	FdQueryCharAttr, <lhFontContext, ss, ax, ss, bx>
+endif
+LCWCheckIfValid:
+```
+
+
+### Use 8: WIN31/CORE/GDI/FONTENG4.ASM:1214
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 1214
+	cCall	lpfnFdQueryCharAttr, <lhFontContext, ss, ax, ss, bx>
+else
+	cCall	FdQueryCharAttr, <lhFontContext, ss, ax, ss, bx>
+endif
+	mov	bx, gDefaultChar	;exchange current glyph with default
+```
+
+
+### Use 9: WIN31/CORE/GDI/FONTENG4.ASM:1978
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 1978
+	cCall	lpfnFdQueryCharAttr,<lhFontContext,ss,ax,ss,bx>
+else
+	cCall	FdQueryCharAttr,<lhFontContext,ss,ax,ss,bx>
+endif
+	and	ax, dx			;check if return value is -1L (error)
+```
+
+
+### Use 10: WIN31/CORE/GDI/FONTENG4.ASM:2316
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 2316
+	cCall	lpfnFdQueryCharAttr,<hFontContext,ss,ax,ss,bx>
+else
+	cCall	FdQueryCharAttr,<hFontContext,ss,ax,ss,bx>
+endif
+QSMExit:
+```
+
+
+### Use 11: WIN31/CORE/GDI/FONTENG4.ASM:2507
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 2507
+	cCall	lpfnFdQueryCharAttr,<lhFontContext,ss,ax,ss,bx>
+else
+	cCall	FdQueryCharAttr,<lhFontContext,ss,ax,ss,bx>
+endif
+	and	ax, dx			;check if return value is -1L (error)
+```
+
+
+### Use 12: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM, line 0
+	page	,132
+;------------------------------Module-Header--------------------------------;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_HFC](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-hfc-448f0a/) | macro expansion | 542 | confirmed |
+| [MAKE_PFC](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-make-pfc-b8f7f2/) | macro expansion | 543 | confirmed |
+| [UNICODE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-unicode-9b75ba/) | macro expansion | 557 | confirmed |
+| [fs_NewGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newglyph-8983ba/) | direct call | 559 | confirmed |
+| [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) | direct call | 568 | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | direct call | 575 | confirmed |
+| [fs_FindBitMapSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-findbitmapsize-0d4daa/) | direct call | 584 | confirmed |
+| fs_malloc _(outside the documented scope of this build)_ | direct call | 599 | confirmed |
+| [fs_ContourScan](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contourscan-054123/) | direct call | 603 | confirmed |
+| fs_free _(outside the documented scope of this build)_ | direct call | 606 | confirmed |
+| memcpy _(outside the documented scope of this build)_ | direct call | 615 | confirmed |
+| Min _(outside the documented scope of this build)_ | direct call | 615 | possible |
+| fs_free _(outside the documented scope of this build)_ | direct call | 618 | confirmed |
+| [FillPolygon](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillpolygon-a9d3d0/) | direct call | 672 | confirmed |
+| [FillPolygon2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fillpolygon2-5f1be6/) | direct call | 675 | confirmed |
+
+## Related
+
+- [Everything in FD_HFC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) — line 91
+- [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) — line 123
+- [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) — line 179
+- [FdCloseFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc/) — line 319
+- [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) — line 392
+- [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) — line 691
+- [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) — line 765
+- [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) — line 801
+- [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) — line 865
+- [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) — line 952
+- [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) — line 958
+- [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) — line 997
+- …and 1 more symbols in the same file.

@@ -1,0 +1,268 @@
+---
+title: "FONT_OFFSET() · FSGLUE.H (FSGLUE 2)"
+description: "FONT_OFFSET (#define FONT_OFFSET(base, offset)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H, lines 240-241. `FONT_OFFSET` is a function-like macro defined in"
+keywords: ["FONT_OFFSET", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-font-offset-85a985"
+sidebar_label: "FONT_OFFSET"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FONT_OFFSET() · FSGLUE.H (FSGLUE 2)\", \"description\": \"FONT_OFFSET (#define FONT_OFFSET(base, offset)) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H, lines 240-241. `FONT_OFFSET` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-font-offset-85a985\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FONT_OFFSET\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FONT_OFFSET\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-font-offset-85a985\"}]}]}'}} />
+</Head>
+
+# FONT_OFFSET
+
+`FONT_OFFSET` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H`, lines 240-241. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H#L240) |
+| Lines | 240–241 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | #ifndef PC_OS, else branch |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define FONT_OFFSET(base, offset)
+```
+
+
+Macro parameters: `base`, `offset`.
+
+## Full definition
+
+```c
+#define   FONT_OFFSET(base,offset) (offset)
+#endif
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `base` | `—` | `unspecified type` — passed as argument 1 of `FONT_OFFSET()` at line 240. |
+| 2 | `offset` | `—` | `unspecified type` — passed as argument 2 of `FONT_OFFSET()` at line 240. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- Compiled only under: `#ifndef PC_OS`, `else branch`.
+
+## Used by
+
+14 references found: 14 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L388) | 388 | macro expansion | confirmed |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L464) | 464 | macro expansion | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L578) | 578 | macro expansion | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L579) | 579 | macro expansion | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L580) | 580 | macro expansion | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L581) | 581 | macro expansion | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L582) | 582 | macro expansion | confirmed |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L598) | 598 | macro expansion | confirmed |
+| [fsg_SetUpProgramPtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setupprogramptrs-30365c/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L864) | 864 | macro expansion | confirmed |
+| [fsg_SetUpTablePtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setuptableptrs-b9f9a0/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L885) | 885 | macro expansion | confirmed |
+| [fsg_SetUpTablePtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setuptableptrs-b9f9a0/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L887) | 887 | macro expansion | confirmed |
+| [fsg_SetUpTablePtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setuptableptrs-b9f9a0/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L888) | 888 | macro expansion | confirmed |
+| [fsg_SetUpTablePtrs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setuptableptrs-b9f9a0/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L889) | 889 | macro expansion | confirmed |
+| [fsg_RunPreProgram](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-runpreprogram-0ab47f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L904) | 904 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:388
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 388
+  if (key->executeFontPgm)
+  {
+    fnt_GlobalGraphicStateType *globalGS = (fnt_GlobalGraphicStateType *) FONT_OFFSET (key->memoryBases[PRIVATE_FONT_SPACE_BASE], key->offset_globalGS);
+
+    fsg_SetUpProgramPtrs (key, globalGS, FONTPROGRAM);
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:464
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 464
+  SET_STATE (INITIALIZED | NEWSFNT | NEWTRANS);
+
+  outputPtr->scaledCVT = (F26Dot6 *) FONT_OFFSET (key->memoryBases[PRIVATE_FONT_SPACE_BASE], key->offset_controlValues);
+
+#ifdef DEBUGSTAMP
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:578
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 578
+  offsetPtr           = & (key->elementInfoRec.offsets[1]);
+
+  outputPtr->xPtr     = (F26Dot6 *) FONT_OFFSET (workSpacePtr, offsetPtr->x);
+  outputPtr->yPtr     = (F26Dot6 *) FONT_OFFSET (workSpacePtr, offsetPtr->y);
+  outputPtr->startPtr = (int16 *) FONT_OFFSET (workSpacePtr, offsetPtr->sp);
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:579
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 579
+
+  outputPtr->xPtr     = (F26Dot6 *) FONT_OFFSET (workSpacePtr, offsetPtr->x);
+  outputPtr->yPtr     = (F26Dot6 *) FONT_OFFSET (workSpacePtr, offsetPtr->y);
+  outputPtr->startPtr = (int16 *) FONT_OFFSET (workSpacePtr, offsetPtr->sp);
+  outputPtr->endPtr   = (int16 *) FONT_OFFSET (workSpacePtr, offsetPtr->ep);
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:580
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 580
+  outputPtr->xPtr     = (F26Dot6 *) FONT_OFFSET (workSpacePtr, offsetPtr->x);
+  outputPtr->yPtr     = (F26Dot6 *) FONT_OFFSET (workSpacePtr, offsetPtr->y);
+  outputPtr->startPtr = (int16 *) FONT_OFFSET (workSpacePtr, offsetPtr->sp);
+  outputPtr->endPtr   = (int16 *) FONT_OFFSET (workSpacePtr, offsetPtr->ep);
+  outputPtr->onCurve  = (int8 *) FONT_OFFSET (workSpacePtr, offsetPtr->onCurve);
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:581
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 581
+  outputPtr->yPtr     = (F26Dot6 *) FONT_OFFSET (workSpacePtr, offsetPtr->y);
+  outputPtr->startPtr = (int16 *) FONT_OFFSET (workSpacePtr, offsetPtr->sp);
+  outputPtr->endPtr   = (int16 *) FONT_OFFSET (workSpacePtr, offsetPtr->ep);
+  outputPtr->onCurve  = (int8 *) FONT_OFFSET (workSpacePtr, offsetPtr->onCurve);
+  outputPtr->numberOfContours	 = key->elementInfoRec.interpreterElements[GLYPHELEMENT].nc;
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:582
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 582
+  outputPtr->startPtr = (int16 *) FONT_OFFSET (workSpacePtr, offsetPtr->sp);
+  outputPtr->endPtr   = (int16 *) FONT_OFFSET (workSpacePtr, offsetPtr->ep);
+  outputPtr->onCurve  = (int8 *) FONT_OFFSET (workSpacePtr, offsetPtr->onCurve);
+  outputPtr->numberOfContours	 = key->elementInfoRec.interpreterElements[GLYPHELEMENT].nc;
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:598
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 598
+#endif
+
+  outputPtr->scaledCVT = (F26Dot6 *) FONT_OFFSET (key->memoryBases[PRIVATE_FONT_SPACE_BASE], key->offset_controlValues);
+
+  outputPtr->outlinesExist = (uint16) (key->glyphLength != 0);
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:864
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 864
+      fs_longjmp (key->env, CLIENT_RETURNED_NULL);
+
+    ppgmList->Instruction = (uint8 *) FONT_OFFSET (key->memoryBases[PRIVATE_FONT_SPACE_BASE], (pgmIndex == PREPROGRAM ? key->offset_PreProgram : key->offset_FontProgram));
+    ppgmList->Length = length;
+    memcpy ((char FAR *) ppgmList->Instruction, pFragment, length);
+```
+
+
+### Use 10: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:885
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 885
+  {
+  case PREPROGRAM:
+    globalGS->controlValueTable = (F26Dot6 *) FONT_OFFSET (private_FontSpacePtr, key->offset_controlValues);
+  case FONTPROGRAM:
+    globalGS->store             = (F26Dot6 *) FONT_OFFSET (private_FontSpacePtr, key->offset_storage);
+```
+
+
+### Use 11: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:887
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 887
+    globalGS->controlValueTable = (F26Dot6 *) FONT_OFFSET (private_FontSpacePtr, key->offset_controlValues);
+  case FONTPROGRAM:
+    globalGS->store             = (F26Dot6 *) FONT_OFFSET (private_FontSpacePtr, key->offset_storage);
+    globalGS->funcDef           = (fnt_funcDef *) FONT_OFFSET (private_FontSpacePtr, key->offset_functions);
+    globalGS->instrDef          = (fnt_instrDef *) FONT_OFFSET (private_FontSpacePtr, key->offset_instrDefs);
+```
+
+
+### Use 12: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:888
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 888
+  case FONTPROGRAM:
+    globalGS->store             = (F26Dot6 *) FONT_OFFSET (private_FontSpacePtr, key->offset_storage);
+    globalGS->funcDef           = (fnt_funcDef *) FONT_OFFSET (private_FontSpacePtr, key->offset_functions);
+    globalGS->instrDef          = (fnt_instrDef *) FONT_OFFSET (private_FontSpacePtr, key->offset_instrDefs);
+    globalGS->stackBase         = (F26Dot6 *) (key->memoryBases[WORK_SPACE_BASE] + key->elementInfoRec.stackBaseOffset);
+```
+
+
+### Use 13: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:889
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 889
+    globalGS->store             = (F26Dot6 *) FONT_OFFSET (private_FontSpacePtr, key->offset_storage);
+    globalGS->funcDef           = (fnt_funcDef *) FONT_OFFSET (private_FontSpacePtr, key->offset_functions);
+    globalGS->instrDef          = (fnt_instrDef *) FONT_OFFSET (private_FontSpacePtr, key->offset_instrDefs);
+    globalGS->stackBase         = (F26Dot6 *) (key->memoryBases[WORK_SPACE_BASE] + key->elementInfoRec.stackBaseOffset);
+  }
+```
+
+
+### Use 14: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:904
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 904
+{
+  int	result = NO_ERR;
+  F26Dot6 * cvt = (F26Dot6 *) FONT_OFFSET (key->memoryBases[PRIVATE_FONT_SPACE_BASE], key->offset_controlValues);
+
+  fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FSGLUE.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-db86e5/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

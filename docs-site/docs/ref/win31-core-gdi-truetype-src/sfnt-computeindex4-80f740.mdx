@@ -1,0 +1,183 @@
+---
+title: "@sfnt_ComputeIndex4() · ACCEL.ASM"
+description: "@sfnt_ComputeIndex4 (@sfnt_ComputeIndex4 proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 788-877. `@sfnt_ComputeIndex4` is a public assembly"
+keywords: ["@sfnt_ComputeIndex4", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740"
+sidebar_label: "@sfnt_ComputeIndex4"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"@sfnt_ComputeIndex4() · ACCEL.ASM\", \"description\": \"@sfnt_ComputeIndex4 (@sfnt_ComputeIndex4 proc _near) in WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM, lines 788-877. `@sfnt_ComputeIndex4` is a public assembly\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"@sfnt_ComputeIndex4\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"@sfnt_ComputeIndex4\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex4-80f740\"}]}]}'}} />
+</Head>
+
+# @sfnt_ComputeIndex4
+
+`@sfnt_ComputeIndex4` is a  public assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM`, lines 788-877. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ACCEL.ASM#L788) |
+| Lines | 788–877 (90 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | public |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+@sfnt_ComputeIndex4 proc _near
+```
+
+
+## Full definition
+
+```nasm
+@sfnt_ComputeIndex4 proc _near
+
+        push    bp
+        mov     bp, sp
+        push    si
+        push    ds
+
+;   Setup the regs
+
+        mov     dx, ax
+        lds     si, dword ptr [bp+4]
+        mov     cx, [si].sfnt_mappingTable4.segCountX2
+        xchg    ch, cl
+        add     si, sfnt_mappingTable4.endCount
+
+;       DS:SI   Table->endCount
+;       CX      segcountX2
+;       DX      CharCode
+
+sc4_find_seg:                       ;while (CharCode > Table->endCount [i])
+        lodsw
+        xchg    ah, al
+        cmp     dx, ax
+        jbe     short sc4_get_seg
+        lodsw
+        xchg    ah, al
+        cmp     dx, ax
+        jbe     short sc4_get_seg
+        lodsw
+        xchg    ah, al
+        cmp     dx, ax
+        jbe     short sc4_get_seg
+        lodsw
+        xchg    ah, al
+        cmp     dx, ax
+        ja      short sc4_find_seg
+
+sc4_get_seg:
+        add     si, cx              ;DS:SI Table->StartCount[n]
+        mov     bx, word ptr [si]   ;bx = Table->StartCount[n]
+        xchg    bh, bl
+        cmp     dx, bx              ;exit if Charcode < Table->StartCount[n]
+        jb      short sc4_exit_missing
+
+        add     si, cx
+        mov     ax, word ptr [si]   ;idDelta
+        xchg    ah, al
+        add     si, cx
+        mov     cx, word ptr [si]   ;idRangeOffset
+
+;       DS:SI   Table->idRangeOffset[i]
+;       AX      idDelta
+;       BX      startCode
+;       CX      idRangeOffset   (swaped)
+;       DX      CharCode
+
+
+        or      cx, cx              ;if (idRangeOffset)
+        jz      short sc_idDelta    ;  goto use_idDelta
+
+;   Bad case glyph indice = charCode + idDelta
+
+        xchg    ch, cl
+        sub     dx, bx              ;dx = charCode - startCode
+        shl     dx, 1
+        add     dx, cx              ;idRangeOffset [i] / 2 + (c - startCode)
+        add     si, dx              ;
+        mov     dx, word ptr [si]   ;* Table->glyphArray[i]
+        xchg    dh, dl
+        or      dx, dx
+        jz      sc4_exit_missing
+        add     ax, dx
+        jmp     short sc4_exit
+
+sc4_exit_missing:
+        xor     ax, ax
+        jmp     short sc4_exit
+
+;   Easy case glyph indice = charCode + idDelta
+
+sc_idDelta:
+        add     ax, dx
+
+sc4_exit:
+        pop     ds
+        pop     si
+        pop     bp
+        ret     4
+
+@sfnt_ComputeIndex4 endp
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret 4`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in ACCEL.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/accel-97f32a/) — the file page lists all 20 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [@sfnt_UnfoldCurve](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-unfoldcurve-6636c4/) — line 269
+- [@sfnt_Classify](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-classify-5a231a/) — line 662
+- [@sfnt_ComputeIndex0](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex0-44d2bd/) — line 745
+- [@sfnt_ComputeIndex6](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computeindex6-ffd724/) — line 911
+- [@sfnt_ComputeMapping](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-computemapping-7a2e96/) — line 1007
+- [@sfnt_ReadSFNTMetrics](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfntmetrics-5f5b0c/) — line 1164
+- [@FastScaleChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fastscalechar-5f1279/) — line 1271
+- [@fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-d1351c/) — line 1363
+- [@fnt_XMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-xmovepoint-82d428/) — line 1446
+- [@fnt_YMovePoint](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-ymovepoint-abe2af/) — line 1467
+- [@fnt_GetCVTEntryFast](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-getcvtentryfast-39ef88/) — line 1512
+- [@fnt_InnerExecute](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-innerexecute-91c530/) — line 1560
+- …and 7 more symbols in the same file.

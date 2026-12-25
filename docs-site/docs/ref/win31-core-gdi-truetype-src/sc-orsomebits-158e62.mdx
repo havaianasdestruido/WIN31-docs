@@ -1,0 +1,221 @@
+---
+title: "sc_orSomeBits() · SC.C"
+description: "sc_orSomeBits (PRIVATE void sc_orSomeBits (sc_BitMapData *bbox,…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 1453-1550. `sc_orSomeBits` is a function defined"
+keywords: ["sc_orSomeBits", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/sc-orsomebits-158e62"
+sidebar_label: "sc_orSomeBits"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"sc_orSomeBits() · SC.C\", \"description\": \"sc_orSomeBits (PRIVATE void sc_orSomeBits (sc_BitMapData *bbox,…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 1453-1550. `sc_orSomeBits` is a function defined\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-orsomebits-158e62\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"sc_orSomeBits\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"sc_orSomeBits\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-orsomebits-158e62\"}]}]}'}} />
+</Head>
+
+# sc_orSomeBits
+
+`sc_orSomeBits` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines 1453-1550. It calls `index`, `nUpperXings`, `nLowerXings`, `invpixOn` and 2 more (12 call sites). It writes `xBase`, `yBase`, `incY`, `incX`.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1453) |
+| Lines | 1453–1550 (98 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:90 |
+
+## Signature
+
+```c
+PRIVATE void sc_orSomeBits (sc_BitMapData *bbox, int32 scanKind)
+```
+
+
+## Full definition
+
+```c
+PRIVATE void sc_orSomeBits (sc_BitMapData *bbox, int32 scanKind)
+{
+  int16 ymin, ymax, xmin, xmax;
+  register int16 **yBase, **xBase;                                                                                        /*<9>*/
+  register int16 scanline, coordOn, coordOff, nIntOn, nIntOff;                            /*<9>*/
+  uint32 * bitmapP, *scanP;
+  int16  * rowPt, longsWide, *pOn, *pOff, *pOff2;
+  int16 index, incY, incX;
+  int   upper, lower;
+
+  scanKind &= STUBCONTROL;
+  ymin = bbox->bounds.yMin;
+  ymax = bbox->bounds.yMax - 1;
+  xmin = bbox->bounds.xMin;
+  xmax = bbox->bounds.xMax - 1;
+  xBase = bbox->xBase;
+  yBase = bbox->yBase;
+  longsWide = bbox->wide >> 5;
+  if (longsWide == 1) 
+    bitmapP = bbox->bitMap + bbox->high - 1;
+  else 
+    bitmapP = bbox->bitMap + longsWide * (bbox->high - 1);
+
+/* First do Y scanlines
+*/
+  scanP = bitmapP;
+  incY = bbox->nYchanges + 2;
+  incX = bbox->nXchanges + 2;
+  rowPt = * (yBase + ymin);
+  for (scanline = ymin; scanline <= ymax; ++scanline)
+  {
+    nIntOn = *rowPt;
+    nIntOff = * (rowPt + incY - 1);
+    pOn = rowPt + 1;
+    pOff = rowPt + incY - 1 - nIntOff;
+    while (nIntOn--)
+    {
+      coordOn = *pOn++;
+      index = nIntOff;
+      pOff2 = pOff;
+      while (index-- && ((coordOff = *pOff2++) < coordOn))
+            ;
+
+      if (coordOn == coordOff)  /* This segment was crossed twice  */
+      {
+            if (scanKind)
+            {
+                upper = nUpperXings (yBase, xBase, scanline, coordOn, incY - 2, incX - 2,  xmin, xmax + 1, ymax);
+                lower = nLowerXings (yBase, xBase, scanline, coordOn, incY - 2, incX - 2,  xmin, xmax + 1, ymin);
+                if (upper < 2 || lower < 2) 
+                    continue;
+            }
+            if (coordOn > xmax) 
+                invpixOn (xmax - xmin, longsWide, scanP);
+            else if (coordOn == xmin) 
+                invpixOn (0, longsWide, scanP);
+            else 
+                invpixSegY (coordOn - xmin - 1, longsWide, scanP);
+      }
+    }
+    rowPt += incY;
+    scanP -= longsWide;
+  }
+/* Next do X scanlines */
+  rowPt = * (xBase + xmin);
+  for (scanline = xmin ; scanline <= xmax; ++scanline)
+  {
+    nIntOn = *rowPt;
+    nIntOff = * (rowPt + incX - 1);
+    pOn = rowPt + 1;                              
+    pOff = rowPt + incX - 1 - nIntOff;
+    while (nIntOn--)
+    {
+      coordOn = *pOn++;
+      index = nIntOff;
+      pOff2 = pOff;
+      while (index-- && ((coordOff = *pOff2++) < coordOn))
+            ;
+      if (coordOn == coordOff)
+      {
+            if (scanKind)
+            {
+                upper = nUpperXings (xBase, yBase, scanline, coordOn, incX - 2, incY - 2, ymin, ymax + 1, xmax);
+                lower = nLowerXings (xBase, yBase, scanline, coordOn, incX - 2, incY - 2,  ymin, ymax + 1, xmin);
+                if (upper < 2 || lower < 2) 
+                    continue;
+            }
+            if (coordOn > ymax) 
+                invpixOn (scanline - xmin, longsWide, bitmapP - longsWide * (ymax - ymin));
+            else if (coordOn == ymin) 
+                invpixOn (scanline - xmin, longsWide, bitmapP);
+            else 
+                invpixSegX (scanline - xmin, longsWide, bitmapP - longsWide * (coordOn - ymin - 1));
+      }
+    }
+    rowPt += incX;
+  }
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*bbox` | `sc_BitMapData` | `sc_BitMapData` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `scanKind` | `int32` | `int32` — passed as argument 2 of `sc_orSomeBits()` at line 1453; passed as argument 1 of `if()` at line 1498; passed as argument 1 of `if()` at line 1533; tested by the condition at line 1498. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- Modifies module-level state: `xBase`, `yBase`, `incY`, `incX`.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+- **Inferred** thread/interrupt safety: the routine writes module-level state without any locking call, so concurrent or re-entrant use would race. Windows 3.1 is cooperatively multitasked, which normally makes this safe; this is a property of the platform, not of the code.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L377) | 377 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:377
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 377
+
+  if (scanKind)
+    sc_orSomeBits (bbox, scanKind);
+
+  return NO_ERR;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| index _(outside the documented scope of this build)_ | address taken | 1491 | possible |
+| [nUpperXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nupperxings-5e8242/) | direct call | 1500 | confirmed |
+| [nLowerXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nlowerxings-2045b6/) | direct call | 1501 | confirmed |
+| [invpixOn](/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixon-65f6ad/) | direct call | 1506 | confirmed |
+| [invpixOn](/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixon-65f6ad/) | direct call | 1508 | confirmed |
+| [invpixSegY](/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixsegy-8729a6/) | direct call | 1510 | confirmed |
+| index _(outside the documented scope of this build)_ | address taken | 1527 | possible |
+| [nUpperXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nupperxings-5e8242/) | direct call | 1535 | confirmed |
+| [nLowerXings](/WIN31-docs/ref/win31-core-gdi-truetype-src/nlowerxings-2045b6/) | direct call | 1536 | confirmed |
+| [invpixOn](/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixon-65f6ad/) | direct call | 1541 | confirmed |
+| [invpixOn](/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixon-65f6ad/) | direct call | 1543 | confirmed |
+| [invpixSegX](/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixsegx-97b71c/) | direct call | 1545 | confirmed |
+
+## Related
+
+- [Everything in SC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) — the file page lists all 22 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) — line 161
+- [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) — line 620
+- [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) — line 662
+- [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) — line 679
+- [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) — line 770
+- [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) — line 1179
+- [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) — line 1206
+- [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) — line 1233
+- [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) — line 1260
+- [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) — line 1287
+- [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) — line 1322
+- [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) — line 1357
+- …and 9 more symbols in the same file.

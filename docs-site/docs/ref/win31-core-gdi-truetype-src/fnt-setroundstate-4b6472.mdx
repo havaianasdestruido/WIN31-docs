@@ -1,0 +1,249 @@
+---
+title: "fnt_SetRoundState() · FNT.C"
+description: "fnt_SetRoundState (PRIVATE void fnt_SetRoundState ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 2246-2276. These functions just set a field of the graphics"
+keywords: ["fnt_SetRoundState", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-setroundstate-4b6472"
+sidebar_label: "fnt_SetRoundState"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_SetRoundState() · FNT.C\", \"description\": \"fnt_SetRoundState (PRIVATE void fnt_SetRoundState ()) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 2246-2276. These functions just set a field of the graphics\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setroundstate-4b6472\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_SetRoundState\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_SetRoundState\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-setroundstate-4b6472\"}]}]}'}} />
+</Head>
+
+# fnt_SetRoundState
+
+These functions just set a field of the graphics state They pop no arguments
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L2246) |
+| Lines | 2246–2276 (31 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:257 |
+
+## Signature
+
+```c
+PRIVATE void fnt_SetRoundState ()
+```
+
+
+## Full definition
+
+```c
+  PRIVATE void fnt_SetRoundState ()
+  {
+    register FntRoundFunc *rndFunc = &LocalGS.globalGS->localParBlock.RoundValue;
+
+    switch (LocalGS.opCode)
+    {
+    case RTG_CODE:  
+      *rndFunc = fnt_RoundToGrid; 
+      break;
+    case RTHG_CODE: 
+      *rndFunc = fnt_RoundToHalfGrid; 
+      break;
+    case RTDG_CODE: 
+      *rndFunc = fnt_RoundToDoubleGrid; 
+      break;
+    case ROFF_CODE: 
+      *rndFunc = fnt_RoundOff; 
+      break;
+    case RDTG_CODE: 
+      *rndFunc = fnt_RoundDownToGrid; 
+      break;
+    case RUTG_CODE: 
+      *rndFunc = fnt_RoundUpToGrid; 
+      break;
+#ifdef DEBUG
+    default:
+      Debugger ();
+      break;
+#endif
+    }
+  }
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+9 references found: 0 confirmed, 9 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L389) | 389 | address taken | possible |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L393) | 393 | address taken | possible |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L407) | 407 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L528) | 528 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L529) | 529 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L570) | 570 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L639) | 639 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L641) | 641 | address taken | possible |
+| [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L642) | 642 | address taken | possible |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:389
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 389
+  fnt_SFVTL, fnt_SFVTL, fnt_WPV, fnt_WFV, fnt_RPV, fnt_RFV, fnt_SFVTPV, fnt_ISECT,
+  fnt_SetLocalGraphicState, fnt_SetLocalGraphicState, fnt_SetLocalGraphicState, fnt_SetElementPtr, fnt_SetElementPtr, fnt_SetElementPtr, fnt_SetElementPtr, fnt_SetLocalGraphicState,
+  fnt_SetRoundState, fnt_SetRoundState, fnt_LMD, fnt_ELSE, fnt_JMPR, fnt_LWTCI, fnt_LSWCI, fnt_LSW,
+  fnt_DUP, fnt_SetLocalGraphicState, fnt_CLEAR, fnt_SWAP, fnt_DEPTH, fnt_CINDEX, fnt_MINDEX, fnt_ALIGNPTS,
+  fnt_RAW, fnt_UTP, fnt_LOOPCALL, fnt_CALL, fnt_FDEF, fnt_IllegalInstruction, fnt_MDAP, fnt_MDAP,
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:393
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 393
+  fnt_RAW, fnt_UTP, fnt_LOOPCALL, fnt_CALL, fnt_FDEF, fnt_IllegalInstruction, fnt_MDAP, fnt_MDAP,
+  fnt_IUP, fnt_IUP, fnt_SHP, fnt_SHP, fnt_SHC, fnt_SHC, fnt_SHE, fnt_SHE,
+  fnt_SHPIX, fnt_IP, fnt_MSIRP, fnt_MSIRP, fnt_ALIGNRP, fnt_SetRoundState, fnt_MIAP, fnt_MIAP,
+  fnt_NPUSHB, fnt_NPUSHW, fnt_WS, fnt_RS, fnt_WCVT, fnt_RCVT, fnt_RC, fnt_RC,
+  fnt_WC, fnt_MD, fnt_MD, fnt_MPPEM, fnt_MPS, fnt_FLIPON, fnt_FLIPOFF, fnt_DEBUG,
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:407
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 407
+  fnt_ROUND, fnt_ROUND, fnt_ROUND, fnt_ROUND, fnt_NROUND, fnt_NROUND, fnt_NROUND, fnt_NROUND,
+  fnt_WCVTFOD, fnt_DELTAP2, fnt_DELTAP3, fnt_DELTAC1, fnt_DELTAC2, fnt_DELTAC3, fnt_SROUND, fnt_S45ROUND,
+  fnt_JROT, fnt_JROF, fnt_SetRoundState, fnt_IllegalInstruction, fnt_SetRoundState, fnt_SetRoundState, fnt_SANGW, fnt_AA,
+
+  fnt_FLIPPT, fnt_FLIPRGON, fnt_FLIPRGOFF, fnt_IDefPatch, fnt_IDefPatch, fnt_SCANCTRL, fnt_SDPVTL, fnt_SDPVTL,
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:528
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 528
+        *function++ = fnt_SetElementPtr;                        /* fnt_SCES; */
+        *function++ = fnt_SetLocalGraphicState;         /* fnt_LLOOP; */
+        *function++ = fnt_SetRoundState;                        /* fnt_RTG; */
+        *function++ = fnt_SetRoundState;                        /* fnt_RTHG; */
+        *function++ = fnt_LMD;                                          /* fnt_LMD; */
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:529
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 529
+        *function++ = fnt_SetLocalGraphicState;         /* fnt_LLOOP; */
+        *function++ = fnt_SetRoundState;                        /* fnt_RTG; */
+        *function++ = fnt_SetRoundState;                        /* fnt_RTHG; */
+        *function++ = fnt_LMD;                                          /* fnt_LMD; */
+        *function++ = fnt_ELSE;                                         /* used to be fnt_RLSB */
+```
+
+
+### Use 6: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:570
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 570
+        *function++ = fnt_MSIRP;
+        *function++ = fnt_ALIGNRP;
+        *function++ = fnt_SetRoundState;        /* fnt_RTDG; */
+        *function++ = fnt_MIAP;
+        *function++ = fnt_MIAP;
+```
+
+
+### Use 7: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:639
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 639
+        *function++ = fnt_JROT;
+        *function++ = fnt_JROF;
+        *function++ = fnt_SetRoundState;        /* fnt_ROFF; */
+        *function++ = fnt_IllegalInstruction;/* 0x7b reserved for data compression */
+        *function++ = fnt_SetRoundState;        /* fnt_RUTG; */
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:641
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 641
+        *function++ = fnt_SetRoundState;        /* fnt_ROFF; */
+        *function++ = fnt_IllegalInstruction;/* 0x7b reserved for data compression */
+        *function++ = fnt_SetRoundState;        /* fnt_RUTG; */
+        *function++ = fnt_SetRoundState;        /* fnt_RDTG; */
+        *function++ = fnt_SANGW;
+```
+
+
+### Use 9: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:642
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 642
+        *function++ = fnt_IllegalInstruction;/* 0x7b reserved for data compression */
+        *function++ = fnt_SetRoundState;        /* fnt_RUTG; */
+        *function++ = fnt_SetRoundState;        /* fnt_RDTG; */
+        *function++ = fnt_SANGW;
+        *function++ = fnt_AA;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [fnt_RoundToGrid](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundtogrid-cc4a81/) | address taken | 2253 | possible |
+| [fnt_RoundToHalfGrid](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundtohalfgrid-801450/) | address taken | 2256 | possible |
+| [fnt_RoundToDoubleGrid](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundtodoublegrid-cf1d9a/) | address taken | 2259 | possible |
+| [fnt_RoundOff](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-roundoff-8f57eb/) | address taken | 2262 | possible |
+| [fnt_RoundDownToGrid](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rounddowntogrid-73dca0/) | address taken | 2265 | possible |
+| [fnt_RoundUpToGrid](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-rounduptogrid-e02f8d/) | address taken | 2268 | possible |
+| [Debugger](/WIN31-docs/ref/win31-core-gdi-truetype-src/debugger-4be5e5/) | direct call | 2272 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

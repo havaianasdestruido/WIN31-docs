@@ -1,0 +1,155 @@
+---
+title: "fsg_GridFit() · FSGLUE.C"
+description: "fsg_GridFit (int fsg_GridFit (register fsg_SplineKey*key, void…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 1215-1253."
+keywords: ["fsg_GridFit", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-gridfit-04f8df"
+sidebar_label: "fsg_GridFit"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_GridFit() · FSGLUE.C\", \"description\": \"fsg_GridFit (int fsg_GridFit (register fsg_SplineKey*key, void…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 1215-1253.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-gridfit-04f8df\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_GridFit\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_GridFit\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-gridfit-04f8df\"}]}]}'}} />
+</Head>
+
+# fsg_GridFit
+
+`fsg_GridFit` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C`, lines 1215-1253. It calls `GLOBALGSTATE`, `fsg_SetUpElement`, `fsg_InitLocalT`, `sfnt_ReadSFNT` and 1 more (6 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L1215) |
+| Lines | 1215–1253 (39 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H:286 |
+
+## Signature
+
+```c
+int fsg_GridFit (register fsg_SplineKey*key, voidFunc traceFunc, boolean useHints)
+```
+
+
+## Full definition
+
+```c
+int     fsg_GridFit (register fsg_SplineKey*key, voidFunc traceFunc, boolean useHints)
+{
+  int	result;
+  unsigned elementCount;
+  fnt_GlobalGraphicStateType * globalGS = GLOBALGSTATE (key);
+
+  fsg_SetUpElement (key, TWILIGHTZONE);/* TWILIGHT ZONE ELEMENT */
+
+  elementCount = GLYPHELEMENT;
+
+  key->weGotComponents = false;
+  key->compFlags = NON_OVERLAPPING;
+        /*
+	 *  3 jan 92 DNW added from the apple code of dec 1990
+         */
+    key->useMyMetrics = false;
+
+/* This also calls fsg_InnerGridFit () .*/
+  if (globalGS->localParBlock.instructControl & NOGRIDFITFLAG) 
+    useHints = false;
+  key->localTIsIdentity = true;
+  fsg_InitLocalT (key);
+
+/* Always start with default scanControl, since it is NOT reset between 
+ * composite elements.  (11/10/91 -- lenox)
+ */
+  globalGS->localParBlock.scanControl = globalGS->defaultParBlock.scanControl;
+
+  if ((result = sfnt_ReadSFNT (key, &elementCount, key->glyphIndex, useHints, traceFunc)) == NO_ERR)
+  {
+    key->elementInfoRec.interpreterElements[GLYPHELEMENT].nc = key->totalContours;
+
+    if (key->weGotComponents)
+      fsg_SetUpElement (key, GLYPHELEMENT); /* Set it up again so we can transform */
+    if (key->imageState & (ROTATED|DEGREE90))
+      fsg_PostTransformGlyph (key, &key->currentTMatrix);
+  }
+  return result;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — passed as argument 1 of `fsg_GridFit()` at line 1215. |
+| 2 | `traceFunc` | `voidFunc` | `voidFunc` — passed as argument 2 of `fsg_GridFit()` at line 1215; passed as argument 5 of `sfnt_ReadSFNT()` at line 1243. |
+| 3 | `useHints` | `boolean` | `boolean` — passed as argument 3 of `fsg_GridFit()` at line 1215; passed as argument 4 of `sfnt_ReadSFNT()` at line 1243; assigned a new value at line 1234. |
+
+### Returns
+
+Returns at 1 point: `result`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs__Contour](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-contour-2db327/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L572) | 572 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:572
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 572
+  }
+
+  if (error = fsg_GridFit (key, inputPtr->param.gridfit.traceFunc, useHints)) 	/* THE CALL */
+    return error;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [GLOBALGSTATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-globalgstate-3c2c40/) | macro expansion | 1219 | confirmed |
+| [fsg_SetUpElement](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setupelement-490544/) | direct call | 1221 | confirmed |
+| [fsg_InitLocalT](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initlocalt-d645f8/) | direct call | 1236 | confirmed |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | direct call | 1243 | confirmed |
+| [fsg_SetUpElement](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setupelement-490544/) | direct call | 1248 | confirmed |
+| [fsg_PostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-posttransformglyph-526d2b/) | direct call | 1250 | confirmed |
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 34 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) — line 312
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- …and 21 more symbols in the same file.

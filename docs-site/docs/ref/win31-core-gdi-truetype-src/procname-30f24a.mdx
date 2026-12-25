@@ -1,0 +1,150 @@
+---
+title: "ProcName() · THUNK16.ASM (THUNK16 2)"
+description: "ProcName (ProcName proc attrib) in WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM, lines 70-130. `ProcName` is a file-local assembly procedure defined in"
+keywords: ["ProcName", "WIN31/CORE/GDI/TRUETYPE/SRC", "x86 assembly (16-bit MASM)", "assembly procedure", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/procname-30f24a"
+sidebar_label: "ProcName"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"ProcName() · THUNK16.ASM (THUNK16 2)\", \"description\": \"ProcName (ProcName proc attrib) in WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM, lines 70-130. `ProcName` is a file-local assembly procedure defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-30f24a\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"x86 assembly (16-bit MASM)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"ProcName\", \"codeSampleType\": \"assembly procedure\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"ProcName\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-30f24a\"}]}]}'}} />
+</Head>
+
+# ProcName
+
+`ProcName` is a  file-local assembly procedure defined in `WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM`, lines 70-130. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | x86 assembly (16-bit MASM) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/THUNK16.ASM#L70) |
+| Lines | 70–130 (61 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | assembly procedure |
+| Linkage | local |
+| Build conditions | compiled unconditionally |
+| Parsed by | asm |
+
+## Signature
+
+```nasm
+ProcName proc attrib
+```
+
+
+## Full definition
+
+```nasm
+            ProcName proc attrib
+            endm
+
+endif
+
+extrn       @fs_malloc          :far
+
+extrn       FdEnable16          :far
+extrn       FdLoadFontFile16    :far
+extrn       FdUnloadFontFile16  :far
+extrn       FdQueryFaces16      :far
+extrn       FdQueryMetrics16    :far
+extrn       FdOpenFontContext16 :far
+extrn       FdSetFontContext16  :far
+extrn	    FdCloseFontContext16:far
+extrn       FdQueryCharAttr16   :far
+extrn	    FdQueryFaceAttr16	:far
+extrn	    Em2FontHeight16	:far
+
+extrn       FixDiv16:far
+extrn       FixMul16:far
+extrn       FixMulDiv16:far
+extrn       FixDiv32:near
+extrn       FixMul32:near
+extrn       FixMulDiv32:near
+extrn       FracMul16:far
+extrn       FracDiv16:far
+extrn       FracSqrt16:far
+extrn       FracMul32:near
+extrn       FracDiv32:near
+extrn       FracSqrt32:near
+;extrn       FixDiv_Int32:near
+;extrn       FixMul_Int32:near
+;extrn       FixMulDiv_Int32:near
+
+
+;-------------------------------Macro-----------------------------------;
+; MkFdProc								;
+;									;
+; Generate an Fd exported entry point for a thunks.			;
+;									;
+; Generate the function label and set up the register for the		;
+; "call gate" simulation						;
+;									;
+;									;
+; Entry:								;
+;	FdFunc	Exported function					;
+;	n	Indices of this function in the dispatch table		;
+;	argc	argument count in words 				;
+;									;
+; Call: 								;
+;	CallFD								;
+;									;
+; History:								;
+;	Monday Nov 30, 1989  -by-    Jean-Francois Peyroux [jeanp]	;
+; Wrote it.								;
+;-----------------------------------------------------------------------;
+
+MkFdProc    macro   FdFunc,n,argc
+
+	    public FdFunc
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The procedure leaves its result in `ax` and returns via `ret`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in THUNK16.ASM](/WIN31-docs/source/win31-core-gdi-truetype-src/thunk16-fd5bf7/) — the file page lists all 10 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [ProcName](/WIN31-docs/ref/win31-core-gdi-truetype-src/procname-74d0d8/) — line 64
+- [FdFunc](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdfunc-0e1f9a/) — line 131
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-4003a4/) — line 249
+- [CallFD](/WIN31-docs/ref/win31-core-gdi-truetype-src/callfd-d62eb8/) — line 292
+- [routine](/WIN31-docs/ref/win31-core-gdi-truetype-src/routine-6a4ac6/) — line 405
+- [FracSqrtFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/fracsqrtfar-d8b4d1/) — line 429
+- [@Thunk16Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/thunk16init-afc35e/) — line 472
+- [@SetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/setpsp-c0f337/) — line 576
+- [@GetPSP](/WIN31-docs/ref/win31-core-gdi-truetype-src/getpsp-21f735/) — line 585

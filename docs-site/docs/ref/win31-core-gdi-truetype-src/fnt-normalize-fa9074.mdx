@@ -1,0 +1,213 @@
+---
+title: "fnt_Normalize() · FNT.C"
+description: "fnt_Normalize (PRIVATE void fnt_Normalize (F26Dot6 x, F26Dot6 y,…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1089-1129. Since x and y are 26.6,"
+keywords: ["fnt_Normalize", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fnt-normalize-fa9074"
+sidebar_label: "fnt_Normalize"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fnt_Normalize() · FNT.C\", \"description\": \"fnt_Normalize (PRIVATE void fnt_Normalize (F26Dot6 x, F26Dot6 y,…) in WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, lines 1089-1129. Since x and y are 26.6,\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-normalize-fa9074\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fnt_Normalize\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fnt_Normalize\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-normalize-fa9074\"}]}]}'}} />
+</Head>
+
+# fnt_Normalize
+
+Since x and y are 26.6, and currently that means they are really 16.6, when treated as Fract, they are 0.[8]22, so shift up to 0.30 for accuracy
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1089) |
+| Lines | 1089–1129 (41 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:216 |
+
+## Signature
+
+```c
+PRIVATE void fnt_Normalize (F26Dot6 x, F26Dot6 y, VECTOR*v)
+```
+
+
+## Full definition
+
+```c
+PRIVATE void fnt_Normalize (F26Dot6 x, F26Dot6 y, VECTOR*v)
+{
+  Fract x1, y1;
+
+  CHECK_RANGE (x, -32768L << 6, 32767L << 6);
+  CHECK_RANGE (y, -32768L << 6, 32767L << 6);
+
+  {
+    int shift;
+    int count;
+    F26Dot6 xx = x;
+    F26Dot6 yy = y;
+
+    if (xx < 0)	
+      xx = -xx;
+    if (yy < 0) 
+      yy = -yy;
+    if (xx < yy) 
+      xx = yy;
+/*
+*      0.5 <= max (x,y) < 1
+*/
+    bitcount(xx, count);
+    shift = 8 * sizeof (Fract) - 2 - count;
+    x1 = (Fract) x << shift;
+    y1 = (Fract) y << shift;
+  }
+  {
+    Fract length;
+    if (length = FracSqrt (FracMul (x1, x1) + FracMul (y1, y1)))
+    {
+      v->x = FIXROUND (FracDiv(x1, length));
+      v->y = FIXROUND (FracDiv(y1, length));
+    }
+    else
+    {
+      v->x = ONEVECTOR;
+      v->y = 0;
+    }
+  }
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `x` | `F26Dot6` | `F26Dot6` — passed as argument 1 of `fnt_Normalize()` at line 1089; passed as argument 1 of `CHECK_RANGE()` at line 1093; passed as argument 1 of `max()` at line 1109; returned to the caller (line 1099). |
+| 2 | `y` | `F26Dot6` | `F26Dot6` — passed as argument 2 of `fnt_Normalize()` at line 1089; passed as argument 1 of `CHECK_RANGE()` at line 1094; passed as argument 2 of `max()` at line 1109; returned to the caller (line 1100). |
+| 3 | `*v` | `VECTOR` | `VECTOR` — passed as argument 3 of `fnt_Normalize()` at line 1089. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+5 references found: 5 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fnt_SPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-spvtl-73f2b7/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1887) | 1887 | direct call | confirmed |
+| [fnt_SDPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sdpvtl-1004a2/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1916) | 1916 | direct call | confirmed |
+| [fnt_SDPVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sdpvtl-1004a2/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1919) | 1919 | direct call | confirmed |
+| [fnt_SFVTL](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-sfvtl-2d913d/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L1952) | 1952 | direct call | confirmed |
+| [fnt_AA](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-aa-3c773f/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C#L3254) | 3254 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1887
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1887
+    CHECK_POINT (LocalGS.CE1, arg1);
+
+    fnt_Normalize (LocalGS.CE1->x[arg1] - LocalGS.CE2->x[arg2], LocalGS.CE1->y[arg1] - LocalGS.CE2->y[arg2], &LocalGS.proj);
+    if (BIT0 (LocalGS.opCode))
+    {
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1916
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1916
+
+/* Do the current domain */
+    fnt_Normalize (LocalGS.CE1->x[arg1] - LocalGS.CE2->x[arg2], LocalGS.CE1->y[arg1] - LocalGS.CE2->y[arg2], &LocalGS.proj);
+
+/* Do the old domain */
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1919
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1919
+
+/* Do the old domain */
+    fnt_Normalize (LocalGS.CE1->ox[arg1] - LocalGS.CE2->ox[arg2], LocalGS.CE1->oy[arg1] - LocalGS.CE2->oy[arg2], &LocalGS.oldProj);
+
+    if (BIT0 (LocalGS.opCode))
+```
+
+
+### Use 4: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:1952
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 1952
+    CHECK_POINT (LocalGS.CE1, arg1);
+
+    fnt_Normalize (LocalGS.CE1->x[arg1] - LocalGS.CE2->x[arg2], LocalGS.CE1->y[arg1] - LocalGS.CE2->y[arg2], &LocalGS.free);
+    if (BIT0 (LocalGS.opCode))
+    {
+```
+
+
+### Use 5: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C:3254
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FNT.C, line 3254
+    {
+      VECTOR v;
+      fnt_Normalize (-dy, dx, &v);
+      tpvx = v.x;
+      tpvy = v.y;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [CHECK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-range-06b28e/) | macro expansion | 1093 | confirmed |
+| [CHECK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-range-06b28e/) | macro expansion | 1094 | confirmed |
+| [bitcount](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-bitcount-fcbdcc/) | macro expansion | 1111 | confirmed |
+| [FracMul](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1118 | confirmed |
+| [FracSqrt](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1118 | confirmed |
+| [FIXROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fixround-d16ab0/) | macro expansion | 1120 | confirmed |
+| [FracDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1120 | confirmed |
+| [FIXROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fixround-d16ab0/) | macro expansion | 1121 | confirmed |
+| [FracDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 1121 | confirmed |
+
+## Related
+
+- [Everything in FNT.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fnt-3b258d/) — the file page lists all 163 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fnt_DefaultJumpTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-defaultjumptable-b852ad/) — line 497
+- [fnt_Init](/WIN31-docs/ref/win31-core-gdi-truetype-src/fnt-init-6f8bad/) — line 693
+- [Range](/WIN31-docs/ref/win31-core-gdi-truetype-src/range-a2c10b/) — line 789
+- [CK_RANGE_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-nil-6b1235/) — line 799
+- [CK_RANGE](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-range-46a808/) — line 800
+- [CK_ASSERTION_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-nil-6bec48/) — line 809
+- [CK_ASSERTION](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-assertion-9bd7ae/) — line 810
+- [CK_CVT_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-nil-a200f5/) — line 820
+- [CK_CVT](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-cvt-c75e06/) — line 821
+- [CK_FDEF_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-nil-31aa4e/) — line 827
+- [CK_FDEF](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-fdef-91bc91/) — line 828
+- [CK_PROGRAM_NIL](/WIN31-docs/ref/win31-core-gdi-truetype-src/ck-program-nil-dd1717/) — line 834
+- …and 150 more symbols in the same file.

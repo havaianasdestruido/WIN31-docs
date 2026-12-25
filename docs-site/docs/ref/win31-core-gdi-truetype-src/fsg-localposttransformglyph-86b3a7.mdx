@@ -1,0 +1,130 @@
+---
+title: "fsg_LocalPostTransformGl… (ROTATE 2)"
+description: "fsg_LocalPostTransformGlyph (void FAR fsg_LocalPostTransformGlyph (register fs…) in WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, lines 121-155."
+keywords: ["fsg_LocalPostTransformGlyph", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-86b3a7"
+sidebar_label: "fsg_LocalPostTransformGlyph"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_LocalPostTransformGl… (ROTATE 2)\", \"description\": \"fsg_LocalPostTransformGlyph (void FAR fsg_LocalPostTransformGlyph (register fs…) in WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, lines 121-155.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-86b3a7\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_LocalPostTransformGlyph\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_LocalPostTransformGlyph\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-86b3a7\"}]}]}'}} />
+</Head>
+
+# fsg_LocalPostTransformGlyph
+
+fsg_LocalPostTransformGlyph &lt;3&gt; (1) Inverts the stretch from the CTM (2) Applies the local transformation passed in in the trans parameter (3) Applies the global stretch from the root CTM (4) Restores
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L121) |
+| Lines | 121–155 (35 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | #if 0 |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+void FAR fsg_LocalPostTransformGlyph (register fsg_SplineKey *key, transMatrix *trans)
+```
+
+
+## Full definition
+
+```c
+void FAR fsg_LocalPostTransformGlyph (register fsg_SplineKey *key, transMatrix *trans)
+{
+  register int16      numPts, count;
+  register Fixed      xScale = trans->transform[0][0], yScale = trans->transform[1][1];
+  register F26Dot6*  x;
+  register F26Dot6*  y;
+  fnt_ElementType *    elementPtr = & (key->elementInfoRec.interpreterElements[key->elementNumber]);
+
+  numPts = count = NUMBEROFPOINTS (elementPtr);
+
+  x = elementPtr->x;
+  y = elementPtr->y;
+
+  if (xScale == 0L || yScale == 0L)
+  {
+    register F26Dot6 zero = 0;
+    LOOPDOWN (numPts)
+    *x++ = *y++ = zero;
+  }
+  else
+  {
+    LOOPDOWN (numPts)
+    {
+      *x = (F26Dot6) FixDiv (*x, xScale);
+      *y = (F26Dot6) FixDiv (*y, yScale);
+      fsg_Dot6XYMul (x++, y++, trans);
+    }
+  }
+
+  fsg_CopyElementBackwards (& (key->elementInfoRec.interpreterElements[GLYPHELEMENT]));
+  x = elementPtr->oox;
+  y = elementPtr->ooy;
+  LOOPDOWN (count)
+    fsg_Dot6XYMul (x++, y++, trans);
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*trans` | `transMatrix` | `transMatrix` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- Compiled only under: `#if 0`.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [NUMBEROFPOINTS](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-numberofpoints-6379e2/) | macro expansion | 129 | confirmed |
+| [LOOPDOWN](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-loopdown-112a91/) | macro expansion | 137 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 144 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 145 | confirmed |
+| [fsg_Dot6XYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-dot6xymul-68161b/) | direct call | 146 | confirmed |
+| [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) | direct call | 150 | confirmed |
+
+## Related
+
+- [Everything in ROTATE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/rotate-1e77b5/) — the file page lists all 5 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-posttransformglyph-526d2b/) — line 25
+- [fsg_IntelMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-intelmul-da6ff6/) — line 32
+- [fsg_Dot6XYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-dot6xymul-68161b/) — line 63
+- [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-417d35/) — line 100

@@ -1,0 +1,109 @@
+---
+title: "fsg_PostTransformGlyph() · ROTATE.C"
+description: "fsg_PostTransformGlyph (void FAR fsg_PostTransformGlyph (register fsg_Spl…) in WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, lines 25-30."
+keywords: ["fsg_PostTransformGlyph", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-posttransformglyph-526d2b"
+sidebar_label: "fsg_PostTransformGlyph"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_PostTransformGlyph() · ROTATE.C\", \"description\": \"fsg_PostTransformGlyph (void FAR fsg_PostTransformGlyph (register fsg_Spl…) in WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C, lines 25-30.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-posttransformglyph-526d2b\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_PostTransformGlyph\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_PostTransformGlyph\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-posttransformglyph-526d2b\"}]}]}'}} />
+</Head>
+
+# fsg_PostTransformGlyph
+
+fsg_PostTransformGlyph &lt;3&gt;
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/ROTATE.C#L25) |
+| Lines | 25–30 (6 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:174 |
+
+## Signature
+
+```c
+void FAR fsg_PostTransformGlyph (register fsg_SplineKey *key, transMatrix *trans)
+```
+
+
+## Full definition
+
+```c
+void FAR fsg_PostTransformGlyph (register fsg_SplineKey *key, transMatrix *trans)
+{
+  fnt_ElementType * elementPtr = & (key->elementInfoRec.interpreterElements[key->elementNumber]);
+
+  fsg_IntelMul (NUMBEROFPOINTS (elementPtr), elementPtr->x, elementPtr->y, trans, key->metricScalarX, key->metricScalarY);
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*trans` | `transMatrix` | `transMatrix` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fsg_GridFit](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-gridfit-04f8df/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L1250) | 1250 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C:1250
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, line 1250
+      fsg_SetUpElement (key, GLYPHELEMENT); /* Set it up again so we can transform */
+    if (key->imageState & (ROTATED|DEGREE90))
+      fsg_PostTransformGlyph (key, &key->currentTMatrix);
+  }
+  return result;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [NUMBEROFPOINTS](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-numberofpoints-6379e2/) | macro expansion | 29 | confirmed |
+| [fsg_IntelMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-intelmul-da6ff6/) | direct call | 29 | confirmed |
+
+## Related
+
+- [Everything in ROTATE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/rotate-1e77b5/) — the file page lists all 5 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_IntelMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-intelmul-da6ff6/) — line 32
+- [fsg_Dot6XYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-dot6xymul-68161b/) — line 63
+- [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-417d35/) — line 100
+- [fsg_LocalPostTransformGlyph](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-localposttransformglyph-86b3a7/) — line 121

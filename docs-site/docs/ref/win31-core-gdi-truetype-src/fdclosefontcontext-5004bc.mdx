@@ -1,0 +1,211 @@
+---
+title: "FdCloseFontContext() · FD_HFC.C"
+description: "FdCloseFontContext (LONG FDENTRY FdCloseFontContext (HFC hfc)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 319-337. LONG FDENTRY FdCloseFontContext (HFC"
+keywords: ["FdCloseFontContext", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc"
+sidebar_label: "FdCloseFontContext"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"FdCloseFontContext() · FD_HFC.C\", \"description\": \"FdCloseFontContext (LONG FDENTRY FdCloseFontContext (HFC hfc)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 319-337. LONG FDENTRY FdCloseFontContext (HFC\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"FdCloseFontContext\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"FdCloseFontContext\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc\"}]}]}'}} />
+</Head>
+
+# FdCloseFontContext
+
+LONG FDENTRY FdCloseFontContext (HFC hfc) Closes, i.e.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L319) |
+| Lines | 319–337 (19 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H:202, WIN31/CORE/INC/WIFE.H:468 |
+
+## Signature
+
+```c
+LONG FDENTRY FdCloseFontContext (HFC hfc)
+```
+
+
+## Full definition
+
+```c
+LONG FDENTRY FdCloseFontContext (HFC hfc)
+{
+  PFC	  pfc = MAKE_PFC (hfc);
+
+  CHECK_HFC (hfc);
+
+  if (!pfc)
+    return ERROR;
+
+    // close this instance of the Font Scaller (optional call)
+//fs_CloseFonts (&pfc->fgi, &pfc->fgo);
+
+    // Deallocate the resources consumed
+  fs_free (pfc->fgi.memoryBases [3]);
+
+    // Deallocate at the same time memoryBases [0..2]
+  fs_free (pfc);
+  return OK;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `hfc` | `HFC` | `HFC` — passed as argument 1 of `FdCloseFontContext()` at line 319; passed as argument 1 of `MAKE_PFC()` at line 321; passed as argument 1 of `CHECK_HFC()` at line 323. |
+
+### Returns
+
+Documented return: success or failure. Quoted from the source comment block. Returns at 2 points: `ERROR`, `OK`.
+
+### Side effects
+
+- Calls deallocation routines: `fs_free`.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+- History recorded in the source comment block: Fri Dec 08 11:28:35 1989 -by- Jean-Francois Peyroux [jeanp] Wrote it.
+
+## Used by
+
+8 references found: 8 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| — (file level) | [WIN31/CORE/GDI/DELFONT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/DELFONT.ASM) | 0 | external declaration | confirmed |
+| RemoveEngineFontResource _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/DELFONT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/DELFONT.ASM#L135) | 135 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM) | 0 | external declaration | confirmed |
+| IGetGlyphOutline _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L851) | 851 | assembly call | confirmed |
+| LoadScalableFontFile _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG2.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG2.ASM#L2801) | 2801 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM) | 0 | external declaration | confirmed |
+| SetFontContext _(outside the documented scope of this build)_ | [WIN31/CORE/GDI/FONTENG4.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/FONTENG4.ASM#L1372) | 1372 | assembly call | confirmed |
+| — (file level) | [WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM) | 0 | external declaration | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/DELFONT.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/DELFONT.ASM, line 0
+	title	Font Deletion
+	%out	Font Deletion
+```
+
+
+### Use 2: WIN31/CORE/GDI/DELFONT.ASM:135
+
+```nasm
+; File: WIN31/CORE/GDI/DELFONT.ASM, line 135
+	mov	hFontContext.hi, ax	;well
+	mov	wFontIndex, -1
+	cCall	FdCloseFontContext	;first close font context for this file
+	cCall	FdUnloadFontFile	;unload this font file
+	cCall	GDIDeleteAtom		;free file name atom
+```
+
+
+### Use 3: WIN31/CORE/GDI/FONTENG2.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 0
+title	Font Engine Top Level Module--exported functions/entry points
+if1
+```
+
+
+### Use 4: WIN31/CORE/GDI/FONTENG2.ASM:851
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 851
+	cCall	lpfnOpenFontContext
+else
+	cCall	FdCloseFontContext, <hFontContext>
+	cCall	FdOpenFontContext
+endif
+```
+
+
+### Use 5: WIN31/CORE/GDI/FONTENG2.ASM:2801
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG2.ASM, line 2801
+	or	ax, bx
+	jz	@f
+	cCall	FdCloseFontContext, <bx, dx>
+	mov	hFontContext.lo, 0	;reset font context
+	mov	hFontContext.hi, 0
+```
+
+
+### Use 6: WIN31/CORE/GDI/FONTENG4.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 0
+title   Font Engine Top Level Module--Fixed segment stuff
+if1
+```
+
+
+### Use 7: WIN31/CORE/GDI/FONTENG4.ASM:1372
+
+```nasm
+; File: WIN31/CORE/GDI/FONTENG4.ASM, line 1372
+	cCall	lpfnCloseFontContext, <dx, ax>
+else
+	cCall	FdCloseFontContext, <dx, ax>
+endif
+```
+
+
+### Use 8: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM:0
+
+```nasm
+; File: WIN31/CORE/GDI/TRUETYPE/SRC/FDINIT.ASM, line 0
+	page	,132
+;------------------------------Module-Header--------------------------------;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [MAKE_PFC](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-make-pfc-b8f7f2/) | macro expansion | 321 | confirmed |
+| [CHECK_HFC](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-check-hfc-448f0a/) | macro expansion | 323 | confirmed |
+| fs_free _(outside the documented scope of this build)_ | direct call | 332 | confirmed |
+| fs_free _(outside the documented scope of this build)_ | direct call | 335 | confirmed |
+
+## Related
+
+- [Everything in FD_HFC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) — line 91
+- [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) — line 123
+- [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) — line 179
+- [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) — line 392
+- [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) — line 532
+- [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) — line 691
+- [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) — line 765
+- [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) — line 801
+- [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) — line 865
+- [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) — line 952
+- [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) — line 958
+- [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) — line 997
+- …and 1 more symbols in the same file.

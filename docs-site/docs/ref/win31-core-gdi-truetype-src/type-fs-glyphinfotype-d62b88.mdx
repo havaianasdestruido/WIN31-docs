@@ -1,0 +1,102 @@
+---
+title: "fs_GlyphInfoType() · FSCALER.H"
+description: "fs_GlyphInfoType (typedef struct { int memorySizes[MEMORYFRAGMENTS]…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.H, lines 98-119."
+keywords: ["fs_GlyphInfoType", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "type alias", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/type-fs-glyphinfotype-d62b88"
+sidebar_label: "fs_GlyphInfoType"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fs_GlyphInfoType() · FSCALER.H\", \"description\": \"fs_GlyphInfoType (typedef struct { int memorySizes[MEMORYFRAGMENTS]…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.H, lines 98-119.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fs-glyphinfotype-d62b88\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fs_GlyphInfoType\", \"codeSampleType\": \"type alias\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fs_GlyphInfoType\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/type-fs-glyphinfotype-d62b88\"}]}]}'}} />
+</Head>
+
+# fs_GlyphInfoType
+
+Output data structure to the Font Scaler.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.H#L98) |
+| Lines | 98–119 (22 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | type alias |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+typedef struct { int memorySizes[MEMORYFRAGMENTS]; uint16 glyphIndex; metricsType metricInfo; BitMap bitMapInfo; /* Spline Data */ int32 outlineCacheSize; uint16 outlinesExist; uint16 numberOfContours; F26Dot6 *xPtr, *yPtr; int16 *startPtr; int16 *endPtr; uint8 *onCurve; /* End of spline data */ /* Only of interest to editors */ F26Dot6 *scaledCVT; } fs_GlyphInfoType;
+```
+
+
+## Full definition
+
+```c
+typedef struct {
+    int     memorySizes[MEMORYFRAGMENTS];
+
+    uint16  glyphIndex;
+
+    metricsType     metricInfo;
+    BitMap          bitMapInfo;
+
+    /* Spline Data */
+    int32       outlineCacheSize;
+    uint16      outlinesExist;
+    uint16      numberOfContours;
+    F26Dot6     *xPtr, *yPtr;
+    int16       *startPtr;
+    int16       *endPtr;
+    uint8       *onCurve;
+    /* End of spline data */
+
+    /* Only of interest to editors */
+    F26Dot6     *scaledCVT;
+    
+} fs_GlyphInfoType;
+```
+
+
+## Description
+
+### Parameters
+
+This routine takes no parameters.
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- Summary quoted from the comment block in the source.
+
+## Used by
+
+0 references found: 0 confirmed, 0 possible.
+
+No references found. This does **not** mean the routine is dead code: it may be reached through a function pointer, a message table, an interrupt vector or code outside this repository (see [functions with no detected references](/WIN31-docs/index/unreferenced/)).
+
+## Usage examples
+
+There is no use site inside this repository to show. The definition above is the only in-tree evidence for this routine.
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FSCALER.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fscaler-ac152c/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

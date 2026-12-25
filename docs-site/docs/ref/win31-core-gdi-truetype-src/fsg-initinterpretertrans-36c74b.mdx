@@ -1,0 +1,222 @@
+---
+title: "fsg_InitInterpreterTrans() · functi…"
+description: "fsg_InitInterpreterTrans (void fsg_InitInterpreterTrans (register fsg_Splin…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 580-647."
+keywords: ["fsg_InitInterpreterTrans", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b"
+sidebar_label: "fsg_InitInterpreterTrans"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"fsg_InitInterpreterTrans() · functi…\", \"description\": \"fsg_InitInterpreterTrans (void fsg_InitInterpreterTrans (register fsg_Splin…) in WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C, lines 580-647.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"fsg_InitInterpreterTrans\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"fsg_InitInterpreterTrans\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-initinterpretertrans-36c74b\"}]}]}'}} />
+</Head>
+
+# fsg_InitInterpreterTrans
+
+`fsg_InitInterpreterTrans` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C`, lines 580-647. It calls `GLOBALGSTATE`, `fsg_max_abs`, `fsg_ComputeScaling`, `FixDiv` and 5 more (15 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.C#L580) |
+| Lines | 580–647 (68 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FSGLUE.H:331 |
+
+## Signature
+
+```c
+void fsg_InitInterpreterTrans (register fsg_SplineKey *key, Fixed *pinterpScalarX, Fixed *pinterpScalarY, Fixed *pmetricScalarX, Fixed *pmetricScalarY)
+```
+
+
+## Full definition
+
+```c
+void fsg_InitInterpreterTrans (register fsg_SplineKey *key, Fixed *pinterpScalarX, Fixed *pinterpScalarY, Fixed *pmetricScalarX, Fixed *pmetricScalarY)
+{
+  register fnt_GlobalGraphicStateType *globalGS = GLOBALGSTATE(key);
+  transMatrix  *trans    = &key->currentTMatrix;
+  int          pixelsPerEm;
+  Fixed        interpScalarX,interpScalarY;  /* scalar for instructable things */
+  Fixed        metricScalarX,metricScalarY;  /* scalar for metric things */
+  Fixed        maxScale;
+  Fixed        fixedUpem = (Fixed)key->emResolution << 16;
+
+/*
+ *  First set up the scalars...
+ */
+    {
+      interpScalarX = metricScalarX = fsg_max_abs (trans->transform[0][0], trans->transform[0][1]);
+      interpScalarY = metricScalarY = fsg_max_abs (trans->transform[1][0], trans->transform[1][1]);
+      if (key->fontFlags & USE_INTEGER_SCALING)
+      {
+        interpScalarX = (interpScalarX + 0x8000) & 0xffff0000;
+        interpScalarY = (interpScalarY + 0x8000) & 0xffff0000;
+      }
+      *pinterpScalarX = interpScalarX;
+      *pinterpScalarY = interpScalarY;
+      *pmetricScalarX = metricScalarX;
+      *pmetricScalarY = metricScalarY;
+
+      globalGS->ScaleFuncX = fsg_ComputeScaling(&globalGS->scaleX, interpScalarX, fixedUpem);
+      globalGS->ScaleFuncY = fsg_ComputeScaling(&globalGS->scaleY, interpScalarY, fixedUpem);
+
+      if (interpScalarX >= interpScalarY)
+      {
+          globalGS->ScaleFuncCVT = globalGS->ScaleFuncX;
+          globalGS->scaleCVT = globalGS->scaleX;
+          globalGS->cvtStretchX = ONEFIX;
+          globalGS->cvtStretchY = FixDiv(interpScalarY, maxScale = interpScalarX);
+      }
+      else
+      {
+          globalGS->ScaleFuncCVT = globalGS->ScaleFuncY;
+          globalGS->scaleCVT = globalGS->scaleY;
+          globalGS->cvtStretchX = FixDiv(interpScalarX, maxScale = interpScalarY);
+          globalGS->cvtStretchY = ONEFIX;
+      }
+    }
+
+  key->phaseShift = false;
+  pixelsPerEm = FIXROUND (interpScalarY);
+  key->imageState = pixelsPerEm > 0xFF ? 0xFF : pixelsPerEm;
+
+  if ( !(globalGS->squareScale = key->identityTransformation = fsg_Identity( trans )) )
+  {
+    fsg_GetMatrixStretch( key, trans); /*<8>*/
+
+    key->imageState |= fsg_Non90Degrees (trans)? ROTATED : IS_STRETCHED(trans->transform) ? 0 : DEGREE90;
+
+    key->imageState |= STRETCHED;
+  }
+
+  globalGS->pixelsPerEm   = FIXROUND(maxScale);
+  globalGS->pointSize	  = FIXROUND( key->fixedPointSize );
+  globalGS->identityTransformation = (int8) key->identityTransformation;
+  globalGS->non90DegreeTransformation = (int8) fsg_Non90Degrees( trans );
+    /* Use bit 1 of non90degreeTransformation to signify stretching.  stretch = 2 */
+  if( trans->transform[0][0] == trans->transform[1][1] || trans->transform[0][0] == -trans->transform[1][1] )
+    globalGS->non90DegreeTransformation &= ~STRETCH;
+  else
+    globalGS->non90DegreeTransformation |= STRETCH;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 2 | `*pinterpScalarX` | `Fixed` | `Fixed` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 3 | `*pinterpScalarY` | `Fixed` | `Fixed` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 4 | `*pmetricScalarX` | `Fixed` | `Fixed` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 5 | `*pmetricScalarY` | `Fixed` | `Fixed` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+3 references found: 3 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [fs_NewTransformation](/WIN31-docs/ref/win31-core-gdi-truetype-src/fs-newtransformation-df5f20/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C#L432) | 432 | direct call | confirmed |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L933) | 933 | direct call | confirmed |
+| [sfnt_ReadSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-readsfnt-7a20a6/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C#L945) | 945 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C:432
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FSCALER.C, line 432
+
+    /* get premultipliers if any, also called in sfnt_ReadSFNT */
+  fsg_InitInterpreterTrans (key, &key->interpScalarX, &key->interpScalarY, &key->metricScalarX, &key->metricScalarY);
+
+/****************************************************************************
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:933
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 933
+            fsg_MxScaleAB (xScale, yScale, &key->localTMatrix);
+          }
+          fsg_InitInterpreterTrans (key, &key->interpLocalScalarX, &key->interpLocalScalarY, &ignoreX, &ignoreY); /*** Compute global stretch etc. ***/
+          key->localTIsIdentity = false;
+        }
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C:945
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SFNT.C, line 945
+        {
+          fsg_MxCopy (&ctmSaveT, &key->currentTMatrix);
+          fsg_InitInterpreterTrans (key, &key->interpLocalScalarX, &key->interpLocalScalarY, &ignoreX, &ignoreY); /*** Compute global stretch etc. ***/
+
+          fsg_MxCopy (&localSaveT, &key->localTMatrix);
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [GLOBALGSTATE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-globalgstate-3c2c40/) | macro expansion | 582 | confirmed |
+| [fsg_max_abs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max-abs-ec30b1/) | direct call | 594 | confirmed |
+| [fsg_max_abs](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max-abs-ec30b1/) | direct call | 595 | confirmed |
+| [fsg_ComputeScaling](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-computescaling-e7adb5/) | direct call | 606 | confirmed |
+| [fsg_ComputeScaling](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-computescaling-e7adb5/) | direct call | 607 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 614 | confirmed |
+| [FixDiv](/WIN31-docs/source/win31-core-gdi-truetype-src/fixmath-af3903/) | direct call | 620 | confirmed |
+| [FIXROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fixround-d16ab0/) | macro expansion | 626 | confirmed |
+| [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) | direct call | 629 | confirmed |
+| [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) | direct call | 631 | confirmed |
+| [IS_STRETCHED](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-is-stretched-beec12/) | macro expansion | 633 | confirmed |
+| [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) | direct call | 633 | confirmed |
+| [FIXROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fixround-d16ab0/) | macro expansion | 638 | confirmed |
+| [FIXROUND](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-fixround-d16ab0/) | macro expansion | 639 | confirmed |
+| [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) | direct call | 641 | confirmed |
+
+## Related
+
+- [Everything in FSGLUE.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fsglue-118d26/) — the file page lists all 34 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [fsg_PrivateFontSpaceSize](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-privatefontspacesize-182998/) — line 203
+- [fsg_WorkSpaceSetOffsets](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-workspacesetoffsets-b9e8b9/) — line 227
+- [fsg_SetOffestPtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-setoffestptr-2d97d9/) — line 243
+- [fsg_CopyElementBackwards](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-copyelementbackwards-a0581d/) — line 282
+- [fsg_FixXYMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixxymul-61c6da/) — line 312
+- [fsg_FixVectorMul](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-fixvectormul-55ba78/) — line 344
+- [fsg_MxConcat2x2](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxconcat2x2-c244b1/) — line 358
+- [fsg_MxScaleAB](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-mxscaleab-e4da74/) — line 387
+- [fsg_Max45Trick](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-max45trick-8c4c65/) — line 404
+- [fsg_GetMatrixStretch](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-getmatrixstretch-c10272/) — line 429
+- [fsg_Identity](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-identity-03d31c/) — line 447
+- [fsg_Non90Degrees](/WIN31-docs/ref/win31-core-gdi-truetype-src/fsg-non90degrees-17df70/) — line 453
+- …and 21 more symbols in the same file.

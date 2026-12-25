@@ -1,0 +1,124 @@
+---
+title: "RET_ERROR() · FD_ROYAL.H"
+description: "RET_ERROR (#define RET_ERROR(lErrRet, PmErr, TYPE)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H, lines 122-123. `RET_ERROR` is a function-like macro defined in"
+keywords: ["RET_ERROR", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function-like macro", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/macro-ret-error-d5d751"
+sidebar_label: "RET_ERROR"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"RET_ERROR() · FD_ROYAL.H\", \"description\": \"RET_ERROR (#define RET_ERROR(lErrRet, PmErr, TYPE)) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H, lines 122-123. `RET_ERROR` is a function-like macro defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-ret-error-d5d751\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"RET_ERROR\", \"codeSampleType\": \"function-like macro\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"RET_ERROR\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-ret-error-d5d751\"}]}]}'}} />
+</Head>
+
+# RET_ERROR
+
+`RET_ERROR` is a  function-like macro defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H`, lines 122-123. It makes no call to another documented routine.
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_ROYAL.H#L122) |
+| Lines | 122–123 (2 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function-like macro |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | treesitter |
+
+## Signature
+
+```c
+#define RET_ERROR(lErrRet, PmErr, TYPE)
+```
+
+
+Macro parameters: `lErrRet`, `PmErr`, `TYPE`.
+
+## Full definition
+
+```c
+#define RET_ERROR(lErrRet,PmErr,TYPE)	/* FdSetError (PmErr); */ return (TYPE) lErrRet
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `lErrRet` | `—` | `unspecified type` — passed as argument 1 of `RET_ERROR()` at line 122. |
+| 2 | `PmErr` | `—` | `unspecified type` — passed as argument 2 of `RET_ERROR()` at line 122; passed as argument 1 of `FdSetError()` at line 122. |
+| 3 | `TYPE` | `—` | `unspecified type` — passed as argument 3 of `RET_ERROR()` at line 122; passed as argument 1 of `return()` at line 122. |
+
+### Returns
+
+The function contains no `return` statement, so it is a `void` routine.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+3 references found: 3 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [FdConvertFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdconvertfontfile-d87246/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C#L74) | 74 | macro expansion | confirmed |
+| [FdConvertFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdconvertfontfile-d87246/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C#L89) | 89 | macro expansion | confirmed |
+| [FdConvertFontFile](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdconvertfontfile-d87246/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C#L95) | 95 | macro expansion | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C:74
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C, line 74
+    // Check the file name
+  if ((fpSrc = CheckHeader (pszSrc)) == NULL)
+    RET_ERROR (ERROR, PMERR_NOT_A_FONT_FILE, LONG);
+
+    // build the target file name
+```
+
+
+### Use 2: WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C:89
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C, line 89
+    // Open the destination font file
+  if ((fpDest = open (pszName, O_RDWR | OF_SHARE_EXCLUSIVE)) == NULL)
+    RET_ERROR (ERROR, PMERR_BASE_ERROR, LONG);
+
+    // Allocate the space for this font file
+```
+
+
+### Use 3: WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C:95
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_CV.C, line 95
+  {
+    close (fpSrc);
+    RET_ERROR (ERROR, PMERR_BASE_ERROR, LONG);
+  }
+```
+
+
+## Calls
+
+No call to another documented routine was detected in the body.
+
+## Related
+
+- [Everything in FD_ROYAL.H](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-royal-49e671/) — the file page lists all 1 symbol defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)

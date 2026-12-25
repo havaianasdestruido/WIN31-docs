@@ -1,0 +1,179 @@
+---
+title: "InitGi2Code() · FD_HFC.C"
+description: "InitGi2Code (FAR InitGi2Code (PFONT pfnt, GLYPH *pGi2Code, fsg…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 1096-1152."
+keywords: ["InitGi2Code", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/initgi2code-316b85"
+sidebar_label: "InitGi2Code"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"InitGi2Code() · FD_HFC.C\", \"description\": \"InitGi2Code (FAR InitGi2Code (PFONT pfnt, GLYPH *pGi2Code, fsg…) in WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, lines 1096-1152.\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/initgi2code-316b85\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"InitGi2Code\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"InitGi2Code\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/initgi2code-316b85\"}]}]}'}} />
+</Head>
+
+# InitGi2Code
+
+`InitGi2Code` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C`, lines 1096-1152. It calls `sfnt_GetTablePtr`, `UNICODE`, `SWAPW`, `Unicode2Mac` and 1 more (12 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L1096) |
+| Lines | 1096–1152 (57 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:74 |
+
+## Signature
+
+```c
+FAR InitGi2Code (PFONT pfnt, GLYPH *pGi2Code, fsg_SplineKey *key)
+```
+
+
+## Full definition
+
+```c
+PRIVATE int FAR InitGi2Code (PFONT pfnt, GLYPH *pGi2Code, fsg_SplineKey *key)
+{
+  uint8 FAR *mappingPtrOrg = (uint8 FAR *)sfnt_GetTablePtr (key, sfnt_charToIndexMap, false);
+  uint8 FAR *mapping    = mappingPtrOrg + key->mappOffset;
+  int       i;
+  uint16    ch, chStart, chLast;
+
+    // Sanity check
+  if (mappingPtrOrg ==NULL)
+    return 0;
+
+  if (key->mappingF == sfnt_ComputeIndex0)
+  {
+    for (i = 0; i < 256; i++)
+      pGi2Code [mapping [i]] = UNICODE (pfnt->fCvMac, i);
+  }
+  else
+    if (key->mappingF == sfnt_ComputeIndex6)
+    {
+      sfnt_mappingTable6 FAR *Table6 = (sfnt_mappingTable6 FAR *) mapping;
+
+      for (i = SWAPW (Table6->firstCode); i < SWAPW (Table6->entryCount); i++)
+        pGi2Code [SWAPW (Table6->glyphIdArray [i])] = UNICODE (pfnt->fCvMac, i);
+    }
+    else
+      if (key->mappingF == sfnt_ComputeIndex4)
+      {
+        sfnt_mappingTable4 FAR *Table4 = (sfnt_mappingTable4 FAR *) mapping;
+        int                     segCountX2 = (int) SWAPW (Table4->segCountX2);
+        uint16             FAR *pEndCode = (uint16 FAR *) &Table4->endCount;
+        uint16             FAR *pStartCode = (uint16 FAR *) ((char FAR *) &Table4->endCount + 1 * segCountX2 + 2);
+        uint16             FAR *pIdDelta = (uint16 FAR *)((char FAR *) &Table4->endCount + 2 * segCountX2 + 2);
+        uint16             FAR *pRangeOffset = (uint16 FAR *)((char FAR *) &Table4->endCount + 3 * segCountX2 + 2);
+        uint16             FAR *glyphArray = (uint16 FAR *)((char FAR *) &Table4->endCount + 4 * segCountX2 + 2);
+        int                Delta, RangeOffset;
+        uint16             gi;
+
+        pGi2Code [0] = 0;
+        for (i = 0, gi = 0; i < segCountX2 / 2 - 1; i++)
+          for (ch = chStart = SWAPW (pStartCode [i]), chLast = SWAPW (pEndCode [i]), Delta = (int) SWAPW (pIdDelta [i]), RangeOffset = (int) SWAPW (pRangeOffset [i]); ch < chLast; ch++)
+          {
+            if (RangeOffset)
+            {
+              gi = * (uint16 FAR *)((char FAR *) &pRangeOffset [i] + RangeOffset +  (int) (ch - chStart) * 2);
+              gi = SWAPW (gi);
+              if (gi)
+                gi += Delta;
+              pGi2Code [gi] = UNICODE (pfnt->fCvMac, ch);
+            }
+            else
+              pGi2Code [(int) ch + Delta] = UNICODE (pfnt->fCvMac, ch);
+          }
+      }
+
+  RELEASESFNTFRAG(key, mappingPtrOrg);
+  return 1;
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `pfnt` | `PFONT` | `PFONT` — passed as argument 1 of `InitGi2Code()` at line 1096; passed as argument 1 of `UNICODE()` at line 1110; passed as argument 1 of `UNICODE()` at line 1118; passed as argument 1 of `UNICODE()` at line 1143. |
+| 2 | `*pGi2Code` | `GLYPH` | `GLYPH` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+| 3 | `*key` | `fsg_SplineKey` | `fsg_SplineKey` — no use of this parameter could be located in the body text; **Inferred** unused or consumed by an expanding macro. |
+
+### Returns
+
+Returns at 2 points: `0`, `1`. The values `0` are success/failure codes; **Inferred**: they mark the failure paths of the enclosing `if` tests.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [ComputeKernPairs](/WIN31-docs/ref/win31-core-gdi-truetype-src/computekernpairs-3311dd/) | [WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C#L1051) | 1051 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C:1051
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/FD_HFC.C, line 1051
+                else
+                {
+                  if (!InitGi2Code (pfnt, pGi2Code, key))
+                    cPairs = 0;
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| [sfnt_GetTablePtr](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfnt-gettableptr-74f5bb/) | direct call | 1098 | confirmed |
+| [UNICODE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-unicode-9b75ba/) | macro expansion | 1110 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 1117 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 1118 | confirmed |
+| [UNICODE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-unicode-9b75ba/) | macro expansion | 1118 | confirmed |
+| [Unicode2Mac](/WIN31-docs/ref/win31-core-gdi-truetype-src/unicode2mac-985ac7/) | direct call | 1118 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 1124 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 1135 | confirmed |
+| SWAPW _(outside the documented scope of this build)_ | direct call | 1140 | confirmed |
+| [UNICODE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-unicode-9b75ba/) | macro expansion | 1143 | confirmed |
+| [UNICODE](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-unicode-9b75ba/) | macro expansion | 1146 | confirmed |
+| [RELEASESFNTFRAG](/WIN31-docs/ref/win31-core-gdi-truetype-src/macro-releasesfntfrag-169fd3/) | macro expansion | 1150 | confirmed |
+
+## Related
+
+- [Everything in FD_HFC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/fd-hfc-2c0204/) — the file page lists all 14 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [FdEnable](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdenable-fecb28/) — line 91
+- [FdOpenFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdopenfontcontext-be730d/) — line 123
+- [FdSetFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdsetfontcontext-f9f6cd/) — line 179
+- [FdCloseFontContext](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdclosefontcontext-5004bc/) — line 319
+- [FdQueryFaceAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdqueryfaceattr-d1c28f/) — line 392
+- [FdQueryCharAttr](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdquerycharattr-c54cf4/) — line 532
+- [ComputeWidthTable](/WIN31-docs/ref/win31-core-gdi-truetype-src/computewidthtable-e93db4/) — line 691
+- [QueryLinearAdvanceWidth](/WIN31-docs/ref/win31-core-gdi-truetype-src/querylinearadvancewidth-301e15/) — line 765
+- [FdLoadPage](/WIN31-docs/ref/win31-core-gdi-truetype-src/fdloadpage-b3411c/) — line 801
+- [SfntReadFragment](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragment-f9fb3c/) — line 865
+- [SfntReadFragmentFar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sfntreadfragmentfar-5070e6/) — line 952
+- [ReleaseSFNT](/WIN31-docs/ref/win31-core-gdi-truetype-src/releasesfnt-5d583a/) — line 958
+- …and 1 more symbols in the same file.

@@ -1,0 +1,140 @@
+---
+title: "invpixSegY() · SC.C"
+description: "invpixSegY (PRIVATE void invpixSegY (int16 llx, uint16 k, uin…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 1564-1589. `invpixSegY` is a function defined in"
+keywords: ["invpixSegY", "WIN31/CORE/GDI/TRUETYPE/SRC", "C (Microsoft C 6/7, 16-bit)", "function", "Windows 3.1"]
+slug: "/ref/win31-core-gdi-truetype-src/invpixsegy-8729a6"
+sidebar_label: "invpixSegY"
+---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html: '{\"@context\": \"https://schema.org\", \"@graph\": [{\"@type\": \"TechArticle\", \"headline\": \"invpixSegY() · SC.C\", \"description\": \"invpixSegY (PRIVATE void invpixSegY (int16 llx, uint16 k, uin…) in WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, lines 1564-1589. `invpixSegY` is a function defined in\", \"url\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixsegy-8729a6\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"Windows 3.1 Source\", \"codeRepository\": \"https://github.com/havaianasdestruido/WIN31-docs\", \"programmingLanguage\": [\"C (Microsoft C 6/7, 16-bit)\"]}, \"about\": {\"@type\": \"SoftwareSourceCode\", \"name\": \"invpixSegY\", \"codeSampleType\": \"function\"}}, {\"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Windows 3.1 Source\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"WIN31/CORE/GDI/TRUETYPE/SRC\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/modules/win31-core-gdi-truetype-src\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"invpixSegY\", \"item\": \"https://havaianasdestruido.github.io/WIN31-docs/ref/win31-core-gdi-truetype-src/invpixsegy-8729a6\"}]}]}'}} />
+</Head>
+
+# invpixSegY
+
+`invpixSegY` is a  function defined in `WIN31/CORE/GDI/TRUETYPE/SRC/SC.C`, lines 1564-1589. It calls `MASK_INVPIX` (3 call sites).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Language | C (Microsoft C 6/7, 16-bit) |
+| File | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1564) |
+| Lines | 1564–1589 (26 lines) |
+| Module | [WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/) |
+| Kind | function |
+| Linkage | external |
+| Build conditions | compiled unconditionally |
+| Parsed by | libclang, treesitter |
+| Declared in | WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:99 |
+
+## Signature
+
+```c
+PRIVATE void invpixSegY (int16 llx, uint16 k, uint32*bitmapP)
+```
+
+
+## Full definition
+
+```c
+PRIVATE void invpixSegY (int16 llx, uint16 k, uint32*bitmapP)
+{
+#ifdef INTEL
+  uint32 maskL, maskR;
+#else
+  uint32 maskL = 0x80000000;
+  uint32 maskR = 0x80000000;
+#endif
+
+  llx += 1 ;
+  MASK_INVPIX (maskR, llx & 0x1f);
+  bitmapP += (llx >> 5);
+
+  if (*bitmapP & maskR) 
+    return;
+
+  if (llx &= 0x1f)
+    MASK_INVPIX (maskL, llx - 1) ;
+  else
+  {
+    MASK_INVPIX (maskL, 31);
+  --bitmapP ;
+  }
+  *bitmapP |= maskL;
+  
+}
+```
+
+
+## Description
+
+### Parameters
+
+| # | Parameter | Type | Evidence |
+| --- | --- | --- | --- |
+| 1 | `llx` | `int16` | `int16` — passed as argument 1 of `invpixSegY()` at line 1564; passed as argument 2 of `MASK_INVPIX()` at line 1574; passed as argument 1 of `if()` at line 1580; passed as argument 2 of `MASK_INVPIX()` at line 1581. |
+| 2 | `k` | `uint16` | `uint16` — passed as argument 2 of `invpixSegY()` at line 1564. |
+| 3 | `*bitmapP` | `uint32` | `uint32` — passed as argument 3 of `invpixSegY()` at line 1564; tested by the condition at line 1577. |
+
+### Returns
+
+Returns at 1 point: `void`.
+
+### Side effects
+
+- No module-level write, allocation or locking call was detected in the body.
+
+### Notes
+
+- No description comment exists in the source for this symbol, so the summary states only what the code itself shows.
+
+## Used by
+
+1 reference found: 1 confirmed, 0 possible.
+
+| Caller | File | Line | Use type | Confidence |
+| --- | --- | --- | --- | --- |
+| [sc_orSomeBits](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-orsomebits-158e62/) | [WIN31/CORE/GDI/TRUETYPE/SRC/SC.C](https://github.com/havaianasdestruido/WIN31-docs/blob/fe5818471828de648e76f3552a3d722a8cfdb16d/WIN31/CORE/GDI/TRUETYPE/SRC/SC.C#L1510) | 1510 | direct call | confirmed |
+
+## Usage examples
+
+### Use 1: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C:1510
+
+```c
+// File: WIN31/CORE/GDI/TRUETYPE/SRC/SC.C, line 1510
+                invpixOn (0, longsWide, scanP);
+            else 
+                invpixSegY (coordOn - xmin - 1, longsWide, scanP);
+      }
+    }
+```
+
+
+## Calls
+
+| Callee | Use type | Line | Confidence |
+| --- | --- | --- | --- |
+| MASK_INVPIX _(outside the documented scope of this build)_ | macro expansion | 1574 | confirmed |
+| MASK_INVPIX _(outside the documented scope of this build)_ | macro expansion | 1581 | confirmed |
+| MASK_INVPIX _(outside the documented scope of this build)_ | macro expansion | 1584 | confirmed |
+
+## Related
+
+- [Everything in SC.C](/WIN31-docs/source/win31-core-gdi-truetype-src/sc-9bc010/) — the file page lists all 22 symbols defined or declared there.
+- [Module overview: WIN31/CORE/GDI/TRUETYPE/SRC](/WIN31-docs/modules/win31-core-gdi-truetype-src/)
+- [sc_ScanChar](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-scanchar-81d65d/) — line 161
+- [sc_wnNrowFill](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-wnnrowfill-57a105/) — line 620
+- [sortCols](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortcols-46d18f/) — line 662
+- [sortRows](/WIN31-docs/ref/win31-core-gdi-truetype-src/sortrows-870ec6/) — line 679
+- [sc_mark](/WIN31-docs/ref/win31-core-gdi-truetype-src/sc-mark-afc198/) — line 770
+- [DDA_1_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-xy-3d69d4/) — line 1179
+- [DDA_2_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-xy-69b264/) — line 1206
+- [DDA_3_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-xy-757633/) — line 1233
+- [DDA_4_XY](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-4-xy-9d7762/) — line 1260
+- [DDA_1_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-1-y-7c7763/) — line 1287
+- [DDA_2_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-2-y-3ac6e6/) — line 1322
+- [DDA_3_Y](/WIN31-docs/ref/win31-core-gdi-truetype-src/dda-3-y-45f8ca/) — line 1357
+- …and 9 more symbols in the same file.
