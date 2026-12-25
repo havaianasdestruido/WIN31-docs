@@ -1,0 +1,30 @@
+# Configuration for: python -m docgen --config docgen.yaml
+# (run from this directory, i.e. tools/docgen/, or pass the path from anywhere)
+project_name: "WIN31-docs"
+source_dirs: ["."]
+# Representative modules generated into the committed site. The whole tree is
+# inventoried/indexed for INVENTORY.md/COVERAGE.md; generating a page for
+# every function in the full 6,058-file tree is out of scope for the
+# committed site (see ASSUMPTIONS.md).
+generate_dirs:
+  - "WIN31/APPS/CALC"
+  - "WIN31/APPS/CALENDAR"
+exclude: ["build/", "third_party/", "vendor/", ".git/", "docs-site/", "tools/docgen/", "node_modules/"]
+site_url: "https://havaianasdestruido.github.io"
+base_url: "/WIN31-docs/"
+repo_url: "https://github.com/havaianasdestruido/WIN31-docs"
+branch: "main"
+site_language: "en"
+build_command: "unknown (historic: Microsoft NMAKE + MS C 6.x, see WIN31/APPS/CALC/MAKEFILE)"
+docs_dir: "docs-site/docs"
+include_dirs:
+  - "WIN31/CORE/INC"
+  - "WIN31/APPS/CALC"
+  - "WIN31/APPS/CALENDAR"
+limitations:
+  - "Committed site documents the representative CALC and CALENDAR modules only; the indexer/parser are generic and can be repointed via generate_dirs, but the full 6,058-file tree would produce too many pages for a committed Docusaurus site."
+  - "References are searched only inside the generated scope; callers elsewhere in the tree (and in binaries) are not counted, and 'No references found' never implies dead code."
+  - "libclang cannot parse most 16-bit MS C files (FAR PASCAL, the repo's own 16-bit WINDOWS.H); those files are parsed by tree-sitter and marked degraded where libclang sees fewer definitions."
+  - "MASM assembly is highlighted with the closest Prism grammar (NASM); there is no Prism MASM grammar."
+  - "Descriptions without a preceding source comment are structural facts read from the signature/body and marked Inferred; they are not behavioural claims."
+  - "Lighthouse scores are not measured in the generation environment (no Chrome); see the final report."

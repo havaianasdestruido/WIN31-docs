@@ -1,0 +1,1291 @@
+{
+  "BoxPaint-e2aa0631": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Internal near calls. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "BoxPaint",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "HWND": "Unnamed parameter declared as `HWND`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "e69dd06baea0f3abc0e5e7aac62e9cd1142dd83cea065e460bdcfe6a833a2162",
+    "summary": "Internal near calls.",
+    "symbol_id": "BoxPaint-e2aa0631",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "CalcWndProc-170d2974": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "to client coordinates. tmx/tmy from GetTextMetrics. */ Function prototypes. */ Exports. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "CalcWndProc",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "HWND": "Unnamed parameter declared as `HWND`.",
+      "LONG": "Unnamed parameter declared as `LONG`.",
+      "WORD": "Unnamed parameter declared as `WORD`.",
+      "unsigned": "Unnamed parameter declared as `unsigned`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "50385df667f6d997e733beadc9fc66c009796734f5b9a763975effe3587fe850",
+    "summary": "to client coordinates.",
+    "symbol_id": "CalcWndProc-170d2974",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "CalcWndProc-7d69b3e2": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "CalcWndProc",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`, `FAR`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "HWND": "Declared in the signature as `HWND`. No further role is stated in the source comments.",
+      "LONG": "Declared in the signature as `LONG`. No further role is stated in the source comments.",
+      "WORD": "Declared in the signature as `WORD`. No further role is stated in the source comments.",
+      "unsigned": "Declared in the signature as `unsigned`. No further role is stated in the source comments."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "cb97b851e25bbc9f60cf79e7973a4556a0ab30d72d4d4eec9c428f1c3beeef37",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 217–225.",
+    "symbol_id": "CalcWndProc-7d69b3e2",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "CalcWndProc-81decf39": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "CalcWndProc",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `hStatBox`, `nCalc`, `keys`, `fpNum`, `nTempCom`, `nPendingError`, `hWnd`, `iMessage`, `wParam`, `lParam`.",
+      "Calls detected in the body (see Calls section): `drawthestupidthing`, `displayerror`, `displaynum`, `getkey`, `flipthepuppy`, `processcommands`, `lstrcmp`, `initscicalc`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "hWnd": "Declared in the signature as `hWnd`. No further role is stated in the source comments.",
+      "iMessage": "Declared in the signature as `iMessage`. No further role is stated in the source comments.",
+      "lParam": "Declared in the signature as `lParam`. No further role is stated in the source comments.",
+      "wParam": "Declared in the signature as `wParam`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `long FAR`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "65dd75282e98dfb7c2cc4786fc19c005278ff07f1f7a47713a8c75f36fd205df",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIPROC.C, lines 36–150.",
+    "symbol_id": "CalcWndProc-81decf39",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "ColorInit-21a6446e": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Config option */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "ColorInit",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "DWORD": "Unnamed parameter declared as `DWORD`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "97fc49848354a393d59b97abd84ce935e48c5d2170b436eb13c29d3aaa58f032",
+    "summary": "Config option */",
+    "symbol_id": "ColorInit-21a6446e",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "Config-d6d80982": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "Config",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "HWND": "Unnamed parameter declared as `HWND`.",
+      "LONG": "Unnamed parameter declared as `LONG`.",
+      "WORD": "Unnamed parameter declared as `WORD`.",
+      "unsigned": "Unnamed parameter declared as `unsigned`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "0be5d2644008e6578fc918763791a517906f06408ce1f697eb25b02b6babe23a",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 226–226.",
+    "symbol_id": "Config-d6d80982",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "DisplayError-2499f45f": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "DisplayError",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "short": "Unnamed parameter declared as `short`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "23bc1e303efebb34c3ab1b0a843c1b39106ca8a115590216ab71c862bf39d5b4",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 230–230.",
+    "symbol_id": "DisplayError-2499f45f",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "DisplayError-901c1800": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "DisplayError",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `hgWnd`, `nCalc`, `rgpsz`, `nPendingError`, `FAR`, `FAR`, `FAR`, `FAR`.",
+      "Calls detected in the body (see Calls section): `enabletoggles`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "nError": "Declared in the signature as `short nError`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "808afbc6b1f7b59d00d204aec7465c7f9dd40803eb568ef6a232b3c7f4961855",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIFUNC.C, lines 272–285.",
+    "symbol_id": "DisplayError-901c1800",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "DisplayNum-27a2b645": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Convert fpNum to string in the current radix. Radix 10 conversion */ done by gcvt, others by ltoa. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "DisplayNum",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `fpNum`, `nTempCom`, `bDecp`, `hgWnd`, `szfpNum`, `dwChop`, `nNumZeros`.",
+      "Calls detected in the body (see Calls section): `lstrlen`, `lstrcat`, `lstrcmp`, `lstrcpy`, `displayerror`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {},
+    "returns": "No value is returned (the declaration has no non-void return type).",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "04edea3abdea33ca087ed13ac9f135f7b75c9dd1994e77868b331ad31194aa82",
+    "summary": "Convert fpNum to string in the current radix.",
+    "symbol_id": "DisplayNum-27a2b645",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "DisplayNum-6e02f657": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "DisplayNum",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {},
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "4a6acd2dbeefe289fb6fb9828b64233f6ad786b504e2934b03d506d297151251",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 238–238.",
+    "symbol_id": "DisplayNum-6e02f657",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "DoOperation-7ff80c97": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Config option */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "DoOperation",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "double": "Unnamed parameter declared as `double`.",
+      "short": "Unnamed parameter declared as `short`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "000ebaa82fa0a1e9136555a8686bbf1ee1937c3ef78356b98a49f58d26902b04",
+    "summary": "Config option */",
+    "symbol_id": "DoOperation-7ff80c97",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "DoOperation-e2b25a48": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Routines to perform standard operations &|^~<<>>+-/*% and pwr. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "DoOperation",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `fpNum`, `bInv`.",
+      "Calls detected in the body (see Calls section): `displayerror`, `setbox`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "fpx": "Declared as `double fpx`. See the source comment above.",
+      "nOperation": "Declared as `short nOperation`. See the source comment above."
+    },
+    "returns": "Returns a value of the declared type `double`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "063fc0fb43b47cbaf1fb7495d0eba5210b7f55e5bef773103140b2178716b2bd",
+    "summary": "Routines to perform standard operations &|^~<<>>+-/*% and pwr.",
+    "symbol_id": "DoOperation-e2b25a48",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "DrawFinButtons-a97b6833": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "DrawFinButtons",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `FAR`, `FAR`, `FAR`, `FAR`, `FAR`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "hDC": "Declared in the signature as `HDC hDC`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "2df25d92a7bb463a4c4cf14357837df8cd007013828acad8a14edb4ea59a8dbb",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIFIN.C, lines 89–116.",
+    "symbol_id": "DrawFinButtons-a97b6833",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "DrawTheStupidThing-ad234440": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Paint the body of the calculator. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "DrawTheStupidThing",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `hgWnd`, `keys`, `rgpsz`, `nCalc`, `bColor`, `color`, `hBrushBk`.",
+      "Calls detected in the body (see Calls section): `lstrlen`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {},
+    "returns": "No value is returned (the declaration has no non-void return type).",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "1c6b870d16dcebcd73afb5664e89e909b440c5e252fa1bae1984c444c86b80d0",
+    "summary": "Paint the body of the calculator.",
+    "symbol_id": "DrawTheStupidThing-ad234440",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "DrawTheStupidThing-b0254b6e": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "DrawTheStupidThing",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {},
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "58de0f6dc304cb69d1d156646ce16ff0ccf43916e067cf63a56264090afc880d",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 244–244.",
+    "symbol_id": "DrawTheStupidThing-b0254b6e",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "EnableToggles-187d027e": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "EnableToggles",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `hgWnd`, `FAR`, `FAR`, `FAR`, `FAR`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "bEnable": "Declared in the signature as `BOOL bEnable`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "618bb7d3725ee7cc6809d4745ad82b9d32625de54f351a3ca4bd5782ef4b6608",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIFUNC.C, lines 333–345.",
+    "symbol_id": "EnableToggles-187d027e",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "EnableToggles-4c2417bc": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "EnableToggles",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "bEnable": "Declared in the signature as `BOOL bEnable`. No further role is stated in the source comments."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "754fe52ff673a7022f47a48b3e730bc8b69819d354c88266cee467e9f9ed9d38",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 231–231.",
+    "symbol_id": "EnableToggles-4c2417bc",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "FinFunctions-50955c1c": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "FinFunctions",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `FAR`, `FAR`, `FAR`, `FAR`, `FAR`.",
+      "Calls detected in the body (see Calls section): `displaynum`, `displayerror`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "wParam": "Declared in the signature as `WORD wParam`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "97d538dc5a977595ab65622d6d79f2c0944ebfda6222dad8c315d6e4957e25c1",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIFIN.C, lines 299–661.",
+    "symbol_id": "FinFunctions-50955c1c",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "FlipThePuppy-28a76969": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "FlipThePuppy",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `hgWnd`, `keys`, `nCalc`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "nID": "Declared in the signature as `WORD nID`. No further role is stated in the source comments."
+    },
+    "returns": "No value is returned (the declaration has no non-void return type).",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "16b304bfd13fda950fe31c50e25b861b9d57ca12daa1977b3e5e08a9d64405c1",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIDRAW.C, lines 30–82.",
+    "symbol_id": "FlipThePuppy-28a76969",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "FlipThePuppy-fc0b5c85": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "FlipThePuppy",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "WORD": "Unnamed parameter declared as `WORD`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "893a4e6e40ffd2c3589f9090636046e76dca77401f931be1bf5d9181bdc86806",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 245–245.",
+    "symbol_id": "FlipThePuppy-fc0b5c85",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "GetKey-690cb070": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "GetKey performs hit-testing with the mouse coordinates returned from */ WM_LBUTTONDOWN. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "GetKey",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `nCalc`, `keys`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "x": "Declared as `WORD x`. See the source comment above.",
+      "y": "Declared as `WORD y`. See the source comment above."
+    },
+    "returns": "Returns a value of the declared type `short NEAR`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "59fb7f3d13e7f0a8eda979e607dc4a63992abeb177a9d170bee8b1a3e827f3ac",
+    "summary": "GetKey performs hit-testing with the mouse coordinates returned from */ WM_LBUTTONDOWN.",
+    "symbol_id": "GetKey-690cb070",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "GetKey-f0755f1b": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "GetKey",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "WORD": "Unnamed parameter declared as `WORD`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "66792c2625dee70ecf241ab3049fa062edd4109931562fd884ed20b88af0b1ad",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 246–246.",
+    "symbol_id": "GetKey-f0755f1b",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "InitForms-65092d3b": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "InitForms",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `FAR`, `FAR`, `FAR`, `FAR`, `FAR`.",
+      "Calls detected in the body (see Calls section): `outputdebugstring`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {},
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "19c4ebbc1cb9883c5076889ab7798793bcdbf5df585583fe398502d4e426bbc8",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIFIN.C, lines 31–72.",
+    "symbol_id": "InitForms-65092d3b",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "InitSciCalc-71bae415": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "InitSciCalc",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `nCalc`, `hgWnd`, `hBrushBk`, `rect`, `dwBk`, `color`, `rgpsz`, `FAR`, `FAR`.",
+      "Calls detected in the body (see Calls section): `setradix`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "bViewChange": "Declared in the signature as `BOOL bViewChange`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "09944ae1ca3b615133ecd8ec668566cb06d0567e85fab3589970d2a274289efa",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIMAIN.C, lines 347–449.",
+    "symbol_id": "InitSciCalc-71bae415",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "InitSciCalc-c9e6965c": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "InitSciCalc",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "BOOL": "Unnamed parameter declared as `BOOL`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "e239ec495154153ee9379eeef75549cd048dda25abc325a89826b977ac49d966",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 232–232.",
+    "symbol_id": "InitSciCalc-c9e6965c",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "MemErrorMessage-0a12e9e0": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "MemErrorMessage",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `hgWnd`, `NEAR`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {},
+    "returns": "Returns a value of the declared type `void NEAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "029e883578ad1fcb5ef54bfec10aa4d2f74503a342cc7a69a513f97985469c52",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIMENU.C, lines 41–45.",
+    "symbol_id": "MemErrorMessage-0a12e9e0",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "MenuFunctions-a6618567": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "MenuFunctions",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `hInst`, `hgWnd`, `szfpNum`, `bFirstPaint`, `nCalc`, `FAR`.",
+      "Calls detected in the body (see Calls section): `lstrcpy`, `lstrlen`, `shellabout`, `memerrormessage`, `setstat`, `initscicalc`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "nFunc": "Declared in the signature as `WORD nFunc`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "f8d2f28874c40a5edeb5e60b35cd38ab2ea3ae70d420ab4445a51725a395e44e",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIMENU.C, lines 47–274.",
+    "symbol_id": "MenuFunctions-a6618567",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "MenuFunctions-c3c3aa92": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "MenuFunctions",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "WORD": "Unnamed parameter declared as `WORD`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "b7076d5c41406e7a38f667b43f20cadb280ea59fe6f97c760b30516f4ebd4f0d",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 233–233.",
+    "symbol_id": "MenuFunctions-c3c3aa92",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "OutputDebugString-20645ebf": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "OutputDebugString",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Build conditions enclosing this definition: #if 0."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "LPSTR": "Unnamed parameter declared as `LPSTR`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "cc35cd50fcb887eeb2e893f70a8d21aaf8f3db5ddb9e78911f36263987d54705",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 264–264.",
+    "symbol_id": "OutputDebugString-20645ebf",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "ProcessCommands-1fc3e71f": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "ProcessCommands",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "WORD": "Unnamed parameter declared as `WORD`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "232dd4f7dea49a437e3ee66e2fda0e95c0f504958537164bcb81ece3f9442e87",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 248–248.",
+    "symbol_id": "ProcessCommands-1fc3e71f",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "ProcessCommands-381d34ba": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Last command entered. */ Process all keyclicks whether by mouse or accelerator. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "ProcessCommands",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `hgWnd`, `fpNum`, `nCalc`, `bHyp`, `szBlank`, `dwChop`, `nNumZeros`, `nLastCom`, `wParam`.",
+      "Calls detected in the body (see Calls section): `showexponent`, `displayerror`, `displaynum`, `statfunctions`, `setbox`, `dooperation`, `scicalcfunctions`, `setradix`, `menufunctions`, `enabletoggles`, `setstat`, `lstrcpy`, `lstrcat`, `lstrlen`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "wParam": "Declared as `wParam`. See the source comment above."
+    },
+    "returns": "No value is returned (the declaration has no non-void return type).",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "2161b14c26f26bdc0a58228ddb9ffe4c320fe807ec83a9d4e514d7b8d0bda6f7",
+    "summary": "Last command entered.",
+    "symbol_id": "ProcessCommands-381d34ba",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SciCalcFunctions-c1d0d1b5": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SciCalcFunctions",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "WORD": "Unnamed parameter declared as `WORD`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "3ff66a811a03014567950a386769bde7befa692cc349d501942d469b1f85b200",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 234–234.",
+    "symbol_id": "SciCalcFunctions-c1d0d1b5",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SciCalcFunctions-e813e83c": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SciCalcFunctions",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `fpNum`, `nCalc`, `FAR`, `FAR`, `FAR`, `FAR`, `x`.",
+      "Calls detected in the body (see Calls section): `displayerror`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "wOp": "Declared in the signature as `WORD wOp`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "b9e52f52a94497612d742cc3b1cfcdb97cf1291b986027edbe8e2983a8f29a50",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIFUNC.C, lines 52–265.",
+    "symbol_id": "SciCalcFunctions-e813e83c",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SetBox-53b565d2": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Check/uncheck the visible inverse/hyperbolic */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SetBox",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `hgWnd`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "bOnOff": "Declared as `BOOL bOnOff`. See the source comment above.",
+      "id": "Declared as `WORD id`. See the source comment above."
+    },
+    "returns": "No value is returned (the declaration has no non-void return type).",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "41dbdfe10815c9581717e32fc707e30079582ff34d0824399bb693f6560ac4c7",
+    "summary": "Check/uncheck the visible inverse/hyperbolic */",
+    "symbol_id": "SetBox-53b565d2",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SetBox-e85090c9": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SetBox",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "BOOL": "Unnamed parameter declared as `BOOL`.",
+      "WORD": "Unnamed parameter declared as `WORD`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "f99158522128f09c630733a39a046f6cc3a8bf7b5afd672772b22d953d6247f6",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 249–249.",
+    "symbol_id": "SetBox-e85090c9",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SetFinComment-faf85f85": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SetFinComment",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `FAR`, `FAR`, `FAR`, `FAR`, `FAR`.",
+      "Calls detected in the body (see Calls section): `lstrlen`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "nComment": "Declared in the signature as `int nComment`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "589ed1bb84f87cd0c972f8e30204bb270851b6ef02dcaf8042ae7cd67c5f027c",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIFIN.C, lines 228–282.",
+    "symbol_id": "SetFinComment-faf85f85",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SetFinText-dc8e3863": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SetFinText",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `FAR`, `FAR`, `FAR`, `FAR`, `FAR`.",
+      "Calls detected in the body (see Calls section): `lstrlen`, `displaynum`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {},
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "7684c51daaba53deaef2c4937b89521c9cafd2720b9ee700e4d9fd3278bde409",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIFIN.C, lines 131–211.",
+    "symbol_id": "SetFinText-dc8e3863",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SetNumDisplay-53e00e72": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SetNumDisplay",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "LONG": "Unnamed parameter declared as `LONG`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "06a38a8042fda440a22c74c1b92480695d3635a729e4e8b1b4684e2d8af68b4e",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 250–250.",
+    "symbol_id": "SetNumDisplay-53e00e72",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SetNumDisplay-f1a87ccd": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Routine for displaying the \"n=xxx\" value. Save a few far calls. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SetNumDisplay",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `hStatBox`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "lNum": "Declared as `LONG lNum`. See the source comment above."
+    },
+    "returns": "No value is returned (the declaration has no non-void return type).",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "2be73e3505a97b07e0772c123a5f5f6f7140f3494f1f914e943047902ff8c13a",
+    "summary": "Routine for displaying the \"n=xxx\" value.",
+    "symbol_id": "SetNumDisplay-f1a87ccd",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SetRadix-64778945": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SetRadix",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "WORD": "Unnamed parameter declared as `WORD`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "36f9f962d939f3853c5ed07583c6b3e6d49b7ea2e92f1da3dbfc8f08cee6d6b8",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 251–251.",
+    "symbol_id": "SetRadix-64778945",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SetRadix-af2feda1": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "SetRadix sets the display mode according to the selected button. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SetRadix",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `hgWnd`, `nRadix`, `rgpsz`.",
+      "Calls detected in the body (see Calls section): `displaynum`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "wRadix": "Declared as `WORD wRadix`. See the source comment above."
+    },
+    "returns": "No value is returned (the declaration has no non-void return type).",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "d5f3cc4d917f79b2dbad4e65e2cceb440f6f740b81e2f0f56e1becab4208a999",
+    "summary": "SetRadix sets the display mode according to the selected button.",
+    "symbol_id": "SetRadix-af2feda1",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SetStat-0af6915f": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SetStat",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `fpNum`, `hgWnd`, `hInst`, `hgMem`, `FAR`, `FAR`, `FAR`, `hStatBox`.",
+      "Calls detected in the body (see Calls section): `statboxproc`, `staterror`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "bOnOff": "Declared in the signature as `BOOL bOnOff`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "9970eb346dd6f5c64dde5aacf85e7919fcd438bba77f6f23b5f31cef87d9b2ad",
+    "summary": "Function defined in WIN31/APPS/CALC/SCISTAT.C, lines 55–89.",
+    "symbol_id": "SetStat-0af6915f",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SetStat-61b8ed8e": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SetStat",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "BOOL": "Unnamed parameter declared as `BOOL`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "b293c1640ba653ffacdb1d2a8f938e0e786b8db6498bc408bd701fd44ef92c96",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 235–235.",
+    "symbol_id": "SetStat-61b8ed8e",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "ShowExponent-834032e1": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "ShowExponent",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "short": "Unnamed parameter declared as `short`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "036d473b2cf6aa5347d8bf2c5623971ab407a1b45dbd94a33002530129326661",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 252–252.",
+    "symbol_id": "ShowExponent-834032e1",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "ShowExponent-e49494ac": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Routine to drive the \"e+xxx\" display when the EXP key is hit. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "ShowExponent",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `szfpNum`, `fpNum`, `hgWnd`, `nCalc`.",
+      "Calls detected in the body (see Calls section): `displaynum`, `lstrcpy`, `displayerror`, `lstrcat`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "nDigit": "Declared as `short nDigit`. See the source comment above."
+    },
+    "returns": "Returns a value of the declared type `BOOL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "562c9449794d0230eb28b284ff608b709ce50759ec683881e282086301141fca",
+    "summary": "Routine to drive the \"e+xxx\" display when the EXP key is hit.",
+    "symbol_id": "ShowExponent-e49494ac",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SignalHandler-1261027e": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SignalHandler",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "int": "Unnamed parameter declared as `int`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "58d3bbd9eb893e9022950994242a8aa850ce7ee6b07b925eafe9400aef78c6ef",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCIMAIN.C, lines 205–205.",
+    "symbol_id": "SignalHandler-1261027e",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "SignalHandler-265873e7": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "SignalHandler",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `FAR`, `FAR`, `FAR`, `FAR`.",
+      "Calls detected in the body (see Calls section): `displayerror`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "iCode": "Declared in the signature as `iCode`. No further role is stated in the source comments.",
+      "iType": "Declared in the signature as `iType`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR cdecl`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "ff73fe81d64698b19d95794e443ff4e352bbe19b6be9393121ce3818e74ec07d",
+    "summary": "Function defined in WIN31/APPS/CALC/SCIFUNC.C, lines 306–330.",
+    "symbol_id": "SignalHandler-265873e7",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "StatAlloc-7ec413f0": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "StatAlloc",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `szfpNum`, `hgMem`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "dwSize": "Declared in the signature as `DWORD dwSize`. No further role is stated in the source comments.",
+      "wType": "Declared in the signature as `WORD wType`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `long NEAR`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "e12c490e29a5d84deb212e36b3b7bbc33c508fcb20457277ca263ae7ad241d57",
+    "summary": "Function defined in WIN31/APPS/CALC/SCISTAT.C, lines 372–387.",
+    "symbol_id": "StatAlloc-7ec413f0",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "StatAlloc-e1dbf3e1": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "StatAlloc",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "DWORD": "Unnamed parameter declared as `DWORD`.",
+      "WORD": "Unnamed parameter declared as `WORD`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "9fad76ddff39683b695b02224d9bd465cac0097728bb4b97de63693d0912def3",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 253–253.",
+    "symbol_id": "StatAlloc-e1dbf3e1",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "StatBoxProc-f1c0dfca": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "StatBoxProc",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "HWND": "Unnamed parameter declared as `HWND`.",
+      "LONG": "Unnamed parameter declared as `LONG`.",
+      "WORD": "Unnamed parameter declared as `WORD`.",
+      "unsigned": "Unnamed parameter declared as `unsigned`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "4f4088742cd3c3966bae10deec8f63fca00410e871bf7abf3773b39543414832",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 227–227.",
+    "symbol_id": "StatBoxProc-f1c0dfca",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "StatBoxProc-f349b370": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "StatBoxProc",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `fpNum`, `hgWnd`, `nTempCom`, `nInitShowWindow`, `hgMem`, `lStatNum`, `lpfpStatNum`, `FAR`, `FAR`, `FAR`, `lTemp`, `hStatBox`, `iMessage`, `wParam`, `lParam`.",
+      "Calls detected in the body (see Calls section): `setstat`, `displaynum`, `setnumdisplay`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "hStatBox": "Declared in the signature as `hStatBox`. No further role is stated in the source comments.",
+      "iMessage": "Declared in the signature as `iMessage`. No further role is stated in the source comments.",
+      "lParam": "Declared in the signature as `lParam`. No further role is stated in the source comments.",
+      "wParam": "Declared in the signature as `wParam`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `BOOL FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "39610ca91953d2485ed2b8c5689fe8f18256be645ac22b3a23e4a84ddac052e8",
+    "summary": "Function defined in WIN31/APPS/CALC/SCISTAT.C, lines 95–206.",
+    "symbol_id": "StatBoxProc-f349b370",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "StatError-5337d332": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "StatError",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {},
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "bf1afce2c77c66fa825b5f8fd590c453f8e2847ab988dad2fcd8384395189fd8",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 254–254.",
+    "symbol_id": "StatError-5337d332",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "StatError-78fa6adf": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "StatError",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `hStatBox`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {},
+    "returns": "No value is returned (the declaration has no non-void return type).",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "2bae0d46225d576169e7a43d8fc3e272eac8b7ab379fe51ae2f5badd4b7bfa93",
+    "summary": "Function defined in WIN31/APPS/CALC/SCISTAT.C, lines 390–401.",
+    "symbol_id": "StatError-78fa6adf",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "StatFunctions-da325f5d": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "StatFunctions",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Global(s) declared for this file referenced by name in the body: `fpNum`, `bInv`, `hgMem`, `lStatNum`, `lpfpStatNum`, `FAR`, `FAR`, `FAR`, `lTemp`, `hStatBox`, `wParam`.",
+      "Calls detected in the body (see Calls section): `statalloc`, `staterror`, `setnumdisplay`, `displayerror`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "wParam": "Declared in the signature as `WORD wParam`. No further role is stated in the source comments."
+    },
+    "returns": "Returns a value of the declared type `void FAR PASCAL`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "0bd3f655a196b9cdea8b5378e5cc47f21c3537dbba3d322e0846e763dfa667f2",
+    "summary": "Function defined in WIN31/APPS/CALC/SCISTAT.C, lines 212–356.",
+    "symbol_id": "StatFunctions-da325f5d",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "StatFunctions-ed760e79": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "StatFunctions",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "WORD": "Unnamed parameter declared as `WORD`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "8f76e23d5963b0fb79665f57b0ce45d61418f42ea8956c7e030428fb29f77e6e",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 236–236.",
+    "symbol_id": "StatFunctions-ed760e79",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "WinMain-d1543f73": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Main Window Procedure. ***/ ***/ Important functions: ***/ 1) Gets text dimensions and sets conversion units correctly. ***/ ***/ 2) Checks the display device driver for color capability. ***/ If only 2 colors are available (mono, cga), bColor is ***/ set to FALSE, and the background brush is gray. If ***/ color is available, the background brush colors are read ***/ from WIN.INI and the brush is created. ***/ ***/ 3) Window and hidden edit control are created. ***/ ***/ 4) Contains message loop and deletes the brushes used. ***/ ***/",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "WinMain",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `hgWnd`, `hAccel`, `hBrushBk`, `tm`, `rect`, `rgpsz`, `keys`, `lpszCmdLine`, `nCmdShow`.",
+      "Calls detected in the body (see Calls section): `calcwndproc`, `initscicalc`, `setradix`, `signalhandler`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "hInstance": "Declared as `hInstance`. See the source comment above.",
+      "hPrevInstance": "Declared as `hPrevInstance`. See the source comment above.",
+      "lpszCmdLine": "Declared as `lpszCmdLine`. See the source comment above.",
+      "nCmdShow": "Declared as `nCmdShow`. See the source comment above."
+    },
+    "returns": "Returns a value of the declared type `int`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "4afd064d8214d7421c3f3a0460cc5917e4c2a7ca102ec47d82175b57cc41e9af",
+    "summary": "Main Window Procedure.",
+    "symbol_id": "WinMain-d1543f73",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "lstrcat-924a793b": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "lstrcat",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Build conditions enclosing this definition: #if 0."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "LPSTR": "Unnamed parameter declared as `LPSTR`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "09e2ad5aeba3993fdf0b60888f1d1296b7ea142d68bcc73686cbdf9ee316c2e7",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 261–261.",
+    "symbol_id": "lstrcat-924a793b",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "lstrcmp-55ef7ece": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "lstrcmp",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Build conditions enclosing this definition: #if 0."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "LPSTR": "Unnamed parameter declared as `LPSTR`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "a0c84e9ffecbacb8d34d7990d43ce7ecfe68994c8c046bdd2b14f663f3f09a21",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 262–262.",
+    "symbol_id": "lstrcmp-55ef7ece",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "lstrcpy-fe92ca28": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "lstrcpy",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Build conditions enclosing this definition: #if 0."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "LPSTR": "Unnamed parameter declared as `LPSTR`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "fe4381499f828a48008ae668f31527e92cd28b8cd8fe090e3dafc3af0f1639bc",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 260–260.",
+    "symbol_id": "lstrcpy-fe92ca28",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "lstrlen-fe8118e4": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "No descriptive comment precedes this function prototype (no definition in this file) in the source. The description below is limited to facts read from its signature and body; anything not stated there is marked as such.",
+    "inferred": true,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "lstrlen",
+    "notes": [
+      "Summary marked **Inferred** from the file header/signature only — no descriptive comment precedes this definition.",
+      "Build conditions enclosing this definition: #if 0."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "LPSTR": "Unnamed parameter declared as `LPSTR`."
+    },
+    "returns": "Prototype only: the return type comes from the declaration; see the linked definition page if one exists in this documentation set.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "912eae7b9ac1e33b5b0470cc0f62faf01941c4591c29988684550482ab94c07b",
+    "summary": "Function prototype (no definition in this file) defined in WIN31/APPS/CALC/SCICALC.H, lines 259–259.",
+    "symbol_id": "lstrlen-fe8118e4",
+    "thread_safety": "Not stated in the source comments."
+  },
+  "matherr-b97e0b94": {
+    "complexity": "Not stated in the source comments.",
+    "detail": "Routine to handle general math errors coming from the math library. */ Frees app from checking domains on sines, logs, etc. */",
+    "inferred": false,
+    "interrupt_safety": "Not stated in the source comments.",
+    "name": "matherr",
+    "notes": [
+      "Behaviour summary is taken from the comment block preceding the definition in the source.",
+      "Global(s) declared for this file referenced by name in the body: `x`.",
+      "Calls detected in the body (see Calls section): `displayerror`."
+    ],
+    "ownership": "Not stated in the source comments.",
+    "parameters": {
+      "x": "Declared as `x`. See the source comment above."
+    },
+    "returns": "Returns a value of the declared type `int`.",
+    "side_effects": "Not stated in the source comments; see the calls and globals referenced in the body (above).",
+    "source_hash": "86f7d352e865dd09abf1983f28a08614e52913910e6c20652b10407ec718fbbd",
+    "summary": "Routine to handle general math errors coming from the math library.",
+    "symbol_id": "matherr-b97e0b94",
+    "thread_safety": "Not stated in the source comments."
+  }
+}

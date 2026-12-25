@@ -1,0 +1,30 @@
+/* WIN31-docs theme tweaks: accessible contrast in both color modes. */
+:root {
+  --ifm-color-primary: #0b5cad;
+  --ifm-color-primary-dark: #0a4f94;
+  --ifm-color-primary-darker: #084a8a;
+  --ifm-color-primary-darkest: #063c70;
+  --ifm-color-primary-light: #1a6bbd;
+  --ifm-color-primary-lighter: #2f7cc9;
+  --ifm-color-primary-lightest: #5b96d8;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(11, 92, 173, 0.12);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #6db3f2;
+  --ifm-color-primary-dark: #4f9cec;
+  --ifm-color-primary-darker: #3d8fe6;
+  --ifm-color-primary-darkest: #2372c9;
+  --ifm-color-primary-light: #8bc0f6;
+  --ifm-color-primary-lighter: #9dc9f8;
+  --ifm-color-primary-lightest: #c3defb;
+  --docusaurus-highlighted-code-line-bg: rgba(109, 179, 242, 0.18);
+}
+
+/* Function pages carry dense metadata/definition blocks; keep code
+   scrollable horizontally instead of breaking layout on small screens. */
+.markdown table {
+  display: block;
+  overflow-x: auto;
+}

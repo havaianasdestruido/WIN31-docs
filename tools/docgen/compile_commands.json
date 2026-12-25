@@ -1,0 +1,509 @@
+[
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCICALC.H",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCICALC.H"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCICOMM.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCICOMM.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCIDISP.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCIDISP.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCIDRAW.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCIDRAW.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCIEXP.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCIEXP.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCIFIN.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCIFIN.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCIFUNC.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCIFUNC.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCIKEYS.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCIKEYS.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCIMAIN.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCIMAIN.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCIMENU.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCIMENU.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCIOPER.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCIOPER.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCIPROC.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCIPROC.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCISET.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCISET.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALC/SCISTAT.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALC/SCISTAT.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CAL.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CAL.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CAL.H",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CAL.H"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CAL2.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CAL2.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALALARM.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALALARM.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALCMD.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALCMD.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALCMD2.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALCMD2.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALCOLOR.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALCOLOR.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALDATA.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALDATA.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALDATA2.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALDATA2.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALDAY.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALDAY.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALDAY2.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALDAY2.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALFILE.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALFILE.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALFILE2.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALFILE2.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALINIT.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALINIT.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALMAIN.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALMAIN.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALMARK.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALMARK.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALMON2.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALMON2.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALMONTH.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALMONTH.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALPRINT.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALPRINT.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALREM.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALREM.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALSPECL.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALSPECL.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALTDD.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALTDD.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CALTQR.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CALTQR.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/CDLGOPEN.C",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/CDLGOPEN.C"
+    ]
+  },
+  {
+    "directory": "/home/user/WIN31-docs",
+    "file": "WIN31/APPS/CALENDAR/DECLARE.H",
+    "arguments": [
+      "clang",
+      "-x",
+      "c",
+      "-std=c89",
+      "-Wno-everything",
+      "-fsyntax-only",
+      "WIN31/APPS/CALENDAR/DECLARE.H"
+    ]
+  }
+]

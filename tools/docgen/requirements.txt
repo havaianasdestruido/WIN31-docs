@@ -1,0 +1,9 @@
+# docgen runtime dependencies (Python 3.11+).
+# The pipeline also works without tree-sitter/libclang/PyYAML (stdlib
+# fallback parsers + config subset parser), but those files are then parsed
+# in degraded mode. Pinned to major lines known to install cleanly.
+pyyaml>=6.0,<7
+tree-sitter>=0.24,<0.28
+tree-sitter-c>=0.23,<0.25
+tree-sitter-cpp>=0.23,<0.25
+libclang>=18,<19

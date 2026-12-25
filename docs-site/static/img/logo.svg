@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WIN31-docs logo">
+  <rect width="64" height="64" rx="8" fill="#0b5cad"/>
+  <rect x="10" y="10" width="44" height="34" fill="#ffffff"/>
+  <rect x="10" y="10" width="44" height="8" fill="#008080"/>
+  <rect x="14" y="22" width="16" height="18" fill="#c0c0c0"/>
+  <rect x="34" y="22" width="16" height="8" fill="#ffff00"/>
+  <rect x="34" y="34" width="16" height="6" fill="#008080"/>
+  <rect x="22" y="48" width="20" height="4" fill="#ffffff"/>
+</svg>
