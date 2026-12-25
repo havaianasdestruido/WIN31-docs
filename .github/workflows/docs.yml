@@ -1,0 +1,109 @@
+name: Documentation
+
+# Regenerate the reference from source, validate it, build the site and deploy
+# to GitHub Pages.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Generate, test and validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tools/docgen/requirements.txt
+
+      - name: Install pipeline dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r tools/docgen/requirements.txt
+
+      - name: Unit tests
+        working-directory: tools/docgen
+        run: python -m pytest tests -q
+
+      - name: Generate the reference (regenerates, validates, writes COVERAGE.md)
+        working-directory: tools/docgen
+        run: python -m docgen --config docgen.yaml
+
+      - name: Fail if the committed pages differ from a fresh generation
+        run: |
+          if ! git diff --quiet -- docs-site/docs INVENTORY.md COVERAGE.md; then
+            echo "::error::Generated pages are out of date. Run 'python -m docgen --config docgen.yaml' and commit the result."
+            git diff --stat -- docs-site/docs INVENTORY.md COVERAGE.md
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: |
+            COVERAGE.md
+            INVENTORY.md
+            tools/docgen/state/validation.json
+          if-no-files-found: error
+
+  build:
+    name: Build the site
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+
+      - name: Install site dependencies
+        working-directory: docs-site
+        run: npm ci
+
+      - name: Typecheck the configuration
+        working-directory: docs-site
+        run: npm run typecheck
+
+      - name: Build
+        working-directory: docs-site
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+          # Runners have enough RAM for the Rspack-based Docusaurus Faster build;
+          # it is opt-in because small containers swap themselves to death on it.
+          DOCUSAURUS_FASTER: '1'
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs-site/build
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

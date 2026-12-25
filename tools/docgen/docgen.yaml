@@ -1,0 +1,40 @@
+# Documentation pipeline configuration — the configuration used to produce the
+# pages committed in docs-site/docs.
+#
+#   cd tools/docgen
+#   python3 -m docgen --config docgen.yaml
+#
+# Scope: the KERNEL module. The pipeline itself
+# handles the entire tree; see docgen.full.yaml and ASSUMPTIONS.md for why the
+# committed page set is limited to this subset (workspace artifact limits).
+
+project_name: "Windows 3.1 Source"
+source_dirs:
+  - "."                       # repository root
+exclude:
+  - ".git/"
+  - "docs-site/"
+  - "tools/"                  # the pipeline is not part of the documented tree
+  - "node_modules/"
+  - "build/"
+  - "third_party/"
+  - "vendor/"
+scope:
+  - "WIN31/CORE/KERNEL"
+site_url: "https://havaianasdestruido.github.io"
+base_url: "/WIN31-docs/"
+repo_url: "https://github.com/havaianasdestruido/WIN31-docs"
+branch: "main"
+site_language: "en"
+build_command: >-
+  unknown — the tree targets 16-bit Windows (Microsoft C 6/7, MASM 6, LINK16,
+  NMAKE, RC). It cannot be built on a modern host; see ASSUMPTIONS.md and
+  docs-site/docs/overview/build.md.
+
+# --- pipeline knobs -------------------------------------------------------
+docs_dir: "../../docs-site/docs"    # relative to this file
+site_dir: "../../docs-site"
+data_dir: "state"
+descriptions_dir: "descriptions"
+curated_descriptions: "descriptions/curated.json"
+usage_context_lines: 2              # 2 above + the use line + 2 below = 5

@@ -1,0 +1,2438 @@
+{
+ "descriptions": [
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 2,
+    "registers": [
+     "AL",
+     "AX",
+     "BP",
+     "BX",
+     "CS",
+     "DX"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 41 lines of masm-win assembly. The body contains 5 call/jump instructions and references 6 registers.",
+    "Calls: OutputDebugString, MyGetAppCompatFlags, IsKernelCalling, gbtop, grealloc."
+   ],
+   "complexity": "**Inferred:** 3 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 3 conditional jumps.",
+   "hash": "148b60d28afa5a0a",
+   "id": "0719e516d83cb8d2",
+   "inferred": true,
+   "name": "IGlobalReAlloc",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW   handle",
+     "name": "handle",
+     "text": "**Inferred:** declared with `parmW   handle`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmD   nbytes",
+     "name": "nbytes",
+     "text": "**Inferred:** declared with `parmD   nbytes`, a stack argument.",
+     "type": "DWORD"
+    },
+    {
+     "decl": "parmW   rflags",
+     "name": "rflags",
+     "text": "**Inferred:** declared with `parmW   rflags`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "IGlobalReAlloc is an assembly entry point in WIN31/CORE/KERNEL/3GINTERF.ASM (line 334) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 4 lines of masm-win assembly. The body contains 0 call/jump instructions and references 0 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "bbdd72215ccdbe77",
+   "id": "0731a6ed27d77ec1",
+   "inferred": true,
+   "name": "ValidateFreeSpaces",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "ValidateFreeSpaces is an assembly entry point in WIN31/CORE/KERNEL/3GALLOC.ASM (line 1406) that validates its input.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 7 lines of masm-win assembly. The body contains 0 call/jump instructions and references 0 registers."
+   ],
+   "complexity": "**Inferred:** 1 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 1 conditional jumps.",
+   "hash": "952fc1b8ca94ec1a",
+   "id": "076f4efaf0ec67c7",
+   "inferred": true,
+   "name": "MyAllocLinear",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW   aflags",
+     "name": "aflags",
+     "text": "**Inferred:** declared with `parmW   aflags`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmD   dwBytes",
+     "name": "dwBytes",
+     "text": "**Inferred:** declared with `parmD   dwBytes`, a stack argument.",
+     "type": "DWORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "MyAllocLinear is an assembly entry point in WIN31/CORE/KERNEL/LDUTIL.ASM (line 250) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instruction found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 1,
+    "pushes": 1,
+    "registers": [
+     "AL",
+     "AX",
+     "BH",
+     "BL",
+     "BX",
+     "CL",
+     "CX",
+     "DX",
+     "ES"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 60 lines of masm-win assembly. The body contains 2 call/jump instructions and references 9 registers.",
+    "Calls: IGlobalAlloc, MyLock."
+   ],
+   "complexity": "**Inferred:** 7 conditional jumps and 1 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 7 conditional jumps.",
+   "hash": "b442b9e12eab5a7b",
+   "id": "079f30a0ec0e4385",
+   "inferred": true,
+   "name": "MyAlloc",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW   aflags",
+     "name": "aflags",
+     "text": "**Inferred:** declared with `parmW   aflags`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmD\tdwBytes",
+     "name": "dwBytes",
+     "text": "**Inferred:** declared with `parmD\tdwBytes`, a stack argument.",
+     "type": "DWORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "MyAlloc is an assembly entry point in WIN31/CORE/KERNEL/LDUTIL.ASM (line 262) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 5 lines of masm-win assembly. The body contains 1 call/jump instructions and references 0 registers.",
+    "Calls: get_arena_pointer32."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "ced49558ffbfc471",
+   "id": "07b2df6af761e735",
+   "inferred": true,
+   "name": "far_get_arena_pointer32",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW\tSelector",
+     "name": "Selector",
+     "text": "**Inferred:** declared with `parmW\tSelector`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "far_get_arena_pointer32 is an assembly entry point in WIN31/CORE/KERNEL/3PROTECT.ASM (line 2777) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "DS"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 35 lines of masm-win assembly. The body contains 0 call/jump instructions and references 2 registers."
+   ],
+   "complexity": "**Inferred:** 7 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 7 conditional jumps.",
+   "hash": "a75df642742d8a9f",
+   "id": "17b7284868748706",
+   "inferred": true,
+   "name": "CheckLAllocBreak",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "CheckLAllocBreak is an assembly entry point in WIN31/CORE/KERNEL/TASK.ASM (line 287) that validates its input.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 9,
+    "pushes": 7,
+    "registers": [
+     "AX",
+     "BL",
+     "BX",
+     "CX",
+     "DI",
+     "DS",
+     "DX",
+     "ES",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 104 lines of masm-win assembly. The body contains 3 call/jump instructions and references 9 registers.",
+    "Calls: PreallocSel, gslide, gbestfit."
+   ],
+   "complexity": "**Inferred:** 28 conditional jumps and 1 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 28 conditional jumps.",
+   "hash": "a31157a5e103364b",
+   "id": "17c1ff622de217fb",
+   "inferred": true,
+   "name": "gcmpheap",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "gcmpheap is an assembly entry point in WIN31/CORE/KERNEL/2GCOMPAC.ASM (line 221) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {},
+   "behavior": [
+    "Source comment: GetString -  Search file for a specific Section and KeyName Parameters: pProInfo\t\tPointer to information on the INI file lpSection\t\tPointer to section to match in INI file lpKeyName\t\tPointer to key string to match in file lpDefault\t\tDefault string to return if not found lpResult\t\tString to fill in nSize\t\t\tMax number of characters to copy Returns: see GetProfileString",
+    "**Inferred from the code:** the definition spans lines 672-758 (87 lines) and contains 7 branch keywords and 3 loop constructs.",
+    "Calls, with the line numbers where the call appears: GetSection (line 684), FindString (line 688), UnlockBuffer (line 756).",
+    "Contains inline assembly, which is listed with the definition."
+   ],
+   "complexity": "**Inferred:** 7 branch keywords and 3 loop constructs; the cost grows with the data the loops walk (at most O(n) per nesting level).",
+   "errors": "No explicit error constant is returned. **Inferred:** failures are reported through the return value only, like the rest of this subsystem.",
+   "hash": "12a52a929153aa03",
+   "id": "27829911ac36798a",
+   "inferred": false,
+   "name": "GetString",
+   "ownership": "No allocation or release is performed, so no ownership is transferred.",
+   "params": [
+    {
+     "decl": "PROINFO * pProInfo",
+     "name": "pProInfo",
+     "text": "**Inferred:** used 4 times in the body; forwarded to GetSection().",
+     "type": "PROINFO *"
+    },
+    {
+     "decl": "LPSTR lpSection",
+     "name": "lpSection",
+     "text": "**Inferred:** used 3 times in the body; forwarded to GetSection().",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "LPSTR lpKeyName",
+     "name": "lpKeyName",
+     "text": "**Inferred:** used 3 times in the body; tested for null or zero; forwarded to FindString().",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "LPSTR lpDefault",
+     "name": "lpDefault",
+     "text": "**Inferred:** used 6 times in the body.",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "LPSTR lpResult",
+     "name": "lpResult",
+     "text": "**Inferred:** used 3 times in the body; forwarded to GetSection().",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "int nSize",
+     "name": "nSize",
+     "text": "**Inferred:** used 3 times in the body; forwarded to GetSection().",
+     "type": "int"
+    }
+   ],
+   "provenance": "source-comment",
+   "returns": "Return statements observed (**Inferred**): `les di, lpResult mov ax, cx`, `this } } UnlockBuffer(pProInfo)`, `(nFound)`.",
+   "side_effects": [
+    "Performs 4 assignment expressions, some of which may write through pointers or into structures."
+   ],
+   "summary": "GetString - Search file for a specific Section and KeyName Parameters: pProInfo Pointer to information on the INI file lpSection Pointer to section to match in INI file lpKeyName Pointer to key string to match in file lpDefault Default string to return if\u2026",
+   "thread_safety": "**Inferred:** no shared state is written and no synchronisation primitive appears, so the body is re-entrant as far as this analysis can tell."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 8,
+    "pushes": 7,
+    "registers": [
+     "AX",
+     "BX",
+     "CX",
+     "DX",
+     "ES"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 84 lines of masm-win assembly. The body contains 3 call/jump instructions and references 5 registers.",
+    "Calls: GetExePtr, GetCachedFileHandle, MyOpenFile."
+   ],
+   "complexity": "**Inferred:** 8 conditional jumps and 2 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 8 conditional jumps.",
+   "hash": "b1ae05729a17db97",
+   "id": "27b12d5c743d665b",
+   "inferred": true,
+   "name": "InternalAccessResource",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW   hResFile",
+     "name": "hResFile",
+     "text": "**Inferred:** declared with `parmW   hResFile`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmW   hResInfo",
+     "name": "hResInfo",
+     "text": "**Inferred:** declared with `parmW   hResInfo`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmW\tCachedFile",
+     "name": "CachedFile",
+     "text": "**Inferred:** declared with `parmW\tCachedFile`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "InternalAccessResource is an assembly entry point in WIN31/CORE/KERNEL/RESAUX.ASM (line 376) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "BX",
+     "DS",
+     "DX",
+     "SP",
+     "SS"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 11 lines of masm-win assembly. The body contains 0 call/jump instructions and references 6 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "150561cc5c04c894",
+   "id": "27cb4bf00c191641",
+   "inferred": true,
+   "name": "ILocalNotify",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "ILocalNotify is an assembly entry point in WIN31/CORE/KERNEL/LINTERF.ASM (line 1074) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 5 lines of masm-win assembly. The body contains 1 call/jump instructions and references 0 registers.",
+    "Calls: ResidentFindExeFile."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "4b7a2544e8dd9a3e",
+   "id": "27d678269cafc648",
+   "inferred": true,
+   "name": "FindExeFile",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmD   pFile",
+     "name": "pFile",
+     "text": "**Inferred:** declared with `parmD   pFile`, a stack argument.",
+     "type": "DWORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "FindExeFile is an assembly entry point in WIN31/CORE/KERNEL/LDUTIL.ASM (line 941) that searches for an entry.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 1,
+    "pushes": 1,
+    "registers": [
+     "AX",
+     "BX",
+     "CX",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 37 lines of masm-win assembly. The body contains 2 call/jump instructions and references 4 registers.",
+    "Calls: GetFileSize1."
+   ],
+   "complexity": "**Inferred:** 2 conditional jumps and 1 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 2 conditional jumps.",
+   "hash": "82994166af0eac93",
+   "id": "379f5df0ba8b2013",
+   "inferred": true,
+   "name": "GetFileSize",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "GetFileSize is an assembly entry point in WIN31/CORE/KERNEL/DOSINIT.ASM (line 893) that retrieves a value.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "CL"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 11 lines of masm-win assembly. The body contains 2 call/jump instructions and references 1 registers.",
+    "Calls: xhandle, gunlock."
+   ],
+   "complexity": "**Inferred:** 3 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 3 conditional jumps.",
+   "hash": "45b258682a1edeb9",
+   "id": "37abd1be08463020",
+   "inferred": true,
+   "name": "IUnlockSegment",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "IUnlockSegment is an assembly entry point in WIN31/CORE/KERNEL/2GINTERF.ASM (line 724) that locks or unlocks memory.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {},
+   "behavior": [
+    "Source comment: Delete a keyname from the buffer Parameters: lp\t\t\tpointer to keyname returned by FindKey pProInfo\t\tpointer to INI file info Returns: nothing",
+    "**Inferred from the code:** the definition spans lines 2241-2265 (25 lines) and contains 0 branch keywords and 0 loop constructs.",
+    "Calls, with the line numbers where the call appears: BASED_ON_LP (line 2246), MakeRoom (line 2264).",
+    "Contains inline assembly, which is listed with the definition."
+   ],
+   "complexity": "Straight-line code: no branch or loop keywords in the body (O(1)).",
+   "errors": "No explicit error constant is returned. **Inferred:** failures are reported through the return value only, like the rest of this subsystem.",
+   "hash": "a5447beaa1b5639a",
+   "id": "37c720e9c88cdfdb",
+   "inferred": false,
+   "name": "DeleteKey",
+   "ownership": "No allocation or release is performed, so no ownership is transferred.",
+   "params": [
+    {
+     "decl": "LPSTR lp",
+     "name": "lp",
+     "text": "**Inferred:** used 6 times in the body; forwarded to BASED_ON_LP().",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "PROINFO * pProInfo",
+     "name": "pProInfo",
+     "text": "**Inferred:** used 2 times in the body; forwarded to MakeRoom().",
+     "type": "PROINFO *"
+    }
+   ],
+   "provenance": "source-comment",
+   "returns": "No `return` statement carrying a value was found in the definition (**Inferred:** the function falls through, or the exit paths use assembly that this pass does not evaluate).",
+   "side_effects": [
+    "No writes to indexed globals and no allocation calls were detected in the body (**Inferred**)."
+   ],
+   "summary": "Delete a keyname from the buffer Parameters: lp pointer to keyname returned by FindKey pProInfo pointer to INI file info Returns: nothing",
+   "thread_safety": "**Inferred:** no shared state is written and no synchronisation primitive appears, so the body is re-entrant as far as this analysis can tell."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 1,
+    "registers": [
+     "AX",
+     "ES",
+     "SP"
+    ],
+    "stack_adjust": [
+     "2"
+    ]
+   },
+   "behavior": [
+    "**Inferred:** 8 lines of masm assembly. The body contains 0 call/jump instructions and references 3 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "b483284249b1d419",
+   "id": "37df46ac83400801",
+   "inferred": true,
+   "name": "FarDebugDelModule",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "FarDebugDelModule is an assembly entry point in WIN31/CORE/KERNEL/LDDEBUG.ASM (line 1480) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 2,
+    "pushes": 0,
+    "registers": [
+     "BP",
+     "BX",
+     "DS"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 14 lines of masm-win assembly. The body contains 1 call/jump instructions and references 3 registers.",
+    "Calls: real_dos."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "35b6c8ed57b44804",
+   "id": "37f4920bca7938ac",
+   "inferred": true,
+   "name": "set_PDB",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "set_PDB is an assembly entry point in WIN31/CORE/KERNEL/I21TASK.ASM (line 805) that stores a value.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "NEAR",
+     "PUBLIC"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "BX",
+     "DI",
+     "DS",
+     "ES"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 25 lines of masm-win assembly. The body contains 2 call/jump instructions and references 5 registers.",
+    "Calls: HocusROMBase, AssociateSelector32."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "efe637b8cfc4d0de",
+   "id": "470080cfe6c4a4ad",
+   "inferred": true,
+   "name": "CloneROMSelector",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW   selROM",
+     "name": "selROM",
+     "text": "**Inferred:** declared with `parmW   selROM`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmW   selClone",
+     "name": "selClone",
+     "text": "**Inferred:** declared with `parmW   selClone`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "CloneROMSelector is an assembly entry point in WIN31/CORE/KERNEL/3PROTECT.ASM (line 3298) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 3,
+    "pushes": 6,
+    "registers": [
+     "AH",
+     "AL",
+     "AX",
+     "BX",
+     "CX",
+     "DI",
+     "DS",
+     "DX",
+     "ES",
+     "SI",
+     "SS"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 153 lines of masm-win assembly. The body contains 3 call/jump instructions and references 11 registers.",
+    "Calls: GetExePtr, AllocSelectorArray, SetResourceOwner."
+   ],
+   "complexity": "**Inferred:** 23 conditional jumps and 2 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 23 conditional jumps.",
+   "hash": "8f936371a8aa2eb9",
+   "id": "47494e4ccf6d172a",
+   "inferred": true,
+   "name": "ILoadResource",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW\thResFile",
+     "name": "hResFile",
+     "text": "**Inferred:** declared with `parmW\thResFile`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmW\thResInfo",
+     "name": "hResInfo",
+     "text": "**Inferred:** declared with `parmW\thResInfo`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "ILoadResource is an assembly entry point in WIN31/CORE/KERNEL/RESAUX.ASM (line 856) that loads data into memory.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR",
+     "NONWIN"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "CX",
+     "DI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "Source comment: BOOL IsBadStringPtr(LPSTR lpsz, UINT cch)",
+    "**Inferred:** 17 lines of masm-win assembly. The body contains 0 call/jump instructions and references 3 registers."
+   ],
+   "complexity": "**Inferred:** 1 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 1 conditional jumps.",
+   "hash": "6d049fd8fe46630c",
+   "id": "57272f49e421fed2",
+   "inferred": false,
+   "name": "IsBadStringPtr",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "ParmD   lpsz",
+     "name": "lpsz",
+     "text": "**Inferred:** declared with `ParmD   lpsz`, a stack argument.",
+     "type": "DWORD"
+    },
+    {
+     "decl": "ParmW   cchMax",
+     "name": "cchMax",
+     "text": "**Inferred:** declared with `ParmW   cchMax`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "source-comment",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "BOOL IsBadStringPtr(LPSTR lpsz, UINT cch)",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "FAR"
+    ],
+    "convention": "MASM PROC: FAR",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "DS",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 18 lines of masm-win assembly. The body contains 0 call/jump instructions and references 2 registers."
+   ],
+   "complexity": "**Inferred:** 2 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 2 conditional jumps.",
+   "hash": "2ad2d3003a9be77a",
+   "id": "672b72494dda0d40",
+   "inferred": true,
+   "name": "FarGetEnv",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the PROC convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "FarGetEnv is an assembly entry point in WIN31/CORE/KERNEL/LDOPEN.ASM (line 976) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "EAX",
+     "EDX"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 11 lines of masm-win assembly. The body contains 1 call/jump instructions and references 2 registers.",
+    "Calls: alloc_data_sel."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "f7d6de95b64e0b2b",
+   "id": "6779dc70d8370ac3",
+   "inferred": true,
+   "name": "alloc_data_sel16",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmD   base",
+     "name": "base",
+     "text": "**Inferred:** declared with `parmD   base`, a stack argument.",
+     "type": "DWORD"
+    },
+    {
+     "decl": "parmW   limit",
+     "name": "limit",
+     "text": "**Inferred:** declared with `parmW   limit`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "alloc_data_sel16 is an assembly entry point in WIN31/CORE/KERNEL/3PROTECT.ASM (line 815) that creates or allocates an object.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "BX",
+     "DI",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 20 lines of masm-win assembly. The body contains 4 call/jump instructions and references 4 registers.",
+    "Calls: lenter, lalign, lcompact, lleave."
+   ],
+   "complexity": "**Inferred:** 3 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 3 conditional jumps.",
+   "hash": "e81224db161fa002",
+   "id": "677e6e2c73ce82a2",
+   "inferred": true,
+   "name": "LocalCompact",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW   minBytes",
+     "name": "minBytes",
+     "text": "**Inferred:** declared with `parmW   minBytes`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "LocalCompact is an assembly entry point in WIN31/CORE/KERNEL/LINTERF.ASM (line 899) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR",
+     "NONWIN"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "BX",
+     "CX",
+     "DX",
+     "ES"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "Source comment: BOOL IsBadHugeWritePtr(VOID HUGE*lp, DWORD cb)",
+    "**Inferred:** 35 lines of masm-win assembly. The body contains 0 call/jump instructions and references 5 registers."
+   ],
+   "complexity": "**Inferred:** 3 conditional jumps and 1 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 3 conditional jumps.",
+   "hash": "119015838b4596fc",
+   "id": "6789628a8839770b",
+   "inferred": false,
+   "name": "IsBadHugeWritePtr",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "ParmD\tlp",
+     "name": "lp",
+     "text": "**Inferred:** declared with `ParmD\tlp`, a stack argument.",
+     "type": "DWORD"
+    },
+    {
+     "decl": "ParmD   cb",
+     "name": "cb",
+     "text": "**Inferred:** declared with `ParmD   cb`, a stack argument.",
+     "type": "DWORD"
+    }
+   ],
+   "provenance": "source-comment",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "BOOL IsBadHugeWritePtr(VOID HUGE*lp, DWORD cb)",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 1,
+    "pushes": 1,
+    "registers": [
+     "AL",
+     "AX",
+     "DS"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 11 lines of masm-win assembly. The body contains 1 call/jump instructions and references 3 registers.",
+    "Calls: MISCMapDStoDATA."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "bdaedfb7cffe23f7",
+   "id": "67a6880de4423c65",
+   "inferred": true,
+   "name": "GetNumTasks",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "GetNumTasks is an assembly entry point in WIN31/CORE/KERNEL/TASK.ASM (line 1731) that retrieves a value.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 9 lines of masm-win assembly. The body contains 2 call/jump instructions and references 0 registers.",
+    "Calls: xhandle, gunlock."
+   ],
+   "complexity": "**Inferred:** 2 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 2 conditional jumps.",
+   "hash": "6a420c379e78d45f",
+   "id": "67aa865a5d8396b2",
+   "inferred": true,
+   "name": "IGlobalUnfix",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "IGlobalUnfix is an assembly entry point in WIN31/CORE/KERNEL/2GINTERF.ASM (line 737) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "GLOBAL"
+    ],
+    "convention": "Bare exported label; the caller must set up registers itself",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 1 lines of masm-win assembly. The body contains 0 call/jump instructions and references 0 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "ea3fb911517f002c",
+   "id": "67c1f4ea41c4563d",
+   "inferred": true,
+   "name": "alloc_fixed",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the label convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "alloc_fixed is an assembly entry point in WIN31/CORE/KERNEL/2GALLOC.ASM (line 194) that creates or allocates an object.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 2,
+    "pushes": 2,
+    "registers": [
+     "AX",
+     "BH",
+     "BL",
+     "BX",
+     "CX",
+     "DI",
+     "DS",
+     "DX",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 43 lines of masm-win assembly. The body contains 4 call/jump instructions and references 9 registers.",
+    "Calls: MISCMapDStoDATA, SetDefaultPro, GetString, UnlockBuffer."
+   ],
+   "complexity": "**Inferred:** 3 conditional jumps and 1 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 3 conditional jumps.",
+   "hash": "382a97fc8347ed68",
+   "id": "7730ac62fc237e91",
+   "inferred": true,
+   "name": "GetProfileInt",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmD\tsection",
+     "name": "section",
+     "text": "**Inferred:** declared with `parmD\tsection`, a stack argument.",
+     "type": "DWORD"
+    },
+    {
+     "decl": "parmD\tkeyword",
+     "name": "keyword",
+     "text": "**Inferred:** declared with `parmD\tkeyword`, a stack argument.",
+     "type": "DWORD"
+    },
+    {
+     "decl": "parmW\tdefint",
+     "name": "defint",
+     "text": "**Inferred:** declared with `parmW\tdefint`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "GetProfileInt is an assembly entry point in WIN31/CORE/KERNEL/USERPRO.ASM (line 287) that retrieves a value.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "BX",
+     "DX",
+     "ES",
+     "SP",
+     "SS"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 13 lines of masm-win assembly. The body contains 0 call/jump instructions and references 6 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "ee4abf46f55a5c0a",
+   "id": "7749f9a6c956737f",
+   "inferred": true,
+   "name": "SetTaskSignalProc",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "SetTaskSignalProc is an assembly entry point in WIN31/CORE/KERNEL/CONTEXT.ASM (line 454) that stores a value.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 6,
+    "pushes": 6,
+    "registers": [
+     "AX",
+     "BX",
+     "CX",
+     "DI",
+     "DS",
+     "EAX",
+     "EBX",
+     "ES",
+     "ESI",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 60 lines of masm-win assembly. The body contains 0 call/jump instructions and references 10 registers."
+   ],
+   "complexity": "**Inferred:** 8 conditional jumps and 1 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 8 conditional jumps.",
+   "hash": "5cfec52ce411657e",
+   "id": "778ea2385f010215",
+   "inferred": true,
+   "name": "check_free_list",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "check_free_list is an assembly entry point in WIN31/CORE/KERNEL/3GALLOC.ASM (line 1343) that validates its input.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "CL"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 8 lines of masm-win assembly. The body contains 0 call/jump instructions and references 1 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "0e0fbf2e30299893",
+   "id": "77ee1c037c555e18",
+   "inferred": true,
+   "name": "I_lread",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "I_lread is an assembly entry point in WIN31/CORE/KERNEL/DISKIO.ASM (line 98) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 8,
+    "pushes": 8,
+    "registers": [
+     "AX",
+     "CX",
+     "DI",
+     "DS",
+     "EAX",
+     "EBX",
+     "ECX",
+     "EDX",
+     "ES",
+     "ESI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 85 lines of masm-win assembly. The body contains 1 call/jump instructions and references 10 registers.",
+    "Calls: DiscardCodeSegment."
+   ],
+   "complexity": "**Inferred:** 17 conditional jumps and 1 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 17 conditional jumps.",
+   "hash": "20d891e07a7a5e39",
+   "id": "873ee07127a3fb94",
+   "inferred": true,
+   "name": "gdiscard",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "gdiscard is an assembly entry point in WIN31/CORE/KERNEL/3GCOMPAC.ASM (line 936) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "CX",
+     "DI",
+     "DX"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 13 lines of masm-win assembly. The body contains 0 call/jump instructions and references 4 registers."
+   ],
+   "complexity": "**Inferred:** 2 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 2 conditional jumps.",
+   "hash": "11586a3a1d633971",
+   "id": "87aac62389c10e3a",
+   "inferred": true,
+   "name": "CheckMem",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "CheckMem is an assembly entry point in WIN31/CORE/KERNEL/3GINTERF.ASM (line 98) that validates its input.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {},
+   "behavior": [
+    "Source comment: Add a new result string to the buffer. It assumes that the keyname and '=' are already there.  This routine may be overwriting an existing result.  The result is terminated with a CR, LR. Parameters: lpDest\t\t\tpointer to where to add the result lpSrc\t\t\tpointer to the result count\t\t\tlength of lpSrc",
+    "**Inferred from the code:** the definition spans lines 2355-2372 (18 lines) and contains 0 branch keywords and 0 loop constructs.",
+    "Contains inline assembly, which is listed with the definition."
+   ],
+   "complexity": "Straight-line code: no branch or loop keywords in the body (O(1)).",
+   "errors": "No explicit error constant is returned. **Inferred:** failures are reported through the return value only, like the rest of this subsystem.",
+   "hash": "d25c17798243ea7e",
+   "id": "87bfd98d561f9713",
+   "inferred": false,
+   "name": "InsertResult",
+   "ownership": "No allocation or release is performed, so no ownership is transferred.",
+   "params": [
+    {
+     "decl": "LPSTR lpDest",
+     "name": "lpDest",
+     "text": "**Inferred:** used 2 times in the body.",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "LPSTR lpSrc",
+     "name": "lpSrc",
+     "text": "**Inferred:** used 2 times in the body.",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "short count",
+     "name": "count",
+     "text": "**Inferred:** used 2 times in the body.",
+     "type": "short"
+    }
+   ],
+   "provenance": "source-comment",
+   "returns": "No `return` statement carrying a value was found in the definition (**Inferred:** the function falls through, or the exit paths use assembly that this pass does not evaluate).",
+   "side_effects": [
+    "No writes to indexed globals and no allocation calls were detected in the body (**Inferred**)."
+   ],
+   "summary": "Add a new result string to the buffer.",
+   "thread_safety": "**Inferred:** no shared state is written and no synchronisation primitive appears, so the body is re-entrant as far as this analysis can tell."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "FAR",
+     "PUBLIC",
+     "PASCAL"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "DS",
+     "DX",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 8 lines of masm-win assembly. The body contains 0 call/jump instructions and references 4 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "d5e7e4f08b4c1a43",
+   "id": "87de956f3da5a919",
+   "inferred": true,
+   "name": "GetWinoldapHooks",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "GetWinoldapHooks is an assembly entry point in WIN31/CORE/KERNEL/WINEXEC.ASM (line 228) that retrieves a value.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 1,
+    "pushes": 1,
+    "registers": [
+     "AL",
+     "AX",
+     "BX",
+     "CX",
+     "DI",
+     "DL",
+     "DX",
+     "ES",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 113 lines of masm-win assembly. The body contains 1 call/jump instructions and references 9 registers.",
+    "Calls: LoadSegment."
+   ],
+   "complexity": "**Inferred:** 16 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 16 conditional jumps.",
+   "hash": "38658b4bb9e75bc0",
+   "id": "87ecf0401c5432ff",
+   "inferred": true,
+   "name": "EntProcAddress",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW\thExe",
+     "name": "hExe",
+     "text": "**Inferred:** declared with `parmW\thExe`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmW\tentno",
+     "name": "entno",
+     "text": "**Inferred:** declared with `parmW\tentno`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmW\tbNoRip",
+     "name": "bNoRip",
+     "text": "**Inferred:** declared with `parmW\tbNoRip`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "EntProcAddress is an assembly entry point in WIN31/CORE/KERNEL/LDUTIL.ASM (line 435) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "ES"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 9 lines of masm-win assembly. The body contains 0 call/jump instructions and references 2 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "ad50006e9256127e",
+   "id": "97324bb7555fc748",
+   "inferred": true,
+   "name": "IsWinoldapTask",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "IsWinoldapTask is an assembly entry point in WIN31/CORE/KERNEL/CONTEXT.ASM (line 544) that tests a condition and returns a boolean.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 1,
+    "pushes": 1,
+    "registers": [
+     "AX",
+     "CS",
+     "DH",
+     "DX"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 23 lines of masm-win assembly. The body contains 0 call/jump instructions and references 4 registers."
+   ],
+   "complexity": "**Inferred:** 4 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 4 conditional jumps.",
+   "hash": "30d0df9e7e277bc6",
+   "id": "97a08cb5c35f8234",
+   "inferred": true,
+   "name": "IsCodeSelector",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW Candidate",
+     "name": "Candidate",
+     "text": "**Inferred:** declared with `parmW Candidate`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "IsCodeSelector is an assembly entry point in WIN31/CORE/KERNEL/RIPAUX.ASM (line 776) that tests a condition and returns a boolean.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 5,
+    "pushes": 5,
+    "registers": [
+     "AX",
+     "BX",
+     "CL",
+     "CX",
+     "DS",
+     "EAX",
+     "EBX",
+     "EDX",
+     "ESI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 52 lines of masm-win assembly. The body contains 5 call/jump instructions and references 9 registers.",
+    "Calls: gsearch, get_arena_pointer32, PreallocArena, gmarkfree, gmovebusy."
+   ],
+   "complexity": "**Inferred:** 6 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 6 conditional jumps.",
+   "hash": "540cfa6a95ef52a4",
+   "id": "a72a8e3261eeae6c",
+   "inferred": true,
+   "name": "gwire",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "gwire is an assembly entry point in WIN31/CORE/KERNEL/3GINTERF.ASM (line 1011) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "near",
+     "PUBLIC"
+    ],
+    "convention": "MASM PROC: near, PUBLIC",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "BP",
+     "BX",
+     "CS",
+     "CX"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 11 lines of masm-win assembly. The body contains 0 call/jump instructions and references 5 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "ec2dc626afcb599b",
+   "id": "a789933ddd26ad1b",
+   "inferred": true,
+   "name": "Set_GO_BP",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the PROC convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "Set_GO_BP is an assembly entry point in WIN31/CORE/KERNEL/LDINT.ASM (line 497) that stores a value.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "DX"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 6 lines of masm-win assembly. The body contains 1 call/jump instructions and references 2 registers.",
+    "Calls: MyLock."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "078c643bb9571c19",
+   "id": "a791f668e4cd92e6",
+   "inferred": true,
+   "name": "IGlobalHandle",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW   selector",
+     "name": "selector",
+     "text": "**Inferred:** declared with `parmW   selector`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "IGlobalHandle is an assembly entry point in WIN31/CORE/KERNEL/2GINTERF.ASM (line 639) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "CS",
+     "ES"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 5 lines of masm-win assembly. The body contains 0 call/jump instructions and references 2 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "2239b72a8849c8ba",
+   "id": "a7d6563d723d3ed5",
+   "inferred": true,
+   "name": "SetKernelESProc",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "SetKernelESProc is an assembly entry point in WIN31/CORE/KERNEL/3PROTECT.ASM (line 2578) that stores a value.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 2,
+    "pushes": 2,
+    "registers": [
+     "AX",
+     "BX",
+     "CX",
+     "DI",
+     "DS",
+     "DX",
+     "EAX",
+     "EBX",
+     "ECX",
+     "EDI",
+     "EDX",
+     "ES",
+     "ESI",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 106 lines of masm-win assembly. The body contains 3 call/jump instructions and references 14 registers.",
+    "Calls: ginit, GrowHeap."
+   ],
+   "complexity": "**Inferred:** 4 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 4 conditional jumps.",
+   "hash": "8e71f42daa36e4f1",
+   "id": "a7f519ae94bd1513",
+   "inferred": true,
+   "name": "GlobalInit",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW   hdelta",
+     "name": "hdelta",
+     "text": "**Inferred:** declared with `parmW   hdelta`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmW   palloc",
+     "name": "palloc",
+     "text": "**Inferred:** declared with `parmW   palloc`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmW   pstart",
+     "name": "pstart",
+     "text": "**Inferred:** declared with `parmW   pstart`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmW   pend",
+     "name": "pend",
+     "text": "**Inferred:** declared with `parmW   pend`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "GlobalInit is an assembly entry point in WIN31/CORE/KERNEL/3GMEMINI.ASM (line 97) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 1,
+    "pushes": 1,
+    "registers": [
+     "AX",
+     "DI",
+     "DS",
+     "ES"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 18 lines of masm-win assembly. The body contains 0 call/jump instructions and references 4 registers."
+   ],
+   "complexity": "**Inferred:** 1 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 1 conditional jumps.",
+   "hash": "714f8c9d324ef35c",
+   "id": "a7fc3ca4651bf951",
+   "inferred": true,
+   "name": "init_alias_list",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "init_alias_list is an assembly entry point in WIN31/CORE/KERNEL/2GMEMINI.ASM (line 989) that initialises state.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 7 lines of masm-win assembly. The body contains 1 call/jump instructions and references 0 registers.",
+    "Calls: final_call_for_DOS."
+   ],
+   "complexity": "**Inferred:** 1 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 1 conditional jumps.",
+   "hash": "8a71098d5b1c95c1",
+   "id": "b71cd6a935007077",
+   "inferred": true,
+   "name": "FileHandleCall",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "FileHandleCall is an assembly entry point in WIN31/CORE/KERNEL/I21FILE.ASM (line 198) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "DI",
+     "DS",
+     "EAX",
+     "EBX",
+     "ECX",
+     "EDX",
+     "ESI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 28 lines of masm-win assembly. The body contains 1 call/jump instructions and references 7 registers.",
+    "Calls: alloc_arena_header."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "c6d648b001abcec5",
+   "id": "b7a20de81d0853a3",
+   "inferred": true,
+   "name": "gsplice",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "gsplice is an assembly entry point in WIN31/CORE/KERNEL/3GALLOC.ASM (line 966) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AX",
+     "BL",
+     "CL",
+     "CX",
+     "DI",
+     "ES",
+     "SI",
+     "SS"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 48 lines of masm-win assembly. The body contains 2 call/jump instructions and references 8 registers.",
+    "Calls: strcmpi, FreeBuffer."
+   ],
+   "complexity": "**Inferred:** 6 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 6 conditional jumps.",
+   "hash": "bcfff71d5b59f917",
+   "id": "c7074f9d30fd813c",
+   "inferred": true,
+   "name": "SetPrivatePro",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmD\tlpszProfile",
+     "name": "lpszProfile",
+     "text": "**Inferred:** declared with `parmD\tlpszProfile`, a stack argument.",
+     "type": "DWORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "SetPrivatePro is an assembly entry point in WIN31/CORE/KERNEL/USERPRO.ASM (line 175) that stores a value.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "GLOBAL"
+    ],
+    "convention": "Bare exported label; the caller must set up registers itself",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "Source comment: When the object is discarded, we have to remove the sel table pointer to the object (this points to the >owner< of the block for discardable objects)",
+    "**Inferred:** 1 lines of masm-win assembly. The body contains 0 call/jump instructions and references 0 registers."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "8ea1e1c9933c76a6",
+   "id": "c71c67e09f84e714",
+   "inferred": false,
+   "name": "object_discarded",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "source-comment",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the label convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "When the object is discarded, we have to remove the sel table pointer to the object (this points to the >owner< of the block for discardable objects)",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "near",
+     "PUBLIC"
+    ],
+    "convention": "MASM PROC: near, PUBLIC",
+    "pops": 2,
+    "pushes": 2,
+    "registers": [
+     "AL",
+     "AX",
+     "BP",
+     "BX",
+     "CS",
+     "CX",
+     "DS",
+     "DX",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 61 lines of masm-win assembly. The body contains 3 call/jump instructions and references 9 registers.",
+    "Calls: TextMode, HasGPHandler, GPContinue."
+   ],
+   "complexity": "**Inferred:** 6 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 6 conditional jumps.",
+   "hash": "9eae019d504cb050",
+   "id": "c7210a868079f4dd",
+   "inferred": true,
+   "name": "FaultFilter",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the PROC convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "FaultFilter is an assembly entry point in WIN31/CORE/KERNEL/LDINT.ASM (line 429) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AL",
+     "AX",
+     "BX",
+     "CH",
+     "CX",
+     "SI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 28 lines of masm-win assembly. The body contains 1 call/jump instructions and references 6 registers.",
+    "Calls: ldref."
+   ],
+   "complexity": "**Inferred:** 5 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 5 conditional jumps.",
+   "hash": "dd81ddf25644cbd7",
+   "id": "c76458f6ec0b2520",
+   "inferred": true,
+   "name": "ILocalUnlock",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW   h",
+     "name": "h",
+     "text": "**Inferred:** declared with `parmW   h`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "ILocalUnlock is an assembly entry point in WIN31/CORE/KERNEL/LINTERF.ASM (line 823) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AL",
+     "AX",
+     "BL",
+     "BX",
+     "CH",
+     "CL",
+     "CX",
+     "SP",
+     "SS"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 24 lines of masm-win assembly. The body contains 0 call/jump instructions and references 9 registers."
+   ],
+   "complexity": "**Inferred:** 3 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 3 conditional jumps.",
+   "hash": "ccdc19b83b7ef48f",
+   "id": "c76458f6ec0b2520-1",
+   "inferred": true,
+   "name": "ILocalUnlock",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "ILocalUnlock is an assembly entry point in WIN31/CORE/KERNEL/LINTERF.ASM (line 853) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "NEAR",
+     "PUBLIC"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 2,
+    "pushes": 2,
+    "registers": [
+     "DI",
+     "DS",
+     "EAX",
+     "EBX",
+     "ECX",
+     "EDX",
+     "ESI"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 48 lines of masm-win assembly. The body contains 3 call/jump instructions and references 7 registers.",
+    "Calls: gmoveable, guc_findfree, gmovebusy."
+   ],
+   "complexity": "**Inferred:** 7 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 7 conditional jumps.",
+   "hash": "5a6f4bcbef9f48a0",
+   "id": "d741eb8b75123a4d",
+   "inferred": true,
+   "name": "guncompact",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "guncompact is an assembly entry point in WIN31/CORE/KERNEL/3GCOMPAC.ASM (line 1501) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {},
+   "behavior": [
+    "Source comment: Parameters: lpSection\t\tPointer to section to match in INI file lpKeyName\t\tPointer to key string to match in file lpDefault\t\tDefault string to return if not found lpResult\t\tString to fill in nSize\t\t\tMax number of characters to copy [lpFile]\t\tFile to use for Private INI Returns: string from file or lpDefault copied to lpResult < nSize - 2\t\tNumber of characters copied to lpResult nSize - 2\t\tlpResult was not big enough",
+    "**Inferred from the code:** the definition spans lines 221-242 (22 lines) and contains 0 branch keywords and 0 loop constructs.",
+    "Calls, with the line numbers where the call appears: FlushDirtyFile (line 235), GetString (line 237).",
+    "Reads global state: WinIniInfo, fWriteOutProfilesReenter."
+   ],
+   "complexity": "Straight-line code: no branch or loop keywords in the body (O(1)).",
+   "errors": "No explicit error constant is returned. **Inferred:** failures are reported through the return value only, like the rest of this subsystem.",
+   "hash": "e2eb7ee9c926bb05",
+   "id": "d747adc31fbb0cc3",
+   "inferred": false,
+   "name": "IGetProfileString",
+   "ownership": "No allocation or release is performed, so no ownership is transferred.",
+   "params": [
+    {
+     "decl": "LPSTR lpSection",
+     "name": "lpSection",
+     "text": "**Inferred:** used 2 times in the body; forwarded to GetString().",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "LPSTR lpKeyName",
+     "name": "lpKeyName",
+     "text": "**Inferred:** used 2 times in the body; forwarded to GetString().",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "LPSTR lpDefault",
+     "name": "lpDefault",
+     "text": "**Inferred:** used 2 times in the body; forwarded to GetString().",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "LPSTR lpResult",
+     "name": "lpResult",
+     "text": "**Inferred:** used 2 times in the body; forwarded to GetString().",
+     "type": "LPSTR"
+    },
+    {
+     "decl": "int nSize",
+     "name": "nSize",
+     "text": "**Inferred:** used 2 times in the body; forwarded to GetString().",
+     "type": "int"
+    }
+   ],
+   "provenance": "source-comment",
+   "returns": "Return statements observed (**Inferred**): `nReturn`.",
+   "side_effects": [
+    "Performs 1 assignment expressions, some of which may write through pointers or into structures."
+   ],
+   "summary": "Parameters: lpSection Pointer to section to match in INI file lpKeyName Pointer to key string to match in file lpDefault Default string to return if not found lpResult String to fill in nSize Max number of characters to copy [lpFile] File to use for Private\u2026",
+   "thread_safety": "**Inferred:** no shared state is written and no synchronisation primitive appears, so the body is re-entrant as far as this analysis can tell."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 3,
+    "pushes": 3,
+    "registers": [
+     "AH",
+     "AL",
+     "AX",
+     "BX",
+     "CL",
+     "CX",
+     "DI",
+     "DS",
+     "DX",
+     "ES",
+     "SS"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 97 lines of masm-win assembly. The body contains 3 call/jump instructions and references 11 registers.",
+    "Calls: TextMode, InternalDisableDOS, ExitKernel."
+   ],
+   "complexity": "**Inferred:** 5 conditional jumps and 1 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 5 conditional jumps.",
+   "hash": "655fcf1d94eba7e6",
+   "id": "e75f2b1fa2c4b948",
+   "inferred": true,
+   "name": "FatalExitDeath",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW\terrCode",
+     "name": "errCode",
+     "text": "**Inferred:** declared with `parmW\terrCode`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "FatalExitDeath is an assembly entry point in WIN31/CORE/KERNEL/RIPAUX.ASM (line 408) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "FAR",
+     "NODATA",
+     "ATOMIC"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 4 lines of masm-win assembly. The body contains 1 call/jump instructions and references 0 registers.",
+    "Calls: lrepsetup."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "6d0e85a84da704bc",
+   "id": "e78c206411c31263",
+   "inferred": true,
+   "name": "Far_lrepsetup",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "Far_lrepsetup is an assembly entry point in WIN31/CORE/KERNEL/LDSELF.ASM (line 175) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {},
+   "behavior": [
+    "**Inferred from the code:** the definition spans lines 197-285 (89 lines) and contains 15 branch keywords and 2 loop constructs.",
+    "Calls, with the line numbers where the call appears: LoadWsprintf (line 218), GetProcName (line 226), GetProcName (line 229), GetOwnerName (line 257), FarGetOwner (line 258), GetOwnerName (line 261).",
+    "Reads global state: DebugOptions, szD32, szLP, szParam, szX32."
+   ],
+   "complexity": "**Inferred:** 15 branch keywords and 2 loop constructs; the cost grows with the data the loops walk (at most O(n) per nesting level).",
+   "errors": "**Inferred:** the definition returns the constants `FALSE`, `TRUE`, which are the failure or success values callers can test.",
+   "hash": "5a048c830fc8f19b",
+   "id": "f71a4037e71c8faa",
+   "inferred": true,
+   "name": "LogParamError2",
+   "ownership": "No allocation or release is performed, so no ownership is transferred.",
+   "params": [
+    {
+     "decl": "WORD err",
+     "name": "(unnamed)",
+     "text": "No use of this parameter was detected in the body.",
+     "type": "unspecified"
+    },
+    {
+     "decl": "FARPROC lpfn",
+     "name": "(unnamed)",
+     "text": "No use of this parameter was detected in the body.",
+     "type": "unspecified"
+    },
+    {
+     "decl": "VOID FAR* param",
+     "name": "(unnamed)",
+     "text": "No use of this parameter was detected in the body.",
+     "type": "unspecified"
+    },
+    {
+     "decl": "WORD caller",
+     "name": "(unnamed)",
+     "text": "No use of this parameter was detected in the body.",
+     "type": "unspecified"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "Return statements observed (**Inferred**): `FALSE`, `TRUE`, `FatalExitC(err)`.",
+   "side_effects": [
+    "Performs 15 assignment expressions, some of which may write through pointers or into structures."
+   ],
+   "summary": "LogParamError2 (function in WIN31/CORE/KERNEL/ERROR.C, line 197) performs a specific step of the subsystem it belongs to. It calls LoadWsprintf(), GetProcName(), GetOwnerName() and FarGetOwner().",
+   "thread_safety": "**Inferred:** no shared state is written and no synchronisation primitive appears, so the body is re-entrant as far as this analysis can tell."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 12 lines of masm-win assembly. The body contains 4 call/jump instructions and references 0 registers.",
+    "Calls: PathDrvDSDX, SetErrorDrvDSDX, SetCarryRet, RestoreRegs."
+   ],
+   "complexity": "**Inferred:** 2 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 2 conditional jumps.",
+   "hash": "d4c402ed68ebb04a",
+   "id": "f72aa1863d8d6330",
+   "inferred": true,
+   "name": "ExecCall",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "ExecCall is an assembly entry point in WIN31/CORE/KERNEL/I21TASK.ASM (line 416) that performs a specific step of the subsystem it belongs to.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  },
+  {
+   "asm": {
+    "attributes": [
+     "PUBLIC",
+     "NEAR"
+    ],
+    "convention": "cProc macro (Pascal argument order, arguments on the stack)",
+    "pops": 0,
+    "pushes": 0,
+    "registers": [
+     "AL",
+     "AX",
+     "DS"
+    ],
+    "stack_adjust": []
+   },
+   "behavior": [
+    "**Inferred:** 11 lines of masm-win assembly. The body contains 1 call/jump instructions and references 3 registers.",
+    "Calls: AssociateSelector."
+   ],
+   "complexity": "**Inferred:** 0 conditional jumps and 0 loop-style backward jumps.",
+   "errors": "**Inferred:** failures are signalled through the returned flags or the zero flag; the body contains 0 conditional jumps.",
+   "hash": "96e9f32b20cdc727",
+   "id": "f7484100320a4041",
+   "inferred": true,
+   "name": "SetROMOwner",
+   "ownership": "Assembly entry points neither allocate nor free through a language runtime.",
+   "params": [
+    {
+     "decl": "parmW\tSelector",
+     "name": "Selector",
+     "text": "**Inferred:** declared with `parmW\tSelector`, a stack argument.",
+     "type": "WORD"
+    },
+    {
+     "decl": "parmW\tOwner",
+     "name": "Owner",
+     "text": "**Inferred:** declared with `parmW\tOwner`, a stack argument.",
+     "type": "WORD"
+    }
+   ],
+   "provenance": "generated",
+   "returns": "**Inferred:** the value is returned in AX (DX:AX for a 32-bit result), per the cProc convention used by this file.",
+   "side_effects": [
+    "**Inferred:** registers and flags listed below are clobbered; memory is touched through the pointers passed on the stack."
+   ],
+   "summary": "SetROMOwner is an assembly entry point in WIN31/CORE/KERNEL/2PROTECT.ASM (line 2974) that stores a value.",
+   "thread_safety": "**Inferred:** the routine runs with interrupts enabled unless the body disables them (0 `cli` instructions found)."
+  }
+ ],
+ "shard": 7
+}

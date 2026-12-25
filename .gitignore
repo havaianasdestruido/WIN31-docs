@@ -1,0 +1,20 @@
+# Full-tree generation output (measurement artifacts, see REPORT.md).
+# Regenerate with: python3 -m docgen --config docgen.full.yaml
+docs-full/
+tools/docgen/state-full/
+tools/docgen/descriptions-full/
+
+# Smoke-test outputs
+docs-smoke/
+tools/docgen/state-smoke/
+tools/docgen/descriptions-smoke/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node (the site keeps its own .gitignore)
+docs-site/node_modules/
+docs-site/build/
+docs-site/.docusaurus/

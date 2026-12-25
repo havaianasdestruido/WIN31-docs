@@ -1,0 +1,232 @@
+[
+ {
+  "arguments": [
+   "cl",
+   "cl",
+   "-c",
+   "-FPc",
+   "-G2sw",
+   "-W3",
+   "-AM",
+   "-Oalps",
+   "-Zp",
+   "-DOS2",
+   "-I.",
+   "-c",
+   "/home/user/WIN31-docs/WIN31/CORE/KERNEL/DISASM.C"
+  ],
+  "directory": "/home/user/WIN31-docs/WIN31/CORE/KERNEL",
+  "docgen": {
+   "language": "c",
+   "synthesised": true
+  },
+  "file": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/DISASM.C"
+ },
+ {
+  "arguments": [
+   "cl",
+   "cl",
+   "-c",
+   "-FPc",
+   "-G2sw",
+   "-W3",
+   "-AM",
+   "-Oalps",
+   "-Zp",
+   "-DOS2",
+   "-I.",
+   "-c",
+   "/home/user/WIN31-docs/WIN31/CORE/KERNEL/ERROR.C"
+  ],
+  "directory": "/home/user/WIN31-docs/WIN31/CORE/KERNEL",
+  "docgen": {
+   "language": "c",
+   "synthesised": true
+  },
+  "file": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/ERROR.C"
+ },
+ {
+  "arguments": [
+   "cl",
+   "cl",
+   "-c",
+   "-FPc",
+   "-G2sw",
+   "-W3",
+   "-AM",
+   "-Oalps",
+   "-Zp",
+   "-DOS2",
+   "-I.",
+   "-c",
+   "/home/user/WIN31-docs/WIN31/CORE/KERNEL/FIXEXE.C"
+  ],
+  "directory": "/home/user/WIN31-docs/WIN31/CORE/KERNEL",
+  "docgen": {
+   "language": "c",
+   "synthesised": true
+  },
+  "file": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/FIXEXE.C"
+ },
+ {
+  "arguments": [
+   "cl",
+   "cl",
+   "-c",
+   "-FPc",
+   "-G2sw",
+   "-W3",
+   "-AM",
+   "-Oalps",
+   "-Zp",
+   "-DOS2",
+   "-I.",
+   "-c",
+   "/home/user/WIN31-docs/WIN31/CORE/KERNEL/IKERNEL.H"
+  ],
+  "directory": "/home/user/WIN31-docs/WIN31/CORE/KERNEL",
+  "docgen": {
+   "language": "header",
+   "synthesised": true
+  },
+  "file": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/IKERNEL.H"
+ },
+ {
+  "arguments": [
+   "cl",
+   "cl",
+   "-c",
+   "-FPc",
+   "-G2sw",
+   "-W3",
+   "-AM",
+   "-Oalps",
+   "-Zp",
+   "-DOS2",
+   "-I.",
+   "-c",
+   "/home/user/WIN31-docs/WIN31/CORE/KERNEL/KERNEL.H"
+  ],
+  "directory": "/home/user/WIN31-docs/WIN31/CORE/KERNEL",
+  "docgen": {
+   "language": "header",
+   "synthesised": true
+  },
+  "file": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/KERNEL.H"
+ },
+ {
+  "arguments": [
+   "cl",
+   "cl",
+   "-c",
+   "-FPc",
+   "-G2sw",
+   "-W3",
+   "-AM",
+   "-Oalps",
+   "-Zp",
+   "-DOS2",
+   "-I.",
+   "-c",
+   "/home/user/WIN31-docs/WIN31/CORE/KERNEL/LZEXP.C"
+  ],
+  "directory": "/home/user/WIN31-docs/WIN31/CORE/KERNEL",
+  "docgen": {
+   "language": "c",
+   "synthesised": true
+  },
+  "file": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/LZEXP.C"
+ },
+ {
+  "arguments": [
+   "cl",
+   "cl",
+   "-c",
+   "-FPc",
+   "-G2sw",
+   "-W3",
+   "-AM",
+   "-Oalps",
+   "-Zp",
+   "-DOS2",
+   "-I.",
+   "-c",
+   "/home/user/WIN31-docs/WIN31/CORE/KERNEL/NEWEXE.H"
+  ],
+  "directory": "/home/user/WIN31-docs/WIN31/CORE/KERNEL",
+  "docgen": {
+   "language": "header",
+   "synthesised": true
+  },
+  "file": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/NEWEXE.H"
+ },
+ {
+  "arguments": [
+   "cl",
+   "cl",
+   "-c",
+   "-FPc",
+   "-G2sw",
+   "-W3",
+   "-AM",
+   "-Oalps",
+   "-Zp",
+   "-DOS2",
+   "-I.",
+   "-c",
+   "/home/user/WIN31-docs/WIN31/CORE/KERNEL/RIP.C"
+  ],
+  "directory": "/home/user/WIN31-docs/WIN31/CORE/KERNEL",
+  "docgen": {
+   "language": "c",
+   "synthesised": true
+  },
+  "file": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/RIP.C"
+ },
+ {
+  "arguments": [
+   "cl",
+   "cl",
+   "-c",
+   "-FPc",
+   "-G2sw",
+   "-W3",
+   "-AM",
+   "-Oalps",
+   "-Zp",
+   "-DOS2",
+   "-I.",
+   "-c",
+   "/home/user/WIN31-docs/WIN31/CORE/KERNEL/SWAPPRO/SWAP.C"
+  ],
+  "directory": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/SWAPPRO",
+  "docgen": {
+   "language": "c",
+   "synthesised": true
+  },
+  "file": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/SWAPPRO/SWAP.C"
+ },
+ {
+  "arguments": [
+   "cl",
+   "cl",
+   "-c",
+   "-FPc",
+   "-G2sw",
+   "-W3",
+   "-AM",
+   "-Oalps",
+   "-Zp",
+   "-DOS2",
+   "-I.",
+   "-c",
+   "/home/user/WIN31-docs/WIN31/CORE/KERNEL/UP.C"
+  ],
+  "directory": "/home/user/WIN31-docs/WIN31/CORE/KERNEL",
+  "docgen": {
+   "language": "c",
+   "synthesised": true
+  },
+  "file": "/home/user/WIN31-docs/WIN31/CORE/KERNEL/UP.C"
+ }
+]

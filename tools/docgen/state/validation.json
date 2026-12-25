@@ -1,0 +1,21 @@
+{
+ "counts": {
+  "broken_links": 0,
+  "degraded_files": 0,
+  "descriptions": 950,
+  "descriptions_missing": 0,
+  "descriptions_stale": 0,
+  "files_counted_independently": 96,
+  "independent_functions": 833,
+  "links_checked": 29055,
+  "missing_from_index": 0,
+  "pages": 1107,
+  "snippet_mismatches": 0,
+  "snippets_checked": 2622,
+  "tree_sitter_files": 10,
+  "tree_sitter_functions": 59
+ },
+ "failure_count": 0,
+ "failures": [],
+ "ok": true
+}

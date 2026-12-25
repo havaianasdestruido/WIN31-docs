@@ -1,0 +1,975 @@
+{
+ "module_edges": [
+  {
+   "count": 1927,
+   "from": "WIN31/CORE/KERNEL",
+   "to": "WIN31/CORE/KERNEL"
+  }
+ ],
+ "stats": {
+  "address_taken": 3,
+  "ambiguous": 799,
+  "call_edges": 2017,
+  "confirmed": 2716,
+  "edges": 2716,
+  "imports": 696,
+  "possible": 0
+ },
+ "top_targets": [
+  {
+   "count": 68,
+   "id": "9da7e32e938a5438",
+   "name": "get_physical_address"
+  },
+  {
+   "count": 34,
+   "id": "139bfdfa466ab518",
+   "name": "MISCMapDStoDATA"
+  },
+  {
+   "count": 31,
+   "id": "ab45f98df536d1e3",
+   "name": "MyLock"
+  },
+  {
+   "count": 31,
+   "id": "6eb3f8bcd8cea911",
+   "name": "MyIsDBCSLeadByte"
+  },
+  {
+   "count": 31,
+   "id": "f2b0a30f3bde64af",
+   "name": "MapDStoDATA"
+  },
+  {
+   "count": 30,
+   "id": "1dc5b01624181cc5",
+   "name": "gmarkfree"
+  },
+  {
+   "count": 26,
+   "id": "31f10b208f1533ff",
+   "name": "alloc_data_sel"
+  },
+  {
+   "count": 26,
+   "id": "a1aef0efdd8c46b8",
+   "name": "free_sel"
+  },
+  {
+   "count": 26,
+   "id": "edf7b313d7b098f8",
+   "name": "AssociateSelector"
+  },
+  {
+   "count": 26,
+   "id": "73ad967aba899ec4",
+   "name": "AssociateSelector32"
+  },
+  {
+   "count": 26,
+   "id": "ad50d47c5c29dbc2",
+   "name": "GetExePtr"
+  },
+  {
+   "count": 25,
+   "id": "4c9d71655d90daf1",
+   "name": "get_arena_pointer"
+  },
+  {
+   "count": 25,
+   "id": "393fcf1129a0c6f5",
+   "name": "LoadSegment"
+  },
+  {
+   "count": 24,
+   "id": "543193b44795c3e0",
+   "name": "GetOwner"
+  },
+  {
+   "count": 23,
+   "id": "ef64e46b962e76ff",
+   "name": "real_dos"
+  },
+  {
+   "count": 22,
+   "id": "ba139872dfb7d448",
+   "name": "set_physical_address"
+  },
+  {
+   "count": 21,
+   "id": "7fb447a0f57a47fa",
+   "name": "SetOwner"
+  },
+  {
+   "count": 20,
+   "id": "75e1dbd9013709be",
+   "name": "gcompact"
+  },
+  {
+   "count": 20,
+   "id": "90860cd56477739f",
+   "name": "genter"
+  },
+  {
+   "count": 20,
+   "id": "53da4f2f72b24463",
+   "name": "get_arena_pointer32"
+  },
+  {
+   "count": 19,
+   "id": "71d0dec871f96cc2",
+   "name": "GetAccessWord"
+  },
+  {
+   "count": 19,
+   "id": "1e1fe4cc4e8937c6",
+   "name": "OutputDebugString"
+  },
+  {
+   "count": 18,
+   "id": "b64e39e4fd3b4936",
+   "name": "set_sel_limit"
+  },
+  {
+   "count": 17,
+   "id": "82724771ab5226bb",
+   "name": "IGlobalAlloc"
+  },
+  {
+   "count": 17,
+   "id": "fa326134bf064a1e",
+   "name": "MyUpper"
+  },
+  {
+   "count": 17,
+   "id": "d615b79b432a37cb",
+   "name": "DebugWrite"
+  },
+  {
+   "count": 16,
+   "id": "355dbe87c6048879",
+   "name": "glrudel"
+  },
+  {
+   "count": 16,
+   "id": "b05a76225d08dd19",
+   "name": "gleave"
+  },
+  {
+   "count": 16,
+   "id": "7e6f535d8a46bbd1",
+   "name": "pdref"
+  },
+  {
+   "count": 16,
+   "id": "73509b8bb293aafa",
+   "name": "GetByte"
+  },
+  {
+   "count": 15,
+   "id": "94c04ea02af349de",
+   "name": "alloc_arena_header"
+  },
+  {
+   "count": 15,
+   "id": "fc4e32acc9470ee0",
+   "name": "xhandle"
+  },
+  {
+   "count": 14,
+   "id": "f5741eac61edb2ab",
+   "name": "FreeSelArray"
+  },
+  {
+   "count": 14,
+   "id": "6cc5a2b0d4d73d15",
+   "name": "IGlobalFree"
+  },
+  {
+   "count": 14,
+   "id": "68ab4b8f1f97a06b",
+   "name": "strcpy"
+  },
+  {
+   "count": 13,
+   "id": "44799f3f8c8e5f32",
+   "name": "gmovebusy"
+  },
+  {
+   "count": 13,
+   "id": "9dd4f9e45ac9a391",
+   "name": "set_discarded_sel_owner"
+  },
+  {
+   "count": 13,
+   "id": "19722fe94b434d92",
+   "name": "BASED_ON_LP"
+  },
+  {
+   "count": 13,
+   "id": "9bbd3d0fa633fb06",
+   "name": "WriteCheck"
+  },
+  {
+   "count": 12,
+   "id": "91526633431edbf4",
+   "name": "gsearch"
+  },
+  {
+   "count": 12,
+   "id": "a791f668e4cd92e6",
+   "name": "IGlobalHandle"
+  },
+  {
+   "count": 12,
+   "id": "a017edd8019db7b3",
+   "name": "CheckROMSelector"
+  },
+  {
+   "count": 12,
+   "id": "fff4eb2758e5990f",
+   "name": "PreallocArena"
+  },
+  {
+   "count": 12,
+   "id": "87ecf0401c5432ff",
+   "name": "EntProcAddress"
+  },
+  {
+   "count": 12,
+   "id": "2d39c46e0212e334",
+   "name": "lalign"
+  },
+  {
+   "count": 12,
+   "id": "0719e516d83cb8d2",
+   "name": "IGlobalReAlloc"
+  },
+  {
+   "count": 11,
+   "id": "16246636170f6447",
+   "name": "galign"
+  },
+  {
+   "count": 11,
+   "id": "3e07040776d53979",
+   "name": "glruadd"
+  },
+  {
+   "count": 11,
+   "id": "2870fbce51287228",
+   "name": "xhandle"
+  },
+  {
+   "count": 11,
+   "id": "3310208dcfb4cb9b",
+   "name": "get_sel"
+  },
+  {
+   "count": 11,
+   "id": "858cdc8126d18650",
+   "name": "HocusROMBase"
+  },
+  {
+   "count": 11,
+   "id": "81fd4cf851b06444",
+   "name": "DeleteTask"
+  },
+  {
+   "count": 11,
+   "id": "2e1235f606cbb52e",
+   "name": "MyOpenFile"
+  },
+  {
+   "count": 11,
+   "id": "9a6a15de2587ae97",
+   "name": "AllocSelector"
+  },
+  {
+   "count": 10,
+   "id": "8e29742337338dcd",
+   "name": "gsplice"
+  },
+  {
+   "count": 10,
+   "id": "8a700c93d6633272",
+   "name": "gnotify"
+  },
+  {
+   "count": 10,
+   "id": "2534973aba358f36",
+   "name": "get_rover_2"
+  },
+  {
+   "count": 10,
+   "id": "b3818ee9bf1beb38",
+   "name": "get_sel"
+  },
+  {
+   "count": 10,
+   "id": "a9104e8e77d4c995",
+   "name": "ExitKernel"
+  },
+  {
+   "count": 10,
+   "id": "5d189809ecd778a5",
+   "name": "GetCachedFileHandle"
+  },
+  {
+   "count": 10,
+   "id": "b10d2f5ea7392495",
+   "name": "IGlobalLock"
+  },
+  {
+   "count": 10,
+   "id": "0122d111aadbf75a",
+   "name": "UnlockBuffer"
+  },
+  {
+   "count": 9,
+   "id": "418dc4ecdfa80848",
+   "name": "DebugFreeSegment"
+  },
+  {
+   "count": 9,
+   "id": "554f05ed1ede570f",
+   "name": "glrutop"
+  },
+  {
+   "count": 9,
+   "id": "2080271c1883fbe6",
+   "name": "free_arena_header"
+  },
+  {
+   "count": 9,
+   "id": "6a7e3ab6293ae130",
+   "name": "IPrestoChangoSelector"
+  },
+  {
+   "count": 9,
+   "id": "5defb22a3d839177",
+   "name": "DiagOutput"
+  },
+  {
+   "count": 9,
+   "id": "64448e19b108e803",
+   "name": "final_call_for_DOS"
+  },
+  {
+   "count": 9,
+   "id": "d1172284b0cea0d7",
+   "name": "FlushCachedFileHandle"
+  },
+  {
+   "count": 9,
+   "id": "308a73147188f2b1",
+   "name": "UnlinkObject"
+  },
+  {
+   "count": 9,
+   "id": "8a4c462068479500",
+   "name": "lfreedelete"
+  },
+  {
+   "count": 9,
+   "id": "d1bd659ff6b8ca2c",
+   "name": "lfreeadd"
+  },
+  {
+   "count": 9,
+   "id": "3e3894c7ae1b586e",
+   "name": "IGlobalUnlock"
+  },
+  {
+   "count": 9,
+   "id": "36112c6ea06f4621",
+   "name": "GetDebugString"
+  },
+  {
+   "count": 9,
+   "id": "6ff3e2b490c851d2",
+   "name": "FreeBuffer"
+  },
+  {
+   "count": 8,
+   "id": "865e34a9200ef337",
+   "name": "get_blotto"
+  },
+  {
+   "count": 8,
+   "id": "12d6281be15b74c3",
+   "name": "cmp_sel_address"
+  },
+  {
+   "count": 8,
+   "id": "3bf83979b8f1321d",
+   "name": "PreallocSel"
+  },
+  {
+   "count": 8,
+   "id": "3958cf2428b237a8",
+   "name": "gdel_free"
+  },
+  {
+   "count": 8,
+   "id": "3ff078caf7665f66",
+   "name": "gcheckfree"
+  },
+  {
+   "count": 8,
+   "id": "a38267574d49accb",
+   "name": "mark_sel_NP"
+  },
+  {
+   "count": 8,
+   "id": "2d03e192c5a3c16d",
+   "name": "gunlock"
+  },
+  {
+   "count": 8,
+   "id": "a5ede1b7b2185547",
+   "name": "alloc_sel"
+  },
+  {
+   "count": 8,
+   "id": "b6da19b6190ddfd9",
+   "name": "CalcMaxNRSeg"
+  },
+  {
+   "count": 8,
+   "id": "9e9c1b54e5c33921",
+   "name": "SetROMOwner"
+  },
+  {
+   "count": 8,
+   "id": "fafd16491e348daa",
+   "name": "lnotify"
+  },
+  {
+   "count": 8,
+   "id": "dd3713d8f02c0e7f",
+   "name": "lcompact"
+  },
+  {
+   "count": 8,
+   "id": "d4e79a6802a54b7c",
+   "name": "lfree"
+  },
+  {
+   "count": 8,
+   "id": "0f52ae43630632d5",
+   "name": "htoa"
+  },
+  {
+   "count": 8,
+   "id": "4277ab6341fd0c51",
+   "name": "strcpyreg"
+  },
+  {
+   "count": 8,
+   "id": "f537e7c8eddd0a27",
+   "name": "ldref"
+  },
+  {
+   "count": 7,
+   "id": "7c2349d46abe5fee",
+   "name": "glock"
+  },
+  {
+   "count": 7,
+   "id": "3e4d94938150b1ad",
+   "name": "check_lru_list"
+  },
+  {
+   "count": 7,
+   "id": "56ba0eb98de4c311",
+   "name": "GrowHeap"
+  },
+  {
+   "count": 7,
+   "id": "bfd08d436eebd4bc",
+   "name": "set_selector_address32"
+  },
+  {
+   "count": 7,
+   "id": "1d1c91bcf0a8e294",
+   "name": "FarMyIsDBCSLeadByte"
+  },
+  {
+   "count": 7,
+   "id": "6a9e9b913f84409f",
+   "name": "GetPath"
+  },
+  {
+   "count": 7,
+   "id": "d590694f024786f4",
+   "name": "GetImmData"
+  },
+  {
+   "count": 7,
+   "id": "cbaf65945ee855f3",
+   "name": "WriteOutProfiles"
+  },
+  {
+   "count": 7,
+   "id": "5534f42c9c250c64",
+   "name": "FindExeInfo"
+  },
+  {
+   "count": 7,
+   "id": "7ad4d0a5ebed1cec",
+   "name": "GlobalDOSFree"
+  },
+  {
+   "count": 7,
+   "id": "a90b8c6f7ddae487",
+   "name": "GetPureName"
+  },
+  {
+   "count": 7,
+   "id": "0315100954c1f346",
+   "name": "TextMode"
+  },
+  {
+   "count": 7,
+   "id": "6779dc70d8370ac3",
+   "name": "alloc_data_sel16"
+  },
+  {
+   "count": 7,
+   "id": "6ade6290f48b6748",
+   "name": "strlen"
+  },
+  {
+   "count": 6,
+   "id": "71797a3ade367697",
+   "name": "alloc_data_sel_above"
+  },
+  {
+   "count": 6,
+   "id": "8bda8e77b139b53b",
+   "name": "gjoin"
+  },
+  {
+   "count": 6,
+   "id": "59dde4edcfe6ece3",
+   "name": "Enter_gmove_stack"
+  },
+  {
+   "count": 6,
+   "id": "da0cd61f63170a55",
+   "name": "MyGetAppCompatFlags"
+  },
+  {
+   "count": 6,
+   "id": "121f65feee04ca52",
+   "name": "IsROMObject"
+  },
+  {
+   "count": 6,
+   "id": "32bc9e198a5ae34f",
+   "name": "ValidatePointer"
+  },
+  {
+   "count": 6,
+   "id": "7b62ab00e7c5433c",
+   "name": "GlobalCompact"
+  },
+  {
+   "count": 6,
+   "id": "e3d8dca21dddd1f2",
+   "name": "set_selector_limit32"
+  },
+  {
+   "count": 6,
+   "id": "b4acdf44b3c8496b",
+   "name": "GlobalDOSAlloc"
+  },
+  {
+   "count": 6,
+   "id": "2f17c65b99824276",
+   "name": "SetDBCSVector"
+  },
+  {
+   "count": 6,
+   "id": "932ac019d7f43c1f",
+   "name": "KOutDSStr"
+  },
+  {
+   "count": 6,
+   "id": "4f21d4b427862261",
+   "name": "lrepsetup"
+  },
+  {
+   "count": 6,
+   "id": "e45d3a109d6e62f3",
+   "name": "ljoin"
+  },
+  {
+   "count": 6,
+   "id": "e9e5db6d4df1026a",
+   "name": "LongPtrAdd"
+  },
+  {
+   "count": 6,
+   "id": "10237870d9c9f8f9",
+   "name": "ChangeROMHandle"
+  },
+  {
+   "count": 6,
+   "id": "34e0cb7d0cebc416",
+   "name": "GetInstance"
+  },
+  {
+   "count": 6,
+   "id": "ba1f02ed8a5bbc0e",
+   "name": "CallWEP"
+  },
+  {
+   "count": 6,
+   "id": "02108d4889a68957",
+   "name": "MyIsDBCSTrailByte"
+  },
+  {
+   "count": 6,
+   "id": "dafa28ce72a87403",
+   "name": "LZDecode"
+  },
+  {
+   "count": 6,
+   "id": "079f30a0ec0e4385",
+   "name": "MyAlloc"
+  },
+  {
+   "count": 6,
+   "id": "7688d66efcbda729",
+   "name": "MyLower"
+  },
+  {
+   "count": 6,
+   "id": "e31a20d75e5bd175",
+   "name": "lalloc"
+  },
+  {
+   "count": 6,
+   "id": "356e92f8131d8f94",
+   "name": "FlushDirtyFile"
+  },
+  {
+   "count": 5,
+   "id": "0731a6ed27d77ec1",
+   "name": "ValidateFreeSpaces"
+  },
+  {
+   "count": 5,
+   "id": "75a318ebc528d964",
+   "name": "get_alias_from_original"
+  },
+  {
+   "count": 5,
+   "id": "580cb8f67eb1112e",
+   "name": "gzero"
+  },
+  {
+   "count": 5,
+   "id": "5eaf91e149a957ee",
+   "name": "is_there_theoretically_enough_space"
+  },
+  {
+   "count": 5,
+   "id": "9de6733729eb93f0",
+   "name": "can_we_clear_this_space"
+  },
+  {
+   "count": 5,
+   "id": "6accb20f94ecd725",
+   "name": "fill_in_selector_array"
+  },
+  {
+   "count": 5,
+   "id": "778ea2385f010215",
+   "name": "check_free_list"
+  },
+  {
+   "count": 5,
+   "id": "df13ce51f0f69142",
+   "name": "gwin386discard"
+  },
+  {
+   "count": 5,
+   "id": "89181badaa9f7a71",
+   "name": "gmarkfree"
+  },
+  {
+   "count": 5,
+   "id": "2f3c3905a2d9a70f",
+   "name": "get_selector_address32"
+  },
+  {
+   "count": 5,
+   "id": "55c78696a65acd91",
+   "name": "fill_in_selector_array"
+  },
+  {
+   "count": 5,
+   "id": "beec40406a1b4d72",
+   "name": "InsertTask"
+  },
+  {
+   "count": 5,
+   "id": "6b6583495543f326",
+   "name": "GetImmAdr"
+  },
+  {
+   "count": 5,
+   "id": "2600d92e2ad992a9",
+   "name": "FatalExitC"
+  },
+  {
+   "count": 5,
+   "id": "5fb2a16312fd5e85",
+   "name": "PathDrvDSDX"
+  },
+  {
+   "count": 5,
+   "id": "3cf1be4630c5399a",
+   "name": "DelModule"
+  },
+  {
+   "count": 5,
+   "id": "8b07dff71a4aab94",
+   "name": "DecExeUsage"
+  },
+  {
+   "count": 5,
+   "id": "209cbd07a1fddb38",
+   "name": "PreloadResources"
+  },
+  {
+   "count": 5,
+   "id": "0a5722c5793697fa",
+   "name": "FindOrdinal"
+  },
+  {
+   "count": 5,
+   "id": "5c8c4a42aca1a6ae",
+   "name": "SaveState"
+  },
+  {
+   "count": 5,
+   "id": "d3a4f1c6eb4731c5",
+   "name": "DebugDefineSegment"
+  },
+  {
+   "count": 5,
+   "id": "82205289d1e00704",
+   "name": "ttywrite"
+  },
+  {
+   "count": 5,
+   "id": "5d0f9701ae51e8b5",
+   "name": "Get_Register"
+  },
+  {
+   "count": 5,
+   "id": "076f4efaf0ec67c7",
+   "name": "MyAllocLinear"
+  },
+  {
+   "count": 5,
+   "id": "c27759ad36594fa2",
+   "name": "AllocSeg"
+  },
+  {
+   "count": 5,
+   "id": "db97162aa4090ce9",
+   "name": "MyFree"
+  },
+  {
+   "count": 5,
+   "id": "f4630bbf4e21445b",
+   "name": "lenter"
+  },
+  {
+   "count": 5,
+   "id": "9338b8a279927b99",
+   "name": "htoa"
+  },
+  {
+   "count": 4,
+   "id": "46563cf03f6548be",
+   "name": "gmoveable"
+  },
+  {
+   "count": 4,
+   "id": "c686d1e8dd8dd287",
+   "name": "gslidecommon"
+  },
+  {
+   "count": 4,
+   "id": "94dbfa1fe8628072",
+   "name": "gcheckfree"
+  },
+  {
+   "count": 4,
+   "id": "fb480194491afd67",
+   "name": "Leave_gmove_stack"
+  },
+  {
+   "count": 4,
+   "id": "2a491409dbbd0041",
+   "name": "SetSelectorBase"
+  },
+  {
+   "count": 4,
+   "id": "7ae35668a9a3e60c",
+   "name": "get_temp_sel"
+  },
+  {
+   "count": 4,
+   "id": "10da86e3571d87cb",
+   "name": "galloc"
+  },
+  {
+   "count": 4,
+   "id": "45d37dbbd34f1789",
+   "name": "grealloc"
+  },
+  {
+   "count": 4,
+   "id": "029010703397e60a",
+   "name": "gfree"
+  },
+  {
+   "count": 4,
+   "id": "21ba7b9d2875fbf6",
+   "name": "gfreeall"
+  },
+  {
+   "count": 4,
+   "id": "5a3525a7d5152b75",
+   "name": "gavail"
+  },
+  {
+   "count": 4,
+   "id": "700997e1cf1993c2",
+   "name": "glrubot"
+  },
+  {
+   "count": 4,
+   "id": "8f9821d9464f1da4",
+   "name": "add_alias"
+  },
+  {
+   "count": 4,
+   "id": "8e6de55552296320",
+   "name": "xhandle_norip"
+  },
+  {
+   "count": 4,
+   "id": "3485e93bdff04388",
+   "name": "glruSetup"
+  },
+  {
+   "count": 4,
+   "id": "39c0d4cdc8e20d20",
+   "name": "SetSelectorLimit"
+  },
+  {
+   "count": 4,
+   "id": "5f481bd4012c88d2",
+   "name": "mark_sel_PRESENT"
+  },
+  {
+   "count": 4,
+   "id": "05eccfdc8bfb7934",
+   "name": "GrowSelArray"
+  },
+  {
+   "count": 4,
+   "id": "9232463280835ef5",
+   "name": "DebugMovedSegment"
+  },
+  {
+   "count": 4,
+   "id": "0c4ad2351af2a362",
+   "name": "GlobalHandleNorip"
+  },
+  {
+   "count": 4,
+   "id": "a0e41916366b516a",
+   "name": "GetDPMIFreeSpace"
+  },
+  {
+   "count": 4,
+   "id": "014a3e2fcc49627f",
+   "name": "CheckGlobalHeap"
+  },
+  {
+   "count": 4,
+   "id": "ebb8302f24a8a61a",
+   "name": "ShrinkHeap"
+  },
+  {
+   "count": 4,
+   "id": "6b4e20d5f7c38c0c",
+   "name": "glruSetup"
+  },
+  {
+   "count": 4,
+   "id": "996d2761ecbf1d48",
+   "name": "check_lru_list"
+  },
+  {
+   "count": 4,
+   "id": "289eafb855897058",
+   "name": "rashrink"
+  },
+  {
+   "count": 4,
+   "id": "a81434b7a5885fbf",
+   "name": "get_physical_address"
+  },
+  {
+   "count": 4,
+   "id": "4de8f55d10d563bd",
+   "name": "PopSeg"
+  },
+  {
+   "count": 4,
+   "id": "8f7fb5c2f3d78e44",
+   "name": "MyAnsiToOem"
+  },
+  {
+   "count": 4,
+   "id": "b51744bf39e99ada",
+   "name": "GlobalFreeAll"
+  },
+  {
+   "count": 4,
+   "id": "17b7284868748706",
+   "name": "CheckLAllocBreak"
+  },
+  {
+   "count": 4,
+   "id": "36c46f5c2ca90cb4",
+   "name": "lfillCC"
+  },
+  {
+   "count": 4,
+   "id": "1c135c21326f3c0c",
+   "name": "FarMyUpper"
+  },
+  {
+   "count": 4,
+   "id": "27d678269cafc648",
+   "name": "FindExeFile"
+  },
+  {
+   "count": 4,
+   "id": "5ce3fd5c151d0748",
+   "name": "IncExeUsage"
+  }
+ ]
+}

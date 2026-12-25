@@ -1,0 +1,22 @@
+# Smoke-test configuration: one module only.
+#   python -m docgen --config docgen.test.yaml
+# The full-tree configuration lives in docgen.yaml.
+
+project_name: "Windows 3.1 Source"
+source_dirs: ["."]
+exclude: [".git/", "docs-site/", "tools/", "node_modules/", "build/"]
+scope:
+  - "WIN31/CORE/KERNEL"
+site_url: "https://havaianasdestruido.github.io"
+base_url: "/WIN31-docs/"
+repo_url: "https://github.com/havaianasdestruido/WIN31-docs"
+branch: "main"
+site_language: "en"
+build_command: "unknown - 16-bit Windows toolchain"
+
+docs_dir: "../../docs-site/docs"
+site_dir: "../../docs-site"
+data_dir: "state-smoke"
+descriptions_dir: "descriptions-smoke"
+curated_descriptions: "descriptions/curated.json"
+usage_context_lines: 2

@@ -1,0 +1,78 @@
+:root {
+  --ifm-color-primary: #2f6feb;
+  --ifm-color-primary-dark: #2560d0;
+  --ifm-color-primary-darker: #235bbf;
+  --ifm-color-primary-darkest: #1d4b9d;
+  --ifm-color-primary-light: #4680ee;
+  --ifm-color-primary-lighter: #5589f0;
+  --ifm-color-primary-lightest: #7ba4f4;
+  --ifm-code-font-size: 92%;
+  --ifm-font-size-base: 16px;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+  --ifm-table-stripe-background: rgba(127, 127, 127, 0.06);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #6ea8fe;
+  --ifm-color-primary-dark: #4f95fd;
+  --ifm-color-primary-darker: #408bfd;
+  --ifm-color-primary-darkest: #0d6efd;
+  --ifm-color-primary-light: #8dbafe;
+  --ifm-color-primary-lighter: #9cc3ff;
+  --ifm-color-primary-lightest: #cbdeff;
+  --ifm-background-color: #0d1117;
+  --ifm-background-surface-color: #161b22;
+  --ifm-table-stripe-background: rgba(255, 255, 255, 0.03);
+  --ifm-code-background: #161b22;
+}
+
+/* The reference tables are long; keep them readable and scrollable. */
+.markdown table {
+  display: table;
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+.markdown table code {
+  white-space: nowrap;
+}
+
+.markdown pre {
+  font-size: 0.86rem;
+  border-radius: 6px;
+}
+
+/* Anchors and inline code must keep accessible contrast in both themes. */
+.markdown a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.menu {
+  font-size: 0.9rem;
+}
+
+details {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin: 1rem 0;
+}
+
+details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Visible keyboard focus everywhere. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
