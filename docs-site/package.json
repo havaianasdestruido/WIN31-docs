@@ -1,0 +1,28 @@
+{
+  "name": "win31-source-documentation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic Docusaurus documentation for the WIN31 source corpus",
+  "scripts": {
+    "generate": "cd ../ && .venv/bin/python -m docgen --config docgen.yaml",
+    "validate": "cd ../ && .venv/bin/python -m docgen --config docgen.yaml --validate-only",
+    "prebuild": "npm run generate && npm run validate",
+    "build": "docusaurus build",
+    "start": "docusaurus start --host 0.0.0.0",
+    "serve": "docusaurus serve --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "prism-react-renderer": "2.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

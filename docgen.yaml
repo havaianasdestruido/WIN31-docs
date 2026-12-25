@@ -1,0 +1,50 @@
+# Docusaurus documentation pipeline configuration.
+# Consumed by `python -m docgen --config docgen.yaml` (tools/docgen).
+project_name: "WIN31 Source Documentation"
+source_dirs:
+  - "."
+# Directories excluded from discovery (build artifacts, vendored code, generated site, tooling).
+exclude:
+  - "build/"
+  - "third_party/"
+  - "vendor/"
+  - ".git/"
+  - "docs-site/"
+  - ".venv/"
+  - "node_modules/"
+  - "tools/docgen/tests/fixtures/"
+  - "WIN31.LST"
+# Deployment / SEO configuration.
+site_url: "https://havaianasdestruido.github.io"
+base_url: "/WIN31-docs/"
+repo_url: "https://github.com/havaianasdestruido/WIN31-docs"
+repo_branch: "main"
+# Language of the generated documentation site.
+site_language: "en"
+# Build command for the documented codebase. These are 16-bit MASM / Microsoft C
+# modules driven by custom MAKEFILEs, so a single canonical command does not exist.
+build_command: "(per-module MAKEFILE; no single canonical command — see docs-site docs)"
+# Stable commit used for source-line links in generated pages.
+commit: "fe5818471828de648e76f3552a3d722a8cfdb16d"
+# Source extensions handled by the pipeline.
+c_extensions: [".c", ".cc", ".cpp", ".cxx", ".h", ".hpp", ".hh", ".hxx", ".inl", ".ipp"]
+asm_extensions: [".asm", ".s"]
+# .inc files are auxiliary assembly includes, not independent source units.
+include_asm_includes: false
+# Toolchain / parsers. libclang is reserved but not integrated. Optional
+# Python tree-sitter recovery is used when its pinned wheels are installed;
+# otherwise the deterministic lexical fallback remains active.
+use_libclang: false
+use_tree_sitter: true
+# Output locations (relative to repo root).
+output:
+  site_dir: "docs-site"
+  docs_dir: "docs-site/docs"
+  static_dir: "docs-site/static"
+  manifest_file: "tools/docgen/generated-manifest.json"
+  report_file: "tools/docgen/report.json"
+  descriptions_dir: "tools/docgen/descriptions"
+  progress_file: "tools/docgen/progress.json"
+  inventory_file: "INVENTORY.md"
+  coverage_file: "COVERAGE.md"
+  assumptions_file: "ASSUMPTIONS.md"

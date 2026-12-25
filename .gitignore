@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated documentation data (recreated by python -m docgen).
+tools/docgen/descriptions/
+tools/docgen/inventory.json
+tools/docgen/progress.json
+tools/docgen/generated-manifest.json
+tools/docgen/report.json
+
+docs-site/docs/
+docs-site/static/search-index.json
+docs-site/node_modules/
+docs-site/build/
+docs-site/.docusaurus/
+
+# Reproducible reports and representative-run artifacts.
+/INVENTORY.md
+/COVERAGE.md
+/ASSUMPTIONS.md
+/compile_commands.json
+/tools/docgen/representative-ASSUMPTIONS.md
+/tools/docgen/representative-COVERAGE.md
+/tools/docgen/representative-INVENTORY.md
+/tools/docgen/representative-descriptions/
+/tools/docgen/representative-manifest.json
+/tools/docgen/representative-progress.json
+/tools/docgen/representative-report.json

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#111827"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="#172033" stroke="#8ab4ff" stroke-width="4"/>
+  <text x="96" y="190" fill="#8ab4ff" font-family="sans-serif" font-size="42">WIN31 SOURCE DOCUMENTATION</text>
+  <text x="96" y="300" fill="#ffffff" font-family="sans-serif" font-size="76" font-weight="bold">C · C++ · Assembly</text>
+  <text x="96" y="390" fill="#f3f4f6" font-family="sans-serif" font-size="34">Functions, references, source excerpts and coverage</text>
+  <text x="96" y="500" fill="#8ab4ff" font-family="sans-serif" font-size="28">Deterministic · Re-runnable · Source unchanged</text>
+</svg>

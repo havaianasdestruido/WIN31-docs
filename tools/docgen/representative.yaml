@@ -1,0 +1,27 @@
+repo_root: "../.."
+project_name: "WIN31 Representative Documentation"
+source_dirs: ["DOS/TOOLS/BIN"]
+exclude: ["build/", "third_party/", "vendor/", ".git/", "docs-site/", ".venv/", "node_modules/", "tools/docgen/tests/fixtures/"]
+site_url: "https://havaianasdestruido.github.io"
+base_url: "/WIN31-docs/"
+repo_url: "https://github.com/havaianasdestruido/WIN31-docs"
+repo_branch: "main"
+site_language: "en"
+build_command: "per-module MAKEFILE"
+commit: "fe5818471828de648e76f3552a3d722a8cfdb16d"
+c_extensions: [".c", ".cc", ".cpp", ".cxx", ".h", ".hpp", ".hh", ".hxx", ".inl", ".ipp"]
+asm_extensions: [".asm", ".s"]
+include_asm_includes: false
+use_libclang: false
+use_tree_sitter: false
+output:
+  site_dir: "tools/docgen/representative-site"
+  docs_dir: "tools/docgen/representative-site/docs"
+  static_dir: "tools/docgen/representative-site/static"
+  manifest_file: "tools/docgen/representative-manifest.json"
+  report_file: "tools/docgen/representative-report.json"
+  descriptions_dir: "tools/docgen/representative-descriptions"
+  progress_file: "tools/docgen/representative-progress.json"
+  inventory_file: "tools/docgen/representative-INVENTORY.md"
+  coverage_file: "tools/docgen/representative-COVERAGE.md"
+  assumptions_file: "tools/docgen/representative-ASSUMPTIONS.md"

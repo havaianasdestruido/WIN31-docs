@@ -1,0 +1,32 @@
+/* Accessible light/dark defaults and readable source tables. */
+:root {
+  --ifm-color-primary: #175cd3;
+  --ifm-color-primary-dark: #1248a5;
+  --ifm-color-primary-darker: #103b88;
+  --ifm-color-primary-darkest: #0b2d69;
+  --ifm-color-primary-light: #3274df;
+  --ifm-color-primary-lighter: #4c88e5;
+  --ifm-color-primary-lightest: #77a7ed;
+  --ifm-background-color: #ffffff;
+  --ifm-font-color-base: #172033;
+}
+[data-theme='dark'] {
+  --ifm-color-primary: #8ab4ff;
+  --ifm-color-primary-dark: #6b9df5;
+  --ifm-color-primary-darker: #5288e8;
+  --ifm-color-primary-darkest: #3c6fc4;
+  --ifm-color-primary-light: #a9c7ff;
+  --ifm-color-primary-lighter: #bfd4ff;
+  --ifm-color-primary-lightest: #d9e6ff;
+  --ifm-background-color: #111827;
+  --ifm-font-color-base: #f3f4f6;
+}
+main { display: block; }
+article img { max-width: 100%; height: auto; }
+table { display: block; overflow-x: auto; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid #f79009;
+  outline-offset: 3px;
+}
+.search-input { width: min(100%, 42rem); padding: .75rem; font-size: 1rem; }
+.search-results li { margin: .5rem 0; }
