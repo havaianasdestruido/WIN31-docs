@@ -1,0 +1,53 @@
+:root {
+  --ifm-color-primary: #1769aa;
+  --ifm-color-primary-dark: #125581;
+  --ifm-color-primary-darker: #104a70;
+  --ifm-color-primary-darkest: #0c3855;
+  --ifm-color-primary-light: #2b7fbd;
+  --ifm-color-primary-lighter: #3b8bc5;
+  --ifm-color-primary-lightest: #62a4d2;
+  --ifm-background-color: #ffffff;
+  --ifm-font-color-base: #1f2933;
+  --ifm-code-font-size: 95%;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #8ec5ff;
+  --ifm-color-primary-dark: #72b2f2;
+  --ifm-color-primary-darker: #5da5e8;
+  --ifm-color-primary-darkest: #3b83c5;
+  --ifm-color-primary-light: #a9d2ff;
+  --ifm-color-primary-lighter: #c0ddff;
+  --ifm-color-primary-lightest: #e3f0ff;
+  --ifm-background-color: #102a43;
+  --ifm-font-color-base: #f0f4f8;
+}
+
+main {
+  overflow-wrap: anywhere;
+}
+
+article header h1,
+article > h1 {
+  line-height: 1.2;
+}
+
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+input[type='search']:focus {
+  outline: 3px solid #f0b429;
+  outline-offset: 2px;
+}
+
+nav[aria-label='Breadcrumb'] {
+  margin-bottom: 1rem;
+}
+
+.details-summary,
+details summary {
+  cursor: pointer;
+}

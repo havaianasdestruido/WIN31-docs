@@ -1,0 +1,7 @@
+node_modules/
+.docusaurus/
+build/
+docs/
+static/search-index.json
+static/reference-data.json
+*.tsbuildinfo

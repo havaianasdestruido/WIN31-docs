@@ -1,0 +1,3 @@
+# Generated parser data, Docusaurus builds, and acceptance artifacts.
+build/
+final-acceptance-report.json

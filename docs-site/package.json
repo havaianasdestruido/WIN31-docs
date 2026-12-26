@@ -1,0 +1,31 @@
+{
+  "name": "win31-source-docs",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "generate": "cd .. && PYTHONPATH=tools ${PYTHON:-python} -m docgen --config docgen.yaml",
+    "prebuild": "npm run generate",
+    "build": "cd .. && PYTHONPATH=tools ${PYTHON:-python} -m docgen.build_site --config docgen.yaml --site-dir docs-site --out-dir docs-site/build",
+    "build:single": "docusaurus build",
+    "test": "cd .. && PYTHONPATH=tools ${PYTHON:-python} -m unittest discover -s tools/docgen/tests -p 'test_*.py'",
+    "start": "docusaurus start --host 0.0.0.0",
+    "serve": "docusaurus serve --host 0.0.0.0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/plugin-sitemap": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@mdx-js/react": "3.1.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "19.2.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20.0"
+  }
+}
