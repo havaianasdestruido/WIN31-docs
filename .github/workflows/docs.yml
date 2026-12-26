@@ -1,0 +1,156 @@
+name: Deploy documentation to GitHub Pages
+
+# Builds the deterministic WIN31 documentation site (tools/docgen, PR #5)
+# and deploys the merged static output to GitHub Pages:
+#   generate (77k MDX pages) -> memory-bounded Docusaurus batches -> merge -> static check -> deploy
+#
+# Pull requests only run the fast checks (unit tests + typecheck). The full
+# generation + batch build runs on pushes to main and on manual dispatch
+# from main, and is what gets deployed. A full build is long-running
+# (generation plus 43 batches), so the job timeout is the GitHub maximum.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  # Cancel superseded PR validation runs; never cancel a main deploy mid-build.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Generate, validate and build the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PYTHONPATH: ${{ github.workspace }}/tools
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # The full-tree generation + batch workspace + merged site need more
+      # room than the runner's preinstalled toolchains leave behind.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet \
+                      /usr/local/lib/android \
+                      /opt/ghc \
+                      /usr/local/.ghcup \
+                      /opt/google \
+                      /usr/local/share/boost || true
+          df -h | head -5
+
+      - name: Set up Python
+        id: setup-python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tools/docgen/requirements.txt
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r tools/docgen/requirements.txt
+
+      - name: Install site dependencies
+        working-directory: docs-site
+        run: npm ci
+
+      - name: Run docgen tests
+        run: python -m pytest tools/docgen/tests -q
+
+      - name: Type-check the Docusaurus config
+        run: npm --prefix docs-site run typecheck
+
+      # --- Full site build (main only; skipped on pull requests) ---
+
+      - name: Generate documentation
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python -m docgen --config docgen.yaml --skip-libclang
+
+      - name: Build the site in batches and check the merged static output
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          python -m docgen.build_site \
+            --config docgen.yaml \
+            --site-dir docs-site \
+            --out-dir docs-site/build
+
+      - name: Summarize build report
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          python - <<'PY' || true
+          import json, os
+          path = "build/docgen/static-build-report.json"
+          if os.path.isfile(path):
+              r = json.load(open(path, encoding="utf-8"))
+              v = r.get("validation", {})
+              lines = [
+                  "## Documentation build",
+                  "",
+                  f"- Pages: {r.get('pages')}",
+                  f"- Batches: {r.get('batch_count')}",
+                  f"- HTML files: {v.get('html_files')}",
+                  f"- Internal links checked: {v.get('links_checked')}",
+                  f"- Anchors checked: {v.get('anchors_checked')}",
+                  f"- Sitemap URLs: {r.get('sitemap_urls')}",
+                  f"- Errors: {v.get('error_count')}",
+              ]
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(lines) + "\n")
+          PY
+
+      - name: Upload docgen reports
+        if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: docgen-reports
+          path: |
+            build/docgen/report.json
+            build/docgen/validation.json
+            build/docgen/static-build-report.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs-site/build
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
