@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "win31-docgen"
+version = "1.0.0"
+description = "Deterministic C/C++/assembly to Docusaurus documentation pipeline"
+requires-python = ">=3.10"
+dependencies = [
+  "tree-sitter==0.27.0",
+  "tree-sitter-c==0.24.2",
+  "tree-sitter-cpp==0.23.4",
+  "libclang==18.1.1",
+  "PyYAML==6.0.5",
+]
+
+[project.scripts]
+win31-docgen = "docgen.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["docgen*"]
