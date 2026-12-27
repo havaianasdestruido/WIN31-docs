@@ -10,7 +10,7 @@ const config: Config = {
   title: 'Windows 3.1 Source Tree',
   tagline: 'Source-linked C, C++ and assembly documentation',
   favicon: 'img/favicon.svg',
-  url: 'https://havaianasdestruido.github.io',
+  url: 'https://pato.is-a.dev',
   baseUrl: '/WIN31-docs/',
   projectName: 'WIN31-docs',
   organizationName: 'havaianasdestruido',
